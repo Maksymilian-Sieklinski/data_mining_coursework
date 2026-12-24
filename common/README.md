@@ -12,8 +12,9 @@ Run them from the project folder.
 | `python -m common.table <name>` | Prints the finished Results section for the log. `--score "<score>"` adds the score of the hypothesis. Only the main agent needs it |
 | `python -m common.setup_machines` | Installs the libraries on both machines. Only the main agent runs this |
 
-- Runs and quick checks use the PC and wait for a free place there. The laptop is only a backup for
-  when the PC cannot be reached.
+- Runs use the PC first. If it has no free place, or its GPU is busy, they use the laptop (2 places).
+  Quick checks use the laptop only when the PC cannot be reached.
+- Each machine does one GPU run at a time. Set `GPU = True` only if the script really needs it.
 - Always do the quick check first. It does not count as a test.
 - **A quick check has only about 3,300 training rows** and 2 GB of memory. A script that takes a fixed
   number of rows must allow for fewer: `n = min(20_000, len(X_train))`. Otherwise the check fails

@@ -24,11 +24,11 @@ ssh = "computer-remote-windows"
 project = "/home/maks/readmission"
 uv = "/home/maks/.local/bin/uv"
 
+# Takes the runs that find no place on the PC, above all a second GPU run. 2 places keep it usable.
 [laptop]
-slots = 4
+slots = 2
 memory_gb = 14
 gpu = true
-backup = true
 
 [laptop_quick]
 slots = 2

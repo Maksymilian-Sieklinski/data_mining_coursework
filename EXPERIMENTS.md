@@ -1163,3 +1163,1100 @@ Not needed
 ### Ideas this raises
 - Describe the discharge destination by kind of care instead of single codes.
 - Test whether an early return after a transfer is planned care, using the diagnosis and the admission type.
+
+## categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+
+**Script:** experiments/categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares.py
+**Lectures:** 3 (loss), 4 (naive Bayes), 5 (validation)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class
+**Direction:** Naive Bayes
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. First test of the direction. Its hypothesis builds on the first model, which gives one weight to each category too.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is lower than that of the first model on every fold.
+- Why we expect it: both models add up one weight per category. Naive Bayes sets the weights of each column as if it were alone, so evidence repeated by related columns (diagnoses, medication, earlier visits) is counted several times.
+- What result would prove it wrong: equal or higher on any fold. The reason is wrong if logistic regression on the same categories is not better either, if the gap stays when the columns are made independent within each class by shuffling, or if the calibration slope of naive Bayes is 0.9 or more.
+
+### Setup
+- Input features: all 47 columns as categories. Neighbouring values of a numeric column are joined until a bin holds at least 2% of the training rows. `?` is its own category. Rare categories are merged below a chosen number of rows.
+- Model: categorical naive Bayes: the logarithm of the class share plus one term per column.
+- Training choices: additive smoothing. The final class is the largest probability after dividing by the class shares, which is the same as giving all classes equal prior probability.
+- Rows used: all
+
+### Model selection
+- What was being chosen: the smoothing constant and the size below which categories are merged.
+- Values tried: smoothing 0.01, 0.1, 0.3, 1, 3, 10, 30, 100, 300; merging below 1, 10, 50, 200 rows.
+- How the winner was picked: highest average urgency score on 5 inner splits.
+- Winner in each of the 5 folds: smoothing 0.1, 1, 1, 0.01, 1; merging below 50, 50, 10, 50, 10. Smoothing up to 3 changes the inner score very little.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.461 | 0.467 | 0.463 | 0.452 | 0.463 | 0.461 |
+| Urgency score, training | 0.479 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.065 | +0.070 | +0.067 | +0.055 | +0.066 | +0.065 |
+| ROC-AUC <30, validation | 0.660 | 0.673 | 0.668 | 0.641 | 0.663 | 0.656 |
+| ROC-AUC <30, training | 0.686 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | -0.009 | -0.006 | -0.010 | -0.014 | -0.002 | -0.015 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.686 | 0.569 | 0.622 | - | 0.689 |
+| >30 | 0.466 | 0.380 | 0.419 | - | 0.655 |
+| <30 | 0.183 | 0.439 | 0.258 | 0.343 | 0.660 |
+
+Macro-F1: 0.433. Accuracy: 0.488.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 28,078 | 10,904 | 10,373 |
+| >30 | 10,097 | 12,143 | 9,749 |
+| <30 | 2,754 | 2,988 | 4,503 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` is lower than that of the first model on all 5 folds (average -0.009).
+- **Reason: Confirmed.** The loss comes from counting dependent columns as independent; it disappears when the dependence is removed.
+
+### Explanation
+- Reason: the weights are found one column at a time.
+  Test: logistic regression (default penalty) on exactly the same categories.
+  Result: ROC-AUC of `<30` 0.666 against 0.660, higher on all folds (+0.0064, +0.0094, +0.0067, +0.0003, +0.0082). Confirmed.
+- Reason: the harm comes from dependence between columns.
+  Test: shuffle every column among the patients of the same class, in training and validation, which makes the columns independent within classes.
+  Result: naive Bayes 0.717, logistic regression 0.718. The gap is gone. Confirmed. (All scores rise, because repeated evidence is replaced by independent evidence.)
+- Reason: repeated evidence makes the probabilities too extreme.
+  Test: calibration slope of the log-odds of `<30`; 1 is right.
+  Result: 0.36 to 0.49 (average 0.43), against 0.79 for logistic regression. In the tenth of patients with the highest risk naive Bayes predicts 43% and 24% are `<30`; in the lowest tenth it predicts 0.5% and 3.7% are. After shuffling the slope is 0.85. Confirmed. This is the assumption of naive Bayes in `NOTES.md` failing.
+- Where: without the four diagnosis columns naive Bayes does not lose (0.6601 with and without them), while logistic regression rises to 0.669, and the slope of naive Bayes goes from 0.43 to 0.62. Without discharge disposition the slope stays at 0.41.
+- Fewer patients: with 1%, 3% and 10% of the patients naive Bayes ranks `<30` better (0.565 against 0.547, 0.600 against 0.579, 0.638 against 0.625). With 30% (about 22,000 rows) they are about equal (0.650 against 0.647), and with all rows logistic regression wins. Wrong but simple weights have less variance. The logistic regression here had an untuned penalty, which makes it look worse on few rows. **Correction:** with a well-chosen penalty logistic regression ranks better at every size, see `categorical_naive_bayes_then_logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty_towards_naive_bayes_weights__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares`.
+- The urgency score is 0.065 above the first model only because that model takes the most probable class. With the same final choice the first model reaches 0.469 against 0.461.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Find which pairs of columns repeat each other's evidence.
+- Let each column count for less than once.
+
+## gaussian_and_categorical_naive_bayes__numbers_as_normal_distributions_and_rest_as_categories__class_means_and_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+
+**Script:** experiments/gaussian_and_categorical_naive_bayes__numbers_as_normal_distributions_and_rest_as_categories__class_means_and_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares.py
+**Lectures:** 4 (Gaussian and categorical naive Bayes), 5
+**Compared with:** categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+**Direction:** Naive Bayes
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. The script asks whether the other taught form of naive Bayes, normal distributions for numbers, suits these columns.
+
+### Hypothesis
+- What we expect: the urgency score is lower than that of categorical naive Bayes on every fold.
+- Why we expect it: the three earlier-visit counts are mostly zero with a long tail, which a normal distribution describes badly. Their variance differs between classes, so a few large counts become enormous evidence and the evidence at zero is distorted.
+- What result would prove it wrong: equal or higher on any fold. The reason is wrong if bins for only the three earlier-visit columns do not recover at least half of the loss, or recover less than bins for only the other five.
+
+### Setup
+- Input features: all 47 columns. The 8 numeric columns enter as numbers, raw or as log(1+x); the others are categories as in the compared experiment.
+- Model: naive Bayes with a normal distribution per class for each number and counts for each category.
+- Training choices: a share of the column's overall variance may be added to each class variance (widening), which makes extreme values less decisive. Final class as in the compared experiment.
+- Rows used: all
+
+### Model selection
+- What was being chosen: raw or logarithm, widening, smoothing, size below which categories are merged.
+- Values tried: widening 0, 0.03, 0.1, 0.3, 1, 3; smoothing and merging as in the compared experiment.
+- How the winner was picked: highest average urgency score on 5 inner splits.
+- Winner in each of the 5 folds: logarithm and widening 1 in all; smoothing 1, 0.01, 0.01, 1, 3; merging below 10, 50, 50, 10, 10.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.458 | 0.461 | 0.461 | 0.453 | 0.460 | 0.457 |
+| Urgency score, training | 0.478 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | -0.003 | -0.006 | -0.002 | +0.000 | -0.003 | -0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.666 | 0.626 | 0.645 | - | 0.686 |
+| >30 | 0.472 | 0.357 | 0.406 | - | 0.651 |
+| <30 | 0.190 | 0.391 | 0.256 | 0.323 | 0.660 |
+
+Macro-F1: 0.436. Accuracy: 0.506.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,892 | 9,897 | 8,566 |
+| >30 | 12,108 | 11,412 | 8,469 |
+| <30 | 3,382 | 2,856 | 4,007 |
+
+### Status
+- **Prediction: Inconclusive.** The urgency score is lower on 4 folds and 0.0004 higher on fold 3 (average -0.003).
+- **Reason: Confirmed.** The earlier-visit counts cause the loss; bins for them alone recover all of it, bins for the others none.
+
+### Explanation
+- Reason: a normal distribution does not fit the earlier-visit counts.
+  Test: replace the normal distributions by bins, only for the three visit columns or only for the other five.
+  Result, with the chosen settings: all normal 0.458, visits in bins 0.462 (higher on all folds), other five in bins 0.455 (lower on all folds), all in bins 0.460. Confirmed.
+- The same without repairs: with raw numbers and no widening the urgency score falls to 0.413. Bins for the visits alone bring it to 0.459, bins for the other five leave it at 0.413. Model selection hid most of this failure by choosing the logarithm and the widening.
+- Size of the evidence: with raw numbers one count of emergency visits can add up to 3,300 to the log-odds of `<30` against NO on average over the folds, against 1.9 with bins. With the chosen settings it is still 20.
+- What is not lost: each number alone ranks `<30` almost equally well either way (`number_inpatient` 0.607 and 0.607), and the full models tie (ROC-AUC 0.660 and 0.660). The normal distribution gets the size of the evidence wrong, not its order, so the damage is in the final choice.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- none recorded
+
+## logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+
+**Script:** experiments/logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares.py
+**Lectures:** 2 (penalties), 3 (logistic regression), 4, 5
+**Compared with:** categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+**Direction:** Naive Bayes
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. The hypothesis follows the plain naive Bayes experiment, where a logistic regression with the default penalty overfitted (ROC-AUC of `<30` 0.711 in training, 0.666 in validation).
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of categorical naive Bayes on every fold.
+- Why we expect it: logistic regression finds the weights together, so repeated evidence is shared between related columns instead of counted several times. With a tuned penalty it no longer overfits, so nothing is left in which naive Bayes is safer.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if the weights of the three diagnosis columns are not shrunk more, relative to naive Bayes, than those of discharge disposition, or if the gap between training and validation ROC-AUC of `<30` is not smaller than with the default penalty (0.045).
+
+### Setup
+- Input features: all 47 columns as categories. Neighbouring values of a numeric column are joined until a bin holds at least 2% of the training rows. `?` is its own category. Categories under 50 rows are merged (fixed, because 50 won or tied for naive Bayes).
+- Model: multinomial logistic regression with one weight per category and class.
+- Training choices: L2 penalty towards zero. Final class as for naive Bayes.
+- Rows used: all
+
+### Model selection
+- What was being chosen: the penalty.
+- Values tried: 10 values from 1e-6 to 0.03.
+- How the winner was picked: highest average urgency score on 3 inner splits.
+- Winner in each of the 5 folds: 0.001 in all.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.474 | 0.485 | 0.477 | 0.469 | 0.471 | 0.470 |
+| Urgency score, training | 0.490 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.013 | +0.018 | +0.014 | +0.016 | +0.008 | +0.009 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.691 | 0.602 | 0.643 | - | 0.703 |
+| >30 | 0.474 | 0.405 | 0.437 | - | 0.667 |
+| <30 | 0.201 | 0.417 | 0.271 | 0.343 | 0.675 |
+
+Macro-F1: 0.450. Accuracy: 0.512.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,710 | 11,273 | 8,372 |
+| >30 | 10,410 | 12,952 | 8,627 |
+| <30 | 2,877 | 3,100 | 4,268 |
+
+### Status
+- **Prediction: Supported.** The urgency score is higher than that of naive Bayes on all 5 folds (average +0.013).
+- **Reason: Confirmed.** The repeated diagnosis columns were shrunk most, and the tuned penalty removed much of the overfitting.
+
+### Explanation
+- Reason: weights found together share out repeated evidence.
+  Test: size of each column's weights relative to those of naive Bayes (`<30` against NO).
+  Result: diagnoses 0.30, 0.28 and 0.29, discharge disposition 0.41, `number_inpatient` 0.76; diagnoses are below discharge on all folds. `change`, which repeats `insulin` and `diabetesMed`, even turns negative (-0.18). Confirmed. The penalty itself also shrinks rare categories more, and diagnoses have many, so not all of the difference has to come from repetition.
+- Reason: less overfitting.
+  Test: ROC-AUC of `<30` in training minus validation.
+  Result: 0.020 on average (0.005 to 0.041), below 0.045 on all folds. Confirmed.
+- The probabilities are no longer too extreme: slope 1.04 against 0.43 for naive Bayes.
+- Urgency 0.474 equals the logistic regression with chosen cut-offs on scaled numbers (0.474): turning numbers into bins neither helps nor hurts here.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Pull the weights towards those of naive Bayes instead of towards zero (script written, not yet run).
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_with_one_weight_per_column__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_with_one_weight_per_column__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares.py
+**Lectures:** 2, 3, 4, 5
+**Compared with:** categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares; logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class
+**Direction:** Naive Bayes
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. It follows `dependence_between_columns__within_each_class_by_shared_information_and_shared_evidence`, which showed which columns repeat evidence.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of plain categorical naive Bayes on every fold.
+- Why we expect it: within the classes the evidence of diagnoses, number of diagnoses, medications and length of stay is repeated by other columns, while that of discharge disposition is not. Naive Bayes gives the repeated columns too much say. One weight per column can undo this without new weights for each category.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if one weight shared by all columns improves the ranking as much, if the weights do not fall as repetition rises, or if discharge disposition does not get a higher weight than each diagnosis column.
+
+### Setup
+- Input features: all 47 columns as categories. Neighbouring values of a numeric column are joined until a bin holds at least 2% of the training rows. `?` is its own category. Categories under 50 rows are merged.
+- Model: naive Bayes gives each column's evidence, log p(value | class). A logistic regression then learns one weight per column, the same for all classes, and one bias per class. All weights equal to 1 is naive Bayes.
+- Training choices: the evidence of a training patient comes from counts that exclude this patient's inner split, so the weights are not learned on evidence containing the patient's own label. The L2 penalty pulls the weights towards 1.
+- Rows used: all
+- Time: 43 minutes on the laptop.
+
+### Model selection
+- What was being chosen: smoothing and penalty.
+- Values tried: smoothing 0.01, 0.1, 1, 10, 100; penalty 1e-5 to 0.1 in steps of 10.
+- How the winner was picked: highest average urgency score on 3 inner splits.
+- Winner in each of the 5 folds: smoothing 1, 1, 1, 0.1, 1; penalty 1e-5, 1e-5, 1e-4, 1e-4, 1e-5. The first is the edge of the range, but there the weights are practically free, and inner scores differ by under 0.001.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.470 | 0.480 | 0.472 | 0.462 | 0.467 | 0.466 |
+| Urgency score, training | 0.482 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.008 | +0.013 | +0.009 | +0.010 | +0.004 | +0.005 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.073 | +0.084 | +0.076 | +0.066 | +0.071 | +0.070 |
+| ROC-AUC <30, validation | 0.676 | 0.689 | 0.684 | 0.660 | 0.673 | 0.674 |
+| ROC-AUC <30, training | 0.691 | - | - | - | - | - |
+| ROC-AUC <30 minus `categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.016 | +0.016 | +0.016 | +0.019 | +0.010 | +0.018 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.007 | +0.010 | +0.006 | +0.006 | +0.009 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.685 | 0.599 | 0.639 | - | 0.699 |
+| >30 | 0.472 | 0.378 | 0.420 | - | 0.662 |
+| <30 | 0.196 | 0.435 | 0.270 | 0.350 | 0.676 |
+
+Macro-F1: 0.443. Accuracy: 0.504.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,564 | 10,627 | 9,164 |
+| >30 | 10,746 | 12,098 | 9,145 |
+| <30 | 2,853 | 2,932 | 4,460 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` is higher than that of naive Bayes on all 5 folds (average +0.016).
+- **Reason: Confirmed.** Columns whose evidence is repeated by others get low weights, and one shared weight does not help.
+
+### Explanation
+- Reason: naive Bayes is too extreme everywhere (the rival explanation).
+  Test: one weight shared by all columns.
+  Result: it settles at 0.44 and repairs the calibration (slope 0.99) but not the ranking: ROC-AUC of `<30` rises by 0.0016 against 0.0154 with a weight per column. Rejected; the balance between columns is what matters.
+- Reason: weights fall as repetition rises.
+  Test: rank correlation between a column's weight and the share of its evidence repeated by others.
+  Result: -0.78 to -0.84 on the 5 folds. Confirmed.
+- Reason: discharge disposition stands alone, diagnoses repeat each other.
+  Test: their weights.
+  Result: discharge 0.82, `number_inpatient` 0.79, diagnoses 0.43, 0.34 and 0.27, `number_diagnoses` 0.12, `time_in_hospital` -0.03, `change` -0.25. Confirmed on all folds.
+- Learning the weights on rows that the counts already contain gives the diagnoses more weight (0.56, 0.47, 0.42) and a slightly worse ranking (0.674 against 0.676): their counts partly remember the labels.
+- Separate weights per class add nothing (0.676).
+- With one weight for each of the 47 columns it ranks `<30` as well as the tuned logistic regression with one weight per category (0.676 against 0.675). For `<30`, almost everything naive Bayes loses is the balance between columns. For NO and `>30` it stays about 0.004 behind.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Add pairs of columns as evidence of their own (script written, not yet run).
+
+## ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share.py
+**Lectures:** 1, 2 (ridge), 3, 5, 6 (kernels)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class
+**Direction:** Kernel methods
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. It is the linear reference for the kernels: same rows, columns, loss and final class choice. 20,000 rows are used because the kernel matrix grows with the square of the rows.
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of the first model on every fold, although only 20,000 rows are used.
+- Why we expect it: (a) dividing by the class shares repairs the neglect of `<30`, which is worth far more than (b) the ranking lost with fewer rows, and (c) squared error ranks patients about as well as cross-entropy on the same rows (ROC-AUC of `<30` within 0.01).
+- What result would prove it wrong: lower on any fold. (a) is wrong if the same ridge model with the largest raw score also beats the first model, (b) if ROC-AUC of `<30` drops by more than 0.03, (c) if logistic regression on the same rows differs by more than 0.01.
+
+### Setup
+- Input features: all 47 columns. The 8 numeric columns are scaled to mean 0 and standard deviation 1; all others are one-hot encoded. `?` is its own category. Categories under 50 training rows are merged into one, which unseen categories also use. This gives about 380 columns, against 706 with all rows.
+- Model: ridge regression on three 0/1 targets.
+- Training choices: each score is divided by the class share and the largest wins.
+- Rows used: 20,000 random training rows
+
+### Model selection
+- What was being chosen: the penalty.
+- Values tried: 0.1 to 10,000 in steps of 10.
+- How the winner was picked: highest average urgency score on 5 inner splits.
+- Winner in each of the 5 folds: 100 in all.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.458 | 0.465 | 0.463 | 0.453 | 0.453 | 0.456 |
+| Urgency score, training | 0.489 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.061 | +0.068 | +0.067 | +0.056 | +0.056 | +0.060 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.694 | 0.538 | 0.606 | - | 0.692 |
+| >30 | 0.443 | 0.358 | 0.396 | - | 0.649 |
+| <30 | 0.185 | 0.496 | 0.270 | 0.371 | 0.663 |
+
+Macro-F1: 0.424. Accuracy: 0.471.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 26,551 | 11,720 | 11,084 |
+| >30 | 9,265 | 11,466 | 11,258 |
+| <30 | 2,463 | 2,700 | 5,082 |
+
+### Status
+- **Prediction: Supported.** The urgency score is higher than that of the first model on all 5 folds (average +0.061).
+- **Reason: Partly confirmed.** Parts (a) and (b) passed; part (c) did not, because logistic regression differs by more than 0.01 on 3 folds.
+
+### Explanation
+- Reason (a): the final class choice.
+  Test: the same scores without dividing by the class shares.
+  Result: urgency 0.368, below the first model (0.396); recall of `<30` 0.003. Confirmed.
+- Reason (b): few rows cost little ranking.
+  Test: ROC-AUC of `<30` against the first model.
+  Result: 0.663 against 0.669. Confirmed.
+- Reason (c): squared error ranks like cross-entropy.
+  Test: logistic regression on the same rows.
+  Result: it is lower by 0.0068, 0.0102, 0.0079, 0.0112 and 0.0108 for `<30`. Not confirmed as stated. The logistic regression had its default penalty while ridge was tuned, so this does not show that squared error is better.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- none recorded
+
+## kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share.py
+**Lectures:** 2, 5, 6 (kernel ridge regression)
+**Compared with:** ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+**Direction:** Kernel methods
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. The question of the direction in its simplest form. The explanation was extended after a first run, where the kernel gained on NO and `>30` but not on `<30`.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of ridge regression on the same 20,000 rows on every fold.
+- Why we expect it: ridge adds up one effect per column. If readmission depends on combinations of columns or curved effects, patients similar in all columns share an outcome that no sum can express, and the RBF kernel can use it.
+- What result would prove it wrong: lower on every fold. The reason is wrong if the part of the kernel's scores that a linear function cannot reproduce does not rank `<30` better than chance, or if adding the kernel's scores to those of ridge does not raise the ridge ROC-AUC.
+
+### Setup
+- Input features: exactly those of the compared ridge regression.
+- Model: ridge regression with an RBF kernel on three 0/1 targets.
+- Training choices: the width is a multiple of the median squared distance between two training rows. Same rows and final class choice as ridge.
+- Rows used: the same 20,000 random training rows
+
+### Model selection
+- What was being chosen: width and penalty.
+- Values tried: widths 0.125, 0.5, 2, 8 and penalties 0.1, 1, 10, 100, extended when the winner was at an edge (width 32 on 2 folds).
+- How the winner was picked: highest average urgency score on 5 inner splits.
+- Winner in each of the 5 folds (width, penalty): (0.5, 10), (8, 1), (2, 1), (8, 0.1), (2, 1). They lie along a ridge of nearly equal inner scores.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.465 | 0.476 | 0.468 | 0.460 | 0.457 | 0.465 |
+| Urgency score, training | 0.532 | - | - | - | - | - |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.007 | +0.011 | +0.005 | +0.006 | +0.005 | +0.009 |
+| ROC-AUC <30, validation | 0.664 | 0.674 | 0.670 | 0.650 | 0.660 | 0.664 |
+| ROC-AUC <30, training | 0.756 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.001 | -0.003 | +0.004 | +0.001 | -0.002 | +0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.699 | 0.552 | 0.617 | - | 0.700 |
+| >30 | 0.463 | 0.377 | 0.415 | - | 0.660 |
+| <30 | 0.185 | 0.478 | 0.267 | 0.363 | 0.664 |
+
+Macro-F1: 0.433. Accuracy: 0.483.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 27,261 | 11,143 | 10,951 |
+| >30 | 9,276 | 12,055 | 10,658 |
+| <30 | 2,489 | 2,855 | 4,901 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` is higher on 3 folds and lower on 2 (average +0.001).
+- **Reason: Confirmed.** Similarity holds information beyond a sum, but little of it is about `<30`; most concerns `>30` and NO.
+
+### Explanation
+- Reason: the kernel knows something a sum cannot express.
+  Test: remove from its scores what a linear function of the same columns reproduces (learned on unused training patients), and rank with the rest.
+  Result: 10% of the variation of the `<30` score is not linear and ranks `<30` at 0.531 (0.517 to 0.562); for NO and `>30` it is 13% and 17%, ranking at 0.593 and 0.583. Confirmed, but weak for `<30`.
+- Test: average the scores of ridge and kernel.
+  Result: ROC-AUC of `<30` rises over ridge by 0.0024, 0.0028, 0.0024, 0.0005 and 0.0043. Confirmed.
+- **Only curved effects of single columns:** rejected. Ridge that also gets every number as categories reaches 0.655 for `>30`, between ridge (0.649) and the kernel (0.660), and is worse than ridge for `<30` (0.659 against 0.663). Its penalty was not tuned.
+- Where it helps `<30`: where a similar patient exists. The gain is +0.0046 in the third of patients closest to a training patient, and -0.0002 and -0.0008 in the others, but the folds disagree. Even the nearest patient is far: the median distance is 0.32 of that between two random patients. This is the curse of dimensionality named in `NOTES.md`.
+- Overfitting is larger than for ridge: training ROC-AUC of `<30` 0.756 against 0.709.
+- The urgency score is higher than ridge on all 5 folds (+0.007), through `>30` and NO.
+- The 32-bit solution agrees with a 64-bit one within 0.00002.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Let columns that matter count more in the distance.
+- Test whether products of two columns are enough.
+
+## kernel_ridge_regression_polynomial_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/kernel_ridge_regression_polynomial_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share.py
+**Lectures:** 2, 5, 6
+**Compared with:** ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share; kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+**Direction:** Kernel methods
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. The hypothesis asks what the RBF kernel had found: mostly combinations of two columns, or more?
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of ridge regression on the same 20,000 rows on every fold.
+- Why we expect it: if the gain of the RBF kernel comes mostly from combinations of two columns, a polynomial kernel of degree 2, which contains exactly the squares and products of pairs, must find it too.
+- What result would prove it wrong: lower on every fold. The reason is wrong if degree 2 gains less than half of what the RBF kernel gains over ridge in ROC-AUC of `>30`, or if degree 3 is better than degree 2 on every fold.
+
+### Setup
+- Input features: exactly those of the compared experiments.
+- Model: ridge regression with the kernel (1 + x.x' / scale)^degree on three 0/1 targets.
+- Training choices: the scale is a multiple of the average squared length of a row. Same rows and final class choice as the compared experiments.
+- Rows used: the same 20,000 random training rows
+
+### Model selection
+- What was being chosen: degree, scale and penalty.
+- Values tried: degrees 1, 2, 3; scales 0.25, 1, 4 and penalties 0.1 to 1,000, extended when the winner was at an edge.
+- How the winner was picked: highest average urgency score on 5 inner splits.
+- Winner in each of the 5 folds: not saved, because `explain` did not finish.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.466 | 0.476 | 0.467 | 0.462 | 0.457 | 0.468 |
+| Urgency score, training | 0.522 | - | - | - | - | - |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.008 | +0.012 | +0.005 | +0.009 | +0.005 | +0.012 |
+| Urgency score minus `kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.001 | +0.001 | -0.000 | +0.002 | +0.000 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.698 | 0.559 | 0.620 | - | 0.700 |
+| >30 | 0.463 | 0.371 | 0.412 | - | 0.660 |
+| <30 | 0.187 | 0.482 | 0.269 | 0.366 | 0.666 |
+
+Macro-F1: 0.434. Accuracy: 0.485.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 27,576 | 10,965 | 10,814 |
+| >30 | 9,442 | 11,866 | 10,681 |
+| <30 | 2,512 | 2,793 | 4,940 |
+
+**The explanation is missing: `explain` failed.**
+
+### Status
+- **Prediction: Supported.** The urgency score is higher than that of ridge on all 5 folds (average +0.008).
+- **Reason: not tested yet.** `explain` did not finish; the experiment has to be run again.
+
+### Explanation
+- Reason: products of pairs are what the kernels find.
+  Test: degrees 1, 2 and 3 separately, and the written-out degree 2 model.
+  Result: missing. This entry is unfinished until the run is repeated.
+- What is known: the polynomial and the RBF kernel tie (+0.001, folds disagree).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- none recorded
+
+## ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share.py
+**Lectures:** 2, 5, 6
+**Compared with:** kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share; ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+**Direction:** Kernel methods
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. The hypothesis builds on the RBF kernel, for which every column counts equally. The idea joins two taught methods to repair a diagnosed weakness.
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of the RBF kernel on unweighted columns on every fold.
+- Why we expect it: an RBF kernel gives every column the same say in who is similar. Most one-hot columns say little about readmission, so the most similar patients are alike in things that do not matter. Multiplying each column by the size of its ridge weight makes patients similar when they agree on what matters.
+- What result would prove it wrong: lower on every fold. The reason is wrong if the 20 most similar training patients of a real `<30` patient do not contain a larger share of `<30` than with unweighted columns, or if the same weights handed to the wrong columns work as well.
+
+### Setup
+- Input features: those of the compared kernel, each column multiplied by the size of its ridge weights over the three classes (penalty 100).
+- Model: ridge regression gives the column weights; kernel ridge regression with an RBF kernel on the weighted columns predicts.
+- Training choices: the column weights are learned on the training rows only, and again in every inner split.
+- Rows used: the same 20,000 random training rows
+
+### Model selection
+- What was being chosen: width and penalty.
+- Values tried: as for the RBF kernel, with smaller widths allowed.
+- How the winner was picked: highest average urgency score on 5 inner splits.
+- Winner in each of the 5 folds (width, penalty): (2, 10), (2, 1), (0.125, 10), (0.5, 10), (0.125, 10).
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.467 | 0.479 | 0.465 | 0.462 | 0.466 | 0.464 |
+| Urgency score, training | 0.577 | - | - | - | - | - |
+| Urgency score minus `kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.002 | +0.004 | -0.003 | +0.002 | +0.008 | -0.001 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.009 | +0.014 | +0.002 | +0.009 | +0.013 | +0.008 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.696 | 0.562 | 0.622 | - | 0.698 |
+| >30 | 0.459 | 0.391 | 0.422 | - | 0.659 |
+| <30 | 0.192 | 0.458 | 0.270 | 0.358 | 0.669 |
+
+Macro-F1: 0.438. Accuracy: 0.491.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 27,728 | 11,695 | 9,932 |
+| >30 | 9,597 | 12,513 | 9,879 |
+| <30 | 2,502 | 3,055 | 4,688 |
+
+### Status
+- **Prediction: Inconclusive.** The urgency score is higher on 3 folds and lower on 2 (average +0.002).
+- **Reason: Confirmed.** Neighbours do become more alike in outcome, and shuffled weights do not help, but the gain in urgency is not reliable.
+
+### Explanation
+- Reason: weighted neighbours are more relevant.
+  Test: share of `<30` among the 20 most similar training patients.
+  Result: near a real `<30` patient 15.5% against 13.5% unweighted, higher on all folds (base share 11.2%). Near NO patients it stays at 9.2% against 9.3%. Confirmed.
+- Reason: the weights must belong to the right columns.
+  Test: the same weights shuffled between columns, with full model selection.
+  Result: urgency 0.458 against 0.467, no better than ridge (0.458). Confirmed.
+- Why this is not enough: `number_inpatient` (27%) and discharge disposition (23%) now make up half of the distance, against 5% for each of the numeric columns before, so the other columns are almost ignored. ROC-AUC of `<30` rises (0.669 against 0.664) but that of NO falls (0.698 against 0.700).
+- The square root of the weights, tried here only as a check, gave 0.470, which led to the next experiment.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Use the square root of the weights.
+
+## ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share.py
+**Lectures:** 2, 5, 6
+**Compared with:** kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share; ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share; ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+**Direction:** Kernel methods
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. A check inside `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` had already pointed this way on the same rows, so the script names the check on new samples of rows as the one that counts.
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of the RBF kernel on unweighted columns on every fold.
+- Why we expect it: with full weights earlier inpatient visits and discharge disposition make up half of the distance; with none, irrelevant columns hide the relevant ones. The square root lies in between.
+- What result would prove it wrong: lower on every fold. The reason is wrong if the gain over unweighted columns disappears on two other random samples of 20,000 rows, or if the score does not peak at a middle strength when the power of the weights goes from 0 to 1.
+
+### Setup
+- Input features: those of the compared kernels, each column multiplied by the square root of the size of its ridge weights.
+- Model and training choices: as in the experiment with full weights.
+- Rows used: the same 20,000 random training rows
+
+### Model selection
+- What was being chosen: width and penalty.
+- Values tried: as in the experiment with full weights.
+- How the winner was picked: highest average urgency score on 5 inner splits.
+- Winner in each of the 5 folds (width, penalty): (0.5, 10), (2, 10), (0.125, 10), (0.5, 10), (0.5, 10).
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.470 | 0.482 | 0.468 | 0.464 | 0.467 | 0.469 |
+| Urgency score, training | 0.570 | - | - | - | - | - |
+| Urgency score minus `kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.005 | +0.006 | +0.000 | +0.004 | +0.010 | +0.004 |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.003 | +0.003 | +0.003 | +0.002 | +0.001 | +0.005 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.012 | +0.017 | +0.005 | +0.010 | +0.014 | +0.013 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.698 | 0.566 | 0.625 | - | 0.701 |
+| >30 | 0.465 | 0.384 | 0.421 | - | 0.662 |
+| <30 | 0.192 | 0.470 | 0.272 | 0.364 | 0.671 |
+
+Macro-F1: 0.439. Accuracy: 0.492.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 27,921 | 11,234 | 10,200 |
+| >30 | 9,575 | 12,296 | 10,118 |
+| <30 | 2,511 | 2,916 | 4,818 |
+
+### Status
+- **Prediction: Supported.** The urgency score is higher than without weights on all 5 folds (average +0.005), on fold 2 by only 0.0002.
+- **Reason: Confirmed.** The gain returns on two new samples, though not on every fold of one, and a middle strength is best.
+
+### Explanation
+- Reason: the gain is not an accident of these rows.
+  Test: choose and train everything again on two other samples of 20,000 rows.
+  Result: +0.0030 (one fold negative, -0.0013) and +0.0046 (all folds positive). Confirmed on average.
+- Reason: a compromise is best.
+  Test: powers 0, 0.25, 0.5, 0.75 and 1.
+  Result: urgency 0.4650, 0.4694, 0.4699, 0.4685, 0.4672. The peak is in the middle, but between 0.25 and 0.75 the differences are tiny. Confirmed.
+- What improves is `<30`: ROC-AUC 0.671 against 0.664 unweighted and 0.663 for ridge. For NO and `>30` it stays as for the unweighted kernel (0.701 and 0.662).
+- Overfitting is strong: training ROC-AUC of `<30` 0.792.
+- The method was picked after seeing a check on the same folds, so the gain here is slightly optimistic; the new samples use other training rows but the same validation patients.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Use all rows.
+
+## ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share.py
+**Lectures:** 1, 2, 3, 5, 6
+**Compared with:** ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+**Direction:** Kernel methods
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. It is the linear reference for the kernel on all rows.
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of the same ridge regression on 20,000 rows on every fold.
+- Why we expect it: with 382 columns, 20,000 rows leave the weights of rare categories noisy, and more rows reduce that noise.
+- What result would prove it wrong: lower on any fold. The reason is wrong if the gap between training and validation ROC-AUC of `<30` does not shrink, or if ROC-AUC of `<30` is not higher.
+
+### Setup
+- Input features: all 47 columns. The 8 numeric columns are scaled to mean 0 and standard deviation 1; all others are one-hot encoded. `?` is its own category. Categories under 50 training rows are merged into one, which unseen categories also use. The rule is the same as with 20,000 rows, but it now keeps about 706 columns instead of 380.
+- Model and training choices: as in the compared experiment.
+- Rows used: all
+
+### Model selection
+- What was being chosen: the penalty.
+- Values tried: 0.1 to 10,000 in steps of 10.
+- How the winner was picked: highest average urgency score on 5 inner splits.
+- Winner in each of the 5 folds: 100 in all.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.468 | 0.471 | 0.472 | 0.464 | 0.467 | 0.465 |
+| Urgency score, training | 0.483 | - | - | - | - | - |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.010 | +0.006 | +0.010 | +0.011 | +0.014 | +0.009 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.703 | 0.543 | 0.612 | - | 0.699 |
+| >30 | 0.452 | 0.380 | 0.413 | - | 0.657 |
+| <30 | 0.192 | 0.499 | 0.277 | 0.378 | 0.675 |
+
+Macro-F1: 0.434. Accuracy: 0.481.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 26,777 | 11,958 | 10,620 |
+| >30 | 8,953 | 12,145 | 10,891 |
+| <30 | 2,381 | 2,753 | 5,111 |
+
+### Status
+- **Prediction: Supported.** The urgency score is higher than with 20,000 rows on all 5 folds (average +0.010).
+- **Reason: Confirmed.** The gap between training and validation halves, and the ranking of `<30` improves on all folds.
+
+### Explanation
+- Reason: less noise in the weights.
+  Test: ROC-AUC of `<30`, training minus validation.
+  Result: 0.013, 0.012, 0.042, 0.029, 0.021 with all rows against 0.028, 0.037, 0.060, 0.053, 0.054. Smaller on all folds. Validation rises by 0.007 to 0.019. Confirmed.
+- Not separated: more rows also let more categories reach 50 rows, so part of the gain may come from extra columns.
+- Dividing by class shares is a simpler final choice than searched cut-offs and costs about 0.005 here: 0.468 against 0.473 for `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- none recorded
+
+## ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share.py
+**Lectures:** 1, 2, 5, 6
+**Compared with:** ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share; ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+**Direction:** Kernel methods
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. The weighted kernel had won on 20,000 rows, and the script asks whether its advantage survives when both models get all rows.
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of ridge regression on all rows on every fold.
+- Why we expect it: (a) the kernel's advantage came from combinations of columns that a sum cannot express, and these do not go away with more rows; (b) combinations are rarer than single values, so the kernel should gain at least as much from extra rows as ridge.
+- What result would prove it wrong: lower on every fold. (a) is wrong if ridge with a separate weight for each value of the number columns ranks `>30` as well as the kernel. (b) is wrong if ROC-AUC of `>30` rises less for the kernel than for ridge between 20,000 rows and all.
+
+### Setup
+- Input features: as with 20,000 rows, each column multiplied by the square root of the size of its ridge weights.
+- Model: as with 20,000 rows. The kernel matrix is too large to store, so the equations are solved step by step with conjugate gradients on the graphics card.
+- Training choices: final class as in the compared experiments.
+- Rows used: all
+
+### Model selection
+- What was being chosen: width and penalty.
+- Values tried: widths 0.125, 0.5, 2 and penalties 1, 3, 10, 30, 100, extended when the winner was at an edge.
+- How the winner was picked: highest urgency score on **one** inner split instead of five, because each solution takes minutes. The choice is therefore noisier.
+- Winner in each of the 5 folds (width, penalty): (2, 3), (0.5, 30), (0.125, 10), (0.125, 30), (0.5, 10).
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.481 | 0.489 | 0.483 | 0.473 | 0.479 | 0.482 |
+| Urgency score, training | 0.560 | - | - | - | - | - |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share` | +0.013 | +0.018 | +0.011 | +0.009 | +0.012 | +0.017 |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.011 | +0.007 | +0.016 | +0.009 | +0.012 | +0.013 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.707 | 0.571 | 0.631 | - | 0.710 |
+| >30 | 0.473 | 0.413 | 0.441 | - | 0.673 |
+| <30 | 0.202 | 0.470 | 0.283 | 0.371 | 0.684 |
+
+Macro-F1: 0.452. Accuracy: 0.504.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 28,163 | 11,653 | 9,539 |
+| >30 | 9,307 | 13,196 | 9,486 |
+| <30 | 2,382 | 3,047 | 4,816 |
+
+### Status
+- **Prediction: Supported.** The urgency score is higher than that of ridge on all 5 folds (average +0.013).
+- **Reason: Partly confirmed.** Curves of single columns do not explain the advantage; that the kernel gains more from extra rows holds on average only.
+
+### Explanation
+- Reason (a): combinations, not curves.
+  Test: ridge with one column per number value, on all rows.
+  Result: ROC-AUC of `>30` 0.664 against 0.673 for the kernel, lower on all folds (0.0039 to 0.0122). For `<30` it is 0.674 against 0.684. Confirmed.
+- Reason (b): the kernel gains more from extra rows.
+  Test: rise of ROC-AUC of `>30` from 20,000 rows to all.
+  Result: +0.0112 against +0.0081 for ridge, but the kernel gains less on folds 1 and 4. Not confirmed on every fold.
+- More rows bring the nearest training patient only a little closer: 0.24 instead of 0.27 of the typical distance.
+- Compared with the best model so far, `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` (urgency 0.483), `common.compare` gives -0.0018 (folds -0.0036, -0.0035, -0.0016, +0.0018, -0.0023): no clear difference. ROC-AUC of `<30` is 0.0037 higher (on fold 3 by only 0.00003); those of NO and `>30` tie. The kernel finds more `<30` patients (recall 0.470 against 0.392) at lower precision (0.202 against 0.217). The final class choices differ, so only the ROC-AUC comparison is about the models themselves.
+- Overfitting depends on the chosen width: training ROC-AUC of `<30` is 0.72 on folds 1 and 2 and 0.90 on fold 3.
+- The solver agrees with the exact formula on 10,000 rows: largest difference 0.0005, against a spread of scores of 0.07 to 0.17.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Do the kernel and the products of columns find the same thing? (script written, not yet run)
+- Give the kernel the same chosen cut-offs as the best model.
+
+## multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class
+
+**Script:** experiments/multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class.py
+**Lectures:** 2, 3, 5, 9 (neural networks)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class
+**Direction:** Neural networks
+**Researcher was in:** not recorded: the session was stopped before the researcher reported.
+**Motivated by:** not recorded: the session was stopped before the researcher reported. First test of the direction, on exactly the inputs of the first model.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the logistic regression on the same inputs on every fold.
+- Why we expect it: the hidden layer learns combinations of columns and curved effects that a linear model cannot represent; combinations matter more than curves.
+- What result would prove it wrong: not higher on every fold. The reason is wrong if a network without hidden layer trained in the same way gains as much, or if the gain disappears once both networks also get the numbers as bins.
+
+### Setup
+- Input features: all 47 columns. The 8 numeric columns are scaled to mean 0 and standard deviation 1; all others are one-hot encoded. `?` is its own category. Categories under 50 training rows are merged into one, which unseen categories also use.
+- Model: multilayer perceptron with ReLU units and softmax output.
+- Training choices: stochastic gradient descent in batches of 128, learning rate falling by a factor e every 10 epochs, L2 penalty on the weights, early stopping on inner splits. **The final class is the most probable one,** so the urgency score cannot be compared with models that use cut-offs.
+- Rows used: all
+- Time: 70 minutes, of which much went into the 12 extra networks per fold in `explain`.
+
+### Model selection
+- What was being chosen: hidden layers, learning rate, penalty, number of epochs.
+- Values tried: hidden 16, 64, 256 and 64 then 32 units; learning rate 0.03, 0.1; penalty 0.0001, 0.001, 0.003; the last two extended when the winner was at an edge.
+- How the winner was picked: lowest cross-entropy on 2 inner splits.
+- Winner in each of the 5 folds (units, rate, penalty, epochs): (256, 0.1, 0.00003, 17), (256, 0.3, 0.001, 10), (256, 0.1, 0.001, 22), (256, 0.1, 0.001, 17), (64, 0.1, 0.0001, 26). 256 units was the largest size tried and was not extended.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.397 | 0.399 | 0.366 | 0.405 | 0.409 | 0.404 |
+| Urgency score, training | 0.413 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.000 | +0.002 | -0.030 | +0.008 | +0.013 | +0.008 |
+| ROC-AUC <30, validation | 0.681 | 0.690 | 0.691 | 0.665 | 0.678 | 0.682 |
+| ROC-AUC <30, training | 0.706 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.012 | +0.011 | +0.013 | +0.010 | +0.014 | +0.011 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.627 | 0.827 | 0.712 | - | 0.713 |
+| >30 | 0.514 | 0.410 | 0.448 | - | 0.674 |
+| <30 | 0.428 | 0.024 | 0.046 | 0.030 | 0.681 |
+
+Macro-F1: 0.402. Accuracy: 0.592.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 40,829 | 8,412 | 114 |
+| >30 | 18,660 | 13,114 | 215 |
+| <30 | 5,796 | 4,202 | 247 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` is higher than that of the first model on all 5 folds (average +0.012).
+- **Reason: Confirmed.** The hidden layer keeps most of its gain when curves are given to both networks, so combinations of columns matter.
+
+### Explanation
+- Reason: the hidden layer, not the way of training.
+  Test: the same network without hidden layer, tuned in the same way; averages of 3 random starts.
+  Result: ROC-AUC of `<30` 0.681 with and 0.675 without hidden layer, higher on all folds (+0.0056 to +0.0078). The remaining +0.005 over the first model comes from better regularisation, since that model had an untuned penalty. For NO and `>30` the hidden layer gives +0.013 and +0.012. Confirmed.
+- Reason: combinations, not curves.
+  Test: both networks also get every number in bins.
+  Result: the hidden layer still gives +0.0059 for `<30` (0.0029 to 0.0093), +0.010 for NO and +0.008 for `>30`, positive on all folds. Confirmed; curves explain a small part.
+- Against the logistic regression with a tuned penalty the gain for `<30` is +0.0045 (0.0029 to 0.0055, all folds).
+- `<30` against `>30` improves little: 0.624 against 0.619 without hidden layer, and not on every fold.
+- Why the urgency score does not rise (0.397 against 0.396): with the most probable class, recall of `<30` is 0.024. Dividing the same probabilities by the class shares gives 0.472.
+- Fold 2 loses 0.030 urgency because it predicts `>30` too rarely (recall 0.25, against 0.39 to 0.53 on the other folds). It is the fold with learning rate 0.3; whether that is the cause was not tested. Different random starts change ROC-AUC by about 0.001 but the urgency score by about 0.004, so the networks agree on ranking more than on the level of the probabilities.
+- Overfitting is moderate: training ROC-AUC of `<30` 0.706.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the network a sensible final class choice.
+- Average several random starts, which should steady the level of the probabilities.
+
+## categorical_naive_bayes_then_logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty_towards_naive_bayes_weights__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty_towards_naive_bayes_weights__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares.py
+**Lectures:** 2 (penalties), 3 (logistic regression), 4 (naive Bayes), 5 (validation)
+**Compared with:** logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares; categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+**Direction:** Naive Bayes
+**Researcher was in:** FOCUS
+**Motivated by:** the plain naive Bayes experiment, where naive Bayes ranked `<30` better than logistic regression on few rows. The script was written by the previous researcher; why it was preferred to an alternative is not recorded.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the same logistic regression with a penalty towards zero, on every fold.
+- Why we expect it: naive Bayes ranked `<30` better than logistic regression below about 22,000 rows, because counting one column at a time needs little data. With all rows this still holds for the many categories with few `<30` patients. A penalty towards zero forgets what the counts say about them; a penalty towards the naive Bayes weights keeps it.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if the gain is not larger with 10% of the patients than with all, or if pulling towards naive Bayes weights shuffled within each column gives the same gain.
+
+### Setup
+- Input features: all 47 columns as categories, exactly as in the compared logistic regression (numeric bins of at least 2% of the rows, `?` as its own category, categories under 50 rows merged).
+- Model: multinomial logistic regression, one weight per category and class. The L2 penalty measures the distance to a share of the naive Bayes weights (smoothing 1) instead of to zero.
+- Training choices: the biases are not penalised. Final class: largest probability after dividing by the class shares.
+- Rows used: all
+- Time: 33 minutes on the PC, slightly over the limit.
+
+### Model selection
+- What was being chosen: the penalty, and the share of the naive Bayes weights it pulls towards.
+- Values tried: penalty 0.0003, 0.001, 0.003, 0.01, 0.03; share 0.25, 0.5, 0.75, 1. The compared model tried 10 penalties and chose 0.001 on every fold. The five weakest, which scored worse there, were left out here to save time.
+- How the winner was picked: highest average urgency score on 3 inner splits.
+- Winner in each of the 5 folds: penalty 0.003, 0.001, 0.003, 0.003, 0.003; share 0.25, 0.25, 0.25, 0.5, 0.25. The share is at its lower edge on 4 folds. The next value below is 0, which is the compared model, so the range was not widened.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.473 | 0.485 | 0.477 | 0.466 | 0.469 | 0.470 |
+| Urgency score, training | 0.491 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | -0.001 | +0.000 | -0.000 | -0.002 | -0.002 | -0.001 |
+| Urgency score minus `categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.012 | +0.018 | +0.014 | +0.014 | +0.007 | +0.009 |
+| ROC-AUC <30, validation | 0.676 | 0.689 | 0.685 | 0.659 | 0.672 | 0.676 |
+| ROC-AUC <30, training | 0.698 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.001 | +0.001 | +0.001 | +0.001 | +0.002 | +0.000 |
+| ROC-AUC <30 minus `categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.016 | +0.016 | +0.017 | +0.019 | +0.010 | +0.019 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.692 | 0.596 | 0.641 | - | 0.704 |
+| >30 | 0.473 | 0.405 | 0.437 | - | 0.667 |
+| <30 | 0.198 | 0.420 | 0.269 | 0.343 | 0.676 |
+
+Macro-F1: 0.449. Accuracy: 0.510.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,417 | 11,299 | 8,639 |
+| >30 | 10,244 | 12,960 | 8,785 |
+| <30 | 2,827 | 3,118 | 4,300 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` is higher on all 5 folds, but by only 0.0009 on average and practically zero on fold 5.
+- **Reason: Confirmed.** The gain is larger with 10% of patients, disappears with shuffled weights, and comes from categories with few `<30` patients.
+
+### Explanation
+Gain in ROC-AUC of `<30`: +0.00098, +0.00064, +0.00091, +0.00170, +0.00004. The urgency score does not gain: +0.0002, -0.0005, -0.0024, -0.0015, -0.0007 (average -0.0010).
+
+The checks below compare centres of the penalty. Each centre gets the penalty that is best on the validation fold (6 values up to 0.1), so none is held back by its penalty. These numbers only serve to compare the centres with each other. "Gain" is against a penalty towards zero.
+
+- Reason: counts help most where data is scarce.
+  Test: the gain with 10% of the patients (about 7,300 rows) against the gain with all.
+  Result: 10%: +0.0039, +0.0040, +0.0019, +0.0026, +0.0048 (average +0.0034). 30%: average +0.0008. All: +0.0010, +0.0006, +0.0011, +0.0024, +0.0005 (average +0.0011). The gain is larger with 10% than with all on every fold. Confirmed.
+- Reason: it is what naive Bayes says about each category that helps, not merely another centre.
+  Test: naive Bayes weights shuffled within each column.
+  Result: worse than zero on all folds with all rows (average -0.0019) and with 10% (average -0.0083). Confirmed.
+- Reason: the help comes from categories with few `<30` patients (check added before the run).
+  Test: use the naive Bayes centre only for categories with fewer than 100 `<30` training patients (about 560 of 820), or only for the others.
+  Result: scarce only: +0.0002, +0.0008, +0.0014, +0.0011, +0.0006 (average +0.0008 of the +0.0011). Others only: average -0.0002, negative on 4 of 5 folds. Confirmed.
+- Surprise: with 3% of the patients (about 2,200 rows) the naive Bayes centre is worse on all folds (average -0.0090). The best penalty was the strongest one tried, 0.1, for both centres, and the share was the one chosen for all rows, so this size is not a fair comparison. "The less data, the more it helps" is only shown from 10% upwards.
+- **Correction to the premise:** naive Bayes alone does not beat a logistic regression with a well-chosen penalty on few rows. ROC-AUC of `<30`, naive Bayes against logistic regression:
+
+| Share of patients | Naive Bayes | Logistic regression | Folds where naive Bayes is higher |
+|---|---|---|---|
+| 3% | 0.600 | 0.615 | 0 |
+| 10% | 0.640 | 0.644 | 1 (fold 4, by 0.0006) |
+| 30% | 0.651 | 0.663 | 0 |
+| all | 0.661 | 0.675 | 0 |
+
+  The earlier advantage of naive Bayes came mostly from the untuned penalty of the logistic regression. Caveat: here the logistic regression got the best of 6 penalties on the validation fold, while naive Bayes had fixed smoothing, which favours logistic regression a little.
+- Why the gain is so small: with 73,000 rows, the categories where counts know more than the joint fit are rare, so they change the ranking of few patients.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- none worth a test: the effect is too small to change decisions.
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares.py
+**Lectures:** 2, 3, 4, 5
+**Compared with:** categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_with_one_weight_per_column__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares; logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares
+**Direction:** Naive Bayes
+**Researcher was in:** FOCUS
+**Motivated by:** one weight per column repaired the counting of repeated evidence, but cannot use what two columns say only together. The script was written by the previous researcher; why it was preferred to an alternative is not recorded.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the same model without the pairs, on every fold.
+- Why we expect it: one weight per column only removes the harm of dependence. Where two columns depend on each other differently in the three classes, their combination is evidence in itself, which neither naive Bayes nor any sum of one weight per category can use. Counting the pairs adds exactly this missing part.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if the pairs stand out no more often on the real classes than on classes drawn from the model without pairs, in which no pair matters by construction.
+
+### Setup
+- Input features: all 47 columns as categories (numeric bins of at least 2% of the rows, `?` as its own category, categories under 50 rows merged).
+- Model: the evidence of a column is log p(value | class). The extra evidence of a pair is log of (rows seen + caution) / (rows expected if the two columns were independent within the class + caution). A logistic regression learns one weight per column and per pair, the same for all classes, and one bias per class.
+- Choosing pairs: all pairs of columns that vary (903 or 946 per fold) are ranked by how strongly their evidence agrees with what the model without pairs got wrong (a z-value). The strongest are added.
+- Training choices: the evidence of a training patient always comes from counts without that patient's inner split. Column weights are pulled weakly towards 1 (1e-5), pair weights towards 0. Column smoothing is fixed at 1. Both fixed values were the most frequent choices in the model without pairs. Solved with Newton's method. Final class: largest probability after dividing by the class shares.
+- Rows used: all
+- Time: 13 minutes on the PC.
+
+### Model selection
+- What was being chosen: number of pairs, caution, penalty on the pair weights.
+- Values tried: 10, 30, 100, 300 pairs; caution 10, 50; penalty 0.0001, 0.001, 0.01.
+- How the winner was picked: highest average urgency score on 3 inner splits.
+- Winner in each of the 5 folds: pairs 100, 300, 300, 300, 300; caution 10, 10, 10, 10, 50; penalty 0.001 in all. 300 is the edge, but the inner scores have flattened: 0.4748, 0.4770, 0.4790, 0.4792 for 10, 30, 100, 300 pairs (average over folds, caution 10, penalty 0.001). The range was not widened.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.481 | 0.491 | 0.484 | 0.474 | 0.478 | 0.477 |
+| Urgency score, training | 0.554 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_with_one_weight_per_column__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.011 | +0.010 | +0.012 | +0.011 | +0.011 | +0.011 |
+| Urgency score minus `logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.006 | +0.006 | +0.007 | +0.005 | +0.007 | +0.007 |
+| ROC-AUC <30, validation | 0.687 | 0.698 | 0.693 | 0.677 | 0.686 | 0.684 |
+| ROC-AUC <30, training | 0.759 | - | - | - | - | - |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_with_one_weight_per_column__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.011 | +0.009 | +0.009 | +0.017 | +0.013 | +0.010 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.012 | +0.011 | +0.009 | +0.018 | +0.015 | +0.008 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.707 | 0.577 | 0.635 | - | 0.714 |
+| >30 | 0.475 | 0.410 | 0.440 | - | 0.677 |
+| <30 | 0.200 | 0.463 | 0.280 | 0.367 | 0.687 |
+
+Macro-F1: 0.452. Accuracy: 0.506.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 28,488 | 11,453 | 9,414 |
+| >30 | 9,386 | 13,113 | 9,490 |
+| <30 | 2,437 | 3,067 | 4,741 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` is higher than without pairs on all 5 folds (average +0.011).
+- **Reason: Confirmed.** Far more pairs stand out than chance allows, and the gain comes from what only the combination says.
+
+### Explanation
+Gain in ROC-AUC of `<30` over one weight per column: +0.0094, +0.0087, +0.0167, +0.0128, +0.0096. The compared model tuned its smoothing and column penalty, while they are fixed here. Without pairs, this script's own model gives almost the same gain: +0.0094, +0.0087, +0.0166, +0.0123, +0.0096. So the gain comes from the pairs.
+
+- Reason: pairs hold real evidence.
+  Test: draw classes from the model without pairs, three times per fold, and screen the pairs again.
+  Result: pairs with z above 3: 128, 121, 128, 118, 125 on the real classes, against 10 on average and at most 15 in any draw. Largest z about 15, against 5 to 7.5. Confirmed.
+- Rival reason: pairs only repair repeated evidence better, which one weight per category could also do (check added before the run).
+  Test: split the evidence table of each chosen pair into the closest sum of one value per category, and the rest. Refit with only one of the two.
+  Result, gain in ROC-AUC of `<30`:
+
+| Pairs reduced to | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| The sum only | +0.0020 | +0.0014 | +0.0031 | +0.0032 | +0.0001 | +0.0020 |
+| The rest only | +0.0098 | +0.0092 | +0.0069 | +0.0141 | +0.0105 | +0.0080 |
+
+  The combination itself gives most of the gain. The rival is rejected as the main reason.
+- Which pairs: 15 pairs are among the 20 strongest on all 5 folds, and 8 of them contain the discharge destination. The strongest on every fold is discharge destination with `number_inpatient` (z 14.9 to 16.0). Others are discharge destination with `number_diagnoses`, `diag_1`, `payer_code` and `age`, and `age` with `number_inpatient`. The rest are mostly administrative: `payer_code` with `medical_specialty`, and admission type with admission source or `medical_specialty`.
+- What it helps: every pair of classes. Without pairs to with pairs: `<30` against NO 0.733 to 0.748, `<30` against `>30` 0.623 to 0.631, `>30` against NO 0.696 to 0.712; each is higher on all folds. Telling `<30` from `>30` gains least and stays weak.
+- Against logistic regression on the same categories: urgency +0.0064 (+0.0060, +0.0066, +0.0052, +0.0075, +0.0067) and ROC-AUC of `<30` +0.0121, higher on all folds. Accuracy is lower on all folds (average -0.0064).
+- Do not read training urgency (0.554) as plain overfitting. The training rows are scored with tables that contain their own labels, whereas the weights were learned on tables without them. This was not separated further.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Replace the simple final class choice by chosen cut-offs (done in the next experiment).
+- Check whether the administrative pairs describe how visits were recorded instead of the patient.
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3 (loss matrices), 4, 5 (choosing by our own metric)
+**Compared with:** categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares; linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Naive Bayes
+**Researcher was in:** FOCUS
+**Motivated by:** `common.compare` showed that naive Bayes with pairs ranks every class better than the products model on all folds, yet its urgency score was not better (-0.0023, folds disagree). That model had chosen cut-offs and this one did not. It was more useful than adding one weight per category, because the split of the pair tables had shown that this part gives little.
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of the linear regression with products of common columns on every fold.
+- Why we expect it: naive Bayes with pairs ranks each class better on every fold. It divided by the class shares, a rule not aimed at the urgency score, while the linear regression had chosen cut-offs. With the same kind of final choice the better ranking should show.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if the linear regression does not fall behind when its scores are also divided by the class shares, or if choosing cut-offs does not raise the urgency score of naive Bayes with pairs.
+
+### Setup
+- Input features, model, rows: identical to naive Bayes with pairs, with the same chosen settings and so the same probabilities. Only the final class choice differs.
+- Training choices: each probability is multiplied by a factor per class (NO = 1), and the largest product wins.
+- Rows used: all
+- Time: 11 minutes on the PC.
+- Against the linear regression whole approaches are compared, so the difference cannot be credited to one part.
+
+### Model selection
+- What was being chosen: number of pairs, caution and penalty as in the compared experiment; then the factors of `>30` and `<30`.
+- Values tried: as in the compared experiment. Factors: a 21 x 21 logarithmic grid, then a finer 13 x 13 grid around the winner, as in the logistic regression with chosen cut-offs.
+- How the winner was picked: settings by average inner urgency score with division by class shares, exactly as before. Factors by the urgency score of the pooled predictions on 3 inner splits.
+- Winner in each of the 5 folds: pairs 100, 300, 300, 300, 300; caution 10, 10, 10, 10, 50; penalty 0.001 in all. Factors for `>30`: 1.45, 1.49, 1.49, 1.45, 1.49. Factors for `<30`: 4.26, 4.26, 4.16, 4.16, 4.16. Dividing by class shares equals about 1.54 and 4.82.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.495 | 0.490 | 0.478 | 0.480 | 0.479 |
+| Urgency score, training | 0.557 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares` | +0.004 | +0.004 | +0.007 | +0.004 | +0.002 | +0.001 |
+| Urgency score minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.002 | +0.004 | +0.003 | +0.003 | -0.006 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.697 | 0.618 | 0.655 | - | 0.714 |
+| >30 | 0.482 | 0.447 | 0.463 | - | 0.677 |
+| <30 | 0.218 | 0.386 | 0.278 | 0.334 | 0.687 |
+
+Macro-F1: 0.466. Accuracy: 0.532.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,488 | 11,909 | 6,958 |
+| >30 | 10,439 | 14,286 | 7,264 |
+| <30 | 2,834 | 3,451 | 3,960 |
+
+### Status
+- **Prediction: Inconclusive.** The urgency score is higher than that of the products model on 4 folds and lower on fold 5 (average +0.0012).
+- **Reason: Partly confirmed.** Chosen cut-offs raise the score on all folds, but with equal rules the better ranking does not show on every fold.
+
+### Explanation
+Urgency minus the products model: +0.0022, +0.0036, +0.0034, +0.0028, -0.0059.
+
+- Reason, part 1: dividing by class shares was a poor final choice.
+  Test: the same probabilities with chosen cut-offs.
+  Result: urgency +0.0038, +0.0068, +0.0042, +0.0015, +0.0014 (average +0.0035). Confirmed. The lower factors call fewer patients `<30`: recall of `<30` falls from 0.463 to 0.387 and its F2 from 0.367 to 0.334, while F1 of NO rises from 0.635 to 0.655 and F1 of `>30` from 0.440 to 0.464.
+- Reason, part 2: with the same rule the better ranking shows.
+  Test: divide the saved scores of the products model by the class shares too.
+  Result: naive Bayes with pairs minus products: +0.0039, -0.0015, +0.0039, +0.0055, -0.0029 (average +0.0018). It falls behind on 3 of 5 folds. Not confirmed.
+- **Badly chosen cut-offs:** rejected. Factors that are best on the validation fold itself give 0.4851 against 0.4842 chosen. With such ideal factors the products model reaches 0.4845, so the two models also tie at their ceilings.
+- Why better ranking gives so little: the advantage is thin and spread along the whole ranking. Share of `<30` patients found among the highest scores, pairs against products:
+
+| Highest scores for `<30` | Pairs | Products | Folds where pairs find more |
+|---|---|---|---|
+| 2% | 0.076 | 0.070 | 5 |
+| 10% | 0.252 | 0.245 | 4 |
+| 20% | 0.405 | 0.399 | 4 |
+| 30% | 0.528 | 0.524 | 4 |
+| 90% | 0.973 | 0.966 | 5 |
+
+  Around the cut-off (the model calls about 20% of patients `<30`) the gain is about 0.6 points of recall, and the folds disagree. ROC-AUC adds up the whole ranking, whereas the urgency score sees one point of it.
+- Warning: this has the higher urgency score but finds fewer `<30` patients than division by class shares (3,960 against 4,741 of 10,245). F2 of `<30` falls while the two F1 scores rise. The average rewards this trade; clinically it may not be the better one.
+- The margin for 32 models is 0.013, much larger than these differences, so which of the top models wins may be luck.
+
+### Verified
+Not needed now. If this model becomes a candidate for the final model, it needs a verifier.
+
+### Ideas this raises
+- Compare the top models by who they get right, not by their averages.
+- Report recall of `<30` next to the urgency score when choosing the final model.
