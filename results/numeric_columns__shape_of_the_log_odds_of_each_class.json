@@ -1,0 +1,706 @@
+{
+ "name": "numeric_columns__shape_of_the_log_odds_of_each_class",
+ "kind": "exploration",
+ "script": "explorations/numeric_columns__shape_of_the_log_odds_of_each_class.py",
+ "question": "Logistic regression assumes that the log-odds are a straight line in every numeric column (L3 p32-33). For which\ncolumns is this wrong, for which pair of classes, and does a logarithm or a split into ranges repair it?",
+ "machine": "pc",
+ "seconds": 14.6,
+ "peak_memory_gb": 0.23,
+ "findings": {
+  "log loss of the class shares alone": 0.9455999188018388,
+  "time_in_hospital": {
+   "held-out log loss gained over the class shares": {
+    "straight line": 0.0016982768604946186,
+    "straight line in the logarithm": 0.0023122284990919617,
+    "ranges": 0.002487414690500245
+   },
+   "by range": {
+    "up to 1": {
+     "rows": 12798,
+     "share <30": 0.08293292706746357,
+     "share >30": 0.3130981678971835,
+     "log-odds <30 against NO": -1.9854905413993384,
+     "log-odds <30 against >30": -1.3284846033403972,
+     "log-odds >30 against NO": -0.6570059380589414
+    },
+    "up to 2": {
+     "rows": 15496,
+     "share <30": 0.09843523148894984,
+     "share >30": 0.34447491530892077,
+     "log-odds <30 against NO": -1.7333277596957606,
+     "log-odds <30 against >30": -1.2526224894616327,
+     "log-odds >30 against NO": -0.48070527023412785
+    },
+    "up to 3": {
+     "rows": 16059,
+     "share <30": 0.10725070825939416,
+     "share >30": 0.34310886958687464,
+     "log-odds <30 against NO": -1.6340951249147277,
+     "log-odds <30 against >30": -1.162878639243783,
+     "log-odds >30 against NO": -0.4712164856709448
+    },
+    "up to 4": {
+     "rows": 12494,
+     "share <30": 0.11744227922051939,
+     "share >30": 0.36145012204393584,
+     "log-odds <30 against NO": -1.4900095717055064,
+     "log-odds <30 against >30": -1.1241770848876467,
+     "log-odds >30 against NO": -0.36583248681785974
+    },
+    "up to 5": {
+     "rows": 8967,
+     "share <30": 0.12070022857780008,
+     "share >30": 0.3603166638791325,
+     "log-odds <30 against NO": -1.4585613126798997,
+     "log-odds <30 against >30": -1.0936732448263053,
+     "log-odds >30 against NO": -0.3648880678535945
+    },
+    "up to 6": {
+     "rows": 6722,
+     "share <30": 0.12649661634565332,
+     "share >30": 0.366698891946159,
+     "log-odds <30 against NO": -1.3879097517347712,
+     "log-odds <30 against >30": -1.0643254938282642,
+     "log-odds >30 against NO": -0.32358425790650686
+    },
+    "up to 7": {
+     "rows": 5282,
+     "share <30": 0.13031134664521624,
+     "share >30": 0.36178669442604333,
+     "log-odds <30 against NO": -1.360361873448174,
+     "log-odds <30 against >30": -1.021128234967758,
+     "log-odds >30 against NO": -0.33923363848041604
+    },
+    "up to 8": {
+     "rows": 3926,
+     "share <30": 0.14296626352641628,
+     "share >30": 0.36320814767663906,
+     "log-odds <30 against NO": -1.239573712701524,
+     "log-odds <30 against >30": -0.9323673964750568,
+     "log-odds >30 against NO": -0.3072063162264672
+    },
+    "up to 9": {
+     "rows": 2704,
+     "share <30": 0.13953058584365183,
+     "share >30": 0.3668453150988727,
+     "log-odds <30 against NO": -1.263490463860936,
+     "log-odds <30 against >30": -0.9666564438722661,
+     "log-odds >30 against NO": -0.29683401998867004
+    },
+    "up to 11": {
+     "rows": 3792,
+     "share <30": 0.12560959536048505,
+     "share >30": 0.3694477395545011,
+     "log-odds <30 against NO": -1.391266241046447,
+     "log-odds <30 against >30": -1.0788306475105862,
+     "log-odds >30 against NO": -0.31243559353586076
+    },
+    "up to 14": {
+     "rows": 3349,
+     "share <30": 0.1302790628264438,
+     "share >30": 0.3559170273093568,
+     "log-odds <30 against NO": -1.3721629074989214,
+     "log-odds <30 against >30": -1.0050188474828394,
+     "log-odds >30 against NO": -0.36714406001608224
+    }
+   }
+  },
+  "num_lab_procedures": {
+   "held-out log loss gained over the class shares": {
+    "straight line": 0.00076139255776011,
+    "straight line in the logarithm": 0.0005506892183757995,
+    "ranges": 0.0007849442913193227
+   },
+   "by range": {
+    "up to 4": {
+     "rows": 4827,
+     "share <30": 0.09847778813296054,
+     "share >30": 0.3387180283732008,
+     "log-odds <30 against NO": -1.7431007370099194,
+     "log-odds <30 against >30": -1.2353369649929935,
+     "log-odds >30 against NO": -0.5077637720169258
+    },
+    "up to 14": {
+     "rows": 4469,
+     "share <30": 0.09719270775081087,
+     "share >30": 0.3309473213287104,
+     "log-odds <30 against NO": -1.7721984698146072,
+     "log-odds <30 against >30": -1.2252635271348176,
+     "log-odds >30 against NO": -0.5469349426797896
+    },
+    "up to 22": {
+     "rows": 5008,
+     "share <30": 0.10310410220580896,
+     "share >30": 0.30352330571913366,
+     "log-odds <30 against NO": -1.7500833400052436,
+     "log-odds <30 against >30": -1.0797192185577262,
+     "log-odds >30 against NO": -0.6703641214475174
+    },
+    "up to 27": {
+     "rows": 4123,
+     "share <30": 0.09322342102072978,
+     "share >30": 0.3395563098557401,
+     "log-odds <30 against NO": -1.8057487213605723,
+     "log-odds <30 against >30": -1.2926408057544645,
+     "log-odds >30 against NO": -0.5131079156061078
+    },
+    "up to 31": {
+     "rows": 4529,
+     "share <30": 0.11268071956737667,
+     "share >30": 0.34378103962035095,
+     "log-odds <30 against NO": -1.5735417354415238,
+     "log-odds <30 against >30": -1.1154466130568879,
+     "log-odds >30 against NO": -0.45809512238463573
+    },
+    "up to 35": {
+     "rows": 5647,
+     "share <30": 0.10701956271576525,
+     "share >30": 0.3392936177746304,
+     "log-odds <30 against NO": -1.643587572286219,
+     "log-odds <30 against >30": -1.1538542147657624,
+     "log-odds >30 against NO": -0.4897333575204565
+    },
+    "up to 37": {
+     "rows": 3651,
+     "share <30": 0.11540041067761807,
+     "share >30": 0.3456536618754278,
+     "log-odds <30 against NO": -1.541207332941882,
+     "log-odds <30 against >30": -1.0970293837076046,
+     "log-odds >30 against NO": -0.4441779492342774
+    },
+    "up to 40": {
+     "rows": 5883,
+     "share <30": 0.10544651202311156,
+     "share >30": 0.3452289914181324,
+     "log-odds <30 against NO": -1.6504855060013506,
+     "log-odds <30 against >30": -1.1860041107831194,
+     "log-odds >30 against NO": -0.4644813952182312
+    },
+    "up to 42": {
+     "rows": 3772,
+     "share <30": 0.11991519809195707,
+     "share >30": 0.35285543924738305,
+     "log-odds <30 against NO": -1.4808508667270026,
+     "log-odds <30 against >30": -1.0792736421140061,
+     "log-odds >30 against NO": -0.4015772246129964
+    },
+    "up to 44": {
+     "rows": 4764,
+     "share <30": 0.12349176371839261,
+     "share >30": 0.34907145105445386,
+     "log-odds <30 against NO": -1.4518545564322987,
+     "log-odds <30 against >30": -1.0391021687582,
+     "log-odds >30 against NO": -0.41275238767409844
+    },
+    "up to 46": {
+     "rows": 4098,
+     "share <30": 0.11184290767166728,
+     "share >30": 0.35284790828149776,
+     "log-odds <30 against NO": -1.565749217431769,
+     "log-odds <30 against >30": -1.1489418327196703,
+     "log-odds >30 against NO": -0.4168073847120989
+    },
+    "up to 49": {
+     "rows": 5613,
+     "share <30": 0.11176418202867575,
+     "share >30": 0.34544483034998663,
+     "log-odds <30 against NO": -1.5803331903494875,
+     "log-odds <30 against >30": -1.128441815874083,
+     "log-odds >30 against NO": -0.45189137447540484
+    },
+    "up to 51": {
+     "rows": 3483,
+     "share <30": 0.10919787630937007,
+     "share >30": 0.36145788491892666,
+     "log-odds <30 against NO": -1.5784773397349898,
+     "log-odds <30 against >30": -1.1969839184909243,
+     "log-odds >30 against NO": -0.3814934212440654
+    },
+    "up to 54": {
+     "rows": 4975,
+     "share <30": 0.12086807997588667,
+     "share >30": 0.35436551793429116,
+     "log-odds <30 against NO": -1.4682535124616198,
+     "log-odds <30 against >30": -1.075629214261373,
+     "log-odds >30 against NO": -0.39262429820024675
+    },
+    "up to 57": {
+     "rows": 4910,
+     "share <30": 0.11778479079710882,
+     "share >30": 0.358240863280057,
+     "log-odds <30 against NO": -1.492583572459078,
+     "log-odds <30 against >30": -1.1123464101279086,
+     "log-odds >30 against NO": -0.3802371623311694
+    },
+    "up to 60": {
+     "rows": 4415,
+     "share <30": 0.1176270802671799,
+     "share >30": 0.35559832446507417,
+     "log-odds <30 against NO": -1.499253460745421,
+     "log-odds <30 against >30": -1.106282508439419,
+     "log-odds >30 against NO": -0.39297095230600204
+    },
+    "up to 63": {
+     "rows": 4073,
+     "share <30": 0.13339060007362866,
+     "share >30": 0.3658117560436863,
+     "log-odds <30 against NO": -1.3229204482845962,
+     "log-odds <30 against >30": -1.008837206556862,
+     "log-odds >30 against NO": -0.3140832417277343
+    },
+    "up to 67": {
+     "rows": 4332,
+     "share <30": 0.11480327679704627,
+     "share >30": 0.37487019730010385,
+     "log-odds <30 against NO": -1.491830740709734,
+     "log-odds <30 against >30": -1.1833597985105075,
+     "log-odds >30 against NO": -0.3084709421992265
+    },
+    "up to 73": {
+     "rows": 4538,
+     "share <30": 0.117964533538936,
+     "share >30": 0.37107610970371185,
+     "log-odds <30 against NO": -1.465906034303995,
+     "log-odds <30 against >30": -1.146023172958804,
+     "log-odds >30 against NO": -0.3198828613451909
+    },
+    "up to 132": {
+     "rows": 4479,
+     "share <30": 0.11237585090949671,
+     "share >30": 0.37082914853252985,
+     "log-odds <30 against NO": -1.5257972137621896,
+     "log-odds <30 against >30": -1.193892375636032,
+     "log-odds >30 against NO": -0.33190483812615773
+    }
+   }
+  },
+  "num_procedures": {
+   "held-out log loss gained over the class shares": {
+    "straight line": 0.0009673898393969705,
+    "straight line in the logarithm": 0.001089226033452051,
+    "ranges": 0.001236708181965862
+   },
+   "by range": {
+    "up to 0": {
+     "rows": 42010,
+     "share <30": 0.11121954702878974,
+     "share >30": 0.3714816181283696,
+     "log-odds <30 against NO": -1.5371145756235014,
+     "log-odds <30 against >30": -1.2059932337931267,
+     "log-odds >30 against NO": -0.3311213418303747
+    },
+    "up to 1": {
+     "rows": 18713,
+     "share <30": 0.12121616928050442,
+     "share >30": 0.33938924363461487,
+     "log-odds <30 against NO": -1.4928719009462599,
+     "log-odds <30 against >30": -1.0295721853594968,
+     "log-odds >30 against NO": -0.4632997155867631
+    },
+    "up to 2": {
+     "rows": 11414,
+     "share <30": 0.113223249091148,
+     "share >30": 0.33020892645963823,
+     "log-odds <30 against NO": -1.5924275147620048,
+     "log-odds <30 against >30": -1.0703640392691725,
+     "log-odds >30 against NO": -0.5220634754928326
+    },
+    "up to 3": {
+     "rows": 8474,
+     "share <30": 0.10695534186773642,
+     "share >30": 0.31827030853636956,
+     "log-odds <30 against NO": -1.68156614667049,
+     "log-odds <30 against >30": -1.090489666937384,
+     "log-odds >30 against NO": -0.5910764797331062
+    },
+    "up to 4": {
+     "rows": 3765,
+     "share <30": 0.11164210805787866,
+     "share >30": 0.33280233638656576,
+     "log-odds <30 against NO": -1.6046703229506276,
+     "log-odds <30 against >30": -1.0922504381853453,
+     "log-odds >30 against NO": -0.5124198847652823
+    },
+    "up to 5": {
+     "rows": 2769,
+     "share <30": 0.09438729471214583,
+     "share >30": 0.32683631113517414,
+     "log-odds <30 against NO": -1.813509735628232,
+     "log-odds <30 against >30": -1.2420529938184905,
+     "log-odds >30 against NO": -0.5714567418097415
+    },
+    "up to 6": {
+     "rows": 4444,
+     "share <30": 0.0959397143178495,
+     "share >30": 0.3168372511528512,
+     "log-odds <30 against NO": -1.811684685918873,
+     "log-odds <30 against >30": -1.1946682203846934,
+     "log-odds >30 against NO": -0.6170164655341799
+    }
+   }
+  },
+  "num_medications": {
+   "held-out log loss gained over the class shares": {
+    "straight line": 0.001333239450307655,
+    "straight line in the logarithm": 0.0027310410485537283,
+    "ranges": 0.004141120410148957
+   },
+   "by range": {
+    "up to 6": {
+     "rows": 6972,
+     "share <30": 0.08137950813795082,
+     "share >30": 0.26851652685165267,
+     "log-odds <30 against NO": -2.0780087977305532,
+     "log-odds <30 against >30": -1.1937889660358167,
+     "log-odds >30 against NO": -0.8842198316947362
+    },
+    "up to 7": {
+     "rows": 3161,
+     "share <30": 0.08964426877470355,
+     "share >30": 0.3011857707509881,
+     "log-odds <30 against NO": -1.9162480408984055,
+     "log-odds <30 against >30": -1.2118779838330493,
+     "log-odds >30 against NO": -0.7043700570653563
+    },
+    "up to 8": {
+     "rows": 3926,
+     "share <30": 0.09433481858688733,
+     "share >30": 0.3097390197326544,
+     "log-odds <30 against NO": -1.8432664160039838,
+     "log-odds <30 against >30": -1.1888797174874357,
+     "log-odds >30 against NO": -0.654386698516548
+    },
+    "up to 9": {
+     "rows": 4397,
+     "share <30": 0.09855632602023418,
+     "share >30": 0.327270660452427,
+     "log-odds <30 against NO": -1.7623025456875108,
+     "log-odds <30 against >30": -1.200159313831634,
+     "log-odds >30 against NO": -0.5621432318558768
+    },
+    "up to 10": {
+     "rows": 4824,
+     "share <30": 0.09812454667910062,
+     "share >30": 0.33395503056678066,
+     "log-odds <30 against NO": -1.7557437518600383,
+     "log-odds <30 against >30": -1.2247687886293597,
+     "log-odds >30 against NO": -0.5309749632306785
+    },
+    "up to 11": {
+     "rows": 5235,
+     "share <30": 0.10264489640026736,
+     "share >30": 0.3499474840064929,
+     "log-odds <30 against NO": -1.6739182923466196,
+     "log-odds <30 against >30": -1.2265076737589886,
+     "log-odds >30 against NO": -0.44741061858763087
+    },
+    "up to 12": {
+     "rows": 5416,
+     "share <30": 0.10678357175819105,
+     "share >30": 0.35689893862482697,
+     "log-odds <30 against NO": -1.613922224881429,
+     "log-odds <30 against >30": -1.2066485644136205,
+     "log-odds >30 against NO": -0.40727366046780844
+    },
+    "up to 13": {
+     "rows": 5482,
+     "share <30": 0.1089632533965533,
+     "share >30": 0.36609829488465395,
+     "log-odds <30 against NO": -1.5722703203101984,
+     "log-odds <30 against >30": -1.2118911620152508,
+     "log-odds >30 against NO": -0.3603791582949476
+    },
+    "up to 14": {
+     "rows": 5100,
+     "share <30": 0.10653729295305302,
+     "share >30": 0.35567970204841715,
+     "log-odds <30 against NO": -1.6189600499377659,
+     "log-odds <30 against >30": -1.2055355200918607,
+     "log-odds >30 against NO": -0.413424529845905
+    },
+    "up to 15": {
+     "rows": 5236,
+     "share <30": 0.11713603818615752,
+     "share >30": 0.36496420047732697,
+     "log-odds <30 against NO": -1.4864457336977488,
+     "log-odds <30 against >30": -1.1364632889855013,
+     "log-odds >30 against NO": -0.3499824447122475
+    },
+    "up to 16": {
+     "rows": 4864,
+     "share <30": 0.11437673414859727,
+     "share >30": 0.38320830336039463,
+     "log-odds <30 against NO": -1.4799287113031008,
+     "log-odds <30 against >30": -1.2090810289032758,
+     "log-odds >30 against NO": -0.2708476823998247
+    },
+    "up to 17": {
+     "rows": 4432,
+     "share <30": 0.12371715349047029,
+     "share >30": 0.3666403518664712,
+     "log-odds <30 against NO": -1.4157115491360495,
+     "log-odds <30 against >30": -1.086383460028675,
+     "log-odds >30 against NO": -0.3293280891073743
+    },
+    "up to 18": {
+     "rows": 4060,
+     "share <30": 0.12273790471500677,
+     "share >30": 0.38298658131232305,
+     "log-odds <30 against NO": -1.3930418564190237,
+     "log-odds <30 against >30": -1.1379487269357986,
+     "log-odds >30 against NO": -0.25509312948322505
+    },
+    "up to 19": {
+     "rows": 3690,
+     "share <30": 0.1252878233780306,
+     "share >30": 0.3753216849519166,
+     "log-odds <30 against NO": -1.3827746607217193,
+     "log-odds <30 against >30": -1.0971698073505531,
+     "log-odds >30 against NO": -0.28560485337116603
+    },
+    "up to 20": {
+     "rows": 3313,
+     "share <30": 0.1316940715039976,
+     "share >30": 0.37667823201086137,
+     "log-odds <30 against NO": -1.3172401229979593,
+     "log-odds <30 against >30": -1.050909734440171,
+     "log-odds >30 against NO": -0.26633038855778823
+    },
+    "up to 22": {
+     "rows": 5483,
+     "share <30": 0.1326465493663962,
+     "share >30": 0.3715015042392196,
+     "log-odds <30 against NO": -1.318589319817368,
+     "log-odds <30 against >30": -1.0298648460693702,
+     "log-odds >30 against NO": -0.28872447374799765
+    },
+    "up to 24": {
+     "rows": 4083,
+     "share <30": 0.12963643040763864,
+     "share >30": 0.37666789080670826,
+     "log-odds <30 against NO": -1.3371854492719617,
+     "log-odds <30 against >30": -1.0666300297206353,
+     "log-odds >30 against NO": -0.27055541955132634
+    },
+    "up to 26": {
+     "rows": 3151,
+     "share <30": 0.12355273592386995,
+     "share >30": 0.37795400475812846,
+     "log-odds <30 against NO": -1.3949219909268193,
+     "log-odds <30 against >30": -1.118104431227994,
+     "log-odds >30 against NO": -0.27681755969882554
+    },
+    "up to 31": {
+     "rows": 4688,
+     "share <30": 0.1278387887834524,
+     "share >30": 0.36773643245548565,
+     "log-odds <30 against NO": -1.3726487206036337,
+     "log-odds <30 against >30": -1.0565964579093268,
+     "log-odds >30 against NO": -0.31605226269430725
+    },
+    "up to 81": {
+     "rows": 4076,
+     "share <30": 0.12446351931330472,
+     "share >30": 0.30300429184549355,
+     "log-odds <30 against NO": -1.5260563034950494,
+     "log-odds <30 against >30": -0.8897343145127224,
+     "log-odds >30 against NO": -0.636321988982327
+    }
+   }
+  },
+  "number_outpatient": {
+   "held-out log loss gained over the class shares": {
+    "straight line": 0.003769633365319702,
+    "straight line in the logarithm": 0.005592158737888609,
+    "ranges": 0.006135425022538188
+   },
+   "by range": {
+    "up to 0": {
+     "rows": 76543,
+     "share <30": 0.10696392294678259,
+     "share >30": 0.32969710429880655,
+     "log-odds <30 against NO": -1.6613899211194534,
+     "log-odds <30 against >30": -1.1256827583165232,
+     "log-odds >30 against NO": -0.5357071628029301
+    },
+    "up to 1": {
+     "rows": 7695,
+     "share <30": 0.13986877151952187,
+     "share >30": 0.4342883128694861,
+     "log-odds <30 against NO": -1.1133658988334372,
+     "log-odds <30 against >30": -1.1330039921716806,
+     "log-odds >30 against NO": 0.019638093338243272
+    },
+    "up to 2": {
+     "rows": 3239,
+     "share <30": 0.13747878413825027,
+     "share >30": 0.4642802036722728,
+     "log-odds <30 against NO": -1.0635877722478044,
+     "log-odds <30 against >30": -1.2170186491592359,
+     "log-odds >30 against NO": 0.15343087691143137
+    },
+    "up to 42": {
+     "rows": 4112,
+     "share <30": 0.13066731493861675,
+     "share >30": 0.4637170292937887,
+     "log-odds <30 against NO": -1.132751538189611,
+     "log-odds <30 against >30": -1.266620003156794,
+     "log-odds >30 against NO": 0.13386846496718344
+    }
+   }
+  },
+  "number_emergency": {
+   "held-out log loss gained over the class shares": {
+    "straight line": 0.008246533620031115,
+    "straight line in the logarithm": 0.009170590271444245,
+    "ranges": 0.008702624522396363
+   },
+   "by range": {
+    "up to 0": {
+     "rows": 81357,
+     "share <30": 0.10518261767362967,
+     "share >30": 0.3341814315652329,
+     "log-odds <30 against NO": -1.6733737103403625,
+     "log-odds <30 against >30": -1.155985998359468,
+     "log-odds >30 against NO": -0.5173877119808946
+    },
+    "up to 1": {
+     "rows": 6887,
+     "share <30": 0.1414676634971329,
+     "share >30": 0.44879146403426,
+     "log-odds <30 against NO": -1.0634537770762016,
+     "log-odds <30 against >30": -1.154487170051008,
+     "log-odds >30 against NO": 0.09103339297480634
+    },
+    "up to 76": {
+     "rows": 3345,
+     "share <30": 0.21350664873748693,
+     "share >30": 0.5111310324219334,
+     "log-odds <30 against NO": -0.25441977973995594,
+     "log-odds <30 against >30": -0.8729580070477373,
+     "log-odds >30 against NO": 0.6185382273077814
+    }
+   }
+  },
+  "number_inpatient": {
+   "held-out log loss gained over the class shares": {
+    "straight line": 0.02884266969011533,
+    "straight line in the logarithm": 0.030539187566525162,
+    "ranges": 0.030383875093009126
+   },
+   "by range": {
+    "up to 0": {
+     "rows": 60927,
+     "share <30": 0.08428732038372846,
+     "share >30": 0.3006392739030175,
+     "log-odds <30 against NO": -1.9875101765040848,
+     "log-odds <30 against >30": -1.27167967742826,
+     "log-odds >30 against NO": -0.715830499075825
+    },
+    "up to 1": {
+     "rows": 17536,
+     "share <30": 0.12986457590876693,
+     "share >30": 0.42027084818246613,
+     "log-odds <30 against NO": -1.2424544113416103,
+     "log-odds <30 against >30": -1.1744071963532194,
+     "log-odds >30 against NO": -0.06804721498839081
+    },
+    "up to 2": {
+     "rows": 6791,
+     "share <30": 0.17511961722488037,
+     "share >30": 0.4750092013249908,
+     "log-odds <30 against NO": -0.6920957663110517,
+     "log-odds <30 against >30": -0.9978649076328822,
+     "log-odds >30 against NO": 0.30576914132183025
+    },
+    "up to 3": {
+     "rows": 3060,
+     "share <30": 0.20529152376286133,
+     "share >30": 0.4875061244487996,
+     "log-odds <30 against NO": -0.40307562071078296,
+     "log-odds <30 against >30": -0.864871817236455,
+     "log-odds >30 against NO": 0.4617961965256721
+    },
+    "up to 21": {
+     "rows": 3275,
+     "share <30": 0.3102395849229361,
+     "share >30": 0.4835952998626583,
+     "log-odds <30 against NO": 0.4086674756681477,
+     "log-odds <30 against >30": -0.44390354606257404,
+     "log-odds >30 against NO": 0.8525710217307219
+    }
+   }
+  },
+  "number_diagnoses": {
+   "held-out log loss gained over the class shares": {
+    "straight line": 0.006556140817832912,
+    "straight line in the logarithm": 0.0064885159036531135,
+    "ranges": 0.006977700246055529
+   },
+   "by range": {
+    "up to 4": {
+     "rows": 8659,
+     "share <30": 0.07742047225910745,
+     "share >30": 0.2784481265515848,
+     "log-odds <30 against NO": -2.1186514993115013,
+     "log-odds <30 against >30": -1.2799805367872934,
+     "log-odds >30 against NO": -0.8386709625242079
+    },
+    "up to 5": {
+     "rows": 10251,
+     "share <30": 0.091441111923921,
+     "share >30": 0.2625213362594489,
+     "log-odds <30 against NO": -1.9551624522797504,
+     "log-odds <30 against >30": -1.054637180156446,
+     "log-odds >30 against NO": -0.9005252721233042
+    },
+    "up to 6": {
+     "rows": 9122,
+     "share <30": 0.10505836575875487,
+     "share >30": 0.33293144078478654,
+     "log-odds <30 against NO": -1.6770039274608366,
+     "log-odds <30 against >30": -1.1534205251631047,
+     "log-odds >30 against NO": -0.5235834022977317
+    },
+    "up to 7": {
+     "rows": 9429,
+     "share <30": 0.10821271406606224,
+     "share >30": 0.35761624516197443,
+     "log-odds <30 against NO": -1.596617224005039,
+     "log-odds <30 against >30": -1.1953616058320116,
+     "log-odds >30 against NO": -0.4012556181730275
+    },
+    "up to 8": {
+     "rows": 9501,
+     "share <30": 0.11739016048408314,
+     "share >30": 0.3569060773480663,
+     "log-odds <30 against NO": -1.499234772300486,
+     "log-odds <30 against >30": -1.111969566513547,
+     "log-odds >30 against NO": -0.38726520578693907
+    },
+    "up to 9": {
+     "rows": 44521,
+     "share <30": 0.12421809197596721,
+     "share >30": 0.38300859116177216,
+     "log-odds <30 against NO": -1.378010437801523,
+     "log-odds <30 against >30": -1.1260185931865656,
+     "log-odds >30 against NO": -0.2519918446149574
+    },
+    "up to 16": {
+     "rows": 106,
+     "share <30": 0.14418604651162792,
+     "share >30": 0.3302325581395349,
+     "log-odds <30 against NO": -1.2934006142271943,
+     "log-odds <30 against >30": -0.8286926725561692,
+     "log-odds >30 against NO": -0.4647079416710252
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

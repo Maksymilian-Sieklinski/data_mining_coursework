@@ -1,0 +1,810 @@
+{
+ "name": "every_column__what_it_tells_about_returning_and_about_timing",
+ "kind": "exploration",
+ "script": "explorations/every_column__what_it_tells_about_returning_and_about_timing.py",
+ "question": "The probability of returning ranks <30 above >30 only slightly (pair ROC-AUC 0.53, against 0.62 for the three-class model), so\ntiming is a second question with its own signals. Which columns, taken alone, answer 'does the patient return?' and which 'if so,\nwithin 30 days?', and what do the values that point to an early return have in common?",
+ "machine": "pc",
+ "seconds": 4.6,
+ "peak_memory_gb": 0.29,
+ "findings": {
+  "share returning": 0.46112524429789603,
+  "share <30 among returning": 0.24257707060662026,
+  "thousandths of log loss gained by each column alone": {
+   "race": {
+    "returning": {
+     "average": 1.3060894934443512,
+     "lowest fold": 1.0008309614448763
+    },
+    "timing": {
+     "average": -0.07424281609946792,
+     "lowest fold": -0.23506233888892503
+    }
+   },
+   "gender": {
+    "returning": {
+     "average": 0.13719218125187727,
+     "lowest fold": -0.09076032137866896
+    },
+    "timing": {
+     "average": -0.02013346735987298,
+     "lowest fold": -0.14305616751997263
+    }
+   },
+   "age": {
+    "returning": {
+     "average": 1.15575401543917,
+     "lowest fold": 0.826158545419009
+    },
+    "timing": {
+     "average": 0.37049158506947677,
+     "lowest fold": -0.9529411190821735
+    }
+   },
+   "weight": {
+    "returning": {
+     "average": 1.0520983173245568,
+     "lowest fold": 0.8116838385133773
+    },
+    "timing": {
+     "average": 0.22550288914753303,
+     "lowest fold": 0.058985186118687416
+    }
+   },
+   "admission_type_id": {
+    "returning": {
+     "average": 1.9344634220069157,
+     "lowest fold": 1.0855238946426704
+    },
+    "timing": {
+     "average": 0.1632799318777467,
+     "lowest fold": -0.3278998794684629
+    }
+   },
+   "discharge_disposition_id": {
+    "returning": {
+     "average": 14.809412246621978,
+     "lowest fold": 12.870087582926516
+    },
+    "timing": {
+     "average": 10.039548965441947,
+     "lowest fold": 7.732847491029204
+    }
+   },
+   "admission_source_id": {
+    "returning": {
+     "average": 5.316967564256325,
+     "lowest fold": 4.303928255227296
+    },
+    "timing": {
+     "average": 0.6512668782762132,
+     "lowest fold": -0.3138413792915795
+    }
+   },
+   "time_in_hospital": {
+    "returning": {
+     "average": 2.104151991313463,
+     "lowest fold": 1.7802830746265208
+    },
+    "timing": {
+     "average": 0.843075970126228,
+     "lowest fold": 0.040991272802215484
+    }
+   },
+   "payer_code": {
+    "returning": {
+     "average": 2.0597835438261214,
+     "lowest fold": 1.5916676083089776
+    },
+    "timing": {
+     "average": -0.027693173011589245,
+     "lowest fold": -0.4973676744705058
+    }
+   },
+   "medical_specialty": {
+    "returning": {
+     "average": 5.249428926690336,
+     "lowest fold": 4.354554550696554
+    },
+    "timing": {
+     "average": 1.2138410026436341,
+     "lowest fold": 0.602967336593152
+    }
+   },
+   "num_lab_procedures": {
+    "returning": {
+     "average": 0.9062000522427116,
+     "lowest fold": 0.410966541372626
+    },
+    "timing": {
+     "average": -0.04872193262221991,
+     "lowest fold": -0.3169304602355094
+    }
+   },
+   "num_procedures": {
+    "returning": {
+     "average": 1.0431420381541212,
+     "lowest fold": 0.6550796232362988
+    },
+    "timing": {
+     "average": 0.4234752760003291,
+     "lowest fold": 0.154690079952835
+    }
+   },
+   "num_medications": {
+    "returning": {
+     "average": 4.021781814779168,
+     "lowest fold": 3.5679982845755465
+    },
+    "timing": {
+     "average": 0.2579859800529327,
+     "lowest fold": -0.19151512371551327
+    }
+   },
+   "number_outpatient": {
+    "returning": {
+     "average": 6.118168240780308,
+     "lowest fold": 4.725698977185777
+    },
+    "timing": {
+     "average": 0.02858745252647399,
+     "lowest fold": -0.14123812226785049
+    }
+   },
+   "number_emergency": {
+    "returning": {
+     "average": 8.552744956290415,
+     "lowest fold": 7.838285154846525
+    },
+    "timing": {
+     "average": 0.32580178122862957,
+     "lowest fold": -0.3455385054317306
+    }
+   },
+   "number_inpatient": {
+    "returning": {
+     "average": 28.230857898261206,
+     "lowest fold": 26.802337948022227
+    },
+    "timing": {
+     "average": 4.667415637616168,
+     "lowest fold": 2.920074010199558
+    }
+   },
+   "diag_1": {
+    "returning": {
+     "average": 11.924972921475051,
+     "lowest fold": 10.512649449951116
+    },
+    "timing": {
+     "average": 3.9568663615883404,
+     "lowest fold": 1.9957320512012933
+    }
+   },
+   "diag_2": {
+    "returning": {
+     "average": 9.543809780274758,
+     "lowest fold": 8.188988703937694
+    },
+    "timing": {
+     "average": 1.1903000102916783,
+     "lowest fold": 0.36040831459049905
+    }
+   },
+   "diag_3": {
+    "returning": {
+     "average": 8.483884665986817,
+     "lowest fold": 7.7306632168779865
+    },
+    "timing": {
+     "average": 0.7595575052951498,
+     "lowest fold": -0.5794019315603638
+    }
+   },
+   "number_diagnoses": {
+    "returning": {
+     "average": 6.98418806758323,
+     "lowest fold": 5.7531237523411605
+    },
+    "timing": {
+     "average": 0.0693102918607913,
+     "lowest fold": -0.2714580636068442
+    }
+   },
+   "max_glu_serum": {
+    "returning": {
+     "average": 0.22203695054361372,
+     "lowest fold": 0.12543472062143124
+    },
+    "timing": {
+     "average": -0.041181555443392526,
+     "lowest fold": -0.1291958468724319
+    }
+   },
+   "A1Cresult": {
+    "returning": {
+     "average": 0.20881352534567466,
+     "lowest fold": -0.07980476484314991
+    },
+    "timing": {
+     "average": 0.05962681530913283,
+     "lowest fold": -0.09977332121036131
+    }
+   },
+   "metformin": {
+    "returning": {
+     "average": 0.4002626119327113,
+     "lowest fold": 0.2805862083421484
+    },
+    "timing": {
+     "average": 0.20271308629320473,
+     "lowest fold": -0.11389036157249954
+    }
+   },
+   "repaglinide": {
+    "returning": {
+     "average": 0.24165946925966963,
+     "lowest fold": 0.08853857775403817
+    },
+    "timing": {
+     "average": 0.01851078811789808,
+     "lowest fold": -0.06541129445591931
+    }
+   },
+   "nateglinide": {
+    "returning": {
+     "average": 0.0033297232777673713,
+     "lowest fold": -0.019677567924092365
+    },
+    "timing": {
+     "average": -0.011689803553971423,
+     "lowest fold": -0.05315158407759313
+    }
+   },
+   "chlorpropamide": {
+    "returning": {
+     "average": -0.005681173540561524,
+     "lowest fold": -0.017301595357066546
+    },
+    "timing": {
+     "average": 0.0176302626153646,
+     "lowest fold": -0.05185332233526019
+    }
+   },
+   "glimepiride": {
+    "returning": {
+     "average": -0.027511550199577073,
+     "lowest fold": -0.08059410877769846
+    },
+    "timing": {
+     "average": 0.016710095749328246,
+     "lowest fold": -0.4176253638129568
+    }
+   },
+   "acetohexamide": {
+    "returning": {
+     "average": -4.517905316525628e-06,
+     "lowest fold": -3.653173086259898e-05
+    },
+    "timing": {
+     "average": 4.125591779313709e-06,
+     "lowest fold": -2.1092340762862705e-05
+    }
+   },
+   "glipizide": {
+    "returning": {
+     "average": 0.16250023465913532,
+     "lowest fold": -0.1336331389348855
+    },
+    "timing": {
+     "average": 0.0616824848433728,
+     "lowest fold": -0.03335079357025261
+    }
+   },
+   "glyburide": {
+    "returning": {
+     "average": -0.0171828455691303,
+     "lowest fold": -0.0744076160775764
+    },
+    "timing": {
+     "average": -0.005467932103120354,
+     "lowest fold": -0.207364290997325
+    }
+   },
+   "tolbutamide": {
+    "returning": {
+     "average": 0.0004852111616937549,
+     "lowest fold": -0.004304643463237667
+    },
+    "timing": {
+     "average": -0.002245524530564147,
+     "lowest fold": -0.019225338870110242
+    }
+   },
+   "pioglitazone": {
+    "returning": {
+     "average": 0.046752433633412416,
+     "lowest fold": -0.003422691993937299
+    },
+    "timing": {
+     "average": 0.0701387054262037,
+     "lowest fold": -0.23461676429181733
+    }
+   },
+   "rosiglitazone": {
+    "returning": {
+     "average": 0.11004834715142575,
+     "lowest fold": -0.00852617908453368
+    },
+    "timing": {
+     "average": 0.07804606971761885,
+     "lowest fold": -0.2705663280658799
+    }
+   },
+   "acarbose": {
+    "returning": {
+     "average": 0.08287425636139822,
+     "lowest fold": -0.2212468117469557
+    },
+    "timing": {
+     "average": 0.10968410270646434,
+     "lowest fold": 0.01364544299564674
+    }
+   },
+   "miglitol": {
+    "returning": {
+     "average": 0.008483942245751663,
+     "lowest fold": -0.0012218271926434099
+    },
+    "timing": {
+     "average": 0.0009329032499838519,
+     "lowest fold": -0.012167077222735578
+    }
+   },
+   "troglitazone": {
+    "returning": {
+     "average": -0.0008860830422285915,
+     "lowest fold": -0.005271051395805415
+    },
+    "timing": {
+     "average": 0.000723667580926346,
+     "lowest fold": -4.246575491251292e-05
+    }
+   },
+   "tolazamide": {
+    "returning": {
+     "average": 0.009809911068958677,
+     "lowest fold": -0.022964623840882048
+    },
+    "timing": {
+     "average": -0.0034723841480177597,
+     "lowest fold": -0.02356577763229506
+    }
+   },
+   "examide": {
+    "returning": {
+     "average": 2.220446049250313e-14,
+     "lowest fold": 0.0
+    },
+    "timing": {
+     "average": -2.220446049250313e-14,
+     "lowest fold": -1.1102230246251565e-13
+    }
+   },
+   "citoglipton": {
+    "returning": {
+     "average": 2.220446049250313e-14,
+     "lowest fold": 0.0
+    },
+    "timing": {
+     "average": -2.220446049250313e-14,
+     "lowest fold": -1.1102230246251565e-13
+    }
+   },
+   "insulin": {
+    "returning": {
+     "average": 2.2142338267847173,
+     "lowest fold": 0.9422843082952381
+    },
+    "timing": {
+     "average": 0.40500841265695975,
+     "lowest fold": 0.16272570013997623
+    }
+   },
+   "glyburide-metformin": {
+    "returning": {
+     "average": -0.009666749842485167,
+     "lowest fold": -0.06733306831063768
+    },
+    "timing": {
+     "average": -0.0031587428002799456,
+     "lowest fold": -0.04015536304602385
+    }
+   },
+   "glipizide-metformin": {
+    "returning": {
+     "average": -0.0010996676430119479,
+     "lowest fold": -0.008723689594369866
+    },
+    "timing": {
+     "average": 3.776458392668047e-05,
+     "lowest fold": -0.01184978743729026
+    }
+   },
+   "glimepiride-pioglitazone": {
+    "returning": {
+     "average": 2.220446049250313e-14,
+     "lowest fold": 0.0
+    },
+    "timing": {
+     "average": -2.220446049250313e-14,
+     "lowest fold": -1.1102230246251565e-13
+    }
+   },
+   "metformin-rosiglitazone": {
+    "returning": {
+     "average": 1.6969648797271475e-06,
+     "lowest fold": -1.9056213274026845e-05
+    },
+    "timing": {
+     "average": -2.220446049250313e-14,
+     "lowest fold": -1.1102230246251565e-13
+    }
+   },
+   "metformin-pioglitazone": {
+    "returning": {
+     "average": 1.591532350353475e-06,
+     "lowest fold": -1.9056213274026845e-05
+    },
+    "timing": {
+     "average": -2.220446049250313e-14,
+     "lowest fold": -1.1102230246251565e-13
+    }
+   },
+   "change": {
+    "returning": {
+     "average": 1.013055839318544,
+     "lowest fold": 0.3363129423799016
+    },
+    "timing": {
+     "average": -0.012247744993243437,
+     "lowest fold": -0.07666150476237643
+    }
+   },
+   "diabetesMed": {
+    "returning": {
+     "average": 1.873410952771914,
+     "lowest fold": 0.9105481942406346
+    },
+    "timing": {
+     "average": 0.010900227620536107,
+     "lowest fold": -0.03722918587822921
+    }
+   }
+  },
+  "values with the most unusual timing": {
+   "discharge_disposition_id = 22 Discharged/transferred to another rehab fac including rehab units of a hospital .": {
+    "returning rows": 955,
+    "share <30 among returning": 0.5225130890052356,
+    "share returning": 0.5332216638749302,
+    "standard errors from average": 20.182100722781588
+   },
+   "number_inpatient = up to 21": {
+    "returning rows": 2600,
+    "share <30 among returning": 0.39076923076923076,
+    "share returning": 0.7938931297709924,
+    "standard errors from average": 17.628599243635342
+   },
+   "diag_1 = V58": {
+    "returning rows": 148,
+    "share <30 among returning": 0.581081081081081,
+    "share returning": 0.714975845410628,
+    "standard errors from average": 9.607282879337541
+   },
+   "discharge_disposition_id = 5 Discharged/transferred to another type of inpatient care institution": {
+    "returning rows": 547,
+    "share <30 among returning": 0.41681901279707495,
+    "share returning": 0.5107376283846872,
+    "standard errors from average": 9.507192088693325
+   },
+   "discharge_disposition_id = 3 Discharged/transferred to SNF": {
+    "returning rows": 6288,
+    "share <30 among returning": 0.2930979643765903,
+    "share returning": 0.49877052431189023,
+    "standard errors from average": 9.346159618755294
+   },
+   "diag_1 = 434": {
+    "returning rows": 826,
+    "share <30 among returning": 0.34624697336561744,
+    "share returning": 0.45484581497797355,
+    "standard errors from average": 6.951021264289705
+   },
+   "discharge_disposition_id = 2 Discharged/transferred to another short term hospital": {
+    "returning rows": 909,
+    "share <30 among returning": 0.33663366336633666,
+    "share returning": 0.48019017432646594,
+    "standard errors from average": 6.615719542373114
+   },
+   "diag_1 = 820": {
+    "returning rows": 424,
+    "share <30 among returning": 0.37028301886792453,
+    "share returning": 0.43089430894308944,
+    "standard errors from average": 6.1347936131416025
+   },
+   "number_emergency = up to 76": {
+    "returning rows": 2424,
+    "share <30 among returning": 0.29455445544554454,
+    "share returning": 0.7246636771300449,
+    "standard errors from average": 5.970169134899976
+   },
+   "discharge_disposition_id = 18 NULL": {
+    "returning rows": 1350,
+    "share <30 among returning": 0.31037037037037035,
+    "share returning": 0.40407063753367256,
+    "standard errors from average": 5.811116199760719
+   },
+   "number_inpatient = up to 3": {
+    "returning rows": 2120,
+    "share <30 among returning": 0.2962264150943396,
+    "share returning": 0.6928104575163399,
+    "standard errors from average": 5.762862434486116
+   },
+   "admission_source_id = 6 Transfer from another health care facility": {
+    "returning rows": 543,
+    "share <30 among returning": 0.34806629834254144,
+    "share returning": 0.26683046683046685,
+    "standard errors from average": 5.73474260460664
+   },
+   "diag_2 = 440": {
+    "returning rows": 192,
+    "share <30 among returning": 0.4010416666666667,
+    "share returning": 0.5289256198347108,
+    "standard errors from average": 5.122580176552271
+   },
+   "diag_3 = 197": {
+    "returning rows": 144,
+    "share <30 among returning": 0.4236111111111111,
+    "share returning": 0.41739130434782606,
+    "standard errors from average": 5.068125876351654
+   },
+   "admission_source_id = 4 Transfer from a hospital": {
+    "returning rows": 878,
+    "share <30 among returning": 0.31548974943052394,
+    "share returning": 0.3094818470215016,
+    "standard errors from average": 5.040298006711125
+   },
+   "diag_1 = 250.7": {
+    "returning rows": 438,
+    "share <30 among returning": 0.3447488584474886,
+    "share returning": 0.5544303797468354,
+    "standard errors from average": 4.988545645625387
+   },
+   "medical_specialty = Oncology": {
+    "returning rows": 147,
+    "share <30 among returning": 0.41496598639455784,
+    "share returning": 0.48355263157894735,
+    "standard errors from average": 4.876114643587367
+   },
+   "num_medications = up to 81": {
+    "returning rows": 1742,
+    "share <30 among returning": 0.291044776119403,
+    "share returning": 0.42737978410206084,
+    "standard errors from average": 4.719352728121597
+   },
+   "medical_specialty = PhysicalMedicineandRehabilitation": {
+    "returning rows": 133,
+    "share <30 among returning": 0.41353383458646614,
+    "share returning": 0.38439306358381503,
+    "standard errors from average": 4.599578245794606
+   },
+   "diag_3 = 785": {
+    "returning rows": 163,
+    "share <30 among returning": 0.39263803680981596,
+    "share returning": 0.46839080459770116,
+    "standard errors from average": 4.469587490907598
+   },
+   "diag_2 = 250.41": {
+    "returning rows": 135,
+    "share <30 among returning": 0.4074074074074074,
+    "share returning": 0.6553398058252428,
+    "standard errors from average": 4.467966750384606
+   },
+   "num_procedures = up to 1": {
+    "returning rows": 8619,
+    "share <30 among returning": 0.2631395753567699,
+    "share returning": 0.4605888954202961,
+    "standard errors from average": 4.45359128274043
+   },
+   "age = [20-30)": {
+    "returning rows": 658,
+    "share <30 among returning": 0.3130699088145897,
+    "share returning": 0.44761904761904764,
+    "standard errors from average": 4.218556263222638
+   },
+   "number_inpatient = up to 2": {
+    "returning rows": 4415,
+    "share <30 among returning": 0.2693091732729332,
+    "share returning": 0.6501251656604329,
+    "standard errors from average": 4.143853342104816
+   },
+   "time_in_hospital = up to 8": {
+    "returning rows": 1987,
+    "share <30 among returning": 0.2823351786612984,
+    "share returning": 0.5061130922058075,
+    "standard errors from average": 4.134571869763982
+   },
+   "discharge_disposition_id = 1 Discharged to home": {
+    "returning rows": 24360,
+    "share <30 among returning": 0.20689655172413793,
+    "share returning": 0.4495543211471386,
+    "standard errors from average": -12.991990839909613
+   },
+   "number_inpatient = up to 0": {
+    "returning rows": 23452,
+    "share <30 among returning": 0.2189578713968958,
+    "share returning": 0.38491965795131877,
+    "standard errors from average": -8.438417603990668
+   },
+   "diag_1 = 786": {
+    "returning rows": 1522,
+    "share <30 among returning": 0.16885676741130093,
+    "share returning": 0.42219140083217754,
+    "standard errors from average": -6.7096573356979095
+   },
+   "medical_specialty = Cardiology": {
+    "returning rows": 2045,
+    "share <30 among returning": 0.18679706601466992,
+    "share returning": 0.42818257956448913,
+    "standard errors from average": -5.884791823116413
+   },
+   "time_in_hospital = up to 1": {
+    "returning rows": 5068,
+    "share <30 among returning": 0.20935280189423836,
+    "share returning": 0.3959993749023285,
+    "standard errors from average": -5.517973824299767
+   },
+   "diag_1 = 486": {
+    "returning rows": 1503,
+    "share <30 among returning": 0.18296739853626082,
+    "share returning": 0.47608489071903703,
+    "standard errors from average": -5.391407087331326
+   },
+   "age = [50-60)": {
+    "returning rows": 6842,
+    "share <30 among returning": 0.2202572347266881,
+    "share returning": 0.4405950157769335,
+    "standard errors from average": -4.307134502421173
+   },
+   "insulin = No": {
+    "returning rows": 18580,
+    "share <30 among returning": 0.22911733046286328,
+    "share returning": 0.43677566468417217,
+    "standard errors from average": -4.2802135002071084
+   },
+   "admission_type_id = 6 NULL": {
+    "returning rows": 2554,
+    "share <30 among returning": 0.20751761942051683,
+    "share returning": 0.5363292734145317,
+    "standard errors from average": -4.133533504502179
+   },
+   "num_procedures = up to 0": {
+    "returning rows": 20278,
+    "share <30 among returning": 0.23039747509616332,
+    "share returning": 0.482694596524637,
+    "standard errors from average": -4.04623709280909
+   },
+   "diag_3 = 250": {
+    "returning rows": 4123,
+    "share <30 among returning": 0.2161047780742178,
+    "share returning": 0.39496120318038125,
+    "standard errors from average": -3.96555632707423
+   },
+   "time_in_hospital = up to 2": {
+    "returning rows": 6863,
+    "share <30 among returning": 0.22220603234736996,
+    "share returning": 0.4428884873515746,
+    "standard errors from average": -3.9370965585661786
+   },
+   "weight = [75-100)": {
+    "returning rows": 736,
+    "share <30 among returning": 0.18070652173913043,
+    "share returning": 0.6216216216216216,
+    "standard errors from average": -3.9158746221690746
+   },
+   "pioglitazone = Steady": {
+    "returning rows": 2994,
+    "share <30 among returning": 0.21342685370741482,
+    "share returning": 0.4764481222151496,
+    "standard errors from average": -3.7211192743417496
+   },
+   "metformin = Steady": {
+    "returning rows": 7179,
+    "share <30 among returning": 0.22398662766402005,
+    "share returning": 0.4326523232688483,
+    "standard errors from average": -3.674748459180035
+   }
+  },
+  "discharge disposition, all codes with 100 rows": {
+   "1 Discharged to home": {
+    "rows": 54187,
+    "share returning": 0.4495543211471386,
+    "share <30 among returning": 0.20689655172413793
+   },
+   "11 Expired": {
+    "rows": 1475,
+    "share returning": 0.0,
+    "share <30 among returning": null
+   },
+   "13 Hospice / home": {
+    "rows": 346,
+    "share returning": 0.13872832369942195,
+    "share <30 among returning": 0.375
+   },
+   "14 Hospice / medical facility": {
+    "rows": 341,
+    "share returning": 0.08797653958944282,
+    "share <30 among returning": 0.7666666666666667
+   },
+   "18 NULL": {
+    "rows": 3341,
+    "share returning": 0.40407063753367256,
+    "share <30 among returning": 0.31037037037037035
+   },
+   "2 Discharged/transferred to another short term hospital": {
+    "rows": 1893,
+    "share returning": 0.48019017432646594,
+    "share <30 among returning": 0.33663366336633666
+   },
+   "22 Discharged/transferred to another rehab fac including rehab units of a hospital .": {
+    "rows": 1791,
+    "share returning": 0.5332216638749302,
+    "share <30 among returning": 0.5225130890052356
+   },
+   "23 Discharged/transferred to a long term care hospital.": {
+    "rows": 380,
+    "share returning": 0.42894736842105263,
+    "share <30 among returning": 0.1656441717791411
+   },
+   "25 Not Mapped": {
+    "rows": 882,
+    "share returning": 0.48412698412698413,
+    "share <30 among returning": 0.18969555035128804
+   },
+   "28 Discharged/transferred/referred to a psychiatric hospital of psychiatric distinct part unit of a hospital": {
+    "rows": 130,
+    "share returning": 0.6076923076923076,
+    "share <30 among returning": 0.620253164556962
+   },
+   "3 Discharged/transferred to SNF": {
+    "rows": 12607,
+    "share returning": 0.49877052431189023,
+    "share <30 among returning": 0.2930979643765903
+   },
+   "4 Discharged/transferred to ICF": {
+    "rows": 738,
+    "share returning": 0.45799457994579945,
+    "share <30 among returning": 0.26331360946745563
+   },
+   "5 Discharged/transferred to another type of inpatient care institution": {
+    "rows": 1071,
+    "share returning": 0.5107376283846872,
+    "share <30 among returning": 0.41681901279707495
+   },
+   "6 Discharged/transferred to home with home health service": {
+    "rows": 11589,
+    "share returning": 0.5457761670549659,
+    "share <30 among returning": 0.23636363636363636
+   },
+   "7 Left AMA": {
+    "rows": 557,
+    "share returning": 0.5044883303411131,
+    "share <30 among returning": 0.27402135231316727
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

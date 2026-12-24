@@ -673,3 +673,493 @@ Not needed
 ### Ideas this raises
 - Check whether other methods also rely on these empty-field patterns. This is a warning for use in another hospital.
 - Add the combination of empty fields as one column to any model.
+
+## logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties), 3 (logistic regression, loss matrices), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class
+**Direction:** Logistic regression and the final class choice
+**Researcher was in:** BROAD
+**Motivated by:** the first model fails in its final class choice, but this was only shown inside `explain`. It came before class weights because the other researchers need a logistic regression with a sensible class choice to compare with.
+
+### Hypothesis
+- What we expect: the urgency score is at least 0.06 higher than that of the first model on every fold.
+- Why we expect it: (1) the cut-offs repair most of what can be repaired, and tuning the penalty gives under a tenth of the gain. (2) What then remains is not a wrong rule or wrong probabilities, but probabilities that are too similar between the classes.
+- What result would prove it wrong: a gain below 0.06 on any fold. Reason 1 is wrong if the penalty gives a tenth or more of the gain. Reason 2 is wrong if labels drawn from the model's own probabilities give an urgency score more than 0.01 away from the real one, or if the best factors on the validation fold itself beat the chosen ones by more than 0.01.
+
+### Setup
+- Input features: as in the first model. 8 numeric columns scaled, all others one-hot encoded. `?` is its own category, and categories with fewer than 50 training rows are merged.
+- Model: multinomial logistic regression. Each probability is multiplied by a factor per class and the largest product wins. NO has factor 1.
+- Training choices: L2 penalty with tuned strength. Factors act like costs of missing a class (L3 p18) and are chosen for the urgency score (L5 p50-51).
+- Rows used: all
+
+### Model selection
+- What was being chosen: `C` (inverse penalty strength) and the factors of `>30` and `<30`.
+- Values tried: `C` = 0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1, 3. Factors: a 21 x 21 logarithmic grid, then a finer 13 x 13 grid around the winner.
+- How the winner was picked: highest urgency score on the pooled predictions of 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.03, 0.01, 0.01, 0.03, 0.03, none at the edge. Factors for `>30`: 1.53, 1.53, 1.57, 1.46, 1.53. Factors for `<30`: 4.71, 4.48, 4.71, 4.48, 4.37.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.474 | 0.483 | 0.478 | 0.467 | 0.473 | 0.470 |
+| Urgency score, training | 0.490 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.078 | +0.086 | +0.082 | +0.070 | +0.077 | +0.074 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.686 | 0.610 | 0.646 | - | 0.701 |
+| >30 | 0.472 | 0.426 | 0.447 | - | 0.663 |
+| <30 | 0.210 | 0.385 | 0.271 | 0.330 | 0.677 |
+
+Macro-F1: 0.455. Accuracy: 0.521.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,102 | 11,979 | 7,274 |
+| >30 | 10,771 | 13,631 | 7,587 |
+| <30 | 2,998 | 3,302 | 3,945 |
+
+### Status
+- **Prediction: Supported.** The urgency score rises by 0.070 to 0.086 on the 5 folds.
+- **Reason: Partly confirmed.** The cut-offs give almost all the gain and are well chosen; the probabilities are slightly too cautious on two folds.
+
+### Explanation
+- Reason: the cut-offs, not the penalty, give the gain.
+  Test: keep the first model's penalty (`C` = 1) and only choose the factors.
+  Result: 0.4697, against 0.3965 without factors and 0.4743 with both. The penalty gives 0.0046 of 0.0778, about 6%. Confirmed. Tuning the penalty without factors even lowers the score to 0.387, because shrunken probabilities let `<30` win even less often.
+- Reason: the rule is not badly chosen.
+  Test: search the best factors on the validation fold itself.
+  Result: 0.4757 against 0.4743; the largest difference on a fold is 0.0025. Confirmed.
+- Reason: the probabilities are right, only too similar between classes.
+  Test: draw each patient's class from the model's own probabilities and score the same predictions.
+  Result: expected 0.4666, real 0.4743. The average is within 0.01, but folds 1 and 2 differ by 0.013 and 0.015. Partly confirmed. The errors are on the cautious side: the model expects a ROC-AUC of 0.667 for `<30` and reaches 0.677. Even if its probabilities were exactly true, no better score could be expected from this rule.
+- **Overfitting as the main limit:** rejected. Training urgency is 0.490 against 0.474 in validation. Tuning the penalty raises validation ROC-AUC of `<30` from 0.669 to 0.677 and lowers it in training from 0.703 to 0.695, so some overfitting was removed.
+- What does finding more `<30` patients cost? Doubling the `<30` factor raises recall from 0.385 to 0.872, but F1 of `>30` falls from 0.448 to 0.095 and urgency to 0.328. Halving it gives recall 0.088 and urgency 0.430.
+- Who is still missed? Half of the real `<30` patients (about 1,027 of 2,049 per fold) have no earlier inpatient visit. Recall is 0.19 for them, 0.38 with one visit, 0.54 with two and 0.87 with three or more. In the last group the model calls 79% of patients `<30`, while 26% really are.
+- Simply dividing by the class shares does as well (0.4744).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Look for signals among patients without earlier inpatient visits, who are half of all `<30` patients.
+- Find out whether `<30` against `>30` needs other columns than returning does.
+- Work out which loss matrix the urgency score itself implies.
+
+## logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__balanced_class_weights__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__balanced_class_weights__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties), 3 (logistic regression, loss matrices), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class
+**Direction:** Logistic regression and the final class choice
+**Researcher was in:** BROAD
+**Motivated by:** costs can enter during training (weights) or after it (cut-offs). We had to know whether these are two tools or one before combining them. Oversampling was the alternative, but it mostly copies what weights do.
+
+### Hypothesis
+- What we expect: the urgency score differs from the unweighted model with chosen cut-offs by less than 0.005 on every fold.
+- Why we expect it: if the log-odds are about linear, weighting a class only multiplies its odds. This moves the intercepts, which the cut-offs move anyway, and not the ranking of patients.
+- What result would prove it wrong: a difference of 0.005 or more on any fold. The reason is wrong if, after dividing out the weights, the rank correlation of `<30` with the unweighted model is below 0.98, or if weighting with the most probable class agrees with dividing by class shares on under 90% of patients.
+
+### Setup
+- Input features: as in the compared experiments.
+- Model: the same softmax model and factors, but each training row counts in inverse proportion to its class size.
+- Training choices: `class_weight="balanced"`, justified by the loss matrix (L3 p18). Everything else is unchanged.
+- Rows used: all
+
+### Model selection
+- What was being chosen: `C` and the two factors.
+- Values tried: as in the compared experiment with chosen cut-offs.
+- How the winner was picked: highest inner urgency score, 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.03, 0.01, 0.01, 0.03, 0.01. Factors for `>30`: 1.00, 1.00, 1.03, 0.98, 1.05. Factors for `<30`: 0.95, 0.90, 0.98, 0.95, 1.00.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.473 | 0.480 | 0.478 | 0.465 | 0.471 | 0.472 |
+| Urgency score, training | 0.490 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.003 | +0.000 | -0.001 | -0.003 | +0.001 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.077 | +0.083 | +0.082 | +0.068 | +0.074 | +0.075 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.688 | 0.603 | 0.642 | - | 0.700 |
+| >30 | 0.470 | 0.430 | 0.449 | - | 0.644 |
+| <30 | 0.207 | 0.384 | 0.269 | 0.328 | 0.675 |
+
+Macro-F1: 0.453. Accuracy: 0.518.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,751 | 12,146 | 7,458 |
+| >30 | 10,582 | 13,768 | 7,639 |
+| <30 | 2,938 | 3,372 | 3,935 |
+
+### Status
+- **Prediction: Supported.** The difference is between -0.0033 and +0.0013 on the 5 folds.
+- **Reason: Confirmed.** With the weights divided out, both models rank patients almost identically and choose the same class for 96%.
+
+### Explanation
+- Reason: weights only move the intercepts.
+  Test: divide the weights out of the probabilities and compare with an unweighted model at the same `C`.
+  Result: rank correlation 0.994 for `<30` and 0.982 for `<30` against `>30`. The mean absolute difference of the `<30` probability is 0.0055. Log loss is 0.8716 against 0.8715. Confirmed.
+- Reason: weighting in training and dividing by class shares afterwards are the same decision.
+  Test: compare the weighted model with the most probable class and the unweighted model divided by class shares.
+  Result: the same class for 96.2% of patients; urgency 0.4743 and 0.4746. Confirmed. The chosen factors are also all close to 1: weighting had already done their work.
+- **Weights help the model learn `<30` better:** rejected. ROC-AUC of `<30` against `>30` is 0.6209 with weights and 0.6207 without. Training ROC-AUC of `<30` is slightly higher with weights (0.699 against 0.694) and validation is not, so the extra fit is noise.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Other linear models that give probabilities probably need no class balancing if their cut-offs are chosen; a flexible model may differ.
+
+## logistic_regression__all_columns_one_hot_numbers_as_logarithms_and_ranges__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_numbers_as_logarithms_and_ranges__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (feature maps, penalties), 3 (logistic regression), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Logistic regression and the final class choice
+**Researcher was in:** FOCUS
+**Motivated by:** `numeric_columns__shape_of_the_log_odds_of_each_class` showed that the straight-line assumption fails for earlier visits and `num_medications`. It is an assumption of the method that we could repair directly.
+
+### Hypothesis
+- What we expect: the urgency score is higher on every fold, by less than 0.01.
+- Why we expect it: a straight line gives wrong probabilities for patients with a few or very many earlier visits; a logarithm plus ranges can follow the curve.
+- What result would prove it wrong: any fold is not higher. The reason is wrong if the old model's mean probability of `<30` is already within 0.02 of the observed share in every group of earlier inpatient visits, or if the new model does not come closer.
+
+### Setup
+- Input features: categories as before. Each of the 8 numeric columns enters twice: as a scaled logarithm (`log(1+x)`), and as one-hot ranges (at most 20 of similar size, limits from the training rows).
+- Model: the same softmax model with factors.
+- Training choices: unchanged.
+- Rows used: all
+
+### Model selection
+- What was being chosen: `C` and the two factors.
+- Values tried: as in the compared experiment.
+- How the winner was picked: highest inner urgency score, 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.03, 0.03, 0.03, 0.01, 0.03. Factors for `>30`: 1.53, 1.57, 1.53, 1.57, 1.53. Factors for `<30`: 4.48, 4.60, 4.60, 4.71, 4.60.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.475 | 0.486 | 0.480 | 0.471 | 0.469 | 0.473 |
+| Urgency score, training | 0.492 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.003 | +0.002 | +0.004 | -0.005 | +0.002 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.689 | 0.607 | 0.645 | - | 0.704 |
+| >30 | 0.473 | 0.434 | 0.452 | - | 0.666 |
+| <30 | 0.209 | 0.384 | 0.271 | 0.329 | 0.676 |
+
+Macro-F1: 0.456. Accuracy: 0.521.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,948 | 12,102 | 7,305 |
+| >30 | 10,564 | 13,874 | 7,551 |
+| <30 | 2,948 | 3,367 | 3,930 |
+
+### Status
+- **Prediction: Inconclusive.** Four folds are higher by up to 0.004, but fold 4 is lower by 0.005.
+- **Reason: Rejected.** The curve was wrong mainly for `>30`, not `<30`; better probabilities hardly changed the ranking of `<30`.
+
+### Explanation
+- Reason: the straight line gives wrong probabilities of `<30`.
+  Test: compare mean predicted probability and observed share in six groups of earlier inpatient visits.
+  Result: averaged over the folds, the old model is already within about 0.011 in every group (for example 0.125 predicted and 0.130 observed for one visit). The new model is closer for 0, 1 and 2 visits, but worse for 8 or more (0.416 against 0.488 observed). Rejected.
+- Reason: the curvature matters for `>30`, so it improves probabilities but not the search for `<30`.
+  Test: the same groups for `>30`, plus log loss and ROC-AUC by pair at the same `C`.
+  Result: with one visit, `>30` was predicted 0.390 and observed 0.420, now 0.420. With 5 to 7 visits it was 0.544 against 0.486, now 0.488. Log loss improves on every fold (0.8708 to 0.8686) and so does `>30` against NO (0.6971 to 0.7002). `<30` against `>30` does not (0.6208 to 0.6203). Confirmed.
+- Which part matters? Logarithms of the three earlier-visit columns alone give log loss 0.8692, most of the improvement, with urgency 0.4742.
+- Patients with the same history are hard to rank: ROC-AUC of `<30` is 0.642 among patients with no earlier inpatient visit, 0.606 with one and 0.559 with two.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Use logarithms of the earlier-visit columns whenever good probabilities matter; they cost nothing.
+
+## logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties), 3 (logistic regression), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Logistic regression and the final class choice
+**Researcher was in:** FOCUS
+**Motivated by:** `<30` against NO is much easier to rank (0.73) than `<30` against `>30` (0.62), but one model gives both the same penalty. This attacks the diagnosed weakness directly, unlike another change of cut-offs.
+
+### Hypothesis
+- What we expect: `<30` against `>30` is ranked better on every fold (pair ROC-AUC), and the urgency score falls by more than 0.002 on no fold.
+- Why we expect it: the hard question "when?" can be given a stronger penalty than the easy question "whether?", and so fits less noise.
+- What result would prove it wrong: the pair ROC-AUC is not higher on any one fold, or the urgency score falls by more than 0.002 on a fold. The reason is wrong if the second question does not choose a smaller `C` than the first, or if the first question's `C` ranks `<30` against `>30` equally well.
+
+### Setup
+- Input features: as in the compared experiment.
+- Model: model 1 learns P(returns) on all rows. Model 2 learns P(within 30 days) on returning patients only. P(NO) = 1 - P1, P(`>30`) = P1(1 - P2), P(`<30`) = P1 x P2. Factors are then chosen as before.
+- Training choices: each question has its own L2 penalty strength.
+- Rows used: all for model 1; all rows of returning patients for model 2 (about 33,800 per fold)
+
+### Model selection
+- What was being chosen: `C` of question 1, `C` of question 2, and the two factors.
+- Values tried: all 100 pairs of the ten `C` values of the compared experiment, with the same factor grid.
+- How the winner was picked: highest inner urgency score of the combined probabilities, 3 inner splits.
+- Winner in each of the 5 folds: question 1 `C` = 0.1, 0.03, 0.03, 0.1, 0.03. Question 2 `C` = 0.03, 0.03, 0.03, 0.01, 0.03. Factors for `>30`: 1.57, 1.49, 1.57, 1.53, 1.53. Factors for `<30`: 4.71, 4.26, 4.71, 4.48, 4.60.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.475 | 0.481 | 0.480 | 0.469 | 0.474 | 0.472 |
+| Urgency score, training | 0.489 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.002 | +0.002 | +0.002 | +0.001 | +0.002 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.688 | 0.608 | 0.645 | - | 0.701 |
+| >30 | 0.470 | 0.423 | 0.446 | - | 0.663 |
+| <30 | 0.211 | 0.393 | 0.274 | 0.335 | 0.678 |
+
+Macro-F1: 0.455. Accuracy: 0.519.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,005 | 12,003 | 7,347 |
+| >30 | 10,687 | 13,544 | 7,758 |
+| <30 | 2,955 | 3,259 | 4,031 |
+
+The pair ROC-AUC is not a score of `common/`; it is in `explain`, "ROC-AUC by pair". `<30` against `>30`: 0.6337, 0.6275, 0.6117, 0.6173, 0.6219, average 0.6224. Minus the compared experiment: +0.0024, +0.0014, +0.0004, +0.0027, +0.0009.
+
+### Status
+- **Prediction: Inconclusive.** The pair ROC-AUC rises slightly on all folds, but urgency falls by 0.0021 on fold 1, just over the limit.
+- **Reason: Rejected.** Both questions want similar penalties; the single softmax model can already answer two unrelated questions.
+
+### Explanation
+- Reason: the second question needs a stronger penalty.
+  Test: compare the chosen values, and give question 2 the `C` of question 1.
+  Result: a smaller `C` was chosen in only 2 of 5 folds. With the `C` of question 1 the pair ROC-AUC is 0.6215 instead of 0.6224, and it hardly moves between `C` = 0.01 and 0.1 (0.6217, 0.6226, 0.6208). Rejected.
+- Reason: splitting adds nothing because a three-class softmax already has two free sets of weights.
+  Test: with the same `C` for both questions, the split model should score like the single model.
+  Result: urgency 0.4744 against 0.4743, `<30` against `>30` 0.6215 against 0.6209. Confirmed.
+- **The two questions are the same question:** rejected. The correlation between their weights is -0.03 on average (folds -0.04 to -0.01). This counts every column equally, including rare categories. Discharge to a rehabilitation facility (code 22) raises both; discharge home (code 1) is the strongest sign against an early return but not among the strongest for returning in fold 1.
+- Question 2 overfits more: training against validation is 0.648 and 0.622 for `<30` against `>30`, but 0.709 and 0.697 for `>30` against NO.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the timing question other inputs than the returning question, now that they are separate models.
+
+## logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l1_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l1_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (LASSO, ridge), 3 (logistic regression), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Logistic regression and the final class choice
+**Researcher was in:** FOCUS
+**Motivated by:** a stronger L2 penalty raised the ROC-AUC of `<30` from 0.669 to 0.677, so some weights were noise. L1 shows whether the noise sits in columns that can simply be removed.
+
+### Hypothesis
+- What we expect: the urgency score differs from the L2 penalty by less than 0.005 on every fold, while under a third of the one-hot columns keep a weight.
+- Why we expect it: many rare categories only add noise, and the signal is in few columns.
+- What result would prove it wrong: a difference of 0.005 or more on any fold, or a third or more of the columns kept. The reason is wrong if an almost unpenalised model (`C` = 1) on the kept columns ranks `<30` no better than the first model on all columns, or if an equally large random set of columns does as well as the kept ones.
+
+### Setup
+- Input features: as in the compared experiment (about 706 columns after one-hot encoding).
+- Model: the same softmax model with factors, trained with the `saga` solver.
+- Training choices: L1 instead of L2 penalty. Tolerance 0.001, at most 2,000 rounds; the final models stopped after 195 to 233.
+- Rows used: all
+- Corrected and run again: the first run chose `C` = 0.3, its largest value, in all 5 folds, so 1 and 3 were added and 0.001 dropped. The check of the strongest columns favoured columns that are almost always 1 and was corrected. A check with stronger L1 penalties was added.
+
+### Model selection
+- What was being chosen: `C` and the two factors.
+- Values tried: `C` = 0.003, 0.01, 0.03, 0.1, 0.3, 1, 3; the same factor grid.
+- How the winner was picked: highest inner urgency score, 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.3, 0.3, 0.3, 0.3, 1. Factors for `>30`: 1.57, 1.49, 1.49, 1.53, 1.53. Factors for `<30`: 4.83, 4.37, 4.60, 4.60, 4.71.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.474 | 0.483 | 0.478 | 0.465 | 0.471 | 0.472 |
+| Urgency score, training | 0.491 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.000 | +0.000 | -0.002 | -0.002 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.689 | 0.600 | 0.641 | - | 0.701 |
+| >30 | 0.469 | 0.424 | 0.445 | - | 0.663 |
+| <30 | 0.207 | 0.397 | 0.272 | 0.335 | 0.677 |
+
+Macro-F1: 0.453. Accuracy: 0.516.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,601 | 12,079 | 7,675 |
+| >30 | 10,485 | 13,559 | 7,945 |
+| <30 | 2,891 | 3,285 | 4,069 |
+
+### Status
+- **Prediction: Refuted.** The score is within 0.0022 on every fold, but 576 to 680 of about 706 columns were kept.
+- **Reason: Rejected.** Removing columns did not remove the noise; shrinking the weights did, and many weak columns each add a little.
+
+### Explanation
+- Reason: the removed columns were the noise.
+  Test: train with almost no penalty (`C` = 1) on the kept columns only.
+  Result: ROC-AUC of `<30` is 0.6701, against 0.6693 on all columns. The same kept columns with a strong L2 penalty (`C` = 0.03) give 0.6770. Rejected: the improvement comes from shrinking, not from removing.
+- Reason: the kept columns are better than chance.
+  Test: compare with an equally large random set, both with `C` = 0.03.
+  Result: urgency 0.4745 against 0.4630, lower for the random set on every fold. Confirmed, though in fold 5 the difference is only 0.001 because 680 columns were kept.
+- Reason: a few columns hold most of the signal and a long tail adds a little each.
+  Test: train on only the strongest columns, and with stronger L1 penalties.
+  Result: the strongest 5, 10, 20, 40 and 80 columns give urgency 0.438, 0.445, 0.456, 0.464 and 0.470. L1 with 74, 139 and 318 columns gives 0.463, 0.469 and 0.474. Confirmed: under half of the columns are enough, but a fifth is not quite.
+- Which columns are kept is unstable: 441 are kept in every fold and 714 in at least one, as expected for LASSO with related columns (L2 p55). Do not call a single category unimportant because of this model.
+- The strongest columns in fold 1 are `number_inpatient`, discharge codes 11 and 1, `number_emergency` and discharge code 6.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- A model on the 80 strongest columns loses only about 0.004, which would make kernels or products of columns much cheaper.
+
+## logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__costs_derived_from_urgency_score
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__costs_derived_from_urgency_score.py
+**Lectures:** 3 (loss matrices), 5 (the metric may differ from the training loss)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Logistic regression and the final class choice
+**Researcher was in:** FOCUS
+**Motivated by:** the searched factors were stable (about 1.5 and 4.6), but nothing explained why these numbers. Deriving them also tests whether the search left anything unused.
+
+### Hypothesis
+- What we expect: the urgency score is within 0.003 of the searched factors on every fold, without a search.
+- Why we expect it: each part of the score is F = (1+b) hits / (b real + predicted), with b = 1 or 4. One more patient predicted as a class, with probability p, changes F by about ((1+b)p - F) / (b real + predicted). The best rule is therefore a loss matrix: gain = a p - c, with a = (1+b) / (b real + predicted) and c = F a / (1+b). The searched factors leave out c, which costs almost nothing because c is similar for the three classes.
+- What result would prove it wrong: a difference of 0.003 or more on any fold. The reason is wrong if the derived rule is more than 0.001 below the searched factors on the inner predictions, or if the largest c is over twice the smallest.
+
+### Setup
+- Input features: as in the compared experiment.
+- Model: the same model. Only the final choice changes: the class with the largest a p - c.
+- Training choices: a and c depend on the predictions they lead to, so the script repeats "predict, recompute a and c" for 100 rounds on the inner predictions, in half steps, and keeps the best round.
+- Rows used: all
+
+### Model selection
+- What was being chosen: `C`, by the same procedure as in the compared experiment. a and c were calculated, not searched.
+- Values tried: the same ten values of `C`.
+- How the winner was picked: highest inner urgency score with searched factors.
+- Winner in each of the 5 folds: `C` = 0.01, 0.01, 0.01, 0.03, 0.03. Fold 1 differs from the compared experiment (0.03) because two values are almost tied and this run used the other machine.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.474 | 0.481 | 0.477 | 0.467 | 0.471 | 0.471 |
+| Urgency score, training | 0.488 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.002 | -0.001 | +0.001 | -0.002 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.683 | 0.619 | 0.650 | - | 0.701 |
+| >30 | 0.475 | 0.427 | 0.450 | - | 0.663 |
+| <30 | 0.210 | 0.371 | 0.268 | 0.322 | 0.677 |
+
+Macro-F1: 0.456. Accuracy: 0.524.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,548 | 11,717 | 7,090 |
+| >30 | 11,093 | 13,659 | 7,237 |
+| <30 | 3,059 | 3,385 | 3,801 |
+
+### Status
+- **Prediction: Supported.** The difference is between -0.0024 and +0.0010 on the 5 folds.
+- **Reason: Partly confirmed.** The derivation reproduces the search, but leaving out c is only harmless because the searched `<30` factor grows to compensate.
+
+### Explanation
+- Reason: the derived loss matrix is the best rule for this score.
+  Test: compare both rules on the inner predictions, and on exactly the same model in each validation fold.
+  Result: inner scores 0.4739 against 0.4743, never more than 0.0007 lower. On the same model 0.4736 against 0.4742 (folds -0.0026 to +0.0007). They choose the same class for 97.5% of patients. Confirmed: no simple rule based on these probabilities was missed by the search.
+- Reason: c is similar for the three classes, so it can be left out.
+  Test: compare the sizes of c, and use the derived a without c.
+  Result: the largest c is 1.29 to 1.43 times the smallest, as expected. But a without c gives only 0.4675 and recall of `<30` 0.274 instead of 0.371. This part is rejected: the searched rule works without c only because its `<30` factor is 4.57 instead of 3.93.
+- What costs does the urgency score imply? Finding a `<30` patient is worth 3.9 times as much as finding a NO patient, and a `>30` patient 1.6 times.
+- **"One miss equals four false alarms, so use factors 1, 1, 4":** rejected. This gives 0.424, because F1 of `>30` falls to 0.207. The `>30` class needs its own factor.
+- The rule can also be calculated without labels, from the inner probabilities alone, and does as well (0.4742).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Use the derived rule for any model with trustworthy probabilities; it needs no grid.
+
+## logistic_regression_for_returning__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__two_chosen_cutoffs_on_one_score
+
+**Script:** experiments/logistic_regression_for_returning__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__two_chosen_cutoffs_on_one_score.py
+**Lectures:** 2 (penalties), 3 (logistic regression, cut-offs), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class
+**Direction:** Logistic regression and the final class choice
+**Researcher was in:** FOCUS
+**Motivated by:** the first model seemed to see whether patients return and hardly when. If so, `<30` would just be the high end of one risk scale. Removing the timing completely tests this more sharply than adding to the model.
+
+### Hypothesis
+- What we expect: the urgency score is lower than that of the three-class model on every fold, but by less than 0.03, although this model never sees who returned within 30 days.
+- Why we expect it: `<30` patients look like more extreme `>30` patients on one scale of risk.
+- What result would prove it wrong: the score is not lower on any one fold, or is lower by 0.03 or more. The reason is wrong if the probability of returning keeps less than half of the three-class model's ability to rank `<30` above `>30` (pair ROC-AUC minus 0.5).
+
+### Setup
+- Input features: as in the compared experiments.
+- Model: one binary logistic regression for "returns". Two cut-offs on its probability: below the first NO, between them `>30`, above the second `<30`.
+- Training choices: L2 penalty. The timing labels are used only to choose `C` and the cut-offs. For ROC-AUC, the probability of returning ranks both `>30` and `<30`.
+- Rows used: all
+- Run again with one extra check (why so little is lost). It ran on the other machine, so the numbers changed slightly; the conclusions did not.
+
+### Model selection
+- What was being chosen: `C` and the two cut-offs.
+- Values tried: ten values of `C` from 0.0001 to 3; every pair out of 199 levels of risk.
+- How the winner was picked: highest inner urgency score, 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.3, 0.3, 0.03, 0.03, 0.03. Lower cut-off 0.440, 0.442, 0.444, 0.449, 0.447. Upper cut-off 0.623, 0.623, 0.618, 0.608, 0.617.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.449 | 0.451 | 0.456 | 0.439 | 0.451 | 0.446 |
+| Urgency score, training | 0.454 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.026 | -0.032 | -0.022 | -0.028 | -0.022 | -0.024 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.052 | +0.054 | +0.060 | +0.042 | +0.055 | +0.050 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.684 | 0.625 | 0.653 | - | 0.701 |
+| >30 | 0.418 | 0.401 | 0.409 | - | 0.656 |
+| <30 | 0.204 | 0.314 | 0.247 | 0.283 | 0.645 |
+
+Macro-F1: 0.436. Accuracy: 0.512.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,848 | 14,074 | 4,433 |
+| >30 | 11,008 | 12,828 | 8,153 |
+| <30 | 3,230 | 3,796 | 3,219 |
+
+### Status
+- **Prediction: Inconclusive.** The score is lower on all folds, by 0.026 on average, but fold 1 loses 0.032, over the limit.
+- **Reason: Rejected.** Early return is not the high end of one risk scale; timing has its own signals, mainly the discharge destination.
+
+### Explanation
+- Reason: `<30` patients are more extreme `>30` patients.
+  Test: rank `<30` against `>30` by the probability of returning.
+  Result: pair ROC-AUC 0.534 against 0.621 for the three-class model. Only 28% of the ability is kept (folds 16% to 32%). Rejected.
+  Among returning patients, the share returning early does not rise steadily with risk: 0.26 in the lowest tenth, 0.22 in the middle and 0.31 in the highest.
+- Reason: timing is a second question, answered mainly by where the patient is discharged to.
+  Test: add one group of columns at a time to the risk and rank `<30` against `>30` again.
+  Result: 0.595 with discharge disposition, 0.574 with diagnoses, 0.564 with administrative columns, 0.556 with earlier visits, 0.546 with the stay and 0.545 with demographics. Confirmed.
+- Reason: the missing timing hurts patients sent to other care facilities.
+  Test: let both models call equally many patients `<30`, and compare recall by destination.
+  Result: for other care facilities (codes 2, 3, 4, 5, 22, 23, 28) recall is 0.27 without timing and 0.54 with it. For patients sent home (codes 1, 6) it is 0.35 and 0.27. Confirmed.
+- Why is only 0.026 lost? `<30` against NO hardly needs timing: 0.717 against 0.735. The loss is in F1 of `>30` (-0.038) and F2 of `<30` (-0.046); F1 of NO is about 0.008 higher.
+- The one-score model finds almost nobody without earlier inpatient visits: recall 0.06, against 0.19 for the three-class model.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Describe the discharge destination by kind of care instead of single codes.
+- Test whether an early return after a transfer is planned care, using the diagnosis and the admission type.
