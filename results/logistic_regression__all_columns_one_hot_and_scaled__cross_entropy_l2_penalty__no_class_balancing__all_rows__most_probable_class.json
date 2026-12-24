@@ -1,0 +1,1150 @@
+{
+ "name": "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class",
+ "kind": "experiment",
+ "script": "experiments/logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class.py",
+ "hypothesis": "Prediction: recall of <30 is below 0.05 on every fold.\nWhy: the model can rank <30 patients better than chance (ROC-AUC above 0.55), and its probabilities are\nabout right, but <30 is so rare (11%) that its probability is almost never the largest of the three. The\nfailure is therefore in the final class choice and not in what the model learned.\nWrong if: recall of <30 is 0.05 or more on any fold. The reason is wrong if ROC-AUC of <30 is 0.55 or less, if the\nprobabilities of <30 are far from the observed shares, or if dividing the same probabilities by the class\nshares does not raise the recall of <30 clearly.",
+ "compare_to": [],
+ "lectures": [
+  2,
+  3,
+  5
+ ],
+ "machine": "pc",
+ "seconds": 249.6,
+ "peak_memory_gb": 0.58,
+ "scores": [
+  {
+   "precision NO": 0.61828715739434,
+   "recall NO": 0.843192868719611,
+   "F1 NO": 0.7134347546603814,
+   "F2 NO": 0.7860097070876848,
+   "ROC-AUC NO": 0.7011826380629589,
+   "precision >30": 0.5088694165419961,
+   "recall >30": 0.37203125,
+   "F1 >30": 0.4298221861178807,
+   "F2 >30": 0.3931767891938307,
+   "ROC-AUC >30": 0.6602462002096436,
+   "precision <30": 0.4371584699453552,
+   "recall <30": 0.03896736483195324,
+   "F1 <30": 0.07155635062611806,
+   "F2 <30": 0.047647409172126266,
+   "ROC-AUC <30": 0.6784869110173327,
+   "macro-F1": 0.40493776380146,
+   "accuracy": 0.5885402455661665,
+   "urgency": 0.3969681166501295
+  },
+  {
+   "precision NO": 0.6173835788850226,
+   "recall NO": 0.8452260287857287,
+   "F1 NO": 0.7135583793265734,
+   "F2 NO": 0.7871288063279908,
+   "ROC-AUC NO": 0.7027573807089563,
+   "precision >30": 0.5058926233085989,
+   "recall >30": 0.36139694418459617,
+   "F1 >30": 0.4216078574026919,
+   "F2 >30": 0.38329254580329386,
+   "ROC-AUC >30": 0.6589848570688239,
+   "precision <30": 0.3557312252964427,
+   "recall <30": 0.04364694471387003,
+   "F1 <30": 0.07775377969762419,
+   "F2 <30": 0.052934948829549466,
+   "ROC-AUC <30": 0.678407869557239,
+   "macro-F1": 0.40430667214229654,
+   "accuracy": 0.5859230182095737,
+   "urgency": 0.39603372851960494
+  },
+  {
+   "precision NO": 0.6162391887861617,
+   "recall NO": 0.8370467895483087,
+   "F1 NO": 0.7098685905694408,
+   "F2 NO": 0.7810728056248583,
+   "ROC-AUC NO": 0.6936331217401425,
+   "precision >30": 0.5153714773697694,
+   "recall >30": 0.3778960551033187,
+   "F1 >30": 0.4360549132947977,
+   "F2 >30": 0.39919301494906734,
+   "ROC-AUC >30": 0.6592266211483921,
+   "precision <30": 0.36231884057971014,
+   "recall <30": 0.03674669279764821,
+   "F1 <30": 0.06672597864768683,
+   "F2 <30": 0.04479751523115518,
+   "ROC-AUC <30": 0.6541791985246971,
+   "macro-F1": 0.4042164941706418,
+   "accuracy": 0.5875539529038956,
+   "urgency": 0.3969070063651312
+  },
+  {
+   "precision NO": 0.6176733780760626,
+   "recall NO": 0.839209726443769,
+   "F1 NO": 0.7115979381443299,
+   "F2 NO": 0.7830402722631877,
+   "ROC-AUC NO": 0.6974985946857565,
+   "precision >30": 0.5085178875638842,
+   "recall >30": 0.3734751329371286,
+   "F1 >30": 0.43065825067628494,
+   "F2 >30": 0.39442389006342493,
+   "ROC-AUC >30": 0.6606087886525659,
+   "precision <30": 0.3880597014925373,
+   "recall <30": 0.0381791483113069,
+   "F1 <30": 0.06951871657754011,
+   "F2 <30": 0.04657828735220351,
+   "ROC-AUC <30": 0.6644188498680244,
+   "macro-F1": 0.4039249684660517,
+   "accuracy": 0.58715245534495,
+   "urgency": 0.3962781587242728
+  },
+  {
+   "precision NO": 0.6173553719008265,
+   "recall NO": 0.8322698268003647,
+   "F1 NO": 0.7088815080015528,
+   "F2 NO": 0.7780955266845953,
+   "ROC-AUC NO": 0.6975485694028104,
+   "precision >30": 0.5032406439473134,
+   "recall >30": 0.37650555294853744,
+   "F1 >30": 0.4307444523979957,
+   "F2 >30": 0.3964750452973151,
+   "ROC-AUC >30": 0.6589585941089633,
+   "precision <30": 0.3744292237442922,
+   "recall <30": 0.04007820136852395,
+   "F1 <30": 0.07240618101545254,
+   "F2 <30": 0.04879209806021659,
+   "ROC-AUC <30": 0.6709795267076832,
+   "macro-F1": 0.40401071380500037,
+   "accuracy": 0.5846439493228484,
+   "urgency": 0.3961393528199217
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.6225882003048441,
+   "recall NO": 0.8483144644530557,
+   "F1 NO": 0.7181312378726643,
+   "F2 NO": 0.7909601851414537,
+   "ROC-AUC NO": 0.7132328638256612,
+   "precision >30": 0.5283777265662682,
+   "recall >30": 0.38528273867677515,
+   "F1 >30": 0.4456246610016272,
+   "F2 >30": 0.4073461967524687,
+   "ROC-AUC >30": 0.6794436887589124,
+   "precision <30": 0.4250309789343247,
+   "recall <30": 0.0418701171875,
+   "F1 <30": 0.07623069229914435,
+   "F2 <30": 0.051079672375279224,
+   "ROC-AUC <30": 0.7011387836502259,
+   "macro-F1": 0.4133288637244786,
+   "accuracy": 0.5964184319720462,
+   "urgency": 0.40494519041652355
+  },
+  {
+   "precision NO": 0.6220812324408804,
+   "recall NO": 0.8466914837043227,
+   "F1 NO": 0.7172122356171436,
+   "F2 NO": 0.7896676003646618,
+   "ROC-AUC NO": 0.712907996551496,
+   "precision >30": 0.5276365776660067,
+   "recall >30": 0.38557184750733137,
+   "F1 >30": 0.44555394903307427,
+   "F2 >30": 0.40751638578713767,
+   "ROC-AUC >30": 0.6796878867766492,
+   "precision <30": 0.43403205918618987,
+   "recall <30": 0.04301600879872907,
+   "F1 <30": 0.07827440515899489,
+   "F2 <30": 0.0524699639268998,
+   "ROC-AUC <30": 0.700972878278553,
+   "macro-F1": 0.413680196603071,
+   "accuracy": 0.5959015386295684,
+   "urgency": 0.40507871619237257
+  },
+  {
+   "precision NO": 0.625100713897581,
+   "recall NO": 0.8449887287556039,
+   "F1 NO": 0.7185998922994077,
+   "F2 NO": 0.7894487749239208,
+   "ROC-AUC NO": 0.7148928205768321,
+   "precision >30": 0.5268913306345618,
+   "recall >30": 0.391469083238936,
+   "F1 >30": 0.4491954641208373,
+   "F2 >30": 0.4126827259625283,
+   "ROC-AUC >30": 0.6795644668203441,
+   "precision <30": 0.43973214285714285,
+   "recall <30": 0.04802535348610434,
+   "F1 <30": 0.0865934065934066,
+   "F2 <30": 0.058436165163739916,
+   "ROC-AUC <30": 0.7063823590900012,
+   "macro-F1": 0.4181295876712172,
+   "accuracy": 0.5973446497284611,
+   "urgency": 0.4087438405279949
+  },
+  {
+   "precision NO": 0.6225638159120551,
+   "recall NO": 0.8462200835760415,
+   "F1 NO": 0.7173635338951211,
+   "F2 NO": 0.7894948253863239,
+   "ROC-AUC NO": 0.7141672290197189,
+   "precision >30": 0.5252266666666666,
+   "recall >30": 0.384762648954874,
+   "F1 >30": 0.4441537941143308,
+   "F2 >30": 0.40650540741352265,
+   "ROC-AUC >30": 0.679039767821157,
+   "precision <30": 0.4466357308584687,
+   "recall <30": 0.04693977078761278,
+   "F1 <30": 0.08495145631067962,
+   "F2 <30": 0.057172557172557176,
+   "ROC-AUC <30": 0.7045856809026296,
+   "macro-F1": 0.4154895947733772,
+   "accuracy": 0.5955896400207418,
+   "urgency": 0.40622996172733633
+  },
+  {
+   "precision NO": 0.6234853984030376,
+   "recall NO": 0.8484372625500228,
+   "F1 NO": 0.7187717924234784,
+   "F2 NO": 0.7913349554699866,
+   "ROC-AUC NO": 0.7140439111107872,
+   "precision >30": 0.5281535746751511,
+   "recall >30": 0.38588060634474136,
+   "F1 >30": 0.4459444206153916,
+   "F2 >30": 0.4078539868687286,
+   "ROC-AUC >30": 0.6792657241910928,
+   "precision <30": 0.44876325088339225,
+   "recall <30": 0.0464690815953165,
+   "F1 <30": 0.08421750663129973,
+   "F2 <30": 0.056620597414177444,
+   "ROC-AUC <30": 0.7031801379751786,
+   "macro-F1": 0.4163112398900566,
+   "accuracy": 0.5971314327824556,
+   "urgency": 0.40711227015101575
+  }
+ ],
+ "confusion": [
+  [
+   41428,
+   7655,
+   272
+  ],
+  [
+   19695,
+   11908,
+   386
+  ],
+  [
+   5979,
+   3861,
+   405
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  9.0,
+  8.8,
+  8.4,
+  8.5,
+  8.8
+ ],
+ "explain": {
+  "fold 1": {
+   "iterations": [
+    392
+   ],
+   "columns after one-hot": 710,
+   "<30 by tenth: mean predicted": [
+    0.027794417906792063,
+    0.05034751971088667,
+    0.06263044116961886,
+    0.0738323323632687,
+    0.0855639903669515,
+    0.0984251474317313,
+    0.11469958998541746,
+    0.136932591435522,
+    0.17426886650331552,
+    0.2888475208215477
+   ],
+   "<30 by tenth: observed share": [
+    0.031642116748499725,
+    0.05128205128205128,
+    0.06710310965630115,
+    0.088379705400982,
+    0.09110747408619749,
+    0.09006550218340612,
+    0.12445414847161572,
+    0.11626637554585152,
+    0.1784934497816594,
+    0.2816593886462882
+   ],
+   "largest probability of <30": 0.7706770598134345,
+   "mean probabilities of real <30 patients": [
+    0.449855340212206,
+    0.38898855972203733,
+    0.16115610006575581
+   ],
+   "divided by class shares": {
+    "urgency": 0.4741094273180182,
+    "recall <30": 0.4403312226010716,
+    "precision <30": 0.20323741007194246,
+    "ROC-AUC NO": 0.7011826380629589,
+    "ROC-AUC >30": 0.6602462002096436,
+    "ROC-AUC <30": 0.6784869110173327
+   },
+   "ROC-AUC by pair": {
+    "<30 against NO": 0.7377390165477093,
+    "<30 against >30": 0.6212688748173405,
+    ">30 against NO": 0.6944348124746758
+   },
+   "training scores": {
+    "urgency": 0.40494519041652355,
+    "recall <30": 0.0418701171875,
+    "precision <30": 0.4250309789343247,
+    "ROC-AUC NO": 0.7132328638256612,
+    "ROC-AUC >30": 0.6794436887589124,
+    "ROC-AUC <30": 0.7011387836502259
+   },
+   "fewer patients": {
+    "0.1": {
+     "training": {
+      "urgency": 0.40982506766012666,
+      "recall <30": 0.03579952267303103,
+      "precision <30": 0.46153846153846156,
+      "ROC-AUC NO": 0.7153651585395311,
+      "ROC-AUC >30": 0.6918770766105087,
+      "ROC-AUC <30": 0.7020008682706254
+     },
+     "validation": {
+      "urgency": 0.3862629719405875,
+      "recall <30": 0.028738431563565515,
+      "precision <30": 0.3390804597701149,
+      "ROC-AUC NO": 0.6802939329318506,
+      "ROC-AUC >30": 0.6403586740041929,
+      "ROC-AUC <30": 0.6489747358710973
+     }
+    },
+    "0.3": {
+     "training": {
+      "urgency": 0.4124988304377277,
+      "recall <30": 0.04903536977491962,
+      "precision <30": 0.4728682170542636,
+      "ROC-AUC NO": 0.7206207917668568,
+      "ROC-AUC >30": 0.6865151949342033,
+      "ROC-AUC <30": 0.7120619540412745
+     },
+     "validation": {
+      "urgency": 0.39224548781910595,
+      "recall <30": 0.03653190452995616,
+      "precision <30": 0.3968253968253968,
+      "ROC-AUC NO": 0.6929032920327309,
+      "ROC-AUC >30": 0.6481710298742138,
+      "ROC-AUC <30": 0.6696786928594793
+     }
+    }
+   },
+   "without a group": {
+    "earlier visits": {
+     "urgency": 0.3771326209527451,
+     "recall <30": 0.02143205065757428,
+     "precision <30": 0.3492063492063492,
+     "ROC-AUC NO": 0.6664619683708237,
+     "ROC-AUC >30": 0.6409627161949685,
+     "ROC-AUC <30": 0.6424673182540743
+    },
+    "diagnoses": {
+     "urgency": 0.37747708154461107,
+     "recall <30": 0.02679006332196785,
+     "precision <30": 0.4954954954954955,
+     "ROC-AUC NO": 0.6918913686336173,
+     "ROC-AUC >30": 0.6531381158280922,
+     "ROC-AUC <30": 0.6829132463656082
+    },
+    "discharge disposition": {
+     "urgency": 0.3820776533087425,
+     "recall <30": 0.025815879201169022,
+     "precision <30": 0.44537815126050423,
+     "ROC-AUC NO": 0.6821922884302007,
+     "ROC-AUC >30": 0.6434330974842766,
+     "ROC-AUC <30": 0.6495122972784629
+    },
+    "demographics": {
+     "urgency": 0.3929736841987128,
+     "recall <30": 0.03750608865075499,
+     "precision <30": 0.41621621621621624,
+     "ROC-AUC NO": 0.6983578015803276,
+     "ROC-AUC >30": 0.6569791011530398,
+     "ROC-AUC <30": 0.6777066417421134
+    },
+    "administrative": {
+     "urgency": 0.38779478617733987,
+     "recall <30": 0.039454456892352656,
+     "precision <30": 0.44021739130434784,
+     "ROC-AUC NO": 0.6920144991823411,
+     "ROC-AUC >30": 0.6481563548218029,
+     "ROC-AUC <30": 0.6769163145187439
+    }
+   },
+   "strongest weights <30 minus NO": {
+    "onehotencoder__discharge_disposition_id_28": 1.7303652475207578,
+    "onehotencoder__discharge_disposition_id_15": 1.6854915356200708,
+    "onehotencoder__diag_1_V58": 1.5172904050941782,
+    "onehotencoder__discharge_disposition_id_22": 1.3349382618118888,
+    "onehotencoder__diag_1_250.41": 1.1914548835820322,
+    "onehotencoder__diag_1_282": 1.0411772301549014,
+    "onehotencoder__discharge_disposition_id_5": 1.0357368674924408,
+    "onehotencoder__diag_1_443": 1.0183876010768163,
+    "onehotencoder__discharge_disposition_id_11": -5.475288565332971,
+    "onehotencoder__discharge_disposition_id_14": -1.4817128308086311,
+    "onehotencoder__discharge_disposition_id_13": -1.309314403671042,
+    "onehotencoder__diag_1_654": -1.2037445266752758,
+    "onehotencoder__medical_specialty_Otolaryngology": -1.168707562124118,
+    "onehotencoder__diag_1_250.2": -1.0837515852135564,
+    "onehotencoder__admission_type_id_infrequent_sklearn": -1.0808599496242264,
+    "onehotencoder__diag_2_458": -1.0805856229903268
+   },
+   "strongest weights <30 minus >30": {
+    "onehotencoder__discharge_disposition_id_14": 1.3621417901017228,
+    "onehotencoder__discharge_disposition_id_28": 1.109692509808047,
+    "onehotencoder__diag_3_255": 1.0959470383961367,
+    "onehotencoder__diag_3_716": 1.0761054096444487,
+    "onehotencoder__diag_1_V58": 0.9458679950128658,
+    "onehotencoder__diag_1_298": 0.9340960784838805,
+    "onehotencoder__diag_3_569": 0.8999671403105198,
+    "onehotencoder__diag_1_157": 0.8663403336399798,
+    "onehotencoder__diag_1_V55": -1.033050308749529,
+    "onehotencoder__medical_specialty_Otolaryngology": -0.9690007705590835,
+    "onehotencoder__discharge_disposition_id_23": -0.9103375529518549,
+    "onehotencoder__diag_1_386": -0.888124006975072,
+    "onehotencoder__diag_1_726": -0.886975825038246,
+    "onehotencoder__diag_1_250.2": -0.8471307221782547,
+    "onehotencoder__diag_2_458": -0.793722561995239,
+    "onehotencoder__medical_specialty_Psychology": -0.7891934557052932
+   }
+  },
+  "fold 2": {
+   "iterations": [
+    384
+   ],
+   "columns after one-hot": 707,
+   "<30 by tenth: mean predicted": [
+    0.027487626459465602,
+    0.05066213389297547,
+    0.06226506723257495,
+    0.07316949797396505,
+    0.08440758315186879,
+    0.0978495746235472,
+    0.11398920886953988,
+    0.1362935851174859,
+    0.17423615011625176,
+    0.3033606216598632
+   ],
+   "<30 by tenth: observed share": [
+    0.03433242506811989,
+    0.05286103542234333,
+    0.06379498364231188,
+    0.07360959651035986,
+    0.09432933478735006,
+    0.10141766630316248,
+    0.11886586695747,
+    0.14394765539803708,
+    0.16303162486368594,
+    0.2780806979280262
+   ],
+   "largest probability of <30": 0.8766930767995609,
+   "mean probabilities of real <30 patients": [
+    0.4458039132057309,
+    0.3915105179268718,
+    0.16268556886739635
+   ],
+   "divided by class shares": {
+    "urgency": 0.47189804731348756,
+    "recall <30": 0.4267701260911736,
+    "precision <30": 0.2004099294010476,
+    "ROC-AUC NO": 0.7027573807089563,
+    "ROC-AUC >30": 0.6589848570688239,
+    "ROC-AUC <30": 0.678407869557239
+   },
+   "ROC-AUC by pair": {
+    "<30 against NO": 0.7394179974804967,
+    "<30 against >30": 0.6163714377224652,
+    ">30 against NO": 0.6964212875354825
+   },
+   "training scores": {
+    "urgency": 0.40507871619237257,
+    "recall <30": 0.04301600879872907,
+    "precision <30": 0.43403205918618987,
+    "ROC-AUC NO": 0.712907996551496,
+    "ROC-AUC >30": 0.6796878867766492,
+    "ROC-AUC <30": 0.700972878278553
+   },
+   "fewer patients": {
+    "0.1": {
+     "training": {
+      "urgency": 0.4064446670344688,
+      "recall <30": 0.03549571603427173,
+      "precision <30": 0.3918918918918919,
+      "ROC-AUC NO": 0.7152721594289113,
+      "ROC-AUC >30": 0.6877913153847315,
+      "ROC-AUC <30": 0.7095111239110087
+     },
+     "validation": {
+      "urgency": 0.3837125885920159,
+      "recall <30": 0.028612997090203686,
+      "precision <30": 0.2532188841201717,
+      "ROC-AUC NO": 0.6827529121468835,
+      "ROC-AUC >30": 0.6363255800262546,
+      "ROC-AUC <30": 0.6543436633882802
+     }
+    },
+    "0.3": {
+     "training": {
+      "urgency": 0.4078450805541549,
+      "recall <30": 0.03875656035526847,
+      "precision <30": 0.4423963133640553,
+      "ROC-AUC NO": 0.7163255208695705,
+      "ROC-AUC >30": 0.6857404692788095,
+      "ROC-AUC <30": 0.7046436507293928
+     },
+     "validation": {
+      "urgency": 0.3981358057084147,
+      "recall <30": 0.0446168768186227,
+      "precision <30": 0.3524904214559387,
+      "ROC-AUC NO": 0.6955473400193074,
+      "ROC-AUC >30": 0.6517529587670499,
+      "ROC-AUC <30": 0.6629339075871568
+     }
+    }
+   },
+   "without a group": {
+    "earlier visits": {
+     "urgency": 0.37355048451482914,
+     "recall <30": 0.01697381183317168,
+     "precision <30": 0.26717557251908397,
+     "ROC-AUC NO": 0.6663881428795697,
+     "ROC-AUC >30": 0.6391195891699851,
+     "ROC-AUC <30": 0.6371542084805907
+    },
+    "diagnoses": {
+     "urgency": 0.37636651761437706,
+     "recall <30": 0.027158098933074686,
+     "precision <30": 0.37583892617449666,
+     "ROC-AUC NO": 0.6932306426645602,
+     "ROC-AUC >30": 0.6520604763598742,
+     "ROC-AUC <30": 0.6767396518730174
+    },
+    "discharge disposition": {
+     "urgency": 0.38276542902797567,
+     "recall <30": 0.025703200775945685,
+     "precision <30": 0.381294964028777,
+     "ROC-AUC NO": 0.685522540504296,
+     "ROC-AUC >30": 0.6469167750500509,
+     "ROC-AUC <30": 0.6533050972672699
+    },
+    "demographics": {
+     "urgency": 0.39317074908765,
+     "recall <30": 0.0431619786614937,
+     "precision <30": 0.357429718875502,
+     "ROC-AUC NO": 0.6986590702386974,
+     "ROC-AUC >30": 0.6546460710003708,
+     "ROC-AUC <30": 0.6787892888038378
+    },
+    "administrative": {
+     "urgency": 0.3845157722929485,
+     "recall <30": 0.03588748787584869,
+     "precision <30": 0.33035714285714285,
+     "ROC-AUC NO": 0.6941509263297607,
+     "ROC-AUC >30": 0.646414763395883,
+     "ROC-AUC <30": 0.6786399264090824
+    }
+   },
+   "strongest weights <30 minus NO": {
+    "onehotencoder__discharge_disposition_id_28": 1.7816803917202944,
+    "onehotencoder__diag_1_V58": 1.5452377807499755,
+    "onehotencoder__discharge_disposition_id_22": 1.451539233521943,
+    "onehotencoder__diag_1_443": 1.2098316373302909,
+    "onehotencoder__discharge_disposition_id_5": 1.2028943978312954,
+    "onehotencoder__medical_specialty_Hematology": 1.0810890939550803,
+    "onehotencoder__diag_1_282": 0.9632546761337997,
+    "onehotencoder__diag_1_642": 0.9331766955862927,
+    "onehotencoder__discharge_disposition_id_11": -5.371713443227613,
+    "onehotencoder__discharge_disposition_id_13": -1.4831176215642383,
+    "onehotencoder__diag_1_218": -1.2888110917980273,
+    "onehotencoder__diag_2_648": -1.2374203528856633,
+    "onehotencoder__discharge_disposition_id_14": -1.1991566698151948,
+    "onehotencoder__diag_2_V43": -1.1230317482834968,
+    "onehotencoder__medical_specialty_Otolaryngology": -1.1160847063826196,
+    "onehotencoder__diag_1_386": -1.102094275825139
+   },
+   "strongest weights <30 minus >30": {
+    "onehotencoder__discharge_disposition_id_14": 1.3834289197984673,
+    "onehotencoder__discharge_disposition_id_28": 1.2891490513954764,
+    "onehotencoder__diag_1_V58": 1.0254229450519097,
+    "onehotencoder__diag_3_255": 0.9821320286513237,
+    "onehotencoder__medical_specialty_Hematology": 0.8520075558284728,
+    "onehotencoder__diag_1_157": 0.8308117864714357,
+    "onehotencoder__diag_1_642": 0.8222284502906173,
+    "onehotencoder__diag_2_342": 0.8157867977578854,
+    "onehotencoder__discharge_disposition_id_23": -1.2651168332142766,
+    "onehotencoder__diag_1_386": -1.122792243194148,
+    "onehotencoder__diag_2_V43": -1.056760899744254,
+    "onehotencoder__medical_specialty_Otolaryngology": -0.9941062540929764,
+    "onehotencoder__medical_specialty_Psychology": -0.9525858555168196,
+    "onehotencoder__diag_1_726": -0.9358872837764952,
+    "onehotencoder__diag_1_566": -0.911662477630881,
+    "onehotencoder__diag_1_V55": -0.8795011095220198
+   }
+  },
+  "fold 3": {
+   "iterations": [
+    360
+   ],
+   "columns after one-hot": 708,
+   "<30 by tenth: mean predicted": [
+    0.02653408012779888,
+    0.0483434617377436,
+    0.060767933449088166,
+    0.0722600302904927,
+    0.08453357809717282,
+    0.09807096568443542,
+    0.11427745689525377,
+    0.13686858051881384,
+    0.17378947110810533,
+    0.29417421014167716
+   ],
+   "<30 by tenth: observed share": [
+    0.04478427089022392,
+    0.060076460950300385,
+    0.06772255598033862,
+    0.07540983606557378,
+    0.08633879781420765,
+    0.11038251366120219,
+    0.13169398907103824,
+    0.1371584699453552,
+    0.16174863387978142,
+    0.23989071038251367
+   ],
+   "largest probability of <30": 0.8850417864688342,
+   "mean probabilities of real <30 patients": [
+    0.4615210785813295,
+    0.3848849558519733,
+    0.1535939655666982
+   ],
+   "divided by class shares": {
+    "urgency": 0.46360561881836365,
+    "recall <30": 0.404703576678099,
+    "precision <30": 0.18905928130006866,
+    "ROC-AUC NO": 0.6936331217401425,
+    "ROC-AUC >30": 0.6592266211483921,
+    "ROC-AUC <30": 0.6541791985246971
+   },
+   "ROC-AUC by pair": {
+    "<30 against NO": 0.7136013723925876,
+    "<30 against >30": 0.6009203316973859,
+    ">30 against NO": 0.6917045188916986
+   },
+   "training scores": {
+    "urgency": 0.4087438405279949,
+    "recall <30": 0.04802535348610434,
+    "precision <30": 0.43973214285714285,
+    "ROC-AUC NO": 0.7148928205768321,
+    "ROC-AUC >30": 0.6795644668203441,
+    "ROC-AUC <30": 0.7063823590900012
+   },
+   "fewer patients": {
+    "0.1": {
+     "training": {
+      "urgency": 0.40942147432228343,
+      "recall <30": 0.05189873417721519,
+      "precision <30": 0.44565217391304346,
+      "ROC-AUC NO": 0.7040789141024536,
+      "ROC-AUC >30": 0.680422814329041,
+      "ROC-AUC <30": 0.7215460065934749
+     },
+     "validation": {
+      "urgency": 0.3832808349386219,
+      "recall <30": 0.03233708966193043,
+      "precision <30": 0.29333333333333333,
+      "ROC-AUC NO": 0.6745370238981988,
+      "ROC-AUC >30": 0.6373632132846654,
+      "ROC-AUC <30": 0.6270216556170995
+     }
+    },
+    "0.3": {
+     "training": {
+      "urgency": 0.40711671965377194,
+      "recall <30": 0.043675319324268644,
+      "precision <30": 0.43983402489626555,
+      "ROC-AUC NO": 0.7152129063733238,
+      "ROC-AUC >30": 0.6823892098307448,
+      "ROC-AUC <30": 0.7125506215553048
+     },
+     "validation": {
+      "urgency": 0.3929278856468202,
+      "recall <30": 0.03135717785399314,
+      "precision <30": 0.3137254901960784,
+      "ROC-AUC NO": 0.6858686624322076,
+      "ROC-AUC >30": 0.6530654939194371,
+      "ROC-AUC <30": 0.640839605212803
+     }
+    }
+   },
+   "without a group": {
+    "earlier visits": {
+     "urgency": 0.3739098080313572,
+     "recall <30": 0.020578147966683,
+     "precision <30": 0.2978723404255319,
+     "ROC-AUC NO": 0.658961306097834,
+     "ROC-AUC >30": 0.638466283429563,
+     "ROC-AUC <30": 0.6216676324982431
+    },
+    "diagnoses": {
+     "urgency": 0.37932500494895316,
+     "recall <30": 0.0240078392944635,
+     "precision <30": 0.3333333333333333,
+     "ROC-AUC NO": 0.684543434485335,
+     "ROC-AUC >30": 0.6491968916750379,
+     "ROC-AUC <30": 0.6611095347009718
+    },
+    "discharge disposition": {
+     "urgency": 0.38367516245183725,
+     "recall <30": 0.0240078392944635,
+     "precision <30": 0.4117647058823529,
+     "ROC-AUC NO": 0.6786283299602276,
+     "ROC-AUC >30": 0.6467104445468068,
+     "ROC-AUC <30": 0.6278249519097825
+    },
+    "demographics": {
+     "urgency": 0.393638787129434,
+     "recall <30": 0.037726604605585495,
+     "precision <30": 0.3719806763285024,
+     "ROC-AUC NO": 0.6903993521599103,
+     "ROC-AUC >30": 0.6567109674534002,
+     "ROC-AUC <30": 0.6529871793767069
+    },
+    "administrative": {
+     "urgency": 0.3889390396655858,
+     "recall <30": 0.03478686918177364,
+     "precision <30": 0.3463414634146341,
+     "ROC-AUC NO": 0.6842062881138506,
+     "ROC-AUC >30": 0.6508621915146713,
+     "ROC-AUC <30": 0.6501331003687715
+    }
+   },
+   "strongest weights <30 minus NO": {
+    "onehotencoder__discharge_disposition_id_28": 1.7819093480005574,
+    "onehotencoder__diag_1_V58": 1.5962286802447618,
+    "onehotencoder__discharge_disposition_id_22": 1.5141683253416618,
+    "onehotencoder__diag_1_443": 1.2500520352912439,
+    "onehotencoder__diag_1_282": 1.235332898663651,
+    "onehotencoder__diag_1_250.41": 1.2280005308034423,
+    "onehotencoder__discharge_disposition_id_5": 1.134759695838762,
+    "onehotencoder__medical_specialty_Hematology": 1.0563020310054525,
+    "onehotencoder__discharge_disposition_id_11": -5.4609990813848075,
+    "onehotencoder__discharge_disposition_id_14": -1.418765178285306,
+    "onehotencoder__discharge_disposition_id_13": -1.3902433533238672,
+    "onehotencoder__diag_1_654": -1.2152089690612617,
+    "onehotencoder__diag_1_386": -1.117409460111206,
+    "onehotencoder__diag_1_566": -1.0682256573860354,
+    "onehotencoder__medical_specialty_Otolaryngology": -1.054785744005709,
+    "onehotencoder__diag_1_V55": -1.051104550692402
+   },
+   "strongest weights <30 minus >30": {
+    "onehotencoder__discharge_disposition_id_14": 1.6063244573692592,
+    "onehotencoder__discharge_disposition_id_28": 1.2048866627649575,
+    "onehotencoder__diag_1_V58": 1.0513474207944014,
+    "onehotencoder__diag_2_203": 0.9783433368109906,
+    "onehotencoder__diag_1_593": 0.9703887284715276,
+    "onehotencoder__diag_2_E885": 0.949528341348874,
+    "onehotencoder__diag_3_342": 0.9038477171978606,
+    "onehotencoder__diag_2_V85": 0.8708462054245092,
+    "onehotencoder__diag_1_386": -1.3223908898024646,
+    "onehotencoder__discharge_disposition_id_23": -1.145538947227276,
+    "onehotencoder__medical_specialty_Otolaryngology": -1.103595664445826,
+    "onehotencoder__diag_1_566": -0.9929475872385065,
+    "onehotencoder__diag_1_V55": -0.9783025783351221,
+    "onehotencoder__diag_3_311": -0.970442930650291,
+    "onehotencoder__diag_1_799": -0.9654822977971262,
+    "onehotencoder__diag_2_V10": -0.8813467536419167
+   }
+  },
+  "fold 4": {
+   "iterations": [
+    371
+   ],
+   "columns after one-hot": 701,
+   "<30 by tenth: mean predicted": [
+    0.02822016931455729,
+    0.05057797781006907,
+    0.0626107609945838,
+    0.07370322090443629,
+    0.08514891310578221,
+    0.09748590322068587,
+    0.11329391239265495,
+    0.1355976899522296,
+    0.1720854022288922,
+    0.2900831330928756
+   ],
+   "<30 by tenth: observed share": [
+    0.03823047515019115,
+    0.05406881485527035,
+    0.06881485527034407,
+    0.08028399781540142,
+    0.0922992900054615,
+    0.11469142545057345,
+    0.1081376297105407,
+    0.13005464480874318,
+    0.16939890710382513,
+    0.26010928961748636
+   ],
+   "largest probability of <30": 0.882383099717294,
+   "mean probabilities of real <30 patients": [
+    0.44972524397713326,
+    0.3947911551966784,
+    0.15548360082618928
+   ],
+   "divided by class shares": {
+    "urgency": 0.4686838637348442,
+    "recall <30": 0.39745472344591287,
+    "precision <30": 0.19237147595356552,
+    "ROC-AUC NO": 0.6974985946857565,
+    "ROC-AUC >30": 0.6606087886525659,
+    "ROC-AUC <30": 0.6644188498680244
+   },
+   "ROC-AUC by pair": {
+    "<30 against NO": 0.7249903170982935,
+    "<30 against >30": 0.6079589881054359,
+    ">30 against NO": 0.6937528027003532
+   },
+   "training scores": {
+    "urgency": 0.40622996172733633,
+    "recall <30": 0.04693977078761278,
+    "precision <30": 0.4466357308584687,
+    "ROC-AUC NO": 0.7141672290197189,
+    "ROC-AUC >30": 0.679039767821157,
+    "ROC-AUC <30": 0.7045856809026296
+   },
+   "fewer patients": {
+    "0.1": {
+     "training": {
+      "urgency": 0.4086373843700009,
+      "recall <30": 0.07074340527577938,
+      "precision <30": 0.5221238938053098,
+      "ROC-AUC NO": 0.7051992417253653,
+      "ROC-AUC >30": 0.6717608057784871,
+      "ROC-AUC <30": 0.7156127434500998
+     },
+     "validation": {
+      "urgency": 0.3803054426185895,
+      "recall <30": 0.041116005873715125,
+      "precision <30": 0.3111111111111111,
+      "ROC-AUC NO": 0.6704632787575449,
+      "ROC-AUC >30": 0.6310403879276879,
+      "ROC-AUC <30": 0.6337089997421402
+     }
+    },
+    "0.3": {
+     "training": {
+      "urgency": 0.4074641922930245,
+      "recall <30": 0.056881463802704854,
+      "precision <30": 0.4782608695652174,
+      "ROC-AUC NO": 0.7120608016762959,
+      "ROC-AUC >30": 0.6803607952179215,
+      "ROC-AUC <30": 0.7039781708261197
+     },
+     "validation": {
+      "urgency": 0.39200128166195386,
+      "recall <30": 0.03671071953010279,
+      "precision <30": 0.32608695652173914,
+      "ROC-AUC NO": 0.6916499175785148,
+      "ROC-AUC >30": 0.6541243218841764,
+      "ROC-AUC <30": 0.653928516482445
+     }
+    }
+   },
+   "without a group": {
+    "earlier visits": {
+     "urgency": 0.3790750610994204,
+     "recall <30": 0.023984336759667158,
+     "precision <30": 0.3858267716535433,
+     "ROC-AUC NO": 0.670192026989719,
+     "ROC-AUC >30": 0.6419778457942699,
+     "ROC-AUC <30": 0.63840383669454
+    },
+    "diagnoses": {
+     "urgency": 0.3772458951445498,
+     "recall <30": 0.024963289280469897,
+     "precision <30": 0.38636363636363635,
+     "ROC-AUC NO": 0.6871275136691652,
+     "ROC-AUC >30": 0.6509375880986386,
+     "ROC-AUC <30": 0.6610452135939091
+    },
+    "discharge disposition": {
+     "urgency": 0.38109295938067617,
+     "recall <30": 0.01957905041605482,
+     "precision <30": 0.34782608695652173,
+     "ROC-AUC NO": 0.6821572705452981,
+     "ROC-AUC >30": 0.6458186018165638,
+     "ROC-AUC <30": 0.642356875143105
+    },
+    "demographics": {
+     "urgency": 0.3928727322756685,
+     "recall <30": 0.03720019579050416,
+     "precision <30": 0.39378238341968913,
+     "ROC-AUC NO": 0.6932501444942845,
+     "ROC-AUC >30": 0.656507621030282,
+     "ROC-AUC <30": 0.6641364921285331
+    },
+    "administrative": {
+     "urgency": 0.38628126277110547,
+     "recall <30": 0.03524229074889868,
+     "precision <30": 0.3891891891891892,
+     "ROC-AUC NO": 0.6865742263506418,
+     "ROC-AUC >30": 0.6488485188768609,
+     "ROC-AUC <30": 0.6638406816167597
+    }
+   },
+   "strongest weights <30 minus NO": {
+    "onehotencoder__discharge_disposition_id_28": 1.9173081286334195,
+    "onehotencoder__diag_1_V58": 1.4899978998055197,
+    "onehotencoder__discharge_disposition_id_22": 1.4769004466745557,
+    "onehotencoder__discharge_disposition_id_5": 1.211408314295972,
+    "onehotencoder__discharge_disposition_id_infrequent_sklearn": 1.176728142506378,
+    "onehotencoder__diag_1_250.41": 1.143631908396717,
+    "onehotencoder__diag_2_250.7": 1.0776204362578887,
+    "onehotencoder__diag_1_443": 1.0468668283930695,
+    "onehotencoder__discharge_disposition_id_11": -5.580352082654866,
+    "onehotencoder__discharge_disposition_id_13": -1.5135137639903915,
+    "onehotencoder__medical_specialty_Pediatrics-Endocrinology": -1.2542097820394353,
+    "onehotencoder__discharge_disposition_id_14": -1.2426342620501818,
+    "onehotencoder__medical_specialty_Otolaryngology": -1.2279531656742062,
+    "onehotencoder__diag_1_654": -1.1458229088584289,
+    "onehotencoder__diag_2_V10": -1.097729702671098,
+    "onehotencoder__diag_2_782": -1.0830967122223467
+   },
+   "strongest weights <30 minus >30": {
+    "onehotencoder__discharge_disposition_id_14": 1.3650844007622018,
+    "onehotencoder__diag_1_420": 1.1968726682795507,
+    "onehotencoder__diag_1_852": 1.0944994579806349,
+    "onehotencoder__discharge_disposition_id_28": 1.0183841324657865,
+    "onehotencoder__diag_1_V58": 1.0131119686298893,
+    "onehotencoder__diag_3_342": 0.9290573582645054,
+    "onehotencoder__admission_source_id_9": 0.8882476226201534,
+    "onehotencoder__diag_2_203": 0.8791887413988193,
+    "onehotencoder__diag_1_V55": -1.1190015061251255,
+    "onehotencoder__diag_2_301": -1.1075038193528939,
+    "onehotencoder__diag_2_V10": -1.0023955901759936,
+    "onehotencoder__discharge_disposition_id_23": -0.9132899180841854,
+    "onehotencoder__diag_1_386": -0.9114496452795041,
+    "onehotencoder__medical_specialty_Otolaryngology": -0.8699055872228598,
+    "onehotencoder__diag_3_553": -0.8691569425090685,
+    "onehotencoder__diag_1_566": -0.8632817118667451
+   }
+  },
+  "fold 5": {
+   "iterations": [
+    377
+   ],
+   "columns after one-hot": 705,
+   "<30 by tenth: mean predicted": [
+    0.027025011195340856,
+    0.05008743681737553,
+    0.062306478358312906,
+    0.07386428798553742,
+    0.08587682582596338,
+    0.09947228917147995,
+    0.11579150357147142,
+    0.13805268199387613,
+    0.17660301016513594,
+    0.298157222029207
+   ],
+   "<30 by tenth: observed share": [
+    0.034934497816593885,
+    0.056768558951965066,
+    0.06826870562534135,
+    0.06608410704533042,
+    0.08738394320043692,
+    0.11086837793555435,
+    0.1299836155106499,
+    0.1332605133806663,
+    0.17476788640087385,
+    0.2550518842162753
+   ],
+   "largest probability of <30": 0.8874062667463265,
+   "mean probabilities of real <30 patients": [
+    0.44932722931089913,
+    0.391293055140525,
+    0.15937971554857616
+   ],
+   "divided by class shares": {
+    "urgency": 0.466198041015804,
+    "recall <30": 0.42473118279569894,
+    "precision <30": 0.19449418084153983,
+    "ROC-AUC NO": 0.6975485694028104,
+    "ROC-AUC >30": 0.6589585941089633,
+    "ROC-AUC <30": 0.6709795267076832
+   },
+   "ROC-AUC by pair": {
+    "<30 against NO": 0.7298903305607808,
+    "<30 against >30": 0.6147494686193767,
+    ">30 against NO": 0.6930317868147116
+   },
+   "training scores": {
+    "urgency": 0.40711227015101575,
+    "recall <30": 0.0464690815953165,
+    "precision <30": 0.44876325088339225,
+    "ROC-AUC NO": 0.7140439111107872,
+    "ROC-AUC >30": 0.6792657241910928,
+    "ROC-AUC <30": 0.7031801379751786
+   },
+   "fewer patients": {
+    "0.1": {
+     "training": {
+      "urgency": 0.4168074611195432,
+      "recall <30": 0.07215189873417721,
+      "precision <30": 0.4830508474576271,
+      "ROC-AUC NO": 0.7107106695039888,
+      "ROC-AUC >30": 0.6805626977312168,
+      "ROC-AUC <30": 0.7407524719803852
+     },
+     "validation": {
+      "urgency": 0.38632697361747237,
+      "recall <30": 0.03470185728250244,
+      "precision <30": 0.2526690391459075,
+      "ROC-AUC NO": 0.6793202094134313,
+      "ROC-AUC >30": 0.6388410760589556,
+      "ROC-AUC <30": 0.6389060462191434
+     }
+    },
+    "0.3": {
+     "training": {
+      "urgency": 0.4094002787887539,
+      "recall <30": 0.042270531400966184,
+      "precision <30": 0.42338709677419356,
+      "ROC-AUC NO": 0.7168743500686345,
+      "ROC-AUC >30": 0.6880222945778862,
+      "ROC-AUC <30": 0.7113291007926665
+     },
+     "validation": {
+      "urgency": 0.3919723996140771,
+      "recall <30": 0.03421309872922776,
+      "precision <30": 0.30303030303030304,
+      "ROC-AUC NO": 0.6886113794496901,
+      "ROC-AUC >30": 0.6520152381093366,
+      "ROC-AUC <30": 0.6478521065776096
+     }
+    }
+   },
+   "without a group": {
+    "earlier visits": {
+     "urgency": 0.3757329215182039,
+     "recall <30": 0.025904203323558164,
+     "precision <30": 0.3375796178343949,
+     "ROC-AUC NO": 0.663801015880711,
+     "ROC-AUC >30": 0.639679022725048,
+     "ROC-AUC <30": 0.6379612211884556
+    },
+    "diagnoses": {
+     "urgency": 0.37923017348513294,
+     "recall <30": 0.024926686217008796,
+     "precision <30": 0.35664335664335667,
+     "ROC-AUC NO": 0.6924063944840319,
+     "ROC-AUC >30": 0.6549123025492202,
+     "ROC-AUC <30": 0.6703525479807294
+    },
+    "discharge disposition": {
+     "urgency": 0.38175398816363676,
+     "recall <30": 0.02297165200391007,
+     "precision <30": 0.3671875,
+     "ROC-AUC NO": 0.6788379741114812,
+     "ROC-AUC >30": 0.6427676140818452,
+     "ROC-AUC <30": 0.6426731769570384
+    },
+    "demographics": {
+     "urgency": 0.3917106307239411,
+     "recall <30": 0.03714565004887586,
+     "precision <30": 0.3568075117370892,
+     "ROC-AUC NO": 0.6938596415740721,
+     "ROC-AUC >30": 0.6545409550337347,
+     "ROC-AUC <30": 0.671612424863814
+    },
+    "administrative": {
+     "urgency": 0.3840348881511643,
+     "recall <30": 0.03616813294232649,
+     "precision <30": 0.38144329896907214,
+     "ROC-AUC NO": 0.6862508881157809,
+     "ROC-AUC >30": 0.6460165505031112,
+     "ROC-AUC <30": 0.6702750845877415
+    }
+   },
+   "strongest weights <30 minus NO": {
+    "onehotencoder__discharge_disposition_id_15": 1.9064402684949577,
+    "onehotencoder__discharge_disposition_id_28": 1.70879817254974,
+    "onehotencoder__diag_1_V58": 1.3966565301345266,
+    "onehotencoder__discharge_disposition_id_22": 1.347971355440654,
+    "onehotencoder__discharge_disposition_id_5": 1.0395484445599885,
+    "onehotencoder__diag_1_443": 0.9476266659202229,
+    "onehotencoder__medical_specialty_Hematology": 0.912004624867751,
+    "onehotencoder__diag_2_250.41": 0.880656871855134,
+    "onehotencoder__discharge_disposition_id_11": -5.620194320213588,
+    "onehotencoder__discharge_disposition_id_13": -1.7018539007399411,
+    "onehotencoder__medical_specialty_Otolaryngology": -1.4471355284468,
+    "onehotencoder__diag_2_782": -1.248805184789132,
+    "onehotencoder__diag_1_218": -1.2438560483324639,
+    "onehotencoder__age_[0-10)": -1.1970842452473742,
+    "onehotencoder__diag_1_V55": -1.1667847667891267,
+    "onehotencoder__discharge_disposition_id_14": -1.1499978938984874
+   },
+   "strongest weights <30 minus >30": {
+    "onehotencoder__discharge_disposition_id_28": 1.3868127050635182,
+    "onehotencoder__discharge_disposition_id_14": 1.3316663616120221,
+    "onehotencoder__discharge_disposition_id_15": 1.088109594314331,
+    "onehotencoder__diag_1_V58": 1.059174247279001,
+    "onehotencoder__diag_1_157": 1.0284542113337045,
+    "onehotencoder__diag_1_420": 0.9853665981505202,
+    "onehotencoder__diag_2_572": 0.9550818804385801,
+    "onehotencoder__diag_2_203": 0.93707512635023,
+    "onehotencoder__diag_1_V55": -1.3022842174241098,
+    "onehotencoder__medical_specialty_Otolaryngology": -1.2076988356868341,
+    "onehotencoder__diag_1_481": -1.137240829399396,
+    "onehotencoder__diag_2_V10": -1.0171163497607212,
+    "onehotencoder__discharge_disposition_id_23": -0.9410588439884522,
+    "onehotencoder__diag_1_386": -0.9380082303992517,
+    "onehotencoder__diag_2_715": -0.9299606508580365,
+    "onehotencoder__diag_2_782": -0.8873178500611779
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {},
+ "averages": {
+  "validation": {
+   "precision NO": 0.6173877350084827,
+   "recall NO": 0.8393890480595564,
+   "F1 NO": 0.7114682341404557,
+   "F2 NO": 0.7830694235976633,
+   "ROC-AUC NO": 0.6985240609201249,
+   "precision >30": 0.5083784097463123,
+   "recall >30": 0.37226098703471616,
+   "F1 >30": 0.4297775319779301,
+   "F2 >30": 0.3933122570613864,
+   "ROC-AUC >30": 0.6596050122376778,
+   "precision <30": 0.3835394922116675,
+   "recall <30": 0.03952367040466047,
+   "F1 <30": 0.07159220131288435,
+   "F2 <30": 0.0481500517290502,
+   "ROC-AUC <30": 0.6692944711349953,
+   "macro-F1": 0.4042793224770901,
+   "accuracy": 0.5867627242694868,
+   "urgency": 0.39646527261581205
+  },
+  "training urgency": 0.40642199580304866,
+  "urgency differences": {}
+ },
+ "number_of_models": 1,
+ "margin": 0.00904639113867128
+}
