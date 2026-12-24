@@ -22,12 +22,16 @@ the brief marks the reasoning, including why methods fail.
    It is used once, for the final model, and only when the user asks for it.
    Never change either data file.
 3. **Never invent a number.** Every number in the logs comes from a script that was run.
+4. **No agent uses the web,** including the main agent: no searching and no downloading data. Outside
+   data may be used only if the user provides it. If some would help, suggest it to the user: what
+   it is, and which finding makes it useful.
 
 ## Files
 | Path | Contents |
 |---|---|
 | `CLAUDE.md` | These rules and definitions |
 | `NOTES.md` | Techniques from the lectures: idea, assumptions, strengths, weaknesses, lecture number. No suggestions about what to try |
+| `Dataset/external/` | Outside data provided by the user, if any |
 | `STATE.md` | Research directions, and progress of the first round |
 | `EXPERIMENTS.md` | Experiments only: tests of a hypothesis |
 | `EXPLORATION.md` | Explorations only: looking at the data to understand it |
@@ -37,17 +41,20 @@ the brief marks the reasoning, including why methods fail.
 | `verifications/<name>.py` | Scripts written by verifiers |
 | `results/<name>.json` | Scores saved by `common/`, never edited by hand |
 | `common/` | Shared code that knows nothing about any method |
+| `.claude/agents/` | Instructions for each subagent |
 
 Do not store graphs. Write findings as numbers.
 
 ## Who does what
-One main agent leads and launches subagents. It does not need to ask the user before launching them.
+The main agent is the session the user talks to. The **researcher, verifier and inventor are
+subagents**: the main agent launches them, without needing to ask the user, and they report back to it.
 
 | Role | Purpose | Writes |
 |---|---|---|
 | **Main agent** | Opens and closes directions, checks reports, connects findings | All `.md` files |
-| **Researcher** | Pursues one direction, choosing each step from its last result | Its own scripts in `experiments/` and `explorations/` |
-| **Verifier** | Tries to disprove one conclusion | Its own scripts in `verifications/` |
+| **Researcher** (subagent) | Pursues one direction, choosing each step from its last result | Its own scripts in `experiments/` and `explorations/` |
+| **Verifier** (subagent) | Tries to disprove one conclusion | Its own scripts in `verifications/` |
+| **Inventor** (subagent) | Proposes novel ideas based on what we found | Nothing |
 
 Subagents never edit `.md` files, `common/` or another agent's scripts. They report what they
 found, and the main agent writes it down.
@@ -83,6 +90,15 @@ conclusion would **close a direction** or **support the final model**.
 - It looks for mistakes and other explanations, and runs at least one new test that could show the
   conclusion is wrong.
 - It answers "holds", "does not hold" or "cannot be decided", with the numbers.
+
+### Inventor
+A subagent the main agent launches when "Later rounds" allows it, to propose ideas that go beyond
+standard recipes.
+- It reads `LEARNED.md`, `STATE.md`, the logs and `NOTES.md`. Its ideas come from our findings.
+- It proposes at most 5 ideas. For each: the finding it comes from, the idea, why it should help or
+  what it would teach us, how it differs from the standard recipe, and the simplest test that could
+  show it is wrong.
+- Fewer good ideas are better than five weak ones. It runs no scripts.
 
 ### Running scripts
 Every run goes through the queue in `common/`, so that agents together do not overload the machine.
@@ -123,6 +139,27 @@ the progress; once it says "complete", skip this section.
 
 A **fair try** needs preprocessing that suits the method, model selection for its main settings
 (with a wider range if the winner is at its edge), and a tested explanation.
+
+### Later rounds
+After the first round, first follow up what it taught us. Launch the inventor once we know a lot,
+meaning that `LEARNED.md` explains, with tested reasons, where several different methods fail. Call it
+again only when important new findings have been added.
+
+### Novelty
+Novelty is a large part of the grade, whatever the score of the model. An idea is **novel** if both
+are true:
+1. **It goes beyond the standard recipe** of cleaning the data, training a taught method and tuning it.
+   It asks a new question of the data, combines methods to fix a weakness we diagnosed, or
+   transforms the data in a way that adds information.
+2. **It follows from our own findings:** we can name the result that led to it.
+
+- An unusual combination without a reason is not novel, only odd.
+- After the inventor's first proposals, keep at least one novel direction active while a novel idea
+  worth testing is left. Never invent one only to satisfy this rule.
+- Compare a novel idea with the same model without the new part, to see whether that part matters.
+- Novel ideas are judged by the same rules as all others. A failed one is valuable if we can explain why.
+- An idea that meets both conditions counts as novel. Pursue it without asking or waiting for the user.
+  Only do not write that nobody has done it before: the user checks that later, for the report.
 
 ### When the user's request does not fit the problem
 Say that it does not fit, explain why, and propose what would. Do not silently run a substitute.
@@ -218,6 +255,8 @@ The more models are compared on the same folds, the more likely one wins by chan
   and models chosen in advance. It never changes the order of the models.
 
 ## Shared code and script interface
+Read `common/README.md` before writing a script: it has the commands and the exact interface.
+
 `common/` loads the data, provides the folds, calls the script, calculates the scores and saves them
 to `results/<name>.json`. It contains no preprocessing, tuning or other method choices.
 
@@ -362,7 +401,9 @@ finds is an idea; an experiment must test whether it helps prediction.
 ## STATE.md
 - **First round:** one line per taught method: "not yet", "tried: <experiment name>" or "ruled out:
   <evidence>". Then "in progress" or "complete".
-- **Directions:** one line each: the question, BROAD or FOCUS (with the finding it follows), and:
+- **Directions:** one line each: the question, BROAD or FOCUS (with the finding it follows), where
+  it came from (our findings, the inventor or the user), what is novel about it if
+  anything, and:
   - **active:** a researcher is working on it
   - **waiting:** why it is worth pursuing
   - **closed:** why, and what would reopen it
