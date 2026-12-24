@@ -1,0 +1,8 @@
+.venv/
+.queue/
+__pycache__/
+results/predictions/
+uv.lock
+.ipynb_checkpoints/
+.claude/settings.local.json
+*Zone.Identifier
