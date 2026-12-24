@@ -1,0 +1,507 @@
+{
+ "name": "pairs_of_classes__by_variance_explained_with_unlimited_rows",
+ "kind": "exploration",
+ "script": "explorations/pairs_of_classes__by_variance_explained_with_unlimited_rows.py",
+ "question": "How much of the difference between two classes could each set of columns (as they are, any shape per column, products)\nexplain if there were unlimited rows? A set with m columns fits part of the noise in n rows. In linear regression the\nsize of this is known: about m/n of the unexplained variance. Removing it (adjusted R squared) estimates the best result of\nthe set itself, separate from the shortage of rows. If <30 against >30 stays low even with products, the columns lack information\nof these kinds; if it rises a lot, a linear model cannot use what is there.",
+ "machine": "pc",
+ "seconds": 111.6,
+ "peak_memory_gb": 3.74,
+ "findings": {
+  "one random visit per patient": {
+   "<30 against >30": {
+    "rows": 22492,
+    "share": 0.21603236706384493,
+    "columns as they are": {
+     "free weights": 361,
+     "raw R2": 0.07085065543651581,
+     "adjusted R2": 0.055693745613098145,
+     "ROC-AUC that belongs to it": 0.6617616952534469,
+     "shuffled labels: mean and spread of adjusted R2": [
+      9.672045962361153e-06,
+      0.0012889663921669126
+     ],
+     "planted 0.03: mean and spread found": [
+      0.030266964808106422,
+      0.002375411568209529
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.07949940115213394,
+       0.049055635929107666
+      ],
+      [
+       0.08872342854738235,
+       0.0587577223777771
+      ]
+     ]
+    },
+    "any shape per column": {
+     "free weights": 525,
+     "raw R2": 0.07992099970579147,
+     "adjusted R2": 0.057930588722229004,
+     "ROC-AUC that belongs to it": 0.6649744703030535,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -0.0003301966062281281,
+      0.0015832297503948212
+     ],
+     "planted 0.03: mean and spread found": [
+      0.03041103109717369,
+      0.0022116180043667555
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.09635316580533981,
+       0.052274882793426514
+      ],
+      [
+       0.10637219250202179,
+       0.06295740604400635
+      ]
+     ]
+    },
+    "plus products": {
+     "free weights": 1280,
+     "raw R2": 0.12090799957513809,
+     "adjusted R2": 0.06785827875137329,
+     "ROC-AUC that belongs to it": 0.6785303559680504,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -0.00014690517855342478,
+      0.002099260687828064
+     ],
+     "planted 0.03: mean and spread found": [
+      0.032078564167022705,
+      0.002755081979557872
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.17174121737480164,
+       0.06544554233551025
+      ],
+      [
+       0.17733748257160187,
+       0.07203936576843262
+      ]
+     ]
+    },
+    "check of the translation, ridge on unseen rows": {
+     "R2": 0.04261680787331038,
+     "translated ROC-AUC": 0.6415157997613443,
+     "real ROC-AUC": 0.6343021463760309
+    }
+   },
+   "<30 against NO": {
+    "rows": 48299,
+    "share": 0.10060249694610654,
+    "columns as they are": {
+     "free weights": 551,
+     "raw R2": 0.10140296071767807,
+     "adjusted R2": 0.09103310108184814,
+     "ROC-AUC that belongs to it": 0.7715397283161323,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -5.030691681895405e-05,
+      0.0007416027365252376
+     ],
+     "planted 0.03: mean and spread found": [
+      0.02994059957563877,
+      0.0010607392759993672
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.11030616611242294,
+       0.08964711427688599
+      ],
+      [
+       0.11280210316181183,
+       0.09216350317001343
+      ]
+     ]
+    },
+    "any shape per column": {
+     "free weights": 725,
+     "raw R2": 0.10687490552663803,
+     "adjusted R2": 0.09326392412185669,
+     "ROC-AUC that belongs to it": 0.7745492396046394,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -1.6456842786283232e-05,
+      0.0007966600824147463
+     ],
+     "planted 0.03: mean and spread found": [
+      0.029825126752257347,
+      0.0023227762430906296
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.11869458854198456,
+       0.09149354696273804
+      ],
+      [
+       0.1218569353222847,
+       0.0946773886680603
+      ]
+     ]
+    },
+    "plus products": {
+     "free weights": 2390,
+     "raw R2": 0.15481756627559662,
+     "adjusted R2": 0.1108168363571167,
+     "ROC-AUC that belongs to it": 0.7966949217622776,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -6.256580672925338e-05,
+      0.0018303162651136518
+     ],
+     "planted 0.03: mean and spread found": [
+      0.029973506927490234,
+      0.0019247966120019555
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.19641128182411194,
+       0.10830527544021606
+      ],
+      [
+       0.20640699565410614,
+       0.11927956342697144
+      ]
+     ]
+    },
+    "check of the translation, ridge on unseen rows": {
+     "R2": 0.08360015722979068,
+     "translated ROC-AUC": 0.7611517229093121,
+     "real ROC-AUC": 0.7304387598990959
+    }
+   },
+   ">30 against NO": {
+    "rows": 61073,
+    "share": 0.28872005632603603,
+    "columns as they are": {
+     "free weights": 618,
+     "raw R2": 0.11155609786510468,
+     "adjusted R2": 0.10247385501861572,
+     "ROC-AUC that belongs to it": 0.7009869032411732,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -5.5696367780910805e-05,
+      0.0005706425290554762
+     ],
+     "planted 0.03: mean and spread found": [
+      0.030053097754716873,
+      0.0015098060248419642
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.11921628564596176,
+       0.10105186700820923
+      ],
+      [
+       0.11999667435884476,
+       0.10187894105911255
+      ]
+     ]
+    },
+    "any shape per column": {
+     "free weights": 800,
+     "raw R2": 0.12055831402540207,
+     "adjusted R2": 0.10888534784317017,
+     "ROC-AUC that belongs to it": 0.7072733154784656,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -3.6971570807509124e-05,
+      0.0007329234504140913
+     ],
+     "planted 0.03: mean and spread found": [
+      0.030617987737059593,
+      0.0012177055468782783
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.1307632178068161,
+       0.10740703344345093
+      ],
+      [
+       0.13027608394622803,
+       0.10693764686584473
+      ]
+     ]
+    },
+    "plus products": {
+     "free weights": 2843,
+     "raw R2": 0.16681835055351257,
+     "adjusted R2": 0.12613874673843384,
+     "ROC-AUC that belongs to it": 0.723352122823912,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -2.5832653136603767e-06,
+      0.001121856039389968
+     ],
+     "planted 0.03: mean and spread found": [
+      0.029916297644376755,
+      0.0013515450991690159
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.20497485995292664,
+       0.12341690063476562
+      ],
+      [
+       0.203665092587471,
+       0.12197571992874146
+      ]
+     ]
+    },
+    "check of the translation, ridge on unseen rows": {
+     "R2": 0.09723055098365697,
+     "translated ROC-AUC": 0.6957030572260408,
+     "real ROC-AUC": 0.6904509026101253
+    }
+   }
+  },
+  "all visits": {
+   "<30 against >30": {
+    "rows": 42234,
+    "share": 0.24257707060662026,
+    "columns as they are": {
+     "free weights": 484,
+     "raw R2": 0.060040540993213654,
+     "adjusted R2": 0.04914349317550659,
+     "ROC-AUC that belongs to it": 0.6461810558984818,
+     "shuffled labels: mean and spread of adjusted R2": [
+      8.106231774718253e-08,
+      0.0007389692473225296
+     ],
+     "planted 0.03: mean and spread found": [
+      0.03013302944600582,
+      0.001839471748098731
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.06816117465496063,
+       0.046301424503326416
+      ],
+      [
+       0.0741770789027214,
+       0.05250442028045654
+      ]
+     ]
+    },
+    "any shape per column": {
+     "free weights": 663,
+     "raw R2": 0.06545786559581757,
+     "adjusted R2": 0.05055290460586548,
+     "ROC-AUC that belongs to it": 0.6482694040950121,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -3.8965343264862895e-05,
+      0.0008592135854996741
+     ],
+     "planted 0.03: mean and spread found": [
+      0.030102500692009926,
+      0.002237301552668214
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.07804667949676514,
+       0.04820734262466431
+      ],
+      [
+       0.08335117250680923,
+       0.05372977256774902
+      ]
+     ]
+    },
+    "plus products": {
+     "free weights": 2137,
+     "raw R2": 0.10778957605361938,
+     "adjusted R2": 0.060237348079681396,
+     "ROC-AUC that belongs to it": 0.6618992740438804,
+     "shuffled labels: mean and spread of adjusted R2": [
+      6.094097989262082e-05,
+      0.0014258818700909615
+     ],
+     "planted 0.03: mean and spread found": [
+      0.030427608639001846,
+      0.0018993535777553916
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.15115612745285034,
+       0.055627644062042236
+      ],
+      [
+       0.16012021899223328,
+       0.06560063362121582
+      ]
+     ]
+    },
+    "check of the translation, ridge on unseen rows": {
+     "R2": 0.036157568316376495,
+     "translated ROC-AUC": 0.6253309419842589,
+     "real ROC-AUC": 0.6162984174668807
+    }
+   },
+   "<30 against NO": {
+    "rows": 59600,
+    "share": 0.17189597315436242,
+    "columns as they are": {
+     "free weights": 613,
+     "raw R2": 0.13295836746692657,
+     "adjusted R2": 0.12394779920578003,
+     "ROC-AUC that belongs to it": 0.7595822508624892,
+     "shuffled labels: mean and spread of adjusted R2": [
+      6.370067421812564e-05,
+      0.0005219644517637789
+     ],
+     "planted 0.03: mean and spread found": [
+      0.03004150092601776,
+      0.0018283380195498466
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.13777948915958405,
+       0.11963993310928345
+      ],
+      [
+       0.14439114928245544,
+       0.12651044130325317
+      ]
+     ]
+    },
+    "any shape per column": {
+     "free weights": 799,
+     "raw R2": 0.13958430290222168,
+     "adjusted R2": 0.1278926134109497,
+     "ROC-AUC that belongs to it": 0.7635311536878232,
+     "shuffled labels: mean and spread of adjusted R2": [
+      5.959391637588851e-05,
+      0.0006231569568626583
+     ],
+     "planted 0.03: mean and spread found": [
+      0.029747765511274338,
+      0.0015023957239463925
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.1472781002521515,
+       0.12378406524658203
+      ],
+      [
+       0.15255512297153473,
+       0.1292966604232788
+      ]
+     ]
+    },
+    "plus products": {
+     "free weights": 2860,
+     "raw R2": 0.18977764248847961,
+     "adjusted R2": 0.14893734455108643,
+     "ROC-AUC that belongs to it": 0.7834877175998088,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -0.00023059785598888993,
+      0.0013604923151433468
+     ],
+     "planted 0.03: mean and spread found": [
+      0.029903938993811607,
+      0.0014611802762374282
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.22940689325332642,
+       0.14759624004364014
+      ],
+      [
+       0.23262879252433777,
+       0.1512547731399536
+      ]
+     ]
+    },
+    "check of the translation, ridge on unseen rows": {
+     "R2": 0.11952615663930959,
+     "translated ROC-AUC": 0.75506972421527,
+     "real ROC-AUC": 0.733874147187618
+    }
+   },
+   ">30 against NO": {
+    "rows": 81344,
+    "share": 0.3932558025177026,
+    "columns as they are": {
+     "free weights": 691,
+     "raw R2": 0.12208156287670135,
+     "adjusted R2": 0.11455988883972168,
+     "ROC-AUC that belongs to it": 0.6987094993878656,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -3.6662222555605695e-05,
+      0.0004796365392394364
+     ],
+     "planted 0.03: mean and spread found": [
+      0.030088547617197037,
+      0.001234829192981124
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.1290964037179947,
+       0.11411052942276001
+      ],
+      [
+       0.12971927225589752,
+       0.11467766761779785
+      ]
+     ]
+    },
+    "any shape per column": {
+     "free weights": 882,
+     "raw R2": 0.1324470490217209,
+     "adjusted R2": 0.12293708324432373,
+     "ROC-AUC that belongs to it": 0.7060784538321454,
+     "shuffled labels: mean and spread of adjusted R2": [
+      7.577479118481278e-05,
+      0.0005160931614227593
+     ],
+     "planted 0.03: mean and spread found": [
+      0.030057037249207497,
+      0.0012378825340420008
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.14121435582637787,
+       0.12224388122558594
+      ],
+      [
+       0.14253880083560944,
+       0.1235315203666687
+      ]
+     ]
+    },
+    "plus products": {
+     "free weights": 3708,
+     "raw R2": 0.18448591232299805,
+     "adjusted R2": 0.145535409450531,
+     "ROC-AUC that belongs to it": 0.7248874864911743,
+     "shuffled labels: mean and spread of adjusted R2": [
+      -3.536283838911913e-05,
+      0.0010083046508952975
+     ],
+     "planted 0.03: mean and spread found": [
+      0.030211811885237694,
+      0.0015201063361018896
+     ],
+     "raw and adjusted R2 on each half of the rows": [
+      [
+       0.2231430858373642,
+       0.1452808976173401
+      ],
+      [
+       0.22518318891525269,
+       0.14745628833770752
+      ]
+     ]
+    },
+    "check of the translation, ridge on unseen rows": {
+     "R2": 0.11270951346618625,
+     "translated ROC-AUC": 0.6970488518336855,
+     "real ROC-AUC": 0.6958345441389223
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}
