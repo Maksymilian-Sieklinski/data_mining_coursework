@@ -1,0 +1,4563 @@
+{
+ "name": "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_of_administrative_columns_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_of_administrative_columns_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher than that of the same logistic regression without corrections on every fold, although only the\nweights of payer, medical specialty, admission type and admission source are corrected (and the discharge code itself).\nWhy: (1) the largest and most stable corrections of the model that corrects everything belong to administrative columns: a payer that was not\nrecorded points to a later return after going home and to an early one after a nursing facility. What changes between destinations is then\nmostly what the administration says, and less what illness and history say. (2) These columns stand for the hospital, through what it leaves empty, so the\nmarkers of an empty or unknown field carry most of this.\nWrong if: ROC-AUC of <30 is equal or lower on any fold. Reason 1 is wrong if correcting only illness, treatment and history gains as much or more.\nReason 2 is wrong if correcting only the markers of empty fields keeps less than half of the gain of the administrative columns.",
+ "compare_to": [
+  "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  5
+ ],
+ "machine": "pc",
+ "seconds": 1303.8,
+ "peak_memory_gb": 0.69,
+ "scores": [
+  {
+   "precision NO": 0.6898091304833128,
+   "recall NO": 0.6260129659643436,
+   "F1 NO": 0.6563645053369443,
+   "F2 NO": 0.6378103907362686,
+   "ROC-AUC NO": 0.7061040612397544,
+   "precision >30": 0.4774944377888071,
+   "recall >30": 0.4359375,
+   "F1 >30": 0.45577064444988974,
+   "F2 >30": 0.44365995611105813,
+   "ROC-AUC >30": 0.6659483883647799,
+   "precision <30": 0.24098779449332955,
+   "recall <30": 0.41354115927910373,
+   "F1 <30": 0.304519368723099,
+   "F2 <30": 0.36173838943331915,
+   "ROC-AUC <30": 0.6952469549561977,
+   "macro-F1": 0.47221817283664436,
+   "accuracy": 0.5358253751705321,
+   "urgency": 0.49129117974005104
+  },
+  {
+   "precision NO": 0.6792004321988114,
+   "recall NO": 0.6371376444354349,
+   "F1 NO": 0.6574969928351028,
+   "F2 NO": 0.6451281840760278,
+   "ROC-AUC NO": 0.7053826728850887,
+   "precision >30": 0.48027668723125816,
+   "recall >30": 0.4005300904271905,
+   "F1 >30": 0.43679333503357987,
+   "F2 >30": 0.414288018061603,
+   "ROC-AUC >30": 0.663208580555153,
+   "precision <30": 0.22231139646869985,
+   "recall <30": 0.4030067895247333,
+   "F1 <30": 0.286551724137931,
+   "F2 <30": 0.3466544301685299,
+   "ROC-AUC <30": 0.6891229085094265,
+   "macro-F1": 0.4602806840022045,
+   "accuracy": 0.5280776360266056,
+   "urgency": 0.4803149193457375
+  },
+  {
+   "precision NO": 0.6813876526303777,
+   "recall NO": 0.604719465262305,
+   "F1 NO": 0.6407683640070827,
+   "F2 NO": 0.6186410824923848,
+   "ROC-AUC NO": 0.6970167808779038,
+   "precision >30": 0.46925675675675677,
+   "recall >30": 0.4348778960551033,
+   "F1 >30": 0.4514137146571336,
+   "F2 >30": 0.44134468734112864,
+   "ROC-AUC >30": 0.6625249398854492,
+   "precision <30": 0.20939226519337018,
+   "recall <30": 0.37138657520823126,
+   "F1 <30": 0.26779720897367953,
+   "F2 <30": 0.321622539035981,
+   "ROC-AUC <30": 0.6669383287664976,
+   "macro-F1": 0.45332642921263194,
+   "accuracy": 0.519423045402393,
+   "urgency": 0.47126820590006574
+  },
+  {
+   "precision NO": 0.6852037967615857,
+   "recall NO": 0.6216818642350557,
+   "F1 NO": 0.6518990703851262,
+   "F2 NO": 0.6334262413543925,
+   "ROC-AUC NO": 0.7010709569310363,
+   "precision >30": 0.4713663494111954,
+   "recall >30": 0.4569909289959337,
+   "F1 >30": 0.46406733899785596,
+   "F2 >30": 0.45979543666404404,
+   "ROC-AUC >30": 0.66454578773997,
+   "precision <30": 0.21883920076117983,
+   "recall <30": 0.3377386196769457,
+   "F1 <30": 0.26558891454965355,
+   "F2 <30": 0.304635761589404,
+   "ROC-AUC <30": 0.6778345141677254,
+   "macro-F1": 0.46051844131087855,
+   "accuracy": 0.532473917080898,
+   "urgency": 0.47353405699079537
+  },
+  {
+   "precision NO": 0.6838103756708408,
+   "recall NO": 0.6194672338701509,
+   "F1 NO": 0.6500504862624222,
+   "F2 NO": 0.6313485836980758,
+   "ROC-AUC NO": 0.7015510419944386,
+   "precision >30": 0.46925993077303446,
+   "recall >30": 0.44533083059596434,
+   "F1 >30": 0.4569823434991974,
+   "F2 >30": 0.44991940326811847,
+   "ROC-AUC >30": 0.6638712582154372,
+   "precision <30": 0.2223568615571039,
+   "recall <30": 0.3587487781036168,
+   "F1 <30": 0.2745464746586871,
+   "F2 <30": 0.3195472355245973,
+   "ROC-AUC <30": 0.6831654979850503,
+   "macro-F1": 0.46052643480676886,
+   "accuracy": 0.5295434687636522,
+   "urgency": 0.47552668842873896
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.6932415343543628,
+   "recall NO": 0.6248005470708913,
+   "F1 NO": 0.6572440986838599,
+   "F2 NO": 0.6373858627407412,
+   "ROC-AUC NO": 0.7143571529668459,
+   "precision >30": 0.4917155023398963,
+   "recall >30": 0.45578178123412405,
+   "F1 >30": 0.47306725075038536,
+   "F2 >30": 0.4625421376164981,
+   "ROC-AUC >30": 0.680455802663142,
+   "precision <30": 0.23710601719197708,
+   "recall <30": 0.404052734375,
+   "F1 <30": 0.2988443481401228,
+   "F2 <30": 0.3541773668892313,
+   "ROC-AUC <30": 0.70374571605839,
+   "macro-F1": 0.4763852325247894,
+   "accuracy": 0.5410842978816336,
+   "urgency": 0.4948295721078255
+  },
+  {
+   "precision NO": 0.6884786101353375,
+   "recall NO": 0.6402542480184356,
+   "F1 NO": 0.6634913137038787,
+   "F2 NO": 0.649350982900056,
+   "ROC-AUC NO": 0.7115436852541619,
+   "precision >30": 0.4933283914010378,
+   "recall >30": 0.41634408602150536,
+   "F1 >30": 0.4515787018384614,
+   "F2 >30": 0.4297568693293726,
+   "ROC-AUC >30": 0.6771141173712778,
+   "precision <30": 0.22958500669344042,
+   "recall <30": 0.41916167664670656,
+   "F1 <30": 0.296674306967089,
+   "F2 <30": 0.3597499580466521,
+   "ROC-AUC <30": 0.6977897294488777,
+   "macro-F1": 0.47058144083647635,
+   "accuracy": 0.537373544308982,
+   "urgency": 0.4916066578629974
+  },
+  {
+   "precision NO": 0.6984226232769646,
+   "recall NO": 0.622425977052253,
+   "F1 NO": 0.6582380199823212,
+   "F2 NO": 0.636272778586187,
+   "ROC-AUC NO": 0.716528550907648,
+   "precision >30": 0.4909525435302151,
+   "recall >30": 0.44935744697472757,
+   "F1 >30": 0.4692350049966349,
+   "F2 >30": 0.4571028958326711,
+   "ROC-AUC >30": 0.6811607651850295,
+   "precision <30": 0.2419387824664258,
+   "recall <30": 0.4325938566552901,
+   "F1 <30": 0.31032221396406245,
+   "F2 <30": 0.37369695693376853,
+   "ROC-AUC <30": 0.7101547200905055,
+   "macro-F1": 0.4792650796476729,
+   "accuracy": 0.5407171901863931,
+   "urgency": 0.5003899939709082
+  },
+  {
+   "precision NO": 0.6964765852565539,
+   "recall NO": 0.6297834620742054,
+   "F1 NO": 0.6614531380920081,
+   "F2 NO": 0.6420803123257111,
+   "ROC-AUC NO": 0.7157502303650161,
+   "precision >30": 0.4920149922594313,
+   "recall >30": 0.4718499706974018,
+   "F1 >30": 0.4817215452424164,
+   "F2 >30": 0.47574964940201375,
+   "ROC-AUC >30": 0.6804425007959432,
+   "precision <30": 0.2511510128913444,
+   "recall <30": 0.3990490124359912,
+   "F1 <30": 0.30827917490816614,
+   "F2 <30": 0.35700261780104714,
+   "ROC-AUC <30": 0.7077360304733267,
+   "macro-F1": 0.4838179527475302,
+   "accuracy": 0.5487977948200103,
+   "urgency": 0.5000591003784906
+  },
+  {
+   "precision NO": 0.693901964057197,
+   "recall NO": 0.6317562433514007,
+   "F1 NO": 0.6613724346396563,
+   "F2 NO": 0.643278624261118,
+   "ROC-AUC NO": 0.7147225335666042,
+   "precision >30": 0.4936503984063745,
+   "recall >30": 0.46472105016408816,
+   "F1 >30": 0.47874909442163727,
+   "F2 >30": 0.4702324478178368,
+   "ROC-AUC >30": 0.6798514386182546,
+   "precision <30": 0.24253872308273516,
+   "recall <30": 0.3915111598975485,
+   "F1 <30": 0.29952412055612576,
+   "F2 <30": 0.34867806478242924,
+   "ROC-AUC <30": 0.7035126107464329,
+   "macro-F1": 0.4798818832058065,
+   "accuracy": 0.5465289244919961,
+   "urgency": 0.49626653128124093
+  }
+ ],
+ "confusion": [
+  [
+   30689,
+   12076,
+   6590
+  ],
+  [
+   11200,
+   13906,
+   6883
+  ],
+  [
+   2987,
+   3396,
+   3862
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  123.7,
+  120.2,
+  109.8,
+  107.9,
+  102.2
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen C and freedom": [
+    0.03,
+    1.0
+   ],
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.371035772929758
+   ],
+   "tried": {
+    "(0.01, 0.0)": {
+     "factors": [
+      1.0,
+      1.5295904196633787,
+      4.711470182590742
+     ],
+     "urgency": 0.47108080897214905,
+     "log loss": 0.8748223571270118,
+     "ROC-AUC <30": 0.6713612061447319
+    },
+    "(0.03, 0.0)": {
+     "factors": [
+      1.0,
+      1.5295904196633787,
+      4.711470182590742
+     ],
+     "urgency": 0.4713277987694735,
+     "log loss": 0.8722884654358812,
+     "ROC-AUC <30": 0.6723279425398501
+    },
+    "(0.1, 0.0)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.4708558626361809,
+     "log loss": 0.8725512715242227,
+     "ROC-AUC <30": 0.669427270000562
+    },
+    "(0.01, 0.03)": {
+     "factors": [
+      1.0,
+      1.5295904196633787,
+      4.830741618110278
+     ],
+     "urgency": 0.4713999252981564,
+     "log loss": 0.8742303695232746,
+     "ROC-AUC <30": 0.6725987944873804
+    },
+    "(0.03, 0.03)": {
+     "factors": [
+      1.0,
+      1.608014197485783,
+      4.830741618110278
+     ],
+     "urgency": 0.4721360038872413,
+     "log loss": 0.8715733744685755,
+     "ROC-AUC <30": 0.674070115812821
+    },
+    "(0.1, 0.03)": {
+     "factors": [
+      1.0,
+      1.5295904196633787,
+      4.4816890703380645
+     ],
+     "urgency": 0.4717505864772613,
+     "log loss": 0.8715878408506985,
+     "ROC-AUC <30": 0.6720112466917654
+    },
+    "(0.01, 0.1)": {
+     "factors": [
+      1.0,
+      1.568312185490169,
+      4.4816890703380645
+     ],
+     "urgency": 0.47220616581999025,
+     "log loss": 0.8734454077241256,
+     "ROC-AUC <30": 0.6741853446200698
+    },
+    "(0.03, 0.1)": {
+     "factors": [
+      1.0,
+      1.6080141974857827,
+      4.830741618110278
+     ],
+     "urgency": 0.4726646871596836,
+     "log loss": 0.8709176002500348,
+     "ROC-AUC <30": 0.6755966813083008
+    },
+    "(0.1, 0.1)": {
+     "factors": [
+      1.0,
+      1.5295904196633787,
+      4.263114515168817
+     ],
+     "urgency": 0.47235089924067813,
+     "log loss": 0.871178895259447,
+     "ROC-AUC <30": 0.6732729463223189
+    },
+    "(0.01, 0.3)": {
+     "factors": [
+      1.0,
+      1.568312185490169,
+      4.4816890703380645
+     ],
+     "urgency": 0.4725916586340784,
+     "log loss": 0.8723966265177999,
+     "ROC-AUC <30": 0.6761089762980093
+    },
+    "(0.03, 0.3)": {
+     "factors": [
+      1.0,
+      1.4918246976412703,
+      4.595143569306688
+     ],
+     "urgency": 0.4729490023775014,
+     "log loss": 0.8703278682498928,
+     "ROC-AUC <30": 0.6768757463937782
+    },
+    "(0.1, 0.3)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.263114515168816
+     ],
+     "urgency": 0.47276062586115186,
+     "log loss": 0.8711418814879724,
+     "ROC-AUC <30": 0.6739141793927544
+    },
+    "(0.01, 1.0)": {
+     "factors": [
+      1.0,
+      1.568312185490169,
+      4.711470182590742
+     ],
+     "urgency": 0.47303052803863066,
+     "log loss": 0.8711715764367856,
+     "ROC-AUC <30": 0.6778492061107552
+    },
+    "(0.03, 1.0)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929758
+     ],
+     "urgency": 0.47380785823800836,
+     "log loss": 0.8699653514038844,
+     "ROC-AUC <30": 0.6776870191023981
+    },
+    "(0.1, 1.0)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.263114515168816
+     ],
+     "urgency": 0.4723424183678992,
+     "log loss": 0.8714442132281528,
+     "ROC-AUC <30": 0.6739495706288564
+    }
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6952469549561977,
+    "ROC-AUC NO": 0.7061040612397544,
+    "<30 against NO": 0.7508058827615989,
+    "<30 against >30": 0.6400922430589382,
+    ">30 against NO": 0.69919921875
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.6663009377535868,
+     "<30 against >30": 0.6032949310723175,
+     "real <30": 978
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.6750842538444878,
+     "<30 against >30": 0.6004601668104688,
+     "real <30": 285
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.6205112929114256,
+     "<30 against >30": 0.5887188756572843,
+     "real <30": 424
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.6508704711971499,
+     "<30 against >30": 0.625077399380805,
+     "real <30": 114
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.771976102719761,
+     "<30 against >30": 0.7714648026722752,
+     "real <30": 137
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.7289292465568459,
+     "<30 against >30": 0.5689609432571849,
+     "real <30": 115
+    }
+   },
+   "ranking, without corrections": {
+    "ROC-AUC <30": 0.6869575742575917,
+    "ROC-AUC NO": 0.704030147343467,
+    "<30 against NO": 0.7439474666870871,
+    "<30 against >30": 0.6313560566853385,
+    ">30 against NO": 0.6982598115250203
+   },
+   "ranking, everything corrected": {
+    "ROC-AUC <30": 0.6932113878962652,
+    "ROC-AUC NO": 0.7083473260766321,
+    "<30 against NO": 0.7499613661787589,
+    "<30 against >30": 0.6380598514369216,
+    ">30 against NO": 0.7020092813006482
+   },
+   "C = 0.03, corrected columns": {
+    "discharge code only": {
+     "corrected columns": 18,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6871196239668451,
+      "ROC-AUC NO": 0.7041196042336104,
+      "<30 against NO": 0.744098942844444,
+      "<30 against >30": 0.6314724640769606,
+      ">30 against NO": 0.6983238737084684,
+      "within each destination": {
+       "home": 0.6657771546144312,
+       "home with care": 0.66080658436214,
+       "nursing facility": 0.5986522618579665,
+       "rehabilitation": 0.6249915977683672,
+       "other hospital": 0.6957071619570716,
+       "died, hospice, unknown or other": 0.7287267080745341
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6873511064461391,
+      "ROC-AUC NO": 0.7042602426880946,
+      "<30 against NO": 0.7443174731053342,
+      "<30 against >30": 0.6317441701169021,
+      ">30 against NO": 0.6984530743517018,
+      "within each destination": {
+       "home": 0.6659447150761794,
+       "home with care": 0.6609590643274854,
+       "nursing facility": 0.598639978052935,
+       "rehabilitation": 0.6249243799153055,
+       "other hospital": 0.6972368769723688,
+       "died, hospice, unknown or other": 0.7291520388873886
+      }
+     }
+    },
+    "administrative": {
+     "corrected columns": 85,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6923173081482312,
+      "ROC-AUC NO": 0.7052110501944109,
+      "<30 against NO": 0.748071269384014,
+      "<30 against >30": 0.6383362761811983,
+      ">30 against NO": 0.6989396778768233,
+      "within each destination": {
+       "home": 0.6668768484927498,
+       "home with care": 0.6715841455490578,
+       "nursing facility": 0.6155854870938156,
+       "rehabilitation": 0.6437789876991329,
+       "other hospital": 0.7296138372961384,
+       "died, hospice, unknown or other": 0.7256211180124224
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6940363491851385,
+      "ROC-AUC NO": 0.7057522254333765,
+      "<30 against NO": 0.7495753240109544,
+      "<30 against >30": 0.6398598849245007,
+      ">30 against NO": 0.6992101397893031,
+      "within each destination": {
+       "home": 0.6668618056582786,
+       "home with care": 0.6742213558587828,
+       "nursing facility": 0.6193535442872117,
+       "rehabilitation": 0.6444511662297505,
+       "other hospital": 0.7496808074968081,
+       "died, hospice, unknown or other": 0.7265055360518498
+      }
+     }
+    },
+    "illness, treatment and history": {
+     "corrected columns": 624,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6891808148470641,
+      "ROC-AUC NO": 0.7065823829772058,
+      "<30 against NO": 0.7463609703473827,
+      "<30 against >30": 0.6333811038723818,
+      ">30 against NO": 0.7005288790265397,
+      "within each destination": {
+       "home": 0.6669876849328463,
+       "home with care": 0.6646567034871129,
+       "nursing facility": 0.5994650402908804,
+       "rehabilitation": 0.6457619143644552,
+       "other hospital": 0.7280238972802391,
+       "died, hospice, unknown or other": 0.7249122333243316
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6894019101001436,
+      "ROC-AUC NO": 0.7063275416877496,
+      "<30 against NO": 0.7466363905136255,
+      "<30 against >30": 0.6329257489040429,
+      ">30 against NO": 0.7001234552269043,
+      "within each destination": {
+       "home": 0.6667649674113706,
+       "home with care": 0.6643517435564219,
+       "nursing facility": 0.5988784886006289,
+       "rehabilitation": 0.6399139611480809,
+       "other hospital": 0.7425019874250198,
+       "died, hospice, unknown or other": 0.7267890899270861
+      }
+     }
+    },
+    "empty or unknown fields only": {
+     "corrected columns": 28,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6902465382697743,
+      "ROC-AUC NO": 0.704602299951625,
+      "<30 against NO": 0.7462347073224068,
+      "<30 against >30": 0.6362657543838285,
+      ">30 against NO": 0.6986564589242302,
+      "within each destination": {
+       "home": 0.6673127773000286,
+       "home with care": 0.6634368637643491,
+       "nursing facility": 0.6126046170728512,
+       "rehabilitation": 0.6279827922296162,
+       "other hospital": 0.7025607670256077,
+       "died, hospice, unknown or other": 0.7323724007561436
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6913075619964739,
+      "ROC-AUC NO": 0.7047216796622222,
+      "<30 against NO": 0.7470538627505623,
+      "<30 against >30": 0.6375901120311739,
+      ">30 against NO": 0.6986446673673014,
+      "within each destination": {
+       "home": 0.6678278899165373,
+       "home with care": 0.6645631362356508,
+       "nursing facility": 0.6168507190120545,
+       "rehabilitation": 0.625966256637763,
+       "other hospital": 0.7050420370504203,
+       "died, hospice, unknown or other": 0.733911693221712
+      }
+     }
+    },
+    "administrative without empty or unknown fields": {
+     "corrected columns": 77,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6909708602084103,
+      "ROC-AUC NO": 0.7049694027476939,
+      "<30 against NO": 0.7471872308461113,
+      "<30 against >30": 0.6359266926449099,
+      ">30 against NO": 0.6987817184967584,
+      "within each destination": {
+       "home": 0.6660799961222915,
+       "home with care": 0.6707801602772363,
+       "nursing facility": 0.6089675871331237,
+       "rehabilitation": 0.6459635679236405,
+       "other hospital": 0.7264821372648214,
+       "died, hospice, unknown or other": 0.724270861463678
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6928641791445094,
+      "ROC-AUC NO": 0.7054265496258174,
+      "<30 against NO": 0.7488016607707738,
+      "<30 against >30": 0.6377675962006819,
+      ">30 against NO": 0.6990227410858996,
+      "within each destination": {
+       "home": 0.6660776979114695,
+       "home with care": 0.674730777561187,
+       "nursing facility": 0.6129741548742138,
+       "rehabilitation": 0.6508032533440883,
+       "other hospital": 0.7463804774638048,
+       "died, hospice, unknown or other": 0.7246016743181204
+      }
+     }
+    },
+    "diagnoses and their number": {
+     "corrected columns": 535,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6877369305345417,
+      "ROC-AUC NO": 0.7049547109664058,
+      "<30 against NO": 0.7447625761722775,
+      "<30 against >30": 0.6324114101315148,
+      ">30 against NO": 0.6991426034491491,
+      "within each destination": {
+       "home": 0.6657513519747481,
+       "home with care": 0.6633987437730128,
+       "nursing facility": 0.5991538505634172,
+       "rehabilitation": 0.6449889090542448,
+       "other hospital": 0.7184601671846017,
+       "died, hospice, unknown or other": 0.7271401566297596
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6883829740969519,
+      "ROC-AUC NO": 0.7050717778598834,
+      "<30 against NO": 0.7453381362294653,
+      "<30 against >30": 0.6329181380905992,
+      ">30 against NO": 0.6991391372062399,
+      "within each destination": {
+       "home": 0.665583060264102,
+       "home with care": 0.6644037253627897,
+       "nursing facility": 0.5989757353904612,
+       "rehabilitation": 0.6418296699603416,
+       "other hospital": 0.7363710823637107,
+       "died, hospice, unknown or other": 0.7288819875776398
+      }
+     }
+    },
+    "number of diagnoses": {
+     "corrected columns": 19,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6865017187117588,
+      "ROC-AUC NO": 0.7041925478491904,
+      "<30 against NO": 0.7435414415082959,
+      "<30 against >30": 0.6312719952508524,
+      ">30 against NO": 0.6983813753545381,
+      "within each destination": {
+       "home": 0.6653340177823017,
+       "home with care": 0.6620680095299978,
+       "nursing facility": 0.5995500032756813,
+       "rehabilitation": 0.6432412448746386,
+       "other hospital": 0.6986220519862205,
+       "died, hospice, unknown or other": 0.7248582230623819
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.686478130428598,
+      "ROC-AUC NO": 0.7042681997376665,
+      "<30 against NO": 0.7436002063628275,
+      "<30 against >30": 0.6310497594982951,
+      ">30 against NO": 0.6984315171697731,
+      "within each destination": {
+       "home": 0.6651319841582239,
+       "home with care": 0.6619085986571367,
+       "nursing facility": 0.5994742531446541,
+       "rehabilitation": 0.6391073469113395,
+       "other hospital": 0.6994290669942906,
+       "died, hospice, unknown or other": 0.7261207129354577
+      }
+     }
+    },
+    "earlier visits": {
+     "corrected columns": 21,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.688270959686307,
+      "ROC-AUC NO": 0.7043206635374051,
+      "<30 against NO": 0.7444683078327087,
+      "<30 against >30": 0.6340292407452508,
+      ">30 against NO": 0.6986649899969612,
+      "within each destination": {
+       "home": 0.667243830975369,
+       "home with care": 0.6620610786224823,
+       "nursing facility": 0.5972785229952831,
+       "rehabilitation": 0.6371244202460173,
+       "other hospital": 0.6922502469225025,
+       "died, hospice, unknown or other": 0.724905482041588
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6884915460551051,
+      "ROC-AUC NO": 0.7044007373404779,
+      "<30 against NO": 0.7446604407827894,
+      "<30 against >30": 0.6343163967364831,
+      ">30 against NO": 0.6987500158275931,
+      "within each destination": {
+       "home": 0.6673134040847981,
+       "home with care": 0.6620368204461772,
+       "nursing facility": 0.5970123738862684,
+       "rehabilitation": 0.6359817167439672,
+       "other hospital": 0.6949844619498446,
+       "died, hospice, unknown or other": 0.7252497974615176
+      }
+     }
+    },
+    "treatment, tests and stay": {
+     "corrected columns": 104,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6878571768967973,
+      "ROC-AUC NO": 0.7053328146231782,
+      "<30 against NO": 0.745245868993551,
+      "<30 against >30": 0.6315263486361423,
+      ">30 against NO": 0.6992709652299433,
+      "within each destination": {
+       "home": 0.6656768690512902,
+       "home with care": 0.664050249079489,
+       "nursing facility": 0.598978806341719,
+       "rehabilitation": 0.6180009410499427,
+       "other hospital": 0.7148105321481054,
+       "died, hospice, unknown or other": 0.725823656494734
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6878610982992011,
+      "ROC-AUC NO": 0.7050945225588108,
+      "<30 against NO": 0.7453207682791756,
+      "<30 against >30": 0.6313981825377497,
+      ">30 against NO": 0.6989566134015397,
+      "within each destination": {
+       "home": 0.6654359747714951,
+       "home with care": 0.663766081871345,
+       "nursing facility": 0.5992951143212789,
+       "rehabilitation": 0.6147744841029776,
+       "other hospital": 0.7203030522030305,
+       "died, hospice, unknown or other": 0.7242438563327032
+      }
+     }
+    },
+    "age, gender and race": {
+     "corrected columns": 37,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6878781010210733,
+      "ROC-AUC NO": 0.7057586965279079,
+      "<30 against NO": 0.7454997765850032,
+      "<30 against >30": 0.6310948916220165,
+      ">30 against NO": 0.6998880514333469,
+      "within each destination": {
+       "home": 0.6661655522433462,
+       "home with care": 0.6611929824561403,
+       "nursing facility": 0.6024929982311321,
+       "rehabilitation": 0.627176177992875,
+       "other hospital": 0.690816891908169,
+       "died, hospice, unknown or other": 0.7303335133675398
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6883323550781383,
+      "ROC-AUC NO": 0.7058086677579009,
+      "<30 against NO": 0.7460155356315343,
+      "<30 against >30": 0.6310438230638091,
+      ">30 against NO": 0.6997520607526339,
+      "within each destination": {
+       "home": 0.6664548134145312,
+       "home with care": 0.6609036170673597,
+       "nursing facility": 0.6045607720780922,
+       "rehabilitation": 0.6253276870336761,
+       "other hospital": 0.692021391920214,
+       "died, hospice, unknown or other": 0.7300634620577909
+      }
+     }
+    },
+    "payer_code": {
+     "corrected columns": 35,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6900464868784487,
+      "ROC-AUC NO": 0.7044969649128626,
+      "<30 against NO": 0.7460249103774292,
+      "<30 against >30": 0.6359870463955187,
+      ">30 against NO": 0.6986162251823339,
+      "within each destination": {
+       "home": 0.6668898020446554,
+       "home with care": 0.6653619233268357,
+       "nursing facility": 0.6118000278432913,
+       "rehabilitation": 0.6270081333602204,
+       "other hospital": 0.7003324420033243,
+       "died, hospice, unknown or other": 0.7297461517688361
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6909552344675347,
+      "ROC-AUC NO": 0.7047435495650369,
+      "<30 against NO": 0.7467781465397122,
+      "<30 against >30": 0.6371722783731126,
+      ">30 against NO": 0.6987328270613857,
+      "within each destination": {
+       "home": 0.6669772385200192,
+       "home with care": 0.6673251028806584,
+       "nursing facility": 0.6146232556996856,
+       "rehabilitation": 0.6309403777643342,
+       "other hospital": 0.7035484570354845,
+       "died, hospice, unknown or other": 0.7313192006481232
+      }
+     }
+    },
+    "medical_specialty": {
+     "corrected columns": 50,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.687939945428447,
+      "ROC-AUC NO": 0.7045873445331522,
+      "<30 against NO": 0.7448755171899288,
+      "<30 against >30": 0.6324250334875791,
+      ">30 against NO": 0.6987422128241491,
+      "within each destination": {
+       "home": 0.6657448751987951,
+       "home with care": 0.6624024258176304,
+       "nursing facility": 0.6011468979297694,
+       "rehabilitation": 0.6326544330174093,
+       "other hospital": 0.6988268169882682,
+       "died, hospice, unknown or other": 0.7301107210369969
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6887633800644763,
+      "ROC-AUC NO": 0.7048427969815364,
+      "<30 against NO": 0.7456963995449597,
+      "<30 against >30": 0.6330431076473453,
+      ">30 against NO": 0.6988407237641815,
+      "within each destination": {
+       "home": 0.6657740206905831,
+       "home with care": 0.663698505523067,
+       "nursing facility": 0.6023056702044025,
+       "rehabilitation": 0.6352423203602876,
+       "other hospital": 0.7050179470501794,
+       "died, hospice, unknown or other": 0.7311234134485552
+      }
+     }
+    },
+    "admission_type_id": {
+     "corrected columns": 25,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6886138578888559,
+      "ROC-AUC NO": 0.7040933843172497,
+      "<30 against NO": 0.7450015335110652,
+      "<30 against >30": 0.6337219160983926,
+      ">30 against NO": 0.6981495960798217,
+      "within each destination": {
+       "home": 0.6660900246786057,
+       "home with care": 0.6645908598657138,
+       "nursing facility": 0.6016013987159329,
+       "rehabilitation": 0.6330241312092492,
+       "other hospital": 0.7091855170918552,
+       "died, hospice, unknown or other": 0.7257291385363219
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6896141148454835,
+      "ROC-AUC NO": 0.7042008404369973,
+      "<30 against NO": 0.7458174324485416,
+      "<30 against >30": 0.6350348575255723,
+      ">30 against NO": 0.69813025476094,
+      "within each destination": {
+       "home": 0.6662342896397492,
+       "home with care": 0.6653636560537145,
+       "nursing facility": 0.6036855509696016,
+       "rehabilitation": 0.6315453384418901,
+       "other hospital": 0.7225313772253137,
+       "died, hospice, unknown or other": 0.7249729948690251
+      }
+     }
+    },
+    "admission_source_id": {
+     "corrected columns": 29,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6881854970614029,
+      "ROC-AUC NO": 0.70438537448272,
+      "<30 against NO": 0.7449209106963679,
+      "<30 against >30": 0.6329320658792011,
+      ">30 against NO": 0.6984209759927066,
+      "within each destination": {
+       "home": 0.6660047819499358,
+       "home with care": 0.6655594541910331,
+       "nursing facility": 0.5995530742269393,
+       "rehabilitation": 0.628016401156147,
+       "other hospital": 0.7141962371419623,
+       "died, hospice, unknown or other": 0.7226370510396976
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6887192268694733,
+      "ROC-AUC NO": 0.7046218690208286,
+      "<30 against NO": 0.7454933622851802,
+      "<30 against >30": 0.6333495951047248,
+      ">30 against NO": 0.6985176351043355,
+      "within each destination": {
+       "home": 0.6657792438969967,
+       "home with care": 0.6666268139484514,
+       "nursing facility": 0.6006842079402517,
+       "rehabilitation": 0.627478658331653,
+       "other hospital": 0.7247235672472356,
+       "died, hospice, unknown or other": 0.7221374561166622
+      }
+     }
+    },
+    "everything": {
+     "corrected columns": 710,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6932113878962651,
+      "ROC-AUC NO": 0.7083473140931236,
+      "<30 against NO": 0.7499614155195267,
+      "<30 against >30": 0.6380598514369216,
+      ">30 against NO": 0.7020092654730551,
+      "within each destination": {
+       "home": 0.6687653510036495,
+       "home with care": 0.6708529348061512,
+       "nursing facility": 0.6140643425707547,
+       "rehabilitation": 0.6595415742421187,
+       "other hospital": 0.7487051624870517,
+       "died, hospice, unknown or other": 0.7251822846340805
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6937684365781712,
+      "ROC-AUC NO": 0.708012410984103,
+      "<30 against NO": 0.7507826926007006,
+      "<30 against >30": 0.6374085180224062,
+      ">30 against NO": 0.7012541626570098,
+      "within each destination": {
+       "home": 0.6690833398101094,
+       "home with care": 0.6696850768897552,
+       "nursing facility": 0.6131277024371069,
+       "rehabilitation": 0.6526853532298178,
+       "other hospital": 0.7629784876297849,
+       "died, hospice, unknown or other": 0.7272414258709154
+      }
+     }
+    },
+    "none": {
+     "ROC-AUC <30": 0.686957619159146,
+     "ROC-AUC NO": 0.704030147343467,
+     "<30 against NO": 0.7439474666870871,
+     "<30 against >30": 0.6313560947394057,
+     ">30 against NO": 0.6982598194388168,
+     "within each destination": {
+      "home": 0.6658060911779626,
+      "home with care": 0.6607857916395928,
+      "nursing facility": 0.5984935960429768,
+      "rehabilitation": 0.6248571620622437,
+      "other hospital": 0.6945387969453879,
+      "died, hospice, unknown or other": 0.7281460977585741
+     }
+    }
+   },
+   "training rows: share <30, share <30 among returning, rows": {
+    "home, payer recorded": [
+     0.09311421157534504,
+     0.20968834688346882,
+     26591
+    ],
+    "home, payer empty": [
+     0.09423648247177659,
+     0.2048566261947817,
+     16830
+    ],
+    "home with care, payer recorded": [
+     0.13232577665827036,
+     0.2347333929103366,
+     5955
+    ],
+    "home with care, payer empty": [
+     0.12653419053185272,
+     0.24700513405590416,
+     3422
+    ],
+    "nursing facility, payer recorded": [
+     0.12880958582964314,
+     0.2610187384534178,
+     7678
+    ],
+    "nursing facility, payer empty": [
+     0.17577993961757798,
+     0.35964310226492796,
+     2981
+    ],
+    "rehabilitation, payer recorded": [
+     0.2648539778449144,
+     0.497164461247637,
+     993
+    ],
+    "rehabilitation, payer empty": [
+     0.28841607565011823,
+     0.5374449339207048,
+     423
+    ],
+    "other hospital, payer recorded": [
+     0.1448019801980198,
+     0.32098765432098764,
+     1616
+    ],
+    "other hospital, payer empty": [
+     0.22610141313383209,
+     0.4165390505359878,
+     1203
+    ],
+    "died, hospice, unknown or other, payer recorded": [
+     0.04548587181254307,
+     0.3113207547169811,
+     1451
+    ],
+    "died, hospice, unknown or other, payer empty": [
+     0.10652754185877214,
+     0.2878688524590164,
+     4121
+    ]
+   },
+   "training": {
+    "urgency": 0.4948295721078255,
+    "F1 NO": 0.6572440986838599,
+    "F1 >30": 0.47306725075038536,
+    "F2 <30": 0.3541773668892313,
+    "recall <30": 0.404052734375,
+    "precision <30": 0.23710601719197708,
+    "ROC-AUC <30": 0.70374571605839,
+    "ROC-AUC NO": 0.7143571529668459,
+    "<30 against NO": 0.756569653988742,
+    "<30 against >30": 0.662263130451256,
+    ">30 against NO": 0.7124053092144293
+   }
+  },
+  "fold 2": {
+   "chosen C and freedom": [
+    0.01,
+    1.0
+   ],
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.4816890703380645
+   ],
+   "tried": {
+    "(0.01, 0.0)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.4816890703380645
+     ],
+     "urgency": 0.4740952331413332,
+     "log loss": 0.8746435894270478,
+     "ROC-AUC <30": 0.6728453619789381
+    },
+    "(0.03, 0.0)": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.595143569306688
+     ],
+     "urgency": 0.4740274707864558,
+     "log loss": 0.8722952690155984,
+     "ROC-AUC <30": 0.673729119422835
+    },
+    "(0.1, 0.0)": {
+     "factors": [
+      1.0,
+      1.5295904196633787,
+      4.371035772929758
+     ],
+     "urgency": 0.47252437105925127,
+     "log loss": 0.8726503006322998,
+     "ROC-AUC <30": 0.6711151973937385
+    },
+    "(0.01, 0.03)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.4816890703380645
+     ],
+     "urgency": 0.4755616463721171,
+     "log loss": 0.8739742707030389,
+     "ROC-AUC <30": 0.6742852888310957
+    },
+    "(0.03, 0.03)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929758
+     ],
+     "urgency": 0.47597724640821104,
+     "log loss": 0.8714770390707481,
+     "ROC-AUC <30": 0.6759539585828832
+    },
+    "(0.1, 0.03)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.4750561566383887,
+     "log loss": 0.8715719467795623,
+     "ROC-AUC <30": 0.6744219782418166
+    },
+    "(0.01, 0.1)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.47679515511484344,
+     "log loss": 0.873135061169707,
+     "ROC-AUC <30": 0.6760649201224919
+    },
+    "(0.03, 0.1)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929758
+     ],
+     "urgency": 0.47722384326065,
+     "log loss": 0.8707517814923403,
+     "ROC-AUC <30": 0.6776352011459733
+    },
+    "(0.1, 0.1)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.263114515168817
+     ],
+     "urgency": 0.47678659653948224,
+     "log loss": 0.8711826257938295,
+     "ROC-AUC <30": 0.6756762279234092
+    },
+    "(0.01, 0.3)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.157857842756007
+     ],
+     "urgency": 0.47728498286307913,
+     "log loss": 0.8720094290208634,
+     "ROC-AUC <30": 0.6780910303543202
+    },
+    "(0.03, 0.3)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.4816890703380645
+     ],
+     "urgency": 0.4782955448304567,
+     "log loss": 0.8701881548209823,
+     "ROC-AUC <30": 0.6788788651740699
+    },
+    "(0.1, 0.3)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929758
+     ],
+     "urgency": 0.4763996070737273,
+     "log loss": 0.8712429918772812,
+     "ROC-AUC <30": 0.6761751792074506
+    },
+    "(0.01, 1.0)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.4816890703380645
+     ],
+     "urgency": 0.4786249491591755,
+     "log loss": 0.8707943455959414,
+     "ROC-AUC <30": 0.6797452979075611
+    },
+    "(0.03, 1.0)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.4785748350470149,
+     "log loss": 0.8698974078154472,
+     "ROC-AUC <30": 0.6795326513618102
+    },
+    "(0.1, 1.0)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.263114515168817
+     ],
+     "urgency": 0.47572879291858916,
+     "log loss": 0.8716046749737537,
+     "ROC-AUC <30": 0.6760512523083524
+    }
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6891229085094265,
+    "ROC-AUC NO": 0.7053826728850887,
+    "<30 against NO": 0.7471196968573847,
+    "<30 against >30": 0.628813985047863,
+    ">30 against NO": 0.699640145204866
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.6810097253735647,
+     "<30 against >30": 0.5980225372082218,
+     "real <30": 1036
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.6646838054365747,
+     "<30 against >30": 0.6070991432068543,
+     "real <30": 301
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.6164055700609226,
+     "<30 against >30": 0.5951215931888243,
+     "real <30": 382
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.5547633194692019,
+     "<30 against >30": 0.5401680354951384,
+     "real <30": 99
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.6307437868764528,
+     "<30 against >30": 0.6681991182123074,
+     "real <30": 119
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.7740215053763441,
+     "<30 against >30": 0.6860698412698414,
+     "real <30": 125
+    }
+   },
+   "ranking, without corrections": {
+    "ROC-AUC <30": 0.6860009395472539,
+    "ROC-AUC NO": 0.7038052948681754,
+    "<30 against NO": 0.744156861989456,
+    "<30 against >30": 0.6260667892162423,
+    ">30 against NO": 0.6987162669512661
+   },
+   "ranking, everything corrected": {
+    "ROC-AUC <30": 0.691069400786908,
+    "ROC-AUC NO": 0.7084573325028243,
+    "<30 against NO": 0.750425266957443,
+    "<30 against >30": 0.6287925872628891,
+    ">30 against NO": 0.7022788006622701
+   },
+   "C = 0.03, corrected columns": {
+    "discharge code only": {
+     "corrected columns": 17,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6867194965885557,
+      "ROC-AUC NO": 0.7047084782235806,
+      "<30 against NO": 0.7453509913539785,
+      "<30 against >30": 0.625651951946775,
+      ">30 against NO": 0.6990880954146335,
+      "within each destination": {
+       "home": 0.6786426275823597,
+       "home with care": 0.6712057066635736,
+       "nursing facility": 0.5998808433465932,
+       "rehabilitation": 0.5309170132699544,
+       "other hospital": 0.6064574766076644,
+       "died, hospice, unknown or other": 0.7707465437788019
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6868958180912594,
+      "ROC-AUC NO": 0.7048100636303722,
+      "<30 against NO": 0.7455153174753136,
+      "<30 against >30": 0.6257543286282402,
+      ">30 against NO": 0.6991551934683726,
+      "within each destination": {
+       "home": 0.6786452718372361,
+       "home with care": 0.6713399226187025,
+       "nursing facility": 0.5999605848928502,
+       "rehabilitation": 0.5311546840958606,
+       "other hospital": 0.608707312712319,
+       "died, hospice, unknown or other": 0.7714715821812596
+      }
+     }
+    },
+    "administrative": {
+     "corrected columns": 85,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6885034448080035,
+      "ROC-AUC NO": 0.7054762701751368,
+      "<30 against NO": 0.7468104117974259,
+      "<30 against >30": 0.6279217805860543,
+      ">30 against NO": 0.6997568319756644,
+      "within each destination": {
+       "home": 0.67904181213333,
+       "home with care": 0.6713531785155054,
+       "nursing facility": 0.6116746180379935,
+       "rehabilitation": 0.5438304614775203,
+       "other hospital": 0.6211931581143095,
+       "died, hospice, unknown or other": 0.7720368663594469
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.688553967069971,
+      "ROC-AUC NO": 0.7055027577179319,
+      "<30 against NO": 0.7468982031383488,
+      "<30 against >30": 0.6281969273688104,
+      ">30 against NO": 0.6997193638914874,
+      "within each destination": {
+       "home": 0.6785144301885373,
+       "home with care": 0.6697210462216552,
+       "nursing facility": 0.6149907271973352,
+       "rehabilitation": 0.5578134284016637,
+       "other hospital": 0.6347815722033494,
+       "died, hospice, unknown or other": 0.772509984639017
+      }
+     }
+    },
+    "illness, treatment and history": {
+     "corrected columns": 620,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6905538860437018,
+      "ROC-AUC NO": 0.7074192241156556,
+      "<30 against NO": 0.7495915195727503,
+      "<30 against >30": 0.628431546898047,
+      ">30 against NO": 0.7010430887076725,
+      "within each destination": {
+       "home": 0.6826473026249813,
+       "home with care": 0.6739960729405722,
+       "nursing facility": 0.6032880857016572,
+       "rehabilitation": 0.5711626064567241,
+       "other hospital": 0.6464181417247751,
+       "died, hospice, unknown or other": 0.7675698924731182
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6904048811177812,
+      "ROC-AUC NO": 0.7073788171598523,
+      "<30 against NO": 0.7496705121174663,
+      "<30 against >30": 0.6276362751582757,
+      ">30 against NO": 0.7005346542326357,
+      "within each destination": {
+       "home": 0.6826761935578901,
+       "home with care": 0.6743158714509407,
+       "nursing facility": 0.6024656086102643,
+       "rehabilitation": 0.5863339275103983,
+       "other hospital": 0.6564455569461827,
+       "died, hospice, unknown or other": 0.761910906298003
+      }
+     }
+    },
+    "empty or unknown fields only": {
+     "corrected columns": 27,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6880742438938366,
+      "ROC-AUC NO": 0.7050184004116702,
+      "<30 against NO": 0.7460040684847175,
+      "<30 against >30": 0.628568931263056,
+      ">30 against NO": 0.6995147195683777,
+      "within each destination": {
+       "home": 0.6797029737877953,
+       "home with care": 0.6720673399557584,
+       "nursing facility": 0.6086900058780911,
+       "rehabilitation": 0.5390374331550802,
+       "other hospital": 0.6083795220215745,
+       "died, hospice, unknown or other": 0.7739477726574501
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6883907229688024,
+      "ROC-AUC NO": 0.7051284881403254,
+      "<30 against NO": 0.7462105698415017,
+      "<30 against >30": 0.6291503763741839,
+      ">30 against NO": 0.6995771874455401,
+      "within each destination": {
+       "home": 0.6798979631010881,
+       "home with care": 0.671263701212086,
+       "nursing facility": 0.6129083336750828,
+       "rehabilitation": 0.5470786294315707,
+       "other hospital": 0.6108081530484535,
+       "died, hospice, unknown or other": 0.7759016897081412
+      }
+     }
+    },
+    "administrative without empty or unknown fields": {
+     "corrected columns": 77,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6882487780523667,
+      "ROC-AUC NO": 0.7052645850814314,
+      "<30 against NO": 0.7470162741354912,
+      "<30 against >30": 0.6263224662829885,
+      ">30 against NO": 0.6992724807398877,
+      "within each destination": {
+       "home": 0.6787211717457253,
+       "home with care": 0.6718983272715222,
+       "nursing facility": 0.6065312883044214,
+       "rehabilitation": 0.5380075262428203,
+       "other hospital": 0.6274360808153048,
+       "died, hospice, unknown or other": 0.7697019969278034
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6886690124565973,
+      "ROC-AUC NO": 0.7055321152427905,
+      "<30 against NO": 0.7475253754333284,
+      "<30 against >30": 0.6265055194187545,
+      ">30 against NO": 0.699346152696207,
+      "within each destination": {
+       "home": 0.6782701793862508,
+       "home with care": 0.6716994888194796,
+       "nursing facility": 0.6092914849698576,
+       "rehabilitation": 0.5474351356704299,
+       "other hospital": 0.6434680255080756,
+       "died, hospice, unknown or other": 0.7693026113671275
+      }
+     }
+    },
+    "diagnoses and their number": {
+     "corrected columns": 531,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.688522539601589,
+      "ROC-AUC NO": 0.7055183871619197,
+      "<30 against NO": 0.7471746524672119,
+      "<30 against >30": 0.6273708821361612,
+      ">30 against NO": 0.6994804910275395,
+      "within each destination": {
+       "home": 0.6811108926064283,
+       "home with care": 0.6754094829371753,
+       "nursing facility": 0.6019712110234714,
+       "rehabilitation": 0.5540899187958012,
+       "other hospital": 0.6217146433041302,
+       "died, hospice, unknown or other": 0.767741935483871
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6888723526453885,
+      "ROC-AUC NO": 0.7056824903446628,
+      "<30 against NO": 0.7476924050953977,
+      "<30 against >30": 0.6271879802214905,
+      ">30 against NO": 0.6993988861407026,
+      "within each destination": {
+       "home": 0.6814352545379331,
+       "home with care": 0.6769189981855992,
+       "nursing facility": 0.600454982479643,
+       "rehabilitation": 0.5585264408793821,
+       "other hospital": 0.6342451874366768,
+       "died, hospice, unknown or other": 0.7644792626728112
+      }
+     }
+    },
+    "number of diagnoses": {
+     "corrected columns": 18,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6878846066770412,
+      "ROC-AUC NO": 0.7050514769549528,
+      "<30 against NO": 0.7463695380366553,
+      "<30 against >30": 0.6272058999212743,
+      ">30 against NO": 0.6989987156237834,
+      "within each destination": {
+       "home": 0.6804325922629495,
+       "home with care": 0.6739679041598661,
+       "nursing facility": 0.6020600658893005,
+       "rehabilitation": 0.550445632798574,
+       "other hospital": 0.6110316467012337,
+       "died, hospice, unknown or other": 0.7701198156682028
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6882067754642924,
+      "ROC-AUC NO": 0.705079004866246,
+      "<30 against NO": 0.7466739567232928,
+      "<30 against >30": 0.6274421072720108,
+      ">30 against NO": 0.6989483525768528,
+      "within each destination": {
+       "home": 0.6805552073409217,
+       "home with care": 0.6743059295283387,
+       "nursing facility": 0.6020896841779102,
+       "rehabilitation": 0.5531392354921766,
+       "other hospital": 0.6139966624947851,
+       "died, hospice, unknown or other": 0.7721044546850999
+      }
+     }
+    },
+    "earlier visits": {
+     "corrected columns": 20,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6874959784756098,
+      "ROC-AUC NO": 0.7062115595798232,
+      "<30 against NO": 0.7466550810934416,
+      "<30 against >30": 0.6256046197439705,
+      ">30 against NO": 0.7003267387608865,
+      "within each destination": {
+       "home": 0.6802275156069799,
+       "home with care": 0.6712719861475878,
+       "nursing facility": 0.5997361693983843,
+       "rehabilitation": 0.5337294513765103,
+       "other hospital": 0.6017939090529829,
+       "died, hospice, unknown or other": 0.7665314900153609
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6876032787041516,
+      "ROC-AUC NO": 0.7062384537034105,
+      "<30 against NO": 0.7468087405176995,
+      "<30 against >30": 0.6253011190058604,
+      ">30 against NO": 0.7001897929922325,
+      "within each destination": {
+       "home": 0.6802186034886928,
+       "home with care": 0.6713034689024946,
+       "nursing facility": 0.5994080898937842,
+       "rehabilitation": 0.5411368587839177,
+       "other hospital": 0.606159485070624,
+       "died, hospice, unknown or other": 0.7661689708141322
+      }
+     }
+    },
+    "treatment, tests and stay": {
+     "corrected columns": 103,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6878002440320579,
+      "ROC-AUC NO": 0.7052128058217013,
+      "<30 against NO": 0.7462468955979081,
+      "<30 against >30": 0.6270476470451247,
+      ">30 against NO": 0.699443149364566,
+      "within each destination": {
+       "home": 0.6785389140299855,
+       "home with care": 0.6698734890348879,
+       "nursing facility": 0.6003273960056321,
+       "rehabilitation": 0.5485838779956427,
+       "other hospital": 0.6370016091543,
+       "died, hospice, unknown or other": 0.772294930875576
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6878124575505759,
+      "ROC-AUC NO": 0.7053277007703127,
+      "<30 against NO": 0.7463632953153243,
+      "<30 against >30": 0.6269690120756093,
+      ">30 against NO": 0.699413709026809,
+      "within each destination": {
+       "home": 0.6782079904289725,
+       "home with care": 0.6694824400792041,
+       "nursing facility": 0.6018527378690325,
+       "rehabilitation": 0.5565458506634977,
+       "other hospital": 0.6416204779784254,
+       "died, hospice, unknown or other": 0.7713609831029186
+      }
+     }
+    },
+    "age, gender and race": {
+     "corrected columns": 36,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6870867064489761,
+      "ROC-AUC NO": 0.7060113065813376,
+      "<30 against NO": 0.74624399543603,
+      "<30 against >30": 0.6249205711197346,
+      ">30 against NO": 0.7005685667204653,
+      "within each destination": {
+       "home": 0.6797850436243293,
+       "home with care": 0.6673250428745412,
+       "nursing facility": 0.6002761335830383,
+       "rehabilitation": 0.5391166567637156,
+       "other hospital": 0.6115084331604983,
+       "died, hospice, unknown or other": 0.7674592933947773
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6871893297935976,
+      "ROC-AUC NO": 0.7060448853714814,
+      "<30 against NO": 0.7464824477287604,
+      "<30 against >30": 0.6246399803775506,
+      ">30 against NO": 0.7005342433637243,
+      "within each destination": {
+       "home": 0.680249648999649,
+       "home with care": 0.6645512464685462,
+       "nursing facility": 0.6010610182311958,
+       "rehabilitation": 0.5463260051495346,
+       "other hospital": 0.6177960545920496,
+       "died, hospice, unknown or other": 0.7628878648233486
+      }
+     }
+    },
+    "payer_code": {
+     "corrected columns": 34,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6872347283356013,
+      "ROC-AUC NO": 0.7050114646216832,
+      "<30 against NO": 0.7454338671662941,
+      "<30 against >30": 0.6270872669720727,
+      ">30 against NO": 0.6995921841608012,
+      "within each destination": {
+       "home": 0.6795252210988819,
+       "home with care": 0.673724327056114,
+       "nursing facility": 0.6040946144837988,
+       "rehabilitation": 0.5311546840958605,
+       "other hospital": 0.608752011442875,
+       "died, hospice, unknown or other": 0.7698248847926268
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6872695517579126,
+      "ROC-AUC NO": 0.7049668722753706,
+      "<30 against NO": 0.7453974430993154,
+      "<30 against >30": 0.6272729664770051,
+      ">30 against NO": 0.6995299217180946,
+      "within each destination": {
+       "home": 0.6796150278293136,
+       "home with care": 0.6738171183337338,
+       "nursing facility": 0.6046493878127578,
+       "rehabilitation": 0.5326995444642504,
+       "other hospital": 0.611314738661422,
+       "died, hospice, unknown or other": 0.7703717357910905
+      }
+     }
+    },
+    "medical_specialty": {
+     "corrected columns": 50,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6871080354227784,
+      "ROC-AUC NO": 0.704980576439724,
+      "<30 against NO": 0.7458255856409938,
+      "<30 against >30": 0.6258207146890425,
+      ">30 against NO": 0.6991744568992507,
+      "within each destination": {
+       "home": 0.6787439906859549,
+       "home with care": 0.6713515215284049,
+       "nursing facility": 0.6018937478071075,
+       "rehabilitation": 0.549811843929491,
+       "other hospital": 0.5988139936825794,
+       "died, hospice, unknown or other": 0.7726205837173579
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6873744092827507,
+      "ROC-AUC NO": 0.7050466338602206,
+      "<30 against NO": 0.7461388522791242,
+      "<30 against >30": 0.6257998461779021,
+      ">30 against NO": 0.6990812212616949,
+      "within each destination": {
+       "home": 0.6787068731823196,
+       "home with care": 0.6710134961599323,
+       "nursing facility": 0.6033347914644649,
+       "rehabilitation": 0.5614181025945731,
+       "other hospital": 0.6022408963585435,
+       "died, hospice, unknown or other": 0.7738433179723503
+      }
+     }
+    },
+    "admission_type_id": {
+     "corrected columns": 24,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6876610694990908,
+      "ROC-AUC NO": 0.7048864529862977,
+      "<30 against NO": 0.7461611196237143,
+      "<30 against >30": 0.6269740779822993,
+      ">30 against NO": 0.6990689742076093,
+      "within each destination": {
+       "home": 0.6780877257997795,
+       "home with care": 0.6708130007207893,
+       "nursing facility": 0.6058022227386437,
+       "rehabilitation": 0.531352743117449,
+       "other hospital": 0.6179301507837178,
+       "died, hospice, unknown or other": 0.7718402457757296
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6884365087687105,
+      "ROC-AUC NO": 0.705093318901788,
+      "<30 against NO": 0.7468248142962448,
+      "<30 against >30": 0.6280621893729679,
+      ">30 against NO": 0.6992123200496886,
+      "within each destination": {
+       "home": 0.6780191710437246,
+       "home with care": 0.6695304927051143,
+       "nursing facility": 0.6100809262778013,
+       "rehabilitation": 0.5282234105763518,
+       "other hospital": 0.6280767626199416,
+       "died, hospice, unknown or other": 0.7733763440860215
+      }
+     }
+    },
+    "admission_source_id": {
+     "corrected columns": 28,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6873496247768798,
+      "ROC-AUC NO": 0.7048602404834504,
+      "<30 against NO": 0.7461183545248324,
+      "<30 against >30": 0.6259957531067618,
+      ">30 against NO": 0.6991067109368437,
+      "within each destination": {
+       "home": 0.6785594804568019,
+       "home with care": 0.6696017431504295,
+       "nursing facility": 0.6025624376307191,
+       "rehabilitation": 0.5271142800554565,
+       "other hospital": 0.6216997437272782,
+       "died, hospice, unknown or other": 0.770310291858679
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6874993148514003,
+      "ROC-AUC NO": 0.7049860772386793,
+      "<30 against NO": 0.7463820726346034,
+      "<30 against >30": 0.6259332231838876,
+      ">30 against NO": 0.6991971969132241,
+      "within each destination": {
+       "home": 0.678247948058216,
+       "home with care": 0.6683656307735644,
+       "nursing facility": 0.603609330216578,
+       "rehabilitation": 0.5233115468409586,
+       "other hospital": 0.6315483640264616,
+       "died, hospice, unknown or other": 0.7706175115207374
+      }
+     }
+    },
+    "everything": {
+     "corrected columns": 707,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.69055400519998,
+      "ROC-AUC NO": 0.708577345586116,
+      "<30 against NO": 0.7503819857280576,
+      "<30 against >30": 0.6279437832554091,
+      ">30 against NO": 0.7022904551169645,
+      "within each destination": {
+       "home": 0.6837623946998947,
+       "home with care": 0.6670798087836887,
+       "nursing facility": 0.6074824910347718,
+       "rehabilitation": 0.5869677163794811,
+       "other hospital": 0.6550449967220932,
+       "died, hospice, unknown or other": 0.7643993855606759
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.689714936477788,
+      "ROC-AUC NO": 0.7083742226055667,
+      "<30 against NO": 0.7499189429332689,
+      "<30 against >30": 0.6265741737959851,
+      ">30 against NO": 0.7017272486555263,
+      "within each destination": {
+       "home": 0.6838900044815224,
+       "home with care": 0.6644766820490302,
+       "nursing facility": 0.6072706063547177,
+       "rehabilitation": 0.6150920974450386,
+       "other hospital": 0.666130281899994,
+       "died, hospice, unknown or other": 0.7550906298003072
+      }
+     }
+    },
+    "none": {
+     "ROC-AUC <30": 0.6865827647592925,
+     "ROC-AUC NO": 0.7046823255120263,
+     "<30 against NO": 0.7452102597699571,
+     "<30 against >30": 0.6256987548757462,
+     ">30 against NO": 0.6991082437939358,
+     "within each destination": {
+      "home": 0.67868033269819,
+      "home with care": 0.6711874798054698,
+      "nursing facility": 0.5998808433465932,
+      "rehabilitation": 0.5316300257476728,
+      "other hospital": 0.6032689671613326,
+      "died, hospice, unknown or other": 0.7703287250384024
+     }
+    }
+   },
+   "training rows: share <30, share <30 among returning, rows": {
+    "home, payer recorded": [
+     0.09238145575354878,
+     0.20813132601854215,
+     26488
+    ],
+    "home, payer empty": [
+     0.09263997144047123,
+     0.20191933601348722,
+     16807
+    ],
+    "home with care, payer recorded": [
+     0.13324360699865412,
+     0.23613595706618962,
+     5944
+    ],
+    "home with care, payer empty": [
+     0.12016293279022404,
+     0.23386183465458663,
+     3437
+    ],
+    "nursing facility, payer recorded": [
+     0.13031639004149378,
+     0.26336477987421386,
+     7712
+    ],
+    "nursing facility, payer empty": [
+     0.18363939899833054,
+     0.37037037037037035,
+     2995
+    ],
+    "rehabilitation, payer recorded": [
+     0.2654075546719682,
+     0.5144508670520231,
+     1006
+    ],
+    "rehabilitation, payer empty": [
+     0.308584686774942,
+     0.5782608695652174,
+     431
+    ],
+    "other hospital, payer recorded": [
+     0.14414414414414414,
+     0.3256445047489824,
+     1665
+    ],
+    "other hospital, payer empty": [
+     0.23393739703459637,
+     0.42011834319526625,
+     1214
+    ],
+    "died, hospice, unknown or other, payer recorded": [
+     0.043447792571829014,
+     0.2995169082125604,
+     1427
+    ],
+    "died, hospice, unknown or other, payer empty": [
+     0.1050715845668527,
+     0.2886666666666667,
+     4121
+    ]
+   },
+   "training": {
+    "urgency": 0.4916066578629974,
+    "F1 NO": 0.6634913137038787,
+    "F1 >30": 0.4515787018384614,
+    "F2 <30": 0.3597499580466521,
+    "recall <30": 0.41916167664670656,
+    "precision <30": 0.22958500669344042,
+    "ROC-AUC <30": 0.6977897294488777,
+    "ROC-AUC NO": 0.7115436852541619,
+    "<30 against NO": 0.7517404542405993,
+    "<30 against >30": 0.6536643679544973,
+    ">30 against NO": 0.7090351755900595
+   }
+  },
+  "fold 3": {
+   "chosen C and freedom": [
+    0.03,
+    1.0
+   ],
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.481689070338064
+   ],
+   "tried": {
+    "(0.01, 0.0)": {
+     "factors": [
+      1.0,
+      1.568312185490169,
+      4.595143569306688
+     ],
+     "urgency": 0.4748272265823495,
+     "log loss": 0.8733121747868366,
+     "ROC-AUC <30": 0.6777402714298496
+    },
+    "(0.03, 0.0)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.595143569306688
+     ],
+     "urgency": 0.47467376782932247,
+     "log loss": 0.8709303143225325,
+     "ROC-AUC <30": 0.6783119820293166
+    },
+    "(0.1, 0.0)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929757
+     ],
+     "urgency": 0.47246551014497395,
+     "log loss": 0.8713884651700242,
+     "ROC-AUC <30": 0.6748570355477441
+    },
+    "(0.01, 0.03)": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.595143569306688
+     ],
+     "urgency": 0.47571050207840654,
+     "log loss": 0.8726041017484258,
+     "ROC-AUC <30": 0.6790772881785212
+    },
+    "(0.03, 0.03)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.371035772929758
+     ],
+     "urgency": 0.47570024924325294,
+     "log loss": 0.870014697882928,
+     "ROC-AUC <30": 0.6802308173924112
+    },
+    "(0.1, 0.03)": {
+     "factors": [
+      1.0,
+      1.4190675485932571,
+      4.0551999668446745
+     ],
+     "urgency": 0.47474481231121396,
+     "log loss": 0.8701189297160116,
+     "ROC-AUC <30": 0.6777291127207321
+    },
+    "(0.01, 0.1)": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.595143569306688
+     ],
+     "urgency": 0.4771017586133522,
+     "log loss": 0.8716910247269568,
+     "ROC-AUC <30": 0.6807272619557421
+    },
+    "(0.03, 0.1)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.371035772929758
+     ],
+     "urgency": 0.4770322706147389,
+     "log loss": 0.8692285665588485,
+     "ROC-AUC <30": 0.68174604011163
+    },
+    "(0.1, 0.1)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.371035772929757
+     ],
+     "urgency": 0.4773069408346531,
+     "log loss": 0.8695332242960175,
+     "ROC-AUC <30": 0.6790315277320854
+    },
+    "(0.01, 0.3)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.263114515168817
+     ],
+     "urgency": 0.4779286011145119,
+     "log loss": 0.8704910604933822,
+     "ROC-AUC <30": 0.6825468563522855
+    },
+    "(0.03, 0.3)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.4785863089811095,
+     "log loss": 0.8684876908202493,
+     "ROC-AUC <30": 0.6829592416368978
+    },
+    "(0.1, 0.3)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.263114515168816
+     ],
+     "urgency": 0.4786620893541776,
+     "log loss": 0.869314779544473,
+     "ROC-AUC <30": 0.6796264266460174
+    },
+    "(0.01, 1.0)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.263114515168817
+     ],
+     "urgency": 0.47862815379987617,
+     "log loss": 0.8690643486075151,
+     "ROC-AUC <30": 0.6841437728836881
+    },
+    "(0.03, 1.0)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.481689070338064
+     ],
+     "urgency": 0.4792427489061089,
+     "log loss": 0.8678935042177818,
+     "ROC-AUC <30": 0.683728801130917
+    },
+    "(0.1, 1.0)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.157857842756007
+     ],
+     "urgency": 0.477318941080138,
+     "log loss": 0.8694896955659875,
+     "ROC-AUC <30": 0.6796073343531772
+    }
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6669383287664976,
+    "ROC-AUC NO": 0.6970167808779038,
+    "<30 against NO": 0.7242205240215843,
+    "<30 against >30": 0.6129566951998741,
+    ">30 against NO": 0.6943905862584913
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.6512429329557822,
+     "<30 against >30": 0.5801008424896692,
+     "real <30": 1007
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.6348820112449134,
+     "<30 against >30": 0.5839328460630047,
+     "real <30": 323
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.5911099284355467,
+     "<30 against >30": 0.5578224101479916,
+     "real <30": 380
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.5738744451490171,
+     "<30 against >30": 0.5576396495071194,
+     "real <30": 83
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.6947128507478982,
+     "<30 against >30": 0.6716321937627263,
+     "real <30": 129
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.7236842105263157,
+     "<30 against >30": 0.6299355358581789,
+     "real <30": 119
+    }
+   },
+   "ranking, without corrections": {
+    "ROC-AUC <30": 0.660593411861657,
+    "ROC-AUC NO": 0.6952841056536467,
+    "<30 against NO": 0.718087639683828,
+    "<30 against >30": 0.611339487899439,
+    ">30 against NO": 0.6939005831650367
+   },
+   "ranking, everything corrected": {
+    "ROC-AUC <30": 0.6688807378876915,
+    "ROC-AUC NO": 0.7013634879322865,
+    "<30 against NO": 0.7274644102164489,
+    "<30 against >30": 0.6146520208610154,
+    ">30 against NO": 0.6985258860895879
+   },
+   "C = 0.03, corrected columns": {
+    "discharge code only": {
+     "corrected columns": 17,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6615147079266863,
+      "ROC-AUC NO": 0.6960615128000396,
+      "<30 against NO": 0.7191894202075995,
+      "<30 against >30": 0.6103554343227456,
+      ">30 against NO": 0.6943994645621875,
+      "within each destination": {
+       "home": 0.6520168924724479,
+       "home with care": 0.619961274423517,
+       "nursing facility": 0.5731497418244407,
+       "rehabilitation": 0.5512727602137875,
+       "other hospital": 0.6765203624849874,
+       "died, hospice, unknown or other": 0.7169808712958867
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6618421787617763,
+      "ROC-AUC NO": 0.6961357787202871,
+      "<30 against NO": 0.7194583650120872,
+      "<30 against >30": 0.6106532581760816,
+      ">30 against NO": 0.6944248787065175,
+      "within each destination": {
+       "home": 0.6520574457612436,
+       "home with care": 0.6201091948837271,
+       "nursing facility": 0.573362623426035,
+       "rehabilitation": 0.5523598152006522,
+       "other hospital": 0.6786221203188121,
+       "died, hospice, unknown or other": 0.7184873949579832
+      }
+     }
+    },
+    "administrative": {
+     "corrected columns": 85,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6648980610315973,
+      "ROC-AUC NO": 0.6970435627475415,
+      "<30 against NO": 0.7221922236842719,
+      "<30 against >30": 0.6134596900054824,
+      ">30 against NO": 0.6949761738037025,
+      "within each destination": {
+       "home": 0.6515610735063843,
+       "home with care": 0.6310523505300729,
+       "nursing facility": 0.5855421686746988,
+       "rehabilitation": 0.5590180269951989,
+       "other hospital": 0.6930887651490338,
+       "died, hospice, unknown or other": 0.7186394294559929
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6661677825702119,
+      "ROC-AUC NO": 0.6972792768429008,
+      "<30 against NO": 0.7234491684891564,
+      "<30 against >30": 0.6137561332692331,
+      ">30 against NO": 0.694946225382842,
+      "within each destination": {
+       "home": 0.6514690175408181,
+       "home with care": 0.6339634251870085,
+       "nursing facility": 0.5890241416795,
+       "rehabilitation": 0.5654950629586013,
+       "other hospital": 0.6957091385522437,
+       "died, hospice, unknown or other": 0.7203740048651038
+      }
+     }
+    },
+    "illness, treatment and history": {
+     "corrected columns": 621,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6670974394004208,
+      "ROC-AUC NO": 0.6994583886522923,
+      "<30 against NO": 0.7254553875648456,
+      "<30 against >30": 0.612992743927937,
+      ">30 against NO": 0.6966225442453435,
+      "within each destination": {
+       "home": 0.6549728216927654,
+       "home with care": 0.6254609571341299,
+       "nursing facility": 0.5844981429477307,
+       "rehabilitation": 0.6007790560739196,
+       "other hospital": 0.6907413473086581,
+       "died, hospice, unknown or other": 0.7182455218929678
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6676177953478715,
+      "ROC-AUC NO": 0.6993065526331745,
+      "<30 against NO": 0.7258101763751936,
+      "<30 against >30": 0.6131243601350769,
+      ">30 against NO": 0.6962766550458127,
+      "within each destination": {
+       "home": 0.6548583600351394,
+       "home with care": 0.6242938647030719,
+       "nursing facility": 0.5879733218588641,
+       "rehabilitation": 0.6096566717999818,
+       "other hospital": 0.6919832951195544,
+       "died, hospice, unknown or other": 0.7173471362229102
+      }
+     }
+    },
+    "empty or unknown fields only": {
+     "corrected columns": 27,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6630296183194699,
+      "ROC-AUC NO": 0.6964489908233467,
+      "<30 against NO": 0.7204218027102292,
+      "<30 against >30": 0.6116224320650214,
+      ">30 against NO": 0.6946482314609287,
+      "within each destination": {
+       "home": 0.6514080862244026,
+       "home with care": 0.6226696980499645,
+       "nursing facility": 0.582273077271492,
+       "rehabilitation": 0.549098650240058,
+       "other hospital": 0.6828392837646031,
+       "died, hospice, unknown or other": 0.7198902587350731
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6633494364181434,
+      "ROC-AUC NO": 0.6964674461628549,
+      "<30 against NO": 0.720721810143427,
+      "<30 against >30": 0.611265242859514,
+      ">30 against NO": 0.6945993690823726,
+      "within each destination": {
+       "home": 0.6509571336529947,
+       "home with care": 0.6233782370543711,
+       "nursing facility": 0.5851605670803515,
+       "rehabilitation": 0.5467886583929704,
+       "other hospital": 0.68511846271427,
+       "died, hospice, unknown or other": 0.7221154909332155
+      }
+     }
+    },
+    "administrative without empty or unknown fields": {
+     "corrected columns": 77,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.664231640256792,
+      "ROC-AUC NO": 0.6966169632493394,
+      "<30 against NO": 0.7215227396801859,
+      "<30 against >30": 0.6129728787777916,
+      ">30 against NO": 0.6945065591005213,
+      "within each destination": {
+       "home": 0.651696318724518,
+       "home with care": 0.6296278764982494,
+       "nursing facility": 0.5818359905788568,
+       "rehabilitation": 0.562143310082435,
+       "other hospital": 0.6916557484441533,
+       "died, hospice, unknown or other": 0.7170707098628925
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6654371872734873,
+      "ROC-AUC NO": 0.696827109009755,
+      "<30 against NO": 0.7226704194556458,
+      "<30 against >30": 0.6134448870171503,
+      ">30 against NO": 0.6944981564202376,
+      "within each destination": {
+       "home": 0.6515173773377069,
+       "home with care": 0.6323984267179852,
+       "nursing facility": 0.5845672162333544,
+       "rehabilitation": 0.5710209258084971,
+       "other hospital": 0.6976198274920842,
+       "died, hospice, unknown or other": 0.717312582927908
+      }
+     }
+    },
+    "diagnoses and their number": {
+     "corrected columns": 533,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6647833905008813,
+      "ROC-AUC NO": 0.6973238892619074,
+      "<30 against NO": 0.7221588288773678,
+      "<30 against >30": 0.6124646684115274,
+      ">30 against NO": 0.6953385195732986,
+      "within each destination": {
+       "home": 0.6525020111896662,
+       "home with care": 0.6225143815667439,
+       "nursing facility": 0.5829026632847177,
+       "rehabilitation": 0.5738744451490171,
+       "other hospital": 0.6938393929468283,
+       "died, hospice, unknown or other": 0.7191646395400266
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6657770109508248,
+      "ROC-AUC NO": 0.6976394443279905,
+      "<30 against NO": 0.7231359619197975,
+      "<30 against >30": 0.6127674777272549,
+      ">30 against NO": 0.6954562522219541,
+      "within each destination": {
+       "home": 0.6521190867602129,
+       "home with care": 0.6223028553086434,
+       "nursing facility": 0.5855308451852523,
+       "rehabilitation": 0.5832050004529395,
+       "other hospital": 0.700786112020963,
+       "died, hospice, unknown or other": 0.7189849624060151
+      }
+     }
+    },
+    "number of diagnoses": {
+     "corrected columns": 18,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6637154420952686,
+      "ROC-AUC NO": 0.6963897078512546,
+      "<30 against NO": 0.7209583029364506,
+      "<30 against >30": 0.6118581293870151,
+      ">30 against NO": 0.6943943436834484,
+      "within each destination": {
+       "home": 0.6523128300974343,
+       "home with care": 0.6217644248334786,
+       "nursing facility": 0.5816004619983695,
+       "rehabilitation": 0.5722438626687201,
+       "other hospital": 0.6892537394912108,
+       "died, hospice, unknown or other": 0.7176788478549315
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6641068765500935,
+      "ROC-AUC NO": 0.696456452259437,
+      "<30 against NO": 0.7212616845849075,
+      "<30 against >30": 0.6120168204899129,
+      ">30 against NO": 0.694373273566284,
+      "within each destination": {
+       "home": 0.6523088761517768,
+       "home with care": 0.6220203272296421,
+       "nursing facility": 0.5820341516441707,
+       "rehabilitation": 0.5774526678141136,
+       "other hospital": 0.6924746151326565,
+       "died, hospice, unknown or other": 0.7191715501990269
+      }
+     }
+    },
+    "earlier visits": {
+     "corrected columns": 20,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6627474311963257,
+      "ROC-AUC NO": 0.6973911623386693,
+      "<30 against NO": 0.7206971485995468,
+      "<30 against >30": 0.6122106399278167,
+      ">30 against NO": 0.6954890385291747,
+      "within each destination": {
+       "home": 0.6532529567149403,
+       "home with care": 0.6211535133328108,
+       "nursing facility": 0.5688071836217049,
+       "rehabilitation": 0.5669897635655403,
+       "other hospital": 0.6793318047821814,
+       "died, hospice, unknown or other": 0.7178999889429457
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6632612491760504,
+      "ROC-AUC NO": 0.6974734784395615,
+      "<30 against NO": 0.7210122903805986,
+      "<30 against >30": 0.6127439310048821,
+      ">30 against NO": 0.6955571795100419,
+      "within each destination": {
+       "home": 0.6532168642879121,
+       "home with care": 0.6209908008265795,
+       "nursing facility": 0.5687460367786938,
+       "rehabilitation": 0.5702056345683486,
+       "other hospital": 0.6820613604105251,
+       "died, hospice, unknown or other": 0.7194548872180451
+      }
+     }
+    },
+    "treatment, tests and stay": {
+     "corrected columns": 102,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.663565852188541,
+      "ROC-AUC NO": 0.69731198220367,
+      "<30 against NO": 0.7218902314185687,
+      "<30 against >30": 0.6095432641494325,
+      ">30 against NO": 0.695016855459567,
+      "within each destination": {
+       "home": 0.6528439767974358,
+       "home with care": 0.6226253219119016,
+       "nursing facility": 0.5780346951716642,
+       "rehabilitation": 0.5730138599510826,
+       "other hospital": 0.6739272846380611,
+       "died, hospice, unknown or other": 0.7176650265369304
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6636895312554326,
+      "ROC-AUC NO": 0.6972569766409951,
+      "<30 against NO": 0.722011951271965,
+      "<30 against >30": 0.6093763662084438,
+      ">30 against NO": 0.6947716874446455,
+      "within each destination": {
+       "home": 0.6531405227217543,
+       "home with care": 0.622339835423696,
+       "nursing facility": 0.5790345592897908,
+       "rehabilitation": 0.5785397228009783,
+       "other hospital": 0.6723714379299051,
+       "died, hospice, unknown or other": 0.7169601393188856
+      }
+     }
+    },
+    "age, gender and race": {
+     "corrected columns": 36,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6623976951163069,
+      "ROC-AUC NO": 0.697941974922702,
+      "<30 against NO": 0.7206627117555774,
+      "<30 against >30": 0.6102271161907263,
+      ">30 against NO": 0.6962599131017,
+      "within each destination": {
+       "home": 0.6517046321487211,
+       "home with care": 0.6210987827625329,
+       "nursing facility": 0.5757677325844732,
+       "rehabilitation": 0.5666727058610381,
+       "other hospital": 0.6830985915492958,
+       "died, hospice, unknown or other": 0.720297987616099
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6627932873570588,
+      "ROC-AUC NO": 0.698243868712079,
+      "<30 against NO": 0.7210933211676332,
+      "<30 against >30": 0.6104227764147439,
+      ">30 against NO": 0.6964651921664443,
+      "within each destination": {
+       "home": 0.6515482992204137,
+       "home with care": 0.6213517267494922,
+       "nursing facility": 0.5770971102454933,
+       "rehabilitation": 0.5757314974182444,
+       "other hospital": 0.6838628671252319,
+       "died, hospice, unknown or other": 0.7219150818222027
+      }
+     }
+    },
+    "payer_code": {
+     "corrected columns": 34,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6622813976258801,
+      "ROC-AUC NO": 0.6967153316507415,
+      "<30 against NO": 0.7198720537270341,
+      "<30 against >30": 0.6109988657689562,
+      ">30 against NO": 0.6950218653595098,
+      "within each destination": {
+       "home": 0.6509312809313874,
+       "home with care": 0.6210899075349203,
+       "nursing facility": 0.5819945194311079,
+       "rehabilitation": 0.5526315789473685,
+       "other hospital": 0.6833715471121302,
+       "died, hospice, unknown or other": 0.7186532507739938
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6625178491038254,
+      "ROC-AUC NO": 0.6970443917959961,
+      "<30 against NO": 0.7202978499202644,
+      "<30 against >30": 0.6105481799687495,
+      ">30 against NO": 0.6950992651428031,
+      "within each destination": {
+       "home": 0.6504251758872173,
+       "home with care": 0.620486392057263,
+       "nursing facility": 0.5838187335809403,
+       "rehabilitation": 0.5543074553854516,
+       "other hospital": 0.6883666339119991,
+       "died, hospice, unknown or other": 0.7206988058381248
+      }
+     }
+    },
+    "medical_specialty": {
+     "corrected columns": 50,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6620074959457067,
+      "ROC-AUC NO": 0.6960247823489482,
+      "<30 against NO": 0.7196085175911239,
+      "<30 against >30": 0.6108295134464824,
+      ">30 against NO": 0.6943062899357199,
+      "within each destination": {
+       "home": 0.651987389954849,
+       "home with care": 0.6205914155840122,
+       "nursing facility": 0.5760202463991304,
+       "rehabilitation": 0.5517709937494337,
+       "other hospital": 0.6767250791571132,
+       "died, hospice, unknown or other": 0.7179621848739496
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6626070607279584,
+      "ROC-AUC NO": 0.6960030829067919,
+      "<30 against NO": 0.7202132960555325,
+      "<30 against >30": 0.6109130391163982,
+      ">30 against NO": 0.6942427625019517,
+      "within each destination": {
+       "home": 0.6522345622500586,
+       "home with care": 0.6212851625423977,
+       "nursing facility": 0.5770903161518254,
+       "rehabilitation": 0.5531298124830147,
+       "other hospital": 0.6793591003384648,
+       "died, hospice, unknown or other": 0.7191439075630253
+      }
+     }
+    },
+    "admission_type_id": {
+     "corrected columns": 24,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6628552323415969,
+      "ROC-AUC NO": 0.6963145528065777,
+      "<30 against NO": 0.7203183929366956,
+      "<30 against >30": 0.6120782567264625,
+      ">30 against NO": 0.6944495477075014,
+      "within each destination": {
+       "home": 0.6524366190114832,
+       "home with care": 0.6271250623114939,
+       "nursing facility": 0.5749909412084429,
+       "rehabilitation": 0.5562098016124649,
+       "other hospital": 0.6767933180478217,
+       "died, hospice, unknown or other": 0.7157991486068112
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.664040653264094,
+      "ROC-AUC NO": 0.6965539795971897,
+      "<30 against NO": 0.7214608625268287,
+      "<30 against >30": 0.6129954284076863,
+      ">30 against NO": 0.6944591711545436,
+      "within each destination": {
+       "home": 0.6529075440776231,
+       "home with care": 0.6323333417154928,
+       "nursing facility": 0.5759194673430563,
+       "rehabilitation": 0.5559833318235348,
+       "other hospital": 0.6760972813625941,
+       "died, hospice, unknown or other": 0.7158958978328174
+      }
+     }
+    },
+    "admission_source_id": {
+     "corrected columns": 28,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6630210014587803,
+      "ROC-AUC NO": 0.696181112050993,
+      "<30 against NO": 0.72028534547548,
+      "<30 against >30": 0.611950475490393,
+      ">30 against NO": 0.6943182597915958,
+      "within each destination": {
+       "home": 0.6518600526280306,
+       "home with care": 0.6264224401254957,
+       "nursing facility": 0.5745504574689737,
+       "rehabilitation": 0.5546245130899538,
+       "other hospital": 0.6928840484769079,
+       "died, hospice, unknown or other": 0.7175820986289253
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6639070015367539,
+      "ROC-AUC NO": 0.6963483275197011,
+      "<30 against NO": 0.721030352356398,
+      "<30 against >30": 0.6125912224568543,
+      ">30 against NO": 0.6944197102654373,
+      "within each destination": {
+       "home": 0.6518997948510503,
+       "home with care": 0.6288010011256747,
+       "nursing facility": 0.5750815291240149,
+       "rehabilitation": 0.5557115680768185,
+       "other hospital": 0.7021781853914182,
+       "died, hospice, unknown or other": 0.7184390203449801
+      }
+     }
+    },
+    "everything": {
+     "corrected columns": 708,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6688807077588081,
+      "ROC-AUC NO": 0.701363481924689,
+      "<30 against NO": 0.7274643854060425,
+      "<30 against >30": 0.6146519825113047,
+      ">30 against NO": 0.6985258940166448,
+      "within each destination": {
+       "home": 0.6537771079726246,
+       "home with care": 0.6353834616050257,
+       "nursing facility": 0.5931515535827521,
+       "rehabilitation": 0.6137784219585107,
+       "other hospital": 0.7046484332350694,
+       "died, hospice, unknown or other": 0.7198142414860681
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6692715396359623,
+      "ROC-AUC NO": 0.7011972757323603,
+      "<30 against NO": 0.7278349536348089,
+      "<30 against >30": 0.6140903126483175,
+      ">30 against NO": 0.6979220425324016,
+      "within each destination": {
+       "home": 0.6531380895244264,
+       "home with care": 0.6355520909296654,
+       "nursing facility": 0.5978938309629496,
+       "rehabilitation": 0.6260077905607392,
+       "other hospital": 0.7029697565236379,
+       "died, hospice, unknown or other": 0.7189434984520124
+      }
+     }
+    },
+    "none": {
+     "ROC-AUC <30": 0.6613969039920832,
+     "ROC-AUC NO": 0.6960073122554291,
+     "<30 against NO": 0.7190153503968721,
+     "<30 against >30": 0.6105242497492696,
+     ">30 against NO": 0.6943814067266341,
+     "within each destination": {
+      "home": 0.65192118671089,
+      "home with care": 0.619788207485071,
+      "nursing facility": 0.5732188151100643,
+      "rehabilitation": 0.5524051091584383,
+      "other hospital": 0.6757287913527676,
+      "died, hospice, unknown or other": 0.7163174480318444
+     }
+    }
+   },
+   "training rows: share <30, share <30 among returning, rows": {
+    "home, payer recorded": [
+     0.09422124796855512,
+     0.21218827134224189,
+     26459
+    ],
+    "home, payer empty": [
+     0.09098428453267163,
+     0.19924957950575753,
+     16926
+    ],
+    "home with care, payer recorded": [
+     0.13308499830680665,
+     0.23427719821162443,
+     5906
+    ],
+    "home with care, payer empty": [
+     0.11797919762258544,
+     0.23041207196749855,
+     3365
+    ],
+    "nursing facility, payer recorded": [
+     0.13000520020800832,
+     0.2609603340292276,
+     7692
+    ],
+    "nursing facility, payer empty": [
+     0.1862253426947509,
+     0.3743279569892473,
+     2991
+    ],
+    "rehabilitation, payer recorded": [
+     0.2808219178082192,
+     0.519927536231884,
+     1022
+    ],
+    "rehabilitation, payer empty": [
+     0.30714285714285716,
+     0.5560344827586207,
+     420
+    ],
+    "other hospital, payer recorded": [
+     0.1467780429594272,
+     0.3194805194805195,
+     1676
+    ],
+    "other hospital, payer empty": [
+     0.2253994953742641,
+     0.4194053208137715,
+     1189
+    ],
+    "died, hospice, unknown or other, payer recorded": [
+     0.04703476482617587,
+     0.3415841584158416,
+     1467
+    ],
+    "died, hospice, unknown or other, payer empty": [
+     0.10352264557872035,
+     0.2816166883963494,
+     4173
+    ]
+   },
+   "training": {
+    "urgency": 0.5003899939709082,
+    "F1 NO": 0.6582380199823212,
+    "F1 >30": 0.4692350049966349,
+    "F2 <30": 0.37369695693376853,
+    "recall <30": 0.4325938566552901,
+    "precision <30": 0.2419387824664258,
+    "ROC-AUC <30": 0.7101547200905055,
+    "ROC-AUC NO": 0.716528550907648,
+    "<30 against NO": 0.7628035684014224,
+    "<30 against >30": 0.6681133193332149,
+    ">30 against NO": 0.7132554107940433
+   }
+  },
+  "fold 4": {
+   "chosen C and freedom": [
+    0.03,
+    1.0
+   ],
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.263114515168817
+   ],
+   "tried": {
+    "(0.01, 0.0)": {
+     "factors": [
+      1.0,
+      1.5295904196633787,
+      4.595143569306688
+     ],
+     "urgency": 0.4752964502216141,
+     "log loss": 0.8733115013532834,
+     "ROC-AUC <30": 0.6764077678596987
+    },
+    "(0.03, 0.0)": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.595143569306688
+     ],
+     "urgency": 0.47664419876582786,
+     "log loss": 0.8708604111183836,
+     "ROC-AUC <30": 0.6777796580563273
+    },
+    "(0.1, 0.0)": {
+     "factors": [
+      1.0,
+      1.4190675485932571,
+      4.263114515168817
+     ],
+     "urgency": 0.47558185506561496,
+     "log loss": 0.8713597835585993,
+     "ROC-AUC <30": 0.6749928979050337
+    },
+    "(0.01, 0.03)": {
+     "factors": [
+      1.0,
+      1.608014197485783,
+      4.830741618110278
+     ],
+     "urgency": 0.47610388943702825,
+     "log loss": 0.872745189658403,
+     "ROC-AUC <30": 0.6777019584022186
+    },
+    "(0.03, 0.03)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.47743633213924336,
+     "log loss": 0.870160262281043,
+     "ROC-AUC <30": 0.6796892111252941
+    },
+    "(0.1, 0.03)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929758
+     ],
+     "urgency": 0.4771343590999296,
+     "log loss": 0.8703107356613372,
+     "ROC-AUC <30": 0.677867363589944
+    },
+    "(0.01, 0.1)": {
+     "factors": [
+      1.0,
+      1.4918246976412703,
+      4.595143569306688
+     ],
+     "urgency": 0.4772771400113784,
+     "log loss": 0.8719090451094738,
+     "ROC-AUC <30": 0.6793497755730497
+    },
+    "(0.03, 0.1)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929758
+     ],
+     "urgency": 0.4790507632739736,
+     "log loss": 0.869488174508844,
+     "ROC-AUC <30": 0.6811167247198766
+    },
+    "(0.1, 0.1)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929758
+     ],
+     "urgency": 0.4781980146470044,
+     "log loss": 0.8699590430655896,
+     "ROC-AUC <30": 0.6787936015426103
+    },
+    "(0.01, 0.3)": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.711470182590742
+     ],
+     "urgency": 0.47886681107098833,
+     "log loss": 0.8708240462828953,
+     "ROC-AUC <30": 0.6811295650677792
+    },
+    "(0.03, 0.3)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.4816890703380645
+     ],
+     "urgency": 0.47969519993060833,
+     "log loss": 0.8689010752645533,
+     "ROC-AUC <30": 0.6820584726288145
+    },
+    "(0.1, 0.3)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.371035772929758
+     ],
+     "urgency": 0.47812338905673085,
+     "log loss": 0.8698777248044177,
+     "ROC-AUC <30": 0.6791871655121219
+    },
+    "(0.01, 1.0)": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.595143569306688
+     ],
+     "urgency": 0.47886409717098916,
+     "log loss": 0.8695669348018866,
+     "ROC-AUC <30": 0.6824867564943985
+    },
+    "(0.03, 1.0)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.263114515168817
+     ],
+     "urgency": 0.4798644415161149,
+     "log loss": 0.8685053750408197,
+     "ROC-AUC <30": 0.6824988868201454
+    },
+    "(0.1, 1.0)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.055199966844675
+     ],
+     "urgency": 0.47758793395856186,
+     "log loss": 0.8702704476250055,
+     "ROC-AUC <30": 0.67874348222142
+    }
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6778345141677254,
+    "ROC-AUC NO": 0.7010709569310363,
+    "<30 against NO": 0.7363092200565253,
+    "<30 against >30": 0.6208759098830876,
+    ">30 against NO": 0.6971423944497105
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.6760410901770174,
+     "<30 against >30": 0.591760862594196,
+     "real <30": 1008
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.6187891730080032,
+     "<30 against >30": 0.5868629283899254,
+     "real <30": 302
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.5892765957446808,
+     "<30 against >30": 0.589990710968203,
+     "real <30": 375
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.6629867351305092,
+     "<30 against >30": 0.6600120992135511,
+     "real <30": 95
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.6905021208299896,
+     "<30 against >30": 0.6792083166733307,
+     "real <30": 122
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.7106588549696782,
+     "<30 against >30": 0.5612230519938002,
+     "real <30": 141
+    }
+   },
+   "ranking, without corrections": {
+    "ROC-AUC <30": 0.6729856324392025,
+    "ROC-AUC NO": 0.7007109431018554,
+    "<30 against NO": 0.732290208342322,
+    "<30 against >30": 0.6146414796911752,
+    ">30 against NO": 0.6970601713422443
+   },
+   "ranking, everything corrected": {
+    "ROC-AUC <30": 0.6778785441584391,
+    "ROC-AUC NO": 0.7040634326606199,
+    "<30 against NO": 0.7386759642359979,
+    "<30 against >30": 0.618018169260799,
+    ">30 against NO": 0.7000924673238811
+   },
+   "C = 0.03, corrected columns": {
+    "discharge code only": {
+     "corrected columns": 17,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6730032534641941,
+      "ROC-AUC NO": 0.7007606890044682,
+      "<30 against NO": 0.7323288407644956,
+      "<30 against >30": 0.6145810032686359,
+      ">30 against NO": 0.6970974878614354,
+      "within each destination": {
+       "home": 0.6725287141974863,
+       "home with care": 0.6118424660406512,
+       "nursing facility": 0.5692210401891253,
+       "rehabilitation": 0.6059050064184852,
+       "other hospital": 0.6471684053651268,
+       "died, hospice, unknown or other": 0.7179623348294332
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6730614886193761,
+      "ROC-AUC NO": 0.7007700677733133,
+      "<30 against NO": 0.7324022374073925,
+      "<30 against >30": 0.6145281055370222,
+      ">30 against NO": 0.697090579155547,
+      "within each destination": {
+       "home": 0.672592880001925,
+       "home with care": 0.6120440769928033,
+       "nursing facility": 0.5689172576832151,
+       "rehabilitation": 0.6059477963200685,
+       "other hospital": 0.6486443883984868,
+       "died, hospice, unknown or other": 0.7182192985461563
+      }
+     }
+    },
+    "administrative": {
+     "corrected columns": 85,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6764494805363966,
+      "ROC-AUC NO": 0.7015029807312534,
+      "<30 against NO": 0.7351545619237061,
+      "<30 against >30": 0.6191665705933626,
+      ">30 against NO": 0.6977808476094768,
+      "within each destination": {
+       "home": 0.6743386911780039,
+       "home with care": 0.6172359622326236,
+       "nursing facility": 0.5831654846335697,
+       "rehabilitation": 0.6405220367993154,
+       "other hospital": 0.6687349535710192,
+       "died, hospice, unknown or other": 0.7174998001393316
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6774849828538849,
+      "ROC-AUC NO": 0.7014141286048967,
+      "<30 against NO": 0.7359933665304366,
+      "<30 against >30": 0.6203737259187097,
+      ">30 against NO": 0.6975719067933178,
+      "within each destination": {
+       "home": 0.6753308549291369,
+       "home with care": 0.6190923958800398,
+       "nursing facility": 0.5870130023640663,
+       "rehabilitation": 0.656311510483526,
+       "other hospital": 0.6804711681760862,
+       "died, hospice, unknown or other": 0.7139365699341031
+      }
+     }
+    },
+    "illness, treatment and history": {
+     "corrected columns": 614,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6755334280023277,
+      "ROC-AUC NO": 0.7032028915909192,
+      "<30 against NO": 0.7359199698875396,
+      "<30 against >30": 0.6158310279567956,
+      ">30 against NO": 0.6996100225673829,
+      "within each destination": {
+       "home": 0.6746269360026308,
+       "home with care": 0.6122247204059316,
+       "nursing facility": 0.5793439716312058,
+       "rehabilitation": 0.6600770218228499,
+       "other hospital": 0.6578012151782644,
+       "died, hospice, unknown or other": 0.710795902285264
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6751168134012002,
+      "ROC-AUC NO": 0.7029834572207454,
+      "<30 against NO": 0.735886445474973,
+      "<30 against >30": 0.6150754554372209,
+      ">30 against NO": 0.6992397095934987,
+      "within each destination": {
+       "home": 0.6741628367702143,
+       "home with care": 0.6126989093653932,
+       "nursing facility": 0.5777328605200946,
+       "rehabilitation": 0.6743688489516475,
+       "other hospital": 0.6734351713859912,
+       "died, hospice, unknown or other": 0.7068329507429106
+      }
+     }
+    },
+    "empty or unknown fields only": {
+     "corrected columns": 27,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6743202106505508,
+      "ROC-AUC NO": 0.7013103256882558,
+      "<30 against NO": 0.7334688195687352,
+      "<30 against >30": 0.6162734244705366,
+      ">30 against NO": 0.6977511370050252,
+      "within each destination": {
+       "home": 0.6728103419235304,
+       "home with care": 0.6090876539904453,
+       "nursing facility": 0.5827056737588653,
+       "rehabilitation": 0.6250748823277706,
+       "other hospital": 0.6622005044136191,
+       "died, hospice, unknown or other": 0.7164833658820708
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6746246586246174,
+      "ROC-AUC NO": 0.7014587167850781,
+      "<30 against NO": 0.7337986085385093,
+      "<30 against >30": 0.6163686556979278,
+      ">30 against NO": 0.6978949680218823,
+      "within each destination": {
+       "home": 0.6729872991810839,
+       "home with care": 0.6097440992506524,
+       "nursing facility": 0.5867884160756501,
+       "rehabilitation": 0.6362430466409927,
+       "other hospital": 0.6690215522182735,
+       "died, hospice, unknown or other": 0.7143591324904923
+      }
+     }
+    },
+    "administrative without empty or unknown fields": {
+     "corrected columns": 77,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6755556386196528,
+      "ROC-AUC NO": 0.701017758536691,
+      "<30 against NO": 0.7342516840314197,
+      "<30 against >30": 0.6183796115760141,
+      ">30 against NO": 0.6972962557666302,
+      "within each destination": {
+       "home": 0.6743128243380897,
+       "home with care": 0.6179924065250981,
+       "nursing facility": 0.5763510638297872,
+       "rehabilitation": 0.62665810868635,
+       "other hospital": 0.6554940960678666,
+       "died, hospice, unknown or other": 0.7189616381722456
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6764929688047365,
+      "ROC-AUC NO": 0.7007565099883888,
+      "<30 against NO": 0.7348839365991865,
+      "<30 against >30": 0.6197995826667531,
+      ">30 against NO": 0.6970257228867361,
+      "within each destination": {
+       "home": 0.6752167601081194,
+       "home with care": 0.6191149763066808,
+       "nursing facility": 0.5806595744680851,
+       "rehabilitation": 0.6420196833547283,
+       "other hospital": 0.6647798922389085,
+       "died, hospice, unknown or other": 0.7160436724112332
+      }
+     }
+    },
+    "diagnoses and their number": {
+     "corrected columns": 526,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6755383636950667,
+      "ROC-AUC NO": 0.7019833874503907,
+      "<30 against NO": 0.7351220293576652,
+      "<30 against >30": 0.6166155372962691,
+      ">30 against NO": 0.6980690959324519,
+      "within each destination": {
+       "home": 0.6739143947961533,
+       "home with care": 0.6157375896362294,
+       "nursing facility": 0.5779586288416075,
+       "rehabilitation": 0.6298245614035087,
+       "other hospital": 0.6571850280866673,
+       "died, hospice, unknown or other": 0.7155411655874191
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6762330624480699,
+      "ROC-AUC NO": 0.7018344199375574,
+      "<30 against NO": 0.7359540398156951,
+      "<30 against >30": 0.6169965387582674,
+      ">30 against NO": 0.697898723442285,
+      "within each destination": {
+       "home": 0.6742855538712033,
+       "home with care": 0.6176972480911476,
+       "nursing facility": 0.5779527186761229,
+       "rehabilitation": 0.6342747111681644,
+       "other hospital": 0.6756849707669379,
+       "died, hospice, unknown or other": 0.7132227818320943
+      }
+     }
+    },
+    "number of diagnoses": {
+     "corrected columns": 18,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6743268617974734,
+      "ROC-AUC NO": 0.701141940161053,
+      "<30 against NO": 0.7334206654199156,
+      "<30 against >30": 0.6162817686857984,
+      ">30 against NO": 0.6973902363506314,
+      "within each destination": {
+       "home": 0.6732490756113798,
+       "home with care": 0.6134230959055236,
+       "nursing facility": 0.5769669030732861,
+       "rehabilitation": 0.6276422764227642,
+       "other hospital": 0.6418090106614697,
+       "died, hospice, unknown or other": 0.71722570550816
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6744303006751787,
+      "ROC-AUC NO": 0.7011318408721943,
+      "<30 against NO": 0.7334651993289166,
+      "<30 against >30": 0.6163907027988029,
+      ">30 against NO": 0.6973716652421423,
+      "within each destination": {
+       "home": 0.6732647160262116,
+       "home with care": 0.6127505217691441,
+       "nursing facility": 0.577950354609929,
+       "rehabilitation": 0.6320924261874197,
+       "other hospital": 0.6428121059268601,
+       "died, hospice, unknown or other": 0.7182706912895009
+      }
+     }
+    },
+    "earlier visits": {
+     "corrected columns": 20,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6745565219882703,
+      "ROC-AUC NO": 0.7017255253461527,
+      "<30 against NO": 0.7342127540552885,
+      "<30 against >30": 0.616186001591372,
+      ">30 against NO": 0.698021907569755,
+      "within each destination": {
+       "home": 0.6737945852081779,
+       "home with care": 0.6111682790166546,
+       "nursing facility": 0.5694491725768321,
+       "rehabilitation": 0.626829268292683,
+       "other hospital": 0.6424395276854293,
+       "died, hospice, unknown or other": 0.7148730599239387
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6746162318321364,
+      "ROC-AUC NO": 0.7017999910895693,
+      "<30 against NO": 0.7343581091636205,
+      "<30 against >30": 0.6162268805909114,
+      ">30 against NO": 0.6980755926512919,
+      "within each destination": {
+       "home": 0.673943570185359,
+       "home with care": 0.6112682780489221,
+       "nursing facility": 0.5695212765957447,
+       "rehabilitation": 0.6388960205391528,
+       "other hospital": 0.6433566433566434,
+       "died, hospice, unknown or other": 0.7147131713890887
+      }
+     }
+    },
+    "treatment, tests and stay": {
+     "corrected columns": 102,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6721332774275843,
+      "ROC-AUC NO": 0.701421646030373,
+      "<30 against NO": 0.7319641387970189,
+      "<30 against >30": 0.613245316407284,
+      ">30 against NO": 0.6982535076735756,
+      "within each destination": {
+       "home": 0.672505153316169,
+       "home with care": 0.6093328129082622,
+       "nursing facility": 0.5674338061465721,
+       "rehabilitation": 0.6164313222079589,
+       "other hospital": 0.655164507623524,
+       "died, hospice, unknown or other": 0.7142049542604585
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6716545453275964,
+      "ROC-AUC NO": 0.7012742636615699,
+      "<30 against NO": 0.7315701773570364,
+      "<30 against >30": 0.6123494998293646,
+      ">30 against NO": 0.6980915650722451,
+      "within each destination": {
+       "home": 0.6718545722146024,
+       "home with care": 0.6079215362431977,
+       "nursing facility": 0.5679739952718676,
+       "rehabilitation": 0.6183140778776208,
+       "other hospital": 0.6561102831594635,
+       "died, hospice, unknown or other": 0.7114982697776407
+      }
+     }
+    },
+    "age, gender and race": {
+     "corrected columns": 36,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6732846481416876,
+      "ROC-AUC NO": 0.7013736113627926,
+      "<30 against NO": 0.7330017590398131,
+      "<30 against >30": 0.6137216256491071,
+      ">30 against NO": 0.6975789898014191,
+      "within each destination": {
+       "home": 0.6728828292307322,
+       "home with care": 0.6088908817011449,
+       "nursing facility": 0.5723439716312058,
+       "rehabilitation": 0.6053915275994864,
+       "other hospital": 0.6534305858076349,
+       "died, hospice, unknown or other": 0.7164091319194618
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6729730674896994,
+      "ROC-AUC NO": 0.7011630634061214,
+      "<30 against NO": 0.7327902973605476,
+      "<30 against >30": 0.6130168073930053,
+      ">30 against NO": 0.6974145435864867,
+      "within each destination": {
+       "home": 0.6729154134282987,
+       "home with care": 0.6068538046406003,
+       "nursing facility": 0.5738794326241135,
+       "rehabilitation": 0.6025673940949936,
+       "other hospital": 0.6545196606672017,
+       "died, hospice, unknown or other": 0.713616792864403
+      }
+     }
+    },
+    "payer_code": {
+     "corrected columns": 34,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6746295943173564,
+      "ROC-AUC NO": 0.7009772773205878,
+      "<30 against NO": 0.7336094138137441,
+      "<30 against >30": 0.6169008482162748,
+      ">30 against NO": 0.6971743709829282,
+      "within each destination": {
+       "home": 0.6729575222374615,
+       "home with care": 0.612563426805547,
+       "nursing facility": 0.5814929078014184,
+       "rehabilitation": 0.6074454428754814,
+       "other hospital": 0.6592771982116244,
+       "died, hospice, unknown or other": 0.7184534210436153
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6749608876446129,
+      "ROC-AUC NO": 0.7009444216079629,
+      "<30 against NO": 0.733998316836446,
+      "<30 against >30": 0.6169162352554272,
+      ">30 against NO": 0.6970047749298909,
+      "within each destination": {
+       "home": 0.6730301098037329,
+       "home with care": 0.6122037528669078,
+       "nursing facility": 0.5844751773049646,
+       "rehabilitation": 0.6038510911424904,
+       "other hospital": 0.666341854866445,
+       "died, hospice, unknown or other": 0.7183906076906384
+      }
+     }
+    },
+    "medical_specialty": {
+     "corrected columns": 50,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6733517916203493,
+      "ROC-AUC NO": 0.7011966156214262,
+      "<30 against NO": 0.7327810235955329,
+      "<30 against >30": 0.6149470770060833,
+      ">30 against NO": 0.6975699260863544,
+      "within each destination": {
+       "home": 0.6727513895907024,
+       "home with care": 0.6091763628093922,
+       "nursing facility": 0.570533096926714,
+       "rehabilitation": 0.6309370988446726,
+       "other hospital": 0.6504929496732775,
+       "died, hospice, unknown or other": 0.7178766802571921
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.673928756044117,
+      "ROC-AUC NO": 0.7013426890455379,
+      "<30 against NO": 0.7333072973620354,
+      "<30 against >30": 0.6154481126839575,
+      ">30 against NO": 0.6976668698079729,
+      "within each destination": {
+       "home": 0.6730595859701469,
+       "home with care": 0.6102747392767167,
+       "nursing facility": 0.5704066193853428,
+       "rehabilitation": 0.6467693624304665,
+       "other hospital": 0.655264817150063,
+       "died, hospice, unknown or other": 0.7174369867863547
+      }
+     }
+    },
+    "admission_type_id": {
+     "corrected columns": 24,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6742422929157882,
+      "ROC-AUC NO": 0.7008556295249407,
+      "<30 against NO": 0.7331920943880827,
+      "<30 against >30": 0.6165408986735148,
+      ">30 against NO": 0.6972860194730433,
+      "within each destination": {
+       "home": 0.6739495857295251,
+       "home with care": 0.6139069621906885,
+       "nursing facility": 0.5704172576832152,
+       "rehabilitation": 0.6184852374839538,
+       "other hospital": 0.6516393442622952,
+       "died, hospice, unknown or other": 0.7173913043478259
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6746727816288219,
+      "ROC-AUC NO": 0.7008405346306537,
+      "<30 against NO": 0.7335174696408175,
+      "<30 against >30": 0.6171644947975732,
+      ">30 against NO": 0.697329579180583,
+      "within each destination": {
+       "home": 0.6744806580203244,
+       "home with care": 0.6140569607390896,
+       "nursing facility": 0.5728049645390072,
+       "rehabilitation": 0.6237911852802738,
+       "other hospital": 0.6538174939814284,
+       "died, hospice, unknown or other": 0.7173741734333778
+      }
+     }
+    },
+    "admission_source_id": {
+     "corrected columns": 28,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6737491148858327,
+      "ROC-AUC NO": 0.7006732659094722,
+      "<30 against NO": 0.7328536267612094,
+      "<30 against >30": 0.6157048695462324,
+      ">30 against NO": 0.6970575885003639,
+      "within each destination": {
+       "home": 0.6723990792207063,
+       "home with care": 0.6161343599900646,
+       "nursing facility": 0.569968085106383,
+       "rehabilitation": 0.603209242618742,
+       "other hospital": 0.650320990484925,
+       "died, hospice, unknown or other": 0.7185904683592009
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6738924305493859,
+      "ROC-AUC NO": 0.7005563495285818,
+      "<30 against NO": 0.7329353549149218,
+      "<30 against >30": 0.616048666525504,
+      ">30 against NO": 0.6970200342963373,
+      "within each destination": {
+       "home": 0.6726130320748813,
+       "home with care": 0.617134350312739,
+       "nursing facility": 0.570161938534279,
+       "rehabilitation": 0.6020539152759948,
+       "other hospital": 0.6523845007451564,
+       "died, hospice, unknown or other": 0.7181336439739153
+      }
+     }
+    },
+    "everything": {
+     "corrected columns": 701,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6779992278650433,
+      "ROC-AUC NO": 0.7042976977344089,
+      "<30 against NO": 0.7383567880240482,
+      "<30 against >30": 0.6183466940295685,
+      ">30 against NO": 0.7005147778169694,
+      "within each destination": {
+       "home": 0.6765174210159052,
+       "home with care": 0.6135585784653697,
+       "nursing facility": 0.5922553191489363,
+       "rehabilitation": 0.6948224219084296,
+       "other hospital": 0.6760862088730941,
+       "died, hospice, unknown or other": 0.7074496636630462
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6778785441584392,
+      "ROC-AUC NO": 0.7040634686866205,
+      "<30 against NO": 0.7386759642359979,
+      "<30 against >30": 0.6180181309845822,
+      ">30 against NO": 0.7000924910923646,
+      "within each destination": {
+       "home": 0.676797645114977,
+       "home with care": 0.6123505256400744,
+       "nursing facility": 0.5920768321513002,
+       "rehabilitation": 0.7186136071887035,
+       "other hospital": 0.6874068554396423,
+       "died, hospice, unknown or other": 0.7027957652379484
+      }
+     }
+    },
+    "none": {
+     "ROC-AUC <30": 0.6729856173913588,
+     "ROC-AUC NO": 0.7007109611148559,
+     "<30 against NO": 0.732290208342322,
+     "<30 against >30": 0.6146414796911752,
+     ">30 against NO": 0.6970601713422443,
+     "within each destination": {
+      "home": 0.6725534781876368,
+      "home with care": 0.611997303251904,
+      "nursing facility": 0.5688108747044918,
+      "rehabilitation": 0.6063329054343174,
+      "other hospital": 0.646380259085177,
+      "died, hospice, unknown or other": 0.7178481287331118
+     }
+    }
+   },
+   "training rows: share <30, share <30 among returning, rows": {
+    "home, payer recorded": [
+     0.09355155730269125,
+     0.21045918367346939,
+     26456
+    ],
+    "home, payer empty": [
+     0.09252436415497979,
+     0.20139697322467986,
+     16828
+    ],
+    "home with care, payer recorded": [
+     0.13343403826787512,
+     0.23802395209580837,
+     5958
+    ],
+    "home with care, payer empty": [
+     0.12122110254890338,
+     0.23737666860127685,
+     3374
+    ],
+    "nursing facility, payer recorded": [
+     0.1321146116945417,
+     0.26495059802392096,
+     7713
+    ],
+    "nursing facility, payer empty": [
+     0.17844232665133092,
+     0.36394101876675605,
+     3043
+    ],
+    "rehabilitation, payer recorded": [
+     0.27690802348336596,
+     0.5260223048327137,
+     1022
+    ],
+    "rehabilitation, payer empty": [
+     0.2827102803738318,
+     0.5148936170212766,
+     428
+    ],
+    "other hospital, payer recorded": [
+     0.1493076459963877,
+     0.32124352331606215,
+     1661
+    ],
+    "other hospital, payer empty": [
+     0.22618061309030654,
+     0.41615853658536583,
+     1207
+    ],
+    "died, hospice, unknown or other, payer recorded": [
+     0.04527027027027027,
+     0.3130841121495327,
+     1480
+    ],
+    "died, hospice, unknown or other, payer empty": [
+     0.10019455252918288,
+     0.276510067114094,
+     4112
+    ]
+   },
+   "training": {
+    "urgency": 0.5000591003784906,
+    "F1 NO": 0.6614531380920081,
+    "F1 >30": 0.4817215452424164,
+    "F2 <30": 0.35700261780104714,
+    "recall <30": 0.3990490124359912,
+    "precision <30": 0.2511510128913444,
+    "ROC-AUC <30": 0.7077360304733267,
+    "ROC-AUC NO": 0.7157502303650161,
+    "<30 against NO": 0.760475581166529,
+    "<30 against >30": 0.6654730698809924,
+    ">30 against NO": 0.7126163765592771
+   }
+  },
+  "fold 5": {
+   "chosen C and freedom": [
+    0.03,
+    0.3
+   ],
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.263114515168816
+   ],
+   "tried": {
+    "(0.01, 0.0)": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.711470182590742
+     ],
+     "urgency": 0.4745465531572269,
+     "log loss": 0.8739640865916614,
+     "ROC-AUC <30": 0.6748591136815937
+    },
+    "(0.03, 0.0)": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.4749202826277374,
+     "log loss": 0.8719079344966932,
+     "ROC-AUC <30": 0.6753360217600496
+    },
+    "(0.1, 0.0)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.157857842756006
+     ],
+     "urgency": 0.47286671711987555,
+     "log loss": 0.8727107977916642,
+     "ROC-AUC <30": 0.6718992534654793
+    },
+    "(0.01, 0.03)": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.595143569306688
+     ],
+     "urgency": 0.4756818578439575,
+     "log loss": 0.8733944216689031,
+     "ROC-AUC <30": 0.6760427590281382
+    },
+    "(0.03, 0.03)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.263114515168816
+     ],
+     "urgency": 0.4765423475988036,
+     "log loss": 0.8711457126648714,
+     "ROC-AUC <30": 0.6770763147495262
+    },
+    "(0.1, 0.03)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.157857842756006
+     ],
+     "urgency": 0.4744450023361022,
+     "log loss": 0.8717314010899169,
+     "ROC-AUC <30": 0.6742576400602576
+    },
+    "(0.01, 0.1)": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.595143569306688
+     ],
+     "urgency": 0.476945476187653,
+     "log loss": 0.8725818193920085,
+     "ROC-AUC <30": 0.6775519858873622
+    },
+    "(0.03, 0.1)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.157857842756006
+     ],
+     "urgency": 0.47702013219948397,
+     "log loss": 0.8705040315549037,
+     "ROC-AUC <30": 0.6783552570000709
+    },
+    "(0.1, 0.1)": {
+     "factors": [
+      1.0,
+      1.4190675485932571,
+      4.157857842756006
+     ],
+     "urgency": 0.4748919941233205,
+     "log loss": 0.871373927423563,
+     "ROC-AUC <30": 0.6751144200996914
+    },
+    "(0.01, 0.3)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.595143569306688
+     ],
+     "urgency": 0.4765192342373034,
+     "log loss": 0.8715279794473062,
+     "ROC-AUC <30": 0.6791670386390751
+    },
+    "(0.03, 0.3)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.263114515168816
+     ],
+     "urgency": 0.47743560380759714,
+     "log loss": 0.8699392251350693,
+     "ROC-AUC <30": 0.6792524287732015
+    },
+    "(0.1, 0.3)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.157857842756006
+     ],
+     "urgency": 0.474827847894981,
+     "log loss": 0.8712763123991203,
+     "ROC-AUC <30": 0.6754923579353364
+    },
+    "(0.01, 1.0)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.595143569306688
+     ],
+     "urgency": 0.47679574959246085,
+     "log loss": 0.8703441471545865,
+     "ROC-AUC <30": 0.6804070022668737
+    },
+    "(0.03, 1.0)": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.157857842756006
+     ],
+     "urgency": 0.47730398054841516,
+     "log loss": 0.8695451571315973,
+     "ROC-AUC <30": 0.6795951550325336
+    },
+    "(0.1, 1.0)": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.263114515168816
+     ],
+     "urgency": 0.474833434432486,
+     "log loss": 0.8715334242087411,
+     "ROC-AUC <30": 0.6752108733557559
+    }
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6831654979850503,
+    "ROC-AUC NO": 0.7015510419944386,
+    "<30 against NO": 0.7403942583023362,
+    "<30 against >30": 0.6268637694668182,
+    ">30 against NO": 0.6968390472024588
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.6725798142374168,
+     "<30 against >30": 0.5891131841326518,
+     "real <30": 1011
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.6412494188258168,
+     "<30 against >30": 0.5752855659397715,
+     "real <30": 295
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.6008855867011895,
+     "<30 against >30": 0.5878405807483822,
+     "real <30": 376
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.6221240179573513,
+     "<30 against >30": 0.6250520183104453,
+     "real <30": 108
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.6660388293248333,
+     "<30 against >30": 0.6624331550802139,
+     "real <30": 136
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.735775312420301,
+     "<30 against >30": 0.6183694530443756,
+     "real <30": 120
+    }
+   },
+   "ranking, without corrections": {
+    "ROC-AUC <30": 0.6775017761292318,
+    "ROC-AUC NO": 0.700268321775901,
+    "<30 against NO": 0.7358500859250705,
+    "<30 against >30": 0.6209432007974265,
+    ">30 against NO": 0.696350676903415
+   },
+   "ranking, everything corrected": {
+    "ROC-AUC <30": 0.6861016550483597,
+    "ROC-AUC NO": 0.704110019261447,
+    "<30 against NO": 0.7440251209916279,
+    "<30 against >30": 0.6287477796386229,
+    ">30 against NO": 0.6989437291106833
+   },
+   "C = 0.03, corrected columns": {
+    "discharge code only": {
+     "corrected columns": 18,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6776051407808528,
+      "ROC-AUC NO": 0.7002547113119171,
+      "<30 against NO": 0.7359321149864274,
+      "<30 against >30": 0.6210576114301459,
+      ">30 against NO": 0.6963272287917336,
+      "within each destination": {
+       "home": 0.6711917405432124,
+       "home with care": 0.6223880975527284,
+       "nursing facility": 0.5859073042140418,
+       "rehabilitation": 0.5631313131313131,
+       "other hospital": 0.6351782092147203,
+       "died, hospice, unknown or other": 0.7360813567967356
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6777552298607499,
+      "ROC-AUC NO": 0.700391896147311,
+      "<30 against NO": 0.7360865197193012,
+      "<30 against >30": 0.6211256538378441,
+      ">30 against NO": 0.696442298815479,
+      "within each destination": {
+       "home": 0.6709917595535022,
+       "home with care": 0.6223694999788665,
+       "nursing facility": 0.5862204022665015,
+       "rehabilitation": 0.5627805836139169,
+       "other hospital": 0.6371100164203612,
+       "died, hospice, unknown or other": 0.7362790104565161
+      }
+     }
+    },
+    "administrative": {
+     "corrected columns": 85,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6818560421266244,
+      "ROC-AUC NO": 0.7013487573736399,
+      "<30 against NO": 0.7392724353938223,
+      "<30 against >30": 0.6257695863893167,
+      ">30 against NO": 0.6970208175979473,
+      "within each destination": {
+       "home": 0.6725485672077746,
+       "home with care": 0.6361722811615032,
+       "nursing facility": 0.5981263368231453,
+       "rehabilitation": 0.5983796296296297,
+       "other hospital": 0.6577320583405776,
+       "died, hospice, unknown or other": 0.7346850293292527
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6831654979850503,
+      "ROC-AUC NO": 0.7015510419944386,
+      "<30 against NO": 0.7403942583023362,
+      "<30 against >30": 0.6268637694668182,
+      ">30 against NO": 0.6968390472024588,
+      "within each destination": {
+       "home": 0.6725798142374168,
+       "home with care": 0.6412494188258168,
+       "nursing facility": 0.6008855867011895,
+       "rehabilitation": 0.6221240179573513,
+       "other hospital": 0.6660388293248333,
+       "died, hospice, unknown or other": 0.735775312420301
+      }
+     }
+    },
+    "illness, treatment and history": {
+     "corrected columns": 619,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6818410782904304,
+      "ROC-AUC NO": 0.7020507284556767,
+      "<30 against NO": 0.7399269847295253,
+      "<30 against >30": 0.6245091963518872,
+      ">30 against NO": 0.6974839178036584,
+      "within each destination": {
+       "home": 0.6733534302132368,
+       "home with care": 0.6328889640306015,
+       "nursing facility": 0.5930909696423882,
+       "rehabilitation": 0.6009048821548821,
+       "other hospital": 0.639367816091954,
+       "died, hospice, unknown or other": 0.7368018362662586
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6817555320220685,
+      "ROC-AUC NO": 0.7016123010845392,
+      "<30 against NO": 0.7399143115613255,
+      "<30 against >30": 0.6240439086066613,
+      ">30 against NO": 0.6967194618328828,
+      "within each destination": {
+       "home": 0.6727547976034134,
+       "home with care": 0.6371393550023248,
+       "nursing facility": 0.5890535292131037,
+       "rehabilitation": 0.6163019079685746,
+       "other hospital": 0.6463947648024728,
+       "died, hospice, unknown or other": 0.7340219331803112
+      }
+     }
+    },
+    "empty or unknown fields only": {
+     "corrected columns": 28,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.680316209296112,
+      "ROC-AUC NO": 0.7004866533017672,
+      "<30 against NO": 0.7376697251575953,
+      "<30 against >30": 0.6254660713796967,
+      ">30 against NO": 0.6964044649704145,
+      "within each destination": {
+       "home": 0.6724986727572168,
+       "home with care": 0.6260822519971257,
+       "nursing facility": 0.5989905812600849,
+       "rehabilitation": 0.5747404601571269,
+       "other hospital": 0.6424949290060852,
+       "died, hospice, unknown or other": 0.7358454475899006
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6813110039243712,
+      "ROC-AUC NO": 0.7004951988488188,
+      "<30 against NO": 0.738313977544136,
+      "<30 against >30": 0.6267540606409229,
+      ">30 against NO": 0.6961985493572216,
+      "within each destination": {
+       "home": 0.6725770927219318,
+       "home with care": 0.629335136734435,
+       "nursing facility": 0.6026586363465797,
+       "rehabilitation": 0.5842101571268238,
+       "other hospital": 0.6458997392060273,
+       "died, hospice, unknown or other": 0.7363491456261158
+      }
+     }
+    },
+    "administrative without empty or unknown fields": {
+     "corrected columns": 77,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6805796389184259,
+      "ROC-AUC NO": 0.7012075278060039,
+      "<30 against NO": 0.7383510069574704,
+      "<30 against >30": 0.6234759456327401,
+      ">30 against NO": 0.6969557649313496,
+      "within each destination": {
+       "home": 0.6717830149815395,
+       "home with care": 0.6339118305930089,
+       "nursing facility": 0.5930487541746408,
+       "rehabilitation": 0.587962962962963,
+       "other hospital": 0.653687337003767,
+       "died, hospice, unknown or other": 0.7349209385360878
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6817924608467321,
+      "ROC-AUC NO": 0.7016183381774703,
+      "<30 against NO": 0.739433523242739,
+      "<30 against >30": 0.6245529269779584,
+      ">30 against NO": 0.6971670355862642,
+      "within each destination": {
+       "home": 0.6720754267008691,
+       "home with care": 0.6376905194640516,
+       "nursing facility": 0.5958044860970393,
+       "rehabilitation": 0.6102693602693603,
+       "other hospital": 0.66067806432918,
+       "died, hospice, unknown or other": 0.7352461106860495
+      }
+     }
+    },
+    "diagnoses and their number": {
+     "corrected columns": 531,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6807362183369132,
+      "ROC-AUC NO": 0.7012338965797011,
+      "<30 against NO": 0.7390075859802681,
+      "<30 against >30": 0.6234324443630994,
+      ">30 against NO": 0.6968615922449743,
+      "within each destination": {
+       "home": 0.6719450963481999,
+       "home with care": 0.6300181749017287,
+       "nursing facility": 0.5922396243761492,
+       "rehabilitation": 0.5901024130190797,
+       "other hospital": 0.654254805370424,
+       "died, hospice, unknown or other": 0.7358645753634278
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6810561078953887,
+      "ROC-AUC NO": 0.7011779904586808,
+      "<30 against NO": 0.7393883750810266,
+      "<30 against >30": 0.623522810796694,
+      ">30 against NO": 0.696624845533584,
+      "within each destination": {
+       "home": 0.6712300433537417,
+       "home with care": 0.6347605562365273,
+       "nursing facility": 0.5897242860895343,
+       "rehabilitation": 0.5965909090909092,
+       "other hospital": 0.6666304452815609,
+       "died, hospice, unknown or other": 0.7352142310635041
+      }
+     }
+    },
+    "number of diagnoses": {
+     "corrected columns": 19,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6803196047047262,
+      "ROC-AUC NO": 0.7006249783435794,
+      "<30 against NO": 0.7383068983915869,
+      "<30 against >30": 0.6230820641895254,
+      ">30 against NO": 0.6962150739386296,
+      "within each destination": {
+       "home": 0.6725425193955857,
+       "home with care": 0.6266739929836426,
+       "nursing facility": 0.5934134489099029,
+       "rehabilitation": 0.5866301907968574,
+       "other hospital": 0.6434970539940114,
+       "died, hospice, unknown or other": 0.7358837031369548
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6808524735221229,
+      "ROC-AUC NO": 0.7007193514285053,
+      "<30 against NO": 0.7387454098131312,
+      "<30 against >30": 0.6236677640607342,
+      ">30 against NO": 0.6962468873225868,
+      "within each destination": {
+       "home": 0.6724702480399294,
+       "home with care": 0.6288346929286952,
+       "nursing facility": 0.5941510469436001,
+       "rehabilitation": 0.5923120089786756,
+       "other hospital": 0.6467811262436008,
+       "died, hospice, unknown or other": 0.7357115531752103
+      }
+     }
+    },
+    "earlier visits": {
+     "corrected columns": 21,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6786727413832042,
+      "ROC-AUC NO": 0.7008492389428213,
+      "<30 against NO": 0.7367204751566794,
+      "<30 against >30": 0.6227962860771932,
+      ">30 against NO": 0.6967918816426777,
+      "within each destination": {
+       "home": 0.6718650636335679,
+       "home with care": 0.6221328035842598,
+       "nursing facility": 0.5908230609028481,
+       "rehabilitation": 0.5828072390572391,
+       "other hospital": 0.6317733990147784,
+       "died, hospice, unknown or other": 0.7304259117572047
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6789042301262527,
+      "ROC-AUC NO": 0.7009465165535709,
+      "<30 against NO": 0.7368803253915143,
+      "<30 against >30": 0.6230298473755278,
+      ">30 against NO": 0.6968310780131509,
+      "within each destination": {
+       "home": 0.6718637532742604,
+       "home with care": 0.6222021218141088,
+       "nursing facility": 0.5906213647791662,
+       "rehabilitation": 0.5917859147025812,
+       "other hospital": 0.6333671399594321,
+       "died, hospice, unknown or other": 0.7300879877582249
+      }
+     }
+    },
+    "treatment, tests and stay": {
+     "corrected columns": 103,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6778372004333142,
+      "ROC-AUC NO": 0.7007733372018736,
+      "<30 against NO": 0.7361337965772347,
+      "<30 against >30": 0.6210924736075734,
+      ">30 against NO": 0.6968492186130666,
+      "within each destination": {
+       "home": 0.6715623706335174,
+       "home with care": 0.6239452216915338,
+       "nursing facility": 0.5843207062178694,
+       "rehabilitation": 0.5573092031425365,
+       "other hospital": 0.6269921761808173,
+       "died, hospice, unknown or other": 0.739575363427697
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6775566735764734,
+      "ROC-AUC NO": 0.7006039145302708,
+      "<30 against NO": 0.7358646897712384,
+      "<30 against >30": 0.620683378187806,
+      ">30 against NO": 0.6965082862378802,
+      "within each destination": {
+       "home": 0.6714767940910455,
+       "home with care": 0.6264457500317004,
+       "nursing facility": 0.5839067601035686,
+       "rehabilitation": 0.5580457351290685,
+       "other hospital": 0.6225007244277021,
+       "died, hospice, unknown or other": 0.7365276715123693
+      }
+     }
+    },
+    "age, gender and race": {
+     "corrected columns": 37,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6789063034288578,
+      "ROC-AUC NO": 0.7018090166971467,
+      "<30 against NO": 0.7377931400338551,
+      "<30 against >30": 0.62090967653251,
+      ">30 against NO": 0.6974563345857951,
+      "within each destination": {
+       "home": 0.6718075086209043,
+       "home with care": 0.6237305042478548,
+       "nursing facility": 0.5906905512401966,
+       "rehabilitation": 0.5613425925925926,
+       "other hospital": 0.6351419878296145,
+       "died, hospice, unknown or other": 0.7373501657740373
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6793087945650386,
+      "ROC-AUC NO": 0.7018993570520033,
+      "<30 against NO": 0.7381990279481971,
+      "<30 against >30": 0.6208359766661942,
+      ">30 against NO": 0.6972843712045845,
+      "within each destination": {
+       "home": 0.6720843976222824,
+       "home with care": 0.623640897755611,
+       "nursing facility": 0.5927907707606289,
+       "rehabilitation": 0.5624298540965208,
+       "other hospital": 0.6365908432338452,
+       "died, hospice, unknown or other": 0.7374266768681459
+      }
+     }
+    },
+    "payer_code": {
+     "corrected columns": 34,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6802124840701249,
+      "ROC-AUC NO": 0.7006454660525923,
+      "<30 against NO": 0.7377188336843702,
+      "<30 against >30": 0.6244441355777848,
+      ">30 against NO": 0.6966969484770047,
+      "within each destination": {
+       "home": 0.6727006696843234,
+       "home with care": 0.6264812544908913,
+       "nursing facility": 0.5974954501106984,
+       "rehabilitation": 0.5668139730639731,
+       "other hospital": 0.6396575871728001,
+       "died, hospice, unknown or other": 0.7373501657740372
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6807629909835976,
+      "ROC-AUC NO": 0.7006097835927825,
+      "<30 against NO": 0.7381251671397818,
+      "<30 against >30": 0.6252857207732248,
+      ">30 against NO": 0.6965432524422595,
+      "within each destination": {
+       "home": 0.6727074230746009,
+       "home with care": 0.6286267382391479,
+       "nursing facility": 0.5994584693609516,
+       "rehabilitation": 0.5696198092031426,
+       "other hospital": 0.6393315947068482,
+       "died, hospice, unknown or other": 0.7403404743687834
+      }
+     }
+    },
+    "medical_specialty": {
+     "corrected columns": 51,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6777289680277507,
+      "ROC-AUC NO": 0.70032371180349,
+      "<30 against NO": 0.7359269665118462,
+      "<30 against >30": 0.6212805458805368,
+      ">30 against NO": 0.6963237907915748,
+      "within each destination": {
+       "home": 0.6706428007902071,
+       "home with care": 0.6225385688321569,
+       "nursing facility": 0.5875666066268903,
+       "rehabilitation": 0.5822109988776656,
+       "other hospital": 0.6381845841784989,
+       "died, hospice, unknown or other": 0.7341749553685284
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6780332927927555,
+      "ROC-AUC NO": 0.7004766554918036,
+      "<30 against NO": 0.7362142414925666,
+      "<30 against >30": 0.6212523350395922,
+      ">30 against NO": 0.6963226500726281,
+      "within each destination": {
+       "home": 0.6704011906932638,
+       "home with care": 0.6230035081787059,
+       "nursing facility": 0.5883487654320987,
+       "rehabilitation": 0.599537037037037,
+       "other hospital": 0.6405872693905148,
+       "died, hospice, unknown or other": 0.7329188982402449
+      }
+     }
+    },
+    "admission_type_id": {
+     "corrected columns": 25,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.678896898447475,
+      "ROC-AUC NO": 0.7007169629961131,
+      "<30 against NO": 0.736980473123032,
+      "<30 against >30": 0.62253772492794,
+      ">30 against NO": 0.6966544566962413,
+      "within each destination": {
+       "home": 0.671407345047744,
+       "home with care": 0.6293858573904222,
+       "nursing facility": 0.5875325997223161,
+       "rehabilitation": 0.5785984848484849,
+       "other hospital": 0.6444388100067613,
+       "died, hospice, unknown or other": 0.7353736291762305
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6798377271122716,
+      "ROC-AUC NO": 0.7010093719326571,
+      "<30 against NO": 0.7378603177262277,
+      "<30 against >30": 0.6232918488712377,
+      ">30 against NO": 0.6966903418131054,
+      "within each destination": {
+       "home": 0.6713725701276583,
+       "home with care": 0.6329363033095227,
+       "nursing facility": 0.5896574449322676,
+       "rehabilitation": 0.5921366442199776,
+       "other hospital": 0.6534579348980971,
+       "died, hospice, unknown or other": 0.7353927569497577
+      }
+     }
+    },
+    "admission_source_id": {
+     "corrected columns": 29,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6784994854002838,
+      "ROC-AUC NO": 0.7005446117943408,
+      "<30 against NO": 0.7367162672688005,
+      "<30 against >30": 0.6212768761776497,
+      ">30 against NO": 0.6964461645852428,
+      "within each destination": {
+       "home": 0.6711451723893584,
+       "home with care": 0.6302633247389999,
+       "nursing facility": 0.585302215842996,
+       "rehabilitation": 0.5640782828282828,
+       "other hospital": 0.6462498792620497,
+       "died, hospice, unknown or other": 0.7330464167304259
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6790137846378252,
+      "ROC-AUC NO": 0.7007014081801313,
+      "<30 against NO": 0.7372045802810057,
+      "<30 against >30": 0.6213569215718744,
+      ">30 against NO": 0.6964748568354153,
+      "within each destination": {
+       "home": 0.6713628936281562,
+       "home with care": 0.6336447018048101,
+       "nursing facility": 0.5847475515028706,
+       "rehabilitation": 0.5626402918069585,
+       "other hospital": 0.6513087993818216,
+       "died, hospice, unknown or other": 0.7326192297883193
+      }
+     }
+    },
+    "everything": {
+     "corrected columns": 705,
+     "freedom 0.1": {
+      "ROC-AUC <30": 0.6861016550483596,
+      "ROC-AUC NO": 0.7041100252625334,
+      "<30 against NO": 0.7440251209916279,
+      "<30 against >30": 0.6287477796386229,
+      ">30 against NO": 0.6989437211890239,
+      "within each destination": {
+       "home": 0.6751652539481378,
+       "home with care": 0.64327655437677,
+       "nursing facility": 0.6080645615220084,
+       "rehabilitation": 0.6299452861952863,
+       "other hospital": 0.6599777842171352,
+       "died, hospice, unknown or other": 0.7367890844172404
+      }
+     },
+     "freedom 0.3": {
+      "ROC-AUC <30": 0.6866258400331055,
+      "ROC-AUC NO": 0.704042284999107,
+      "<30 against NO": 0.7447550657772083,
+      "<30 against >30": 0.6283746167262917,
+      ">30 against NO": 0.698165592434207,
+      "within each destination": {
+       "home": 0.6746213540386231,
+       "home with care": 0.6465226763599476,
+       "nursing facility": 0.6112553472925814,
+       "rehabilitation": 0.6530583613916947,
+       "other hospital": 0.6678619723751571,
+       "died, hospice, unknown or other": 0.7317202244325427
+      }
+     }
+    },
+    "none": {
+     "ROC-AUC <30": 0.6775017761292318,
+     "ROC-AUC NO": 0.7002683337780737,
+     "<30 against NO": 0.7358500364205072,
+     "<30 against >30": 0.6209431625713547,
+     ">30 against NO": 0.6963506927467338,
+     "within each destination": {
+      "home": 0.6710955803294103,
+      "home with care": 0.622374572044465,
+      "nursing facility": 0.5861359713310067,
+      "rehabilitation": 0.5635171156004489,
+      "other hospital": 0.6344175601274993,
+      "died, hospice, unknown or other": 0.7359092068349911
+     }
+    }
+   },
+   "training rows: share <30, share <30 among returning, rows": {
+    "home, payer recorded": [
+     0.092203671526781,
+     0.20788622040538238,
+     26474
+    ],
+    "home, payer empty": [
+     0.09402569719936053,
+     0.2059395668525483,
+     16889
+    ],
+    "home with care, payer recorded": [
+     0.1307091845208437,
+     0.2329780935464772,
+     6021
+    ],
+    "home with care, payer empty": [
+     0.1259655377302436,
+     0.24438040345821327,
+     3366
+    ],
+    "nursing facility, payer recorded": [
+     0.13163673943934892,
+     0.2622908622908623,
+     7741
+    ],
+    "nursing facility, payer empty": [
+     0.18054630246502332,
+     0.3627844712182062,
+     3002
+    ],
+    "rehabilitation, payer recorded": [
+     0.27353815659068387,
+     0.5092250922509225,
+     1009
+    ],
+    "rehabilitation, payer empty": [
+     0.2804878048780488,
+     0.5324074074074074,
+     410
+    ],
+    "other hospital, payer recorded": [
+     0.14545454545454545,
+     0.3225806451612903,
+     1650
+    ],
+    "other hospital, payer empty": [
+     0.22879177377892032,
+     0.41459627329192544,
+     1167
+    ],
+    "died, hospice, unknown or other, payer recorded": [
+     0.047386759581881537,
+     0.31336405529953915,
+     1435
+    ],
+    "died, hospice, unknown or other, payer empty": [
+     0.1050328227571116,
+     0.2905178211163416,
+     4113
+    ]
+   },
+   "training": {
+    "urgency": 0.49626653128124093,
+    "F1 NO": 0.6613724346396563,
+    "F1 >30": 0.47874909442163727,
+    "F2 <30": 0.34867806478242924,
+    "recall <30": 0.3915111598975485,
+    "precision <30": 0.24253872308273516,
+    "ROC-AUC <30": 0.7035126107464329,
+    "ROC-AUC NO": 0.7147225335666042,
+    "<30 against NO": 0.7568357590227524,
+    "<30 against >30": 0.6611821474498975,
+    ">30 against NO": 0.7120553951844855
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.0026231768529518806,
+    -0.004129181726651665,
+    -0.003454352596517052,
+    0.000750061477175934,
+    -0.002034373187606686
+   ],
+   "recall NO": [
+    0.01985413290113458,
+    0.016420028380295992,
+    0.02086287218958882,
+    -0.00861195542046611,
+    0.010938924339106593
+   ],
+   "F1 NO": [
+    0.009934776483104035,
+    0.006976491454180778,
+    0.010438165012986889,
+    -0.004359171083305746,
+    0.005173118152080325
+   ],
+   "F2 NO": [
+    0.01616069200366932,
+    0.012823223930651384,
+    0.01704238482573206,
+    -0.007002838923150789,
+    0.008783715920574364
+   ],
+   "ROC-AUC NO": [
+    0.002073913896287416,
+    0.0015773780169132667,
+    0.0017326511938671185,
+    0.0003599958161804029,
+    0.0012827082163648917
+   ],
+   "precision >30": [
+    0.003040565248637439,
+    0.005834148637776149,
+    0.005006508494591944,
+    -0.00868585043966219,
+    0.0037230234893453895
+   ],
+   "recall >30": [
+    0.02531249999999996,
+    -0.030714062987215462,
+    -0.00422667501565438,
+    0.05426962777604005,
+    -0.0015642108556233048
+   ],
+   "F1 >30": [
+    0.015532768580888978,
+    -0.015019797929504086,
+    8.62810288150273e-05,
+    0.026067679191766502,
+    0.0009568047920944789
+   ],
+   "F2 >30": [
+    0.02168108716857442,
+    -0.024954820025165747,
+    -0.0025687139375951684,
+    0.0436674470066426,
+    -0.0005836084951033049
+   ],
+   "ROC-AUC >30": [
+    0.0014650026205450528,
+    0.0011831591356683546,
+    -0.00017518684713857535,
+    0.0010595401794908366,
+    0.0008055836828727569
+   ],
+   "precision <30": [
+    0.025012891018426076,
+    0.0017480161870097044,
+    0.01032903334325308,
+    0.015673658467459023,
+    0.011815133885068774
+   ],
+   "recall <30": [
+    -0.022406234778373113,
+    0.023278370514064062,
+    -0.003429691327780482,
+    -0.045521292217327425,
+    0.007331378299120228
+   ],
+   "F1 <30": [
+    0.015669925444093014,
+    0.007506820360311639,
+    0.007770016587547668,
+    3.0155858793790014e-05,
+    0.011224738712889593
+   ],
+   "F2 <30": [
+    -0.00043383458739953973,
+    0.014818525777955227,
+    0.00305836813567284,
+    -0.02090889166188492,
+    0.009606723411484108
+   ],
+   "ROC-AUC <30": [
+    0.008289335797051711,
+    0.003121954067637822,
+    0.006344931969282319,
+    0.004848896776366685,
+    0.005663721855818538
+   ],
+   "macro-F1": [
+    0.013712490169362102,
+    -0.00017882870500390835,
+    0.006098154209783213,
+    0.007246221322418089,
+    0.0057848872190214284
+   ],
+   "accuracy": [
+    0.017025920873124156,
+    0.0007087558608658284,
+    0.009397366551931352,
+    0.009231441525099693,
+    0.006170816950633373
+   ],
+   "urgency": [
+    0.008344570158864473,
+    0.0022584064342106025,
+    0.004527604725824919,
+    0.0002665388155252413,
+    0.0052455487852196
+   ]
+  },
+  "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.001522314275893999,
+    -0.002150363341831496,
+    0.0001683583025527957,
+    -0.009663791708065084,
+    0.004831267335712597
+   ],
+   "recall NO": [
+    0.008002431118314446,
+    -0.0009122237989053206,
+    -0.013165890216730869,
+    0.02087132725430596,
+    -0.019143117593436676
+   ],
+   "F1 NO": [
+    0.0037464382673609853,
+    -0.0014928004127381378,
+    -0.007240133072046295,
+    0.007473945412294181,
+    -0.008125827741440217
+   ],
+   "F2 NO": [
+    0.006406834757546442,
+    -0.0011359064317437717,
+    -0.01095109120529536,
+    0.015898020418832037,
+    -0.01494687737043876
+   ],
+   "ROC-AUC NO": [
+    -0.0022432528533691265,
+    -0.00307467157599417,
+    -0.004346701046785251,
+    -0.0029925117555842373,
+    -0.0025589832680947833
+   ],
+   "precision >30": [
+    -0.0021817895559052003,
+    -0.003206796252225308,
+    -0.004252598025547838,
+    0.002755062156915067,
+    -0.006913089754824797
+   ],
+   "recall >30": [
+    0.009999999999999953,
+    -0.02619270346117869,
+    0.010958046336881633,
+    -0.0053174851423209435,
+    0.0389488503050211
+   ],
+   "F1 >30": [
+    0.004558197209965864,
+    -0.016539998299753444,
+    0.004069203217470563,
+    -0.0013711746220463894,
+    0.018464325101020362
+   ],
+   "F2 >30": [
+    0.007960055206413408,
+    -0.022695090154381925,
+    0.008355655970209874,
+    -0.003759951618480084,
+    0.031265284407734295
+   ],
+   "ROC-AUC >30": [
+    -0.0020887971698113628,
+    -0.0017506948980025028,
+    -0.003138753395936722,
+    -0.0017413417540961262,
+    -0.001203598506509973
+   ],
+   "precision <30": [
+    0.014894003558040048,
+    -0.004010509399981155,
+    0.000737358908915936,
+    0.008449590371569449,
+    0.004429690688756566
+   ],
+   "recall <30": [
+    -0.006819288845591853,
+    0.025218234723569377,
+    0.0004899559039686641,
+    -0.019089574155653433,
+    -0.021505376344086002
+   ],
+   "F1 <30": [
+    0.010481890017817908,
+    0.003484863672814753,
+    0.0007307069451030768,
+    0.0008830321967123744,
+    -0.0025190524068399722
+   ],
+   "F2 <30": [
+    0.003021954151915862,
+    0.01346366883405603,
+    0.0006422133914762429,
+    -0.00858929641523637,
+    -0.011403930036062881
+   ],
+   "ROC-AUC <30": [
+    0.002035567059932575,
+    -0.0019465071720162763,
+    -0.001942378992310534,
+    -4.402999071373426e-05,
+    -0.002936157063309297
+   ],
+   "macro-F1": [
+    0.006262175165048234,
+    -0.004849311679892332,
+    -0.0008134076364909593,
+    0.002328600995653407,
+    0.002606481650913317
+   ],
+   "accuracy": [
+    0.007039563437926333,
+    -0.006814960200632436,
+    -0.0032235152707206227,
+    0.00726498060851033,
+    0.00087374399300999
+   ],
+   "urgency": [
+    0.0037755298764142187,
+    -0.0015230432928118876,
+    -0.0008429054876998854,
+    -0.0008288418749962112,
+    -0.0003551442254942083
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6838822775489857,
+   "recall NO": 0.621803834753458,
+   "F1 NO": 0.6513158837653357,
+   "F2 NO": 0.6332708964714299,
+   "ROC-AUC NO": 0.7022251027856443,
+   "precision >30": 0.4735308323922104,
+   "recall >30": 0.43473344921483836,
+   "F1 >30": 0.4530054753275313,
+   "F2 >30": 0.4418015002891904,
+   "ROC-AUC >30": 0.6640197909521579,
+   "precision <30": 0.22277750369473667,
+   "recall <30": 0.37688438435852617,
+   "F1 <30": 0.27980073820861,
+   "F2 <30": 0.3308396711503663,
+   "ROC-AUC <30": 0.6824616408769796,
+   "macro-F1": 0.4613740324338257,
+   "accuracy": 0.5290686884888162,
+   "urgency": 0.4783870100810777
+  },
+  "training urgency": 0.4966303711202925,
+  "urgency differences": {
+   "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.004128533783928967,
+   "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 4.5118999082405244e-05
+  }
+ },
+ "number_of_models": 40,
+ "margin": 0.013513316716087402
+}

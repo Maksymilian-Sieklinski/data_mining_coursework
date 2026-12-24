@@ -1,0 +1,608 @@
+{
+ "name": "empty_payer_field_and_early_return__after_transfer_compared_with_home",
+ "kind": "exploration",
+ "script": "explorations/empty_payer_field_and_early_return__after_transfer_compared_with_home.py",
+ "question": "After a nursing facility or another hospital, returning patients whose payer was not recorded come back within 30 days much more\noften (0.37 against 0.26, and 0.42 against 0.32); after going home the payer field makes no difference. (1) Is this a different mix of\npatients, or does it stay when illness, age and history are held fixed, and inside each group of diagnoses? (2) Does it concern only when, or\nalso whether they return? (3) If the empty field stands for a group of hospitals, then the whole way of recording a visit should tell more about\ntiming after a transfer than the columns one by one, and hardly anything after going home. (4) If the early return is the next step of care\nrecorded as a new visit, ways of recording with many arrivals from another facility should have many early returns after a transfer, not after home.",
+ "machine": "pc",
+ "seconds": 74.2,
+ "peak_memory_gb": 0.82,
+ "findings": {
+  "empty payer field, whether: [share if recorded, share if empty, slope alone, error, slope with the patient fixed, error, also with other empty fields fixed, error, also with specialty, source and type fixed, error]": {
+   "home": [
+    0.4440015701905366,
+    0.45828191741813007,
+    0.05767869206074296,
+    0.017705691241199643,
+    0.1543832133941604,
+    0.01966246067786979,
+    0.17558384074265257,
+    0.020416156782865607,
+    0.21569240138253845,
+    0.021961903009256777
+   ],
+   "home with care": [
+    0.5635240397528875,
+    0.5128507427493516,
+    -0.20421151646216748,
+    0.03859739992775182,
+    -0.06977851185500464,
+    0.0440668792026788,
+    -0.032430234503901534,
+    0.04599033280418594,
+    -0.026607271973183234,
+    0.048690231840007744
+   ],
+   "nursing facility": [
+    0.4974050238737804,
+    0.4940047961630695,
+    -0.013601607493895749,
+    0.03848574953722691,
+    0.05110095373719615,
+    0.041170676166361546,
+    0.10820766817286899,
+    0.04339758875215391,
+    0.15784985639131585,
+    0.04649011776148024
+   ],
+   "rehabilitation": [
+    0.5304829770387965,
+    0.5397727272727273,
+    0.03753195279968127,
+    0.10393206830176949,
+    0.17827389454925494,
+    0.11432076174178434,
+    0.16202847995850794,
+    0.11566134404229172,
+    0.23031947093741614,
+    0.12592723895226854
+   ],
+   "other hospital": [
+    0.45379777455249154,
+    0.5464882943143813,
+    0.3714929963471828,
+    0.06819431049195944,
+    0.4979075833869834,
+    0.07764763781116599,
+    0.5458210019130121,
+    0.0809643247890102,
+    0.614638729876475,
+    0.0870469282601768
+   ],
+   "any transfer": [
+    0.49367479173094725,
+    0.5117728531855956,
+    0.07169164544765425,
+    0.03164618837326063,
+    0.1591532314878798,
+    0.03387067311187279,
+    0.21479412094076766,
+    0.035363334124969614,
+    0.26864214394202,
+    0.03787474464352349
+   ]
+  },
+  "empty payer field, when: [share if recorded, share if empty, slope alone, error, slope with the patient fixed, error, also with other empty fields fixed, error, also with specialty, source and type fixed, error]": {
+   "home": [
+    0.209670837867247,
+    0.20267191383595692,
+    -0.04244185515775815,
+    0.032423735816301986,
+    -0.020056279182767967,
+    0.03510998406563466,
+    -0.011513752133288119,
+    0.03645076247163059,
+    -0.0368125126265541,
+    0.039024585720901415
+   ],
+   "home with care": [
+    0.23522402287893232,
+    0.2386206896551724,
+    0.018839685372431768,
+    0.0620922490465739,
+    0.057967985180885855,
+    0.06935882261317584,
+    0.03953881878661796,
+    0.07303364678394439,
+    0.05111263234811471,
+    0.07674876787961382
+   ],
+   "nursing facility": [
+    0.26252086811352254,
+    0.366235167206041,
+    0.484476299663318,
+    0.05832229830317011,
+    0.4534691808835823,
+    0.062321316113637365,
+    0.4944490474952378,
+    0.0670632609054808,
+    0.4369986592194041,
+    0.07205228266553707
+   ],
+   "rehabilitation": [
+    0.5134328358208955,
+    0.543859649122807,
+    0.12212256148668597,
+    0.14182494361405076,
+    0.1536178000358967,
+    0.16281107533657097,
+    0.14772128948324928,
+    0.16493368111435674,
+    0.026668928058696816,
+    0.18046417925629185
+   ],
+   "other hospital": [
+    0.32196162046908317,
+    0.4173806609547124,
+    0.41119419220670905,
+    0.09957898270185747,
+    0.5218236022044553,
+    0.11848672962375274,
+    0.571568303367545,
+    0.12298496765656802,
+    0.5189998623563395,
+    0.13216764109253643
+   ],
+   "any transfer": [
+    0.2975,
+    0.39749661705006767,
+    0.44361019495392456,
+    0.04647475090459621,
+    0.435847222198441,
+    0.050240125573436926,
+    0.4923964446311718,
+    0.052918408133184235,
+    0.4267528447132532,
+    0.05676254574618625
+   ]
+  },
+  "any transfer, by first diagnosis: share <30 among returning if payer recorded, if empty, returning rows": {
+   "bones and joints": [
+    0.31875,
+    0.4744186046511628,
+    480,
+    215
+   ],
+   "cancer": [
+    0.3392857142857143,
+    0.5454545454545454,
+    112,
+    44
+   ],
+   "circulation": [
+    0.2660332541567696,
+    0.32057416267942584,
+    842,
+    418
+   ],
+   "diabetes": [
+    0.3277310924369748,
+    0.38392857142857145,
+    476,
+    224
+   ],
+   "digestion": [
+    0.27945205479452057,
+    0.38857142857142857,
+    365,
+    175
+   ],
+   "fracture or injury": [
+    0.31495098039215685,
+    0.3769633507853403,
+    816,
+    382
+   ],
+   "heart failure": [
+    0.2777777777777778,
+    0.3876651982378855,
+    468,
+    227
+   ],
+   "infection": [
+    0.25098039215686274,
+    0.37037037037037035,
+    255,
+    108
+   ],
+   "kidney and urinary": [
+    0.24757281553398058,
+    0.35172413793103446,
+    412,
+    145
+   ],
+   "lungs": [
+    0.265625,
+    0.36496350364963503,
+    768,
+    274
+   ],
+   "mental": [
+    0.45901639344262296,
+    0.6195652173913043,
+    122,
+    92
+   ],
+   "other": [
+    0.2959770114942529,
+    0.38571428571428573,
+    348,
+    140
+   ],
+   "rehabilitation care (V57)": [
+    0.6,
+    0.582089552238806,
+    45,
+    67
+   ],
+   "skin": [
+    0.2582781456953642,
+    0.42391304347826086,
+    151,
+    92
+   ],
+   "stroke": [
+    0.38734177215189874,
+    0.4444444444444444,
+    395,
+    234
+   ],
+   "symptoms": [
+    0.265625,
+    0.39814814814814814,
+    320,
+    108
+   ]
+  },
+  "by discharge code: share returning and share <30 among returning, if recorded, if empty, returning rows": {
+   "1": [
+    0.4440015701905366,
+    0.45828191741813007,
+    0.209670837867247,
+    0.20267191383595692,
+    14704,
+    9656
+   ],
+   "2": [
+    0.45114503816793894,
+    0.5454545454545454,
+    0.2927241962774958,
+    0.41823899371069184,
+    591,
+    318
+   ],
+   "22": [
+    0.5304829770387965,
+    0.5397727272727273,
+    0.5134328358208955,
+    0.543859649122807,
+    670,
+    285
+   ],
+   "23": [
+    0.40145985401459855,
+    0.5,
+    0.18181818181818182,
+    0.1320754716981132,
+    110,
+    53
+   ],
+   "3": [
+    0.4994567579313342,
+    0.4969144872171613,
+    0.2623450076136611,
+    0.37670017740981665,
+    4597,
+    1691
+   ],
+   "4": [
+    0.44923857868020306,
+    0.4680232558139535,
+    0.2711864406779661,
+    0.2546583850931677,
+    177,
+    161
+   ],
+   "5": [
+    0.4661016949152542,
+    0.5327754532775453,
+    0.4121212121212121,
+    0.418848167539267,
+    165,
+    382
+   ],
+   "6": [
+    0.5632570659488559,
+    0.5145467660495311,
+    0.23512544802867383,
+    0.23878504672897197,
+    4185,
+    2140
+   ],
+   "7": [
+    0.5078534031413613,
+    0.49714285714285716,
+    0.27835051546391754,
+    0.26436781609195403,
+    194,
+    87
+   ]
+  },
+  "ROC-AUC of <30 against >30 among returning patients, by fold, from the way of recording": {
+   "home": {
+    "columns one by one": [
+     0.5412999079968066,
+     0.5409041367612425,
+     0.5238371400198609,
+     0.5392625635681191,
+     0.5227819955845047
+    ],
+    "exact combinations": [
+     0.524195665817078,
+     0.5261087118906103,
+     0.5125407310119485,
+     0.5221373276928831,
+     0.5148294327083803
+    ],
+    "columns plus 10 k-means groups": [
+     0.5467637983443694,
+     0.5423204723321424,
+     0.5318358586667521,
+     0.5385289864456532,
+     0.5277847171869192
+    ],
+    "columns plus 30 k-means groups": [
+     0.547754273559008,
+     0.5472370942741793,
+     0.5257289297498158,
+     0.544825416353194,
+     0.5266737347087581
+    ],
+    "all products of two columns": [
+     0.5404689974853883,
+     0.5434869841314344,
+     0.5332673863599962,
+     0.542126726154504,
+     0.527845648584259
+    ]
+   },
+   "any transfer": {
+    "columns one by one": [
+     0.6133521802450098,
+     0.583750322248002,
+     0.5735668222179013,
+     0.5877102868174295,
+     0.6003895740656882
+    ],
+    "exact combinations": [
+     0.6149878637311174,
+     0.5986639597834493,
+     0.5941280759176443,
+     0.6082011858797572,
+     0.6171206147944913
+    ],
+    "columns plus 10 k-means groups": [
+     0.624844227419401,
+     0.5896551946377933,
+     0.578966556484542,
+     0.5958046056260341,
+     0.6098552249540502
+    ],
+    "columns plus 30 k-means groups": [
+     0.6290328107598733,
+     0.5906438515081206,
+     0.5855774839587791,
+     0.5977544125758412,
+     0.6033729788764284
+    ],
+    "all products of two columns": [
+     0.6228258945144065,
+     0.6109789894302655,
+     0.5971263529716766,
+     0.6021201047986762,
+     0.6181741296182841
+    ]
+   }
+  },
+  "ROC-AUC of <30 against >30 by the rate of arrivals from a facility in the same way of recording, by fold": {
+   "home": [
+    0.533879482220543,
+    0.500052943614925,
+    0.5188917576961272,
+    0.4973876432209765,
+    0.5155433455805442
+   ],
+   "any transfer": [
+    0.5309272109426311,
+    0.5412799690641918,
+    0.5405594443364227,
+    0.5189416712630999,
+    0.5221051650195786
+   ],
+   "nursing facility": [
+    0.5505637662387874,
+    0.5370433799263863,
+    0.5428911205073996,
+    0.5309924973204716,
+    0.5353192086348114
+   ],
+   "other hospital": [
+    0.5413986143758506,
+    0.6146512416625843,
+    0.5660165041260314,
+    0.5145141943222711,
+    0.5137191240132416
+   ],
+   "rehabilitation": [
+    0.3981424148606811,
+    0.4407627678655716,
+    0.44763143483023,
+    0.452692075015124,
+    0.4287349146899709
+   ]
+  },
+  "ways of recording: payer | specialty missing | weight missing": {
+   "?|False|False": {
+    "rows": 494,
+    "share arriving from a facility": 0.08704453441295547,
+    "share <30 among returning after transfer": 0.3442622950819672,
+    "after home": 0.10952380952380952,
+    "returning after transfer": 61
+   },
+   "?|False|True": {
+    "rows": 21017,
+    "share arriving from a facility": 0.03839748774801351,
+    "share <30 among returning after transfer": 0.3843023255813954,
+    "after home": 0.20030272452068618,
+    "returning after transfer": 1720
+   },
+   "?|True|True": {
+    "rows": 14437,
+    "share arriving from a facility": 0.09163953729999308,
+    "share <30 among returning after transfer": 0.41975308641975306,
+    "after home": 0.2150697122515574,
+    "returning after transfer": 1134
+   },
+   "BC|False|True": {
+    "rows": 2326,
+    "share arriving from a facility": 0.06276870163370593,
+    "share <30 among returning after transfer": 0.3191489361702128,
+    "after home": 0.2514792899408284,
+    "returning after transfer": 94
+   },
+   "BC|True|True": {
+    "rows": 1714,
+    "share arriving from a facility": 0.013418903150525088,
+    "share <30 among returning after transfer": 0.3466666666666667,
+    "after home": 0.24183006535947713,
+    "returning after transfer": 75
+   },
+   "CM|False|True": {
+    "rows": 413,
+    "share arriving from a facility": 0.05084745762711865,
+    "share <30 among returning after transfer": 0.3516483516483517,
+    "after home": 0.2619047619047619,
+    "returning after transfer": 91
+   },
+   "CM|True|True": {
+    "rows": 1228,
+    "share arriving from a facility": 0.03908794788273615,
+    "share <30 among returning after transfer": 0.3135593220338983,
+    "after home": 0.1761006289308176,
+    "returning after transfer": 118
+   },
+   "CP|True|True": {
+    "rows": 1337,
+    "share arriving from a facility": 0.01720269259536275,
+    "share <30 among returning after transfer": 0.30303030303030304,
+    "after home": 0.2136986301369863,
+    "returning after transfer": 66
+   },
+   "HM|False|True": {
+    "rows": 1357,
+    "share arriving from a facility": 0.2313927781871776,
+    "share <30 among returning after transfer": 0.375,
+    "after home": 0.23890784982935154,
+    "returning after transfer": 72
+   },
+   "HM|True|True": {
+    "rows": 4192,
+    "share arriving from a facility": 0.012881679389312978,
+    "share <30 among returning after transfer": 0.21921921921921922,
+    "after home": 0.18916857360793288,
+    "returning after transfer": 333
+   },
+   "MC|False|True": {
+    "rows": 12520,
+    "share arriving from a facility": 0.10159744408945687,
+    "share <30 among returning after transfer": 0.32140829074389554,
+    "after home": 0.22632478632478634,
+    "returning after transfer": 1761
+   },
+   "MC|True|False": {
+    "rows": 576,
+    "share arriving from a facility": 0.2673611111111111,
+    "share <30 among returning after transfer": 0.3448275862068966,
+    "after home": 0.20606060606060606,
+    "returning after transfer": 87
+   },
+   "MC|True|True": {
+    "rows": 15567,
+    "share arriving from a facility": 0.02222650478576476,
+    "share <30 among returning after transfer": 0.27699530516431925,
+    "after home": 0.19165545087483177,
+    "returning after transfer": 2556
+   },
+   "MD|False|True": {
+    "rows": 1688,
+    "share arriving from a facility": 0.12085308056872038,
+    "share <30 among returning after transfer": 0.19689119170984457,
+    "after home": 0.2504930966469428,
+    "returning after transfer": 193
+   },
+   "MD|True|True": {
+    "rows": 1486,
+    "share arriving from a facility": 0.02826379542395693,
+    "share <30 among returning after transfer": 0.32941176470588235,
+    "after home": 0.21395348837209302,
+    "returning after transfer": 170
+   },
+   "SP|False|True": {
+    "rows": 2699,
+    "share arriving from a facility": 0.02297147091515376,
+    "share <30 among returning after transfer": 0.2670807453416149,
+    "after home": 0.1930261519302615,
+    "returning after transfer": 322
+   },
+   "SP|True|True": {
+    "rows": 1805,
+    "share arriving from a facility": 0.011634349030470914,
+    "share <30 among returning after transfer": 0.4444444444444444,
+    "after home": 0.19314641744548286,
+    "returning after transfer": 126
+   },
+   "UN|False|True": {
+    "rows": 1519,
+    "share arriving from a facility": 0.26596445029624755,
+    "share <30 among returning after transfer": 0.4523809523809524,
+    "after home": 0.21774193548387097,
+    "returning after transfer": 84
+   }
+  },
+  "who has an empty payer field: averages if recorded, if empty": {
+   "days in hospital": [
+    4.266163131075856,
+    4.593097359781499
+   ],
+   "number of diagnoses": [
+    7.615644537602544,
+    7.1272657047479795
+   ],
+   "earlier inpatient visits": [
+    0.6603664486285281,
+    0.5955527353987916
+   ],
+   "earlier outpatient visits": [
+    0.47051064291135125,
+    0.21353491323419868
+   ],
+   "arrived from a facility": [
+    0.06192403599436233,
+    0.0611360940215742
+   ],
+   "transferred": [
+    0.23425246648115355,
+    0.15935111871327282
+   ],
+   "any earlier visit": [
+    0.4862491417006975,
+    0.39606036361629926
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

@@ -1,0 +1,1659 @@
+{
+ "name": "logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher on every fold than that of the same two-question model without the products.\nWhy: after a transfer, an empty payer field shifts returns to within 30 days without changing how many patients return, in 15 of 16 groups of\ndiagnoses. It says little about the patient, so it probably stands for a group of hospitals. No single column names a hospital, but the combination of payer,\nspecialty, admission type, admission source and unrecorded weight comes closer. This should help only with when, and only after a transfer.\nWrong if: ROC-AUC of <30 is equal or lower on any fold. The reason is wrong if the same products for patients sent home gain half as much or more for <30\nagainst >30 among returning patients sent home as they do among those transferred, if they help the question whether transferred patients return as much as when,\nor if simply giving the single administrative columns more freedom gives half of the gain or more.",
+ "compare_to": [
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  5,
+  7
+ ],
+ "machine": "pc",
+ "seconds": 987.3,
+ "peak_memory_gb": 1.08,
+ "scores": [
+  {
+   "precision NO": 0.6920827710301395,
+   "recall NO": 0.6233792544570502,
+   "F1 NO": 0.6559369004476657,
+   "F2 NO": 0.6360066143034312,
+   "ROC-AUC NO": 0.7074672332533346,
+   "precision >30": 0.48100172711571676,
+   "recall >30": 0.43515625,
+   "F1 >30": 0.45693191140278916,
+   "F2 >30": 0.4436126154826378,
+   "ROC-AUC >30": 0.6677332416142557,
+   "precision <30": 0.24046115838594564,
+   "recall <30": 0.42669264490988795,
+   "F1 <30": 0.30758426966292135,
+   "F2 <30": 0.36946436102910163,
+   "ROC-AUC <30": 0.6990734354741915,
+   "macro-F1": 0.47348436050445875,
+   "accuracy": 0.5356070941336971,
+   "urgency": 0.49411105762651886
+  },
+  {
+   "precision NO": 0.6880108991825613,
+   "recall NO": 0.6142306912629232,
+   "F1 NO": 0.6490307379243868,
+   "F2 NO": 0.6276930725886642,
+   "ROC-AUC NO": 0.7081055803261581,
+   "precision >30": 0.4764272244128236,
+   "recall >30": 0.43327096975366386,
+   "F1 >30": 0.4538254266350943,
+   "F2 >30": 0.4412652037219346,
+   "ROC-AUC >30": 0.6659350396109115,
+   "precision <30": 0.2223723318022156,
+   "recall <30": 0.3991270611057226,
+   "F1 <30": 0.2856151310081555,
+   "F2 <30": 0.3443802828688593,
+   "ROC-AUC <30": 0.6912874716705949,
+   "macro-F1": 0.4628237651892122,
+   "accuracy": 0.5267691636680841,
+   "urgency": 0.48241214914278013
+  },
+  {
+   "precision NO": 0.6785480706344016,
+   "recall NO": 0.6304435892242253,
+   "F1 NO": 0.6536119277614447,
+   "F2 NO": 0.639510992397781,
+   "ROC-AUC NO": 0.7011614464208933,
+   "precision >30": 0.473448496481126,
+   "recall >30": 0.4633688165309956,
+   "F1 >30": 0.46835443037974683,
+   "F2 >30": 0.4653502704062382,
+   "ROC-AUC >30": 0.6652936646056088,
+   "precision <30": 0.22419186652763295,
+   "recall <30": 0.3160215580597746,
+   "F1 <30": 0.2623017486783245,
+   "F2 <30": 0.29209310750837786,
+   "ROC-AUC <30": 0.6715098143934233,
+   "macro-F1": 0.46142270227317206,
+   "accuracy": 0.5370704256132874,
+   "urgency": 0.47135315521652316
+  },
+  {
+   "precision NO": 0.6944090751244357,
+   "recall NO": 0.6078014184397164,
+   "F1 NO": 0.6482251877465017,
+   "F2 NO": 0.623350443691681,
+   "ROC-AUC NO": 0.7034825614342384,
+   "precision >30": 0.47111584068105805,
+   "recall >30": 0.4846731310603691,
+   "F1 >30": 0.47779833487511564,
+   "F2 >30": 0.48189960813584626,
+   "ROC-AUC >30": 0.6662406161698695,
+   "precision <30": 0.22362459546925567,
+   "recall <30": 0.33822809593734704,
+   "F1 <30": 0.2692382622248198,
+   "F2 <30": 0.30678387497780146,
+   "ROC-AUC <30": 0.6824046947827802,
+   "macro-F1": 0.46508726161547903,
+   "accuracy": 0.5347134975692358,
+   "urgency": 0.477602465866473
+  },
+  {
+   "precision NO": 0.6818379317836194,
+   "recall NO": 0.6357743340423377,
+   "F1 NO": 0.6580009434456733,
+   "F2 NO": 0.6444823196024477,
+   "ROC-AUC NO": 0.704918743669679,
+   "precision >30": 0.4757633258582025,
+   "recall >30": 0.4314093539809166,
+   "F1 >30": 0.45250205086136175,
+   "F2 >30": 0.43960598042653576,
+   "ROC-AUC >30": 0.6661917864769634,
+   "precision <30": 0.2302810516772439,
+   "recall <30": 0.3724340175953079,
+   "F1 <30": 0.284593837535014,
+   "F2 <30": 0.3315061341686244,
+   "ROC-AUC <30": 0.6873020071131707,
+   "macro-F1": 0.465032277280683,
+   "accuracy": 0.535004368719965,
+   "urgency": 0.48066970949188653
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7011725388014047,
+   "recall NO": 0.6270293544056936,
+   "F1 NO": 0.66203152785763,
+   "F2 NO": 0.6405764851997516,
+   "ROC-AUC NO": 0.7235592574806737,
+   "precision >30": 0.4948562719613903,
+   "recall >30": 0.45679784282308805,
+   "F1 >30": 0.47506604348709613,
+   "F2 >30": 0.46393389269469826,
+   "ROC-AUC >30": 0.6871897880379784,
+   "precision <30": 0.23690268573421694,
+   "recall <30": 0.41455078125,
+   "F1 <30": 0.3015048608336663,
+   "F2 <30": 0.36048659321062354,
+   "ROC-AUC <30": 0.7097599225575372,
+   "macro-F1": 0.4795341440594641,
+   "accuracy": 0.5438141515614763,
+   "urgency": 0.49919472151844985
+  },
+  {
+   "precision NO": 0.703487378198188,
+   "recall NO": 0.6252627313935526,
+   "F1 NO": 0.662072479118345,
+   "F2 NO": 0.6394842893698136,
+   "ROC-AUC NO": 0.7230296588956504,
+   "precision >30": 0.49787835926449786,
+   "recall >30": 0.4541935483870968,
+   "F1 >30": 0.4750337381916329,
+   "F2 >30": 0.46230627790911477,
+   "ROC-AUC >30": 0.6888298067094846,
+   "precision <30": 0.24449993251450938,
+   "recall <30": 0.442747158743737,
+   "F1 <30": 0.3150297813138559,
+   "F2 <30": 0.38096740273396423,
+   "ROC-AUC <30": 0.713110205262658,
+   "macro-F1": 0.48404533287461127,
+   "accuracy": 0.5451417805507393,
+   "urgency": 0.5060245400146474
+  },
+  {
+   "precision NO": 0.6966505618587482,
+   "recall NO": 0.6500848509409589,
+   "F1 NO": 0.6725626613209649,
+   "F2 NO": 0.658893235985747,
+   "ROC-AUC NO": 0.7248302463256793,
+   "precision >30": 0.4991735537190083,
+   "recall >30": 0.4836529823053787,
+   "F1 >30": 0.49129071935880647,
+   "F2 >30": 0.4866794016146656,
+   "ROC-AUC >30": 0.68760815148017,
+   "precision <30": 0.26557264369791217,
+   "recall <30": 0.37676743052169676,
+   "F1 <30": 0.31154563322078316,
+   "F2 <30": 0.347654931953661,
+   "ROC-AUC <30": 0.7159722451027576,
+   "macro-F1": 0.4917996713001848,
+   "accuracy": 0.5613486886990694,
+   "urgency": 0.5038361042111441
+  },
+  {
+   "precision NO": 0.7063688760806917,
+   "recall NO": 0.6207673800177282,
+   "F1 NO": 0.6608074408573161,
+   "F2 NO": 0.636186669435216,
+   "ROC-AUC NO": 0.7245446319097828,
+   "precision >30": 0.491235554176685,
+   "recall >30": 0.4949013479195155,
+   "F1 >30": 0.4930616375703081,
+   "F2 >30": 0.494163818797497,
+   "ROC-AUC >30": 0.6874398820107773,
+   "precision <30": 0.2549234135667396,
+   "recall <30": 0.3977078761277737,
+   "F1 <30": 0.3106962567863606,
+   "F2 <30": 0.3576440663099728,
+   "ROC-AUC <30": 0.7131204413392809,
+   "macro-F1": 0.4881884450713283,
+   "accuracy": 0.5518408340383724,
+   "urgency": 0.5038377149125323
+  },
+  {
+   "precision NO": 0.6951249354251067,
+   "recall NO": 0.6475355858365838,
+   "F1 NO": 0.670486880581162,
+   "F2 NO": 0.6565249323342253,
+   "ROC-AUC NO": 0.7225200973107737,
+   "precision >30": 0.500625134727312,
+   "recall >30": 0.45366463509923427,
+   "F1 >30": 0.4759894242790679,
+   "F2 >30": 0.4623384483074399,
+   "ROC-AUC >30": 0.6860689987754904,
+   "precision <30": 0.24844020145831766,
+   "recall <30": 0.4030979387730211,
+   "F1 <30": 0.30741326388242957,
+   "F2 <30": 0.3584676457189961,
+   "ROC-AUC <30": 0.7106053369617225,
+   "macro-F1": 0.4846298562475531,
+   "accuracy": 0.5524653028917669,
+   "urgency": 0.5016479835264086
+  }
+ ],
+ "confusion": [
+  [
+   30715,
+   12354,
+   6286
+  ],
+  [
+   11071,
+   14381,
+   6537
+  ],
+  [
+   2933,
+   3515,
+   3797
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  170.6,
+  199.6,
+  173.9,
+  164.8,
+  157.8
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen C and freedom of the products": [
+    0.03,
+    3.0
+   ],
+   "products": 147,
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.371035772929758
+   ],
+   "option of when": "('administrative', 3.0, 0.03)",
+   "option of whether": "('everything', 0.1, 0.1)",
+   "tried": {
+    "(0.01, 0.0)": 0.5342557106628832,
+    "(0.03, 0.0)": 0.5337484777567801,
+    "(0.01, 0.1)": 0.5341753265631002,
+    "(0.03, 0.1)": 0.5336218766289219,
+    "(0.01, 0.3)": 0.534071177595478,
+    "(0.03, 0.3)": 0.5334804183543594,
+    "(0.01, 1.0)": 0.5338478539858791,
+    "(0.03, 1.0)": 0.5333013670848133,
+    "(0.01, 3.0)": 0.5337161094402699,
+    "(0.03, 3.0)": 0.5332978691716692,
+    "(0.01, 10.0)": 0.5337050414106627,
+    "(0.03, 10.0)": 0.5335191350379863
+   },
+   "checks": {
+    "compared model": {
+     "ROC-AUC <30": 0.6977835784598982,
+     "<30 against >30, returning, transferred": 0.6640977754933036,
+     "<30 against >30, returning, home": 0.604858024770419,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6425514490988796
+    },
+    "this model": {
+     "ROC-AUC <30": 0.6990734354741915,
+     "<30 against >30, returning, transferred": 0.677115851394957,
+     "<30 against >30, returning, home": 0.6051227207329516,
+     "returning or not, transferred": 0.6685350510130081,
+     "<30 against >30, all": 0.6459075133950316
+    },
+    "no products, C of this model": {
+     "ROC-AUC <30": 0.6977835634927135,
+     "<30 against >30, returning, transferred": 0.6640977754933036,
+     "<30 against >30, returning, home": 0.604858024770419,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6425514490988796
+    },
+    "products after transfer, freedom 0.1": {
+     "ROC-AUC <30": 0.6983814426546087,
+     "<30 against >30, returning, transferred": 0.6677769210999742,
+     "<30 against >30, returning, home": 0.6049410090893178,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6435999147588894
+    },
+    "products after transfer, freedom 0.3": {
+     "ROC-AUC <30": 0.6989889606834807,
+     "<30 against >30, returning, transferred": 0.6717541905822553,
+     "<30 against >30, returning, home": 0.6050581477259628,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6447541707257671
+    },
+    "products after transfer, freedom 1.0": {
+     "ROC-AUC <30": 0.6993846631138162,
+     "<30 against >30, returning, transferred": 0.6764567806048146,
+     "<30 against >30, returning, home": 0.6052601384957584,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6459079700438384
+    },
+    "products after transfer, freedom 3.0": {
+     "ROC-AUC <30": 0.6990734354741915,
+     "<30 against >30, returning, transferred": 0.677115851394957,
+     "<30 against >30, returning, home": 0.6051227207329516,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6459075133950316
+    },
+    "products after transfer, freedom 10.0": {
+     "ROC-AUC <30": 0.697981549412544,
+     "<30 against >30, returning, transferred": 0.6733373311630829,
+     "<30 against >30, returning, home": 0.6051920966908735,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6445927453726255
+    },
+    "products after home, freedom 0.3": {
+     "ROC-AUC <30": 0.6970450526629375,
+     "<30 against >30, returning, transferred": 0.6647477083868757,
+     "<30 against >30, returning, home": 0.60491726116526,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.642562636994642
+    },
+    "products after home, freedom 1.0": {
+     "ROC-AUC <30": 0.6958753671749762,
+     "<30 against >30, returning, transferred": 0.6649624489562809,
+     "<30 against >30, returning, home": 0.6019541072701734,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6411434486117877
+    },
+    "products after home, freedom 3.0": {
+     "ROC-AUC <30": 0.6945848665717389,
+     "<30 against >30, returning, transferred": 0.6649887204089209,
+     "<30 against >30, returning, home": 0.5984340778974602,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6392840507793474
+    },
+    "products after transfer in the question whether, freedom 0.3": {
+     "ROC-AUC <30": 0.6968231791162511,
+     "<30 against >30, returning, transferred": 0.6640977754933036,
+     "<30 against >30, returning, home": 0.604858024770419,
+     "returning or not, transferred": 0.6695416730708035,
+     "<30 against >30, all": 0.6425514490988796
+    },
+    "products after transfer in the question whether, freedom 1.0": {
+     "ROC-AUC <30": 0.6965115024610842,
+     "<30 against >30, returning, transferred": 0.6640977754933036,
+     "<30 against >30, returning, home": 0.604858024770419,
+     "returning or not, transferred": 0.6684173411756046,
+     "<30 against >30, all": 0.6425514490988796
+    },
+    "products after transfer in the question whether, freedom 3.0": {
+     "ROC-AUC <30": 0.6961537867456359,
+     "<30 against >30, returning, transferred": 0.6640977754933036,
+     "<30 against >30, returning, home": 0.604858024770419,
+     "returning or not, transferred": 0.6658637141972676,
+     "<30 against >30, all": 0.6425514490988796
+    },
+    "no products, corrections with freedom 10.0": {
+     "ROC-AUC <30": 0.6980307615159913,
+     "<30 against >30, returning, transferred": 0.6647419972015192,
+     "<30 against >30, returning, home": 0.6029750011740547,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6420352837311252
+    },
+    "no products, corrections with freedom 30.0": {
+     "ROC-AUC <30": 0.6972674051595358,
+     "<30 against >30, returning, transferred": 0.6618966846569005,
+     "<30 against >30, returning, home": 0.6016499203777468,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6401071602532878
+    },
+    "10 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6981683997469228,
+     "<30 against >30, returning, transferred": 0.6678443130871812,
+     "<30 against >30, returning, home": 0.6049175279958674,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.643348605698977
+    },
+    "30 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6983772817772491,
+     "<30 against >30, returning, transferred": 0.6687295468174419,
+     "<30 against >30, returning, home": 0.6049145928591859,
+     "returning or not, transferred": 0.6685353216103356,
+     "<30 against >30, all": 0.6435915428641013
+    }
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.669724436165314,
+     "<30 against >30": 0.6051227207329516,
+     "real <30": 978,
+     "compared model": 0.6697137285921662
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.679954949101148,
+     "<30 against >30": 0.6075316364682197,
+     "real <30": 285,
+     "compared model": 0.6796690491661251
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.6398255290225368,
+     "<30 against >30": 0.618760632539437,
+     "real <30": 424,
+     "compared model": 0.6243960462526205
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.6265039994622572,
+     "<30 against >30": 0.583797729618163,
+     "real <30": 114,
+     "compared model": 0.6409558378705384
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.7732287827322878,
+     "<30 against >30": 0.7736607695162687,
+     "real <30": 137,
+     "compared model": 0.7697357326973573
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.7285714285714286,
+     "<30 against >30": 0.5828445099484156,
+     "real <30": 115,
+     "compared model": 0.7284634080475291
+    }
+   },
+   "equally many alarms, recall: compared model, this model, real <30": {
+    "transferred, no earlier inpatient visit": [
+     0.5029411764705882,
+     0.5411764705882353,
+     340
+    ],
+    "transferred, earlier inpatient visit": [
+     0.7701492537313432,
+     0.7880597014925373,
+     335
+    ],
+    "not transferred": [
+     0.3193033381712627,
+     0.32365747460087085,
+     1378
+    ],
+    "everybody": [
+     0.42328300048709205,
+     0.43546030199707747,
+     2053
+    ]
+   },
+   "largest weights of products": {
+    "weight_? and admission_source_id_6": 0.5298871861617775,
+    "weight_? and admission_source_id_7": -0.4871889142497283,
+    "admission_source_id_17 and medical_specialty_?": 0.4364860513263585,
+    "admission_source_id_6 and medical_specialty_?": -0.414307740596856,
+    "admission_type_id_3 and medical_specialty_?": 0.3967332093182948,
+    "admission_type_id_1 and admission_source_id_5": -0.3516391395973707,
+    "weight_? and medical_specialty_Surgery-General": -0.3462121552283497,
+    "admission_source_id_17 and payer_code_?": -0.33924434486135024,
+    "payer_code_MD and medical_specialty_?": 0.33494417481741195,
+    "weight_? and medical_specialty_?": -0.3245786089387208
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6990734354741915,
+    "ROC-AUC NO": 0.7074672332533346,
+    "<30 against NO": 0.7533728362099659,
+    "<30 against >30": 0.6459075133950316,
+    ">30 against NO": 0.700995444818679
+   },
+   "training": {
+    "urgency": 0.49919472151844985,
+    "F1 NO": 0.66203152785763,
+    "F1 >30": 0.47506604348709613,
+    "F2 <30": 0.36048659321062354,
+    "recall <30": 0.41455078125,
+    "precision <30": 0.23690268573421694,
+    "ROC-AUC <30": 0.7097599225575372,
+    "ROC-AUC NO": 0.7235592574806737,
+    "<30 against NO": 0.7656245269671045,
+    "<30 against >30": 0.6653962191777351,
+    ">30 against NO": 0.7213038014560081
+   }
+  },
+  "fold 2": {
+   "chosen C and freedom of the products": [
+    0.03,
+    1.0
+   ],
+   "products": 145,
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.371035772929757
+   ],
+   "option of when": "('everything', 0.3, 0.03)",
+   "option of whether": "('everything', 0.1, 0.1)",
+   "tried": {
+    "(0.01, 0.0)": 0.5328113701426322,
+    "(0.03, 0.0)": 0.5321031412151128,
+    "(0.01, 0.1)": 0.5325653893213237,
+    "(0.03, 0.1)": 0.5318399061344841,
+    "(0.01, 0.3)": 0.5322883319300189,
+    "(0.03, 0.3)": 0.5316662057101988,
+    "(0.01, 1.0)": 0.5320307648689508,
+    "(0.03, 1.0)": 0.5316098626621883,
+    "(0.01, 3.0)": 0.5319534524583929,
+    "(0.03, 3.0)": 0.5317770765914728,
+    "(0.01, 10.0)": 0.5321407072271007,
+    "(0.03, 10.0)": 0.532199562865763
+   },
+   "checks": {
+    "compared model": {
+     "ROC-AUC <30": 0.6902137693420429,
+     "<30 against >30, returning, transferred": 0.6250760505284867,
+     "<30 against >30, returning, home": 0.6030206397491149,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6286785665570918
+    },
+    "this model": {
+     "ROC-AUC <30": 0.6912874716705949,
+     "<30 against >30, returning, transferred": 0.6418986852281515,
+     "<30 against >30, returning, home": 0.602440763229145,
+     "returning or not, transferred": 0.622301635295317,
+     "<30 against >30, all": 0.6312313298655312
+    },
+    "no products, C of this model": {
+     "ROC-AUC <30": 0.6902137544475081,
+     "<30 against >30, returning, transferred": 0.6250760505284867,
+     "<30 against >30, returning, home": 0.6030207649113251,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6286786421676394
+    },
+    "products after transfer, freedom 0.1": {
+     "ROC-AUC <30": 0.690396778490862,
+     "<30 against >30, returning, transferred": 0.6303712296983758,
+     "<30 against >30, returning, home": 0.6026295078421635,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6291930207230365
+    },
+    "products after transfer, freedom 0.3": {
+     "ROC-AUC <30": 0.6908023566728707,
+     "<30 against >30, returning, transferred": 0.6354575921629284,
+     "<30 against >30, returning, home": 0.6028302680273634,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6301240890063171
+    },
+    "products after transfer, freedom 1.0": {
+     "ROC-AUC <30": 0.6912874716705949,
+     "<30 against >30, returning, transferred": 0.6418986852281515,
+     "<30 against >30, returning, home": 0.602440763229145,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6312313298655312
+    },
+    "products after transfer, freedom 3.0": {
+     "ROC-AUC <30": 0.6915301930093396,
+     "<30 against >30, returning, transferred": 0.6465055426656354,
+     "<30 against >30, returning, home": 0.6019699029942807,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.632129129507863
+    },
+    "products after transfer, freedom 10.0": {
+     "ROC-AUC <30": 0.6917254305712114,
+     "<30 against >30, returning, transferred": 0.647071410157257,
+     "<30 against >30, returning, home": 0.6022868137105689,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.632845010172643
+    },
+    "products after home, freedom 0.3": {
+     "ROC-AUC <30": 0.6891414075216209,
+     "<30 against >30, returning, transferred": 0.6252951791698891,
+     "<30 against >30, returning, home": 0.6052143578077188,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6294741407390538
+    },
+    "products after home, freedom 1.0": {
+     "ROC-AUC <30": 0.6880289942971806,
+     "<30 against >30, returning, transferred": 0.6253067800979635,
+     "<30 against >30, returning, home": 0.6042806477194445,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6287324768775384
+    },
+    "products after home, freedom 3.0": {
+     "ROC-AUC <30": 0.6868596839498877,
+     "<30 against >30, returning, transferred": 0.6252565094096416,
+     "<30 against >30, returning, home": 0.6024918294109165,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6277267053732183
+    },
+    "products after transfer in the question whether, freedom 0.3": {
+     "ROC-AUC <30": 0.6899944473174346,
+     "<30 against >30, returning, transferred": 0.6250760505284867,
+     "<30 against >30, returning, home": 0.6030207649113251,
+     "returning or not, transferred": 0.6262537534406539,
+     "<30 against >30, all": 0.6286785665570918
+    },
+    "products after transfer in the question whether, freedom 1.0": {
+     "ROC-AUC <30": 0.6897150258449968,
+     "<30 against >30, returning, transferred": 0.6250760505284867,
+     "<30 against >30, returning, home": 0.6030207649113251,
+     "returning or not, transferred": 0.6247491913884023,
+     "<30 against >30, all": 0.6286785665570918
+    },
+    "products after transfer in the question whether, freedom 3.0": {
+     "ROC-AUC <30": 0.6895968823951366,
+     "<30 against >30, returning, transferred": 0.6250760505284867,
+     "<30 against >30, returning, home": 0.6030207649113251,
+     "returning or not, transferred": 0.6233746675193,
+     "<30 against >30, all": 0.6286785665570918
+    },
+    "no products, corrections with freedom 10.0": {
+     "ROC-AUC <30": 0.6807107731574269,
+     "<30 against >30, returning, transferred": 0.6223704563031709,
+     "<30 against >30, returning, home": 0.5913541449718835,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6179801277334347
+    },
+    "no products, corrections with freedom 30.0": {
+     "ROC-AUC <30": 0.6730858735465913,
+     "<30 against >30, returning, transferred": 0.6113882443928847,
+     "<30 against >30, returning, home": 0.5863614244060302,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6095199123401556
+    },
+    "10 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6897959627469812,
+     "<30 against >30, returning, transferred": 0.6267646300592936,
+     "<30 against >30, returning, home": 0.6032558195421266,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6285599336078903
+    },
+    "30 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6904893331299733,
+     "<30 against >30, returning, transferred": 0.6298208301108532,
+     "<30 against >30, returning, home": 0.6030457973533699,
+     "returning or not, transferred": 0.6223017801039842,
+     "<30 against >30, all": 0.6293236757493081
+    }
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.6841312192874692,
+     "<30 against >30": 0.602440763229145,
+     "real <30": 1036,
+     "compared model": 0.6843361490403901
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.6693018284852653,
+     "<30 against >30": 0.6009022556390977,
+     "real <30": 301,
+     "compared model": 0.6710035542373303
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.6151171745063997,
+     "<30 against >30": 0.6018169659604312,
+     "real <30": 382,
+     "compared model": 0.6062806720161852
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.6004753416518123,
+     "<30 against >30": 0.5921835174171622,
+     "real <30": 99,
+     "compared model": 0.6032481679540503
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.6579802133619405,
+     "<30 against >30": 0.699363153333082,
+     "real <30": 119,
+     "compared model": 0.646418141724775
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.7608970814132104,
+     "<30 against >30": 0.6684444444444445,
+     "real <30": 125,
+     "compared model": 0.7604854070660522
+    }
+   },
+   "equally many alarms, recall: compared model, this model, real <30": {
+    "transferred, no earlier inpatient visit": [
+     0.5075987841945289,
+     0.5319148936170213,
+     329
+    ],
+    "transferred, earlier inpatient visit": [
+     0.7527675276752768,
+     0.7343173431734318,
+     271
+    ],
+    "not transferred": [
+     0.32694938440492477,
+     0.32694938440492477,
+     1462
+    ],
+    "everybody": [
+     0.41173617846750726,
+     0.4131910766246363,
+     2062
+    ]
+   },
+   "largest weights of products": {
+    "admission_source_id_1 and payer_code_?": 0.2891869931443179,
+    "admission_type_id_3 and medical_specialty_?": 0.2622094354278839,
+    "admission_type_id_2 and admission_source_id_7": -0.25498822546888156,
+    "admission_type_id_2 and admission_source_id_1": 0.2270837991538231,
+    "admission_source_id_17 and payer_code_?": -0.21039309939469802,
+    "weight_? and admission_source_id_4": 0.2068046262545327,
+    "admission_type_id_1 and admission_source_id_5": -0.20360847530671278,
+    "weight_? and admission_source_id_7": -0.19907441897083644,
+    "weight_? and medical_specialty_Psychiatry": 0.1988411299690183,
+    "payer_code_? and medical_specialty_?": 0.16587058762049284
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6912874716705949,
+    "ROC-AUC NO": 0.7081055803261581,
+    "<30 against NO": 0.7499689338592032,
+    "<30 against >30": 0.6312313298655312,
+    ">30 against NO": 0.7025700198057779
+   },
+   "training": {
+    "urgency": 0.5060245400146474,
+    "F1 NO": 0.662072479118345,
+    "F1 >30": 0.4750337381916329,
+    "F2 <30": 0.38096740273396423,
+    "recall <30": 0.442747158743737,
+    "precision <30": 0.24449993251450938,
+    "ROC-AUC <30": 0.713110205262658,
+    "ROC-AUC NO": 0.7230296588956504,
+    "<30 against NO": 0.7668310924535584,
+    "<30 against >30": 0.6729647629153687,
+    ">30 against NO": 0.7210408798401535
+   }
+  },
+  "fold 3": {
+   "chosen C and freedom of the products": [
+    0.03,
+    3.0
+   ],
+   "products": 146,
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    3.9550767229205763
+   ],
+   "option of when": "('administrative', 3.0, 0.03)",
+   "option of whether": "('everything', 0.1, 0.1)",
+   "tried": {
+    "(0.01, 0.0)": 0.5322197115057339,
+    "(0.03, 0.0)": 0.5317218965212176,
+    "(0.01, 0.1)": 0.532088379357082,
+    "(0.03, 0.1)": 0.5315251680208652,
+    "(0.01, 0.3)": 0.5319076002003013,
+    "(0.03, 0.3)": 0.5312876858827682,
+    "(0.01, 1.0)": 0.5315977591162467,
+    "(0.03, 1.0)": 0.5310220217183568,
+    "(0.01, 3.0)": 0.5313709712179486,
+    "(0.03, 3.0)": 0.5309504322949218,
+    "(0.01, 10.0)": 0.5312792522710262,
+    "(0.03, 10.0)": 0.5311217291242846
+   },
+   "checks": {
+    "compared model": {
+     "ROC-AUC <30": 0.6708155244013527,
+     "<30 against >30, returning, transferred": 0.6081607686823514,
+     "<30 against >30, returning, home": 0.5790872921805426,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6131100940426947
+    },
+    "this model": {
+     "ROC-AUC <30": 0.6715098143934233,
+     "<30 against >30, returning, transferred": 0.6223804739991791,
+     "<30 against >30, returning, home": 0.5795019380465772,
+     "returning or not, transferred": 0.6393721506367295,
+     "<30 against >30, all": 0.6159709824612968
+    },
+    "no products, C of this model": {
+     "ROC-AUC <30": 0.6708155846591197,
+     "<30 against >30, returning, transferred": 0.6081607686823514,
+     "<30 against >30, returning, home": 0.5790872921805426,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6131100940426947
+    },
+    "products after transfer, freedom 0.1": {
+     "ROC-AUC <30": 0.6711557397541761,
+     "<30 against >30, returning, transferred": 0.6114419275390498,
+     "<30 against >30, returning, home": 0.579151103565365,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6138296113149441
+    },
+    "products after transfer, freedom 0.3": {
+     "ROC-AUC <30": 0.6715411183034112,
+     "<30 against >30, returning, transferred": 0.6150390498412082,
+     "<30 against >30, returning, home": 0.5795121888714483,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6149415228271284
+    },
+    "products after transfer, freedom 1.0": {
+     "ROC-AUC <30": 0.6717003494528686,
+     "<30 against >30, returning, transferred": 0.6194814418735282,
+     "<30 against >30, returning, home": 0.5795575487715028,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6158050816127864
+    },
+    "products after transfer, freedom 3.0": {
+     "ROC-AUC <30": 0.6715098143934233,
+     "<30 against >30, returning, transferred": 0.6223804739991791,
+     "<30 against >30, returning, home": 0.5795019380465772,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6159709824612968
+    },
+    "products after transfer, freedom 10.0": {
+     "ROC-AUC <30": 0.6711615847575809,
+     "<30 against >30, returning, transferred": 0.6247623522803378,
+     "<30 against >30, returning, home": 0.5793228048819553,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6157079801452809
+    },
+    "products after home, freedom 0.3": {
+     "ROC-AUC <30": 0.6708742154664695,
+     "<30 against >30, returning, transferred": 0.608110808650377,
+     "<30 against >30, returning, home": 0.5836237947272319,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6149317053011879
+    },
+    "products after home, freedom 1.0": {
+     "ROC-AUC <30": 0.6706372216686207,
+     "<30 against >30, returning, transferred": 0.6084146196556268,
+     "<30 against >30, returning, home": 0.5830020821988019,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6148003958917335
+    },
+    "products after home, freedom 3.0": {
+     "ROC-AUC <30": 0.6703409944857515,
+     "<30 against >30, returning, transferred": 0.6086347138505411,
+     "<30 against >30, returning, home": 0.5819326648941282,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6143284643517963
+    },
+    "products after transfer in the question whether, freedom 0.3": {
+     "ROC-AUC <30": 0.6702864913354453,
+     "<30 against >30, returning, transferred": 0.6081607686823514,
+     "<30 against >30, returning, home": 0.5790872921805426,
+     "returning or not, transferred": 0.6419337500899818,
+     "<30 against >30, all": 0.613110170742116
+    },
+    "products after transfer in the question whether, freedom 1.0": {
+     "ROC-AUC <30": 0.6704509046528697,
+     "<30 against >30, returning, transferred": 0.6081607686823514,
+     "<30 against >30, returning, home": 0.5790872921805426,
+     "returning or not, transferred": 0.6419684624229038,
+     "<30 against >30, all": 0.613110170742116
+    },
+    "products after transfer in the question whether, freedom 3.0": {
+     "ROC-AUC <30": 0.6703615725132026,
+     "<30 against >30, returning, transferred": 0.6081607686823514,
+     "<30 against >30, returning, home": 0.5790872921805426,
+     "returning or not, transferred": 0.6408485628951907,
+     "<30 against >30, all": 0.613110170742116
+    },
+    "no products, corrections with freedom 10.0": {
+     "ROC-AUC <30": 0.6707066988740414,
+     "<30 against >30, returning, transferred": 0.6081540173266792,
+     "<30 against >30, returning, home": 0.5790588461415255,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6116936091280902
+    },
+    "no products, corrections with freedom 30.0": {
+     "ROC-AUC <30": 0.6701310564253129,
+     "<30 against >30, returning, transferred": 0.606753786160261,
+     "<30 against >30, returning, home": 0.5793950731972963,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6102090151272735
+    },
+    "10 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6710905107213331,
+     "<30 against >30, returning, transferred": 0.6094934862920474,
+     "<30 against >30, returning, home": 0.5796310984399526,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.613702290275403
+    },
+    "30 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6710543259322133,
+     "<30 against >30, returning, transferred": 0.6111111111111112,
+     "<30 against >30, returning, home": 0.5796075215427492,
+     "returning or not, transferred": 0.639372292900389,
+     "<30 against >30, all": 0.6136637871658551
+    }
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.6550156054124447,
+     "<30 against >30": 0.5795019380465772,
+     "real <30": 1007,
+     "compared model": 0.6547110502135891
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.6424303923294366,
+     "<30 against >30": 0.5845999170150968,
+     "real <30": 323,
+     "compared model": 0.6417543958262762
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.6040017211703959,
+     "<30 against >30": 0.5819962167575388,
+     "real <30": 380,
+     "compared model": 0.6025274028444606
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.6015037593984963,
+     "<30 against >30": 0.5540799561883899,
+     "real <30": 83,
+     "compared model": 0.6057613914303831
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.7023146631728354,
+     "<30 against >30": 0.6667023898831851,
+     "real <30": 129,
+     "compared model": 0.698015613058194
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.7167044449358689,
+     "<30 against >30": 0.6238632439277081,
+     "real <30": 119,
+     "compared model": 0.7174991707209198
+    }
+   },
+   "equally many alarms, recall: compared model, this model, real <30": {
+    "transferred, no earlier inpatient visit": [
+     0.404320987654321,
+     0.44135802469135804,
+     324
+    ],
+    "transferred, earlier inpatient visit": [
+     0.6753731343283582,
+     0.6828358208955224,
+     268
+    ],
+    "not transferred": [
+     0.23119392684610077,
+     0.22567287784679088,
+     1449
+    ],
+    "everybody": [
+     0.3170014698677119,
+     0.31994120529152376,
+     2041
+    ]
+   },
+   "largest weights of products": {
+    "admission_type_id_3 and medical_specialty_?": 0.5435118733192352,
+    "weight_? and medical_specialty_Psychiatry": 0.44371515637187253,
+    "weight_? and admission_source_id_6": 0.43870992078649496,
+    "weight_? and medical_specialty_Surgery-General": -0.4170201178939169,
+    "weight_? and admission_source_id_7": -0.3557677580303142,
+    "admission_type_id_2 and admission_source_id_7": -0.34147616552910554,
+    "weight_? and payer_code_UN": 0.33027355827746746,
+    "admission_type_id_2 and admission_source_id_1": 0.301943543493171,
+    "payer_code_SP and medical_specialty_Emergency/Trauma": 0.28953245638746733,
+    "weight_? and admission_source_id_4": 0.2806862492304038
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6715098143934233,
+    "ROC-AUC NO": 0.7011614464208933,
+    "<30 against NO": 0.7291542221803643,
+    "<30 against >30": 0.6159709824612968,
+    ">30 against NO": 0.6983854424229956
+   },
+   "training": {
+    "urgency": 0.5038361042111441,
+    "F1 NO": 0.6725626613209649,
+    "F1 >30": 0.49129071935880647,
+    "F2 <30": 0.347654931953661,
+    "recall <30": 0.37676743052169676,
+    "precision <30": 0.26557264369791217,
+    "ROC-AUC <30": 0.7159722451027576,
+    "ROC-AUC NO": 0.7248302463256793,
+    "<30 against NO": 0.771171485124315,
+    "<30 against >30": 0.6715279883687807,
+    ">30 against NO": 0.7215691860948183
+   }
+  },
+  "fold 4": {
+   "chosen C and freedom of the products": [
+    0.03,
+    3.0
+   ],
+   "products": 145,
+   "factors": [
+    1.0,
+    1.5295904196633787,
+    4.263114515168817
+   ],
+   "option of when": "('administrative', 3.0, 0.03)",
+   "option of whether": "('everything', 0.1, 0.1)",
+   "tried": {
+    "(0.01, 0.0)": 0.5327412782106389,
+    "(0.03, 0.0)": 0.5323476297353664,
+    "(0.01, 0.1)": 0.5326183530705996,
+    "(0.03, 0.1)": 0.5320711977692596,
+    "(0.01, 0.3)": 0.5324627602918086,
+    "(0.03, 0.3)": 0.5318048188144582,
+    "(0.01, 1.0)": 0.5321348348051668,
+    "(0.03, 1.0)": 0.5314958667517636,
+    "(0.01, 3.0)": 0.5318524940784878,
+    "(0.03, 3.0)": 0.5314532237399082,
+    "(0.01, 10.0)": 0.5317944548569864,
+    "(0.03, 10.0)": 0.5317594074905091
+   },
+   "checks": {
+    "compared model": {
+     "ROC-AUC <30": 0.6811458674166994,
+     "<30 against >30, returning, transferred": 0.6441464423607282,
+     "<30 against >30, returning, home": 0.5965734368512147,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6236832407278544
+    },
+    "this model": {
+     "ROC-AUC <30": 0.6824046947827802,
+     "<30 against >30, returning, transferred": 0.6565416436845009,
+     "<30 against >30, returning, home": 0.596131235020124,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6258571001846291
+    },
+    "no products, C of this model": {
+     "ROC-AUC <30": 0.6811458523688556,
+     "<30 against >30, returning, transferred": 0.6441464423607282,
+     "<30 against >30, returning, home": 0.5965734368512146,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6236832407278544
+    },
+    "products after transfer, freedom 0.1": {
+     "ROC-AUC <30": 0.6814945710991355,
+     "<30 against >30, returning, transferred": 0.647942636514065,
+     "<30 against >30, returning, home": 0.5963039018594574,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6243101286065574
+    },
+    "products after transfer, freedom 0.3": {
+     "ROC-AUC <30": 0.6818229752403984,
+     "<30 against >30, returning, transferred": 0.6519553226696084,
+     "<30 against >30, returning, home": 0.5964254367032145,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6250575865681713
+    },
+    "products after transfer, freedom 1.0": {
+     "ROC-AUC <30": 0.682368429479424,
+     "<30 against >30, returning, transferred": 0.6552771649200222,
+     "<30 against >30, returning, home": 0.5964177283621728,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6258351296361877
+    },
+    "products after transfer, freedom 3.0": {
+     "ROC-AUC <30": 0.6824046947827802,
+     "<30 against >30, returning, transferred": 0.6565416436845009,
+     "<30 against >30, returning, home": 0.596131235020124,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6258571001846291
+    },
+    "products after transfer, freedom 10.0": {
+     "ROC-AUC <30": 0.6821706406216181,
+     "<30 against >30, returning, transferred": 0.6556825703254276,
+     "<30 against >30, returning, home": 0.5963455269010824,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6255867935416081
+    },
+    "products after home, freedom 0.3": {
+     "ROC-AUC <30": 0.680250415380678,
+     "<30 against >30, returning, transferred": 0.6443077771649199,
+     "<30 against >30, returning, home": 0.5956183733961512,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.623219409532707
+    },
+    "products after home, freedom 1.0": {
+     "ROC-AUC <30": 0.6793006255809972,
+     "<30 against >30, returning, transferred": 0.6442029784886927,
+     "<30 against >30, returning, home": 0.5935615310615311,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6221557900203492
+    },
+    "products after home, freedom 3.0": {
+     "ROC-AUC <30": 0.6784990570419214,
+     "<30 against >30, returning, transferred": 0.6443601765030337,
+     "<30 against >30, returning, home": 0.5918677515899738,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6211604552787573
+    },
+    "products after transfer in the question whether, freedom 0.3": {
+     "ROC-AUC <30": 0.6809223316982949,
+     "<30 against >30, returning, transferred": 0.6441464423607282,
+     "<30 against >30, returning, home": 0.5965734368512146,
+     "returning or not, transferred": 0.6474963187943445,
+     "<30 against >30, all": 0.6236832407278544
+    },
+    "products after transfer in the question whether, freedom 1.0": {
+     "ROC-AUC <30": 0.6807368218809612,
+     "<30 against >30, returning, transferred": 0.6441464423607282,
+     "<30 against >30, returning, home": 0.5965734368512146,
+     "returning or not, transferred": 0.6469608436397666,
+     "<30 against >30, all": 0.6236832407278544
+    },
+    "products after transfer in the question whether, freedom 3.0": {
+     "ROC-AUC <30": 0.6807401324065788,
+     "<30 against >30, returning, transferred": 0.6441464423607282,
+     "<30 against >30, returning, home": 0.5965734368512146,
+     "returning or not, transferred": 0.6464006634057946,
+     "<30 against >30, all": 0.6236832407278544
+    },
+    "no products, corrections with freedom 10.0": {
+     "ROC-AUC <30": 0.6806675115128042,
+     "<30 against >30, returning, transferred": 0.6434569773855489,
+     "<30 against >30, returning, home": 0.5965963049296382,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6225210216810271
+    },
+    "no products, corrections with freedom 30.0": {
+     "ROC-AUC <30": 0.679396299771345,
+     "<30 against >30, returning, transferred": 0.6416988416988416,
+     "<30 against >30, returning, home": 0.5961723461723463,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6206536781683636
+    },
+    "10 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6813016577426934,
+     "<30 against >30, returning, transferred": 0.6468394925537783,
+     "<30 against >30, returning, home": 0.5965248743026521,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6242556232738383
+    },
+    "30 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6815387515682861,
+     "<30 against >30, returning, transferred": 0.6505184776613347,
+     "<30 against >30, returning, home": 0.5962941379608047,
+     "returning or not, transferred": 0.6428630746274965,
+     "<30 against >30, all": 0.6245669620212659
+    }
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.6797339324815322,
+     "<30 against >30": 0.596131235020124,
+     "real <30": 1008,
+     "compared model": 0.679752630797982
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.6172408008954753,
+     "<30 against >30": 0.5893282687978092,
+     "real <30": 302,
+     "compared model": 0.6169182233720318
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.6084716312056737,
+     "<30 against >30": 0.6105780635941407,
+     "real <30": 375,
+     "compared model": 0.5958605200945626
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.6852374839537869,
+     "<30 against >30": 0.6367816091954023,
+     "real <30": 95,
+     "compared model": 0.6910141206675225
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.6945861515533646,
+     "<30 against >30": 0.6930827668932427,
+     "real <30": 122,
+     "compared model": 0.6935830562879743
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.711840888066605,
+     "<30 against >30": 0.5527687755389602,
+     "real <30": 141,
+     "compared model": 0.7117038407510193
+    }
+   },
+   "equally many alarms, recall: compared model, this model, real <30": {
+    "transferred, no earlier inpatient visit": [
+     0.4166666666666667,
+     0.44642857142857145,
+     336
+    ],
+    "transferred, earlier inpatient visit": [
+     0.765625,
+     0.77734375,
+     256
+    ],
+    "not transferred": [
+     0.2618883528600965,
+     0.2605099931082012,
+     1451
+    ],
+    "everybody": [
+     0.3504650024473813,
+     0.3558492413117964,
+     2043
+    ]
+   },
+   "largest weights of products": {
+    "admission_type_id_3 and medical_specialty_?": 0.5082828732827624,
+    "weight_? and admission_source_id_6": 0.4403186686887973,
+    "weight_? and admission_source_id_7": -0.3805668690733392,
+    "admission_source_id_17 and medical_specialty_Family/GeneralPractice": -0.33747252766938335,
+    "admission_source_id_1 and payer_code_?": 0.331160042946571,
+    "admission_type_id_2 and admission_source_id_1": 0.3205571081698966,
+    "payer_code_MD and medical_specialty_?": 0.3188009827618426,
+    "weight_? and medical_specialty_?": -0.31733136771226195,
+    "weight_? and medical_specialty_Surgery-General": -0.31234748829104236,
+    "admission_source_id_7 and medical_specialty_Surgery-General": -0.3118258585318385
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6824046947827802,
+    "ROC-AUC NO": 0.7034825614342384,
+    "<30 against NO": 0.740131895750979,
+    "<30 against >30": 0.6258571001846291,
+    ">30 against NO": 0.6996818192333936
+   },
+   "training": {
+    "urgency": 0.5038377149125323,
+    "F1 NO": 0.6608074408573161,
+    "F1 >30": 0.4930616375703081,
+    "F2 <30": 0.3576440663099728,
+    "recall <30": 0.3977078761277737,
+    "precision <30": 0.2549234135667396,
+    "ROC-AUC <30": 0.7131204413392809,
+    "ROC-AUC NO": 0.7245446319097828,
+    "<30 against NO": 0.7686059639413161,
+    "<30 against >30": 0.66838504266585,
+    ">30 against NO": 0.7215095625963535
+   }
+  },
+  "fold 5": {
+   "chosen C and freedom of the products": [
+    0.03,
+    1.0
+   ],
+   "products": 146,
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.157857842756006
+   ],
+   "option of when": "('administrative', 3.0, 0.03)",
+   "option of whether": "('everything', 0.3, 0.03)",
+   "tried": {
+    "(0.01, 0.0)": 0.5333935783053364,
+    "(0.03, 0.0)": 0.5331097201841747,
+    "(0.01, 0.1)": 0.5332657970424582,
+    "(0.03, 0.1)": 0.5328277371860481,
+    "(0.01, 0.3)": 0.5330505828331061,
+    "(0.03, 0.3)": 0.5325289843370038,
+    "(0.01, 1.0)": 0.5326964426280234,
+    "(0.03, 1.0)": 0.5322571079955857,
+    "(0.01, 3.0)": 0.532446116506325,
+    "(0.03, 3.0)": 0.5323157847719423,
+    "(0.01, 10.0)": 0.5325306011391571,
+    "(0.03, 10.0)": 0.532771527649031
+   },
+   "checks": {
+    "compared model": {
+     "ROC-AUC <30": 0.6868072389871274,
+     "<30 against >30, returning, transferred": 0.6399962707439865,
+     "<30 against >30, returning, home": 0.5912135401751168,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6296074075399245
+    },
+    "this model": {
+     "ROC-AUC <30": 0.6873020071131707,
+     "<30 against >30, returning, transferred": 0.6485495857862071,
+     "<30 against >30, returning, home": 0.5906610955059033,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6307355353691316
+    },
+    "no products, C of this model": {
+     "ROC-AUC <30": 0.6868072389871274,
+     "<30 against >30, returning, transferred": 0.6399962707439865,
+     "<30 against >30, returning, home": 0.5912135401751168,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6296074075399245
+    },
+    "products after transfer, freedom 0.1": {
+     "ROC-AUC <30": 0.6870539019014168,
+     "<30 against >30, returning, transferred": 0.6432154178098612,
+     "<30 against >30, returning, home": 0.5910523258529888,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6301202485183957
+    },
+    "products after transfer, freedom 0.3": {
+     "ROC-AUC <30": 0.6871286309387951,
+     "<30 against >30, returning, transferred": 0.6462334514264404,
+     "<30 against >30, returning, home": 0.5908725782308366,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6303609198660742
+    },
+    "products after transfer, freedom 1.0": {
+     "ROC-AUC <30": 0.6873020071131707,
+     "<30 against >30, returning, transferred": 0.6485495857862071,
+     "<30 against >30, returning, home": 0.5906610955059033,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6307355353691316
+    },
+    "products after transfer, freedom 3.0": {
+     "ROC-AUC <30": 0.6871014075741531,
+     "<30 against >30, returning, transferred": 0.6496350656615435,
+     "<30 against >30, returning, home": 0.5903993443781647,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6306795724001035
+    },
+    "products after transfer, freedom 10.0": {
+     "ROC-AUC <30": 0.6870073277124598,
+     "<30 against >30, returning, transferred": 0.6496523800644628,
+     "<30 against >30, returning, home": 0.5904963268522637,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6308083942618691
+    },
+    "products after home, freedom 0.3": {
+     "ROC-AUC <30": 0.6855627165624667,
+     "<30 against >30, returning, transferred": 0.6399190218694227,
+     "<30 against >30, returning, home": 0.5897613418718533,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6290516769089604
+    },
+    "products after home, freedom 1.0": {
+     "ROC-AUC <30": 0.6842630563076536,
+     "<30 against >30, returning, transferred": 0.6401174715644229,
+     "<30 against >30, returning, home": 0.5864933879278653,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6273490876736362
+    },
+    "products after home, freedom 3.0": {
+     "ROC-AUC <30": 0.6829339791941379,
+     "<30 against >30, returning, transferred": 0.6399736288324764,
+     "<30 against >30, returning, home": 0.5825333548624271,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.625272571004546
+    },
+    "products after transfer in the question whether, freedom 0.3": {
+     "ROC-AUC <30": 0.6868146007137689,
+     "<30 against >30, returning, transferred": 0.6399962707439865,
+     "<30 against >30, returning, home": 0.5912135401751168,
+     "returning or not, transferred": 0.6569325632529013,
+     "<30 against >30, all": 0.6296074075399245
+    },
+    "products after transfer in the question whether, freedom 1.0": {
+     "ROC-AUC <30": 0.6869274003946366,
+     "<30 against >30, returning, transferred": 0.6399962707439865,
+     "<30 against >30, returning, home": 0.5912135401751168,
+     "returning or not, transferred": 0.6592456343400787,
+     "<30 against >30, all": 0.6296074075399245
+    },
+    "products after transfer in the question whether, freedom 3.0": {
+     "ROC-AUC <30": 0.6870190163314948,
+     "<30 against >30, returning, transferred": 0.6399962707439865,
+     "<30 against >30, returning, home": 0.5912135401751168,
+     "returning or not, transferred": 0.6596576518961014,
+     "<30 against >30, all": 0.6296074075399245
+    },
+    "no products, corrections with freedom 10.0": {
+     "ROC-AUC <30": 0.6861353687515916,
+     "<30 against >30, returning, transferred": 0.6376281931754615,
+     "<30 against >30, returning, home": 0.5903696403219615,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6285460988841197
+    },
+    "no products, corrections with freedom 30.0": {
+     "ROC-AUC <30": 0.6853051462736022,
+     "<30 against >30, returning, transferred": 0.6353147225699902,
+     "<30 against >30, returning, home": 0.589682638816956,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6272750819987465
+    },
+    "10 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6868773707013375,
+     "<30 against >30, returning, transferred": 0.6437561599318079,
+     "<30 against >30, returning, home": 0.5913432732752859,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6301619913887363
+    },
+    "30 k-means groups of records after transfer": {
+     "ROC-AUC <30": 0.6870342205505994,
+     "<30 against >30, returning, transferred": 0.6427186276337871,
+     "<30 against >30, returning, home": 0.5910970088777046,
+     "returning or not, transferred": 0.649577370728077,
+     "<30 against >30, all": 0.6299070234902269
+    }
+   },
+   "within each destination": {
+    "home": {
+     "ROC-AUC <30": 0.6753792457027523,
+     "<30 against >30": 0.5906610955059033,
+     "real <30": 1011,
+     "compared model": 0.6755191517580537
+    },
+    "home with care": {
+     "ROC-AUC <30": 0.6431159389661439,
+     "<30 against >30": 0.5867645247021138,
+     "real <30": 295,
+     "compared model": 0.642312861913014
+    },
+    "nursing facility": {
+     "ROC-AUC <30": 0.6129721096476416,
+     "<30 against >30": 0.6051561716455334,
+     "real <30": 376,
+     "compared model": 0.6104684978798454
+    },
+    "rehabilitation": {
+     "ROC-AUC <30": 0.6481832210998878,
+     "<30 against >30": 0.630253849354973,
+     "real <30": 108,
+     "compared model": 0.6466400112233446
+    },
+    "other hospital": {
+     "ROC-AUC <30": 0.6752994301168743,
+     "<30 against >30": 0.6669213139801374,
+     "real <30": 136,
+     "compared model": 0.6713512991403459
+    },
+    "died, hospice, unknown or other": {
+     "ROC-AUC <30": 0.7419217036470288,
+     "<30 against >30": 0.6251031991744067,
+     "real <30": 120,
+     "compared model": 0.7417240499872482
+    }
+   },
+   "equally many alarms, recall: compared model, this model, real <30": {
+    "transferred, no earlier inpatient visit": [
+     0.4885057471264368,
+     0.4942528735632184,
+     348
+    ],
+    "transferred, earlier inpatient visit": [
+     0.7941176470588235,
+     0.7683823529411765,
+     272
+    ],
+    "not transferred": [
+     0.2812061711079944,
+     0.2812061711079944,
+     1426
+    ],
+    "everybody": [
+     0.38465298142717497,
+     0.38220918866080156,
+     2046
+    ]
+   },
+   "largest weights of products": {
+    "admission_type_id_3 and medical_specialty_?": 0.26169635422473153,
+    "admission_source_id_1 and payer_code_?": 0.2560838712785477,
+    "admission_source_id_17 and payer_code_?": -0.25353883622117174,
+    "admission_type_id_2 and admission_source_id_7": -0.24831668996000095,
+    "weight_? and admission_source_id_7": -0.21932147383234854,
+    "admission_type_id_2 and medical_specialty_?": -0.20999033797326483,
+    "weight_? and admission_source_id_6": 0.2091964632513578,
+    "weight_? and medical_specialty_Surgery-General": -0.17104775456735247,
+    "payer_code_MD and medical_specialty_?": 0.16039189696814182,
+    "admission_source_id_7 and payer_code_HM": -0.1601622012810389
+   },
+   "ranking": {
+    "ROC-AUC <30": 0.6873020071131707,
+    "ROC-AUC NO": 0.704918743669679,
+    "<30 against NO": 0.7446039778500742,
+    "<30 against >30": 0.6307355353691316,
+    ">30 against NO": 0.699729819133149
+   },
+   "training": {
+    "urgency": 0.5016479835264086,
+    "F1 NO": 0.670486880581162,
+    "F1 >30": 0.4759894242790679,
+    "F2 <30": 0.3584676457189961,
+    "recall <30": 0.4030979387730211,
+    "precision <30": 0.24844020145831766,
+    "ROC-AUC <30": 0.7106053369617225,
+    "ROC-AUC NO": 0.7225200973107737,
+    "<30 against NO": 0.7659822645693737,
+    "<30 against >30": 0.6660305379158352,
+    ">30 against NO": 0.7197580997721081
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.000275812556514321,
+    0.007461353531328041,
+    -0.0004683228082213997,
+    1.902789485386247e-05,
+    -0.002088475619707708
+   ],
+   "recall NO": [
+    -0.0010129659643436373,
+    -0.02341374417190345,
+    0.001215312943082858,
+    -0.0029381965552177647,
+    0.006988757216651487
+   ],
+   "F1 NO": [
+    -0.00043622275540100564,
+    -0.009368006188642974,
+    0.000436990839661755,
+    -0.001658915536340122,
+    0.0028030542636152678
+   ],
+   "F2 NO": [
+    -0.0007965593814318606,
+    -0.018094067100914435,
+    0.0009178912178278154,
+    -0.002467126541495168,
+    0.005391541534132571
+   ],
+   "ROC-AUC NO": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "precision >30": [
+    0.0014949539305830206,
+    -0.00361972394398391,
+    0.002045826298169018,
+    0.00044651919231553094,
+    0.0038717309122219268
+   ],
+   "recall >30": [
+    0.003750000000000031,
+    -0.013096351730589317,
+    0.015654351909830888,
+    0.004066312167657182,
+    0.028312216486782393
+   ],
+   "F1 >30": [
+    0.0027453675633418717,
+    -0.008769499847374629,
+    0.00910111845682432,
+    0.0022121706717572742,
+    0.0177121065387702
+   ],
+   "F2 >30": [
+    0.003374079861743595,
+    -0.0114545938745233,
+    0.013090553147627915,
+    0.0033137180875671968,
+    0.02440280960837443
+   ],
+   "ROC-AUC >30": [
+    0.00019270178197061671,
+    0.0009274804841941098,
+    0.0008574617062888645,
+    0.00020687467194202558,
+    0.0006842028102853615
+   ],
+   "precision <30": [
+    0.003928481328248079,
+    -0.0073660217395840055,
+    0.002869766722059408,
+    0.0024428066413577088,
+    0.013534893754615362
+   ],
+   "recall <30": [
+    0.005358012664393563,
+    0.04995150339476234,
+    -0.018618324350808457,
+    0.002936857562408246,
+    -0.027370478983382185
+   ],
+   "F1 <30": [
+    0.004607036738227821,
+    0.008478872347647437,
+    -0.0041308629854164836,
+    0.002701297244275036,
+    0.003494181177625677
+   ],
+   "F2 <30": [
+    0.005069719526026417,
+    0.028091405694373295,
+    -0.01146244804717772,
+    0.0028527364561934943,
+    -0.010524305704264048
+   ],
+   "ROC-AUC <30": [
+    0.001289871981478008,
+    0.0010737172230868008,
+    0.0006942899920706624,
+    0.001258842413924599,
+    0.0004947681260433212
+   ],
+   "macro-F1": [
+    0.002305393848722914,
+    -0.0032195445627900554,
+    0.0018024154370232526,
+    0.0010848507932307294,
+    0.008003113993337085
+   ],
+   "accuracy": [
+    0.0013642564802182067,
+    -0.01155817250027269,
+    0.004043053051412282,
+    0.00016387174304910435,
+    0.010594145915246878
+   ],
+   "urgency": [
+    0.0024596214446557796,
+    0.0033179665527852675,
+    -0.0006414462502305485,
+    0.0011353305305369377,
+    0.003330285032707214
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6869777495510314,
+   "recall NO": 0.6223258574852506,
+   "F1 NO": 0.6529611394651345,
+   "F2 NO": 0.634208688516801,
+   "ROC-AUC NO": 0.7050271130208607,
+   "precision >30": 0.4755513229097854,
+   "recall >30": 0.449575704265189,
+   "F1 >30": 0.46188243083082153,
+   "F2 >30": 0.4543467356346385,
+   "ROC-AUC >30": 0.6662788696955217,
+   "precision <30": 0.22818620077245874,
+   "recall <30": 0.37050067552160804,
+   "F1 <30": 0.28186664982184706,
+   "F2 <30": 0.32884555211055294,
+   "ROC-AUC <30": 0.6863154846868321,
+   "macro-F1": 0.46557007337260103,
+   "accuracy": 0.5338329099408539,
+   "urgency": 0.4812297074688363
+  },
+  "training urgency": 0.5029082128366364,
+  "urgency differences": {
+   "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.00192035146209093
+  }
+ },
+ "number_of_models": 47,
+ "margin": 0.01367535154923607
+}

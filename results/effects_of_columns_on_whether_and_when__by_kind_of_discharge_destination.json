@@ -1,0 +1,2554 @@
+{
+ "name": "effects_of_columns_on_whether_and_when__by_kind_of_discharge_destination",
+ "kind": "exploration",
+ "script": "explorations/effects_of_columns_on_whether_and_when__by_kind_of_discharge_destination.py",
+ "question": "The effect of a long stay and of many diagnoses on <30 changes sign between destinations. (1) Does the change sit in whether\npatients return or in when? (2) Is it real within a destination once the other columns are held fixed, or only a different mix\nof patients? (3) Do early returns after rehabilitation look like planned care: do they follow diagnoses that need rehabilitation\n(stroke, fracture, joint replacement) rather than signs of illness, do they depend on how the visit was recorded (a stand-in for the\nhospital), and are there enough rehabilitation stays in the file, by patients with an earlier inpatient visit, to be those returns?",
+ "machine": "pc",
+ "seconds": 7.6,
+ "peak_memory_gb": 0.27,
+ "findings": {
+  "kinds: share returning, share <30 among returning, share <30, rows": {
+   "home": [
+    0.4495543211471386,
+    0.20689655172413793,
+    0.09301123885802867,
+    54187
+   ],
+   "home with care": [
+    0.5451356207752204,
+    0.23638361324752785,
+    0.1288611277487807,
+    11687
+   ],
+   "nursing facility": [
+    0.49645178157914394,
+    0.2914535058681914,
+    0.1446926122357511,
+    13387
+   ],
+   "rehabilitation": [
+    0.5332216638749302,
+    0.5225130890052356,
+    0.2786152987158012,
+    1791
+   ],
+   "other hospital": [
+    0.4927007299270073,
+    0.3663817663817664,
+    0.18051656372824257,
+    3562
+   ],
+   "other or unknown": [
+    0.3078136200716846,
+    0.2887750349324639,
+    0.08888888888888889,
+    6975
+   ]
+  },
+  "slopes, whether": {
+   "earlier inpatient visits (log)": {
+    "home": {
+     "alone": 0.6078172050101823,
+     "error": 0.01026661011753888,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.5103914891815732,
+     "error fixed": 0.010837217225082999
+    },
+    "home with care": {
+     "alone": 0.4664877395216434,
+     "error": 0.019233914253000698,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.3812345923680775,
+     "error fixed": 0.020500682102296646
+    },
+    "nursing facility": {
+     "alone": 0.32989451572240464,
+     "error": 0.0175352478798915,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.27501976730226846,
+     "error fixed": 0.018450012534322373
+    },
+    "rehabilitation": {
+     "alone": 0.27856414848249156,
+     "error": 0.05343230778798279,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.2723261539095578,
+     "error fixed": 0.06044192842910163
+    },
+    "other hospital": {
+     "alone": 0.4378168032915757,
+     "error": 0.03628837028080715,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.39167228263082443,
+     "error fixed": 0.038947912385954464
+    },
+    "disagreement between destinations, alone": 223.6308254230241,
+    "disagreement between destinations, others fixed": 138.88448662465555
+   },
+   "earlier emergency visits (log)": {
+    "home": {
+     "alone": 0.33829754538034074,
+     "error": 0.00999469480033086,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.20647850640496673,
+     "error fixed": 0.010918657763270898
+    },
+    "home with care": {
+     "alone": 0.27755664753917314,
+     "error": 0.020312296768351033,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.12955737630084868,
+     "error fixed": 0.021782166105527925
+    },
+    "nursing facility": {
+     "alone": 0.151092946465766,
+     "error": 0.018598363966840926,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.04920354428893278,
+     "error fixed": 0.019813730430324687
+    },
+    "rehabilitation": {
+     "alone": 0.07466826050950766,
+     "error": 0.05840876553755546,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.018504546325370824,
+     "error fixed": 0.06396920846148618
+    },
+    "other hospital": {
+     "alone": 0.19386588904789873,
+     "error": 0.037318587890491306,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.13596664546674933,
+     "error fixed": 0.04080654314353415
+    },
+    "disagreement between destinations, alone": 99.34078689233894,
+    "disagreement between destinations, others fixed": 56.580269834079054
+   },
+   "earlier outpatient visits (log)": {
+    "home": {
+     "alone": 0.2234790387514972,
+     "error": 0.009496414733470503,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.11109213890660286,
+     "error fixed": 0.01030992920327083
+    },
+    "home with care": {
+     "alone": 0.22355401171016917,
+     "error": 0.016528397049410583,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.12588197782177846,
+     "error fixed": 0.017763281742529752
+    },
+    "nursing facility": {
+     "alone": 0.16849997299982344,
+     "error": 0.016080515747075873,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.11445186852317762,
+     "error fixed": 0.016964509436572673
+    },
+    "rehabilitation": {
+     "alone": 0.11755742014769395,
+     "error": 0.05632980463466537,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.05310454919450865,
+     "error fixed": 0.05972721040744933
+    },
+    "other hospital": {
+     "alone": 0.15919428485135056,
+     "error": 0.03531040724541887,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.09991791059403811,
+     "error fixed": 0.03817961498670121
+    },
+    "disagreement between destinations, alone": 14.06126978397425,
+    "disagreement between destinations, others fixed": 1.6902612900437668
+   },
+   "days in hospital": {
+    "home": {
+     "alone": 0.15359015905539836,
+     "error": 0.009870779525640371,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.05554107641259515,
+     "error fixed": 0.01262224328460189
+    },
+    "home with care": {
+     "alone": 0.013298461112108643,
+     "error": 0.018005691341780417,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.06025655437099335,
+     "error fixed": 0.02294965474236915
+    },
+    "nursing facility": {
+     "alone": 0.007428352299563176,
+     "error": 0.01665801030193313,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.027401994538860424,
+     "error fixed": 0.020459143661794826
+    },
+    "rehabilitation": {
+     "alone": 0.03888232360089249,
+     "error": 0.0463666450231149,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.019184977974440305,
+     "error fixed": 0.06042256959809066
+    },
+    "other hospital": {
+     "alone": 0.09133677932177739,
+     "error": 0.029525136572040412,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.04358684375221954,
+     "error fixed": 0.03976116396202198
+    },
+    "disagreement between destinations, alone": 84.93795240944291,
+    "disagreement between destinations, others fixed": 13.98380506781045
+   },
+   "number of diagnoses": {
+    "home": {
+     "alone": 0.2691023427612042,
+     "error": 0.008514324470462275,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.1309862327095216,
+     "error fixed": 0.009850858525818382
+    },
+    "home with care": {
+     "alone": 0.26476627515392753,
+     "error": 0.022212858274498412,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.16217274603749418,
+     "error fixed": 0.024791458859395692
+    },
+    "nursing facility": {
+     "alone": 0.11212284535359487,
+     "error": 0.022119913887266113,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.02010961687259732,
+     "error fixed": 0.024505752628729914
+    },
+    "rehabilitation": {
+     "alone": -0.026492014934593647,
+     "error": 0.05492789602581889,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.11507832602413427,
+     "error fixed": 0.061318737767388325
+    },
+    "other hospital": {
+     "alone": 0.10139503331491226,
+     "error": 0.03726223565198909,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.042799919787665744,
+     "error fixed": 0.0426251152509906
+    },
+    "disagreement between destinations, alone": 83.72187261719479,
+    "disagreement between destinations, others fixed": 38.17457469482486
+   },
+   "medications": {
+    "home": {
+     "alone": 0.14250801277409905,
+     "error": 0.009456074270482959,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.019612769235847996,
+     "error fixed": 0.012849538400395145
+    },
+    "home with care": {
+     "alone": -0.07405881101804399,
+     "error": 0.016565273369040744,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.06148975633877182,
+     "error fixed": 0.023851698123227592
+    },
+    "nursing facility": {
+     "alone": 0.10742779328098448,
+     "error": 0.018195839646158066,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.03820360828067681,
+     "error fixed": 0.023834976312704266
+    },
+    "rehabilitation": {
+     "alone": 0.0676296946317429,
+     "error": 0.037604291596644364,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.058483991307779766,
+     "error fixed": 0.05144696361642038
+    },
+    "other hospital": {
+     "alone": 0.06502264785246044,
+     "error": 0.03332316390597638,
+     "folds of 5 above 0": 5,
+     "others fixed": -0.001159102251496184,
+     "error fixed": 0.04617789322933678
+    },
+    "disagreement between destinations, alone": 130.7511900855739,
+    "disagreement between destinations, others fixed": 11.887793252754602
+   },
+   "procedures": {
+    "home": {
+     "alone": -0.083503177662374,
+     "error": 0.00840641124226726,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.04104991544836829,
+     "error fixed": 0.010878543809730834
+    },
+    "home with care": {
+     "alone": -0.14567092232560888,
+     "error": 0.01892722295612126,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.025942940702100285,
+     "error fixed": 0.02559684469429908
+    },
+    "nursing facility": {
+     "alone": 0.022692872011266463,
+     "error": 0.020710894899860593,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.01723624558406352,
+     "error fixed": 0.025405543757098553
+    },
+    "rehabilitation": {
+     "alone": -0.039451182219393505,
+     "error": 0.05094559204148986,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.029934138654323175,
+     "error fixed": 0.06614868068278965
+    },
+    "other hospital": {
+     "alone": -0.043144456215212665,
+     "error": 0.036028404448015104,
+     "folds of 5 above 0": 1,
+     "others fixed": 0.033985944502806946,
+     "error fixed": 0.04378003228371876
+    },
+    "disagreement between destinations, alone": 38.35279464179338,
+    "disagreement between destinations, others fixed": 6.619242333614456
+   },
+   "lab tests": {
+    "home": {
+     "alone": 0.1330348523051458,
+     "error": 0.008781388803646255,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.046035181500095536,
+     "error fixed": 0.01045485760113672
+    },
+    "home with care": {
+     "alone": 0.03925186034203435,
+     "error": 0.018002888616559912,
+     "folds of 5 above 0": 5,
+     "others fixed": -0.01982776889252974,
+     "error fixed": 0.02193328709170749
+    },
+    "nursing facility": {
+     "alone": 0.004947542210033123,
+     "error": 0.017021769801311704,
+     "folds of 5 above 0": 4,
+     "others fixed": -0.0012487785192297274,
+     "error fixed": 0.01951789807381326
+    },
+    "rehabilitation": {
+     "alone": 0.04271317048463507,
+     "error": 0.047286881324129094,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.02373478598464561,
+     "error fixed": 0.057244621918439785
+    },
+    "other hospital": {
+     "alone": 0.003035296445280802,
+     "error": 0.03376438734224595,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.004613660204050669,
+     "error fixed": 0.03862623503615769
+    },
+    "disagreement between destinations, alone": 64.55833980977322,
+    "disagreement between destinations, others fixed": 11.345289365160088
+   },
+   "age": {
+    "home": {
+     "alone": 0.11694477333212192,
+     "error": 0.008691240969147734,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.13223939844663407,
+     "error fixed": 0.010204310628710724
+    },
+    "home with care": {
+     "alone": 0.0451889942173728,
+     "error": 0.021385953840672687,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.018881203453114948,
+     "error fixed": 0.024205651494762073
+    },
+    "nursing facility": {
+     "alone": -0.2097313375489153,
+     "error": 0.023535491828634597,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.1607437647512374,
+     "error fixed": 0.02534224008865751
+    },
+    "rehabilitation": {
+     "alone": -0.036651877751961076,
+     "error": 0.0628041224517912,
+     "folds of 5 above 0": 2,
+     "others fixed": 0.026759361365596663,
+     "error fixed": 0.06812833756224795
+    },
+    "other hospital": {
+     "alone": 0.05537535237280111,
+     "error": 0.03733240416431213,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.041184546630941905,
+     "error fixed": 0.04110439526138176
+    },
+    "disagreement between destinations, alone": 174.7900619101564,
+    "disagreement between destinations, others fixed": 124.3196220068755
+   },
+   "admitted as emergency": {
+    "home": {
+     "alone": 0.15935813249095235,
+     "error": 0.01731653321848706,
+     "folds of 5 above 0": 5,
+     "others fixed": -0.09563944809844986,
+     "error fixed": 0.022623934696952456
+    },
+    "home with care": {
+     "alone": 0.2530837428551798,
+     "error": 0.037226560298430134,
+     "folds of 5 above 0": 5,
+     "others fixed": -0.13400359877575388,
+     "error fixed": 0.05033053069667706
+    },
+    "nursing facility": {
+     "alone": -0.07918560167874356,
+     "error": 0.03488252508550495,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.10391122540773871,
+     "error fixed": 0.04303099452280052
+    },
+    "rehabilitation": {
+     "alone": 0.12016520045608009,
+     "error": 0.0948466699405888,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.10978615534597443,
+     "error fixed": 0.14750088256880586
+    },
+    "other hospital": {
+     "alone": -0.12813141453620355,
+     "error": 0.06736386832730461,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.13588957424000522,
+     "error fixed": 0.08271096909319293
+    },
+    "disagreement between destinations, alone": 64.10500061279073,
+    "disagreement between destinations, others fixed": 2.710761555637554
+   },
+   "planned admission (elective)": {
+    "home": {
+     "alone": -0.3257772189582848,
+     "error": 0.022208030314670203,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.19746761464116871,
+     "error fixed": 0.028486183653500065
+    },
+    "home with care": {
+     "alone": -0.5278580138281322,
+     "error": 0.04570432210175699,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.26874483764528867,
+     "error fixed": 0.061131815812477175
+    },
+    "nursing facility": {
+     "alone": -0.03912097316923014,
+     "error": 0.0514408238162771,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.03904798541265334,
+     "error fixed": 0.06178320560248577
+    },
+    "rehabilitation": {
+     "alone": 0.07253038973598157,
+     "error": 0.10232956447165442,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.20468399851901958,
+     "error fixed": 0.16709356716185578
+    },
+    "other hospital": {
+     "alone": 0.09316292473050822,
+     "error": 0.09531256736812203,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.015082333800659787,
+     "error fixed": 0.11951328387430249
+    },
+    "disagreement between destinations, alone": 82.1066450071575,
+    "disagreement between destinations, others fixed": 15.457695568236543
+   },
+   "came from another facility": {
+    "home": {
+     "alone": -0.9413132705382046,
+     "error": 0.043646385534447954,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.7201766851167901,
+     "error fixed": 0.0460308361912591
+    },
+    "home with care": {
+     "alone": -0.4741026100104913,
+     "error": 0.08761181625553074,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.41592789895397286,
+     "error fixed": 0.09769899734686366
+    },
+    "nursing facility": {
+     "alone": -0.6055740160280534,
+     "error": 0.06383029894147542,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.5136720101732942,
+     "error fixed": 0.06680269285620193
+    },
+    "rehabilitation": {
+     "alone": -0.6164376727662212,
+     "error": 0.2761900106674327,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.680006243917121,
+     "error fixed": 0.294322486971359
+    },
+    "other hospital": {
+     "alone": 0.09617449279481616,
+     "error": 0.12708577761113823,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.13872603414879736,
+     "error fixed": 0.13768500608052905
+    },
+    "disagreement between destinations, alone": 78.1699064873351,
+    "disagreement between destinations, others fixed": 40.43631139664729
+   },
+   "insulin changed": {
+    "home": {
+     "alone": 0.33167085622243314,
+     "error": 0.020907439459375468,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.15912018252731874,
+     "error fixed": 0.0237740075208684
+    },
+    "home with care": {
+     "alone": 0.10233167576146565,
+     "error": 0.042470139596404756,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.016111253157510462,
+     "error fixed": 0.04699637905724506
+    },
+    "nursing facility": {
+     "alone": 0.4202987235736247,
+     "error": 0.03839773480396419,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.26788448078528226,
+     "error fixed": 0.04169609185312537
+    },
+    "rehabilitation": {
+     "alone": 0.4001430521530086,
+     "error": 0.1038497123540605,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.4006216717464397,
+     "error fixed": 0.11891288737259775
+    },
+    "other hospital": {
+     "alone": 0.044096414668618404,
+     "error": 0.08030190024446972,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.04514690788725365,
+     "error fixed": 0.09022731101133079
+    },
+    "disagreement between destinations, alone": 44.80547854371028,
+    "disagreement between destinations, others fixed": 21.78394715173426
+   },
+   "payer not recorded": {
+    "home": {
+     "alone": 0.05767869206074296,
+     "error": 0.017705691241199643,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.17172858818181214,
+     "error fixed": 0.019836341642854607
+    },
+    "home with care": {
+     "alone": -0.20421151646216748,
+     "error": 0.03859739992775182,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.055661987801403016,
+     "error fixed": 0.04485799718644297
+    },
+    "nursing facility": {
+     "alone": -0.013601607493895749,
+     "error": 0.03848574953722691,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.05542123625256634,
+     "error fixed": 0.04154174649240495
+    },
+    "rehabilitation": {
+     "alone": 0.03753195279968127,
+     "error": 0.10393206830176949,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.18601898307051024,
+     "error fixed": 0.11492488841946476
+    },
+    "other hospital": {
+     "alone": 0.3714929963471828,
+     "error": 0.06819431049195944,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.5280085847205356,
+     "error fixed": 0.07830458814384542
+    },
+    "disagreement between destinations, alone": 65.5092959973274,
+    "disagreement between destinations, others fixed": 50.442308752713004
+   },
+   "specialty not recorded": {
+    "home": {
+     "alone": 0.18440929648331347,
+     "error": 0.017351475364252977,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.128605415089222,
+     "error fixed": 0.019682117980200444
+    },
+    "home with care": {
+     "alone": 0.17085265934837382,
+     "error": 0.03772606842664885,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.08083287787357075,
+     "error fixed": 0.042870054885942976
+    },
+    "nursing facility": {
+     "alone": 0.07741978658767268,
+     "error": 0.03460486283312022,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.03255517028183983,
+     "error fixed": 0.03901489287560594
+    },
+    "rehabilitation": {
+     "alone": 0.3875332874380185,
+     "error": 0.09641084620604852,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.5160701627347942,
+     "error fixed": 0.11482222320071502
+    },
+    "other hospital": {
+     "alone": 0.1584168421639705,
+     "error": 0.06725139853015351,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.2767839238786811,
+     "error fixed": 0.07606960371072045
+    },
+    "disagreement between destinations, alone": 12.955903256773436,
+    "disagreement between destinations, others fixed": 22.195762936501367
+   }
+  },
+  "slopes, when": {
+   "earlier inpatient visits (log)": {
+    "home": {
+     "alone": 0.2521190697308055,
+     "error": 0.013083092107569867,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.24213616105885083,
+     "error fixed": 0.014327640366862723
+    },
+    "home with care": {
+     "alone": 0.20207435748764982,
+     "error": 0.02416485714082038,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.21167668280744875,
+     "error fixed": 0.02622469504351018
+    },
+    "nursing facility": {
+     "alone": 0.05557915725914724,
+     "error": 0.02429922689121075,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.06894331979090289,
+     "error fixed": 0.025802762411462798
+    },
+    "rehabilitation": {
+     "alone": -0.06902212077844795,
+     "error": 0.06409649510334273,
+     "folds of 5 above 0": 1,
+     "others fixed": 0.054568499655028746,
+     "error fixed": 0.07598003592915253
+    },
+    "other hospital": {
+     "alone": 0.13755615534324458,
+     "error": 0.044321503309338935,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.1307104320872717,
+     "error fixed": 0.05190570557487577
+    },
+    "disagreement between destinations, alone": 70.68820861896857,
+    "disagreement between destinations, others fixed": 40.01304001656961
+   },
+   "earlier emergency visits (log)": {
+    "home": {
+     "alone": 0.10079055227354482,
+     "error": 0.011139766449696085,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.040845044216711215,
+     "error fixed": 0.012509777868475501
+    },
+    "home with care": {
+     "alone": 0.05160978394473303,
+     "error": 0.02326030330534592,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.0028769874574589697,
+     "error fixed": 0.025285754459175747
+    },
+    "nursing facility": {
+     "alone": -0.008387246086468776,
+     "error": 0.025923877283939134,
+     "folds of 5 above 0": 1,
+     "others fixed": 0.008899130017294176,
+     "error fixed": 0.027161552050368822
+    },
+    "rehabilitation": {
+     "alone": -0.41716189836567547,
+     "error": 0.09224666203283059,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.38950468568061747,
+     "error fixed": 0.0971419542310203
+    },
+    "other hospital": {
+     "alone": -0.0574232130402942,
+     "error": 0.04706072966310756,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.025166642794067867,
+     "error fixed": 0.05356458179730884
+    },
+    "disagreement between destinations, alone": 52.604030187817735,
+    "disagreement between destinations, others fixed": 21.7774464656959
+   },
+   "earlier outpatient visits (log)": {
+    "home": {
+     "alone": -0.008275337615042181,
+     "error": 0.015098297723450919,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.05677017849566779,
+     "error fixed": 0.0159223920116827
+    },
+    "home with care": {
+     "alone": -0.023346000235826624,
+     "error": 0.022531284296391164,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.06374045864940676,
+     "error fixed": 0.024171998934444158
+    },
+    "nursing facility": {
+     "alone": -0.09348486036747587,
+     "error": 0.023602926292107397,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.07354180119578273,
+     "error fixed": 0.024728273425021357
+    },
+    "rehabilitation": {
+     "alone": -0.153004437035347,
+     "error": 0.07309408116307335,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.1212354046894563,
+     "error fixed": 0.08067846652225427
+    },
+    "other hospital": {
+     "alone": -0.05069837985703049,
+     "error": 0.04887011389041777,
+     "folds of 5 above 0": 1,
+     "others fixed": 0.010318069283685736,
+     "error fixed": 0.05597968916790336
+    },
+    "disagreement between destinations, alone": 12.245040628486972,
+    "disagreement between destinations, others fixed": 2.51795783593609
+   },
+   "days in hospital": {
+    "home": {
+     "alone": 0.061356347703579756,
+     "error": 0.017240181162908427,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.026219724179586505,
+     "error fixed": 0.020884248464238208
+    },
+    "home with care": {
+     "alone": -0.019453635171351916,
+     "error": 0.028669038769406983,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.1253114784376186,
+     "error fixed": 0.03575165329496709
+    },
+    "nursing facility": {
+     "alone": 0.006578273809034917,
+     "error": 0.025938650150810476,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.028030756407532154,
+     "error fixed": 0.031533297856512016
+    },
+    "rehabilitation": {
+     "alone": -0.05264921817220414,
+     "error": 0.061933556981362055,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.007323461417737682,
+     "error fixed": 0.08586950209152518
+    },
+    "other hospital": {
+     "alone": 0.033006498117378366,
+     "error": 0.04311121341371236,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.1331124186311597,
+     "error fixed": 0.06108669448112716
+    },
+    "disagreement between destinations, alone": 8.87173450017969,
+    "disagreement between destinations, others fixed": 17.051900845196315
+   },
+   "number of diagnoses": {
+    "home": {
+     "alone": 0.02209265525076818,
+     "error": 0.016175219544221162,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.0014603115300236007,
+     "error fixed": 0.017905459600168774
+    },
+    "home with care": {
+     "alone": 0.10367806439588005,
+     "error": 0.03923421463133576,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.058200070508463264,
+     "error fixed": 0.04200356266848269
+    },
+    "nursing facility": {
+     "alone": -0.17627223966967046,
+     "error": 0.03471995020140212,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.13988909050196222,
+     "error fixed": 0.03766773400197704
+    },
+    "rehabilitation": {
+     "alone": -0.2679061016372884,
+     "error": 0.07774076308514302,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.20160533499073824,
+     "error fixed": 0.08648580475884333
+    },
+    "other hospital": {
+     "alone": -0.13865921779231113,
+     "error": 0.056453842116965226,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.06672405238130569,
+     "error fixed": 0.06728113080285643
+    },
+    "disagreement between destinations, alone": 51.361914369268845,
+    "disagreement between destinations, others fixed": 19.91145463589765
+   },
+   "medications": {
+    "home": {
+     "alone": 0.05675409019278833,
+     "error": 0.017839171722849014,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.014972245008626235,
+     "error fixed": 0.02331176468629621
+    },
+    "home with care": {
+     "alone": 0.0705740628471199,
+     "error": 0.028075123263174878,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.08256687907508212,
+     "error fixed": 0.038169525577367115
+    },
+    "nursing facility": {
+     "alone": 0.013220121980864807,
+     "error": 0.02805576776751587,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.05912963086624796,
+     "error fixed": 0.03634558710455882
+    },
+    "rehabilitation": {
+     "alone": -0.06548388718380425,
+     "error": 0.048883240512733794,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.1178472337203943,
+     "error fixed": 0.0715776396691923
+    },
+    "other hospital": {
+     "alone": -0.09171039831357017,
+     "error": 0.05169283202022821,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.021388478491722793,
+     "error fixed": 0.07358262725997677
+    },
+    "disagreement between destinations, alone": 13.927136531321569,
+    "disagreement between destinations, others fixed": 7.691898461805534
+   },
+   "procedures": {
+    "home": {
+     "alone": 0.01295190413373712,
+     "error": 0.01544853265206168,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.006013069727895371,
+     "error fixed": 0.01898260162874924
+    },
+    "home with care": {
+     "alone": 0.09258208464615104,
+     "error": 0.030206133928821103,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.11807086036597429,
+     "error fixed": 0.03829019140182313
+    },
+    "nursing facility": {
+     "alone": 0.021245502036846397,
+     "error": 0.03176102614583533,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.013047250644693097,
+     "error fixed": 0.03845152424203548
+    },
+    "rehabilitation": {
+     "alone": -0.03002309990176595,
+     "error": 0.06953890152033575,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.0021670174201323207,
+     "error fixed": 0.0967539338872139
+    },
+    "other hospital": {
+     "alone": -0.23685998330167557,
+     "error": 0.056736948570578184,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.061671246950642314,
+     "error fixed": 0.07216952618919627
+    },
+    "disagreement between destinations, alone": 26.774128948382845,
+    "disagreement between destinations, others fixed": 9.62622526788379
+   },
+   "lab tests": {
+    "home": {
+     "alone": 0.026446452797828757,
+     "error": 0.016114279685284786,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.005670211475523821,
+     "error fixed": 0.018204947297298445
+    },
+    "home with care": {
+     "alone": 0.02357750389436942,
+     "error": 0.02866891056538216,
+     "folds of 5 above 0": 4,
+     "others fixed": -0.047318665249015554,
+     "error fixed": 0.0334123623494772
+    },
+    "nursing facility": {
+     "alone": 0.0014303496327702286,
+     "error": 0.026580860235544488,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.00477621797527872,
+     "error fixed": 0.030113758327020023
+    },
+    "rehabilitation": {
+     "alone": -0.01420616613312611,
+     "error": 0.06359460977180996,
+     "folds of 5 above 0": 2,
+     "others fixed": 0.0822795740912016,
+     "error fixed": 0.07897287620019484
+    },
+    "other hospital": {
+     "alone": -0.04899599324694484,
+     "error": 0.05047521343742602,
+     "folds of 5 above 0": 1,
+     "others fixed": 0.036318360641269094,
+     "error fixed": 0.060301462255468355
+    },
+    "disagreement between destinations, alone": 2.6718689731904455,
+    "disagreement between destinations, others fixed": 3.566086982116351
+   },
+   "age": {
+    "home": {
+     "alone": -0.06506938430580801,
+     "error": 0.015813416851427505,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.014387842917409986,
+     "error fixed": 0.01787066658993851
+    },
+    "home with care": {
+     "alone": -0.011280742761608271,
+     "error": 0.034206334689841196,
+     "folds of 5 above 0": 1,
+     "others fixed": 0.0130893256038006,
+     "error fixed": 0.03768913267574273
+    },
+    "nursing facility": {
+     "alone": -0.05549941308189326,
+     "error": 0.03631279886182127,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.006600496734525915,
+     "error fixed": 0.039040630344994776
+    },
+    "rehabilitation": {
+     "alone": -0.1609719131002617,
+     "error": 0.08600077681267936,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.1731665877454613,
+     "error fixed": 0.09767017293548541
+    },
+    "other hospital": {
+     "alone": 0.031059587678522238,
+     "error": 0.055740356140559534,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.10699227252728098,
+     "error fixed": 0.06373077121419543
+    },
+    "disagreement between destinations, alone": 5.9245405992649856,
+    "disagreement between destinations, others fixed": 6.548081593111972
+   },
+   "admitted as emergency": {
+    "home": {
+     "alone": -0.03412919927806756,
+     "error": 0.0317532270334444,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.03122514443640579,
+     "error fixed": 0.03901701306505963
+    },
+    "home with care": {
+     "alone": 0.1522988261209375,
+     "error": 0.05940056637438393,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.11328765458594094,
+     "error fixed": 0.0757959887490301
+    },
+    "nursing facility": {
+     "alone": 0.0675017081998885,
+     "error": 0.054426126324234526,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.20407345898594045,
+     "error fixed": 0.06591170914397691
+    },
+    "rehabilitation": {
+     "alone": 0.14865684844373925,
+     "error": 0.1296573688128562,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.14469495313609573,
+     "error fixed": 0.21824530824881658
+    },
+    "other hospital": {
+     "alone": -0.13650171125494895,
+     "error": 0.09923246027448154,
+     "folds of 5 above 0": 1,
+     "others fixed": 0.23727736808756172,
+     "error fixed": 0.12918475803877402
+    },
+    "disagreement between destinations, alone": 12.060456685603562,
+    "disagreement between destinations, others fixed": 12.749980298194881
+   },
+   "planned admission (elective)": {
+    "home": {
+     "alone": 0.04622968402649193,
+     "error": 0.042080336553414026,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.01863326366621759,
+     "error fixed": 0.05137892654181224
+    },
+    "home with care": {
+     "alone": -0.24536084122882554,
+     "error": 0.08212281727528403,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.20232478338428686,
+     "error fixed": 0.10222513128517463
+    },
+    "nursing facility": {
+     "alone": 0.01862724399692562,
+     "error": 0.08066744888597811,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.11345961596456938,
+     "error fixed": 0.09552009700299893
+    },
+    "rehabilitation": {
+     "alone": 0.16690448835455202,
+     "error": 0.13929783134457885,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.5327394690890825,
+     "error fixed": 0.24064757604728898
+    },
+    "other hospital": {
+     "alone": 0.7601610433029298,
+     "error": 0.13481111107212185,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.643160065399518,
+     "error fixed": 0.17640083750861374
+    },
+    "disagreement between destinations, alone": 41.516170918003574,
+    "disagreement between destinations, others fixed": 22.23319290782905
+   },
+   "came from another facility": {
+    "home": {
+     "alone": 0.3551660391509293,
+     "error": 0.08501830768152892,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.41510429984381586,
+     "error fixed": 0.0874700754358637
+    },
+    "home with care": {
+     "alone": 0.04875351701908483,
+     "error": 0.1527636948974662,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.15444635447884056,
+     "error fixed": 0.1676694597291236
+    },
+    "nursing facility": {
+     "alone": 0.09193074263745252,
+     "error": 0.10952879663880973,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.02530867318513349,
+     "error fixed": 0.11225046247006544
+    },
+    "rehabilitation": {
+     "alone": -0.09325666238590019,
+     "error": 0.4310091499047664,
+     "folds of 5 above 0": 4,
+     "others fixed": -0.0642758969266409,
+     "error fixed": 0.4746649409327098
+    },
+    "other hospital": {
+     "alone": 1.1816335322565312,
+     "error": 0.18396934718166413,
+     "folds of 5 above 0": 5,
+     "others fixed": 1.1328799999774453,
+     "error fixed": 0.2049085103111418
+    },
+    "disagreement between destinations, alone": 30.49339920920938,
+    "disagreement between destinations, others fixed": 25.43972490547038
+   },
+   "insulin changed": {
+    "home": {
+     "alone": 0.1938862477680434,
+     "error": 0.03570005883561545,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.10622581411126956,
+     "error fixed": 0.038764823575646215
+    },
+    "home with care": {
+     "alone": 0.13982189907971693,
+     "error": 0.06546924276855652,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.09478368235151007,
+     "error fixed": 0.06932445071324518
+    },
+    "nursing facility": {
+     "alone": -0.14760838592039047,
+     "error": 0.05791810946154435,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.07009262610490354,
+     "error fixed": 0.062474854794935544
+    },
+    "rehabilitation": {
+     "alone": 0.13945268062243119,
+     "error": 0.1362617205105426,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.28427829699397567,
+     "error fixed": 0.16171229566116527
+    },
+    "other hospital": {
+     "alone": 0.08421619311260535,
+     "error": 0.1173193013733823,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.24377117397318315,
+     "error fixed": 0.13637508072496243
+    },
+    "disagreement between destinations, alone": 25.593951629218314,
+    "disagreement between destinations, others fixed": 9.311393326909588
+   },
+   "payer not recorded": {
+    "home": {
+     "alone": -0.04244185515775815,
+     "error": 0.032423735816301986,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.026826436628442828,
+     "error fixed": 0.03549808210042791
+    },
+    "home with care": {
+     "alone": 0.018839685372431768,
+     "error": 0.0620922490465739,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.05359771235529897,
+     "error fixed": 0.07082808165421985
+    },
+    "nursing facility": {
+     "alone": 0.484476299663318,
+     "error": 0.05832229830317011,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.4392855281508346,
+     "error fixed": 0.06306353658469814
+    },
+    "rehabilitation": {
+     "alone": 0.12212256148668597,
+     "error": 0.14182494361405076,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.15198320892065953,
+     "error fixed": 0.16312019697433916
+    },
+    "other hospital": {
+     "alone": 0.41119419220670905,
+     "error": 0.09957898270185747,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.5470341149995521,
+     "error fixed": 0.11970397992132913
+    },
+    "disagreement between destinations, alone": 74.1832471712108,
+    "disagreement between destinations, others fixed": 56.13264739313862
+   },
+   "specialty not recorded": {
+    "home": {
+     "alone": -0.05988686811414302,
+     "error": 0.03169475247950456,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.016418229536255404,
+     "error fixed": 0.03442467600421369
+    },
+    "home with care": {
+     "alone": 0.01230535227839843,
+     "error": 0.060407094328772205,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.03219437308516045,
+     "error fixed": 0.06781446008274333
+    },
+    "nursing facility": {
+     "alone": -0.17157801342146273,
+     "error": 0.054035621136821727,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.09399227888940467,
+     "error fixed": 0.060492241053801334
+    },
+    "rehabilitation": {
+     "alone": 0.42032233022447546,
+     "error": 0.13057329618245622,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.40196037066422735,
+     "error fixed": 0.16205740387475678
+    },
+    "other hospital": {
+     "alone": 0.03871582600053285,
+     "error": 0.09912109087479362,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.1834776085806993,
+     "error fixed": 0.11553035044573129
+    },
+    "disagreement between destinations, alone": 19.996036030076112,
+    "disagreement between destinations, others fixed": 11.330159481189416
+   }
+  },
+  "slopes, <30 against rest": {
+   "earlier inpatient visits (log)": {
+    "home": {
+     "alone": 0.5125779978436757,
+     "error": 0.012400689477286248,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.4497127696033384,
+     "error fixed": 0.013735384743354005
+    },
+    "home with care": {
+     "alone": 0.3838245647862381,
+     "error": 0.022759303728601337,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.3503990368804755,
+     "error fixed": 0.024840712012557498
+    },
+    "nursing facility": {
+     "alone": 0.22513724307784747,
+     "error": 0.022357591456523152,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.2057925430810972,
+     "error fixed": 0.023672442099917184
+    },
+    "rehabilitation": {
+     "alone": 0.11577668000631829,
+     "error": 0.0548190186262506,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.2162237930178811,
+     "error fixed": 0.06364503530561014
+    },
+    "other hospital": {
+     "alone": 0.3465106138209423,
+     "error": 0.03963592863336195,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.32195705453809353,
+     "error fixed": 0.04515370007911874
+    },
+    "disagreement between destinations, alone": 168.45780316099746,
+    "disagreement between destinations, others fixed": 89.2509912184832
+   },
+   "earlier emergency visits (log)": {
+    "home": {
+     "alone": 0.23848705851566268,
+     "error": 0.01064659699332291,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.10174175659880971,
+     "error fixed": 0.01224565240195747
+    },
+    "home with care": {
+     "alone": 0.15922395627569677,
+     "error": 0.022053497373147997,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.04043080890760774,
+     "error fixed": 0.024362744106576226
+    },
+    "nursing facility": {
+     "alone": 0.0735904581131428,
+     "error": 0.023993057308167205,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.02608786750009302,
+     "error fixed": 0.025258408688536446
+    },
+    "rehabilitation": {
+     "alone": -0.29765594680653246,
+     "error": 0.08551565863398355,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.3013673271413395,
+     "error fixed": 0.08949134896204705
+    },
+    "other hospital": {
+     "alone": 0.056031149455947886,
+     "error": 0.04328163222430572,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.02572186604384541,
+     "error fixed": 0.04852509312442939
+    },
+    "disagreement between destinations, alone": 88.28451863618581,
+    "disagreement between destinations, others fixed": 29.1934263236359
+   },
+   "earlier outpatient visits (log)": {
+    "home": {
+     "alone": 0.11078646299707574,
+     "error": 0.014036648205906197,
+     "folds of 5 above 0": 5,
+     "others fixed": -0.003727300930195939,
+     "error fixed": 0.015287396379094046
+    },
+    "home with care": {
+     "alone": 0.08003141544717773,
+     "error": 0.021228189657625882,
+     "folds of 5 above 0": 5,
+     "others fixed": -0.010813519327332403,
+     "error fixed": 0.023182604992646523
+    },
+    "nursing facility": {
+     "alone": 0.00950417562429318,
+     "error": 0.021751941722682425,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.00686348068849376,
+     "error fixed": 0.023033901595415518
+    },
+    "rehabilitation": {
+     "alone": -0.03565995109858767,
+     "error": 0.06245816743943241,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.04743037818591348,
+     "error fixed": 0.06749308956429835
+    },
+    "other hospital": {
+     "alone": 0.051374671627402155,
+     "error": 0.042597534066599455,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.06281552623535312,
+     "error fixed": 0.04836205820000608
+    },
+    "disagreement between destinations, alone": 19.05263726770719,
+    "disagreement between destinations, others fixed": 2.4244312300466575
+   },
+   "days in hospital": {
+    "home": {
+     "alone": 0.1410723407405836,
+     "error": 0.015769089840311445,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.04741334368225683,
+     "error fixed": 0.019787927045720948
+    },
+    "home with care": {
+     "alone": -0.010432481755964814,
+     "error": 0.026826275619004938,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.07917722937857276,
+     "error fixed": 0.033233343627048544
+    },
+    "nursing facility": {
+     "alone": 0.010049108440385146,
+     "error": 0.02360460982262903,
+     "folds of 5 above 0": 4,
+     "others fixed": -0.03450594392355425,
+     "error fixed": 0.02844029265870039
+    },
+    "rehabilitation": {
+     "alone": -0.011368026978603151,
+     "error": 0.05162529199399946,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.011393661190269173,
+     "error fixed": 0.06718654176610153
+    },
+    "other hospital": {
+     "alone": 0.08028988831586208,
+     "error": 0.03732174812895839,
+     "folds of 5 above 0": 4,
+     "others fixed": -0.0723179004958642,
+     "error fixed": 0.05055991529503699
+    },
+    "disagreement between destinations, alone": 38.088019490907335,
+    "disagreement between destinations, others fixed": 14.854782315295484
+   },
+   "number of diagnoses": {
+    "home": {
+     "alone": 0.18675412507812625,
+     "error": 0.015023053691150891,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.07964864385662983,
+     "error fixed": 0.016918830349142034
+    },
+    "home with care": {
+     "alone": 0.23403336758209645,
+     "error": 0.0362268568196561,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.13366852702078785,
+     "error fixed": 0.03911000480130914
+    },
+    "nursing facility": {
+     "alone": -0.0712956081333832,
+     "error": 0.030500764112591335,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.09845639032826031,
+     "error fixed": 0.033548070615494016
+    },
+    "rehabilitation": {
+     "alone": -0.1826157273105014,
+     "error": 0.05911014411991001,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.21420129647011288,
+     "error fixed": 0.06679337310218217
+    },
+    "other hospital": {
+     "alone": -0.03730600003146736,
+     "error": 0.047712836450408434,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.045676776656493556,
+     "error fixed": 0.055802064371897483
+    },
+    "disagreement between destinations, alone": 106.00267547647682,
+    "disagreement between destinations, others fixed": 45.09140673552122
+   },
+   "medications": {
+    "home": {
+     "alone": 0.12377892402418854,
+     "error": 0.015127007941117319,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.015441613449314233,
+     "error fixed": 0.02121736487122534
+    },
+    "home with care": {
+     "alone": 0.014004711227460791,
+     "error": 0.024425714876677936,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.031105735662854097,
+     "error fixed": 0.03498089678664383
+    },
+    "nursing facility": {
+     "alone": 0.07236984907439223,
+     "error": 0.025141341729617607,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.07224607930166477,
+     "error fixed": 0.03271632729880032
+    },
+    "rehabilitation": {
+     "alone": -0.0039010686109589104,
+     "error": 0.04149797270000433,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.027250522277427046,
+     "error fixed": 0.05736552242180289
+    },
+    "other hospital": {
+     "alone": -0.025384475808251657,
+     "error": 0.04368352505199688,
+     "folds of 5 above 0": 2,
+     "others fixed": 0.021129828807145406,
+     "error fixed": 0.062056061770668344
+    },
+    "disagreement between destinations, alone": 25.532854654396072,
+    "disagreement between destinations, others fixed": 3.1256417313741496
+   },
+   "procedures": {
+    "home": {
+     "alone": -0.04021166175572146,
+     "error": 0.014590225116818968,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.02684649476851852,
+     "error fixed": 0.018168958389684946
+    },
+    "home with care": {
+     "alone": 0.0017641565883564228,
+     "error": 0.028059144128891,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.09150398909014276,
+     "error fixed": 0.036240271048771804
+    },
+    "nursing facility": {
+     "alone": 0.03107499228709959,
+     "error": 0.029020165257305122,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.022408154525728644,
+     "error fixed": 0.0351238798918448
+    },
+    "rehabilitation": {
+     "alone": -0.04614337602401654,
+     "error": 0.05743302516583087,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.02459107321135152,
+     "error fixed": 0.0753511206535757
+    },
+    "other hospital": {
+     "alone": -0.21572037813285816,
+     "error": 0.05125247152897572,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.039481227674218,
+     "error fixed": 0.06302536829489859
+    },
+    "disagreement between destinations, alone": 19.395745914383753,
+    "disagreement between destinations, others fixed": 9.452519735054354
+   },
+   "lab tests": {
+    "home": {
+     "alone": 0.10412335555861481,
+     "error": 0.015103761862070374,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.0309065526514607,
+     "error fixed": 0.01737782229014539
+    },
+    "home with care": {
+     "alone": 0.04113796475955687,
+     "error": 0.026841952934457933,
+     "folds of 5 above 0": 4,
+     "others fixed": -0.05616246336165955,
+     "error fixed": 0.03151545530502142
+    },
+    "nursing facility": {
+     "alone": 0.003979613479385404,
+     "error": 0.024203406954362672,
+     "folds of 5 above 0": 3,
+     "others fixed": -0.0043226542005543045,
+     "error fixed": 0.02742566200336099
+    },
+    "rehabilitation": {
+     "alone": 0.017713180103237285,
+     "error": 0.05267274459141862,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.024188117612740943,
+     "error fixed": 0.06421259641276408
+    },
+    "other hospital": {
+     "alone": -0.034951890982039005,
+     "error": 0.04379586987740421,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.0006613684059634132,
+     "error fixed": 0.050750907222081074
+    },
+    "disagreement between destinations, alone": 19.724645514331964,
+    "disagreement between destinations, others fixed": 6.173663139122455
+   },
+   "age": {
+    "home": {
+     "alone": 0.01414721463597479,
+     "error": 0.014804923047406817,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.05364890948496569,
+     "error fixed": 0.016861791406079085
+    },
+    "home with care": {
+     "alone": 0.014428274814532122,
+     "error": 0.03189054663604728,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.019730298932868977,
+     "error fixed": 0.03501274722833663
+    },
+    "nursing facility": {
+     "alone": -0.16296923190696433,
+     "error": 0.032015929180508856,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.0967243401295307,
+     "error fixed": 0.034205284740224016
+    },
+    "rehabilitation": {
+     "alone": -0.12971838564198182,
+     "error": 0.069234298055825,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.07423954414370645,
+     "error fixed": 0.07531040394423866
+    },
+    "other hospital": {
+     "alone": 0.0582963890099886,
+     "error": 0.04895168441123588,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.08440249551484953,
+     "error fixed": 0.05404790270817363
+    },
+    "disagreement between destinations, alone": 30.993437041238096,
+    "disagreement between destinations, others fixed": 18.513794369667615
+   },
+   "admitted as emergency": {
+    "home": {
+     "alone": 0.06787661793000029,
+     "error": 0.029683956611666642,
+     "folds of 5 above 0": 5,
+     "others fixed": -0.07404696781818479,
+     "error fixed": 0.03699669041688318
+    },
+    "home with care": {
+     "alone": 0.26463827330982204,
+     "error": 0.055635021679936336,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.042144972066509946,
+     "error fixed": 0.07145546354088195
+    },
+    "nursing facility": {
+     "alone": 0.007661281553594586,
+     "error": 0.04957529302909907,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.08874263819183477,
+     "error fixed": 0.05988875502601855
+    },
+    "rehabilitation": {
+     "alone": 0.17622926239131972,
+     "error": 0.10548101384335233,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.1865107492540754,
+     "error fixed": 0.17264167109170506
+    },
+    "other hospital": {
+     "alone": -0.18457990114306996,
+     "error": 0.08723926970057276,
+     "folds of 5 above 0": 1,
+     "others fixed": 0.15023402078680906,
+     "error fixed": 0.1126546756744221
+    },
+    "disagreement between destinations, alone": 23.295527038103604,
+    "disagreement between destinations, others fixed": 9.488074489730264
+   },
+   "planned admission (elective)": {
+    "home": {
+     "alone": -0.1642893033591234,
+     "error": 0.03902690266879336,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.10226430250173767,
+     "error fixed": 0.04797994850445016
+    },
+    "home with care": {
+     "alone": -0.5084317014367499,
+     "error": 0.07691382210471577,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.31822974661394776,
+     "error fixed": 0.09534576770208472
+    },
+    "nursing facility": {
+     "alone": -0.00698628245465838,
+     "error": 0.07323882592539388,
+     "folds of 5 above 0": 2,
+     "others fixed": 0.039195593554261,
+     "error fixed": 0.08676998402467663
+    },
+    "rehabilitation": {
+     "alone": 0.15665911840661692,
+     "error": 0.11242372359547828,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.4717616166828175,
+     "error fixed": 0.1919043617427356
+    },
+    "other hospital": {
+     "alone": 0.6117918008598716,
+     "error": 0.11078175240304629,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.4487992420607353,
+     "error fixed": 0.14711618179160355
+    },
+    "disagreement between destinations, alone": 78.81237818616972,
+    "disagreement between destinations, others fixed": 29.032116440179326
+   },
+   "came from another facility": {
+    "home": {
+     "alone": -0.36920372522533923,
+     "error": 0.07539478113623785,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.15467157296742237,
+     "error fixed": 0.07793851145388174
+    },
+    "home with care": {
+     "alone": -0.2322226905624935,
+     "error": 0.140560480433742,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.11072549431904319,
+     "error fixed": 0.15178033627746362
+    },
+    "nursing facility": {
+     "alone": -0.3224921386925605,
+     "error": 0.09681173721461164,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.3307782586582668,
+     "error fixed": 0.09974584591610468
+    },
+    "rehabilitation": {
+     "alone": -0.4946805381788237,
+     "error": 0.3397568295562227,
+     "folds of 5 above 0": 1,
+     "others fixed": -0.5925134481504308,
+     "error fixed": 0.3594896873555699
+    },
+    "other hospital": {
+     "alone": 0.8618915928733158,
+     "error": 0.13848251848043552,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.8717146220783226,
+     "error fixed": 0.155300038615126
+    },
+    "disagreement between destinations, alone": 66.0643138861896,
+    "disagreement between destinations, others fixed": 46.8365857741552
+   },
+   "insulin changed": {
+    "home": {
+     "alone": 0.3631597286841515,
+     "error": 0.03337423245563022,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.18318623922617547,
+     "error fixed": 0.03694873069471193
+    },
+    "home with care": {
+     "alone": 0.1755542454238401,
+     "error": 0.06115364490283006,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.09709432964937022,
+     "error fixed": 0.06551871058617245
+    },
+    "nursing facility": {
+     "alone": 0.11375413957123526,
+     "error": 0.0532880589420267,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.07784258042918715,
+     "error fixed": 0.057579368639201156
+    },
+    "rehabilitation": {
+     "alone": 0.3455562285546466,
+     "error": 0.11157636925633832,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.430031294774605,
+     "error fixed": 0.12949288636778786
+    },
+    "other hospital": {
+     "alone": 0.09250015828087653,
+     "error": 0.10277102487079162,
+     "folds of 5 above 0": 3,
+     "others fixed": 0.24110381831631122,
+     "error fixed": 0.11700240216794433
+    },
+    "disagreement between destinations, alone": 22.183527635729916,
+    "disagreement between destinations, others fixed": 8.18036948142336
+   },
+   "payer not recorded": {
+    "home": {
+     "alone": -0.002625371974337232,
+     "error": 0.030350955526773412,
+     "folds of 5 above 0": 2,
+     "others fixed": 0.07469416085000363,
+     "error fixed": 0.03307255020655266
+    },
+    "home with care": {
+     "alone": -0.09109116527735268,
+     "error": 0.057994628300692894,
+     "folds of 5 above 0": 2,
+     "others fixed": -0.007402778257600017,
+     "error fixed": 0.06605622799028996
+    },
+    "nursing facility": {
+     "alone": 0.38527679292813094,
+     "error": 0.05209061972731301,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.3847896565024385,
+     "error fixed": 0.05573159708618373
+    },
+    "rehabilitation": {
+     "alone": 0.10458784012955231,
+     "error": 0.11456598693800248,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.23888781293768577,
+     "error fixed": 0.12730621085425906
+    },
+    "other hospital": {
+     "alone": 0.5457250809096665,
+     "error": 0.08760623509897043,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.6854574087604373,
+     "error fixed": 0.10166119655500482
+    },
+    "disagreement between destinations, alone": 78.15905431541456,
+    "disagreement between destinations, others fixed": 56.358942884985645
+   },
+   "specialty not recorded": {
+    "home": {
+     "alone": 0.059439625765863924,
+     "error": 0.029659628097900785,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.0513130900134292,
+     "error fixed": 0.032362892999107766
+    },
+    "home with care": {
+     "alone": 0.10028812982994878,
+     "error": 0.056502631995845855,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.007203576271026631,
+     "error fixed": 0.0629327600496453
+    },
+    "nursing facility": {
+     "alone": -0.09655709287077041,
+     "error": 0.04914436363007708,
+     "folds of 5 above 0": 0,
+     "others fixed": -0.05307599576911571,
+     "error fixed": 0.05413257639211377
+    },
+    "rehabilitation": {
+     "alone": 0.5271172452414985,
+     "error": 0.10620483479233456,
+     "folds of 5 above 0": 5,
+     "others fixed": 0.6204606437326953,
+     "error fixed": 0.12611506216895182
+    },
+    "other hospital": {
+     "alone": 0.1286156096676813,
+     "error": 0.08720570832005492,
+     "folds of 5 above 0": 4,
+     "others fixed": 0.30265745815436146,
+     "error fixed": 0.09866684241281182
+    },
+    "disagreement between destinations, alone": 30.61825587020323,
+    "disagreement between destinations, others fixed": 30.937213347987303
+   }
+  },
+  "by first diagnosis: share returning, share <30 among returning, returning rows": {
+   "bones and joints": {
+    "home": [
+     0.34694989106753815,
+     0.1695447409733124,
+     637
+    ],
+    "home with care": [
+     0.3802325581395349,
+     0.10091743119266056,
+     327
+    ],
+    "nursing facility": [
+     0.4399615754082613,
+     0.31004366812227074,
+     458
+    ],
+    "rehabilitation": [
+     0.5207667731629393,
+     0.5030674846625767,
+     163
+    ],
+    "other hospital": [
+     0.4228571428571429,
+     0.4189189189189189,
+     74
+    ]
+   },
+   "cancer": {
+    "home": [
+     0.3594520547945205,
+     0.2606707317073171,
+     656
+    ],
+    "home with care": [
+     0.3961352657004831,
+     0.3353658536585366,
+     164
+    ],
+    "nursing facility": [
+     0.3576158940397351,
+     0.2962962962962963,
+     108
+    ],
+    "rehabilitation": [
+     0.6046511627906976,
+     0.6538461538461539,
+     26
+    ],
+    "other hospital": [
+     0.26506024096385544,
+     0.5909090909090909,
+     22
+    ]
+   },
+   "circulation": {
+    "home": [
+     0.4332464263238335,
+     0.2077194438680224,
+     4819
+    ],
+    "home with care": [
+     0.5007759958613555,
+     0.2675619834710744,
+     968
+    ],
+    "nursing facility": [
+     0.49712230215827335,
+     0.30390738060781475,
+     691
+    ],
+    "rehabilitation": [
+     0.5632183908045977,
+     0.5102040816326531,
+     98
+    ],
+    "other hospital": [
+     0.47005988023952094,
+     0.208067940552017,
+     471
+    ]
+   },
+   "diabetes": {
+    "home": [
+     0.4713337356668678,
+     0.2300469483568075,
+     2343
+    ],
+    "home with care": [
+     0.6440831074977417,
+     0.2496493688639551,
+     713
+    ],
+    "nursing facility": [
+     0.5466666666666666,
+     0.30956848030018763,
+     533
+    ],
+    "rehabilitation": [
+     0.6181818181818182,
+     0.5441176470588235,
+     68
+    ],
+    "other hospital": [
+     0.48292682926829267,
+     0.40404040404040403,
+     99
+    ]
+   },
+   "digestion": {
+    "home": [
+     0.44962938005390835,
+     0.21019108280254778,
+     2669
+    ],
+    "home with care": [
+     0.56158940397351,
+     0.25707547169811323,
+     424
+    ],
+    "nursing facility": [
+     0.4910313901345291,
+     0.3059360730593607,
+     438
+    ],
+    "rehabilitation": [
+     0.4642857142857143,
+     0.6923076923076923,
+     13
+    ],
+    "other hospital": [
+     0.4564102564102564,
+     0.30337078651685395,
+     89
+    ]
+   },
+   "fracture or injury": {
+    "home": [
+     0.4137106416899163,
+     0.22157996146435452,
+     1038
+    ],
+    "home with care": [
+     0.46799116997792495,
+     0.21226415094339623,
+     424
+    ],
+    "nursing facility": [
+     0.48500576701268744,
+     0.272294887039239,
+     841
+    ],
+    "rehabilitation": [
+     0.4859154929577465,
+     0.5362318840579711,
+     207
+    ],
+    "other hospital": [
+     0.4854368932038835,
+     0.4066666666666667,
+     150
+    ]
+   },
+   "heart failure": {
+    "home": [
+     0.6123644887196015,
+     0.215311004784689,
+     2090
+    ],
+    "home with care": [
+     0.656,
+     0.24085365853658536,
+     656
+    ],
+    "nursing facility": [
+     0.5711229946524065,
+     0.30711610486891383,
+     534
+    ],
+    "rehabilitation": [
+     0.7428571428571429,
+     0.38461538461538464,
+     26
+    ],
+    "other hospital": [
+     0.5947136563876652,
+     0.32592592592592595,
+     135
+    ]
+   },
+   "infection": {
+    "home": [
+     0.4562607204116638,
+     0.231203007518797,
+     532
+    ],
+    "home with care": [
+     0.5864022662889519,
+     0.2222222222222222,
+     207
+    ],
+    "nursing facility": [
+     0.5072933549432739,
+     0.268370607028754,
+     313
+    ],
+    "rehabilitation": [
+     0.7083333333333334,
+     0.6470588235294118,
+     17
+    ],
+    "other hospital": [
+     0.4177215189873418,
+     0.2727272727272727,
+     33
+    ]
+   },
+   "kidney and urinary": {
+    "home": [
+     0.42078629817049434,
+     0.22109158186864014,
+     1081
+    ],
+    "home with care": [
+     0.5755395683453237,
+     0.275,
+     320
+    ],
+    "nursing facility": [
+     0.4722222222222222,
+     0.2605042016806723,
+     476
+    ],
+    "rehabilitation": [
+     0.5384615384615384,
+     0.38095238095238093,
+     21
+    ],
+    "other hospital": [
+     0.4878048780487805,
+     0.35,
+     60
+    ]
+   },
+   "lungs": {
+    "home": [
+     0.5196987253765932,
+     0.17465626161278336,
+     2691
+    ],
+    "home with care": [
+     0.6041189931350115,
+     0.24116161616161616,
+     792
+    ],
+    "nursing facility": [
+     0.5105017502917153,
+     0.288,
+     875
+    ],
+    "rehabilitation": [
+     0.5245901639344263,
+     0.375,
+     32
+    ],
+    "other hospital": [
+     0.4787234042553192,
+     0.2962962962962963,
+     135
+    ]
+   },
+   "mental": {
+    "home": [
+     0.453015427769986,
+     0.18575851393188855,
+     646
+    ],
+    "home with care": [
+     0.5377358490566038,
+     0.17543859649122806,
+     57
+    ],
+    "nursing facility": [
+     0.3901345291479821,
+     0.25287356321839083,
+     87
+    ],
+    "rehabilitation": [
+     1.0,
+     0.3333333333333333,
+     6
+    ],
+    "other hospital": [
+     0.6173469387755102,
+     0.7355371900826446,
+     121
+    ]
+   },
+   "other": {
+    "home": [
+     0.40672874737158304,
+     0.23559822747415066,
+     1354
+    ],
+    "home with care": [
+     0.5879017013232514,
+     0.2765273311897106,
+     311
+    ],
+    "nursing facility": [
+     0.4768856447688564,
+     0.29846938775510207,
+     392
+    ],
+    "rehabilitation": [
+     0.5131578947368421,
+     0.46153846153846156,
+     39
+    ],
+    "other hospital": [
+     0.4253731343283582,
+     0.38596491228070173,
+     57
+    ]
+   },
+   "other V": {
+    "home": [
+     0.56640625,
+     0.4827586206896552,
+     145
+    ],
+    "home with care": [
+     0.4838709677419355,
+     0.4,
+     30
+    ],
+    "nursing facility": [
+     0.5319148936170213,
+     0.32,
+     25
+    ],
+    "rehabilitation": [
+     0.16666666666666666,
+     0.0,
+     1
+    ],
+    "other hospital": [
+     0.6666666666666666,
+     0.25,
+     4
+    ]
+   },
+   "rehabilitation care (V57)": {
+    "home": [
+     0.45977011494252873,
+     0.175,
+     160
+    ],
+    "home with care": [
+     0.4904306220095694,
+     0.17073170731707318,
+     205
+    ],
+    "nursing facility": [
+     0.5352112676056338,
+     0.13157894736842105,
+     38
+    ],
+    "rehabilitation": [
+     0.3333333333333333,
+     0.5,
+     8
+    ],
+    "other hospital": [
+     0.7252747252747253,
+     0.8636363636363636,
+     66
+    ]
+   },
+   "skin": {
+    "home": [
+     0.4405940594059406,
+     0.1647940074906367,
+     534
+    ],
+    "home with care": [
+     0.5193482688391039,
+     0.2,
+     255
+    ],
+    "nursing facility": [
+     0.5602240896358543,
+     0.32,
+     200
+    ],
+    "rehabilitation": [
+     0.8,
+     0.375,
+     8
+    ],
+    "other hospital": [
+     0.5223880597014925,
+     0.3142857142857143,
+     35
+    ]
+   },
+   "stroke": {
+    "home": [
+     0.4195519348268839,
+     0.18932038834951456,
+     824
+    ],
+    "home with care": [
+     0.5321782178217822,
+     0.18604651162790697,
+     215
+    ],
+    "nursing facility": [
+     0.4828101644245142,
+     0.29102167182662536,
+     323
+    ],
+    "rehabilitation": [
+     0.5291005291005291,
+     0.6,
+     200
+    ],
+    "other hospital": [
+     0.49074074074074076,
+     0.4056603773584906,
+     106
+    ]
+   },
+   "symptoms": {
+    "home": [
+     0.41796875,
+     0.17149532710280374,
+     2140
+    ],
+    "home with care": [
+     0.6317991631799164,
+     0.2119205298013245,
+     302
+    ],
+    "nursing facility": [
+     0.5290102389078498,
+     0.2838709677419355,
+     310
+    ],
+    "rehabilitation": [
+     0.5789473684210527,
+     0.22727272727272727,
+     22
+    ],
+    "other hospital": [
+     0.5680473372781065,
+     0.3645833333333333,
+     96
+    ]
+   }
+  },
+  "by what was recorded: share returning, share <30 among returning, returning rows": {
+   "payer known, specialty known": {
+    "home": [
+     0.40785046728971963,
+     0.22517567980446074,
+     6546
+    ],
+    "home with care": [
+     0.518653690186537,
+     0.2361219702892885,
+     1279
+    ],
+    "nursing facility": [
+     0.4793368572801538,
+     0.2837092731829574,
+     1995
+    ],
+    "rehabilitation": [
+     0.4895977808599168,
+     0.42776203966005666,
+     353
+    ],
+    "other hospital": [
+     0.4282744282744283,
+     0.33737864077669905,
+     412
+    ]
+   },
+   "payer known, specialty missing": {
+    "home": [
+     0.4779984765922541,
+     0.1972297131649914,
+     8158
+    ],
+    "home with care": [
+     0.5857429718875502,
+     0.23483030510798766,
+     2917
+    ],
+    "nursing facility": [
+     0.5111476608187134,
+     0.24740793707543796,
+     2797
+    ],
+    "rehabilitation": [
+     0.584870848708487,
+     0.6088328075709779,
+     317
+    ],
+    "other hospital": [
+     0.4760180995475113,
+     0.30988593155893535,
+     526
+    ]
+   },
+   "payer missing, specialty known": {
+    "home": [
+     0.4537146226415094,
+     0.19720597790773228,
+     6156
+    ],
+    "home with care": [
+     0.52190557209698,
+     0.2339038304808476,
+     1227
+    ],
+    "nursing facility": [
+     0.49934007919049717,
+     0.3568281938325991,
+     1135
+    ],
+    "rehabilitation": [
+     0.49836065573770494,
+     0.5789473684210527,
+     152
+    ],
+    "other hospital": [
+     0.5210970464135021,
+     0.3825910931174089,
+     494
+    ]
+   },
+   "payer missing, specialty missing": {
+    "home": [
+     0.46654225539856037,
+     0.21228571428571427,
+     3500
+    ],
+    "home with care": [
+     0.5015873015873016,
+     0.24472573839662448,
+     948
+    ],
+    "nursing facility": [
+     0.4858108108108108,
+     0.3810848400556328,
+     719
+    ],
+    "rehabilitation": [
+     0.5964125560538116,
+     0.5037593984962406,
+     133
+    ],
+    "other hospital": [
+     0.5904936014625228,
+     0.47058823529411764,
+     323
+    ]
+   }
+  },
+  "by days in hospital: share returning, share <30 among returning, returning rows": {
+   "1-2": {
+    "home": [
+     0.41589513245943716,
+     0.1960546616707075,
+     9074
+    ],
+    "home with care": [
+     0.5465116279069767,
+     0.2311411992263056,
+     1034
+    ],
+    "nursing facility": [
+     0.5126050420168067,
+     0.30104321907600595,
+     671
+    ],
+    "rehabilitation": [
+     0.5637583892617449,
+     0.6190476190476191,
+     84
+    ],
+    "other hospital": [
+     0.45356176735798015,
+     0.32803180914512925,
+     503
+    ]
+   },
+   "3-4": {
+    "home": [
+     0.4501538640190443,
+     0.2086934090029666,
+     7753
+    ],
+    "home with care": [
+     0.5400726054174811,
+     0.24250258531540847,
+     1934
+    ],
+    "nursing facility": [
+     0.48848346636259976,
+     0.2819794584500467,
+     2142
+    ],
+    "rehabilitation": [
+     0.5229508196721312,
+     0.49216300940438873,
+     319
+    ],
+    "other hospital": [
+     0.4896626768226333,
+     0.3711111111111111,
+     450
+    ]
+   },
+   "5-7": {
+    "home": [
+     0.48967639467937263,
+     0.2126495033448206,
+     4933
+    ],
+    "home with care": [
+     0.5432378792174652,
+     0.2348643006263048,
+     1916
+    ],
+    "nursing facility": [
+     0.492934908501274,
+     0.2941729323308271,
+     2128
+    ],
+    "rehabilitation": [
+     0.5343642611683849,
+     0.5466237942122186,
+     311
+    ],
+    "other hospital": [
+     0.5311720698254364,
+     0.3967136150234742,
+     426
+    ]
+   },
+   "8-14": {
+    "home": [
+     0.5126182965299685,
+     0.22846153846153847,
+     2600
+    ],
+    "home with care": [
+     0.553405284704131,
+     0.23402824478816409,
+     1487
+    ],
+    "nursing facility": [
+     0.5050355450236966,
+     0.2961876832844575,
+     1705
+    ],
+    "rehabilitation": [
+     0.5355555555555556,
+     0.4979253112033195,
+     241
+    ],
+    "other hospital": [
+     0.5136612021857924,
+     0.3776595744680851,
+     376
+    ]
+   }
+  },
+  "visits that are themselves rehabilitation stays": {
+   "rows": 1087,
+   "with first diagnosis V57": 1067,
+   "share with an earlier inpatient visit, these and all others": [
+    0.7332106715731371,
+    0.3299927073434841
+   ],
+   "admission type": {
+    "3": 692,
+    "2": 272,
+    "6": 114,
+    "1": 8,
+    "8": 1
+   },
+   "admission source": {
+    "1": 544,
+    "4": 451,
+    "17": 43,
+    "6": 15,
+    "2": 13
+   },
+   "second diagnosis": {
+    "other V": 178,
+    "stroke": 129,
+    "circulation": 110,
+    "bones and joints": 107,
+    "symptoms": 84,
+    "other": 80,
+    "diabetes": 77,
+    "fracture or injury": 75
+   },
+   "what was recorded": {
+    "payer missing, specialty known": 495,
+    "payer known, specialty missing": 341,
+    "payer missing, specialty missing": 126,
+    "payer known, specialty known": 125
+   },
+   "discharged to": {
+    "home with care": 418,
+    "home": 354,
+    "other or unknown": 119,
+    "other hospital": 96,
+    "nursing facility": 73,
+    "rehabilitation": 27
+   },
+   "median days, these and all others": [
+    8.0,
+    4.0
+   ],
+   "early returns after discharge to rehabilitation, for comparison": 499,
+   "what was recorded, visits discharged to rehabilitation": {
+    "payer known, specialty known": 721,
+    "payer known, specialty missing": 542,
+    "payer missing, specialty known": 305,
+    "payer missing, specialty missing": 223
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

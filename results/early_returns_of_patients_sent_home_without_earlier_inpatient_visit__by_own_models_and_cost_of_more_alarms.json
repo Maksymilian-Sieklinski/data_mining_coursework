@@ -1,0 +1,641 @@
+{
+ "name": "early_returns_of_patients_sent_home_without_earlier_inpatient_visit__by_own_models_and_cost_of_more_alarms",
+ "kind": "exploration",
+ "script": "explorations/early_returns_of_patients_sent_home_without_earlier_inpatient_visit__by_own_models_and_cost_of_more_alarms.py",
+ "question": "Patients sent home (code 1) without an earlier inpatient visit are a quarter of all <30 patients, and the models of this direction find\nabout 1% of them. (1) Is the signal hidden by the other patients, so that a model trained only on this group ranks them better, or one with products of columns?\n(2) Would more patients help? (3) How high is the risk of the most suspicious of them, and what would calling them <30 do to the urgency score, compared\nwith the same number of extra alarms among transferred patients without an earlier inpatient visit?",
+ "machine": "pc",
+ "seconds": 65.2,
+ "peak_memory_gb": 2.87,
+ "findings": {
+  "fold 1": {
+   "training rows and <30": [
+    30433,
+    2003
+   ],
+   "validation rows and <30": [
+    7554,
+    490
+   ],
+   "products": 3213,
+   "own models: C, ROC-AUC in training": {
+    "own model, <30": [
+     0.01,
+     0.6275085437267947
+    ],
+    "own model, returning": [
+     0.03,
+     0.6739101197005708
+    ],
+    "own model with products, <30": [
+     0.01,
+     0.6720528071768535
+    ]
+   },
+   "ROC-AUC: <30 against rest, <30 against >30": {
+    "two-question model with corrections and products": [
+     0.6007577946240783,
+     0.5169486875409314
+    ],
+    "plain logistic regression, all patients": [
+     0.5975388286685003,
+     0.5199010566932758
+    ],
+    "own model, <30": [
+     0.5836983151131347,
+     0.5080924650866417
+    ],
+    "own model, returning": [
+     0.5787387038620657,
+     0.470185142573942
+    ],
+    "own model with products, <30": [
+     0.5875702036193866,
+     0.5139812733419473
+    ]
+   },
+   "own model, <30, ROC-AUC with 1/4 and 1/2 of its patients": [
+    0.5541151454919453,
+    0.5678270968636605
+   ],
+   "urgency score as saved": 0.49411105762651886,
+   "share <30 by tenth of risk": {
+    "home, first time": [
+     0.10846560846560846,
+     0.08597883597883597,
+     0.05291005291005291,
+     0.0992063492063492,
+     0.06887417218543046,
+     0.06887417218543046,
+     0.04768211920529802,
+     0.04768211920529802,
+     0.03576158940397351,
+     0.033112582781456956
+    ],
+    "transferred, first time": [
+     0.34763948497854075,
+     0.22317596566523606,
+     0.2017167381974249,
+     0.13733905579399142,
+     0.13733905579399142,
+     0.11158798283261803,
+     0.10300429184549356,
+     0.0815450643776824,
+     0.04741379310344827,
+     0.05172413793103448
+    ]
+   },
+   "change of urgency when the next n patients by risk are also called <30, their share <30": {
+    "home, first time, 100": [
+     -0.0011217527609181377,
+     0.11,
+     7479
+    ],
+    "home, first time, 200": [
+     -0.0028261315035607026,
+     0.085,
+     7479
+    ],
+    "home, first time, 400": [
+     -0.004496745871466645,
+     0.09,
+     7479
+    ],
+    "home, first time, 800": [
+     -0.007950842969058236,
+     0.10375,
+     7479
+    ],
+    "transferred, first time, 100": [
+     -0.00039570876387129417,
+     0.14,
+     1458
+    ],
+    "transferred, first time, 200": [
+     -0.0010387201072522,
+     0.13,
+     1458
+    ],
+    "transferred, first time, 400": [
+     -0.0016773195161681187,
+     0.125,
+     1458
+    ],
+    "transferred, first time, 800": [
+     -0.004153869639943075,
+     0.11625,
+     1458
+    ]
+   },
+   "recall as saved: home first time, transferred first time": [
+    0.030612244897959183,
+    0.6071428571428571
+   ]
+  },
+  "fold 2": {
+   "training rows and <30": [
+    30409,
+    2005
+   ],
+   "validation rows and <30": [
+    7578,
+    488
+   ],
+   "products": 3207,
+   "own models: C, ROC-AUC in training": {
+    "own model, <30": [
+     0.01,
+     0.620430563501119
+    ],
+    "own model, returning": [
+     0.03,
+     0.6720420005798228
+    ],
+    "own model with products, <30": [
+     0.01,
+     0.669555357487144
+    ]
+   },
+   "ROC-AUC: <30 against rest, <30 against >30": {
+    "two-question model with corrections and products": [
+     0.6137133228513955,
+     0.5335203523539767
+    ],
+    "plain logistic regression, all patients": [
+     0.5998852574626002,
+     0.5236429952985664
+    ],
+    "own model, <30": [
+     0.6144298134060904,
+     0.5493849742471548
+    ],
+    "own model, returning": [
+     0.5965802677518556,
+     0.4880318089291018
+    ],
+    "own model with products, <30": [
+     0.6148795347869315,
+     0.5518171873981296
+    ]
+   },
+   "own model, <30, ROC-AUC with 1/4 and 1/2 of its patients": [
+    0.5820088325741636,
+    0.6050027168258225
+   ],
+   "urgency score as saved": 0.48241214914278013,
+   "share <30 by tenth of risk": {
+    "home, first time": [
+     0.11477572559366754,
+     0.10158311345646438,
+     0.0633245382585752,
+     0.06728232189973615,
+     0.07651715039577836,
+     0.05672823218997362,
+     0.04617414248021108,
+     0.04353562005277045,
+     0.035667107001321,
+     0.03830911492734478
+    ],
+    "transferred, first time": [
+     0.314410480349345,
+     0.18340611353711792,
+     0.17903930131004367,
+     0.11790393013100436,
+     0.13537117903930132,
+     0.1091703056768559,
+     0.08296943231441048,
+     0.10964912280701754,
+     0.09210526315789473,
+     0.09210526315789473
+    ]
+   },
+   "change of urgency when the next n patients by risk are also called <30, their share <30": {
+    "home, first time, 100": [
+     -0.0012339467625046008,
+     0.1,
+     7500
+    ],
+    "home, first time, 200": [
+     -0.0022589524446198217,
+     0.08,
+     7500
+    ],
+    "home, first time, 400": [
+     -0.0029124528398170035,
+     0.1025,
+     7500
+    ],
+    "home, first time, 800": [
+     -0.005269597486838584,
+     0.11125,
+     7500
+    ],
+    "transferred, first time, 100": [
+     0.00026042755495137015,
+     0.18,
+     1315
+    ],
+    "transferred, first time, 200": [
+     -0.0006933704604967228,
+     0.135,
+     1315
+    ],
+    "transferred, first time, 400": [
+     -0.0016617022252591318,
+     0.1225,
+     1315
+    ],
+    "transferred, first time, 800": [
+     -0.005035647297502055,
+     0.1075,
+     1315
+    ]
+   },
+   "recall as saved: home first time, transferred first time": [
+    0.02459016393442623,
+    0.5802469135802469
+   ]
+  },
+  "fold 3": {
+   "training rows and <30": [
+    30362,
+    1979
+   ],
+   "validation rows and <30": [
+    7625,
+    514
+   ],
+   "products": 3208,
+   "own models: C, ROC-AUC in training": {
+    "own model, <30": [
+     0.03,
+     0.6494720300391186
+    ],
+    "own model, returning": [
+     0.1,
+     0.6781428412230499
+    ],
+    "own model with products, <30": [
+     0.01,
+     0.6744739363072683
+    ]
+   },
+   "ROC-AUC: <30 against rest, <30 against >30": {
+    "two-question model with corrections and products": [
+     0.5844348674465548,
+     0.4998179723117516
+    ],
+    "plain logistic regression, all patients": [
+     0.5792179814580031,
+     0.5017108932716554
+    ],
+    "own model, <30": [
+     0.5687051408816395,
+     0.4948873599305289
+    ],
+    "own model, returning": [
+     0.5772727297599434,
+     0.4709573988410347
+    ],
+    "own model with products, <30": [
+     0.5776453644734113,
+     0.5000100198727476
+    ]
+   },
+   "own model, <30, ROC-AUC with 1/4 and 1/2 of its patients": [
+    0.5695524607844371,
+    0.5666373191750381
+   ],
+   "urgency score as saved": 0.47135315521652316,
+   "share <30 by tenth of risk": {
+    "home, first time": [
+     0.10484927916120576,
+     0.08781127129750983,
+     0.09174311926605505,
+     0.06028833551769332,
+     0.0655307994757536,
+     0.05905511811023622,
+     0.06561679790026247,
+     0.05643044619422572,
+     0.03937007874015748,
+     0.04330708661417323
+    ],
+    "transferred, first time": [
+     0.2905982905982906,
+     0.21367521367521367,
+     0.15021459227467812,
+     0.14163090128755365,
+     0.11158798283261803,
+     0.12017167381974249,
+     0.12446351931330472,
+     0.10300429184549356,
+     0.0815450643776824,
+     0.04721030042918455
+    ]
+   },
+   "change of urgency when the next n patients by risk are also called <30, their share <30": {
+    "home, first time, 100": [
+     -0.0008656239761494211,
+     0.1,
+     7591
+    ],
+    "home, first time, 200": [
+     -0.0005141441645400424,
+     0.12,
+     7591
+    ],
+    "home, first time, 400": [
+     -0.0031077401407000327,
+     0.0925,
+     7591
+    ],
+    "home, first time, 800": [
+     -0.004661627527629497,
+     0.105,
+     7591
+    ],
+    "transferred, first time, 100": [
+     -9.780836128880921e-05,
+     0.13,
+     1596
+    ],
+    "transferred, first time, 200": [
+     0.00035541051118043177,
+     0.14,
+     1596
+    ],
+    "transferred, first time, 400": [
+     0.0006258253025668292,
+     0.13,
+     1596
+    ],
+    "transferred, first time, 800": [
+     -0.000774180946728209,
+     0.1225,
+     1596
+    ]
+   },
+   "recall as saved: home first time, transferred first time": [
+    0.009727626459143969,
+    0.4891640866873065
+   ]
+  },
+  "fold 4": {
+   "training rows and <30": [
+    30338,
+    1998
+   ],
+   "validation rows and <30": [
+    7649,
+    495
+   ],
+   "products": 3202,
+   "own models: C, ROC-AUC in training": {
+    "own model, <30": [
+     0.01,
+     0.6245490020719378
+    ],
+    "own model, returning": [
+     0.03,
+     0.672114502202655
+    ],
+    "own model with products, <30": [
+     0.01,
+     0.6675215617876167
+    ]
+   },
+   "ROC-AUC: <30 against rest, <30 against >30": {
+    "two-question model with corrections and products": [
+     0.6057913493334237,
+     0.5245922087891
+    ],
+    "plain logistic regression, all patients": [
+     0.5976448860988978,
+     0.5230142530660665
+    ],
+    "own model, <30": [
+     0.5983723169633149,
+     0.5305368015212575
+    ],
+    "own model, returning": [
+     0.6003219220440354,
+     0.49276268732227285
+    ],
+    "own model with products, <30": [
+     0.607155141010327,
+     0.5341454266324732
+    ]
+   },
+   "own model, <30, ROC-AUC with 1/4 and 1/2 of its patients": [
+    0.5834328750180021,
+    0.5867701335411707
+   ],
+   "urgency score as saved": 0.477602465866473,
+   "share <30 by tenth of risk": {
+    "home, first time": [
+     0.11503267973856209,
+     0.08496732026143791,
+     0.06666666666666667,
+     0.0784313725490196,
+     0.06928104575163399,
+     0.06013071895424837,
+     0.048366013071895426,
+     0.05620915032679739,
+     0.036601307189542485,
+     0.031413612565445025
+    ],
+    "transferred, first time": [
+     0.35964912280701755,
+     0.18859649122807018,
+     0.15350877192982457,
+     0.12280701754385964,
+     0.10572687224669604,
+     0.11013215859030837,
+     0.1013215859030837,
+     0.10572687224669604,
+     0.1277533039647577,
+     0.0881057268722467
+    ]
+   },
+   "change of urgency when the next n patients by risk are also called <30, their share <30": {
+    "home, first time, 100": [
+     -0.0006840457843603209,
+     0.12,
+     7591
+    ],
+    "home, first time, 200": [
+     -0.0006633424572403124,
+     0.135,
+     7591
+    ],
+    "home, first time, 400": [
+     -0.0010476094191893548,
+     0.12,
+     7591
+    ],
+    "home, first time, 800": [
+     -0.004152947072891544,
+     0.105,
+     7591
+    ],
+    "transferred, first time, 100": [
+     -0.0004169307803600364,
+     0.11,
+     1506
+    ],
+    "transferred, first time, 200": [
+     -0.0005438793564784827,
+     0.12,
+     1506
+    ],
+    "transferred, first time, 400": [
+     -0.001248963687606519,
+     0.11,
+     1506
+    ],
+    "transferred, first time, 800": [
+     -0.0037536182051999267,
+     0.10625,
+     1506
+    ]
+   },
+   "recall as saved: home first time, transferred first time": [
+    0.01616161616161616,
+    0.5135135135135135
+   ]
+  },
+  "fold 5": {
+   "training rows and <30": [
+    30406,
+    1987
+   ],
+   "validation rows and <30": [
+    7581,
+    506
+   ],
+   "products": 3210,
+   "own models: C, ROC-AUC in training": {
+    "own model, <30": [
+     0.03,
+     0.6434062866813677
+    ],
+    "own model, returning": [
+     0.03,
+     0.6705458111242001
+    ],
+    "own model with products, <30": [
+     0.01,
+     0.6687268398749301
+    ]
+   },
+   "ROC-AUC: <30 against rest, <30 against >30": {
+    "two-question model with corrections and products": [
+     0.6099303062891941,
+     0.5309564406261248
+    ],
+    "plain logistic regression, all patients": [
+     0.6020595259710331,
+     0.530089545378502
+    ],
+    "own model, <30": [
+     0.5958865347281387,
+     0.5249709767526746
+    ],
+    "own model, returning": [
+     0.6056302462324894,
+     0.49837013554321213
+    ],
+    "own model with products, <30": [
+     0.6031575859998045,
+     0.5308601189319445
+    ]
+   },
+   "own model, <30, ROC-AUC with 1/4 and 1/2 of its patients": [
+    0.5761125155379265,
+    0.5810860486878309
+   ],
+   "urgency score as saved": 0.48066970949188653,
+   "share <30 by tenth of risk": {
+    "home, first time": [
+     0.11594202898550725,
+     0.09630606860158311,
+     0.09498680738786279,
+     0.055408970976253295,
+     0.06992084432717678,
+     0.05672823218997362,
+     0.047493403693931395,
+     0.05013192612137203,
+     0.05013192612137203,
+     0.030343007915567283
+    ],
+    "transferred, first time": [
+     0.34334763948497854,
+     0.23605150214592274,
+     0.18454935622317598,
+     0.14163090128755365,
+     0.11158798283261803,
+     0.10300429184549356,
+     0.1072961373390558,
+     0.09913793103448276,
+     0.08620689655172414,
+     0.07327586206896551
+    ]
+   },
+   "change of urgency when the next n patients by risk are also called <30, their share <30": {
+    "home, first time, 100": [
+     -0.0008832328397262446,
+     0.12,
+     7518
+    ],
+    "home, first time, 200": [
+     -0.0016396973051925334,
+     0.11,
+     7518
+    ],
+    "home, first time, 400": [
+     -0.0030117135039128273,
+     0.1075,
+     7518
+    ],
+    "home, first time, 800": [
+     -0.003719344313006079,
+     0.115,
+     7518
+    ],
+    "transferred, first time, 100": [
+     0.00034692011537795775,
+     0.17,
+     1517
+    ],
+    "transferred, first time, 200": [
+     -0.0005712097901890978,
+     0.135,
+     1517
+    ],
+    "transferred, first time, 400": [
+     -0.0018382111183905536,
+     0.12,
+     1517
+    ],
+    "transferred, first time, 800": [
+     -0.0038070218548342805,
+     0.115,
+     1517
+    ]
+   },
+   "recall as saved: home first time, transferred first time": [
+    0.021739130434782608,
+    0.5549132947976878
+   ]
+  },
+  "share of all <30 patients, share of all patients": [
+   0.24333821376281112,
+   0.4147550470034611
+  ]
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

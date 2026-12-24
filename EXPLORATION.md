@@ -464,3 +464,55 @@ Looking at the training data to understand it, oldest first. The entry format is
 - Let the kernel correct ridge, so that unusual patients fall back to ridge (tested next).
 - Combine the kernel and the products model in one experiment with chosen cut-offs.
 - Use the kernel for patients without earlier inpatient visits.
+
+## empty_payer_field_and_early_return__after_transfer_compared_with_home
+
+**Script:** explorations/empty_payer_field_and_early_return__after_transfer_compared_with_home.py
+**Question:** why does an unrecorded payer go with early returns after a transfer but not after going home: is it the patient or the place?
+**What was done:** all rows. Slopes of the empty payer field for whether and when, alone and with other columns held fixed. The same comparison inside 16 groups of first diagnoses. Then ROC-AUC of `<30` against `>30` among returning patients from administrative columns only, on the 5 folds: columns one by one, their combinations, and k-means groups. Last, whether ways of recording with many arrivals from another facility have more early returns after a transfer.
+**What we saw:**
+
+| Destination | Returning: payer recorded, empty | `<30` among returning: payer recorded, empty | Slope for when, patient fixed (error) |
+|---|---|---|---|
+| Home | 0.444, 0.458 | 0.210, 0.203 | -0.02 (0.04) |
+| Home with care | 0.564, 0.513 | 0.235, 0.239 | +0.06 (0.07) |
+| Nursing facility | 0.497, 0.494 | 0.263, 0.366 | +0.45 (0.06) |
+| Other hospital | 0.454, 0.547 | 0.322, 0.417 | +0.52 (0.12) |
+| Rehabilitation | 0.531, 0.540 | 0.513, 0.544 | +0.15 (0.16) |
+
+- It is not a different mix of patients: the slope for any transfer is 0.44 alone and 0.44 with illness, age and history fixed. It is still 0.43 with the other empty fields, specialty, source and type fixed too.
+- It appears in 15 of 16 groups of first diagnoses, for example lungs 0.27 against 0.37 and heart failure 0.28 against 0.39. The exception is rehabilitation care (0.60 against 0.58).
+- After a nursing facility it changes only when patients return, not how many. After another hospital more of them also return.
+- It is not the same for every code: strong for 3 (nursing facility) and 2 (another hospital), absent for 4 and 5.
+- Administrative columns as a whole tell more after a transfer: average ROC-AUC 0.592 one by one, 0.610 with all products of two columns (higher on all folds) and 0.607 for exact combinations. After going home: 0.534, 0.537 and 0.520.
+- Early returns as the next step of care, recorded as a new visit: hardly supported. The rate of arrivals from a facility in the same way of recording gives 0.531 after a transfer against 0.513 after home, and 0.434 after rehabilitation, the opposite direction.
+
+**What this does not show:** which hospital or which year a visit belongs to, since the file names neither. The empty field may stand for a hospital, a group of hospitals or a period. No visit was linked to another.
+**Ideas this raises:**
+- Give a timing model the combinations of administrative columns after a transfer (tested in the last experiment above).
+
+## early_returns_of_patients_sent_home_without_earlier_inpatient_visit__by_own_models_and_cost_of_more_alarms
+
+**Script:** explorations/early_returns_of_patients_sent_home_without_earlier_inpatient_visit__by_own_models_and_cost_of_more_alarms.py
+**Question:** can the `<30` patients whom hardly any model of this direction finds be found at all, and what would it cost?
+**What was done:** patients sent home (code 1) with no earlier inpatient visit: 41% of all patients and 24% of all `<30`. On the 5 folds, the ranking of two models trained on everybody was compared with models trained only on this group (about 30,400 rows, 1,990 `<30`), also with about 3,200 products of columns. `C` was chosen on inner splits. Then the riskiest patients not yet called `<30` were also called `<30`, starting from the saved predictions of the last experiment above.
+**What we saw:**
+
+| Model | `<30` against the rest | `<30` against `>30` |
+|---|---|---|
+| Two-question model with corrections and products, all patients | 0.603 | 0.521 |
+| Plain logistic regression, all patients | 0.595 | 0.520 |
+| Own model for this group | 0.592 | 0.522 |
+| Own model with products | 0.598 | 0.526 |
+| Own model for returning, used as a ranking | 0.592 | 0.484 |
+
+- The signal is not hidden by the other patients: an own model is no better.
+- What little ranking there is comes from whether they return. When is almost a guess: 0.52.
+- More patients help slowly: 0.573, 0.582 and 0.592 with a quarter, half and all of the group's patients.
+- Even the riskiest tenth has only 11% `<30`, against 33% for transferred patients without an earlier inpatient visit.
+- Also calling the next 400 of them `<30` in each fold lowers urgency by 0.003, on every fold; 800 lower it by 0.005. For transferred patients without an earlier visit the cost is 0.001 and 0.004.
+- The saved model finds 2% of them, against 55% of transferred `<30` patients without an earlier visit.
+
+**What this does not show:** that no model could do better; only linear models, with and without products, were tried on this group. The added alarms were evaluated on the validation folds to show the cost, not to choose anything.
+**Ideas this raises:**
+- Report this group separately for the final model: it is a limit of the data more than of the cut-offs.

@@ -1,0 +1,543 @@
+{
+ "name": "early_returns_after_transfer__compared_with_profiles_of_rehabilitation_and_psychiatric_stays",
+ "kind": "exploration",
+ "script": "explorations/early_returns_after_transfer__compared_with_profiles_of_rehabilitation_and_psychiatric_stays.py",
+ "question": "Half of the returning patients discharged to rehabilitation return within 30 days. If the return is the rehabilitation stay\nitself, recorded as a new visit, then patients who resemble those ARRIVING for rehabilitation (same underlying diagnoses,\nsame way of recording visits, so probably the same hospitals) should return early after a discharge to rehabilitation, and the same\nresemblance should say little after a discharge home. If early returns are complications instead, the resemblance should not matter and\nsigns of illness (earlier visits, many diagnoses) should. The same is asked for psychiatric stays and discharges to a psychiatric hospital.\nNo visit is linked to another visit: a profile is learned from all arriving patients of the training folds and applied to other patients.",
+ "machine": "pc",
+ "seconds": 5.7,
+ "peak_memory_gb": 0.27,
+ "findings": {
+  "rehabilitation stay": {
+   "arriving visits": 1087,
+   "share with an earlier inpatient visit": 0.7332106715731371,
+   "returning patients, ROC-AUC of <30 against >30 by resemblance [score, standard error]": {
+    "home (1)": {
+     "recording": 0.4926559309564487,
+     "illness": 0.4985345001057292,
+     "both": 0.49599551861440405,
+     "recording, shuffled arrivals": 0.4952698680556699,
+     "rate by payer and specialty missing": 0.4847089832016253,
+     "earlier visits": 0.5643147970823743,
+     "number of diagnoses": 0.5071127709174446,
+     "standard error if there were no signal": 0.004579369072642321,
+     "<30 and >30 patients": [
+      5012,
+      19188
+     ],
+     "share <30 among returning, by quarter of resemblance (both)": [
+      0.2097520661157025,
+      0.21041322314049588,
+      0.2046280991735537,
+      0.20363636363636364
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.0930975555390445,
+       0.09719126170307624,
+       0.09496210432456531,
+       0.08716005349977708
+      ],
+      [
+       0.3514376996805112,
+       0.3644672313865359,
+       0.37308663991677815,
+       0.3367513746470501
+      ]
+     ]
+    },
+    "home with care (6)": {
+     "recording": 0.5101345910249138,
+     "illness": 0.4690738950134165,
+     "both": 0.48741561426350394,
+     "recording, shuffled arrivals": 0.5085282863046028,
+     "rate by payer and specialty missing": 0.505370195119514,
+     "earlier visits": 0.5521221708552165,
+     "number of diagnoses": 0.5144035467725486,
+     "standard error if there were no signal": 0.008658448143473937,
+     "<30 and >30 patients": [
+      1460,
+      4661
+     ],
+     "share <30 among returning, by quarter of resemblance (both)": [
+      0.2495101241018942,
+      0.23398692810457516,
+      0.24248366013071895,
+      0.2281045751633987
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.14751163623344074,
+       0.13175796634443251,
+       0.1360544217687075,
+       0.10741138560687433
+      ],
+      [
+       0.4389545291800931,
+       0.44325098460436807,
+       0.41747225205871824,
+       0.3691371285356248
+      ]
+     ]
+    },
+    "nursing facility (3)": {
+     "recording": 0.5656648737161136,
+     "illness": 0.4951342470802649,
+     "both": 0.5430970294970795,
+     "recording, shuffled arrivals": 0.49880558251428486,
+     "rate by payer and specialty missing": 0.516833704020994,
+     "earlier visits": 0.5049969534377369,
+     "number of diagnoses": 0.4627285198881506,
+     "standard error if there were no signal": 0.008012744346032835,
+     "<30 and >30 patients": [
+      1839,
+      4414
+     ],
+     "share <30 among returning, by quarter of resemblance (both)": [
+      0.25895140664961636,
+      0.27959053103007037,
+      0.28598848368522073,
+      0.35188739603326935
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.1306981192221868,
+       0.14153649984061206,
+       0.14599936244819892,
+       0.1680484693877551
+      ],
+      [
+       0.37264902773350334,
+       0.36786738922537454,
+       0.35384124960153013,
+       0.3128188775510204
+      ]
+     ]
+    },
+    "rehabilitation (22)": {
+     "recording": 0.48007950212245487,
+     "illness": 0.5355106482480754,
+     "both": 0.5286598856032807,
+     "recording, shuffled arrivals": 0.4944240592848406,
+     "rate by payer and specialty missing": 0.5784251564860782,
+     "earlier visits": 0.4578791639686308,
+     "number of diagnoses": 0.4200819303547018,
+     "standard error if there were no signal": 0.0188180020904572,
+     "<30 and >30 patients": [
+      492,
+      452
+     ],
+     "share <30 among returning, by quarter of resemblance (both)": [
+      0.5084745762711864,
+      0.4661016949152542,
+      0.5932203389830508,
+      0.5169491525423728
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.2494331065759637,
+       0.2766439909297052,
+       0.3197278911564626,
+       0.2698412698412698
+      ],
+      [
+       0.24489795918367346,
+       0.31519274376417233,
+       0.21541950113378686,
+       0.2494331065759637
+      ]
+     ]
+    },
+    "another hospital (2)": {
+     "recording": 0.5859252725681089,
+     "illness": 0.4311815263814096,
+     "both": 0.5320383584900655,
+     "recording, shuffled arrivals": 0.524070217789214,
+     "rate by payer and specialty missing": 0.5258177043266042,
+     "earlier visits": 0.5600114067432421,
+     "number of diagnoses": 0.458620712523543,
+     "standard error if there were no signal": 0.021673819357349355,
+     "<30 and >30 patients": [
+      253,
+      596
+     ],
+     "share <30 among returning, by quarter of resemblance (both)": [
+      0.24413145539906103,
+      0.330188679245283,
+      0.32547169811320753,
+      0.29245283018867924
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.09492273730684327,
+       0.1545253863134658,
+       0.15894039735099338,
+       0.1504424778761062
+      ],
+      [
+       0.33112582781456956,
+       0.3200883002207506,
+       0.3200883002207506,
+       0.34513274336283184
+      ]
+     ]
+    },
+    "other inpatient care (5)": {
+     "recording": 0.48196781687347723,
+     "illness": 0.546362400135985,
+     "both": 0.5270907700152984,
+     "recording, shuffled arrivals": 0.4591194968553459,
+     "rate by payer and specialty missing": 0.46206583942433,
+     "earlier visits": 0.4956513116890476,
+     "number of diagnoses": 0.4351308856025836,
+     "standard error if there were no signal": 0.025270740163707693,
+     "<30 and >30 patients": [
+      222,
+      318
+     ],
+     "share <30 among returning, by quarter of resemblance (both)": [
+      0.37777777777777777,
+      0.3925925925925926,
+      0.4444444444444444,
+      0.42962962962962964
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.16541353383458646,
+       0.2188679245283019,
+       0.2339622641509434,
+       0.2188679245283019
+      ],
+      [
+       0.2857142857142857,
+       0.30943396226415093,
+       0.32452830188679244,
+       0.2792452830188679
+      ]
+     ]
+    },
+    "psychiatric hospital (28)": {
+     "recording": 0.777891156462585,
+     "illness": 0.5459183673469388,
+     "both": 0.7108843537414966,
+     "recording, shuffled arrivals": 0.5214285714285714,
+     "rate by payer and specialty missing": 0.4687074829931973,
+     "earlier visits": 0.3755102040816327,
+     "number of diagnoses": 0.551700680272109,
+     "standard error if there were no signal": 0.06734350297014738,
+     "<30 and >30 patients": [
+      49,
+      30
+     ],
+     "share <30 among returning, by quarter of resemblance (both)": [
+      0.4,
+      0.6,
+      0.6,
+      0.8947368421052632
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.21212121212121213,
+       0.2727272727272727,
+       0.40625,
+       0.625
+      ],
+      [
+       0.36363636363636365,
+       0.21212121212121213,
+       0.21875,
+       0.125
+      ]
+     ]
+    }
+   }
+  },
+  "psychiatric stay": {
+   "arriving visits": 2094,
+   "share with an earlier inpatient visit": 0.37058261700095513,
+   "returning patients, ROC-AUC of <30 against >30 by resemblance [score, standard error]": {
+    "home (1)": {
+     "recording": 0.5066747558235793,
+     "illness": 0.5078074102403491,
+     "both": 0.5096180056931116,
+     "recording, shuffled arrivals": 0.5029754974718941,
+     "rate by payer and specialty missing": 0.5053184137673353,
+     "earlier visits": 0.5657237739758136,
+     "number of diagnoses": 0.5071196958917431,
+     "standard error if there were no signal": 0.004623975636282471,
+     "<30 and >30 patients": [
+      4918,
+      18787
+     ],
+     "share <30 among returning, by quarter of resemblance (recording)": [
+      0.19487092964400202,
+      0.21903476206547418,
+      0.20384745190685116,
+      0.21211609854876814
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.09472167450326104,
+       0.09669346276353709,
+       0.09108835798255593,
+       0.09048160788775124
+      ],
+      [
+       0.38556044289397845,
+       0.34604883967844685,
+       0.355100492984452,
+       0.3381114903299204
+      ]
+     ]
+    },
+    "home with care (6)": {
+     "recording": 0.5023563390773762,
+     "illness": 0.5136182682815891,
+     "both": 0.5148685375996125,
+     "recording, shuffled arrivals": 0.5120802335356915,
+     "rate by payer and specialty missing": 0.5043498557300314,
+     "earlier visits": 0.5522259398670942,
+     "number of diagnoses": 0.515366899160291,
+     "standard error if there were no signal": 0.008576416390946274,
+     "<30 and >30 patients": [
+      1485,
+      4782
+     ],
+     "share <30 among returning, by quarter of resemblance (recording)": [
+      0.2393107849393746,
+      0.2284620293554563,
+      0.2488832163369496,
+      0.23116219667943805
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.14245907349355624,
+       0.12717770034843207,
+       0.12578397212543554,
+       0.12195121951219512
+      ],
+      [
+       0.4608150470219436,
+       0.41498257839721253,
+       0.3843205574912892,
+       0.4059233449477352
+      ]
+     ]
+    },
+    "nursing facility (3)": {
+     "recording": 0.5210403225554977,
+     "illness": 0.502362600525743,
+     "both": 0.5147865377359373,
+     "recording, shuffled arrivals": 0.5142172634546243,
+     "rate by payer and specialty missing": 0.5326140279211324,
+     "earlier visits": 0.5040562039857931,
+     "number of diagnoses": 0.46222078088116525,
+     "standard error if there were no signal": 0.008040029076334864,
+     "<30 and >30 patients": [
+      1825,
+      4393
+     ],
+     "share <30 among returning, by quarter of resemblance (recording)": [
+      0.2572347266881029,
+      0.3009646302250804,
+      0.3056628056628057,
+      0.31016731016731014
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.1327319587628866,
+       0.14916237113402062,
+       0.15141752577319587,
+       0.15463917525773196
+      ],
+      [
+       0.3865979381443299,
+       0.34085051546391754,
+       0.34052835051546393,
+       0.3472938144329897
+      ]
+     ]
+    },
+    "rehabilitation (22)": {
+     "recording": 0.49904960737878606,
+     "illness": 0.5317257527465679,
+     "both": 0.5173674792115525,
+     "recording, shuffled arrivals": 0.4923234094834493,
+     "rate by payer and specialty missing": 0.5294421395630418,
+     "earlier visits": 0.45733026477448774,
+     "number of diagnoses": 0.42517716920994997,
+     "standard error if there were no signal": 0.01877257153141653,
+     "<30 and >30 patients": [
+      497,
+      452
+     ],
+     "share <30 among returning, by quarter of resemblance (recording)": [
+      0.542016806722689,
+      0.5147679324894515,
+      0.5021097046413502,
+      0.5358649789029536
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.3087248322147651,
+       0.2757847533632287,
+       0.2623318385650224,
+       0.26681614349775784
+      ],
+      [
+       0.2595078299776286,
+       0.26681614349775784,
+       0.2600896860986547,
+       0.226457399103139
+      ]
+     ]
+    },
+    "another hospital (2)": {
+     "recording": 0.4998482088646023,
+     "illness": 0.47519939835513597,
+     "both": 0.4984199922724513,
+     "recording, shuffled arrivals": 0.529702765358503,
+     "rate by payer and specialty missing": 0.511015206711928,
+     "earlier visits": 0.5757472263619805,
+     "number of diagnoses": 0.4844517580173318,
+     "standard error if there were no signal": 0.021963534051359843,
+     "<30 and >30 patients": [
+      244,
+      594
+     ],
+     "share <30 among returning, by quarter of resemblance (recording)": [
+      0.24761904761904763,
+      0.34285714285714286,
+      0.2966507177033493,
+      0.27751196172248804
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.11581291759465479,
+       0.155902004454343,
+       0.13839285714285715,
+       0.13392857142857142
+      ],
+      [
+       0.35634743875278396,
+       0.2806236080178174,
+       0.3392857142857143,
+       0.3482142857142857
+      ]
+     ]
+    },
+    "other inpatient care (5)": {
+     "recording": 0.4450740522246716,
+     "illness": 0.524870369795386,
+     "both": 0.4933321948644704,
+     "recording, shuffled arrivals": 0.41144782190207096,
+     "rate by payer and specialty missing": 0.44508957680007455,
+     "earlier visits": 0.4987425093923681,
+     "number of diagnoses": 0.42474462073462294,
+     "standard error if there were no signal": 0.02583711946644009,
+     "<30 and >30 patients": [
+      214,
+      301
+     ],
+     "share <30 among returning, by quarter of resemblance (recording)": [
+      0.5038759689922481,
+      0.4186046511627907,
+      0.32558139534883723,
+      0.4140625
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.26,
+       0.252,
+       0.15261044176706828,
+       0.1927710843373494
+      ],
+      [
+       0.264,
+       0.32,
+       0.3293172690763052,
+       0.2931726907630522
+      ]
+     ]
+    },
+    "psychiatric hospital (28)": {
+     "recording": 0.5036630036630036,
+     "illness": 0.4207875457875458,
+     "both": 0.4404761904761905,
+     "recording, shuffled arrivals": 0.5787545787545788,
+     "rate by payer and specialty missing": 0.6227106227106227,
+     "earlier visits": 0.3942307692307692,
+     "number of diagnoses": 0.5645604395604396,
+     "standard error if there were no signal": 0.07203648512563053,
+     "<30 and >30 patients": [
+      39,
+      28
+     ],
+     "share <30 among returning, by quarter of resemblance (recording)": [
+      0.47058823529411764,
+      0.7058823529411765,
+      0.6470588235294118,
+      0.5
+     ],
+     "all patients by the same quarters: share <30, share >30": [
+      [
+       0.14285714285714285,
+       0.5357142857142857,
+       0.4074074074074074,
+       0.3333333333333333
+      ],
+      [
+       0.2857142857142857,
+       0.21428571428571427,
+       0.2222222222222222,
+       0.2962962962962963
+      ]
+     ]
+    }
+   }
+  },
+  "by payer and whether the specialty was recorded": {
+   "?, specialty known": {
+    "rehabilitation stays per 1000 visits": 23.01148249732695,
+    "share <30 among returning after rehabilitation": 0.5774647887323944,
+    "share <30 among returning after home": 0.19734469759055892,
+    "returning after rehabilitation": 142
+   },
+   "?, specialty missing": {
+    "rehabilitation stays per 1000 visits": 8.550488599348535,
+    "share <30 among returning after rehabilitation": 0.5037593984962406,
+    "share <30 among returning after home": 0.21298701298701297,
+    "returning after rehabilitation": 133
+   },
+   "MC, specialty known": {
+    "rehabilitation stays per 1000 visits": 6.145809326265653,
+    "share <30 among returning after rehabilitation": 0.41841004184100417,
+    "share <30 among returning after home": 0.22125040492387432,
+    "returning after rehabilitation": 239
+   },
+   "MC, specialty missing": {
+    "rehabilitation stays per 1000 visits": 15.23880319643189,
+    "share <30 among returning after rehabilitation": 0.5476190476190477,
+    "share <30 among returning after home": 0.19272727272727272,
+    "returning after rehabilitation": 210
+   },
+   "SP, specialty known": {
+    "rehabilitation stays per 1000 visits": 0.36954915003695493,
+    "share <30 among returning after rehabilitation": 0.39473684210526316,
+    "share <30 among returning after home": 0.19135802469135801,
+    "returning after rehabilitation": 38
+   },
+   "SP, specialty missing": {
+    "rehabilitation stays per 1000 visits": 10.462555066079295,
+    "share <30 among returning after rehabilitation": 0.9210526315789473,
+    "share <30 among returning after home": 0.1934477379095164,
+    "returning after rehabilitation": 38
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

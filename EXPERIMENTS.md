@@ -2993,3 +2993,356 @@ Not needed
 ### Ideas this raises
 - One experiment that averages the kernel and the products model, with chosen cut-offs.
 - Choose the width on several inner splits, or by ranking instead of urgency.
+
+## logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties), 3 (logistic regression, cut-offs), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; linear_regression__number_levels_plus_products_of_discharge_with_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Discharge destination and timing
+**Researcher was in:** BROAD
+**Motivated by:** `effects_of_columns_on_whether_and_when__by_kind_of_discharge_destination` showed that slopes differ between destinations with other columns fixed. The script and its hypothesis were inherited from the stopped researcher, whose reason for choosing it over the alternatives was not recorded.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than without corrections on every fold.
+- Why we expect it: (1) what goes with an early return differs between destinations, and one weight per column cannot describe this. (2) The small destinations have too few rows for their own model, so they must borrow the common weights and only correct them.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if corrections for shuffled destinations give half of the gain or more, or if patients not sent home are not ranked better within their destination. Reason 2 is wrong if a separate model per destination ranks `<30` as well within the destinations other than home.
+
+### Setup
+- Input features: as in the compared logistic regression (8 numbers scaled, the rest one-hot, `?` its own category, categories under 50 training rows merged). One extra copy of every column is added per kind of destination, zero for all other patients. The six kinds are home; home with care; nursing facility; rehabilitation; other hospital; died, hospice, unknown or other.
+- Model: one multinomial logistic regression. A weight is the common weight plus the correction of the destination.
+- Training choices: L2 penalty. "Freedom" is the `C` of the corrections as a share of the `C` of the common weights; 0 means no corrections. Class factors as in the compared model.
+- Rows used: all
+- Before the real run, only the inner search was changed to start each `C` from the previous solution, to save time. It took 26 minutes.
+
+### Model selection
+- What was being chosen: `C`, the freedom and the two class factors.
+- Values tried: `C` = 0.01, 0.03, 0.1; freedom = 0, 0.03, 0.1, 0.3, 1.
+- How the winner was picked: highest urgency score on 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.03, 0.01, 0.03, 0.03, 0.03; freedom = 0.1, 0.3, 0.1, 0.3, 0.1. Factors for `>30`: 1.49, 1.46, 1.46, 1.53, 1.42. Factors for `<30`: 4.37, 4.16, 4.26, 4.37, 4.16. The freedom is never at the edge; `C` is at its lower edge on fold 2.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.478 | 0.488 | 0.482 | 0.472 | 0.474 | 0.476 |
+| Urgency score, training | 0.502 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.005 | +0.004 | +0.005 | +0.001 | +0.006 |
+| Urgency score minus `linear_regression__number_levels_plus_products_of_discharge_with_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.002 | -0.002 | -0.001 | +0.001 | -0.001 |
+| ROC-AUC <30, validation | 0.683 | 0.693 | 0.691 | 0.669 | 0.678 | 0.686 |
+| ROC-AUC <30, training | 0.710 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.006 | +0.005 | +0.008 | +0.005 | +0.009 |
+| ROC-AUC <30 minus `linear_regression__number_levels_plus_products_of_discharge_with_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.003 | +0.002 | +0.005 | +0.003 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.686 | 0.623 | 0.652 | - | 0.705 |
+| >30 | 0.476 | 0.429 | 0.451 | - | 0.666 |
+| <30 | 0.218 | 0.381 | 0.277 | 0.331 | 0.683 |
+
+Macro-F1: 0.460. Accuracy: 0.528.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,732 | 11,728 | 6,895 |
+| >30 | 11,143 | 13,725 | 7,121 |
+| <30 | 2,965 | 3,374 | 3,906 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds, by 0.005 to 0.009 (0.677 to 0.683).
+- **Reason: Partly confirmed.** Effects do differ between destinations; that small destinations must borrow the common weights was rejected.
+
+### Explanation
+- Reason: one weight per column cannot describe all destinations.
+  Test 1: give the corrections to shuffled destinations, at `C` = 0.03.
+  Result: ROC-AUC of `<30` falls to 0.6755 (freedom 0.1) and 0.6723 (0.3). It is 0.6771 without corrections, and 0.6833 and 0.6835 with the true destinations. Confirmed: the gain does not come from having more weights.
+  Test 2: ROC-AUC of `<30` within each destination, without and with corrections.
+  Result: rehabilitation 0.573 to 0.642, other hospital 0.646 to 0.690, nursing facility 0.586 to 0.604, home with care 0.636 to 0.645, home 0.669 to 0.672. The mixed group (died, hospice, unknown or other) stays at 0.73. Confirmed.
+- **Small destinations must borrow the common weights:** rejected. Separate models rank as well or better: rehabilitation 0.659 against 0.642, other hospital 0.701 against 0.690, nursing facility 0.603 against 0.604, home with care 0.643 against 0.645. The two smallest also keep improving with more freedom (rehabilitation 0.637, 0.653 and 0.665 at freedom 0.1, 0.3 and 1). The common weights, set mainly by patients sent home, mislead them more than having few rows harms them. Over all patients, one model with corrections (0.683) still beats separate models (0.682) on 4 of 5 folds, so sharing helps elsewhere.
+- Whether or when? Both improve: `<30` against `>30` 0.621 to 0.626, and `>30` against NO 0.697 to 0.700.
+- Overfitting: training ROC-AUC of `<30` is 0.710 against 0.683 in validation. Validation falls again at freedom 1 (0.6814).
+- Who is found? With equally many alarms (19.6% of patients), recall of `<30` patients without an earlier inpatient visit rises from 0.143 to 0.185; for everybody it rises only from 0.387 to 0.396. Recall rises for other hospitals (0.66 to 0.77) and falls for the mixed group (0.38 to 0.30). Alarms move more than they multiply.
+- Largest stable corrections for `<30` against `>30`: an empty payer field is negative for home (-0.14) and positive for a nursing facility (+0.16), on all 5 folds. The number of diagnoses (-0.10) and earlier emergency visits (-0.13) are negative after rehabilitation.
+- Urgency: +0.004 over the plain model on all folds. Against the products of the destination in linear regression, no clear difference (-0.001). The accuracy gain over the plain model (0.0075) is below the lucky-winner margin (0.0133).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Correct only the administrative columns, to see whether the reversals are about records or illness.
+- Let whether and when have their own corrections.
+
+## logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_of_administrative_columns_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_of_administrative_columns_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Discharge destination and timing
+**Researcher was in:** FOCUS
+**Motivated by:** in the model that corrects everything, the largest and most stable corrections belonged to payer, specialty and admission columns. Knowing what reverses matters more than tuning the freedom per destination, which could only help small groups.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than without corrections on every fold, although only payer, medical specialty, admission type, admission source and the discharge code are corrected.
+- Why we expect it: (1) what changes between destinations is mostly what the administration says, less what illness and history say. (2) These columns stand for the hospital through what it leaves empty, so markers of empty or unknown fields carry most of this.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if correcting only illness, treatment and history gains as much or more. Reason 2 is wrong if the markers of empty fields keep less than half of the administrative gain.
+
+### Setup
+- Input features: as in the compared model, but only 85 of 710 encoded columns (fold 1) get copies.
+- Model: as in the compared model.
+- Training choices: the same grids; only the set of corrected columns differs.
+- Rows used: all
+
+### Model selection
+- What was being chosen: `C`, the freedom and the class factors.
+- Values tried: `C` = 0.01, 0.03, 0.1; freedom = 0, 0.03, 0.1, 0.3, 1.
+- How the winner was picked: highest urgency score on 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.03, 0.01, 0.03, 0.03, 0.03; freedom = 1, 1, 1, 1, 0.3. Factors for `>30`: 1.49, 1.46, 1.49, 1.49, 1.49. Factors for `<30`: 4.37, 4.48, 4.48, 4.26, 4.26.
+- The freedom is at the upper edge on 4 folds. It was kept so that only the corrected columns differ from the compared model. The two-question experiment below tried 3, and the experiment after it tried 10 and 30, which were worse.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.478 | 0.491 | 0.480 | 0.471 | 0.474 | 0.476 |
+| Urgency score, training | 0.497 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.008 | +0.002 | +0.005 | +0.000 | +0.005 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.004 | -0.002 | -0.001 | -0.001 | -0.000 |
+| ROC-AUC <30, validation | 0.682 | 0.695 | 0.689 | 0.667 | 0.678 | 0.683 |
+| ROC-AUC <30, training | 0.705 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.006 | +0.008 | +0.003 | +0.006 | +0.005 | +0.006 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | +0.002 | -0.002 | -0.002 | -0.000 | -0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.684 | 0.622 | 0.651 | - | 0.702 |
+| >30 | 0.474 | 0.435 | 0.453 | - | 0.664 |
+| <30 | 0.223 | 0.377 | 0.280 | 0.331 | 0.682 |
+
+Macro-F1: 0.461. Accuracy: 0.529.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,689 | 12,076 | 6,590 |
+| >30 | 11,200 | 13,906 | 6,883 |
+| <30 | 2,987 | 3,396 | 3,862 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds, by 0.003 to 0.008 (0.677 to 0.682).
+- **Reason: Partly confirmed.** Administrative corrections are not clearly worth more than medical ones; empty fields keep just over half of the administrative gain.
+
+### Explanation
+- Reason: mostly the administrative columns change their meaning.
+  Test: correct one set of columns at a time, at `C` = 0.03. Gain in ROC-AUC, average of 5 folds:
+
+| Corrected columns | `<30`, freedom 0.1 | `<30`, freedom 0.3 | `<30` against `>30`, freedom 0.3 | `>30` against NO, freedom 0.3 |
+|---|---|---|---|---|
+| Administrative | +0.0037 | +0.0048 | +0.0052 | +0.0006 |
+| Illness, treatment and history | +0.0038 | +0.0038 | +0.0019 | +0.0015 |
+| Age, gender and race | +0.0008 | +0.0010 | -0.0006 | +0.0013 |
+| Everything | +0.0063 | +0.0064 | +0.0043 | +0.0028 |
+| Discharge code only | +0.0001 | +0.0003 | +0.0001 | +0.0001 |
+
+  Result: a tie at freedom 0.1, and more for administrative columns only at 0.3. Not confirmed for `<30` as a whole.
+- What the table adds: the two sets answer different questions. Administrative corrections help almost only with *when*; medical ones help with both. This was not predicted, so the next experiment tests it.
+- Reason: empty or unknown fields carry most of it.
+  Test: correct only the 10 markers of empty fields and the discharge code.
+  Result: +0.0021 of +0.0037, and +0.0027 of +0.0048: 56% to 57%. It passes its test, but the named values alone keep more (+0.0028 and +0.0040). The two overlap, so empty fields are not the only carrier.
+- Where does it help? ROC-AUC of `<30` within a destination, gain at freedom 0.3:
+
+| Destination | Administrative | Illness, treatment and history | Payer alone | Number of diagnoses alone |
+|---|---|---|---|---|
+| Nursing facility | +0.017 | +0.006 | +0.012 | +0.006 |
+| Rehabilitation | +0.034 | +0.050 | +0.003 | +0.023 |
+| Other hospital | +0.035 | +0.031 | +0.011 | +0.008 |
+| Home | +0.001 | +0.002 | +0.001 | +0.001 |
+
+  Nursing facilities differ mainly in what the records say, rehabilitation more in what illness and history say.
+- What the empty payer field means (training rows, average over folds): `<30` among returning patients is 0.263 with a recorded payer and 0.366 with an empty one after a nursing facility, 0.322 and 0.417 after another hospital, but 0.210 and 0.203 after home. So it is not a true reversal: the field matters after a transfer and not after home.
+- Against correcting everything, no clear difference in `<30` ROC-AUC (-0.001, folds disagree) or urgency (+0.000).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Let whether and when choose different corrected columns.
+- Find out whether the empty payer field describes the patient or the place.
+
+## logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Discharge destination and timing
+**Researcher was in:** FOCUS
+**Motivated by:** administrative corrections helped almost only with when, medical ones with both. This tests the central idea of the direction: two questions, each with its own inputs.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold than that of the single model that corrects everything with one freedom.
+- Why we expect it: in when, the destination changes what administrative columns say; in whether, what illness, history and age say. A single model corrects everything for both and so fits noise.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if both questions choose the same corrected columns in most folds, or if exchanging the sets costs less than 0.001 ROC-AUC of `<30` on average.
+
+### Setup
+- Input features: as before. Each question gets copies for each kind of destination of no columns, the administrative ones, all others, or everything.
+- Model: model 1 learns P(returns) on all rows. Model 2 learns P(within 30 days) on returning patients. Their products give the three probabilities, then class factors are chosen.
+- Training choices: each question chooses by its own inner log loss, because trying all pairs with the urgency score was too slow. The compared two-question model without corrections chose by urgency, so against it two things differ. The check "no corrections" below was chosen in the same way as this model.
+- Rows used: all; model 2 uses the returning patients.
+
+### Model selection
+- What was being chosen: for each question the corrected columns, their freedom and `C`; then two class factors.
+- Values tried: freedom 0.1, 0.3, 1, 3; `C` = 0.03, 0.1 for whether and 0.01, 0.03 for when.
+- How the winner was picked: lowest inner log loss of each question, 3 splits; factors by inner urgency.
+- Winner in each of the 5 folds: whether: everything on all folds, with freedom 0.1, 0.1, 0.1, 0.1, 0.3 and `C` = 0.1, 0.1, 0.1, 0.1, 0.03. When: administrative with freedom 3 on folds 1, 3, 4 and 5, everything with freedom 0.3 on fold 2, always `C` = 0.03. Factors for `>30`: 1.49, 1.46, 1.46, 1.53, 1.46. Factors for `<30`: 4.37, 3.96, 4.06, 4.26, 4.37.
+- Freedom 3 is the edge; the next experiment shows that 10 and 30 are worse.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.479 | 0.492 | 0.479 | 0.472 | 0.476 | 0.477 |
+| Urgency score, training | 0.501 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.004 | -0.003 | -0.000 | +0.002 | +0.001 |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.011 | -0.001 | +0.003 | +0.002 | +0.005 |
+| ROC-AUC <30, validation | 0.685 | 0.698 | 0.690 | 0.671 | 0.681 | 0.687 |
+| ROC-AUC <30, training | 0.710 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.005 | -0.001 | +0.002 | +0.003 | +0.001 |
+| ROC-AUC <30 minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.008 | +0.010 | +0.004 | +0.009 | +0.007 | +0.009 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.686 | 0.626 | 0.655 | - | 0.705 |
+| >30 | 0.475 | 0.442 | 0.457 | - | 0.666 |
+| <30 | 0.225 | 0.368 | 0.279 | 0.326 | 0.685 |
+
+Macro-F1: 0.464. Accuracy: 0.533.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,904 | 12,167 | 6,284 |
+| >30 | 11,162 | 14,134 | 6,693 |
+| <30 | 2,996 | 3,478 | 3,771 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` rises on 4 folds (+0.002 on average) but falls by 0.001 on fold 2.
+- **Reason: Partly confirmed.** The questions choose different columns and exchanging costs 0.002; that the single model fits more noise is not supported.
+
+### Explanation
+- Reason: the destination changes different columns in each question.
+  Test 1: compare the chosen sets.
+  Result: different on 4 of 5 folds. When chose administrative columns, but whether chose everything, not only the medical columns as expected. Passed, in a weaker form.
+  Test 2: exchange the sets.
+  Result: ROC-AUC of `<30` 0.6833 instead of 0.6854, 0.0021 lower. The cost is zero on fold 2, where both chose the same set, and on fold 5. Passed.
+- ROC-AUC by corrected columns, average of 5 folds:
+
+| Corrected | `<30` against `>30`, by when | NO against the rest, by whether |
+|---|---|---|
+| None | 0.6226 | 0.7007 |
+| Administrative | 0.6280 | 0.7024 |
+| All others | 0.6238 | 0.7044 |
+| Everything | 0.6264 | 0.7050 |
+
+- **The single model fits more noise:** not supported. Training ROC-AUC of `<30` is 0.710 for both models.
+- Both questions matter: correcting only whether (everything) raises `<30` from 0.6777 to 0.6820, only when (administrative) to 0.6823, and both to 0.6852.
+- Compared with the two-question model without corrections, ROC-AUC of `<30` rises on all folds (+0.008 on average). Urgency rises by 0.004 on average, but not on fold 2.
+- Who is still missed? With equally many alarms, recall by group:
+
+| `<30` patients | Per fold | No corrections | Single model | This model |
+|---|---|---|---|---|
+| Home, no earlier inpatient visit | 499 | 0.014 | 0.011 | 0.013 |
+| Home, earlier inpatient visit | 509 | 0.464 | 0.482 | 0.482 |
+| Elsewhere, no earlier inpatient visit | 528 | 0.251 | 0.328 | 0.320 |
+| Elsewhere, earlier inpatient visit | 513 | 0.744 | 0.681 | 0.689 |
+
+  Corrections find patients sent elsewhere at their first inpatient visit. They find nobody new among those sent home for the first time.
+- Urgency against the single model: no clear difference (+0.001, folds disagree).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Describe the way of recording as a whole when predicting timing after a transfer.
+- Look separately at patients sent home without an earlier inpatient visit.
+
+## logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (products, penalties), 3, 5, 7 (k-means, in a check)
+**Compared with:** logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Discharge destination and timing
+**Researcher was in:** FOCUS
+**Motivated by:** `empty_payer_field_and_early_return__after_transfer_compared_with_home`: combinations of administrative columns ranked timing after a transfer better than single columns on every fold. This tests whether that survives next to all other columns.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold than without the products.
+- Why we expect it: after a transfer, an empty payer field shifts returns to within 30 days without changing how many return. It probably stands for a group of hospitals, and a combination of administrative columns comes closer to naming one. This should help only with when, and only after a transfer.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if the same products for patients sent home gain half as much or more there, if the products help whether as much as when, or if more freedom for the single columns gives half of the gain or more.
+
+### Setup
+- Input features: as in the compared model. The when model also gets products of two values from different columns among payer, specialty, admission type, admission source and "weight not recorded". They are zero unless the patient went to a nursing facility, rehabilitation or another hospital. Pairs with at least 50 returning transferred training patients are kept: 145 to 147.
+- Model: the whether model and the corrections are exactly those of the compared model.
+- Training choices: products have their own freedom, like the corrections.
+- Rows used: all; when uses the returning patients.
+
+### Model selection
+- What was being chosen: `C` of when, the freedom of the products and the class factors.
+- Values tried: `C` = 0.01, 0.03; freedom = 0 (no products), 0.1, 0.3, 1, 3, 10.
+- How the winner was picked: inner log loss of when, 3 splits; factors by inner urgency.
+- Winner in each of the 5 folds: `C` = 0.03 on all; freedom = 3, 1, 3, 3, 1. Factors for `>30`: 1.49, 1.49, 1.46, 1.53, 1.46. Factors for `<30`: 4.37, 4.37, 3.96, 4.26, 4.16.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.481 | 0.494 | 0.482 | 0.471 | 0.478 | 0.481 |
+| Urgency score, training | 0.503 | - | - | - | - | - |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.003 | -0.001 | +0.001 | +0.003 |
+| ROC-AUC <30, validation | 0.686 | 0.699 | 0.691 | 0.672 | 0.682 | 0.687 |
+| ROC-AUC <30, training | 0.713 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | +0.001 | +0.001 | +0.001 | +0.000 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.687 | 0.622 | 0.653 | - | 0.705 |
+| >30 | 0.476 | 0.450 | 0.462 | - | 0.666 |
+| <30 | 0.228 | 0.371 | 0.282 | 0.329 | 0.686 |
+
+Macro-F1: 0.466. Accuracy: 0.534.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,715 | 12,354 | 6,286 |
+| >30 | 11,071 | 14,381 | 6,537 |
+| <30 | 2,933 | 3,515 | 3,797 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds, but only by 0.0005 to 0.0013.
+- **Reason: Confirmed.** The products help with when, only after a transfer, and freedom does not replace them; that they name hospitals remains an interpretation.
+
+### Explanation
+- Size where it should act: ROC-AUC of `<30` against `>30` among returning transferred patients rises from 0.6363 to 0.6493, on every fold. Over all patients little is left, because only about 30% of `<30` patients were transferred to these places.
+- Reason: it is special to transfers.
+  Test: the same kind of products for patients sent home, freedom 0.3, 1 and 3.
+  Result: their own ranking changes by +0.0008, -0.0011 and -0.0035, against +0.013 after a transfer. ROC-AUC of `<30` overall falls. Confirmed.
+- Reason: it is about when, not whether.
+  Test: put the same products into the whether question.
+  Result: ROC-AUC for returning, transferred patients, rises by at most 0.0039 (0.6445 to 0.6484), less than a third of the gain in when. ROC-AUC of `<30` does not rise. Confirmed.
+- Reason: it is the combination, not more freedom for single columns.
+  Test: corrections with freedom 10 and 30, no products.
+  Result: 0.6353 and 0.6314 for the transferred, below 0.6363. Confirmed. This also shows that the edge found before was no problem.
+- Groups of similar records found by k-means without labels, instead of products: 0.6389 with 10 groups and 0.6406 with 30. They hold 20% to 33% of the gain.
+- Within destinations, `<30` improves after a nursing facility (0.608 to 0.616) and another hospital (0.696 to 0.701), but falls after rehabilitation on 4 of 5 folds (0.638 to 0.632). One set of products is shared by all three places.
+- With equally many alarms, recall rises from 0.464 to 0.491 for transferred patients without an earlier inpatient visit, on every fold. It does not change for the other groups.
+- Urgency: no clear difference (+0.002, fold 3 is lower).
+- What this does not show: the file names neither the hospital nor the year. A period when payers were not recorded would look the same. In both cases the gain may not carry over to other hospitals.
+
+Against older models (`common.compare`):
+
+| Compared with | ROC-AUC `<30` | Urgency | Recall `<30` |
+|---|---|---|---|
+| Plain logistic regression with chosen cut-offs | +0.0095, all folds | +0.0070, all folds | -0.0145, folds disagree |
+| `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.0060, all folds | -0.0018, folds disagree | -0.0212, folds disagree |
+| `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share` | +0.0022, folds disagree | +0.0001, folds disagree | -0.0995, lower on all folds |
+
+The kernel finds many more `<30` patients (1,280 that this model misses, against 261 the other way) at the cost of lower precision (0.026 lower than this model). The two make different trade-offs with nearly equal urgency.
+
+### Verified
+Not needed. If this model becomes a candidate for the final choice, the claim that the way of recording is real information deserves a verifier.
+
+### Ideas this raises
+- Add these products and corrections to the model with products of common columns, which is better on NO and `>30`.
+- Leave rehabilitation out of the shared products.
