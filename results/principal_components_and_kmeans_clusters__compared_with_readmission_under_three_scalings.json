@@ -1,0 +1,1214 @@
+{
+ "name": "principal_components_and_kmeans_clusters__compared_with_readmission_under_three_scalings",
+ "kind": "exploration",
+ "script": "explorations/principal_components_and_kmeans_clusters__compared_with_readmission_under_three_scalings.py",
+ "question": "Do the directions along which visits vary most, and the groups k-means finds, carry information about readmission? How does\nthat depend on the scaling of the 0/1 columns? What are the clusters about, and are they stable?",
+ "machine": "pc",
+ "seconds": 709.7,
+ "peak_memory_gb": 1.35,
+ "findings": {
+  "groups made by original columns": {
+   "discharge_disposition_id": {
+    "groups": 26,
+    "ROC-AUC NO": 0.5582864771014362,
+    "ROC-AUC >30": 0.5433034738401514,
+    "ROC-AUC <30": 0.5881030007910035,
+    "cross-entropy removed, %": 2.147795409007397
+   },
+   "number_inpatient": {
+    "groups": 21,
+    "ROC-AUC NO": 0.6135492611716329,
+    "ROC-AUC >30": 0.5730933028852281,
+    "ROC-AUC <30": 0.6169567757652313,
+    "cross-entropy removed, %": 3.4573976453825317
+   },
+   "diag_1": {
+    "groups": 711,
+    "ROC-AUC NO": 0.5864868847205584,
+    "ROC-AUC >30": 0.5738411197689737,
+    "ROC-AUC <30": 0.5701003853492227,
+    "cross-entropy removed, %": 1.4920450955624054
+   },
+   "discharge_disposition_id and number_inpatient": {
+    "groups": 206,
+    "ROC-AUC NO": 0.6508523640226626,
+    "ROC-AUC >30": 0.602805150140553,
+    "ROC-AUC <30": 0.6676769407551166,
+    "cross-entropy removed, %": 5.5502019206691955
+   }
+  },
+  "0/1 columns as they are": {
+   "components": 731,
+   "first d components: share of variance, share of linear signal for NO, >30, <30": {
+    "1": [
+     0.11189228988095207,
+     0.10317844901455644,
+     0.06562293257109134,
+     0.11330238927350118
+    ],
+    "2": [
+     0.19147553618677757,
+     0.500605018062396,
+     0.40081785702104644,
+     0.3828329978688942
+    ],
+    "5": [
+     0.3490856636162694,
+     0.511100012670187,
+     0.4011750282343588,
+     0.45335819037304886
+    ],
+    "10": [
+     0.5186994172538877,
+     0.5677011270683586,
+     0.42523744290087867,
+     0.5687683616970151
+    ],
+    "20": [
+     0.6731372852062221,
+     0.5920818987203095,
+     0.46923955406763546,
+     0.6099384069463022
+    ],
+    "50": [
+     0.8253706175229047,
+     0.7073027720130255,
+     0.6836098112467456,
+     0.6466446989814714
+    ],
+    "100": [
+     0.9010820926053212,
+     0.844002820500465,
+     0.839950156787473,
+     0.7812122443387816
+    ],
+    "200": [
+     0.9534468536701707,
+     0.9293834712664581,
+     0.9241784683647875,
+     0.8898189039215405
+    ],
+    "300": [
+     0.9730302528578756,
+     0.9715720962033441,
+     0.96969708013289,
+     0.9276180097094086
+    ],
+    "400": [
+     0.9840486683508719,
+     0.9851173001773847,
+     0.9855458906939266,
+     0.9612585766784906
+    ],
+    "500": [
+     0.99104036490601,
+     0.9904919863098252,
+     0.988929636087137,
+     0.9869028262037317
+    ],
+    "600": [
+     0.9959719837576936,
+     0.9972484187731805,
+     0.9963335169204961,
+     0.9938149711723767
+    ],
+    "731": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "R squared of all components, chance removed: NO, >30, <30": [
+    0.12993242098401872,
+    0.07680340585578983,
+    0.05048097836778634
+   ],
+   "10 most informative components for <30: rank by variance, share of signal, main columns": [
+    [
+     2,
+     0.2695306085953932,
+     [
+      "number_emergency +0.52",
+      "number_inpatient +0.52",
+      "number_outpatient +0.41",
+      "num_procedures -0.38",
+      "number_diagnoses +0.22"
+     ]
+    ],
+    [
+     1,
+     0.11330238927350128,
+     [
+      "num_medications -0.55",
+      "time_in_hospital -0.50",
+      "number_diagnoses -0.36",
+      "num_lab_procedures -0.36",
+      "num_procedures -0.30"
+     ]
+    ],
+    [
+     7,
+     0.06795096139587384,
+     [
+      "number_emergency -0.55",
+      "number_inpatient +0.49",
+      "time_in_hospital +0.39",
+      "num_procedures -0.29",
+      "number_diagnoses -0.24"
+     ]
+    ],
+    [
+     4,
+     0.04114327324883835,
+     [
+      "number_diagnoses +0.59",
+      "number_outpatient +0.41",
+      "number_emergency -0.40",
+      "number_inpatient -0.30",
+      "change_No +0.16"
+     ]
+    ],
+    [
+     97,
+     0.03477111689301621,
+     [
+      "discharge_disposition_id_11 -0.37",
+      "diag_3_599 +0.36",
+      "diag_2_585 +0.30",
+      "diag_1_276 +0.24",
+      "diag_2_250.02 -0.23"
+     ]
+    ],
+    [
+     5,
+     0.028101811878376574,
+     [
+      "change_No +0.37",
+      "change_Ch -0.37",
+      "num_procedures +0.34",
+      "number_inpatient +0.32",
+      "diabetesMed_Yes -0.29"
+     ]
+    ],
+    [
+     6,
+     0.02683842380309438,
+     [
+      "number_outpatient -0.64",
+      "number_diagnoses +0.51",
+      "num_lab_procedures -0.46",
+      "number_inpatient +0.17",
+      "num_procedures -0.11"
+     ]
+    ],
+    [
+     8,
+     0.021012095492315093,
+     [
+      "time_in_hospital -0.53",
+      "number_inpatient +0.47",
+      "number_emergency -0.41",
+      "num_procedures +0.30",
+      "num_lab_procedures +0.24"
+     ]
+    ],
+    [
+     92,
+     0.01684782512077667,
+     [
+      "diag_3_599 -0.50",
+      "diag_1_38 -0.33",
+      "discharge_disposition_id_11 -0.30",
+      "max_glu_serum_Norm +0.27",
+      "max_glu_serum_>200 -0.25"
+     ]
+    ],
+    [
+     84,
+     0.016351485985560632,
+     [
+      "diag_1_434 -0.48",
+      "discharge_disposition_id_22 -0.29",
+      "diag_2_707 +0.28",
+      "discharge_disposition_id_2 +0.27",
+      "diag_2_414 -0.23"
+     ]
+    ]
+   ],
+   "first 5 components: main columns": [
+    [
+     "num_medications -0.55",
+     "time_in_hospital -0.50",
+     "number_diagnoses -0.36",
+     "num_lab_procedures -0.36",
+     "num_procedures -0.30",
+     "number_inpatient -0.16",
+     "discharge_disposition_id_1 +0.10"
+    ],
+    [
+     "number_emergency +0.52",
+     "number_inpatient +0.52",
+     "number_outpatient +0.41",
+     "num_procedures -0.38",
+     "number_diagnoses +0.22",
+     "num_medications -0.15",
+     "admission_source_id_7 +0.11"
+    ],
+    [
+     "num_lab_procedures +0.56",
+     "num_procedures -0.47",
+     "number_outpatient -0.35",
+     "admission_source_id_7 +0.25",
+     "admission_type_id_1 +0.24",
+     "admission_source_id_1 -0.20",
+     "num_medications -0.20"
+    ],
+    [
+     "number_diagnoses +0.59",
+     "number_outpatient +0.41",
+     "number_emergency -0.40",
+     "number_inpatient -0.30",
+     "change_No +0.16",
+     "change_Ch -0.16",
+     "insulin_No +0.15"
+    ],
+    [
+     "change_No +0.37",
+     "change_Ch -0.37",
+     "num_procedures +0.34",
+     "number_inpatient +0.32",
+     "diabetesMed_Yes -0.29",
+     "diabetesMed_No +0.29",
+     "insulin_No +0.28"
+    ]
+   ],
+   "clusters": {
+    "2": {
+     "ROC-AUC NO": 0.5577835370458223,
+     "ROC-AUC >30": 0.5361414107290092,
+     "ROC-AUC <30": 0.5616734004047008,
+     "cross-entropy removed, %": 0.7972592849653015,
+     "variance inside clusters": 0.9291287660598755,
+     "largest cluster": 0.6038595396173381,
+     "clusters under 0.5% of rows": 0.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.09207036013419942,
+      0.1417802460672576
+     ]
+    },
+    "5": {
+     "ROC-AUC NO": 0.5965298846255502,
+     "ROC-AUC >30": 0.5734710806208092,
+     "ROC-AUC <30": 0.5767782527552809,
+     "cross-entropy removed, %": 1.842586251897238,
+     "variance inside clusters": 0.8271175622940063,
+     "largest cluster": 0.32972598513873724,
+     "clusters under 0.5% of rows": 0.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.07900007896583192,
+      0.17200041238126684
+     ],
+     "agreement of clusters from two halves (1 same, 0 chance)": 0.7116985973891727,
+     "what clusters are about: shared information with columns": {
+      "number_diagnoses": 0.2555560985132959,
+      "num_lab_procedures": 0.14110609597823232,
+      "num_medications": 0.1286223364695862,
+      "time_in_hospital": 0.12226239368982701,
+      "num_procedures": 0.12166111116857117,
+      "admission_source_id": 0.09327683372126028,
+      "admission_type_id": 0.08128670460060554,
+      "diag_1": 0.04951793677850807
+     },
+     "shared information with readmitted": 0.012194136673099138
+    },
+    "10": {
+     "ROC-AUC NO": 0.6159896859720779,
+     "ROC-AUC >30": 0.5835092644041793,
+     "ROC-AUC <30": 0.6043273964848618,
+     "cross-entropy removed, %": 2.566288293379099,
+     "variance inside clusters": 0.7551059722900391,
+     "largest cluster": 0.15340126387018876,
+     "clusters under 0.5% of rows": 0.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.07637410044495227,
+      0.19794962034232483
+     ]
+    },
+    "20": {
+     "ROC-AUC NO": 0.6301376834301338,
+     "ROC-AUC >30": 0.5959664996453724,
+     "ROC-AUC <30": 0.6145487925901632,
+     "cross-entropy removed, %": 3.3122658265574367,
+     "variance inside clusters": 0.7048649787902832,
+     "largest cluster": 0.09578076905601704,
+     "clusters under 0.5% of rows": 0.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.0641600288782849,
+      0.2897208916355122
+     ],
+     "agreement of clusters from two halves (1 same, 0 chance)": 0.6666847989688216,
+     "what clusters are about: shared information with columns": {
+      "number_diagnoses": 0.17680647311496336,
+      "num_procedures": 0.1548646016781207,
+      "admission_source_id": 0.1471310937495531,
+      "num_lab_procedures": 0.1350278258934518,
+      "time_in_hospital": 0.1277937002688605,
+      "admission_type_id": 0.11996910279570483,
+      "number_inpatient": 0.11890505975277428,
+      "num_medications": 0.11627190114692396
+     },
+     "shared information with readmitted": 0.014866978056165232
+    },
+    "50": {
+     "ROC-AUC NO": 0.6447748105587927,
+     "ROC-AUC >30": 0.6064387959351227,
+     "ROC-AUC <30": 0.6265389856196077,
+     "cross-entropy removed, %": 3.904553689487872,
+     "variance inside clusters": 0.6471121311187744,
+     "largest cluster": 0.033997451708218676,
+     "clusters under 0.5% of rows": 0.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.04345574139835989,
+      0.31603134421465484
+     ]
+    },
+    "100": {
+     "ROC-AUC NO": 0.6484168354380991,
+     "ROC-AUC >30": 0.6086756366576432,
+     "ROC-AUC <30": 0.6302411969599102,
+     "cross-entropy removed, %": 3.9893084377644605,
+     "variance inside clusters": 0.608943521976471,
+     "largest cluster": 0.017118257532730226,
+     "clusters under 0.5% of rows": 3.5,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.036099416064019244,
+      0.3471862158876732
+     ],
+     "agreement of clusters from two halves (1 same, 0 chance)": 0.381744359668617,
+     "what clusters are about: shared information with columns": {
+      "admission_source_id": 0.17267032310140684,
+      "change": 0.16530337890995728,
+      "admission_type_id": 0.1625911394419377,
+      "number_diagnoses": 0.1442715707292253,
+      "diabetesMed": 0.13881893326682884,
+      "insulin": 0.13841072959000664,
+      "diag_1": 0.13797043558337937,
+      "num_lab_procedures": 0.12544433916888637
+     },
+     "shared information with readmitted": 0.013865354858521053
+    },
+    "200": {
+     "ROC-AUC NO": 0.6516054324597478,
+     "ROC-AUC >30": 0.612412623607414,
+     "ROC-AUC <30": 0.6278163399185182,
+     "cross-entropy removed, %": 4.076448660369019,
+     "variance inside clusters": 0.5721551179885864,
+     "largest cluster": 0.00870912658030565,
+     "clusters under 0.5% of rows": 101.5,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.03516363994636687,
+      0.32991852807687305
+     ]
+    },
+    "500": {
+     "ROC-AUC NO": 0.657872865545171,
+     "ROC-AUC >30": 0.6174613800758004,
+     "ROC-AUC <30": 0.6203543525263949,
+     "cross-entropy removed, %": 4.180118511156883,
+     "variance inside clusters": 0.5270792245864868,
+     "largest cluster": 0.00407481030977366,
+     "clusters under 0.5% of rows": 500.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.032225908645411236,
+      0.18878739273843104
+     ]
+    }
+   }
+  },
+  "every column to variance 1": {
+   "components": 740,
+   "first d components: share of variance, share of linear signal for NO, >30, <30": {
+    "1": [
+     0.006429040589990366,
+     0.046691213166401443,
+     0.04205136675007616,
+     0.027257950769348473
+    ],
+    "2": [
+     0.012134159311915962,
+     0.12370888309265457,
+     0.1076223800048356,
+     0.07837189099705855
+    ],
+    "5": [
+     0.02554963004218201,
+     0.19857735803801685,
+     0.14654125846791644,
+     0.21934746889576678
+    ],
+    "10": [
+     0.04198002972495582,
+     0.2535387387707562,
+     0.24674205281300732,
+     0.23722472261600583
+    ],
+    "20": [
+     0.06961095645840377,
+     0.33441396861965855,
+     0.3248350869701865,
+     0.29104277332778583
+    ],
+    "50": [
+     0.13932321245759288,
+     0.635164204505979,
+     0.6673489880205578,
+     0.5014746847393994
+    ],
+    "100": [
+     0.22635166795849956,
+     0.7704094330480108,
+     0.7839053703703148,
+     0.6531751256749333
+    ],
+    "200": [
+     0.37509421174477936,
+     0.8277550464437415,
+     0.8349843882793816,
+     0.7332158644838652
+    ],
+    "300": [
+     0.5131395906058009,
+     0.8401934348526128,
+     0.8506764274435,
+     0.7629575838611462
+    ],
+    "400": [
+     0.6444645578828797,
+     0.8523583537585238,
+     0.8694272929806072,
+     0.7834573410332609
+    ],
+    "500": [
+     0.7694405859406932,
+     0.8657042218315728,
+     0.8818913104251709,
+     0.8022956070379094
+    ],
+    "600": [
+     0.8864998622867395,
+     0.8949402495209374,
+     0.9107664167241744,
+     0.8318740099206313
+    ],
+    "740": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "R squared of all components, chance removed: NO, >30, <30": [
+    0.12984765683250596,
+    0.0767134138999542,
+    0.050388426303334094
+   ],
+   "10 most informative components for <30: rank by variance, share of signal, main columns": [
+    [
+     3,
+     0.07803888409446541,
+     [
+      "discharge_disposition_id_1 +0.27",
+      "number_diagnoses -0.24",
+      "max_glu_serum_None +0.21",
+      "admission_source_id_17 -0.20",
+      "discharge_disposition_id_3 -0.19"
+     ]
+    ],
+    [
+     5,
+     0.06301476711264606,
+     [
+      "metformin_No -0.23",
+      "metformin_Steady +0.22",
+      "insulin_No +0.22",
+      "glyburide_No -0.19",
+      "glyburide_Steady +0.18"
+     ]
+    ],
+    [
+     2,
+     0.05111394022771004,
+     [
+      "admission_source_id_7 +0.36",
+      "admission_type_id_1 +0.36",
+      "admission_source_id_1 -0.32",
+      "admission_type_id_3 -0.29",
+      "num_lab_procedures +0.19"
+     ]
+    ],
+    [
+     40,
+     0.0420805819441366,
+     [
+      "pioglitazone_No +0.21",
+      "pioglitazone_Steady -0.20",
+      "rosiglitazone_No +0.19",
+      "rosiglitazone_Steady -0.19",
+      "medical_specialty_Surgery-Neuro -0.16"
+     ]
+    ],
+    [
+     35,
+     0.03603788907775358,
+     [
+      "repaglinide_No -0.26",
+      "insulin_Steady +0.26",
+      "repaglinide_Steady +0.25",
+      "medical_specialty_Emergency/Trauma -0.21",
+      "admission_type_id_2 -0.18"
+     ]
+    ],
+    [
+     1,
+     0.027257950769348463,
+     [
+      "change_Ch -0.38",
+      "change_No +0.38",
+      "diabetesMed_No +0.35",
+      "diabetesMed_Yes -0.35",
+      "insulin_No +0.28"
+     ]
+    ],
+    [
+     15,
+     0.026469479614437963,
+     [
+      "diag_1_V57 -0.23",
+      "glimepiride_No -0.22",
+      "glyburide_No +0.21",
+      "glimepiride_Steady +0.21",
+      "glyburide_Steady -0.20"
+     ]
+    ],
+    [
+     45,
+     0.02525006567046029,
+     [
+      "diag_1_434 +0.24",
+      "diag_2_342 +0.18",
+      "diag_1_250.6 -0.18",
+      "diag_2_536 -0.14",
+      "admission_source_id_6 -0.14"
+     ]
+    ],
+    [
+     70,
+     0.022249922161274464,
+     [
+      "diag_2_453 -0.32",
+      "diag_1_415 -0.32",
+      "diag_2_196 +0.16",
+      "diag_1_428 +0.16",
+      "diag_1_153 +0.15"
+     ]
+    ],
+    [
+     60,
+     0.020971334484864317,
+     [
+      "diag_2_41 +0.28",
+      "diag_3_V09 +0.23",
+      "diag_1_331 -0.17",
+      "number_emergency -0.17",
+      "diag_3_294 -0.17"
+     ]
+    ]
+   ],
+   "first 5 components: main columns": [
+    [
+     "change_Ch -0.38",
+     "change_No +0.38",
+     "diabetesMed_No +0.35",
+     "diabetesMed_Yes -0.35",
+     "insulin_No +0.28",
+     "metformin_No +0.18",
+     "num_medications -0.18"
+    ],
+    [
+     "admission_source_id_7 +0.36",
+     "admission_type_id_1 +0.36",
+     "admission_source_id_1 -0.32",
+     "admission_type_id_3 -0.29",
+     "num_lab_procedures +0.19",
+     "num_procedures -0.15",
+     "number_diagnoses +0.15"
+    ],
+    [
+     "discharge_disposition_id_1 +0.27",
+     "number_diagnoses -0.24",
+     "max_glu_serum_None +0.21",
+     "admission_source_id_17 -0.20",
+     "discharge_disposition_id_3 -0.19",
+     "num_medications -0.18",
+     "time_in_hospital -0.18"
+    ],
+    [
+     "max_glu_serum_None +0.40",
+     "admission_source_id_17 -0.36",
+     "admission_type_id_5 -0.28",
+     "max_glu_serum_Norm -0.27",
+     "max_glu_serum_>200 -0.22",
+     "admission_type_id_6 -0.20",
+     "max_glu_serum_>300 -0.18"
+    ],
+    [
+     "metformin_No -0.23",
+     "metformin_Steady +0.22",
+     "insulin_No +0.22",
+     "glyburide_No -0.19",
+     "glyburide_Steady +0.18",
+     "time_in_hospital -0.16",
+     "admission_type_id_1 +0.16"
+    ]
+   ],
+   "clusters": {
+    "2": {
+     "ROC-AUC NO": 0.5000762270813371,
+     "ROC-AUC >30": 0.5000080714374209,
+     "ROC-AUC <30": 0.49998421037985996,
+     "cross-entropy removed, %": -0.0018312446414536776,
+     "variance inside clusters": 0.9986083507537842,
+     "largest cluster": 0.9990103203332037,
+     "clusters under 0.5% of rows": 1.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.11178824670372858,
+      0.11178824670372858
+     ]
+    },
+    "5": {
+     "ROC-AUC NO": 0.5170997088718217,
+     "ROC-AUC >30": 0.5123688542353293,
+     "ROC-AUC <30": 0.5120950725679081,
+     "cross-entropy removed, %": 0.09544814351837294,
+     "variance inside clusters": 0.9925658702850342,
+     "largest cluster": 0.7410057200458131,
+     "clusters under 0.5% of rows": 2.5,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.09524001016141673,
+      0.11550840623221709
+     ],
+     "agreement of clusters from two halves (1 same, 0 chance)": 0.563436470377577,
+     "what clusters are about: shared information with columns": {
+      "diag_2": 0.05427911438270018,
+      "diag_3": 0.039039402015313564,
+      "diag_1": 0.028389721307320048,
+      "num_procedures": 0.007596752500532745,
+      "medical_specialty": 0.0066105304887364375,
+      "time_in_hospital": 0.005593721991069155,
+      "discharge_disposition_id": 0.0049700890047634705,
+      "glipizide-metformin": 0.004279663687132408
+     },
+     "shared information with readmitted": 0.0003400448135192941
+    },
+    "10": {
+     "ROC-AUC NO": 0.5413837893021465,
+     "ROC-AUC >30": 0.5342553829059711,
+     "ROC-AUC <30": 0.5256079889581711,
+     "cross-entropy removed, %": 0.33074726436123636,
+     "variance inside clusters": 0.980198860168457,
+     "largest cluster": 0.44391835700887117,
+     "clusters under 0.5% of rows": 4.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.06591981375914327,
+      0.1295190808430141
+     ]
+    },
+    "20": {
+     "ROC-AUC NO": 0.5556758379784207,
+     "ROC-AUC >30": 0.5503192472577227,
+     "ROC-AUC <30": 0.5229626760802534,
+     "cross-entropy removed, %": 0.536087537303026,
+     "variance inside clusters": 0.9641426801681519,
+     "largest cluster": 0.33648678053960324,
+     "clusters under 0.5% of rows": 10.5,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.06363300994694839,
+      0.15084286097131455
+     ],
+     "agreement of clusters from two halves (1 same, 0 chance)": 0.23499823336995884,
+     "what clusters are about: shared information with columns": {
+      "change": 0.3673831445208767,
+      "admission_source_id": 0.2872563816170938,
+      "admission_type_id": 0.2468787990966289,
+      "max_glu_serum": 0.1969173815609905,
+      "insulin": 0.11995091557377763,
+      "diag_1": 0.1117965514065955,
+      "diabetesMed": 0.10807659307359653,
+      "diag_2": 0.09896623261438746
+     },
+     "shared information with readmitted": 0.0032061453394897684
+    },
+    "50": {
+     "ROC-AUC NO": 0.5509991768238371,
+     "ROC-AUC >30": 0.544645155423153,
+     "ROC-AUC <30": 0.5304580100800287,
+     "cross-entropy removed, %": 0.5716522100803312,
+     "variance inside clusters": 0.9183874130249023,
+     "largest cluster": 0.3022911283056707,
+     "clusters under 0.5% of rows": 36.5,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.0666851965564925,
+      0.14927785272592115
+     ]
+    },
+    "100": {
+     "ROC-AUC NO": 0.5668299695318662,
+     "ROC-AUC >30": 0.5519871615016368,
+     "ROC-AUC <30": 0.5474694829931903,
+     "cross-entropy removed, %": 0.8616051869740626,
+     "variance inside clusters": 0.8469825387001038,
+     "largest cluster": 0.22018082224372032,
+     "clusters under 0.5% of rows": 76.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.052933620790831956,
+      0.1698514072795224
+     ],
+     "agreement of clusters from two halves (1 same, 0 chance)": 0.1832545598601158,
+     "what clusters are about: shared information with columns": {
+      "diag_1": 0.3873110551118818,
+      "diag_2": 0.3007449705856027,
+      "diag_3": 0.18134261453754502,
+      "diabetesMed": 0.14514215484797638,
+      "medical_specialty": 0.11755580316659618,
+      "pioglitazone": 0.08771418195914343,
+      "insulin": 0.07076998570286866,
+      "change": 0.05206943831109183
+     },
+     "shared information with readmitted": 0.006216419729806012
+    },
+    "200": {
+     "ROC-AUC NO": 0.5736900340191862,
+     "ROC-AUC >30": 0.5610102826236564,
+     "ROC-AUC <30": 0.5607825149747528,
+     "cross-entropy removed, %": 1.126986228797744,
+     "variance inside clusters": 0.7207530736923218,
+     "largest cluster": 0.14970556498571147,
+     "clusters under 0.5% of rows": 170.5,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.059194156627889065,
+      0.21678843860769736
+     ]
+    },
+    "500": {
+     "ROC-AUC NO": 0.5798356252331203,
+     "ROC-AUC >30": 0.5655788439759155,
+     "ROC-AUC <30": 0.5674634526570479,
+     "cross-entropy removed, %": 1.205883771948968,
+     "variance inside clusters": 0.44254761934280396,
+     "largest cluster": 0.03678213846857226,
+     "clusters under 0.5% of rows": 454.5,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.052654428980193624,
+      0.18787467962914112
+     ]
+    }
+   }
+  },
+  "every original column to variance 1": {
+   "components": 738,
+   "first d components: share of variance, share of linear signal for NO, >30, <30": {
+    "1": [
+     0.055775618408446144,
+     0.08357974460616106,
+     0.0641043477793371,
+     0.0680378246387215
+    ],
+    "2": [
+     0.09864174484734849,
+     0.14150640601178535,
+     0.0944358144330293,
+     0.1494233562695392
+    ],
+    "5": [
+     0.19197412979599365,
+     0.49906971908308445,
+     0.4037905086916665,
+     0.41335589665664557
+    ],
+    "10": [
+     0.309118368639293,
+     0.5076157017868451,
+     0.4081156061756899,
+     0.4317799005436983
+    ],
+    "20": [
+     0.5330890772655477,
+     0.5107286032228303,
+     0.4095464674692171,
+     0.44332879946314385
+    ],
+    "50": [
+     0.8636489952013362,
+     0.63346630545599,
+     0.5497017219171471,
+     0.6279544522706659
+    ],
+    "100": [
+     0.9372031654571148,
+     0.7706501663342551,
+     0.7900897851437385,
+     0.6990850000032638
+    ],
+    "200": [
+     0.9754702502380987,
+     0.9209610766854739,
+     0.9035883402298992,
+     0.8849085849106624
+    ],
+    "300": [
+     0.9866086809307109,
+     0.9685274397190242,
+     0.9652939898029405,
+     0.9262172061621974
+    ],
+    "400": [
+     0.9921960904314666,
+     0.9870156746549905,
+     0.9863252719928904,
+     0.9836937628890888
+    ],
+    "500": [
+     0.9956678671378925,
+     0.9903791611192244,
+     0.9910337402142637,
+     0.9874699431607886
+    ],
+    "600": [
+     0.998008619855761,
+     0.9977410385253521,
+     0.9953709919410385,
+     1.000733509427632
+    ],
+    "738": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "R squared of all components, chance removed: NO, >30, <30": [
+    0.12986644249074542,
+    0.07673337913699121,
+    0.05040900334509268
+   ],
+   "10 most informative components for <30: rank by variance, share of signal, main columns": [
+    [
+     3,
+     0.16864155129359862,
+     [
+      "num_procedures -0.49",
+      "number_emergency +0.41",
+      "number_inpatient +0.39",
+      "number_outpatient +0.28",
+      "admission_source_id_7 +0.25"
+     ]
+    ],
+    [
+     2,
+     0.08138553163081769,
+     [
+      "time_in_hospital +0.35",
+      "number_diagnoses +0.34",
+      "num_lab_procedures +0.32",
+      "diabetesMed_Yes -0.26",
+      "diabetesMed_No +0.26"
+     ]
+    ],
+    [
+     27,
+     0.07608600071657594,
+     [
+      "number_inpatient -0.57",
+      "number_emergency +0.41",
+      "max_glu_serum_None -0.33",
+      "admission_source_id_1 -0.20",
+      "weight_? +0.19"
+     ]
+    ],
+    [
+     1,
+     0.06803782463872149,
+     [
+      "num_medications -0.44",
+      "time_in_hospital -0.34",
+      "change_Ch -0.31",
+      "change_No +0.31",
+      "diabetesMed_Yes -0.28"
+     ]
+    ],
+    [
+     4,
+     0.058518910927262746,
+     [
+      "num_lab_procedures +0.44",
+      "number_outpatient -0.41",
+      "admission_source_id_7 +0.29",
+      "admission_type_id_1 +0.28",
+      "number_emergency -0.28"
+     ]
+    ],
+    [
+     5,
+     0.03677207816624491,
+     [
+      "gender_Male -0.33",
+      "gender_Female +0.33",
+      "number_diagnoses -0.30",
+      "race_Caucasian -0.27",
+      "number_emergency +0.26"
+     ]
+    ],
+    [
+     23,
+     0.03053253797360732,
+     [
+      "number_outpatient +0.35",
+      "repaglinide_No -0.32",
+      "repaglinide_Steady +0.30",
+      "max_glu_serum_None +0.26",
+      "num_lab_procedures +0.25"
+     ]
+    ],
+    [
+     113,
+     0.029939824730415954,
+     [
+      "discharge_disposition_id_11 +0.48",
+      "diag_1_427 -0.48",
+      "discharge_disposition_id_2 -0.33",
+      "diag_1_410 +0.28",
+      "diag_2_496 +0.24"
+     ]
+    ],
+    [
+     37,
+     0.028735923080005017,
+     [
+      "discharge_disposition_id_1 +0.62",
+      "payer_code_? -0.44",
+      "payer_code_MC +0.35",
+      "discharge_disposition_id_6 -0.26",
+      "time_in_hospital +0.21"
+     ]
+    ],
+    [
+     107,
+     0.023291872962297518,
+     [
+      "diag_2_414 +0.38",
+      "discharge_disposition_id_22 +0.36",
+      "diag_1_427 -0.35",
+      "diag_1_410 +0.34",
+      "diag_2_599 -0.32"
+     ]
+    ]
+   ],
+   "first 5 components: main columns": [
+    [
+     "num_medications -0.44",
+     "time_in_hospital -0.34",
+     "change_Ch -0.31",
+     "change_No +0.31",
+     "diabetesMed_Yes -0.28",
+     "diabetesMed_No +0.28",
+     "num_lab_procedures -0.24"
+    ],
+    [
+     "time_in_hospital +0.35",
+     "number_diagnoses +0.34",
+     "num_lab_procedures +0.32",
+     "diabetesMed_Yes -0.26",
+     "diabetesMed_No +0.26",
+     "num_medications +0.24",
+     "change_Ch -0.24"
+    ],
+    [
+     "num_procedures -0.49",
+     "number_emergency +0.41",
+     "number_inpatient +0.39",
+     "number_outpatient +0.28",
+     "admission_source_id_7 +0.25",
+     "num_medications -0.24",
+     "admission_type_id_1 +0.22"
+    ],
+    [
+     "num_lab_procedures +0.44",
+     "number_outpatient -0.41",
+     "admission_source_id_7 +0.29",
+     "admission_type_id_1 +0.28",
+     "number_emergency -0.28",
+     "number_inpatient -0.25",
+     "admission_source_id_1 -0.22"
+    ],
+    [
+     "gender_Male -0.33",
+     "gender_Female +0.33",
+     "number_diagnoses -0.30",
+     "race_Caucasian -0.27",
+     "number_emergency +0.26",
+     "race_AfricanAmerican +0.24",
+     "number_inpatient +0.24"
+    ]
+   ],
+   "clusters": {
+    "2": {
+     "ROC-AUC NO": 0.5285073079150293,
+     "ROC-AUC >30": 0.5231938230005717,
+     "ROC-AUC <30": 0.5181871693982603,
+     "cross-entropy removed, %": 0.16243172945332174,
+     "variance inside clusters": 0.9609474539756775,
+     "largest cluster": 0.5278237266271462,
+     "clusters under 0.5% of rows": 0.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.10569026413631494,
+      0.11855829227409287
+     ]
+    },
+    "5": {
+     "ROC-AUC NO": 0.5399165220785236,
+     "ROC-AUC >30": 0.5287240339276587,
+     "ROC-AUC <30": 0.5353044920305358,
+     "cross-entropy removed, %": 0.33447486467577114,
+     "variance inside clusters": 0.8946231603622437,
+     "largest cluster": 0.4601351598123511,
+     "clusters under 0.5% of rows": 1.5,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.09938927256730698,
+      0.1304035317456117
+     ],
+     "agreement of clusters from two halves (1 same, 0 chance)": 0.5646234169197406,
+     "what clusters are about: shared information with columns": {
+      "change": 0.8969319425922999,
+      "diabetesMed": 0.2801323331535357,
+      "insulin": 0.25345635490614127,
+      "nateglinide": 0.10586884778554906,
+      "metformin": 0.09311537370181582,
+      "pioglitazone": 0.04485649190925102,
+      "rosiglitazone": 0.04242215147336066,
+      "glipizide": 0.042388799420533065
+     },
+     "shared information with readmitted": 0.0012971827266493002
+    },
+    "10": {
+     "ROC-AUC NO": 0.5762091807864684,
+     "ROC-AUC >30": 0.555460091971256,
+     "ROC-AUC <30": 0.566448679664028,
+     "cross-entropy removed, %": 1.3447039670820393,
+     "variance inside clusters": 0.7851689457893372,
+     "largest cluster": 0.26714321407592834,
+     "clusters under 0.5% of rows": 4.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.08468226051021455,
+      0.1696375904491499
+     ]
+    },
+    "20": {
+     "ROC-AUC NO": 0.5922586615070887,
+     "ROC-AUC >30": 0.5674425328256314,
+     "ROC-AUC <30": 0.5807301787800976,
+     "cross-entropy removed, %": 1.8737656860064456,
+     "variance inside clusters": 0.6100569367408752,
+     "largest cluster": 0.23451190464789665,
+     "clusters under 0.5% of rows": 7.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.07800083408216252,
+      0.20912271649804604
+     ],
+     "agreement of clusters from two halves (1 same, 0 chance)": 0.40632431756655935,
+     "what clusters are about: shared information with columns": {
+      "diabetesMed": 0.3199312713906178,
+      "metformin": 0.21316962306380174,
+      "pioglitazone": 0.17368895574791265,
+      "rosiglitazone": 0.1656054477608144,
+      "insulin": 0.1320162502440325,
+      "change": 0.12586636818192004,
+      "number_inpatient": 0.08384620845337351,
+      "admission_source_id": 0.08010228603328368
+     },
+     "shared information with readmitted": 0.012272731215539939
+    },
+    "50": {
+     "ROC-AUC NO": 0.5995798500277254,
+     "ROC-AUC >30": 0.5773655882217708,
+     "ROC-AUC <30": 0.5829778947144444,
+     "cross-entropy removed, %": 2.0134409203853956,
+     "variance inside clusters": 0.4501059651374817,
+     "largest cluster": 0.052180428205160535,
+     "clusters under 0.5% of rows": 10.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.06190792798532982,
+      0.3121797470686398
+     ]
+    },
+    "100": {
+     "ROC-AUC NO": 0.6101190075002462,
+     "ROC-AUC >30": 0.5783839579491037,
+     "ROC-AUC <30": 0.5966365400235873,
+     "cross-entropy removed, %": 2.4420282204176305,
+     "variance inside clusters": 0.40416961908340454,
+     "largest cluster": 0.026188492580604524,
+     "clusters under 0.5% of rows": 18.5,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.05434964680768515,
+      0.31952445432608534
+     ],
+     "agreement of clusters from two halves (1 same, 0 chance)": 0.5748699155583671,
+     "what clusters are about: shared information with columns": {
+      "insulin": 0.2204262850283631,
+      "change": 0.21679355392602337,
+      "diabetesMed": 0.20338128223198365,
+      "metformin": 0.14341279473581175,
+      "admission_source_id": 0.13750704264886515,
+      "glyburide": 0.12937013320353807,
+      "admission_type_id": 0.11448922067333461,
+      "glipizide": 0.11348961999183628
+     },
+     "shared information with readmitted": 0.009568601865285098
+    },
+    "200": {
+     "ROC-AUC NO": 0.6218242993591426,
+     "ROC-AUC >30": 0.5908001982755842,
+     "ROC-AUC <30": 0.5987844132460057,
+     "cross-entropy removed, %": 2.7851233245712703,
+     "variance inside clusters": 0.3670898973941803,
+     "largest cluster": 0.012060406869494483,
+     "clusters under 0.5% of rows": 99.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.0406801504032132,
+      0.3513747592613532
+     ]
+    },
+    "500": {
+     "ROC-AUC NO": 0.6301989218642883,
+     "ROC-AUC >30": 0.5972639217264579,
+     "ROC-AUC <30": 0.6022621858774155,
+     "cross-entropy removed, %": 3.0190031373834527,
+     "variance inside clusters": 0.32377129793167114,
+     "largest cluster": 0.004743667227688674,
+     "clusters under 0.5% of rows": 500.0,
+     "lowest and highest share of <30 in clusters of 200 or more": [
+      0.04556708004825365,
+      0.2194759390041127
+     ]
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

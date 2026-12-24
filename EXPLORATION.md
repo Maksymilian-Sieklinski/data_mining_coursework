@@ -516,3 +516,28 @@ Looking at the training data to understand it, oldest first. The entry format is
 **What this does not show:** that no model could do better; only linear models, with and without products, were tried on this group. The added alarms were evaluated on the validation folds to show the cost, not to choose anything.
 **Ideas this raises:**
 - Report this group separately for the final model: it is a limit of the data more than of the cut-offs.
+
+## models_with_products__how_much_of_their_gain_comes_from_patients_who_died
+
+**Script:** explorations/models_with_products__how_much_of_their_gain_comes_from_patients_who_died.py
+**Question:** patients who died in hospital cannot return, whatever their other columns say. An additive model cannot switch off their other risks, but products can. Is this obvious case most of the gain of models with products?
+**What was done:** saved validation predictions of 7 models, compared with `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` on all patients, without the patients who died (codes 11, 19, 20, 21), also without hospice (13, 14), and with a rule that ranks everyone who died last for returning. It loads predictions from other directions and trains nothing. Direction: Clustering and dimensionality reduction, FOCUS, motivated by "died" being the most enlarged column in `ridge_regression_then_pca_then_ridge_regression__number_levels_plus_products_of_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+**What we saw:**
+- 1,484 visits ended in death, and all of them are NO. After hospice (687 visits) 6.0% are `<30`.
+- The additive model does make this mistake: patients who died with 2 or more earlier inpatient visits get a mean `<30` score of 0.098, against 0.012 with weighted components. But 97% of those who died are already predicted NO.
+- It explains little of the gains over `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`:
+
+| Model | Gain ROC-AUC `<30`, all patients | Without patients who died | Gain urgency, all | Without patients who died |
+|---|---|---|---|---|
+| `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | 0.0060 | 0.0056 | 0.0066 | 0.0065 |
+| `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | 0.0048 | 0.0049 | 0.0068 | 0.0068 |
+| `ridge_regression_then_pca_then_ridge_regression__number_levels_plus_products_of_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | 0.0082 | 0.0075 | 0.0085 | 0.0083 |
+| Weighted RBF kernel, all rows | 0.0098 | 0.0093 | 0.0047 | 0.0043 |
+| 16 averaged neural networks | 0.0102 | 0.0092 | 0.0066 | 0.0066 |
+
+- The rule alone gives `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` +0.0013 for ROC-AUC of `<30` and +0.0003 urgency.
+- `ridge_regression_then_pca_then_ridge_regression__number_levels_plus_products_of_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` has the highest average urgency gain of these models, but the neural networks rank all three classes better (NO +0.0149 against +0.0116).
+
+**What this does not show:** which other interactions make up the gain. The models differ in how they choose the final class, so their urgency scores are not a pure comparison of ranking.
+**Ideas this raises:**
+- Report every model's scores without the patients who died, because the clinical question only concerns those who can return.

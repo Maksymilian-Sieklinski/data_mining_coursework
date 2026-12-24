@@ -3346,3 +3346,393 @@ Not needed. If this model becomes a candidate for the final choice, the claim th
 ### Ideas this raises
 - Add these products and corrections to the model with products of common columns, which is better on NO and `>30`.
 - Leave rehabilitation out of the shared products.
+
+## pca_then_ridge_regression__components_of_all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/pca_then_ridge_regression__components_of_all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2 (ridge), 3, 5, 8 (PCA, probabilistic PCA)
+**Compared with:** ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Clustering and dimensionality reduction
+**Researcher was in:** BROAD
+**Motivated by:** the exploration: 50 components held 83% of the variance but 65% of the linear signal for `<30`. The script was written by the previous researcher; why it was preferred to alternatives is not recorded.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is lower than with all columns on every fold.
+- Why we expect it: PCA keeps directions by variance and ignores the label. Rare categories have little variance, and rare discharge destinations (died, rehabilitation) matter for `<30`, so they should be what is lost.
+- What result would prove it wrong: equal or higher on any fold. The reason is wrong if giving the discharge columns back to a model with 50 components does not recover at least half of its loss, or if another original column recovers more.
+
+### Setup
+- Input features: the preprocessing of the compared model (numbers standardised, the rest one-hot, categories under 50 rows merged, `?` as its own category), centred, then the leading principal components.
+- Model: ridge regression on three 0/1 targets, on the components.
+- Training choices: components come from the covariance matrix of the training rows only.
+- Rows used: all
+- Run twice, only to add a check to `explain`.
+
+### Model selection
+- What was being chosen: number of components, penalty, factors.
+- Values tried: 2, 5, 10, 20, 50, 100, 200, 300, 400, 500, 600 components (662 to 671 exist); penalties 1, 10, 30, 100, 300, 1,000, 3,000, 10,000, 30,000.
+- How the winner was picked: best urgency score on 3 inner splits, each setting with its own best factors.
+- Winner in each of the 5 folds: 600, 500, 500, 600, 500 components; penalty 300 in all. Factors for `>30` 1.49, 1.49, 1.49, 1.49, 1.53; for `<30` 3.96, 3.96, 4.06, 4.06, 4.26. The winners are close to using all components, so selection refuses to compress.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.473 | 0.480 | 0.476 | 0.468 | 0.470 | 0.471 |
+| Urgency score, training | 0.486 | - | - | - | - | - |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.000 | +0.000 | -0.001 | -0.000 | -0.000 |
+| ROC-AUC <30, validation | 0.676 | 0.685 | 0.685 | 0.661 | 0.672 | 0.676 |
+| ROC-AUC <30, training | 0.693 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.000 | -0.000 | -0.000 | +0.000 | -0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.684 | 0.608 | 0.643 | - | 0.699 |
+| >30 | 0.462 | 0.433 | 0.447 | - | 0.657 |
+| <30 | 0.218 | 0.377 | 0.276 | 0.329 | 0.676 |
+
+Macro-F1: 0.455. Accuracy: 0.521.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,989 | 12,720 | 6,646 |
+| >30 | 10,870 | 13,856 | 7,263 |
+| <30 | 2,995 | 3,389 | 3,861 |
+
+### Status
+- **Prediction: Inconclusive.** Selection kept 500 to 600 components, so almost nothing was lost: ROC-AUC of `<30` differs by at most 0.001 and rises slightly on fold 4.
+- **Reason: Confirmed.** Real compression does lose signal, and the discharge columns, above all died and rehabilitation, recover most of it.
+
+### Explanation
+- Reason: compression loses signal for `<30`.
+  Test: ROC-AUC by number of components at penalty 300.
+  Result: 0.638 with 10, 0.651 with 50 (83% of the variance), 0.663 with 100, 0.672 with 200, 0.676 with 500 and 0.676 with all. The average never falls as components are added. Confirmed; the experiment avoids the loss by choosing almost all components.
+- Reason: what is lost is the discharge destination.
+  Test: give one original column back to the model with 50 components.
+  Result: the loss is 0.0256. Discharge disposition recovers 0.0206 (81%), the first diagnosis 0.0059, and all others less. It also recovers most for NO (0.0163) and `>30` (0.0097). Confirmed.
+- Reason: rare destinations are lost because they are rare. (Check added after the first run.)
+  Test: give back single discharge codes, and measure how much of their variance 50 components keep.
+  Result: died (code 11, 1.6% of visits) keeps 9% of its variance and recovers 0.0097. Rehabilitation (code 22, 2.0%) keeps 13% and recovers 0.0079. The common codes 1, 3 and 6 keep 98 to 99% and recover at most 0.0003. Across all 0/1 columns, the median variance kept is 0.4% for values under 1% of rows, 5% for 1-5%, 96% for 5-20% and 99% above. Confirmed. Being rare is not enough to matter: code 2 (2.1% of visits) keeps 15% and recovers nothing.
+- Reason: ignoring the label is the cause.
+  Test: choose the same number of components by their link with the label.
+  Result: 50 chosen this way give 0.667 for `<30` instead of 0.651; 10 give 0.646 instead of 0.638. Confirmed.
+- **Compression removes noise and helps when patients are few:** rejected. With a tenth of the patients at penalty 300, 50 components give 0.639, 100 give 0.648 and all give 0.653. A ridge penalty already shrinks low-variance directions most, so cutting them off adds nothing.
+- The data is not close to a small flat space: the held-out likelihood of probabilistic PCA still rises from 400 to 500 components (676.1 to 678.1), the largest number tested.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Use components to make products affordable, instead of replacing columns.
+- Let columns that matter for readmission count more in the PCA.
+
+## kmeans_then_ridge_regression__number_levels_plus_cluster_membership__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/kmeans_then_ridge_regression__number_levels_plus_cluster_membership__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 3, 5, 7 (k-means)
+**Compared with:** ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Clustering and dimensionality reduction
+**Researcher was in:** BROAD
+**Motivated by:** the exploration showed that clusters alone rank worse than two chosen columns, but not whether they add anything to a model that has the columns. Written by the previous researcher; the choice over alternatives is not recorded.
+
+### Hypothesis
+- What we expect: ROC-AUC of NO is higher on every fold than without the clusters.
+- Why we expect it: the additive model already allows any shape per column, so a cluster can only add combinations. Products showed that combinations help NO (+0.0085) through hundreds of small effects, and a cluster combines many columns at once. For `<30` nearly all of the gain of products came from the discharge destination, which clusters are hardly about, so `<30` should gain less than half of what products gave (0.006).
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if clusters handed to the wrong visits help as much, if `<30` gains 0.003 or more, or if `<30` does not gain more once clusters are formed inside each discharge destination.
+
+### Setup
+- Input features: the columns of `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`, plus one 0/1 column per cluster.
+- Model: k-means, then ridge regression on three 0/1 targets.
+- Training choices: clusters use numbers with variance 1 (earlier visits as logarithms) and 0/1 columns as they are, because this scaling gave the most informative clusters in the exploration. 2 random starts, at most 60 steps.
+- Rows used: all
+- The run took 35 minutes, above the limit of 30, although settings had been removed.
+
+### Model selection
+- What was being chosen: number of clusters, penalty, factors.
+- Values tried: 5, 20, 50, 100, 200, 500 clusters; penalties 100, 300, 1,000, 3,000. Before the first run I removed 10 and 1,000 clusters and penalty 30 to save time.
+- How the winner was picked: best urgency score on 3 inner splits.
+- Winner in each of the 5 folds: 5, 500, 20, 500, 20 clusters; penalty 300 in all. Factors for `>30` 1.49, 1.49, 1.49, 1.53, 1.57; for `<30` 4.37, 4.16, 4.06, 4.37, 4.26. Both edges win, because the inner scores are flat (0.4739 to 0.4746 on average). 1,000 clusters were checked in `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` and gain no more.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.477 | 0.486 | 0.482 | 0.469 | 0.471 | 0.476 |
+| Urgency score, training | 0.495 | - | - | - | - | - |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.000 | -0.000 | +0.001 | -0.000 | +0.001 |
+| Urgency score minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | -0.006 | -0.007 | -0.005 | -0.006 | -0.005 | -0.008 |
+| ROC-AUC NO, validation | 0.703 | 0.706 | 0.705 | 0.698 | 0.702 | 0.703 |
+| ROC-AUC NO, training | 0.714 | - | - | - | - | - |
+| ROC-AUC NO minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.001 | +0.001 | +0.000 | +0.000 | +0.000 |
+| ROC-AUC NO minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | -0.008 | -0.009 | -0.009 | -0.008 | -0.008 | -0.009 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.689 | 0.609 | 0.647 | - | 0.703 |
+| >30 | 0.474 | 0.440 | 0.456 | - | 0.664 |
+| <30 | 0.213 | 0.380 | 0.273 | 0.328 | 0.675 |
+
+Macro-F1: 0.458. Accuracy: 0.525.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,080 | 12,192 | 7,083 |
+| >30 | 10,643 | 14,070 | 7,276 |
+| <30 | 2,926 | 3,430 | 3,889 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of NO is higher on 4 folds and lower on fold 1, on average by only 0.0003.
+- **Reason: Partly confirmed.** Clusters carry a little real information, but far less than products; the gain for `<30` inside destinations is not stable.
+
+### Explanation
+"Gain" means ROC-AUC minus the additive model `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` refitted with main penalty 300, averaged over 5 folds.
+- Reason: clusters are combinations of columns that help NO.
+  Test: gain at fixed numbers of clusters, and with clusters handed to the wrong visits.
+  Result: NO gains 0.0000 with 20 clusters, 0.0009 with 100 and 0.0012 with 500, the last two on all folds. Wrong visits give -0.0004. The information is real, but products gain 0.0087. Partly confirmed.
+- Reason: `<30` gains little, because clusters are not about the destination.
+  Test: gain of `<30`, then clusters formed inside each of 5 kinds of destination.
+  Result: `<30` changes by -0.0005. Inside destinations it gains 0.0009 to 0.0012 on average with 10, 20 or 50 clusters, but is negative on one or two folds each time. Partly confirmed.
+- **An unlucky start of k-means:** rejected. Another start gives +0.0002 for NO.
+- **Overfitting:** not the main problem. Training urgency is 0.495 against 0.493 for `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+- Why products of the same information help and clusters do not is tested in `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`: clusters give levels, not changed effects.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give each cluster its own weights instead of its own level.
+
+## pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2 (polynomial features, ridge), 3, 5, 8 (PCA)
+**Compared with:** ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Clustering and dimensionality reduction
+**Researcher was in:** FOCUS
+**Motivated by:** compression loses signal for a linear model, but products of columns hold signal that is spread widely for NO and `>30`, and all products of 900 columns are too many. Components may be worth their loss if they are used only for products. This was more useful now than more ways of replacing the columns, because `pca_then_ridge_regression__components_of_all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` showed that a ridge penalty already does what compression could do there. Novel under our rules: it uses compression to reach combinations and not to replace columns, because of those two findings.
+
+### Hypothesis
+- What we expect: adding all products and squares of the leading components raises ROC-AUC of NO on every fold.
+- Why we expect it: a few components mix all columns, so their products cover combinations of everything with few weights. For NO, products helped through hundreds of small effects, which such mixtures can describe. For `<30` the gain came from the discharge destination, and 50 components keep only about a tenth of the variance of died and rehabilitation, so `<30` should gain less than half of what chosen products of columns gave (0.006).
+- What result would prove it wrong: equal or lower for NO on any fold. The reason is wrong if products of as many random directions help NO as much, if `<30` gains 0.003 or more, or if adding products of the discharge codes with the components does not raise `<30` by 0.002.
+
+### Setup
+- Input features: the columns of `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`, plus all products and squares of the first d components. The PCA uses the columns scaled as in `kmeans_then_ridge_regression__number_levels_plus_cluster_membership__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`, so earlier visits are logarithms and do not produce extreme squares.
+- Model: PCA, products, then ridge regression on three 0/1 targets.
+- Training choices: products have their own penalty. The main penalty is fixed at 300, which `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` chose in 3 folds and the ridge model with products of columns in 4. Products are not rescaled, so products of large components are penalised least.
+- Rows used: all
+- Run twice. The first run allowed at most 60 components, and 60 won in every fold, so the grid was widened to 100 and the matrix work moved to the graphics card. The hypothesis was not changed. All results here are from the second run, except one number marked as from the first.
+
+### Model selection
+- What was being chosen: number of components, product penalty, factors.
+- Values tried: 5, 20, 40, 60, 100 components (100 gives 5,050 products); penalties 100, 300, 1,000, 3,000, 10,000, 30,000, 100,000 and off.
+- How the winner was picked: best urgency score on 3 inner splits.
+- Winner in each of the 5 folds: 100 components in all; penalty 3,000, 30,000, 3,000, 3,000, 10,000. Factors for `>30` 1.42, 1.49, 1.46, 1.46, 1.49; for `<30` 3.76, 4.26, 3.96, 3.86, 4.06. A first run stopped at 60, which won everywhere, so 100 was added. 100 is again the edge; more was not tried because the number of products grows with the square. The inner urgency score levels off: 0.4779 with 20, 0.4785 with 40, 0.4791 with 60, 0.4798 with 100.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.483 | 0.494 | 0.487 | 0.476 | 0.477 | 0.482 |
+| Urgency score, training | 0.518 | - | - | - | - | - |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.009 | +0.005 | +0.008 | +0.005 | +0.007 |
+| Urgency score minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.001 | +0.000 | +0.001 | +0.000 | -0.002 |
+| ROC-AUC NO, validation | 0.712 | 0.717 | 0.712 | 0.708 | 0.711 | 0.712 |
+| ROC-AUC NO, training | 0.733 | - | - | - | - | - |
+| ROC-AUC NO minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.009 | +0.010 | +0.008 | +0.010 | +0.009 | +0.010 |
+| ROC-AUC NO minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.002 | -0.002 | +0.002 | +0.002 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.693 | 0.620 | 0.654 | - | 0.712 |
+| >30 | 0.481 | 0.450 | 0.465 | - | 0.674 |
+| <30 | 0.221 | 0.377 | 0.278 | 0.330 | 0.679 |
+
+Macro-F1: 0.466. Accuracy: 0.533.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,582 | 12,062 | 6,711 |
+| >30 | 10,633 | 14,404 | 6,952 |
+| <30 | 2,915 | 3,464 | 3,866 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of NO rises on all 5 folds, by 0.0080 to 0.0103, as much as with chosen products of columns.
+- **Reason: Partly confirmed.** Leading directions matter and mixtures carry the gain for NO, but `<30` gained more than expected.
+
+### Explanation
+"Gain" means ROC-AUC minus the additive model `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` refitted with main penalty 300, averaged over 5 folds.
+- Reason: products of components are real signal.
+  Test: hand them to the wrong patients.
+  Result: NO then changes by -0.0039 and `<30` by -0.0092, instead of +0.0097 and +0.0039. Confirmed.
+- Reason: directions of large variance matter, not just any mixtures.
+  Test: as many random directions with the same variances.
+  Result: with 60 directions at penalty 10,000, NO gains 0.0040 against 0.0092, and `<30` 0.0011 against 0.0038. Random mixtures give less than half. With 100 directions, the number chosen, they give about half for NO (0.0048 against 0.0098) and 0.0016 against 0.0043 for `<30`. Confirmed that the leading directions are better, but any broad mixture of columns already carries a good part of the gain for NO.
+- Reason: `<30` gains little because rare destinations are missing.
+  Test: gain of `<30`, then add products of 7 discharge codes with the components.
+  Result: `<30` gains 0.0039 at the chosen settings, above the limit of 0.003, and the discharge products raise it to 0.0058, by 0.0019, just under the required 0.002. Rejected as stated. The limit was set for about 50 components; with 100, the PCA already keeps 60% of the variance of died and 70% of rehabilitation (10% and 15% with 60). In the replaced first run, with 60, the discharge products raised the gain of `<30` to 0.0067, by about 0.003.
+- Discharge products alone (7 codes with 100 components) give `<30` 0.0062 but NO only 0.0037. This fits the earlier finding that `<30` needs the destination, while NO needs many combinations.
+- A strong penalty is needed: at penalty 1,000, 100 components lower `<30` by 0.0037. Training urgency is 0.518 against 0.483 on validation.
+- Urgency: +0.007 over `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` on all folds; against `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` +0.000, no clear difference. The accuracy gain over `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` (0.533 against 0.521) is below the margin (0.0136), so by that guide its size may be partly luck.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Make columns that matter for readmission larger before the PCA.
+
+## ridge_regression_then_pca_then_ridge_regression__number_levels_plus_products_of_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/ridge_regression_then_pca_then_ridge_regression__number_levels_plus_products_of_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 3, 5, 6 (the idea of weighted distances came from the kernels), 8
+**Compared with:** pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs (the same model without the new part); ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Clustering and dimensionality reduction
+**Researcher was in:** FOCUS
+**Motivated by:** `pca_then_ridge_regression__components_of_all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` showed that PCA drops died and rehabilitation because they are rare, and the kernel direction found that weighting columns by their ridge weights helps. This attacks the diagnosed weakness directly. Novel under our rules: the compression is told which columns matter, because of these two findings.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold than with products of plain components.
+- Why we expect it: PCA keeps what is common, not what matters. Died and rehabilitation are about 2% of visits each, and caused most of the loss for `<30` under compression. Multiplying each column by the square root of its ridge weight makes such columns large, so they enter the leading components and their products become available.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if the chosen components do not keep at least half of the variance of both codes, if the same weights given to the wrong columns gain as much, or if adding products of the discharge codes with the components still raises `<30` by 0.002 or more.
+
+### Setup
+- Input features: as in `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`, but before the PCA each column is multiplied by the square root of the size of its ridge weight (over the three classes, penalty 300). All columns together keep their total variance, so penalties stay comparable.
+- Model: ridge regression for the weights, PCA, products, ridge regression.
+- Training choices: everything else is identical to `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. The weights are learned on the training rows only, and learned anew in every inner split.
+- Rows used: all
+
+### Model selection
+- What was being chosen, values tried, how the winner was picked: as in `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+- Winner in each of the 5 folds: 100 components in all; penalty 3,000, 10,000, 3,000, 3,000, 10,000. Factors for `>30` 1.42, 1.53, 1.53, 1.46, 1.53; for `<30` 3.76, 4.26, 3.96, 4.06, 4.26. 100 is the edge; the inner urgency score is 0.4811 with 40, 0.4813 with 60 and 0.4821 with 100.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.485 | 0.495 | 0.490 | 0.475 | 0.484 | 0.481 |
+| Urgency score, training | 0.518 | - | - | - | - | - |
+| Urgency score minus `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | +0.002 | -0.001 | +0.007 | -0.001 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.008 | +0.010 | +0.007 | +0.007 | +0.012 | +0.006 |
+| Urgency score minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.003 | +0.003 | +0.000 | +0.007 | -0.003 |
+| ROC-AUC <30, validation | 0.683 | 0.693 | 0.691 | 0.667 | 0.676 | 0.685 |
+| ROC-AUC <30, training | 0.731 | - | - | - | - | - |
+| ROC-AUC <30 minus `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.005 | +0.002 | +0.004 | +0.003 | +0.003 |
+| ROC-AUC <30 minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.008 | +0.009 | +0.006 | +0.009 | +0.009 | +0.008 |
+| ROC-AUC <30 minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.003 | +0.001 | +0.003 | +0.001 | +0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.698 | 0.607 | 0.649 | - | 0.714 |
+| >30 | 0.479 | 0.465 | 0.471 | - | 0.676 |
+| <30 | 0.223 | 0.382 | 0.281 | 0.334 | 0.683 |
+
+Macro-F1: 0.467. Accuracy: 0.532.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,977 | 12,614 | 6,764 |
+| >30 | 10,211 | 14,868 | 6,910 |
+| <30 | 2,746 | 3,587 | 3,912 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` is higher than with plain components on all 5 folds, by 0.0016 to 0.0053.
+- **Reason: Confirmed.** The rare destinations enter the components, the weights must belong to the right columns, and separate discharge products add nothing more.
+
+### Explanation
+"Gain" means ROC-AUC minus the additive model `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` refitted with main penalty 300, averaged over 5 folds.
+- Reason: rare destinations enter the leading components.
+  Test: share of their variance kept.
+  Result: with 40 components, 99.7% for died and 98.9% for rehabilitation, against 2.9% and 3.1% in plain PCA. With the chosen 100, over 99.9% against 60% and 70%. Confirmed. Plain PCA with 100 also passes the limit of one half, so the comparison at 40 shows more: at penalty 10,000 `<30` gains 0.0061 there, against 0.0030.
+- Reason: the right columns must be enlarged.
+  Test: the same weights given to the wrong columns.
+  Result: `<30` gains 0.0035 with 100 components at penalty 10,000, against 0.0073 at the chosen settings; NO 0.0081 against 0.0118. Confirmed.
+- Reason: the discharge destination was what was missing.
+  Test: add products of the discharge codes with the components.
+  Result: `<30` rises by only 0.0003 (0.0073 to 0.0076); with plain components it rose by 0.0019. Confirmed.
+- The columns made largest are died (3.6 times), rehabilitation, both hospice codes, first diagnosis V58 and home care.
+- The other classes gain too: against plain components, ROC-AUC rises by 0.0021 for NO and 0.0023 for `>30`, both on all folds.
+- The full weight instead of its square root (60 components, penalty 10,000) moves the gain towards `<30` (0.0075 against 0.0065) and away from NO (0.0082 against 0.0097).
+- Is it only about patients who died, who cannot return? Partly, see `models_with_products__how_much_of_their_gain_comes_from_patients_who_died`: without them the advantage over plain components for `<30` falls from 0.0034 to 0.0026.
+- `<30` against `>30` improves only from 0.625 to 0.629, so timing stays the hard part.
+- Urgency: 0.485. Against `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` +0.008, on all folds. Against plain components (+0.002) and `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` (+0.002) the folds disagree, so no clear difference. ROC-AUC of `<30` and NO is higher than `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` on all folds, by 0.002 and 0.003.
+
+### Verified
+Not needed by the rules so far. If this becomes a candidate for the final model, it needs a verifier.
+
+### Ideas this raises
+- Give these products to a logistic regression.
+- Add an L1 penalty on products of weighted components.
+- Average this model with the neural networks.
+
+## kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 3, 5, 7 (k-means), 8 (PCA)
+**Compared with:** kmeans_then_ridge_regression__number_levels_plus_cluster_membership__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Clustering and dimensionality reduction
+**Researcher was in:** FOCUS
+**Motivated by:** clusters added 0.0003 for NO, while products of components from the very same scaled columns added about 0.009. This contrast lets us test why clusters fail, which was more useful than another clustering method.
+
+### Hypothesis
+- What we expect: ROC-AUC of NO is higher on every fold than when each cluster only gets its own level.
+- Why we expect it: a level says that a kind of visit has a higher or lower risk, which the single columns already say. Products say that the effect of one column depends on others, which needs separate weights for each cluster.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if levels of clusters can reproduce half or more of what products of components change in the additive score, if separate weights do not reproduce more of it than levels do, or if clusters handed to the wrong visits gain as much.
+
+### Setup
+- Input features: the columns of `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`, plus for every cluster its own level and its own weights of the first 60 plain components.
+- Model: k-means (scaled as in `kmeans_then_ridge_regression__number_levels_plus_cluster_membership__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`) and PCA, then ridge regression.
+- Training choices: 60 components, the largest number in the first run of `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. Main penalty 300; the cluster columns have their own penalty.
+- Rows used: all
+
+### Model selection
+- What was being chosen: number of clusters, penalty of the cluster columns, factors.
+- Values tried: 2, 5, 10, 20, 50 clusters; penalties 100, 300, 1,000, 3,000, 10,000, 30,000.
+- How the winner was picked: best urgency score on 3 inner splits.
+- Winner in each of the 5 folds: 20, 20, 10, 5, 20 clusters; penalty 1,000, 3,000, 3,000, 3,000, 3,000. Factors for `>30` 1.46, 1.53, 1.46, 1.53, 1.53; for `<30` 4.06, 4.16, 3.96, 4.48, 4.37. No winner is at an edge.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.478 | 0.486 | 0.483 | 0.468 | 0.473 | 0.478 |
+| Urgency score, training | 0.500 | - | - | - | - | - |
+| Urgency score minus `kmeans_then_ridge_regression__number_levels_plus_cluster_membership__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.000 | +0.001 | -0.000 | +0.002 | +0.001 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | +0.001 | +0.000 | +0.001 | +0.003 |
+| Urgency score minus `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.006 | -0.008 | -0.005 | -0.007 | -0.004 | -0.004 |
+| ROC-AUC NO, validation | 0.705 | 0.709 | 0.707 | 0.700 | 0.703 | 0.705 |
+| ROC-AUC NO, training | 0.718 | - | - | - | - | - |
+| ROC-AUC NO minus `kmeans_then_ridge_regression__number_levels_plus_cluster_membership__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.003 | +0.002 | +0.002 | +0.002 | +0.003 |
+| ROC-AUC NO minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.003 | +0.002 | +0.002 | +0.003 |
+| ROC-AUC NO minus `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.007 | -0.008 | -0.005 | -0.008 | -0.007 | -0.007 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.690 | 0.610 | 0.648 | - | 0.705 |
+| >30 | 0.476 | 0.438 | 0.456 | - | 0.667 |
+| <30 | 0.213 | 0.382 | 0.273 | 0.329 | 0.675 |
+
+Macro-F1: 0.459. Accuracy: 0.525.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,128 | 12,044 | 7,183 |
+| >30 | 10,619 | 14,018 | 7,352 |
+| <30 | 2,908 | 3,424 | 3,913 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of NO is higher than with levels only on all 5 folds, on average by 0.002.
+- **Reason: Confirmed.** Levels cannot reproduce what products change, separate weights largely can, and clusters of the wrong visits only harm.
+
+### Explanation
+"Gain" means ROC-AUC minus the additive model `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` refitted with main penalty 300, averaged over 5 folds.
+- Reason: levels cannot express what products say.
+  Test: how much of the change that products of the same 60 components make to the additive score for NO can other columns reproduce on validation rows?
+  Result: levels of 20 clusters 5%, of 200 clusters 19%, of 1,000 clusters 24%. Separate weights reproduce 19% with 2 clusters, 37% with 5, 61% with 20 and 68% with 50. The other classes are similar. Confirmed.
+- Reason: the clusters matter.
+  Test: clusters handed to the wrong visits, and equally many groups cut along the first component.
+  Result: NO changes by -0.0013 and +0.0001, against +0.0025. Confirmed.
+- **Too few clusters in `kmeans_then_ridge_regression__number_levels_plus_cluster_membership__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`:** rejected. Levels of 1,000 clusters gain 0.0011 for NO.
+- Why is the gain still only about a quarter of that of products (0.0025 against 0.0092 for NO)? From 20 to 50 clusters, separate weights reproduce more of the products (61% to 68%) but gain less (0.0034 to 0.0026 at penalty 1,000). They could express most of it, but do not learn it from the labels. A likely reason is that each cluster learns its weights from its own visits only, while products use all rows. This was not tested directly.
+- `<30` does not gain (0.0001; folds disagree).
+- Urgency: +0.001 over both cluster levels and `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; -0.006 against products of components on all folds.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Groups for separate weights should be chosen for what they change, such as the discharge destination, and not by similarity.
