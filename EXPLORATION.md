@@ -330,3 +330,82 @@ Looking at the training data to understand it, oldest first. The entry format is
 **What this does not show:** agreement between models does not prove that no model could do better, but it agrees with the 1.3 to 1.8% estimate, which uses no trained classifier. The saved network has no chosen cut-offs, so its recall must not be used.
 **Ideas this raises:**
 - Look for further gains among patients sent elsewhere, not among those sent home.
+
+## diagnoses__by_variance_explained_beyond_other_columns_in_each_representation
+
+**Script:** explorations/diagnoses__by_variance_explained_beyond_other_columns_in_each_representation.py
+**Question:** the first model gains nothing for `<30` from one-hot diagnosis codes. Is the information absent, already told by the other columns, or lost because codes are rare and separate?
+**What was done:** linear regressions on 0/1 targets, with all other columns at any shape (values under 50 rows dropped), then with one form of the diagnoses added. The noise fitted by the extra columns was removed in two ways: adjusted R², and each row's own noise estimated by leaving that row out. This estimates the extra share of variation with unlimited rows. The noise floor comes from 40 simulated outcomes that depend on the other columns only. Done on one random visit per patient (65,932 rows) and on all visits (91,589). Patient numbers were used only to keep one visit each.
+**What we saw:** extra variation explained beyond the other columns, in thousandths (own-noise version, one visit per patient):
+
+| Form of the diagnoses | Extra columns | `<30` against the rest | `<30` against `>30` | Returns against NO |
+|---|---|---|---|---|
+| Other columns only, for scale | - | 42.2 | 50.3 | 110.6 |
+| 18 chapters by position | 58 | 0.6 | 2.7 | 2.5 |
+| Sections by position | 224 | 2.2 | 5.7 | 4.6 |
+| Codes by position, 50+ rows (as in the first model) | 492 | 3.1 | 6.9 | 8.4 |
+| Codes by position, 10+ rows | 1,010 | 3.8 | 7.5 | 9.1 |
+| Codes in any position, 10+ rows | 531 | 2.6 | 6.7 | 8.2 |
+| Codes, plus pairs of sections present together | 972 | 4.6 | 8.6 | 9.8 |
+| Codes, plus chapter of `diag_1` times discharge destination | 590 | 8.9 | 12.8 | 9.8 |
+| Spread without any signal | - | 0.2 to 0.7 | 0.5 to 1.7 | 0.2 to 0.6 |
+
+(Extra columns are for the `<30` against the rest question.)
+- The information is not absent, but mostly told already: alone the codes explain 11.6 for `<30`, beyond the other columns 3.1.
+- One-hot codes are wasteful: they fit 10.6 for `<30`, of which 3.1 is real. About 70% is noise.
+- What the additive form hides is the illness together with the destination: 5.9 beyond the codes, more than all codes together. The same product with seven other columns was tried; each of the others adds at most 0.9.
+- For returning at all, the destination adds little to the illness (1.5). It is about timing.
+- All visits give the same picture: codes 5.3, plus the destination 5.3 more.
+
+**What this does not show:** whether a trained model can use it. These are shares with unlimited rows. The products with the destination include the destination's effect on anything that goes with the illness.
+**Ideas this raises:**
+- Let codes share weights with their section and chapter.
+- Give each combination of illness chapter and destination its own weight.
+
+## diagnosis_codes__by_which_codes_carry_information_beyond_other_columns_and_which_codes_are_alike
+
+**Script:** explorations/diagnosis_codes__by_which_codes_carry_information_beyond_other_columns_and_which_codes_are_alike.py
+**Question:** is the information of the codes held by a few of them, which ones, are related codes alike, and does a first diagnosis say more once the destination is known?
+**What was done:** all rows. The outcome was first explained by a linear regression on all columns except the diagnoses. For what was left, the average of each code in one third of the patients was multiplied by its average in another third, so noise cancels on average even for rare codes (30 random splits). "Relatives" are the other codes of the same group, without the code itself. Groups: ICD-9 sections, ICD-9 chapters, most frequent specialty, and k-means (65 groups, after PCA) on the average patient of each code. No labels were used to form groups.
+**What we saw:** thousandths of the variation of `<30` against the rest:
+- `diag_1` holds 3.6 (spread over splits 0.7), `diag_2` 1.9 (0.6), `diag_3` 1.4 (0.7).
+- For `diag_1`, the 5 codes that looked strongest in other patients hold 1.1, 20 hold 1.4 and 100 hold 2.2. So there are a few strong codes and a long thin tail.
+- Strongest first diagnoses, observed `<30`: V58 aftercare 0.42 (10.5 standard errors away), pneumonia 486 0.09 (-4.9), 250.6 0.18 (+4.5), heart failure 428 0.14 (+4.3).
+- Relatives say almost nothing about a code for `<30`: sections 0.27 (spread 0.43), k-means groups 0.21 (0.47), chapters -0.59 (0.31).
+- Sections hold 2.1, but codes dealt at random to the same sections already hold 1.4 (spread over deals 0.5). Much of a section's information is that of its largest code.
+- For returning at all, codes with similar patients are somewhat alike (1.5, spread 0.6), ICD-9 neighbours are not clearly so (0.3, spread 0.5).
+- `diag_1` with the kind of destination holds 9.2 (1.6), against 3.6 for `diag_1` alone.
+- Within patients sent to another short-term hospital (1,893 rows), the first diagnosis holds 14% of the variation of `<30`, against 0.6% at home and 1.0% at home with care.
+- A code's deviation at home hardly carries over to other destinations: correlation 0.21 with home care, 0.05 with a nursing facility, -0.02 with rehabilitation, -0.12 with another hospital. These are not corrected for noise, so they are too low.
+- Strongest combinations, observed `<30`: V57 (rehabilitation care) sent to another hospital 0.65 (81 rows), V58 at home 0.45 (151), 410 at another hospital 0.06 (327), 434 at rehabilitation 0.35 (298), 715 at home with care 0.02 (523).
+
+**What this does not show:** single codes were picked from hundreds on the whole training file, so smaller deviations may be chance. Spreads are over splits of the same patients, not true standard errors.
+**Ideas this raises:**
+- Combine the exact code, not the chapter, with the destination.
+- Look at what kind of stay the few strong combinations are.
+
+## diagnoses_with_unusual_early_returns__by_illness_behind_them_and_way_of_recording
+
+**Script:** explorations/diagnoses_with_unusual_early_returns__by_illness_behind_them_and_way_of_recording.py
+**Question:** do the five combinations of first diagnosis and destination that carry most of the gain describe a planned next step of care?
+**What was done:** all rows. Share of `<30`, of returning, and of `<30` among returning, for each combination, for the same destination with other diagnoses, and for the same diagnosis elsewhere. Then by way of recording (payer and specialty missing or known), and with one visit per patient. Patient numbers were used only to count patients and keep one visit each.
+**What we saw:**
+
+| Combination | Rows (patients) | `<30` | Same destination, other diagnoses | Same diagnosis, elsewhere | `<30` among returning |
+|---|---|---|---|---|---|
+| V57 rehabilitation care, sent to another hospital | 81 (79) | 0.65 | 0.14 | 0.09 | 0.90 |
+| V58 aftercare, sent home | 151 (108) | 0.45 | 0.09 | 0.32 | 0.60 |
+| 434 stroke, sent to rehabilitation | 298 (295) | 0.35 | 0.27 | 0.12 | 0.62 |
+| 410 heart attack, sent to another hospital | 327 (325) | 0.06 | 0.18 | 0.11 | 0.15 |
+| 715 joint disease, sent home with care | 523 (508) | 0.02 | 0.13 | 0.13 | 0.08 |
+
+- They are mostly about when: V57 at another hospital returns in 73% of cases, and 90% of those within 30 days.
+- They do not come from a few patients: with one visit per patient the shares are 0.65, 0.42, 0.36, 0.05 and 0.02.
+- V58 fits repeated courses of cancer treatment, partly. 160 of 207 V58 stays have cancer as second or third diagnosis; `<30` is 0.46 with it and 0.28 without (47 rows, difference about 2.4 standard errors). Cancer without V58 gives 0.13. But among returning patients the shares are close (0.59 and 0.52).
+- V57, V58 and 715 are mostly planned admissions (63%, 54%, 85%); 410 and 434 are not (3%, 7%).
+- V57 and 715 deviate in every way of recording. 434 at rehabilitation deviates clearly only where the payer is known and the specialty missing (0.46 against 0.32); elsewhere it is close to other patients sent there. V58 ranges from 0.24 to 0.69.
+- All five together hold 2.5% of all `<30` patients.
+
+**What this does not show:** no visit was linked to another, so we cannot see that a return was planned. The combinations were chosen because they stood out on this file. Early returns after V57 may as well be patients going back to rehabilitation after a complication.
+**Ideas this raises:**
+- Mark stays by their role in care (rehabilitation, aftercare, planned surgery, transfer for treatment) instead of by illness.

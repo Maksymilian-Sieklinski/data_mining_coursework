@@ -1,0 +1,3073 @@
+{
+ "name": "logistic_regression__all_columns_one_hot_and_scaled_plus_code_of_first_diagnosis_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/logistic_regression__all_columns_one_hot_and_scaled_plus_code_of_first_diagnosis_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher than with combinations of illness chapter and destination on every fold.\nWhy: (1) what matters is the exact reason for the stay and not the family of the illness: rehabilitation care (V57), aftercare (V58) and other V\ncodes share a chapter but deviate very differently, and codes of a chapter are not alike in general. (2) The information sits in a few\ncombinations that describe a next step of care, for example rehabilitation care broken off by a transfer to a hospital (65% early\nreturns) or a joint disease sent home with care (2%).\nWrong if: ROC-AUC of <30 is equal or lower on any fold. Reason 1 is wrong if chapters by the same kinds of destination rank <30 as well.\nReason 2 is wrong if the 10 combinations that deviate most in the training rows give less than half of the gain over the model without\ncombinations.",
+ "compare_to": [
+  "logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  5
+ ],
+ "machine": "pc",
+ "seconds": 811.8,
+ "peak_memory_gb": 0.61,
+ "scores": [
+  {
+   "precision NO": 0.6902149062642889,
+   "recall NO": 0.6116288492706645,
+   "F1 NO": 0.6485499462943072,
+   "F2 NO": 0.6258810846670536,
+   "ROC-AUC NO": 0.7049362443799743,
+   "precision >30": 0.4748020853446611,
+   "recall >30": 0.38421875,
+   "F1 >30": 0.42473443302530445,
+   "F2 >30": 0.3994606712368823,
+   "ROC-AUC >30": 0.6658798873165619,
+   "precision <30": 0.2121418826739427,
+   "recall <30": 0.45445689235265463,
+   "F1 <30": 0.28925747946054875,
+   "F2 <30": 0.36994448850118955,
+   "ROC-AUC <30": 0.6888183994356054,
+   "macro-F1": 0.4541806195933868,
+   "accuracy": 0.5145975443383356,
+   "urgency": 0.4810762892736004
+  },
+  {
+   "precision NO": 0.6892425650557621,
+   "recall NO": 0.6013581998783701,
+   "F1 NO": 0.6423081086932987,
+   "F2 NO": 0.617095190547512,
+   "ROC-AUC NO": 0.7054668111925857,
+   "precision >30": 0.46855292312936764,
+   "recall >30": 0.42859370127845337,
+   "F1 >30": 0.44768341340281737,
+   "F2 >30": 0.4360308346286838,
+   "ROC-AUC >30": 0.662506519733723,
+   "precision <30": 0.2182570468063098,
+   "recall <30": 0.4093113482056256,
+   "F1 <30": 0.28470231067633667,
+   "F2 <30": 0.3483285183656624,
+   "ROC-AUC <30": 0.6880354287362047,
+   "macro-F1": 0.45823127759081755,
+   "accuracy": 0.5193544869697961,
+   "urgency": 0.47944001348725945
+  },
+  {
+   "precision NO": 0.6854575163398693,
+   "recall NO": 0.5947944095604618,
+   "F1 NO": 0.63691573582041,
+   "F2 NO": 0.610956225033289,
+   "ROC-AUC NO": 0.6960534746345897,
+   "precision >30": 0.46571696931747025,
+   "recall >30": 0.46571696931747025,
+   "F1 >30": 0.46571696931747025,
+   "F2 >30": 0.46571696931747025,
+   "ROC-AUC >30": 0.662954380209851,
+   "precision <30": 0.2061547654616074,
+   "recall <30": 0.33806957373836355,
+   "F1 <30": 0.2561247216035635,
+   "F2 <30": 0.29971331769611675,
+   "ROC-AUC <30": 0.6628513457156214,
+   "macro-F1": 0.4529191422471479,
+   "accuracy": 0.5211167568158226,
+   "urgency": 0.467448674277999
+  },
+  {
+   "precision NO": 0.6928697701826753,
+   "recall NO": 0.5956433637284702,
+   "F1 NO": 0.6405883955325524,
+   "F2 NO": 0.6128426978004795,
+   "ROC-AUC NO": 0.7013021958207677,
+   "precision >30": 0.4674615002483855,
+   "recall >30": 0.4415076634344698,
+   "F1 >30": 0.4541140513150487,
+   "F2 >30": 0.4464652854657599,
+   "ROC-AUC >30": 0.6638077973345542,
+   "precision <30": 0.20195611948189268,
+   "recall <30": 0.37395986294664707,
+   "F1 <30": 0.26227257123240644,
+   "F2 <30": 0.3195315767461313,
+   "ROC-AUC <30": 0.6765146978910628,
+   "macro-F1": 0.4523250060266692,
+   "accuracy": 0.5170699732342819,
+   "urgency": 0.4714113411979108
+  },
+  {
+   "precision NO": 0.6900128190187624,
+   "recall NO": 0.599716398257875,
+   "F1 NO": 0.6417036956757343,
+   "F2 NO": 0.6158342520749693,
+   "ROC-AUC NO": 0.701236657079451,
+   "precision >30": 0.4631039046988749,
+   "recall >30": 0.4378226184889723,
+   "F1 >30": 0.45010854707726944,
+   "F2 >30": 0.4426556174089069,
+   "ROC-AUC >30": 0.6641541652832672,
+   "precision <30": 0.21046921616490372,
+   "recall <30": 0.37927663734115347,
+   "F1 <30": 0.27071341357055645,
+   "F2 <30": 0.32684693791592956,
+   "ROC-AUC <30": 0.6785969306227275,
+   "macro-F1": 0.45417521877452005,
+   "accuracy": 0.5185670598514636,
+   "urgency": 0.47288639355631107
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.6968825491774991,
+   "recall NO": 0.6137324924651115,
+   "F1 NO": 0.6526698538818935,
+   "F2 NO": 0.628736300232481,
+   "ROC-AUC NO": 0.7139070763799906,
+   "precision >30": 0.49378313705250315,
+   "recall >30": 0.41127046777912385,
+   "F1 >30": 0.4487655110656262,
+   "F2 >30": 0.4254906241661209,
+   "ROC-AUC >30": 0.6800748830546555,
+   "precision <30": 0.21980324815181326,
+   "recall <30": 0.4609375,
+   "F1 <30": 0.29766268574356547,
+   "F2 <30": 0.37800068072156484,
+   "ROC-AUC <30": 0.7016631914996562,
+   "macro-F1": 0.46636601689702833,
+   "accuracy": 0.5259336099585062,
+   "urgency": 0.4931453485563615
+  },
+  {
+   "precision NO": 0.7007979889509223,
+   "recall NO": 0.6071310997999443,
+   "F1 NO": 0.6506105834464043,
+   "F2 NO": 0.6238063767452268,
+   "ROC-AUC NO": 0.7138315604394874,
+   "precision >30": 0.4890887392379166,
+   "recall >30": 0.44868035190615835,
+   "F1 >30": 0.46801394865101864,
+   "F2 >30": 0.4562188896487015,
+   "ROC-AUC >30": 0.6808501265654177,
+   "precision <30": 0.22710928470527803,
+   "recall <30": 0.43223756568495664,
+   "F1 <30": 0.2977648693016795,
+   "F2 <30": 0.36610358961619677,
+   "ROC-AUC <30": 0.7014966295925376,
+   "macro-F1": 0.4721298004663675,
+   "accuracy": 0.532267533141289,
+   "urgency": 0.4949093739045399
+  },
+  {
+   "precision NO": 0.6980208061665073,
+   "recall NO": 0.6101162584534333,
+   "F1 NO": 0.651115015542641,
+   "F2 NO": 0.6258801764770076,
+   "ROC-AUC NO": 0.7122081369322649,
+   "precision >30": 0.479652783308115,
+   "recall >30": 0.4705284949806648,
+   "F1 >30": 0.47504683032633344,
+   "F2 >30": 0.4723254756191283,
+   "ROC-AUC >30": 0.6765932680366711,
+   "precision <30": 0.23259898997291956,
+   "recall <30": 0.3873720136518771,
+   "F1 <30": 0.2906663008185851,
+   "F2 <30": 0.34187482518987067,
+   "ROC-AUC <30": 0.6991947626031271,
+   "macro-F1": 0.4722760488958531,
+   "accuracy": 0.5364189613295854,
+   "urgency": 0.489345557019615
+  },
+  {
+   "precision NO": 0.6994424285334986,
+   "recall NO": 0.6004558693174623,
+   "F1 NO": 0.6461802621896378,
+   "F2 NO": 0.6179464858186898,
+   "ROC-AUC NO": 0.7111119755379073,
+   "precision >30": 0.4820830542531815,
+   "recall >30": 0.4499316272709514,
+   "F1 >30": 0.4654527817634339,
+   "F2 >30": 0.456014192035987,
+   "ROC-AUC >30": 0.676140231070571,
+   "precision <30": 0.22455959217913143,
+   "recall <30": 0.4242867593269934,
+   "F1 <30": 0.29368327777543357,
+   "F2 <30": 0.36021115826518996,
+   "ROC-AUC <30": 0.6960772268805171,
+   "macro-F1": 0.4684387739095017,
+   "accuracy": 0.5281651701645698,
+   "urgency": 0.49061473407275386
+  },
+  {
+   "precision NO": 0.6980626365622724,
+   "recall NO": 0.6068841497391216,
+   "F1 NO": 0.6492880079125286,
+   "F2 NO": 0.6231632276219357,
+   "ROC-AUC NO": 0.7112262019217817,
+   "precision >30": 0.48529472425029907,
+   "recall >30": 0.45964213158305983,
+   "F1 >30": 0.472120227131363,
+   "F2 >30": 0.4645533732932155,
+   "ROC-AUC >30": 0.6761567921184704,
+   "precision <30": 0.2265959616561289,
+   "recall <30": 0.40651298938894986,
+   "F1 <30": 0.2909900471451021,
+   "F2 <30": 0.35080517840227343,
+   "ROC-AUC <30": 0.6952423170610084,
+   "macro-F1": 0.47079942739633124,
+   "accuracy": 0.5330321929118277,
+   "urgency": 0.49073780448205495
+  }
+ ],
+ "confusion": [
+  [
+   29644,
+   12348,
+   7363
+  ],
+  [
+   10472,
+   13805,
+   7712
+  ],
+  [
+   2874,
+   3364,
+   4007
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  40.3,
+  41.2,
+  40.5,
+  42.2,
+  40.3
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen C": 0.03,
+   "chosen factors": [
+    1.0,
+    1.4918246976412701,
+    4.711470182590742
+   ],
+   "tried": {
+    "0.001": {
+     "factors": [
+      1.0,
+      1.6904588483790914,
+      4.953032424395114
+     ],
+     "urgency": 0.4602730978844665,
+     "log loss": 0.8876554619167878,
+     "ROC-AUC <30": 0.65940094369326
+    },
+    "0.003": {
+     "factors": [
+      1.0,
+      1.6487212707001282,
+      5.0784190371800815
+     ],
+     "urgency": 0.46743675287262826,
+     "log loss": 0.879876355627764,
+     "ROC-AUC <30": 0.6674096975333572
+    },
+    "0.01": {
+     "factors": [
+      1.0,
+      1.5295904196633787,
+      4.4816890703380645
+     ],
+     "urgency": 0.4711421567913643,
+     "log loss": 0.8739242079587313,
+     "ROC-AUC <30": 0.6730670783570747
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.711470182590742
+     ],
+     "urgency": 0.4718923958994517,
+     "log loss": 0.8716315352999062,
+     "ROC-AUC <30": 0.6741115944315768
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.595143569306688
+     ],
+     "urgency": 0.46974469397147955,
+     "log loss": 0.8724325655223828,
+     "ROC-AUC <30": 0.6710254302445753
+    },
+    "0.3": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.4816890703380645
+     ],
+     "urgency": 0.4673515405139914,
+     "log loss": 0.8745061524151613,
+     "ROC-AUC <30": 0.6665677365372684
+    }
+   },
+   "columns": 949,
+   "ranking": {
+    "ROC-AUC NO": 0.7049362443799743,
+    "ROC-AUC >30": 0.6658798873165619,
+    "ROC-AUC <30": 0.6888183994356054,
+    "<30 against NO": 0.7456617623259161,
+    "<30 against >30": 0.6343569623721383,
+    ">30 against NO": 0.6991507230044571,
+    "log loss": 0.8661152469061703
+   },
+   "training": {
+    "urgency": 0.4931453485563615,
+    "F1 NO": 0.6526698538818935,
+    "F1 >30": 0.4487655110656262,
+    "F2 <30": 0.37800068072156484,
+    "recall <30": 0.4609375,
+    "precision <30": 0.21980324815181326,
+    "ROC-AUC NO": 0.7139070763799906,
+    "ROC-AUC >30": 0.6800748830546555,
+    "ROC-AUC <30": 0.7016631914996562,
+    "<30 against NO": 0.7546839624559541,
+    "<30 against >30": 0.6599633675526471,
+    ">30 against NO": 0.7123827512491959,
+    "log loss": 0.8569866910658661
+   },
+   "ranking, chapters by destination": {
+    "ROC-AUC NO": 0.7059002756878007,
+    "ROC-AUC >30": 0.6666872051886792,
+    "ROC-AUC <30": 0.6906660684582266,
+    "<30 against NO": 0.747455570612165,
+    "<30 against >30": 0.6365153129566488,
+    ">30 against NO": 0.6999922365655389,
+    "log loss": 0.8651008009910583
+   },
+   "ranking, no combinations": {
+    "ROC-AUC NO": 0.704030147343467,
+    "ROC-AUC >30": 0.6644833922955975,
+    "ROC-AUC <30": 0.6869575742575917,
+    "<30 against NO": 0.7439474666870871,
+    "<30 against >30": 0.6313560566853385,
+    ">30 against NO": 0.6982598115250203,
+    "log loss": 0.8674234747886658
+   },
+   "same C: without combinations": {
+    "ROC-AUC NO": 0.704030147343467,
+    "ROC-AUC >30": 0.6644833857442348,
+    "ROC-AUC <30": 0.686957619159146,
+    "<30 against NO": 0.7439474666870871,
+    "<30 against >30": 0.6313560947394057,
+    ">30 against NO": 0.6982598194388168,
+    "log loss": 0.8674234576228604
+   },
+   "same C: chapters by destination": {
+    "ROC-AUC NO": 0.7059002816795549,
+    "ROC-AUC >30": 0.666687211740042,
+    "ROC-AUC <30": 0.6906660684582266,
+    "<30 against NO": 0.7474554966010132,
+    "<30 against >30": 0.6365153129566488,
+    ">30 against NO": 0.6999922444793355,
+    "log loss": 0.8651008030447785
+   },
+   "same C: chapters by the same kinds of destination": {
+    "ROC-AUC NO": 0.7055442516452398,
+    "ROC-AUC >30": 0.6664893081761006,
+    "ROC-AUC <30": 0.6905416312842418,
+    "<30 against NO": 0.7471304889630623,
+    "<30 against >30": 0.6368534613979543,
+    ">30 against NO": 0.6997816266967181,
+    "log loss": 0.8652318693913745
+   },
+   "combinations with 50 rows or more": 238,
+   "same C: only the most deviating combinations": {
+    "1": {
+     "ROC-AUC NO": 0.7043787476025793,
+     "ROC-AUC >30": 0.664842714884696,
+     "ROC-AUC <30": 0.687949045476773,
+     "<30 against NO": 0.744874678396875,
+     "<30 against >30": 0.6323725949829516,
+     ">30 against NO": 0.6982997208012561,
+     "log loss": 0.8666727443690451
+    },
+    "3": {
+     "ROC-AUC NO": 0.704427148992973,
+     "ROC-AUC >30": 0.6648225235849056,
+     "ROC-AUC <30": 0.6891210957799245,
+     "<30 against NO": 0.7457781571973181,
+     "<30 against >30": 0.6340233804188993,
+     ">30 against NO": 0.698423714166329,
+     "log loss": 0.8666760220495727
+    },
+    "5": {
+     "ROC-AUC NO": 0.7044516432841256,
+     "ROC-AUC >30": 0.6648384696016773,
+     "ROC-AUC <30": 0.6893386288430343,
+     "<30 against NO": 0.7459561293470203,
+     "<30 against >30": 0.6340140952264978,
+     ">30 against NO": 0.6983344940235008,
+     "log loss": 0.8665329438832557
+    },
+    "10": {
+     "ROC-AUC NO": 0.7044311155342506,
+     "ROC-AUC >30": 0.6651394129979036,
+     "ROC-AUC <30": 0.689046110184343,
+     "<30 against NO": 0.7455413215115485,
+     "<30 against >30": 0.6346098697028739,
+     ">30 against NO": 0.6985488312905186,
+     "log loss": 0.8665265179115349
+    },
+    "20": {
+     "ROC-AUC NO": 0.7045073306476214,
+     "ROC-AUC >30": 0.6652063024109015,
+     "ROC-AUC <30": 0.6892855851402916,
+     "<30 against NO": 0.7455851361134159,
+     "<30 against >30": 0.6350613431563565,
+     ">30 against NO": 0.6986283491187196,
+     "log loss": 0.8664508570340539
+    },
+    "50": {
+     "ROC-AUC NO": 0.7043988798966773,
+     "ROC-AUC >30": 0.6650924266247379,
+     "ROC-AUC <30": 0.6890589520288558,
+     "<30 against NO": 0.7454443669026867,
+     "<30 against >30": 0.6352897436678032,
+     ">30 against NO": 0.6984085513320502,
+     "log loss": 0.8665003983797709
+    }
+   },
+   "same C: all but the 10 most deviating": {
+    "ROC-AUC NO": 0.7045695490231908,
+    "ROC-AUC >30": 0.6654277122641509,
+    "ROC-AUC <30": 0.6866892874710057,
+    "<30 against NO": 0.7440483685573787,
+    "<30 against >30": 0.6313172034827083,
+    ">30 against NO": 0.6990392334380064,
+    "log loss": 0.8669078718087975
+   },
+   "the 10 most deviating": [
+    {
+     "V57 at another short-term hospital": {
+      "rows": 55,
+      "observed": 0.6182,
+      "expected": 0.1762,
+      "errors away": 8.6033
+     },
+     "715 at home with care": {
+      "rows": 423,
+      "observed": 0.026,
+      "expected": 0.0834,
+      "errors away": -4.2698
+     },
+     "410 at another short-term hospital": {
+      "rows": 275,
+      "observed": 0.0655,
+      "expected": 0.1415,
+      "errors away": -3.6172
+     },
+     "V58 at home": {
+      "rows": 124,
+      "observed": 0.4355,
+      "expected": 0.302,
+      "errors away": 3.2372
+     },
+     "434 at died, hospice, unknown or other": {
+      "rows": 135,
+      "observed": 0.163,
+      "expected": 0.0934,
+      "errors away": 2.7751
+     },
+     "V57 at home with care": {
+      "rows": 339,
+      "observed": 0.0708,
+      "expected": 0.1191,
+      "errors away": -2.7434
+     },
+     "786 at home with care": {
+      "rows": 114,
+      "observed": 0.1754,
+      "expected": 0.1042,
+      "errors away": 2.4886
+     },
+     "715 at nursing facility": {
+      "rows": 481,
+      "observed": 0.1289,
+      "expected": 0.0956,
+      "errors away": 2.4859
+     },
+     "414 at another short-term hospital": {
+      "rows": 236,
+      "observed": 0.0805,
+      "expected": 0.1344,
+      "errors away": -2.4261
+     },
+     "820 at rehabilitation": {
+      "rows": 178,
+      "observed": 0.3427,
+      "expected": 0.265,
+      "errors away": 2.3478
+     }
+    }
+   ],
+   "same C: only V57 at another hospital": {
+    "ROC-AUC NO": 0.7043787476025793,
+    "ROC-AUC >30": 0.664842714884696,
+    "ROC-AUC <30": 0.687949045476773,
+    "<30 against NO": 0.744874678396875,
+    "<30 against >30": 0.6323725949829516,
+    ">30 against NO": 0.6982997208012561,
+    "log loss": 0.8666727443690451
+   },
+   "same C: all but V57 at another hospital": {
+    "ROC-AUC NO": 0.7049557175811106,
+    "ROC-AUC >30": 0.6659053459119497,
+    "ROC-AUC <30": 0.6888012171075162,
+    "<30 against NO": 0.7456370426012138,
+    "<30 against >30": 0.6343063504627374,
+    ">30 against NO": 0.6991836443982982,
+    "log loss": 0.8661265197568121
+   },
+   "V57 at another hospital: validation rows, real <30, average probability of <30 without and with combinations": [
+    26,
+    19,
+    0.16561368024236348,
+    0.31251590944274804
+   ],
+   "within each kind of destination: rows, ROC-AUC <30 without, with chapters, with codes": {
+    "another short-term hospital": [
+     405,
+     0.655857299485536,
+     0.7945939107700092,
+     0.7424306316943577
+    ],
+    "died, hospice, unknown or other": [
+     1403,
+     0.7281460977585741,
+     0.7274844720496896,
+     0.7368755063462058
+    ],
+    "home": [
+     10766,
+     0.6658060911779626,
+     0.664934964812303,
+     0.6655326040901467
+    ],
+    "home with care": [
+     2310,
+     0.6607857916395928,
+     0.6682590426683994,
+     0.6619640459172622
+    ],
+    "nursing facility": [
+     2728,
+     0.5984935960429768,
+     0.5980135039963312,
+     0.5968322114124738
+    ],
+    "other inpatient care": [
+     338,
+     0.7301136363636364,
+     0.7294451871657753,
+     0.7299465240641712
+    ],
+    "rehabilitation": [
+     375,
+     0.6248571620622437,
+     0.6184378570948444,
+     0.6228070175438597
+    ]
+   },
+   "same C: combinations multiplied by": {
+    "chapters, 0.5": {
+     "ROC-AUC NO": 0.7052841376120913,
+     "ROC-AUC >30": 0.6661004454926625,
+     "ROC-AUC <30": 0.6896678470387245,
+     "<30 against NO": 0.746412679472109,
+     "<30 against >30": 0.6351638608134438,
+     ">30 against NO": 0.6996363452188006,
+     "log loss": 0.8659889147381465,
+     "ROC-AUC <30 within another hospital": 0.7505692839672767,
+     "average probability of <30 for V57 at another hospital": 0.21590993236027492
+    },
+    "chapters, 2": {
+     "ROC-AUC NO": 0.7060507226439032,
+     "ROC-AUC >30": 0.6668516116352201,
+     "ROC-AUC <30": 0.6902858720312889,
+     "<30 against NO": 0.7472656333262545,
+     "<30 against >30": 0.6360423770092548,
+     ">30 against NO": 0.7000173153869529,
+     "log loss": 0.8646324911126356,
+     "ROC-AUC <30 within another hospital": 0.8078772033397993,
+     "average probability of <30 for V57 at another hospital": 0.4579058149993107
+    },
+    "chapters, 4": {
+     "ROC-AUC NO": 0.7059517388645884,
+     "ROC-AUC >30": 0.666761464884696,
+     "ROC-AUC <30": 0.6895490674605741,
+     "<30 against NO": 0.7467422758014718,
+     "<30 against >30": 0.6350923191670725,
+     ">30 against NO": 0.6999548438766208,
+     "log loss": 0.8645329371059045,
+     "ROC-AUC <30 within another hospital": 0.8083410643501728,
+     "average probability of <30 for V57 at another hospital": 0.5502894018014877
+    },
+    "codes, 0.5": {
+     "ROC-AUC NO": 0.7048145159017323,
+     "ROC-AUC >30": 0.6655155922431866,
+     "ROC-AUC <30": 0.6881966925155933,
+     "<30 against NO": 0.7452035346147197,
+     "<30 against >30": 0.632956039941549,
+     ">30 against NO": 0.6991092072275122,
+     "log loss": 0.8666122660146807,
+     "ROC-AUC <30 within another hospital": 0.705448258412752,
+     "average probability of <30 for V57 at another hospital": 0.2058639445324268
+    },
+    "codes, 2": {
+     "ROC-AUC NO": 0.7046646261787698,
+     "ROC-AUC >30": 0.6656084512578617,
+     "ROC-AUC <30": 0.6875215826804049,
+     "<30 against NO": 0.7447291231316625,
+     "<30 against >30": 0.6328113583779834,
+     ">30 against NO": 0.6988521354588736,
+     "log loss": 0.8662653470272111,
+     "ROC-AUC <30 within another hospital": 0.7536898034916084,
+     "average probability of <30 for V57 at another hospital": 0.4642809090218868
+    },
+    "codes, 4": {
+     "ROC-AUC NO": 0.7043100101984451,
+     "ROC-AUC >30": 0.6651641378406709,
+     "ROC-AUC <30": 0.6852889576660962,
+     "<30 against NO": 0.7431038875788367,
+     "<30 against >30": 0.6299584449585971,
+     ">30 against NO": 0.6985318799382091,
+     "log loss": 0.8669063939694897,
+     "ROC-AUC <30 within another hospital": 0.7529729273846673,
+     "average probability of <30 for V57 at another hospital": 0.5643826640378573
+    },
+    "both, 0.5": {
+     "ROC-AUC NO": 0.7057986375613771,
+     "ROC-AUC >30": 0.6667370283018869,
+     "ROC-AUC <30": 0.6899412675696789,
+     "<30 against NO": 0.7468680947595369,
+     "<30 against >30": 0.6353222418412079,
+     ">30 against NO": 0.7001215717433145,
+     "log loss": 0.8655569424233777,
+     "ROC-AUC <30 within another hospital": 0.7667622501475921,
+     "average probability of <30 for V57 at another hospital": 0.25301975765356516
+    },
+    "both, 2": {
+     "ROC-AUC NO": 0.706278253517735,
+     "ROC-AUC >30": 0.6672855476939202,
+     "ROC-AUC <30": 0.6885279761827787,
+     "<30 against NO": 0.7462818770964892,
+     "<30 against >30": 0.6330508706770581,
+     ">30 against NO": 0.7002737540518638,
+     "log loss": 0.8647066451330249,
+     "ROC-AUC <30 within another hospital": 0.812431475078013,
+     "average probability of <30 for V57 at another hospital": 0.5285771970046491
+    },
+    "both, 4": {
+     "ROC-AUC NO": 0.705675135523893,
+     "ROC-AUC >30": 0.666640251572327,
+     "ROC-AUC <30": 0.6859629000608746,
+     "<30 against NO": 0.7442390212844231,
+     "<30 against >30": 0.6298733560642962,
+     ">30 against NO": 0.6996500519145057,
+     "log loss": 0.865391062059007,
+     "ROC-AUC <30 within another hospital": 0.8136543813780889,
+     "average probability of <30 for V57 at another hospital": 0.5916350435469118
+    },
+    "5 most deviating codes, 2": {
+     "ROC-AUC NO": 0.7046127975049761,
+     "ROC-AUC >30": 0.6650820099580712,
+     "ROC-AUC <30": 0.6900245150512404,
+     "<30 against NO": 0.7465656358525019,
+     "<30 against >30": 0.6349549439844131,
+     ">30 against NO": 0.6983722270056727,
+     "log loss": 0.8660838321454916,
+     "ROC-AUC <30 within another hospital": 0.7432740153495824,
+     "average probability of <30 for V57 at another hospital": 0.470825574041035
+    },
+    "5 most deviating codes, 4": {
+     "ROC-AUC NO": 0.7046395686627228,
+     "ROC-AUC >30": 0.6651378799790357,
+     "ROC-AUC <30": 0.6901705349056301,
+     "<30 against NO": 0.746693675145121,
+     "<30 against >30": 0.6350672034827083,
+     ">30 against NO": 0.6984032490883306,
+     "log loss": 0.8659044576307482,
+     "ROC-AUC <30 within another hospital": 0.7437800455427174,
+     "average probability of <30 for V57 at another hospital": 0.567694584744985
+    },
+    "5 most deviating codes, 8": {
+     "ROC-AUC NO": 0.7046392930420299,
+     "ROC-AUC >30": 0.6651877358490567,
+     "ROC-AUC <30": 0.6901792158727832,
+     "<30 against NO": 0.7466924909666922,
+     "<30 against >30": 0.6350496986117875,
+     ">30 against NO": 0.698454736248987,
+     "log loss": 0.8658607067037906,
+     "ROC-AUC <30 within another hospital": 0.7432740153495826,
+     "average probability of <30 for V57 at another hospital": 0.603209924021913
+    },
+    "20 most deviating codes, 2": {
+     "ROC-AUC NO": 0.7045468642418053,
+     "ROC-AUC >30": 0.6654826126834382,
+     "ROC-AUC <30": 0.689195602425594,
+     "<30 against NO": 0.7455164044237749,
+     "<30 against >30": 0.635246209814905,
+     ">30 against NO": 0.6986374183296191,
+     "log loss": 0.8661688933154305,
+     "ROC-AUC <30 within another hospital": 0.7487560091085435,
+     "average probability of <30 for V57 at another hospital": 0.461233315069978
+    },
+    "20 most deviating codes, 4": {
+     "ROC-AUC NO": 0.7044713441719214,
+     "ROC-AUC >30": 0.6654765068134172,
+     "ROC-AUC <30": 0.6881649321495606,
+     "<30 against NO": 0.7448553368158706,
+     "<30 against >30": 0.6340500182659523,
+     ">30 against NO": 0.6986233159440842,
+     "log loss": 0.8662470084189109,
+     "ROC-AUC <30 within another hospital": 0.7488403474740659,
+     "average probability of <30 for V57 at another hospital": 0.5652549317929834
+    },
+    "20 most deviating codes, 8": {
+     "ROC-AUC NO": 0.7044179456585282,
+     "ROC-AUC >30": 0.6654459119496855,
+     "ROC-AUC <30": 0.6876761637644697,
+     "<30 against NO": 0.7444829126999979,
+     "<30 against >30": 0.6336764795421335,
+     ">30 against NO": 0.6986064912125203,
+     "log loss": 0.8663166319724872,
+     "ROC-AUC <30 within another hospital": 0.7482499789154086,
+     "average probability of <30 for V57 at another hospital": 0.6014558102456432
+    }
+   }
+  },
+  "fold 2": {
+   "chosen C": 0.03,
+   "chosen factors": [
+    1.0,
+    1.5295904196633785,
+    4.595143569306688
+   ],
+   "tried": {
+    "0.001": {
+     "factors": [
+      1.0,
+      1.6487212707001282,
+      4.830741618110278
+     ],
+     "urgency": 0.4638333515213761,
+     "log loss": 0.8872615846305867,
+     "ROC-AUC <30": 0.660745621953272
+    },
+    "0.003": {
+     "factors": [
+      1.0,
+      1.608014197485783,
+      4.711470182590742
+     ],
+     "urgency": 0.4715277014777372,
+     "log loss": 0.8795070894885938,
+     "ROC-AUC <30": 0.6691442749292402
+    },
+    "0.01": {
+     "factors": [
+      1.0,
+      1.5295904196633787,
+      4.4816890703380645
+     ],
+     "urgency": 0.47470457494801405,
+     "log loss": 0.8735340539071339,
+     "ROC-AUC <30": 0.6748991233801716
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.595143569306688
+     ],
+     "urgency": 0.47570013082493245,
+     "log loss": 0.8713291652190784,
+     "ROC-AUC <30": 0.6756707040754797
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.4733509287307381,
+     "log loss": 0.8721093092337171,
+     "ROC-AUC <30": 0.6723804853800857
+    },
+    "0.3": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.47105503430023926,
+     "log loss": 0.874138496897456,
+     "ROC-AUC <30": 0.6679977975680164
+    }
+   },
+   "columns": 947,
+   "ranking": {
+    "ROC-AUC NO": 0.7054668111925857,
+    "ROC-AUC >30": 0.662506519733723,
+    "ROC-AUC <30": 0.6880354287362047,
+    "<30 against NO": 0.7464056671719175,
+    "<30 against >30": 0.6271717239537542,
+    ">30 against NO": 0.6997014910938474,
+    "log loss": 0.8668504163301863
+   },
+   "training": {
+    "urgency": 0.4949093739045399,
+    "F1 NO": 0.6506105834464043,
+    "F1 >30": 0.46801394865101864,
+    "F2 <30": 0.36610358961619677,
+    "recall <30": 0.43223756568495664,
+    "precision <30": 0.22710928470527803,
+    "ROC-AUC NO": 0.7138315604394874,
+    "ROC-AUC >30": 0.6808501265654177,
+    "ROC-AUC <30": 0.7014966295925376,
+    "<30 against NO": 0.7546178583178178,
+    "<30 against >30": 0.6602595730198588,
+    ">30 against NO": 0.7122591645910921,
+    "log loss": 0.8566219076327481
+   },
+   "ranking, chapters by destination": {
+    "ROC-AUC NO": 0.7044692413020649,
+    "ROC-AUC >30": 0.6626557756266317,
+    "ROC-AUC <30": 0.6884631550914285,
+    "<30 against NO": 0.7459564861678007,
+    "<30 against >30": 0.62928326191161,
+    ">30 against NO": 0.6994105168914214,
+    "log loss": 0.8685961961746216
+   },
+   "ranking, no combinations": {
+    "ROC-AUC NO": 0.7038052948681754,
+    "ROC-AUC >30": 0.6620254279549033,
+    "ROC-AUC <30": 0.6860009395472539,
+    "<30 against NO": 0.744156861989456,
+    "<30 against >30": 0.6260667892162423,
+    ">30 against NO": 0.6987162669512661,
+    "log loss": 0.8698350787162781
+   },
+   "same C: without combinations": {
+    "ROC-AUC NO": 0.7046823255120263,
+    "ROC-AUC >30": 0.66214083691422,
+    "ROC-AUC <30": 0.6865827647592925,
+    "<30 against NO": 0.7452102597699571,
+    "<30 against >30": 0.6256987548757462,
+    ">30 against NO": 0.6991082437939358,
+    "log loss": 0.8678652100446304
+   },
+   "same C: chapters by destination": {
+    "ROC-AUC NO": 0.7053287889718451,
+    "ROC-AUC >30": 0.662627202775953,
+    "ROC-AUC <30": 0.6892899954005676,
+    "<30 against NO": 0.7472427325384202,
+    "<30 against >30": 0.6285756606017934,
+    ">30 against NO": 0.6996553473545826,
+    "log loss": 0.8666119843325564
+   },
+   "same C: chapters by the same kinds of destination": {
+    "ROC-AUC NO": 0.7054649098294685,
+    "ROC-AUC >30": 0.6627604730346532,
+    "ROC-AUC <30": 0.6892755179127632,
+    "<30 against NO": 0.7472430274701368,
+    "<30 against >30": 0.6282298179570212,
+    ">30 against NO": 0.6997748627998086,
+    "log loss": 0.8665530294597991
+   },
+   "combinations with 50 rows or more": 239,
+   "same C: only the most deviating combinations": {
+    "1": {
+     "ROC-AUC NO": 0.7047057158658444,
+     "ROC-AUC >30": 0.6622226864983687,
+     "ROC-AUC <30": 0.6871696690076904,
+     "<30 against NO": 0.7455470717901155,
+     "<30 against >30": 0.6265238171712764,
+     ">30 against NO": 0.6990748053856192,
+     "log loss": 0.8676693018144555
+    },
+    "3": {
+     "ROC-AUC NO": 0.704963523962963,
+     "ROC-AUC >30": 0.6621389939261387,
+     "ROC-AUC <30": 0.6875475433550119,
+     "<30 against NO": 0.7460236814438598,
+     "<30 against >30": 0.6265936813172688,
+     ">30 against NO": 0.6991517010826269,
+     "log loss": 0.8675213134717283
+    },
+    "5": {
+     "ROC-AUC NO": 0.7048801270674991,
+     "ROC-AUC >30": 0.6619888622871205,
+     "ROC-AUC <30": 0.6877312227578958,
+     "<30 against NO": 0.7461419490621467,
+     "<30 against >30": 0.6269361214873986,
+     ">30 against NO": 0.6990133804833855,
+     "log loss": 0.8674961083143687
+    },
+    "10": {
+     "ROC-AUC NO": 0.7048275585627015,
+     "ROC-AUC >30": 0.6619486171785939,
+     "ROC-AUC <30": 0.6879490106454218,
+     "<30 against NO": 0.7462465023556195,
+     "<30 against >30": 0.6274366633125827,
+     ">30 against NO": 0.6989783618100255,
+     "log loss": 0.8674315097236238
+    },
+    "20": {
+     "ROC-AUC NO": 0.7048446110394625,
+     "ROC-AUC >30": 0.6619024901932121,
+     "ROC-AUC <30": 0.6881859529046727,
+     "<30 against NO": 0.7464218392610349,
+     "<30 against >30": 0.6274359072071066,
+     ">30 against NO": 0.698961784829721,
+     "log loss": 0.8673857504713377
+    },
+    "50": {
+     "ROC-AUC NO": 0.7045988688252696,
+     "ROC-AUC >30": 0.6618890795139823,
+     "ROC-AUC <30": 0.6881396904796516,
+     "<30 against NO": 0.7459741820707864,
+     "<30 against >30": 0.6274437707040582,
+     ">30 against NO": 0.698867553625188,
+     "log loss": 0.8673954375418954
+    }
+   },
+   "same C: all but the 10 most deviating": {
+    "ROC-AUC NO": 0.7052748572255673,
+    "ROC-AUC >30": 0.6626573964104762,
+    "ROC-AUC <30": 0.6867840495022843,
+    "<30 against NO": 0.7454159746421644,
+    "<30 against >30": 0.625671383857511,
+    ">30 against NO": 0.6997952324162171,
+    "log loss": 0.8672425093914116
+   },
+   "the 10 most deviating": [
+    {
+     "V57 at another short-term hospital": {
+      "rows": 69,
+      "observed": 0.6957,
+      "expected": 0.2118,
+      "errors away": 9.8372
+     },
+     "715 at home with care": {
+      "rows": 417,
+      "observed": 0.0216,
+      "expected": 0.0862,
+      "errors away": -4.7
+     },
+     "V58 at home": {
+      "rows": 131,
+      "observed": 0.4504,
+      "expected": 0.3163,
+      "errors away": 3.301
+     },
+     "410 at another short-term hospital": {
+      "rows": 262,
+      "observed": 0.0763,
+      "expected": 0.146,
+      "errors away": -3.1945
+     },
+     "434 at died, hospice, unknown or other": {
+      "rows": 135,
+      "observed": 0.1556,
+      "expected": 0.0817,
+      "errors away": 3.1358
+     },
+     "414 at another short-term hospital": {
+      "rows": 252,
+      "observed": 0.0754,
+      "expected": 0.1392,
+      "errors away": -2.9244
+     },
+     "682 at nursing facility": {
+      "rows": 201,
+      "observed": 0.194,
+      "expected": 0.1327,
+      "errors away": 2.5624
+     },
+     "V57 at home with care": {
+      "rows": 338,
+      "observed": 0.0947,
+      "expected": 0.1412,
+      "errors away": -2.4577
+     },
+     "428 at died, hospice, unknown or other": {
+      "rows": 445,
+      "observed": 0.0876,
+      "expected": 0.1263,
+      "errors away": -2.4536
+     },
+     "434 at rehabilitation": {
+      "rows": 232,
+      "observed": 0.3578,
+      "expected": 0.2864,
+      "errors away": 2.4043
+     }
+    }
+   ],
+   "same C: only V57 at another hospital": {
+    "ROC-AUC NO": 0.7047057158658444,
+    "ROC-AUC >30": 0.6622226864983687,
+    "ROC-AUC <30": 0.6871696690076904,
+    "<30 against NO": 0.7455470717901155,
+    "<30 against >30": 0.6265238171712764,
+    ">30 against NO": 0.6990748053856192,
+    "log loss": 0.8676693018144555
+   },
+   "same C: all but V57 at another hospital": {
+    "ROC-AUC NO": 0.7054721924089549,
+    "ROC-AUC >30": 0.6625113036602318,
+    "ROC-AUC <30": 0.6880148742782108,
+    "<30 against NO": 0.7463990312082979,
+    "<30 against >30": 0.6270671545664083,
+    ">30 against NO": 0.6997072432586052,
+    "log loss": 0.8668685522023154
+   },
+   "V57 at another hospital: validation rows, real <30, average probability of <30 without and with combinations": [
+    12,
+    5,
+    0.19416966314151066,
+    0.3858367694543999
+   ],
+   "within each kind of destination: rows, ROC-AUC <30 without, with chapters, with codes": {
+    "another short-term hospital": [
+     349,
+     0.6130612244897959,
+     0.6870748299319728,
+     0.668639455782313
+    ],
+    "died, hospice, unknown or other": [
+     1427,
+     0.7703287250384024,
+     0.7672933947772657,
+     0.7617265745007681
+    ],
+    "home": [
+     10892,
+     0.67868033269819,
+     0.6810071300863713,
+     0.6804194689239331
+    ],
+    "home with care": [
+     2306,
+     0.6711874798054698,
+     0.6750664866074018,
+     0.6773912395092005
+    ],
+    "nursing facility": [
+     2680,
+     0.5998808433465932,
+     0.6037688133090919,
+     0.5990036863377669
+    ],
+    "other inpatient care": [
+     334,
+     0.5813311688311689,
+     0.556060606060606,
+     0.5896645021645023
+    ],
+    "rehabilitation": [
+     354,
+     0.5316300257476728,
+     0.5210536739948505,
+     0.5274707862943158
+    ]
+   },
+   "same C: combinations multiplied by": {
+    "chapters, 0.5": {
+     "ROC-AUC NO": 0.7051346705600205,
+     "ROC-AUC >30": 0.6626652389129497,
+     "ROC-AUC <30": 0.6883247401797353,
+     "<30 against NO": 0.7464537410416948,
+     "<30 against >30": 0.6276850439614846,
+     ">30 against NO": 0.6996944115064533,
+     "log loss": 0.8669938908713842,
+     "ROC-AUC <30 within another hospital": 0.6735374149659864,
+     "average probability of <30 for V57 at another hospital": 0.26567882951465377
+    },
+    "chapters, 2": {
+     "ROC-AUC NO": 0.7051987429095897,
+     "ROC-AUC >30": 0.6622856748640685,
+     "ROC-AUC <30": 0.6892368517004792,
+     "<30 against NO": 0.7472403239294028,
+     "<30 against >30": 0.6285164575430141,
+     ">30 against NO": 0.6993233652742825,
+     "log loss": 0.866597011599056,
+     "ROC-AUC <30 within another hospital": 0.7129251700680272,
+     "average probability of <30 for V57 at another hospital": 0.5317854398826317
+    },
+    "chapters, 4": {
+     "ROC-AUC NO": 0.7052227909676307,
+     "ROC-AUC >30": 0.6620262971655941,
+     "ROC-AUC <30": 0.6888604072284965,
+     "<30 against NO": 0.747072262006326,
+     "<30 against >30": 0.6282063030767141,
+     ">30 against NO": 0.6990932312760242,
+     "log loss": 0.8667169658660008,
+     "ROC-AUC <30 within another hospital": 0.7073469387755101,
+     "average probability of <30 for V57 at another hospital": 0.6211060094810388
+    },
+    "codes, 0.5": {
+     "ROC-AUC NO": 0.7052605551482838,
+     "ROC-AUC >30": 0.6626831590311018,
+     "ROC-AUC <30": 0.6874801009015364,
+     "<30 against NO": 0.7459356934817929,
+     "<30 against >30": 0.626714128919613,
+     ">30 against NO": 0.6997528181024544,
+     "log loss": 0.8671993157418159,
+     "ROC-AUC <30 within another hospital": 0.6405442176870748,
+     "average probability of <30 for V57 at another hospital": 0.25354123638580756
+    },
+    "codes, 2": {
+     "ROC-AUC NO": 0.7053254526176963,
+     "ROC-AUC >30": 0.6617908129579891,
+     "ROC-AUC <30": 0.6871113122204295,
+     "<30 against NO": 0.7457354840016257,
+     "<30 against >30": 0.6256868084092236,
+     ">30 against NO": 0.6992382996070008,
+     "log loss": 0.8671412690739445,
+     "ROC-AUC <30 within another hospital": 0.6782312925170068,
+     "average probability of <30 for V57 at another hospital": 0.5370034806499998
+    },
+    "codes, 4": {
+     "ROC-AUC NO": 0.7050660181974082,
+     "ROC-AUC >30": 0.6610808442798983,
+     "ROC-AUC <30": 0.6856846838903095,
+     "<30 against NO": 0.7446524455836236,
+     "<30 against >30": 0.6237828592098335,
+     ">30 against NO": 0.698700393188906,
+     "log loss": 0.8677761936517662,
+     "ROC-AUC <30 within another hospital": 0.6758503401360545,
+     "average probability of <30 for V57 at another hospital": 0.6326815194469724
+    },
+    "both, 0.5": {
+     "ROC-AUC NO": 0.7055055320339267,
+     "ROC-AUC >30": 0.6629003309954311,
+     "ROC-AUC <30": 0.6886846815071839,
+     "<30 against NO": 0.746850620821432,
+     "<30 against >30": 0.6281790076690266,
+     ">30 against NO": 0.699991754177004,
+     "log loss": 0.8666414076804848,
+     "ROC-AUC <30 within another hospital": 0.6831972789115646,
+     "average probability of <30 for V57 at another hospital": 0.31633656893472684
+    },
+    "both, 2": {
+     "ROC-AUC NO": 0.705245547533743,
+     "ROC-AUC >30": 0.6614649177677017,
+     "ROC-AUC <30": 0.6878037591422655,
+     "<30 against NO": 0.7464211510870298,
+     "<30 against >30": 0.6268520425584553,
+     ">30 against NO": 0.6988843834478994,
+     "log loss": 0.8667936347443463,
+     "ROC-AUC <30 within another hospital": 0.7226530612244898,
+     "average probability of <30 for V57 at another hospital": 0.6009982850988859
+    },
+    "both, 4": {
+     "ROC-AUC NO": 0.7047603651076382,
+     "ROC-AUC >30": 0.6603876716279382,
+     "ROC-AUC <30": 0.6858257947127976,
+     "<30 against NO": 0.7448532940825097,
+     "<30 against >30": 0.6242423445076649,
+     ">30 against NO": 0.6979670395902537,
+     "log loss": 0.8677821188232478,
+     "ROC-AUC <30 within another hospital": 0.7158503401360545,
+     "average probability of <30 for V57 at another hospital": 0.6555778042191364
+    },
+    "5 most deviating codes, 2": {
+     "ROC-AUC NO": 0.7049187163679956,
+     "ROC-AUC >30": 0.6617917932707982,
+     "ROC-AUC <30": 0.6881272088595076,
+     "<30 against NO": 0.7464753693675661,
+     "<30 against >30": 0.6276647047241773,
+     ">30 against NO": 0.6988942126964688,
+     "log loss": 0.8674400621863989,
+     "ROC-AUC <30 within another hospital": 0.6614965986394558,
+     "average probability of <30 for V57 at another hospital": 0.5479950485751787
+    },
+    "5 most deviating codes, 4": {
+     "ROC-AUC NO": 0.7049194697382872,
+     "ROC-AUC >30": 0.6617630504992328,
+     "ROC-AUC <30": 0.6881942044769397,
+     "<30 against NO": 0.7465376982703041,
+     "<30 against >30": 0.6282162080584512,
+     ">30 against NO": 0.6988545164385807,
+     "log loss": 0.8674766874504146,
+     "ROC-AUC <30 within another hospital": 0.6694557823129251,
+     "average probability of <30 for V57 at another hospital": 0.6355000697014948
+    },
+    "5 most deviating codes, 8": {
+     "ROC-AUC NO": 0.7049009224792016,
+     "ROC-AUC >30": 0.6617247398746496,
+     "ROC-AUC <30": 0.6881872338346635,
+     "<30 against NO": 0.746499553768313,
+     "<30 against >30": 0.6283618339731498,
+     ">30 against NO": 0.6988164320510368,
+     "log loss": 0.8675224069353987,
+     "ROC-AUC <30 within another hospital": 0.6719727891156463,
+     "average probability of <30 for V57 at another hospital": 0.6661322323758011
+    },
+    "20 most deviating codes, 2": {
+     "ROC-AUC NO": 0.7049140526471422,
+     "ROC-AUC >30": 0.6615955346463983,
+     "ROC-AUC <30": 0.6882724901517336,
+     "<30 against NO": 0.7465448749420704,
+     "<30 against >30": 0.6273115278562867,
+     ">30 against NO": 0.6988236696649351,
+     "log loss": 0.8674007962314376,
+     "ROC-AUC <30 within another hospital": 0.6754421768707484,
+     "average probability of <30 for V57 at another hospital": 0.5332785882420117
+    },
+    "20 most deviating codes, 4": {
+     "ROC-AUC NO": 0.7048716247456359,
+     "ROC-AUC >30": 0.6613671871160441,
+     "ROC-AUC <30": 0.687896701039281,
+     "<30 against NO": 0.7463203335952981,
+     "<30 against >30": 0.6267821028019152,
+     ">30 against NO": 0.698686787106883,
+     "log loss": 0.8676009305198782,
+     "ROC-AUC <30 within another hospital": 0.6789795918367347,
+     "average probability of <30 for V57 at another hospital": 0.6328230603376301
+    },
+    "20 most deviating codes, 8": {
+     "ROC-AUC NO": 0.704876384132558,
+     "ROC-AUC >30": 0.661264136633542,
+     "ROC-AUC <30": 0.687590022568199,
+     "<30 against NO": 0.7461316756073578,
+     "<30 against >30": 0.6265326636053468,
+     ">30 against NO": 0.6986288071824437,
+     "log loss": 0.867753329603482,
+     "ROC-AUC <30 within another hospital": 0.6808163265306122,
+     "average probability of <30 for V57 at another hospital": 0.6630252538179892
+    }
+   }
+  },
+  "fold 3": {
+   "chosen C": 0.01,
+   "chosen factors": [
+    1.0,
+    1.568312185490169,
+    4.4816890703380645
+   ],
+   "tried": {
+    "0.001": {
+     "factors": [
+      1.0,
+      1.6904588483790914,
+      4.953032424395114
+     ],
+     "urgency": 0.46411914535007104,
+     "log loss": 0.8863109054648991,
+     "ROC-AUC <30": 0.6656351490781812
+    },
+    "0.003": {
+     "factors": [
+      1.0,
+      1.6487212707001282,
+      4.830741618110278
+     ],
+     "urgency": 0.4701659215128727,
+     "log loss": 0.8783305045333264,
+     "ROC-AUC <30": 0.6738973996739155
+    },
+    "0.01": {
+     "factors": [
+      1.0,
+      1.568312185490169,
+      4.4816890703380645
+     ],
+     "urgency": 0.47498036133789084,
+     "log loss": 0.8722817735461152,
+     "ROC-AUC <30": 0.679254434090431
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.5683121854901685,
+      4.4816890703380645
+     ],
+     "urgency": 0.4748403381926292,
+     "log loss": 0.8700633640970689,
+     "ROC-AUC <30": 0.6797318668954115
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.263114515168816
+     ],
+     "urgency": 0.47299200291996923,
+     "log loss": 0.8708743144758028,
+     "ROC-AUC <30": 0.6761557010230698
+    },
+    "0.3": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.0551999668446745
+     ],
+     "urgency": 0.47081259276995197,
+     "log loss": 0.8729741061671203,
+     "ROC-AUC <30": 0.6713687665162192
+    }
+   },
+   "columns": 947,
+   "ranking": {
+    "ROC-AUC NO": 0.6960534746345897,
+    "ROC-AUC >30": 0.662954380209851,
+    "ROC-AUC <30": 0.6628513457156214,
+    "<30 against NO": 0.7201527090433038,
+    "<30 against >30": 0.6125894583701619,
+    ">30 against NO": 0.6943175305023636,
+    "log loss": 0.8747742689658659
+   },
+   "training": {
+    "urgency": 0.489345557019615,
+    "F1 NO": 0.651115015542641,
+    "F1 >30": 0.47504683032633344,
+    "F2 <30": 0.34187482518987067,
+    "recall <30": 0.3873720136518771,
+    "precision <30": 0.23259898997291956,
+    "ROC-AUC NO": 0.7122081369322649,
+    "ROC-AUC >30": 0.6765932680366711,
+    "ROC-AUC <30": 0.6991947626031271,
+    "<30 against NO": 0.753691037851916,
+    "<30 against >30": 0.6539522259337025,
+    ">30 against NO": 0.7096488118446804,
+    "log loss": 0.8611481364227528
+   },
+   "ranking, chapters by destination": {
+    "ROC-AUC NO": 0.6956939439548346,
+    "ROC-AUC >30": 0.6628622277765355,
+    "ROC-AUC <30": 0.6634459693609742,
+    "<30 against NO": 0.7204633105199993,
+    "<30 against >30": 0.6131703030885016,
+    ">30 against NO": 0.694031577779838,
+    "log loss": 0.8747957944869995
+   },
+   "ranking, no combinations": {
+    "ROC-AUC NO": 0.6952841056536467,
+    "ROC-AUC >30": 0.6627001201634096,
+    "ROC-AUC <30": 0.660593411861657,
+    "<30 against NO": 0.718087639683828,
+    "<30 against >30": 0.611339487899439,
+    ">30 against NO": 0.6939005831650367,
+    "log loss": 0.8757436275482178
+   },
+   "same C: without combinations": {
+    "ROC-AUC NO": 0.6952841296840366,
+    "ROC-AUC >30": 0.6627001267325878,
+    "ROC-AUC <30": 0.6605933967972153,
+    "<30 against NO": 0.718087639683828,
+    "<30 against >30": 0.6113394878994391,
+    ">30 against NO": 0.6939006148732642,
+    "log loss": 0.8757436232012683
+   },
+   "same C: chapters by destination": {
+    "ROC-AUC NO": 0.6956939439548346,
+    "ROC-AUC >30": 0.6628622146381788,
+    "ROC-AUC <30": 0.6634459693609742,
+    "<30 against NO": 0.7204633353304056,
+    "<30 against >30": 0.6131702263890801,
+    ">30 against NO": 0.6940315698527812,
+    "log loss": 0.8747957916958167
+   },
+   "same C: chapters by the same kinds of destination": {
+    "ROC-AUC NO": 0.6961160137245247,
+    "ROC-AUC >30": 0.6633856599041793,
+    "ROC-AUC <30": 0.6632881843979264,
+    "<30 against NO": 0.7204288984864362,
+    "<30 against >30": 0.613359597260542,
+    ">30 against NO": 0.6945834198439473,
+    "log loss": 0.8744576359559978
+   },
+   "combinations with 50 rows or more": 238,
+   "same C: only the most deviating combinations": {
+    "1": {
+     "ROC-AUC NO": 0.6953373930434377,
+     "ROC-AUC >30": 0.6627521152097237,
+     "ROC-AUC <30": 0.6612187519037688,
+     "<30 against NO": 0.7185702020867141,
+     "<30 against >30": 0.6119145801611731,
+     ">30 against NO": 0.6938678761283849,
+     "log loss": 0.8755299914373227
+    },
+    "3": {
+     "ROC-AUC NO": 0.6954314359746423,
+     "ROC-AUC >30": 0.6626939517049777,
+     "ROC-AUC <30": 0.6613080539145524,
+     "<30 against NO": 0.7187358859801058,
+     "<30 against >30": 0.6117550453646398,
+     ">30 against NO": 0.6938671944014938,
+     "log loss": 0.8754608391783711
+    },
+    "5": {
+     "ROC-AUC NO": 0.6954912115697292,
+     "ROC-AUC >30": 0.662704659465621,
+     "ROC-AUC <30": 0.661461952251625,
+     "<30 against NO": 0.7188654459218986,
+     "<30 against >30": 0.6120308564840311,
+     ">30 against NO": 0.6939136152465334,
+     "log loss": 0.875408588565047
+    },
+    "10": {
+     "ROC-AUC NO": 0.6954815513529554,
+     "ROC-AUC >30": 0.6627287157965878,
+     "ROC-AUC <30": 0.6607747124183002,
+     "<30 against NO": 0.7182436475187559,
+     "<30 against >30": 0.6118064339769846,
+     ">30 against NO": 0.6939643642646247,
+     "log loss": 0.8754881892677137
+    },
+    "20": {
+     "ROC-AUC NO": 0.6954186878527556,
+     "ROC-AUC >30": 0.6627602609908265,
+     "ROC-AUC <30": 0.6612585521589123,
+     "<30 against NO": 0.7185862792300081,
+     "<30 against >30": 0.6122320390663901,
+     ">30 against NO": 0.6939050540251122,
+     "log loss": 0.8754863050463986
+    },
+    "50": {
+     "ROC-AUC NO": 0.6958919904138929,
+     "ROC-AUC >30": 0.6633143974578857,
+     "ROC-AUC <30": 0.6620580220833869,
+     "<30 against NO": 0.7194427344561067,
+     "<30 against >30": 0.6128615879173254,
+     ">30 against NO": 0.694417189461352,
+     "log loss": 0.8749763365205523
+    }
+   },
+   "same C: all but the 10 most deviating": {
+    "ROC-AUC NO": 0.6958853219806722,
+    "ROC-AUC >30": 0.662885469529392,
+    "ROC-AUC <30": 0.6617856268473902,
+    "<30 against NO": 0.7192723365855144,
+    "<30 against >30": 0.6117151616655065,
+    ">30 against NO": 0.694256618997363,
+    "log loss": 0.8750508135065314
+   },
+   "the 10 most deviating": [
+    {
+     "V57 at another short-term hospital": {
+      "rows": 70,
+      "observed": 0.6429,
+      "expected": 0.1922,
+      "errors away": 9.5684
+     },
+     "V58 at home": {
+      "rows": 118,
+      "observed": 0.4746,
+      "expected": 0.2356,
+      "errors away": 6.116
+     },
+     "715 at home with care": {
+      "rows": 409,
+      "observed": 0.0244,
+      "expected": 0.0863,
+      "errors away": -4.452
+     },
+     "410 at another short-term hospital": {
+      "rows": 261,
+      "observed": 0.0651,
+      "expected": 0.1328,
+      "errors away": -3.2206
+     },
+     "434 at rehabilitation": {
+      "rows": 240,
+      "observed": 0.3583,
+      "expected": 0.2683,
+      "errors away": 3.1463
+     },
+     "707 at home": {
+      "rows": 50,
+      "observed": 0.24,
+      "expected": 0.1043,
+      "errors away": 3.1409
+     },
+     "715 at died, hospice, unknown or other": {
+      "rows": 81,
+      "observed": 0.1728,
+      "expected": 0.0842,
+      "errors away": 2.8713
+     },
+     "593 at home": {
+      "rows": 50,
+      "observed": 0.24,
+      "expected": 0.1131,
+      "errors away": 2.8334
+     },
+     "715 at other inpatient care": {
+      "rows": 69,
+      "observed": 0.2319,
+      "expected": 0.1223,
+      "errors away": 2.7794
+     },
+     "682 at nursing facility": {
+      "rows": 200,
+      "observed": 0.205,
+      "expected": 0.1385,
+      "errors away": 2.7242
+     }
+    }
+   ],
+   "same C: only V57 at another hospital": {
+    "ROC-AUC NO": 0.6953373930434377,
+    "ROC-AUC >30": 0.6627521152097237,
+    "ROC-AUC <30": 0.6612187519037688,
+    "<30 against NO": 0.7185702020867141,
+    "<30 against >30": 0.6119145801611731,
+    ">30 against NO": 0.6938678761283849,
+    "log loss": 0.8755299914373227
+   },
+   "same C: all but V57 at another hospital": {
+    "ROC-AUC NO": 0.6960535106801746,
+    "ROC-AUC >30": 0.6629544721783474,
+    "ROC-AUC <30": 0.6628513155867379,
+    "<30 against NO": 0.7201523120768026,
+    "<30 against >30": 0.6125893816707404,
+    ">30 against NO": 0.6943176731893874,
+    "log loss": 0.8747743100740276
+   },
+   "V57 at another hospital: validation rows, real <30, average probability of <30 without and with combinations": [
+    11,
+    8,
+    0.19771053952192033,
+    0.2686218667967389
+   ],
+   "within each kind of destination: rows, ROC-AUC <30 without, with chapters, with codes": {
+    "another short-term hospital": [
+     358,
+     0.6567673378076062,
+     0.703076062639821,
+     0.6823266219239373
+    ],
+    "died, hospice, unknown or other": [
+     1335,
+     0.700125773993808,
+     0.699296494913755,
+     0.7066217934542238
+    ],
+    "home": [
+     10802,
+     0.6539302980210502,
+     0.6538632837113154,
+     0.6529803372310112
+    ],
+    "home with care": [
+     2416,
+     0.620020442607601,
+     0.6232954015966535,
+     0.6253559336073807
+    ],
+    "nursing facility": [
+     2704,
+     0.5739627683666999,
+     0.5783494881782769,
+     0.5784547966301294
+    ],
+    "other inpatient care": [
+     339,
+     0.6744498121309717,
+     0.6764895330112722,
+     0.6730005367686527
+    ],
+    "rehabilitation": [
+     349,
+     0.5493704139867741,
+     0.5536733399764472,
+     0.5600597880242776
+    ]
+   },
+   "same C: combinations multiplied by": {
+    "chapters, 0.5": {
+     "ROC-AUC NO": 0.6957013212845599,
+     "ROC-AUC >30": 0.6629021815190095,
+     "ROC-AUC <30": 0.6621259627157478,
+     "<30 against NO": 0.7194797019615208,
+     "<30 against >30": 0.6122622586384256,
+     ">30 against NO": 0.6941790289647047,
+     "log loss": 0.8751510541651036,
+     "ROC-AUC <30 within another hospital": 0.6792505592841163,
+     "average probability of <30 for V57 at another hospital": 0.21889602772910235
+    },
+    "chapters, 2": {
+     "ROC-AUC NO": 0.6955336131928571,
+     "ROC-AUC >30": 0.662483002251126,
+     "ROC-AUC <30": 0.6639982016671999,
+     "<30 against NO": 0.7209331948052567,
+     "<30 against >30": 0.6134616841904392,
+     ">30 against NO": 0.6935828984338546,
+     "log loss": 0.8746239016259032,
+     "ROC-AUC <30 within another hospital": 0.7201901565995527,
+     "average probability of <30 for V57 at another hospital": 0.3810768446149399
+    },
+    "chapters, 4": {
+     "ROC-AUC NO": 0.69500524499307,
+     "ROC-AUC >30": 0.6617932253903471,
+     "ROC-AUC <30": 0.6634015292577671,
+     "<30 against NO": 0.7203872666246346,
+     "<30 against >30": 0.6131956905969884,
+     ">30 against NO": 0.6929156146405258,
+     "log loss": 0.8747650640642092,
+     "ROC-AUC <30 within another hospital": 0.7185682326621924,
+     "average probability of <30 for V57 at another hospital": 0.5162747362265061
+    },
+    "codes, 0.5": {
+     "ROC-AUC NO": 0.6958912214414134,
+     "ROC-AUC >30": 0.6630502376597328,
+     "ROC-AUC <30": 0.6615499285915332,
+     "<30 against NO": 0.7191152867135213,
+     "<30 against >30": 0.6117301947521029,
+     ">30 against NO": 0.6943704990963788,
+     "log loss": 0.8752091572250068,
+     "ROC-AUC <30 within another hospital": 0.6678411633109619,
+     "average probability of <30 for V57 at another hospital": 0.21625322392749355
+    },
+    "codes, 2": {
+     "ROC-AUC NO": 0.6954999586316837,
+     "ROC-AUC >30": 0.6620938047130438,
+     "ROC-AUC <30": 0.6638932025080969,
+     "<30 against NO": 0.7207343642090238,
+     "<30 against >30": 0.6128808394720994,
+     ">30 against NO": 0.693390588034152,
+     "log loss": 0.8746893143322636,
+     "ROC-AUC <30 within another hospital": 0.6968120805369128,
+     "average probability of <30 for V57 at another hospital": 0.3989495079669313
+    },
+    "codes, 4": {
+     "ROC-AUC NO": 0.6945696340986236,
+     "ROC-AUC >30": 0.6609068592994995,
+     "ROC-AUC <30": 0.6628077492211533,
+     "<30 against NO": 0.7196390343908952,
+     "<30 against >30": 0.6111189003634632,
+     ">30 against NO": 0.6922728888693848,
+     "log loss": 0.8753173067841397,
+     "ROC-AUC <30 within another hospital": 0.6999440715883669,
+     "average probability of <30 for V57 at another hospital": 0.5349618253862147
+    },
+    "both, 0.5": {
+     "ROC-AUC NO": 0.6961679433972816,
+     "ROC-AUC >30": 0.6632387073854119,
+     "ROC-AUC <30": 0.6627129637535673,
+     "<30 against NO": 0.720095148900646,
+     "<30 against >30": 0.6125480406826004,
+     ">30 against NO": 0.6945863211467622,
+     "log loss": 0.874785022522498,
+     "ROC-AUC <30 within another hospital": 0.6848993288590604,
+     "average probability of <30 for V57 at another hospital": 0.23641353308874616
+    },
+    "both, 2": {
+     "ROC-AUC NO": 0.6955423362244215,
+     "ROC-AUC >30": 0.6618627404352108,
+     "ROC-AUC <30": 0.6645806833724899,
+     "<30 against NO": 0.72142399426304,
+     "<30 against >30": 0.6124446498625393,
+     ">30 against NO": 0.6930968271606082,
+     "log loss": 0.8743469275177294,
+     "ROC-AUC <30 within another hospital": 0.7281879194630874,
+     "average probability of <30 for V57 at another hospital": 0.45984391903470884
+    },
+    "both, 4": {
+     "ROC-AUC NO": 0.694362612288906,
+     "ROC-AUC >30": 0.6602932717687461,
+     "ROC-AUC <30": 0.6627906962730752,
+     "<30 against NO": 0.7199206325026049,
+     "<30 against >30": 0.6100317627643943,
+     ">30 against NO": 0.6915184233045832,
+     "log loss": 0.8751801484229292,
+     "ROC-AUC <30 within another hospital": 0.7278523489932884,
+     "average probability of <30 for V57 at another hospital": 0.5666998056485381
+    },
+    "5 most deviating codes, 2": {
+     "ROC-AUC NO": 0.6955376262679845,
+     "ROC-AUC >30": 0.6627929229453778,
+     "ROC-AUC <30": 0.6629408284997063,
+     "<30 against NO": 0.7199339308803913,
+     "<30 against >30": 0.6140152239147568,
+     ">30 against NO": 0.6939271705137837,
+     "log loss": 0.8750395057011258,
+     "ROC-AUC <30 within another hospital": 0.6873601789709172,
+     "average probability of <30 for V57 at another hospital": 0.417623918716872
+    },
+    "5 most deviating codes, 4": {
+     "ROC-AUC NO": 0.6955231599732139,
+     "ROC-AUC >30": 0.6628780332195464,
+     "ROC-AUC <30": 0.6638120955536336,
+     "<30 against NO": 0.720616663641451,
+     "<30 against >30": 0.6152155698598272,
+     ">30 against NO": 0.6939860685463388,
+     "log loss": 0.8748191041786659,
+     "ROC-AUC <30 within another hospital": 0.6904921700223714,
+     "average probability of <30 for V57 at another hospital": 0.5483019251199575
+    },
+    "5 most deviating codes, 8": {
+     "ROC-AUC NO": 0.6954784754630374,
+     "ROC-AUC >30": 0.6628955203722044,
+     "ROC-AUC <30": 0.6639685548458062,
+     "<30 against NO": 0.7207583806823398,
+     "<30 against >30": 0.6153286248069859,
+     ">30 against NO": 0.6940045702970769,
+     "log loss": 0.874761093159401,
+     "ROC-AUC <30 within another hospital": 0.6898769574944071,
+     "average probability of <30 for V57 at another hospital": 0.6073989334371069
+    },
+    "20 most deviating codes, 2": {
+     "ROC-AUC NO": 0.6953259786081949,
+     "ROC-AUC >30": 0.6627697862993742,
+     "ROC-AUC <30": 0.662466569744057,
+     "<30 against NO": 0.7192930284643837,
+     "<30 against >30": 0.6141128622782122,
+     ">30 against NO": 0.6938085658888723,
+     "log loss": 0.8752444045558143,
+     "ROC-AUC <30 within another hospital": 0.6852908277404921,
+     "average probability of <30 for V57 at another hospital": 0.4157506504723697
+    },
+    "20 most deviating codes, 4": {
+     "ROC-AUC NO": 0.6950514073722305,
+     "ROC-AUC >30": 0.6626851621444005,
+     "ROC-AUC <30": 0.6627138977489565,
+     "<30 against NO": 0.7193402178572007,
+     "<30 against >30": 0.6144743466513186,
+     ">30 against NO": 0.6936243727954062,
+     "log loss": 0.8753549973187544,
+     "ROC-AUC <30 within another hospital": 0.6871923937360179,
+     "average probability of <30 for V57 at another hospital": 0.5504510562125932
+    },
+    "20 most deviating codes, 8": {
+     "ROC-AUC NO": 0.6948903076377735,
+     "ROC-AUC >30": 0.6626037043333716,
+     "ROC-AUC <30": 0.6625123656470229,
+     "<30 against NO": 0.7191125079480137,
+     "<30 against >30": 0.6144552484953875,
+     ">30 against NO": 0.6935491133174683,
+     "log loss": 0.8755363277649143,
+     "ROC-AUC <30 within another hospital": 0.6865212527964207,
+     "average probability of <30 for V57 at another hospital": 0.6091968135077327
+    }
+   }
+  },
+  "fold 4": {
+   "chosen C": 0.01,
+   "chosen factors": [
+    1.0,
+    1.568312185490169,
+    4.711470182590742
+   ],
+   "tried": {
+    "0.001": {
+     "factors": [
+      1.0,
+      1.6904588483790914,
+      4.953032424395114
+     ],
+     "urgency": 0.46567779375276563,
+     "log loss": 0.8864792939168612,
+     "ROC-AUC <30": 0.6632245654327193
+    },
+    "0.003": {
+     "factors": [
+      1.0,
+      1.6487212707001282,
+      4.953032424395114
+     ],
+     "urgency": 0.47263747348629875,
+     "log loss": 0.8785284066168972,
+     "ROC-AUC <30": 0.6717401121827512
+    },
+    "0.01": {
+     "factors": [
+      1.0,
+      1.568312185490169,
+      4.711470182590742
+     ],
+     "urgency": 0.47754809245566626,
+     "log loss": 0.872446492269355,
+     "ROC-AUC <30": 0.6777292483566828
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.595143569306688
+     ],
+     "urgency": 0.4769802350996349,
+     "log loss": 0.8702646437508351,
+     "ROC-AUC <30": 0.678759990704892
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929758
+     ],
+     "urgency": 0.4744463682825266,
+     "log loss": 0.8712446894367021,
+     "ROC-AUC <30": 0.675159912351418
+    },
+    "0.3": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.263114515168817
+     ],
+     "urgency": 0.47228537014839816,
+     "log loss": 0.8734396050044628,
+     "ROC-AUC <30": 0.67049259201475
+    }
+   },
+   "columns": 940,
+   "ranking": {
+    "ROC-AUC NO": 0.7013021958207677,
+    "ROC-AUC >30": 0.6638077973345542,
+    "ROC-AUC <30": 0.6765146978910628,
+    "<30 against NO": 0.7354776063371057,
+    "<30 against >30": 0.6171325724327643,
+    ">30 against NO": 0.6977152149035364,
+    "log loss": 0.8724586945232439
+   },
+   "training": {
+    "urgency": 0.49061473407275386,
+    "F1 NO": 0.6461802621896378,
+    "F1 >30": 0.4654527817634339,
+    "F2 <30": 0.36021115826518996,
+    "recall <30": 0.4242867593269934,
+    "precision <30": 0.22455959217913143,
+    "ROC-AUC NO": 0.7111119755379073,
+    "ROC-AUC >30": 0.676140231070571,
+    "ROC-AUC <30": 0.6960772268805171,
+    "<30 against NO": 0.750509150719068,
+    "<30 against >30": 0.6516518896114942,
+    ">30 against NO": 0.7087912964592007,
+    "log loss": 0.8620699094431141
+   },
+   "ranking, chapters by destination": {
+    "ROC-AUC NO": 0.7018448314517554,
+    "ROC-AUC >30": 0.664252680279435,
+    "ROC-AUC <30": 0.6763404890043601,
+    "<30 against NO": 0.7359574864823717,
+    "<30 against >30": 0.6174307441616138,
+    ">30 against NO": 0.6978665092242315,
+    "log loss": 0.8702601790428162
+   },
+   "ranking, no combinations": {
+    "ROC-AUC NO": 0.7007109431018554,
+    "ROC-AUC >30": 0.6634862409963634,
+    "ROC-AUC <30": 0.6729856324392025,
+    "<30 against NO": 0.732290208342322,
+    "<30 against >30": 0.6146414796911752,
+    ">30 against NO": 0.6970601713422443,
+    "log loss": 0.8720738887786865
+   },
+   "same C: without combinations": {
+    "ROC-AUC NO": 0.7004994644734999,
+    "ROC-AUC >30": 0.6635755457911271,
+    "ROC-AUC <30": 0.673160383048279,
+    "<30 against NO": 0.732006887382274,
+    "<30 against >30": 0.6154232331430393,
+    ">30 against NO": 0.6971817867497992,
+    "log loss": 0.8736102135456328
+   },
+   "same C: chapters by destination": {
+    "ROC-AUC NO": 0.7017747368630889,
+    "ROC-AUC >30": 0.6647121618177413,
+    "ROC-AUC <30": 0.6761716672457078,
+    "<30 against NO": 0.7353240189026111,
+    "<30 against >30": 0.6180235662073674,
+    ">30 against NO": 0.6983346849677652,
+    "log loss": 0.8718250053383839
+   },
+   "same C: chapters by the same kinds of destination": {
+    "ROC-AUC NO": 0.701959214003931,
+    "ROC-AUC >30": 0.6647856011447397,
+    "ROC-AUC <30": 0.6760364774177611,
+    "<30 against NO": 0.7352582098856352,
+    "<30 against >30": 0.6179986101140157,
+    ">30 against NO": 0.6985150719123393,
+    "log loss": 0.8717713460635897
+   },
+   "combinations with 50 rows or more": 238,
+   "same C: only the most deviating combinations": {
+    "1": {
+     "ROC-AUC NO": 0.700585278407132,
+     "ROC-AUC >30": 0.6636781691767452,
+     "ROC-AUC <30": 0.6739912045955392,
+     "<30 against NO": 0.7326664157294956,
+     "<30 against >30": 0.6162757210435443,
+     ">30 against NO": 0.6971675890422853,
+     "log loss": 0.8733134056378988
+    },
+    "3": {
+     "ROC-AUC NO": 0.7006398337808364,
+     "ROC-AUC >30": 0.6636665244354065,
+     "ROC-AUC <30": 0.6745101746296244,
+     "<30 against NO": 0.7331234586085087,
+     "<30 against >30": 0.6166945394077382,
+     ">30 against NO": 0.6971581608771396,
+     "log loss": 0.8731969954646316
+    },
+    "5": {
+     "ROC-AUC NO": 0.7005242383533044,
+     "ROC-AUC >30": 0.6636391914574283,
+     "ROC-AUC <30": 0.6743468754296159,
+     "<30 against NO": 0.7328645866653177,
+     "<30 against >30": 0.6167718573656684,
+     ">30 against NO": 0.6971720416715392,
+     "log loss": 0.8732291990620367
+    },
+    "10": {
+     "ROC-AUC NO": 0.7005617534286845,
+     "ROC-AUC >30": 0.6635825431385153,
+     "ROC-AUC <30": 0.6744468232075791,
+     "<30 against NO": 0.7330276958264585,
+     "<30 against >30": 0.6166808365221249,
+     ">30 against NO": 0.697156021713619,
+     "log loss": 0.8732804121429377
+    },
+    "20": {
+     "ROC-AUC NO": 0.7005112689930577,
+     "ROC-AUC >30": 0.6634671459836501,
+     "ROC-AUC <30": 0.6744786644448826,
+     "<30 against NO": 0.7331049110784794,
+     "<30 against >30": 0.6167651207515121,
+     ">30 against NO": 0.6970815629774494,
+     "log loss": 0.8733169649136155
+    },
+    "50": {
+     "ROC-AUC NO": 0.7008151963435051,
+     "ROC-AUC >30": 0.6635561291367418,
+     "ROC-AUC <30": 0.6763844738515425,
+     "<30 against NO": 0.7350204642734401,
+     "<30 against >30": 0.6181948140013176,
+     ">30 against NO": 0.6972241738788169,
+     "log loss": 0.8727875109943375
+    }
+   },
+   "same C: all but the 10 most deviating": {
+    "ROC-AUC NO": 0.7011317808288597,
+    "ROC-AUC >30": 0.6637859913420363,
+    "ROC-AUC <30": 0.6753064463277121,
+    "<30 against NO": 0.7344220832645241,
+    "<30 against >30": 0.6160913827834495,
+    ">30 against NO": 0.697639124064829,
+    "log loss": 0.8727318485945939
+   },
+   "the 10 most deviating": [
+    {
+     "V57 at another short-term hospital": {
+      "rows": 68,
+      "observed": 0.6176,
+      "expected": 0.1873,
+      "errors away": 9.0942
+     },
+     "V58 at home": {
+      "rows": 119,
+      "observed": 0.4454,
+      "expected": 0.2267,
+      "errors away": 5.697
+     },
+     "715 at home with care": {
+      "rows": 419,
+      "observed": 0.0239,
+      "expected": 0.091,
+      "errors away": -4.7774
+     },
+     "410 at another short-term hospital": {
+      "rows": 263,
+      "observed": 0.0532,
+      "expected": 0.1293,
+      "errors away": -3.6763
+     },
+     "434 at rehabilitation": {
+      "rows": 248,
+      "observed": 0.3508,
+      "expected": 0.2498,
+      "errors away": 3.6746
+     },
+     "V57 at home with care": {
+      "rows": 329,
+      "observed": 0.0699,
+      "expected": 0.1348,
+      "errors away": -3.445
+     },
+     "424 at home": {
+      "rows": 63,
+      "observed": 0.1905,
+      "expected": 0.0832,
+      "errors away": 3.0819
+     },
+     "428 at died, hospice, unknown or other": {
+      "rows": 427,
+      "observed": 0.0843,
+      "expected": 0.1307,
+      "errors away": -2.8421
+     },
+     "824 at nursing facility": {
+      "rows": 87,
+      "observed": 0.2414,
+      "expected": 0.1394,
+      "errors away": 2.7448
+     },
+     "715 at died, hospice, unknown or other": {
+      "rows": 74,
+      "observed": 0.1757,
+      "expected": 0.0901,
+      "errors away": 2.5722
+     }
+    }
+   ],
+   "same C: only V57 at another hospital": {
+    "ROC-AUC NO": 0.700585278407132,
+    "ROC-AUC >30": 0.6636781691767452,
+    "ROC-AUC <30": 0.6739912045955392,
+    "<30 against NO": 0.7326664157294956,
+    "<30 against >30": 0.6162757210435443,
+    ">30 against NO": 0.6971675890422853,
+    "log loss": 0.8733134056378988
+   },
+   "same C: all but V57 at another hospital": {
+    "ROC-AUC NO": 0.7013020997514327,
+    "ROC-AUC >30": 0.6638078761039431,
+    "ROC-AUC <30": 0.6765144872212507,
+    "<30 against NO": 0.7354775071524532,
+    "<30 against >30": 0.6171323427754636,
+    ">30 against NO": 0.6977150247556679,
+    "log loss": 0.8724586975158735
+   },
+   "V57 at another hospital: validation rows, real <30, average probability of <30 without and with combinations": [
+    13,
+    11,
+    0.17452018451294102,
+    0.2337119588194791
+   ],
+   "within each kind of destination: rows, ROC-AUC <30 without, with chapters, with codes": {
+    "another short-term hospital": [
+     368,
+     0.6167031558712021,
+     0.7488652747370108,
+     0.6679126395044588
+    ],
+    "died, hospice, unknown or other": [
+     1383,
+     0.7121378239170406,
+     0.7157981293041422,
+     0.7146617786457441
+    ],
+    "home": [
+     10903,
+     0.6740472380631551,
+     0.6728507463285129,
+     0.6771760228430265
+    ],
+    "home with care": [
+     2355,
+     0.6083183065970329,
+     0.617998858075567,
+     0.6117021448179534
+    ],
+    "nursing facility": [
+     2631,
+     0.5690366430260048,
+     0.5693510638297872,
+     0.5686016548463357
+    ],
+    "other inpatient care": [
+     326,
+     0.6665635632539437,
+     0.6873492112588927,
+     0.6699041138261677
+    ],
+    "rehabilitation": [
+     341,
+     0.5895592640136927,
+     0.5936670945656825,
+     0.5946512623020966
+    ]
+   },
+   "same C: combinations multiplied by": {
+    "chapters, 0.5": {
+     "ROC-AUC NO": 0.7013335744673646,
+     "ROC-AUC >30": 0.6644674909673173,
+     "ROC-AUC <30": 0.6745487873966003,
+     "<30 against NO": 0.7335560524706649,
+     "<30 against >30": 0.6166910945482266,
+     ">30 against NO": 0.6980204814607412,
+     "log loss": 0.8727114894378675,
+     "ROC-AUC <30 within another hospital": 0.666684466278635,
+     "average probability of <30 for V57 at another hospital": 0.19500694512746192
+    },
+    "chapters, 2": {
+     "ROC-AUC NO": 0.7021167797222612,
+     "ROC-AUC >30": 0.66477236788739,
+     "ROC-AUC <30": 0.6767219969860974,
+     "<30 against NO": 0.7362917635576742,
+     "<30 against >30": 0.6184105387591861,
+     ">30 against NO": 0.6984220103763692,
+     "log loss": 0.8708540629620624,
+     "ROC-AUC <30 within another hospital": 0.7552197362097507,
+     "average probability of <30 for V57 at another hospital": 0.35748973501962183
+    },
+    "chapters, 4": {
+     "ROC-AUC NO": 0.7019865097037834,
+     "ROC-AUC >30": 0.6644418515312022,
+     "ROC-AUC <30": 0.6759774898703934,
+     "<30 against NO": 0.7357245265296629,
+     "<30 against >30": 0.6175327885555949,
+     ">30 against NO": 0.6981259976820975,
+     "log loss": 0.8703038263651346,
+     "ROC-AUC <30 within another hospital": 0.7626421744005981,
+     "average probability of <30 for V57 at another hospital": 0.4916499799964378
+    },
+    "codes, 0.5": {
+     "ROC-AUC NO": 0.7010231984627945,
+     "ROC-AUC >30": 0.6638731234144871,
+     "ROC-AUC <30": 0.6746719389495739,
+     "<30 against NO": 0.7336229029264927,
+     "<30 against >30": 0.6161972547991104,
+     ">30 against NO": 0.6976182394906065,
+     "log loss": 0.8730413553239482,
+     "ROC-AUC <30 within another hospital": 0.6366743204998131,
+     "average probability of <30 for V57 at another hospital": 0.1886217417259434
+    },
+    "codes, 2": {
+     "ROC-AUC NO": 0.7008845944294917,
+     "ROC-AUC >30": 0.6629791171059518,
+     "ROC-AUC <30": 0.6772085840605053,
+     "<30 against NO": 0.7366086585226148,
+     "<30 against >30": 0.6165467166584679,
+     ">30 against NO": 0.6969423430464033,
+     "log loss": 0.872115815310206,
+     "ROC-AUC <30 within another hospital": 0.6905003470924334,
+     "average probability of <30 for V57 at another hospital": 0.36130881349129995
+    },
+    "codes, 4": {
+     "ROC-AUC NO": 0.7000929951164355,
+     "ROC-AUC >30": 0.6619587253127874,
+     "ROC-AUC <30": 0.6754200575477697,
+     "<30 against NO": 0.7353466330033955,
+     "<30 against >30": 0.6141884423891647,
+     ">30 against NO": 0.6959718283256308,
+     "log loss": 0.8725454866098146,
+     "ROC-AUC <30 within another hospital": 0.6891119773588935,
+     "average probability of <30 for V57 at another hospital": 0.4959110238030809
+    },
+    "both, 0.5": {
+     "ROC-AUC NO": 0.7016242442495598,
+     "ROC-AUC >30": 0.6645691691202675,
+     "ROC-AUC <30": 0.6757068694490009,
+     "<30 against NO": 0.7347935297883746,
+     "<30 against >30": 0.6172494679988627,
+     ">30 against NO": 0.6982539513519355,
+     "log loss": 0.8722834432232669,
+     "ROC-AUC <30 within another hospital": 0.6764030544134139,
+     "average probability of <30 for V57 at another hospital": 0.20867066943730747
+    },
+    "both, 2": {
+     "ROC-AUC NO": 0.7018626643220945,
+     "ROC-AUC >30": 0.6634528362113173,
+     "ROC-AUC <30": 0.6783618207072293,
+     "<30 against NO": 0.7384007268251339,
+     "<30 against >30": 0.616792296865438,
+     ">30 against NO": 0.6975043726086925,
+     "log loss": 0.870564347112695,
+     "ROC-AUC <30 within another hospital": 0.7576760826613979,
+     "average probability of <30 for V57 at another hospital": 0.4303985070465711
+    },
+    "both, 4": {
+     "ROC-AUC NO": 0.7009459707259924,
+     "ROC-AUC >30": 0.6619800193042766,
+     "ROC-AUC <30": 0.676175790354886,
+     "<30 against NO": 0.7367663125278647,
+     "<30 against >30": 0.6131282677363185,
+     ">30 against NO": 0.6961911797375897,
+     "log loss": 0.8708827496421834,
+     "ROC-AUC <30 within another hospital": 0.7560741175842367,
+     "average probability of <30 for V57 at another hospital": 0.5379044269471921
+    },
+    "5 most deviating codes, 2": {
+     "ROC-AUC NO": 0.7006895256444481,
+     "ROC-AUC >30": 0.6638236037252774,
+     "ROC-AUC <30": 0.6751337271775374,
+     "<30 against NO": 0.7336260768353748,
+     "<30 against >30": 0.6177931433822489,
+     ">30 against NO": 0.6972930390985217,
+     "log loss": 0.8727574409848657,
+     "ROC-AUC <30 within another hospital": 0.6823837240348161,
+     "average probability of <30 for V57 at another hospital": 0.3774588645247517
+    },
+    "5 most deviating codes, 4": {
+     "ROC-AUC NO": 0.7006171133830708,
+     "ROC-AUC >30": 0.6637878686791406,
+     "ROC-AUC <30": 0.6748409563301945,
+     "<30 against NO": 0.7334537435015456,
+     "<30 against >30": 0.617764436219651,
+     ">30 against NO": 0.697220973056364,
+     "log loss": 0.8726491534884181,
+     "ROC-AUC <30 within another hospital": 0.6720243498691728,
+     "average probability of <30 for V57 at another hospital": 0.5077548229321741
+    },
+    "5 most deviating codes, 8": {
+     "ROC-AUC NO": 0.7005493724931157,
+     "ROC-AUC >30": 0.6637310234367552,
+     "ROC-AUC <30": 0.6744883251605486,
+     "<30 against NO": 0.7331634796158182,
+     "<30 against >30": 0.6172989208709645,
+     ">30 against NO": 0.6971655132613876,
+     "log loss": 0.8726710103515025,
+     "ROC-AUC <30 within another hospital": 0.6666310674427297,
+     "average probability of <30 for V57 at another hospital": 0.5707729736995476
+    },
+    "20 most deviating codes, 2": {
+     "ROC-AUC NO": 0.7004384244196722,
+     "ROC-AUC >30": 0.6633388175207592,
+     "ROC-AUC <30": 0.6742253189480762,
+     "<30 against NO": 0.7332137166423416,
+     "<30 against >30": 0.6165309468571475,
+     ">30 against NO": 0.6969326296594547,
+     "log loss": 0.873179347478077,
+     "ROC-AUC <30 within another hospital": 0.678699204357345,
+     "average probability of <30 for V57 at another hospital": 0.35846760949680234
+    },
+    "20 most deviating codes, 4": {
+     "ROC-AUC NO": 0.7003231172001456,
+     "ROC-AUC >30": 0.6631871733187285,
+     "ROC-AUC <30": 0.6724176214824462,
+     "<30 against NO": 0.7320847969268627,
+     "<30 against >30": 0.6145953185737181,
+     ">30 against NO": 0.6967809391973668,
+     "log loss": 0.8732485112866651,
+     "ROC-AUC <30 within another hospital": 0.6694612057457148,
+     "average probability of <30 for V57 at another hospital": 0.4958855307299373
+    },
+    "20 most deviating codes, 8": {
+     "ROC-AUC NO": 0.7002363545818289,
+     "ROC-AUC >30": 0.6630563898765476,
+     "ROC-AUC <30": 0.6711141471640594,
+     "<30 against NO": 0.7309494302089672,
+     "<30 against >30": 0.6133076300882296,
+     ">30 against NO": 0.6966887174811491,
+     "log loss": 0.8734868082351026,
+     "ROC-AUC <30 within another hospital": 0.6649757035296631,
+     "average probability of <30 for V57 at another hospital": 0.5637234509000074
+    }
+   }
+  },
+  "fold 5": {
+   "chosen C": 0.01,
+   "chosen factors": [
+    1.0,
+    1.568312185490169,
+    4.595143569306688
+   ],
+   "tried": {
+    "0.001": {
+     "factors": [
+      1.0,
+      1.6487212707001282,
+      4.953032424395114
+     ],
+     "urgency": 0.46352548694397494,
+     "log loss": 0.8866354456020896,
+     "ROC-AUC <30": 0.6631372215332276
+    },
+    "0.003": {
+     "factors": [
+      1.0,
+      1.568312185490169,
+      4.4816890703380645
+     ],
+     "urgency": 0.47116149045077704,
+     "log loss": 0.8788883205813388,
+     "ROC-AUC <30": 0.671029931597821
+    },
+    "0.01": {
+     "factors": [
+      1.0,
+      1.568312185490169,
+      4.595143569306688
+     ],
+     "urgency": 0.4748225941287003,
+     "log loss": 0.873148492794426,
+     "ROC-AUC <30": 0.6763424884818618
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.4918246976412703,
+      4.4816890703380645
+     ],
+     "urgency": 0.47466892268291244,
+     "log loss": 0.8713269324552688,
+     "ROC-AUC <30": 0.6768574849606481
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929757
+     ],
+     "urgency": 0.47226314486472293,
+     "log loss": 0.8727121237352244,
+     "ROC-AUC <30": 0.6729308994255163
+    },
+    "0.3": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.157857842756006
+     ],
+     "urgency": 0.46967088000414514,
+     "log loss": 0.8750590966718612,
+     "ROC-AUC <30": 0.6681427716295644
+    }
+   },
+   "columns": 942,
+   "ranking": {
+    "ROC-AUC NO": 0.701236657079451,
+    "ROC-AUC >30": 0.6641541652832672,
+    "ROC-AUC <30": 0.6785969306227275,
+    "<30 against NO": 0.73727329261484,
+    "<30 against >30": 0.6216531736278637,
+    ">30 against NO": 0.6975378009305699,
+    "log loss": 0.8711768074987972
+   },
+   "training": {
+    "urgency": 0.49073780448205495,
+    "F1 NO": 0.6492880079125286,
+    "F1 >30": 0.472120227131363,
+    "F2 <30": 0.35080517840227343,
+    "recall <30": 0.40651298938894986,
+    "precision <30": 0.2265959616561289,
+    "ROC-AUC NO": 0.7112262019217817,
+    "ROC-AUC >30": 0.6761567921184704,
+    "ROC-AUC <30": 0.6952423170610084,
+    "<30 against NO": 0.7499594748949747,
+    "<30 against >30": 0.6506629769207329,
+    ">30 against NO": 0.7089458976239567,
+    "log loss": 0.8622734446611638
+   },
+   "ranking, chapters by destination": {
+    "ROC-AUC NO": 0.7007327038457734,
+    "ROC-AUC >30": 0.6633191583204356,
+    "ROC-AUC <30": 0.6801842691259762,
+    "<30 against NO": 0.7386578362406869,
+    "<30 against >30": 0.6225408976918945,
+    ">30 against NO": 0.6968069724037431,
+    "log loss": 0.87126624584198
+   },
+   "ranking, no combinations": {
+    "ROC-AUC NO": 0.700268321775901,
+    "ROC-AUC >30": 0.6630656679707269,
+    "ROC-AUC <30": 0.6775017761292318,
+    "<30 against NO": 0.7358500859250705,
+    "<30 against >30": 0.6209432007974265,
+    ">30 against NO": 0.696350676903415,
+    "log loss": 0.8705211877822876
+   },
+   "same C: without combinations": {
+    "ROC-AUC NO": 0.7005985015503267,
+    "ROC-AUC >30": 0.6636222758481841,
+    "ROC-AUC <30": 0.6767108562571491,
+    "<30 against NO": 0.7355866226392882,
+    "<30 against >30": 0.6199979082693543,
+    ">30 against NO": 0.6970464837742474,
+    "log loss": 0.8724206622163682
+   },
+   "same C: chapters by destination": {
+    "ROC-AUC NO": 0.7007326858425141,
+    "ROC-AUC >30": 0.6633191320730851,
+    "ROC-AUC <30": 0.6801842691259762,
+    "<30 against NO": 0.7386578362406868,
+    "<30 against >30": 0.6225410123701097,
+    ">30 against NO": 0.6968069486387651,
+    "log loss": 0.8712663065736606
+   },
+   "same C: chapters by the same kinds of destination": {
+    "ROC-AUC NO": 0.7008225701148034,
+    "ROC-AUC >30": 0.6635241107571525,
+    "ROC-AUC <30": 0.6804538285125141,
+    "<30 against NO": 0.7388154587701741,
+    "<30 against >30": 0.6229266369818284,
+    ">30 against NO": 0.6969620388855562,
+    "log loss": 0.871081809659082
+   },
+   "combinations with 50 rows or more": 236,
+   "same C: only the most deviating combinations": {
+    "1": {
+     "ROC-AUC NO": 0.7006732750870287,
+     "ROC-AUC >30": 0.6636199529576611,
+     "ROC-AUC <30": 0.6773125947784745,
+     "<30 against NO": 0.736063945638445,
+     "<30 against >30": 0.6204745109318156,
+     ">30 against NO": 0.697029769073015,
+     "log loss": 0.8721839881843219
+    },
+    "3": {
+     "ROC-AUC NO": 0.7009097418960339,
+     "ROC-AUC >30": 0.6637462420847998,
+     "ROC-AUC <30": 0.6779395434575646,
+     "<30 against NO": 0.7367279998502981,
+     "<30 against >30": 0.6207896466672447,
+     ">30 against NO": 0.6971383750227291,
+     "log loss": 0.8719669347939366
+    },
+    "5": {
+     "ROC-AUC NO": 0.7009206998798234,
+     "ROC-AUC >30": 0.6637945109624488,
+     "ROC-AUC <30": 0.6779206433512069,
+     "<30 against NO": 0.736621416525554,
+     "<30 against >30": 0.6210092172233224,
+     ">30 against NO": 0.6971929077257075,
+     "log loss": 0.8719171344556451
+    },
+    "10": {
+     "ROC-AUC NO": 0.7008816088029313,
+     "ROC-AUC >30": 0.6637323178653366,
+     "ROC-AUC <30": 0.6772416217240768,
+     "<30 against NO": 0.7359782037348421,
+     "<30 against >30": 0.6205069266406515,
+     ">30 against NO": 0.6972232952109815,
+     "log loss": 0.8720659890279853
+    },
+    "20": {
+     "ROC-AUC NO": 0.7008437779541856,
+     "ROC-AUC >30": 0.6638415987093234,
+     "ROC-AUC <30": 0.6778374708640887,
+     "<30 against NO": 0.7364192893936771,
+     "<30 against >30": 0.6213430072817608,
+     ">30 against NO": 0.6971603655490901,
+     "log loss": 0.8719173125777512
+    },
+    "50": {
+     "ROC-AUC NO": 0.7005753013502551,
+     "ROC-AUC >30": 0.6635454104821183,
+     "ROC-AUC <30": 0.678487376111155,
+     "<30 against NO": 0.7366533964734335,
+     "<30 against >30": 0.6221570697055476,
+     ">30 against NO": 0.6968223641878638,
+     "log loss": 0.8719118451322129
+    }
+   },
+   "same C: all but the 10 most deviating": {
+    "ROC-AUC NO": 0.7009005122251313,
+    "ROC-AUC >30": 0.6638717700387728,
+    "ROC-AUC <30": 0.6762494112121079,
+    "<30 against NO": 0.7354546434735808,
+    "<30 against >30": 0.619088739379077,
+    ">30 against NO": 0.6973902204168444,
+    "log loss": 0.8718077018633399
+   },
+   "the 10 most deviating": [
+    {
+     "V57 at another short-term hospital": {
+      "rows": 62,
+      "observed": 0.6935,
+      "expected": 0.1943,
+      "errors away": 9.9345
+     },
+     "V58 at home": {
+      "rows": 112,
+      "observed": 0.4464,
+      "expected": 0.2233,
+      "errors away": 5.6706
+     },
+     "715 at home with care": {
+      "rows": 424,
+      "observed": 0.0283,
+      "expected": 0.088,
+      "errors away": -4.3415
+     },
+     "434 at rehabilitation": {
+      "rows": 239,
+      "observed": 0.3473,
+      "expected": 0.2532,
+      "errors away": 3.3428
+     },
+     "410 at another short-term hospital": {
+      "rows": 247,
+      "observed": 0.0607,
+      "expected": 0.131,
+      "errors away": -3.2743
+     },
+     "682 at nursing facility": {
+      "rows": 203,
+      "observed": 0.202,
+      "expected": 0.1307,
+      "errors away": 3.0127
+     },
+     "197 at home": {
+      "rows": 113,
+      "observed": 0.1947,
+      "expected": 0.111,
+      "errors away": 2.8317
+     },
+     "198 at home": {
+      "rows": 70,
+      "observed": 0.2,
+      "expected": 0.1006,
+      "errors away": 2.7645
+     },
+     "715 at nursing facility": {
+      "rows": 476,
+      "observed": 0.145,
+      "expected": 0.107,
+      "errors away": 2.6821
+     },
+     "V57 at home with care": {
+      "rows": 331,
+      "observed": 0.0937,
+      "expected": 0.1437,
+      "errors away": -2.5974
+     }
+    }
+   ],
+   "same C: only V57 at another hospital": {
+    "ROC-AUC NO": 0.7006732750870287,
+    "ROC-AUC >30": 0.6636199529576611,
+    "ROC-AUC <30": 0.6773125947784745,
+    "<30 against NO": 0.736063945638445,
+    "<30 against >30": 0.6204745109318156,
+    ">30 against NO": 0.697029769073015,
+    "log loss": 0.8721839881843219
+   },
+   "same C: all but V57 at another hospital": {
+    "ROC-AUC NO": 0.7012022348477879,
+    "ROC-AUC >30": 0.6641221041445786,
+    "ROC-AUC <30": 0.6785780906120978,
+    "<30 against NO": 0.7372496789381547,
+    "<30 against >30": 0.6216054674903314,
+    ">30 against NO": 0.6974983669103162,
+    "log loss": 0.8712220971869565
+   },
+   "V57 at another hospital: validation rows, real <30, average probability of <30 without and with combinations": [
+    19,
+    10,
+    0.21714058534918385,
+    0.2910317529235635
+   ],
+   "within each kind of destination: rows, ROC-AUC <30 without, with chapters, with codes": {
+    "another short-term hospital": [
+     413,
+     0.6482316534040672,
+     0.7111405835543768,
+     0.6774977895667551
+    ],
+    "died, hospice, unknown or other": [
+     1427,
+     0.7327850038255547,
+     0.7361897475133894,
+     0.7325235909206834
+    ],
+    "home": [
+     10824,
+     0.6710099029900687,
+     0.6725980584708531,
+     0.6718521616342318
+    ],
+    "home with care": [
+     2300,
+     0.6258134325203939,
+     0.6324679825859081,
+     0.6341113318398919
+    ],
+    "nursing facility": [
+     2644,
+     0.5878034823070284,
+     0.5869087489211603,
+     0.5845599272017712
+    ],
+    "other inpatient care": [
+     332,
+     0.5810803518428579,
+     0.5866386055798392,
+     0.5798391883870271
+    ],
+    "rehabilitation": [
+     372,
+     0.549172278338945,
+     0.5497685185185185,
+     0.5507856341189674
+    ]
+   },
+   "same C: combinations multiplied by": {
+    "chapters, 0.5": {
+     "ROC-AUC NO": 0.700867398230306,
+     "ROC-AUC >30": 0.6636366987673077,
+     "ROC-AUC <30": 0.6785135177526985,
+     "<30 against NO": 0.7372402730711314,
+     "<30 against >30": 0.6210540181794022,
+     ">30 against NO": 0.6971232446533672,
+     "log loss": 0.8717833578562044,
+     "ROC-AUC <30 within another hospital": 0.6782935455349248,
+     "average probability of <30 for V57 at another hospital": 0.240423522732016
+    },
+    "chapters, 2": {
+     "ROC-AUC NO": 0.7006381207228232,
+     "ROC-AUC >30": 0.662977811526621,
+     "ROC-AUC <30": 0.6812979030557356,
+     "<30 against NO": 0.7396391651986088,
+     "<30 against >30": 0.6238829003924901,
+     ">30 against NO": 0.696472939793852,
+     "log loss": 0.8704719856941893,
+     "ROC-AUC <30 within another hospital": 0.7246242263483643,
+     "average probability of <30 for V57 at another hospital": 0.4353959759831774
+    },
+    "chapters, 4": {
+     "ROC-AUC NO": 0.7005568660127954,
+     "ROC-AUC >30": 0.6626928177944228,
+     "ROC-AUC <30": 0.6816216687886468,
+     "<30 against NO": 0.7399653012615051,
+     "<30 against >30": 0.6247847298769931,
+     ">30 against NO": 0.6962601006503857,
+     "log loss": 0.8698501908680827,
+     "ROC-AUC <30 within another hospital": 0.7291335101679929,
+     "average probability of <30 for V57 at another hospital": 0.5885989180370107
+    },
+    "codes, 0.5": {
+     "ROC-AUC NO": 0.7011265491459512,
+     "ROC-AUC >30": 0.66400572339227,
+     "ROC-AUC <30": 0.6775018362249595,
+     "<30 against NO": 0.7364895363689729,
+     "<30 against >30": 0.6205423239830833,
+     ">30 against NO": 0.6975089660905291,
+     "log loss": 0.8718310846386894,
+     "ROC-AUC <30 within another hospital": 0.6610963748894784,
+     "average probability of <30 for V57 at another hospital": 0.2347205164424908
+    },
+    "codes, 2": {
+     "ROC-AUC NO": 0.7005388387492117,
+     "ROC-AUC >30": 0.6636170395017508,
+     "ROC-AUC <30": 0.6786436250031401,
+     "<30 against NO": 0.7369623544528712,
+     "<30 against >30": 0.6225273274364266,
+     ">30 against NO": 0.6967942739838021,
+     "log loss": 0.8708824669183671,
+     "ROC-AUC <30 within another hospital": 0.6946507515473034,
+     "average probability of <30 for V57 at another hospital": 0.4424211692652449
+    },
+    "codes, 4": {
+     "ROC-AUC NO": 0.6991624295695995,
+     "ROC-AUC >30": 0.6624587045512524,
+     "ROC-AUC <30": 0.6767259402847984,
+     "<30 against NO": 0.734823608805436,
+     "<30 against >30": 0.6216358189912936,
+     ">30 against NO": 0.6954160478464422,
+     "log loss": 0.8714698579952281,
+     "ROC-AUC <30 within another hospital": 0.7019893899204244,
+     "average probability of <30 for V57 at another hospital": 0.6016853349867726
+    },
+    "both, 0.5": {
+     "ROC-AUC NO": 0.701179274691173,
+     "ROC-AUC >30": 0.6639262464148251,
+     "ROC-AUC <30": 0.6790028772632501,
+     "<30 against NO": 0.7377094278173468,
+     "<30 against >30": 0.6215767979365261,
+     ">30 against NO": 0.6974450224562407,
+     "log loss": 0.8713840547635265,
+     "ROC-AUC <30 within another hospital": 0.6855879752431477,
+     "average probability of <30 for V57 at another hospital": 0.25700587231346517
+    },
+    "both, 2": {
+     "ROC-AUC NO": 0.7002500544688608,
+     "ROC-AUC >30": 0.6629508161265875,
+     "ROC-AUC <30": 0.6810541848321028,
+     "<30 against NO": 0.7390946150025163,
+     "<30 against >30": 0.6241528529111218,
+     ">30 against NO": 0.6960837645132127,
+     "log loss": 0.8699904702563355,
+     "ROC-AUC <30 within another hospital": 0.728028293545535,
+     "average probability of <30 for V57 at another hospital": 0.5216203679841197
+    },
+    "both, 4": {
+     "ROC-AUC NO": 0.6992712892771257,
+     "ROC-AUC >30": 0.6619781549338319,
+     "ROC-AUC <30": 0.6800774790178772,
+     "<30 against NO": 0.7378000706727146,
+     "<30 against >30": 0.6236633298364123,
+     ">30 against NO": 0.6948979554815102,
+     "log loss": 0.8700065893083108,
+     "ROC-AUC <30 within another hospital": 0.7318744473916888,
+     "average probability of <30 for V57 at another hospital": 0.6484051574747702
+    },
+    "5 most deviating codes, 2": {
+     "ROC-AUC NO": 0.7011066855499252,
+     "ROC-AUC >30": 0.6637888546584068,
+     "ROC-AUC <30": 0.6792810303388473,
+     "<30 against NO": 0.7377359622632655,
+     "<30 against >30": 0.6226166235400125,
+     ">30 against NO": 0.6972088936342797,
+     "log loss": 0.8714703990767363,
+     "ROC-AUC <30 within another hospital": 0.6742263483642794,
+     "average probability of <30 for V57 at another hospital": 0.46862487218224114
+    },
+    "5 most deviating codes, 4": {
+     "ROC-AUC NO": 0.701140783722922,
+     "ROC-AUC >30": 0.6637772664531418,
+     "ROC-AUC <30": 0.6798925945116495,
+     "<30 against NO": 0.7381849686522254,
+     "<30 against >30": 0.6241428376803257,
+     ">30 against NO": 0.6971891845458122,
+     "log loss": 0.8713117386153083,
+     "ROC-AUC <30 within another hospital": 0.6833333333333335,
+     "average probability of <30 for V57 at another hospital": 0.6219105239048385
+    },
+    "5 most deviating codes, 8": {
+     "ROC-AUC NO": 0.7011357188059898,
+     "ROC-AUC >30": 0.6637544575055198,
+     "ROC-AUC <30": 0.6801315050770673,
+     "<30 against NO": 0.7382873935936541,
+     "<30 against >30": 0.6247336598451478,
+     ">30 against NO": 0.697064735277394,
+     "log loss": 0.8713078160411413,
+     "ROC-AUC <30 within another hospital": 0.6862068965517241,
+     "average probability of <30 for V57 at another hospital": 0.6935685957271011
+    },
+    "20 most deviating codes, 2": {
+     "ROC-AUC NO": 0.7007599307748278,
+     "ROC-AUC >30": 0.6638236717689021,
+     "ROC-AUC <30": 0.678508049041479,
+     "<30 against NO": 0.7365971592895462,
+     "<30 against >30": 0.6231743419267072,
+     ">30 against NO": 0.6970743363285286,
+     "log loss": 0.8715998841445628,
+     "ROC-AUC <30 within another hospital": 0.6834659593280283,
+     "average probability of <30 for V57 at another hospital": 0.45215041988473814
+    },
+    "20 most deviating codes, 4": {
+     "ROC-AUC NO": 0.7005726848765794,
+     "ROC-AUC >30": 0.6637061361331696,
+     "ROC-AUC <30": 0.6779103369339088,
+     "<30 against NO": 0.73578731413883,
+     "<30 against >30": 0.6242402377111207,
+     ">30 against NO": 0.696977296001468,
+     "log loss": 0.8716581641159838,
+     "ROC-AUC <30 within another hospital": 0.6929708222811671,
+     "average probability of <30 for V57 at another hospital": 0.6099227509844293
+    },
+    "20 most deviating codes, 8": {
+     "ROC-AUC NO": 0.7004291028830696,
+     "ROC-AUC >30": 0.6635786921226071,
+     "ROC-AUC <30": 0.6772509365618682,
+     "<30 against NO": 0.7350136073193091,
+     "<30 against >30": 0.624228540533168,
+     ">30 against NO": 0.6967907726103685,
+     "log loss": 0.8719640742664644,
+     "ROC-AUC <30 within another hospital": 0.6953580901856763,
+     "average probability of <30 for V57 at another hospital": 0.6900886482986172
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.0024928251583390404,
+    -0.0016091699600108145,
+    0.0008929659504428589,
+    -0.0043944486798157545,
+    0.003951800531748706
+   ],
+   "recall NO": [
+    0.004457050243111826,
+    0.002027163997567416,
+    0.007291877658497037,
+    0.006889564336372889,
+    -0.01296465106857081
+   ],
+   "F1 NO": [
+    0.0014244402214327323,
+    0.00046278983305447774,
+    0.004585236583435903,
+    0.0021572814916822614,
+    -0.005594324655993965
+   ],
+   "F2 NO": [
+    0.003334814336150682,
+    0.0014526859143154658,
+    0.006307486238208648,
+    0.0051754873600227125,
+    -0.010239564398151657
+   ],
+   "ROC-AUC NO": [
+    -0.0009640372995806112,
+    0.0009975459740036996,
+    0.00035953067975502684,
+    -0.0005426356309876645,
+    0.0005039712369369065
+   ],
+   "precision >30": [
+    0.0024062520113277697,
+    -0.003589813783609952,
+    0.000804688615715865,
+    -0.0008477881289852274,
+    -0.0012062045907425545
+   ],
+   "recall >30": [
+    -0.040937500000000016,
+    -0.008730901153726267,
+    0.009392611145898566,
+    -0.010322177040975933,
+    0.012513686844986716
+   ],
+   "F1 >30": [
+    -0.022798461711537654,
+    -0.006383765876826486,
+    0.005138678908242877,
+    -0.005807941839452657,
+    0.0061539385377968325
+   ],
+   "F2 >30": [
+    -0.034372236926383026,
+    -0.007840418971341523,
+    0.0077005027220331534,
+    -0.008567003083617908,
+    0.010079570571691676
+   ],
+   "ROC-AUC >30": [
+    -0.0008073244234800825,
+    -0.0001492558929085952,
+    9.216557167213146e-05,
+    -0.0004448763807650691,
+    0.000835033210182079
+   ],
+   "precision <30": [
+    -0.011017626528511265,
+    0.0017031686178662908,
+    0.00328879187352088,
+    -0.0020396744192640037,
+    -0.0011273763055552055
+   ],
+   "recall <30": [
+    0.02922552362396491,
+    0.0058195926285160016,
+    -0.015678588926996584,
+    -0.0058737151248164365,
+    0.0029325513196480912
+   ],
+   "F1 <30": [
+    -0.003449980723860324,
+    0.0028594922481524065,
+    -0.0017324212535793637,
+    -0.0031626947159431595,
+    -0.0001748889800152198
+   ],
+   "F2 <30": [
+    0.009914795330618786,
+    0.004242496860286049,
+    -0.008228335464337044,
+    -0.004449719179052403,
+    0.0012104666311456569
+   ],
+   "ROC-AUC <30": [
+    -0.0018476690226212344,
+    -0.0004277412497586397,
+    -0.0005946236453527876,
+    0.00017419383885897144,
+    -0.0015873385032486587
+   ],
+   "macro-F1": [
+    -0.008274667404655045,
+    -0.0010204945985398672,
+    0.0026638314126998797,
+    -0.002271118354571222,
+    0.00012824163392921584
+   ],
+   "accuracy": [
+    -0.008622100954979506,
+    -0.0013084723585213842,
+    0.005463585204611321,
+    -0.0005462391434970515,
+    -0.002293577981651307
+   ],
+   "urgency": [
+    -0.003819742053162045,
+    -0.0005594930611620419,
+    0.0004985266757805973,
+    -0.0027001265089410253,
+    0.0005900268376495266
+   ]
+  },
+  "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.0022174010719757664,
+    0.0059129511302989934,
+    0.0006155111129745316,
+    0.008416034898265479,
+    0.004168070160314952
+   ],
+   "recall NO": [
+    0.005470016207455464,
+    -0.01935941617676873,
+    0.01093781648774561,
+    -0.03465045592705163,
+    -0.00881191127316927
+   ],
+   "F1 NO": [
+    0.002120217440466865,
+    -0.008212392687623304,
+    0.006585536826314131,
+    -0.0156698459358795,
+    -0.003173672434607644
+   ],
+   "F2 NO": [
+    0.004231385934454379,
+    -0.015209769597864353,
+    0.009357527366636198,
+    -0.027586382477063798,
+    -0.006730615702532083
+   ],
+   "ROC-AUC NO": [
+    0.0009060970365072363,
+    0.0016615163244102504,
+    0.0007693449505530303,
+    0.000591234705911825,
+    0.0009683233013773052
+   ],
+   "precision >30": [
+    0.0003482128044914323,
+    -0.005889615464114373,
+    0.001466721055305431,
+    -0.012590699602472055,
+    -0.002433002584814159
+   ],
+   "recall >30": [
+    -0.02640625000000002,
+    -0.002650452135952608,
+    0.026612398246712576,
+    0.03878636221457615,
+    -0.009072422962615345
+   ],
+   "F1 >30": [
+    -0.015503442843696313,
+    -0.004129719560266587,
+    0.014389535689151689,
+    0.016114391508959214,
+    -0.005916991629833501
+   ],
+   "F2 >30": [
+    -0.022518197705601428,
+    -0.003212003458084922,
+    0.021803568038746446,
+    0.030337295808358478,
+    -0.007847394354314863
+   ],
+   "ROC-AUC >30": [
+    0.001396501572327069,
+    0.0004810983142383707,
+    0.0002542534772631555,
+    0.00032154977407505836,
+    0.0010884907507027197
+   ],
+   "precision <30": [
+    -0.0038330208009607625,
+    -0.00230633347538034,
+    0.007091533611490314,
+    -0.0012094228118281203,
+    -7.251150713141752e-05
+   ],
+   "recall <30": [
+    0.018509498295177784,
+    0.029582929194956364,
+    -0.036746692797648195,
+    -0.009300048947626038,
+    0.027859237536656867
+   ],
+   "F1 <30": [
+    0.0004080361815427813,
+    0.005657406898717299,
+    -0.00390247078256839,
+    -0.003286187458453327,
+    0.007391677624758952
+   ],
+   "F2 <30": [
+    0.0077722644804708585,
+    0.016492613975087722,
+    -0.018850853204191387,
+    -0.0060130765051575885,
+    0.01690642580281637
+   ],
+   "ROC-AUC <30": [
+    0.0018607802764594172,
+    0.0020344742944160554,
+    0.0022579489184061385,
+    0.003529080499704018,
+    0.0010951544934957314
+   ],
+   "macro-F1": [
+    -0.004325063073895463,
+    -0.0022282351163908642,
+    0.00569086724429918,
+    -0.00094721396179126,
+    -0.0005663288132273792
+   ],
+   "accuracy": [
+    -0.004201909959072325,
+    -0.008014393195943659,
+    0.011091077965360907,
+    -0.006172502321516338,
+    -0.004805591961555278
+   ],
+   "urgency": [
+    -0.0018703203075861596,
+    0.0013835005757325547,
+    0.0007080731037582,
+    -0.0018561769773593473,
+    0.002605253912791705
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6895595153722717,
+   "recall NO": 0.6006282441391683,
+   "F1 NO": 0.6420131764032605,
+   "F2 NO": 0.6165218900246607,
+   "ROC-AUC NO": 0.7017990766214737,
+   "precision >30": 0.4679274765477519,
+   "recall >30": 0.4315719405038731,
+   "F1 >30": 0.4484714828275821,
+   "F2 >30": 0.43806587561154064,
+   "ROC-AUC >30": 0.6638605499755915,
+   "precision <30": 0.20979580611773127,
+   "recall <30": 0.39101486291688886,
+   "F1 <30": 0.27261409930868236,
+   "F2 <30": 0.3328729678450059,
+   "ROC-AUC <30": 0.6789633604802444,
+   "macro-F1": 0.4543662528465083,
+   "accuracy": 0.51814116424194,
+   "urgency": 0.4744525423586161
+  },
+  "training urgency": 0.49175056360706504,
+  "urgency differences": {
+   "logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": -0.0011981616219669978,
+   "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0001940660614673906
+  }
+ },
+ "number_of_models": 45,
+ "margin": 0.01363184935818025
+}

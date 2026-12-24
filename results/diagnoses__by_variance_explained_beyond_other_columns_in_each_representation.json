@@ -1,0 +1,2417 @@
+{
+ "name": "diagnoses__by_variance_explained_beyond_other_columns_in_each_representation",
+ "kind": "exploration",
+ "script": "explorations/diagnoses__by_variance_explained_beyond_other_columns_in_each_representation.py",
+ "question": "The first model gains nothing for <30 from one-hot diagnosis codes. Is the information absent, already told by the other\ncolumns, or lost because codes are rare and separate? For each form of the diagnoses (broad chapters, sections, codes, codes\nwherever they stand, pairs of illnesses, illness together with another column) we estimate the extra share of the variation that it would explain\nwith unlimited rows, on top of all other columns at any shape. If fine codes hold much more than sections, information is\nthere but spread over rare codes. If sections hold as much, separate codes only waste rows. If pairs or products add more, the\nadditive form hides it. If nothing is above the noise, there is nothing to find.",
+ "machine": "pc",
+ "seconds": 280.0,
+ "peak_memory_gb": 3.24,
+ "findings": {
+  "one random visit per patient: <30 against the rest": {
+   "rows": 65932,
+   "share": 0.07369714230298996,
+   "other columns only": {
+    "weights": 339,
+    "raw": 0.04719846896554978,
+    "adjusted": 0.042274092227217674,
+    "own noise": 0.042201887448713324
+   },
+   "chapters by position": {
+    "extra weights": 58,
+    "raw gain": 0.0014697619638352477,
+    "adjusted": 0.0006310430217413288,
+    "adjusted, no signal: mean and spread": [
+     2.3659163931954998e-05,
+     0.00018405619352527893
+    ],
+    "own noise": 0.0006263515818802842,
+    "own noise, no signal: mean and spread": [
+     2.325255612027101e-05,
+     0.000180648371801907
+    ],
+    "without the other columns": 0.0026982877557478802
+   },
+   "sections by position": {
+    "extra weights": 224,
+    "raw gain": 0.005427693621513373,
+    "adjusted": 0.002192550863096554,
+    "adjusted, no signal: mean and spread": [
+     9.857460055559541e-06,
+     0.0003454002806517908
+    ],
+    "own noise": 0.0022216849294995414,
+    "own noise, no signal: mean and spread": [
+     1.759197203294507e-05,
+     0.0003357743798645862
+    ],
+    "without the other columns": 0.0067727219407819495
+   },
+   "codes by position, 50 rows or more (as in the first model)": {
+    "extra weights": 492,
+    "raw gain": 0.010553074384874662,
+    "adjusted": 0.0034496712848688382,
+    "adjusted, no signal: mean and spread": [
+     -3.30220761402239e-05,
+     0.0005122285560972686
+    ],
+    "own noise": 0.00310180014604787,
+    "own noise, no signal: mean and spread": [
+     -4.443362140466693e-05,
+     0.0005121116641838422
+    ],
+    "without the other columns": 0.01158331263700891
+   },
+   "codes by position, 10 rows or more": {
+    "extra weights": 1010,
+    "raw gain": 0.018332042564503388,
+    "adjusted": 0.0037370588007457073,
+    "adjusted, no signal: mean and spread": [
+     -0.0001083635057552379,
+     0.0007514580220957423
+    ],
+    "own noise": 0.0038049007583319597,
+    "own noise, no signal: mean and spread": [
+     -4.0991028077606505e-05,
+     0.0007263317433717236
+    ],
+    "without the other columns": 0.013053980635502328
+   },
+   "codes in any position, 10 rows or more": {
+    "extra weights": 531,
+    "raw gain": 0.009715517316329116,
+    "adjusted": 0.002028885432986738,
+    "adjusted, no signal: mean and spread": [
+     -5.085546825719933e-05,
+     0.0005188669689272761
+    ],
+    "own noise": 0.002573386917833695,
+    "own noise, no signal: mean and spread": [
+     -2.8601957786097282e-05,
+     0.0005227888098151081
+    ],
+    "without the other columns": 0.01087553876830909
+   },
+   "codes of diag_1 only, 50 rows or more": {
+    "extra weights": 173,
+    "raw gain": 0.004935462989319579,
+    "adjusted": 0.002441392077288551,
+    "adjusted, no signal: mean and spread": [
+     -4.5931145792202364e-05,
+     0.00029153821319482815
+    ],
+    "own noise": 0.0024570415706342205,
+    "own noise, no signal: mean and spread": [
+     -4.6351823853405144e-05,
+     0.00028845367943923695
+    ],
+    "without the other columns": 0.007911454938754468
+   },
+   "codes of diag_2 only, 50 rows or more": {
+    "extra weights": 160,
+    "raw gain": 0.003257937076825236,
+    "adjusted": 0.000940868446150489,
+    "adjusted, no signal: mean and spread": [
+     5.223758757622876e-05,
+     0.0002676811228942644
+    ],
+    "own noise": 0.0007805725019281312,
+    "own noise, no signal: mean and spread": [
+     4.97892747021101e-05,
+     0.00027798101416438603
+    ],
+    "without the other columns": 0.0044363921818068195
+   },
+   "codes of diag_3 only, 50 rows or more": {
+    "extra weights": 160,
+    "raw gain": 0.0033258489584720094,
+    "adjusted": 0.001009298239964762,
+    "adjusted, no signal: mean and spread": [
+     -2.6290019210248315e-05,
+     0.00022793724594953225
+    ],
+    "own noise": 0.0008113087964376417,
+    "own noise, no signal: mean and spread": [
+     -2.0804021957200604e-05,
+     0.00022588885863723
+    ],
+    "without the other columns": 0.004563343470874717
+   },
+   "pairs of sections present together": {
+    "extra weights": 972,
+    "raw gain": 0.01923119563985696,
+    "adjusted": 0.005215449974872666,
+    "adjusted, no signal: mean and spread": [
+     -0.00024982682594546223,
+     0.0006243036002684321
+    ],
+    "own noise": 0.004552671574473879,
+    "own noise, no signal: mean and spread": [
+     -0.00022355890140735718,
+     0.0006335230422335832
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0017657786900038275,
+     "own noise": 0.0014508714284260094
+    }
+   },
+   "chapter of diag_1 times discharge_disposition_id": {
+    "extra weights": 590,
+    "raw gain": 0.018028518329307387,
+    "adjusted": 0.009593242613821551,
+    "adjusted, no signal: mean and spread": [
+     -4.199853970419942e-05,
+     0.0005162077477279907
+    ],
+    "own noise": 0.008948011247993201,
+    "own noise, no signal: mean and spread": [
+     -4.060062392935403e-05,
+     0.0005106893556396956
+    ],
+    "beyond the codes": {
+     "adjusted": 0.006143571328952713,
+     "own noise": 0.005846211101945331
+    }
+   },
+   "chapter in any position times discharge_disposition_id": {
+    "extra weights": 658,
+    "raw gain": 0.017589960627652897,
+    "adjusted": 0.008155050463967917,
+    "adjusted, no signal: mean and spread": [
+     -2.855315485443821e-05,
+     0.0006797622794953301
+    ],
+    "own noise": 0.0072039735902694885,
+    "own noise, no signal: mean and spread": [
+     -2.22341470286996e-05,
+     0.0006719731859619233
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0047053791790990784,
+     "own noise": 0.0041021734442216184
+    }
+   },
+   "chapter of diag_1 times number_inpatient": {
+    "extra weights": 551,
+    "raw gain": 0.012646780307852129,
+    "adjusted": 0.004706383624086374,
+    "adjusted, no signal: mean and spread": [
+     -2.407966831625419e-05,
+     0.00052067474437686
+    ],
+    "own noise": 0.003892459148589822,
+    "own noise, no signal: mean and spread": [
+     -1.450104464538731e-05,
+     0.0005165177499288044
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0012567123392175361,
+     "own noise": 0.0007906590025419519
+    }
+   },
+   "chapter in any position times number_inpatient": {
+    "extra weights": 566,
+    "raw gain": 0.013132409063134183,
+    "adjusted": 0.004978931475749793,
+    "adjusted, no signal: mean and spread": [
+     -7.111406601231218e-05,
+     0.0005353246721673203
+    ],
+    "own noise": 0.003979391042063615,
+    "own noise, no signal: mean and spread": [
+     -6.350490270864672e-05,
+     0.0005257534936698118
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0015292601908809544,
+     "own noise": 0.0008775908960157452
+    }
+   },
+   "chapter of diag_1 times age": {
+    "extra weights": 600,
+    "raw gain": 0.012216222202460561,
+    "adjusted": 0.003551086308572704,
+    "adjusted, no signal: mean and spread": [
+     -7.885310373035858e-05,
+     0.0005225092062343648
+    ],
+    "own noise": 0.0032604197780232297,
+    "own noise, no signal: mean and spread": [
+     -7.462679764389784e-05,
+     0.0005205958719438162
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00010141502370386579,
+     "own noise": 0.00015861963197535967
+    }
+   },
+   "chapter in any position times age": {
+    "extra weights": 646,
+    "raw gain": 0.012762661288196968,
+    "adjusted": 0.0034299892983539193,
+    "adjusted, no signal: mean and spread": [
+     -3.5486399699050095e-05,
+     0.0006264906381715311
+    ],
+    "own noise": 0.0031640184634942198,
+    "own noise, no signal: mean and spread": [
+     -2.968871027720695e-05,
+     0.0006093827337040367
+    ],
+    "beyond the codes": {
+     "adjusted": -1.9681986514918925e-05,
+     "own noise": 6.221831744634976e-05
+    }
+   },
+   "chapter of diag_1 times medical_specialty": {
+    "extra weights": 604,
+    "raw gain": 0.012517076704885909,
+    "adjusted": 0.0037975770286063915,
+    "adjusted, no signal: mean and spread": [
+     -4.703582023829478e-05,
+     0.0004971825287948923
+    ],
+    "own noise": 0.0035005327814903522,
+    "own noise, no signal: mean and spread": [
+     -2.6289380789179877e-05,
+     0.0005162057759091112
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00034790574373755323,
+     "own noise": 0.0003987326354424822
+    }
+   },
+   "chapter in any position times medical_specialty": {
+    "extra weights": 697,
+    "raw gain": 0.014164525896364265,
+    "adjusted": 0.004104266879660479,
+    "adjusted, no signal: mean and spread": [
+     -5.6935939303648374e-05,
+     0.0005367359217877684
+    ],
+    "own noise": 0.0038902393440373925,
+    "own noise, no signal: mean and spread": [
+     -2.8434329506898254e-05,
+     0.0005412770705407914
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0006545955947916404,
+     "own noise": 0.0007884391979895225
+    }
+   },
+   "chapter of diag_1 times time_in_hospital": {
+    "extra weights": 663,
+    "raw gain": 0.01404859309977579,
+    "adjusted": 0.004485907911841669,
+    "adjusted, no signal: mean and spread": [
+     -2.8568928638575408e-05,
+     0.0005744171314587019
+    ],
+    "own noise": 0.003828286773774975,
+    "own noise, no signal: mean and spread": [
+     -1.73502654747245e-05,
+     0.0005760496300126149
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0010362366269728307,
+     "own noise": 0.0007264866277271048
+    }
+   },
+   "chapter in any position times time_in_hospital": {
+    "extra weights": 727,
+    "raw gain": 0.014771016144126077,
+    "adjusted": 0.004279675178409992,
+    "adjusted, no signal: mean and spread": [
+     -0.00011091855661473637,
+     0.0006285568119282127
+    ],
+    "own noise": 0.0035846350885899575,
+    "own noise, no signal: mean and spread": [
+     -8.299079228092678e-05,
+     0.0006208326755285005
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0008300038935411536,
+     "own noise": 0.0004828349425420875
+    }
+   },
+   "chapter of diag_1 times num_procedures": {
+    "extra weights": 587,
+    "raw gain": 0.012203968859128653,
+    "adjusted": 0.003729478701462785,
+    "adjusted, no signal: mean and spread": [
+     -3.4849313098817006e-05,
+     0.0004878230231224924
+    ],
+    "own noise": 0.0033682943829182327,
+    "own noise, no signal: mean and spread": [
+     -3.826901223919731e-05,
+     0.0004969189342477209
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0002798074165939468,
+     "own noise": 0.00026649423687036267
+    }
+   },
+   "chapter in any position times num_procedures": {
+    "extra weights": 619,
+    "raw gain": 0.012703263801693218,
+    "adjusted": 0.0037662805903695418,
+    "adjusted, no signal: mean and spread": [
+     -7.886560928638264e-05,
+     0.0005362321915077509
+    ],
+    "own noise": 0.0034798095061197992,
+    "own noise, no signal: mean and spread": [
+     -8.440505699818698e-05,
+     0.0005432144567665999
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00031660930550070354,
+     "own noise": 0.0003780093600719292
+    }
+   },
+   "chapter of diag_1 times admission_source_id": {
+    "extra weights": 563,
+    "raw gain": 0.011447387830136935,
+    "adjusted": 0.0033144910878636358,
+    "adjusted, no signal: mean and spread": [
+     -3.140565810146878e-05,
+     0.0005356850757405444
+    ],
+    "own noise": 0.0029536484561386647,
+    "own noise, no signal: mean and spread": [
+     -3.041512686807052e-05,
+     0.0005353154467135304
+    ],
+    "beyond the codes": {
+     "adjusted": -0.00013518019700520245,
+     "own noise": -0.0001481516899092053
+    }
+   },
+   "chapter in any position times admission_source_id": {
+    "extra weights": 611,
+    "raw gain": 0.01224895629150241,
+    "adjusted": 0.0034227760053842093,
+    "adjusted, no signal: mean and spread": [
+     -9.9116482739664e-06,
+     0.0005944501750711287
+    ],
+    "own noise": 0.003039343119049409,
+    "own noise, no signal: mean and spread": [
+     -1.4207155173650947e-05,
+     0.0005898347081331092
+    ],
+    "beyond the codes": {
+     "adjusted": -2.6895279484628887e-05,
+     "own noise": -6.24570269984609e-05
+    }
+   }
+  },
+  "one random visit per patient: <30 against >30": {
+   "rows": 22492,
+   "share": 0.21603237092494965,
+   "other columns only": {
+    "weights": 287,
+    "raw": 0.06234128291805243,
+    "adjusted": 0.050221482350473634,
+    "own noise": 0.05028810832080167
+   },
+   "chapters by position": {
+    "extra weights": 54,
+    "raw gain": 0.00499216002572949,
+    "adjusted": 0.0027535273672960603,
+    "adjusted, no signal: mean and spread": [
+     6.126832308725738e-05,
+     0.0004696689087351752
+    ],
+    "own noise": 0.0026630785343082705,
+    "own noise, no signal: mean and spread": [
+     6.254096999991059e-05,
+     0.0004712835669136152
+    ],
+    "without the other columns": 0.005617855239021166
+   },
+   "sections by position": {
+    "extra weights": 144,
+    "raw gain": 0.011939834801255884,
+    "adjusted": 0.005973287306143105,
+    "adjusted, no signal: mean and spread": [
+     6.06213273041889e-05,
+     0.0007809028438571763
+    ],
+    "own noise": 0.005709139873894271,
+    "own noise, no signal: mean and spread": [
+     6.38835102732372e-05,
+     0.0007947119282347296
+    ],
+    "without the other columns": 0.012352034200598317
+   },
+   "codes by position, 50 rows or more (as in the first model)": {
+    "extra weights": 232,
+    "raw gain": 0.016726970630723377,
+    "adjusted": 0.007093468066671549,
+    "adjusted, no signal: mean and spread": [
+     -2.677918064092344e-05,
+     0.0008629091154426822
+    ],
+    "own noise": 0.006930851320969156,
+    "own noise, no signal: mean and spread": [
+     -1.6524345358787974e-05,
+     0.0008686860684478599
+    ],
+    "without the other columns": 0.017433037969700218
+   },
+   "codes by position, 10 rows or more": {
+    "extra weights": 625,
+    "raw gain": 0.0347936964666063,
+    "adjusted": 0.008755431377704737,
+    "adjusted, no signal: mean and spread": [
+     0.00014064159336250605,
+     0.0016466602002599127
+    ],
+    "own noise": 0.00745992445641442,
+    "own noise, no signal: mean and spread": [
+     0.00012273722084821508,
+     0.0017121908365634712
+    ],
+    "without the other columns": 0.019901169357256356
+   },
+   "codes in any position, 10 rows or more": {
+    "extra weights": 348,
+    "raw gain": 0.021773826010057028,
+    "adjusted": 0.007283683960933374,
+    "adjusted, no signal: mean and spread": [
+     -2.0470352582643846e-05,
+     0.0011203787779852947
+    ],
+    "own noise": 0.006739819717051877,
+    "own noise, no signal: mean and spread": [
+     -1.3129592866451684e-05,
+     0.001159477985419853
+    ],
+    "without the other columns": 0.019183842363216866
+   },
+   "codes of diag_1 only, 50 rows or more": {
+    "extra weights": 81,
+    "raw gain": 0.008109683037092273,
+    "adjusted": 0.004767112112174288,
+    "adjusted, no signal: mean and spread": [
+     -8.978076176670291e-05,
+     0.0004646509713793897
+    ],
+    "own noise": 0.004706074063623042,
+    "own noise, no signal: mean and spread": [
+     -9.030260297935056e-05,
+     0.00047204470599637103
+    ],
+    "without the other columns": 0.01291432894489798
+   },
+   "codes of diag_2 only, 50 rows or more": {
+    "extra weights": 74,
+    "raw gain": 0.0055902546725951005,
+    "adjusted": 0.0025055041814401324,
+    "adjusted, no signal: mean and spread": [
+     3.4121287256519414e-05,
+     0.0004908506516904089
+    ],
+    "own noise": 0.0024685427736374985,
+    "own noise, no signal: mean and spread": [
+     3.727913398994947e-05,
+     0.0004925620999457432
+    ],
+    "without the other columns": 0.00528843177075141
+   },
+   "codes of diag_3 only, 50 rows or more": {
+    "extra weights": 77,
+    "raw gain": 0.004938501566329891,
+    "adjusted": 0.0017145972282420763,
+    "adjusted, no signal: mean and spread": [
+     -9.424302778632265e-06,
+     0.0005413824476889692
+    ],
+    "own noise": 0.001652323290968906,
+    "own noise, no signal: mean and spread": [
+     -4.3470338198101786e-06,
+     0.0005306991278547
+    ],
+    "without the other columns": 0.0049078896576293125
+   },
+   "pairs of sections present together": {
+    "extra weights": 446,
+    "raw gain": 0.027508159518003165,
+    "adjusted": 0.008966118064515305,
+    "adjusted, no signal: mean and spread": [
+     7.214975049883165e-05,
+     0.0013101493119901705
+    ],
+    "own noise": 0.008630497123705137,
+    "own noise, no signal: mean and spread": [
+     8.152483881121824e-05,
+     0.0013164698582694737
+    ],
+    "beyond the codes": {
+     "adjusted": 0.001872649997843756,
+     "own noise": 0.0016996458027359815
+    }
+   },
+   "chapter of diag_1 times discharge_disposition_id": {
+    "extra weights": 284,
+    "raw gain": 0.024853914133865333,
+    "adjusted": 0.013195815865524652,
+    "adjusted, no signal: mean and spread": [
+     -9.969400518653748e-05,
+     0.0010580521705576232
+    ],
+    "own noise": 0.012775608971372927,
+    "own noise, no signal: mean and spread": [
+     -8.982788882945636e-05,
+     0.00105265880637157
+    ],
+    "beyond the codes": {
+     "adjusted": 0.006102347798853103,
+     "own noise": 0.0058447576504037715
+    }
+   },
+   "chapter in any position times discharge_disposition_id": {
+    "extra weights": 322,
+    "raw gain": 0.02553057007432307,
+    "adjusted": 0.01226484639696801,
+    "adjusted, no signal: mean and spread": [
+     3.3375311893613094e-05,
+     0.0011344870557540901
+    ],
+    "own noise": 0.011431674334407331,
+    "own noise, no signal: mean and spread": [
+     3.600859129546802e-05,
+     0.001139325520482585
+    ],
+    "beyond the codes": {
+     "adjusted": 0.005171378330296461,
+     "own noise": 0.004500823013438175
+    }
+   },
+   "chapter of diag_1 times number_inpatient": {
+    "extra weights": 284,
+    "raw gain": 0.020174441716588755,
+    "adjusted": 0.008394446607451367,
+    "adjusted, no signal: mean and spread": [
+     3.325450005562669e-05,
+     0.0008941739334477121
+    ],
+    "own noise": 0.008007916951720456,
+    "own noise, no signal: mean and spread": [
+     4.349250996349887e-05,
+     0.000884722352193651
+    ],
+    "beyond the codes": {
+     "adjusted": 0.001300978540779818,
+     "own noise": 0.0010770656307513005
+    }
+   },
+   "chapter in any position times number_inpatient": {
+    "extra weights": 300,
+    "raw gain": 0.02072086994736016,
+    "adjusted": 0.00826787484894187,
+    "adjusted, no signal: mean and spread": [
+     0.0001172238690180294,
+     0.001013653240078542
+    ],
+    "own noise": 0.007738568882464485,
+    "own noise, no signal: mean and spread": [
+     0.00012417513517505309,
+     0.0010086320315838108
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0011744067822703208,
+     "own noise": 0.0008077175614953289
+    }
+   },
+   "chapter of diag_1 times age": {
+    "extra weights": 314,
+    "raw gain": 0.020353316967787756,
+    "adjusted": 0.007288076627709583,
+    "adjusted, no signal: mean and spread": [
+     0.00014858304533406087,
+     0.0010419753919251656
+    ],
+    "own noise": 0.007065049505161396,
+    "own noise, no signal: mean and spread": [
+     0.00015677633777960216,
+     0.0010406150925672515
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00019460856103803437,
+     "own noise": 0.0001341981841922399
+    }
+   },
+   "chapter in any position times age": {
+    "extra weights": 341,
+    "raw gain": 0.021744755899512948,
+    "adjusted": 0.007555542716802588,
+    "adjusted, no signal: mean and spread": [
+     0.00012221750159332746,
+     0.0009488351778315059
+    ],
+    "own noise": 0.007369070042150712,
+    "own noise, no signal: mean and spread": [
+     0.00013518804341176808,
+     0.000940156074988309
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0004620746501310391,
+     "own noise": 0.0004382187211815561
+    }
+   },
+   "chapter of diag_1 times medical_specialty": {
+    "extra weights": 299,
+    "raw gain": 0.0208219377836489,
+    "adjusted": 0.008414627980590672,
+    "adjusted, no signal: mean and spread": [
+     -9.970367173827987e-05,
+     0.0010615055943251899
+    ],
+    "own noise": 0.008265124747716103,
+    "own noise, no signal: mean and spread": [
+     -8.318970257970067e-05,
+     0.0010732391899681078
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0013211599139191232,
+     "own noise": 0.0013342734267469472
+    }
+   },
+   "chapter in any position times medical_specialty": {
+    "extra weights": 348,
+    "raw gain": 0.022556240487319794,
+    "adjusted": 0.008088830557205218,
+    "adjusted, no signal: mean and spread": [
+     -0.00013647466417992805,
+     0.001274333365168801
+    ],
+    "own noise": 0.007887308212572407,
+    "own noise, no signal: mean and spread": [
+     -0.00012391046994384997,
+     0.0013005271653841037
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0009953624905336689,
+     "own noise": 0.0009564568916032509
+    }
+   },
+   "chapter of diag_1 times time_in_hospital": {
+    "extra weights": 329,
+    "raw gain": 0.022845651181455852,
+    "adjusted": 0.009204315813276853,
+    "adjusted, no signal: mean and spread": [
+     -4.021293206497301e-05,
+     0.0010096910881590235
+    ],
+    "own noise": 0.008848573590044831,
+    "own noise, no signal: mean and spread": [
+     -3.718490425692386e-05,
+     0.0010289952561680384
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0021108477466053044,
+     "own noise": 0.0019177222690756751
+    }
+   },
+   "chapter in any position times time_in_hospital": {
+    "extra weights": 405,
+    "raw gain": 0.024515615605723552,
+    "adjusted": 0.007648076101668511,
+    "adjusted, no signal: mean and spread": [
+     2.5131800114180924e-06,
+     0.001149831746296579
+    ],
+    "own noise": 0.0071514637709756135,
+    "own noise, no signal: mean and spread": [
+     3.5691499556667753e-06,
+     0.00114727011909528
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0005546080349969618,
+     "own noise": 0.00022061245000645768
+    }
+   },
+   "chapter of diag_1 times num_procedures": {
+    "extra weights": 294,
+    "raw gain": 0.019790806623563632,
+    "adjusted": 0.0075709788946422,
+    "adjusted, no signal: mean and spread": [
+     -6.383198480683083e-05,
+     0.0010899076743649256
+    ],
+    "own noise": 0.0072595827504241955,
+    "own noise, no signal: mean and spread": [
+     -5.7665947863081574e-05,
+     0.0011044710142653538
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0004775108279706508,
+     "own noise": 0.00032873142945503975
+    }
+   },
+   "chapter in any position times num_procedures": {
+    "extra weights": 331,
+    "raw gain": 0.021444130259792478,
+    "adjusted": 0.007677193084213441,
+    "adjusted, no signal: mean and spread": [
+     9.597635552396899e-05,
+     0.0010339090196445275
+    ],
+    "own noise": 0.007346332966839363,
+    "own noise, no signal: mean and spread": [
+     0.00010662231840253034,
+     0.001023491857299286
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0005837250175418918,
+     "own noise": 0.0004154816458702068
+    }
+   },
+   "chapter of diag_1 times admission_source_id": {
+    "extra weights": 277,
+    "raw gain": 0.01932972018762861,
+    "adjusted": 0.007828525897342953,
+    "adjusted, no signal: mean and spread": [
+     -3.52902627630991e-05,
+     0.0009385418561632441
+    ],
+    "own noise": 0.007569825398379873,
+    "own noise, no signal: mean and spread": [
+     -3.195286995383156e-05,
+     0.000930795997360874
+    ],
+    "beyond the codes": {
+     "adjusted": 0.000735057830671404,
+     "own noise": 0.0006389740774107172
+    }
+   },
+   "chapter in any position times admission_source_id": {
+    "extra weights": 306,
+    "raw gain": 0.020645042839915924,
+    "adjusted": 0.007932022655575577,
+    "adjusted, no signal: mean and spread": [
+     -1.5653712397450947e-06,
+     0.0009753048349881245
+    ],
+    "own noise": 0.007551709366115052,
+    "own noise, no signal: mean and spread": [
+     2.463364822767947e-06,
+     0.0009881821758069185
+    ],
+    "beyond the codes": {
+     "adjusted": 0.000838554588904028,
+     "own noise": 0.0006208580451458959
+    }
+   }
+  },
+  "one random visit per patient: returns against NO": {
+   "rows": 65932,
+   "share": 0.3411393463611603,
+   "other columns only": {
+    "weights": 339,
+    "raw": 0.11496113855351955,
+    "adjusted": 0.11038698051549112,
+    "own noise": 0.1106086055442464
+   },
+   "chapters by position": {
+    "extra weights": 58,
+    "raw gain": 0.0032130607244077597,
+    "adjusted": 0.0024451849649163027,
+    "adjusted, no signal: mean and spread": [
+     -8.13162229928166e-06,
+     0.00017297047671620716
+    ],
+    "own noise": 0.002475363573193737,
+    "own noise, no signal: mean and spread": [
+     -8.374528470550188e-06,
+     0.00017403281638861612
+    ],
+    "without the other columns": 0.009389068741902956
+   },
+   "sections by position": {
+    "extra weights": 224,
+    "raw gain": 0.007456095761771531,
+    "adjusted": 0.00447182923303191,
+    "adjusted, no signal: mean and spread": [
+     -1.4104998970576598e-05,
+     0.00033453633619380123
+    ],
+    "own noise": 0.0045520380706262215,
+    "own noise, no signal: mean and spread": [
+     -1.4067219893101543e-05,
+     0.0003342760665865339
+    ],
+    "without the other columns": 0.019473749995006034
+   },
+   "codes by position, 50 rows or more (as in the first model)": {
+    "extra weights": 492,
+    "raw gain": 0.014868391208865794,
+    "adjusted": 0.008334843244321877,
+    "adjusted, no signal: mean and spread": [
+     2.4770562781134542e-05,
+     0.00038472704174653946
+    ],
+    "own noise": 0.008351271676468874,
+    "own noise, no signal: mean and spread": [
+     9.898385593757816e-06,
+     0.0003871412444973151
+    ],
+    "without the other columns": 0.03180685187664783
+   },
+   "codes by position, 10 rows or more": {
+    "extra weights": 1010,
+    "raw gain": 0.02209312238346403,
+    "adjusted": 0.008641920383153479,
+    "adjusted, no signal: mean and spread": [
+     1.6528310623403764e-05,
+     0.0005963540690046578
+    ],
+    "own noise": 0.009118679116369946,
+    "own noise, no signal: mean and spread": [
+     3.152161858039418e-05,
+     0.0006128538982567308
+    ],
+    "without the other columns": 0.03388124741483657
+   },
+   "codes in any position, 10 rows or more": {
+    "extra weights": 531,
+    "raw gain": 0.014866848725305554,
+    "adjusted": 0.0078050089909753595,
+    "adjusted, no signal: mean and spread": [
+     -7.160839925402507e-05,
+     0.00045476881745113465
+    ],
+    "own noise": 0.008161222581532512,
+    "own noise, no signal: mean and spread": [
+     -7.625720518293668e-05,
+     0.00045683387196768054
+    ],
+    "without the other columns": 0.031046582328017183
+   },
+   "codes of diag_1 only, 50 rows or more": {
+    "extra weights": 173,
+    "raw gain": 0.006798245488657595,
+    "adjusted": 0.004498877557618797,
+    "adjusted, no signal: mean and spread": [
+     6.016281112156408e-05,
+     0.0002166195874372448
+    ],
+    "own noise": 0.004563050399705018,
+    "own noise, no signal: mean and spread": [
+     5.995223148263125e-05,
+     0.00022156894250762108
+    ],
+    "without the other columns": 0.01730165743544117
+   },
+   "codes of diag_2 only, 50 rows or more": {
+    "extra weights": 160,
+    "raw gain": 0.006001665673613751,
+    "adjusted": 0.0038720769105256014,
+    "adjusted, no signal: mean and spread": [
+     -9.60750105043484e-06,
+     0.00022673759891178344
+    ],
+    "own noise": 0.00387695631215515,
+    "own noise, no signal: mean and spread": [
+     -1.1886815219838003e-05,
+     0.0002274318065844797
+    ],
+    "without the other columns": 0.015383081234690154
+   },
+   "codes of diag_3 only, 50 rows or more": {
+    "extra weights": 160,
+    "raw gain": 0.004455838113200716,
+    "adjusted": 0.0023144605013436514,
+    "adjusted, no signal: mean and spread": [
+     -3.1024387371111906e-05,
+     0.00021040459628345496
+    ],
+    "own noise": 0.0022828458207724833,
+    "own noise, no signal: mean and spread": [
+     -3.0513302616222775e-05,
+     0.00021230149680779775
+    ],
+    "without the other columns": 0.013186885487738728
+   },
+   "pairs of sections present together": {
+    "extra weights": 972,
+    "raw gain": 0.022672392287310078,
+    "adjusted": 0.009751000324291326,
+    "adjusted, no signal: mean and spread": [
+     -2.968834558891298e-05,
+     0.0004969585723605338
+    ],
+    "own noise": 0.009805610826618877,
+    "own noise, no signal: mean and spread": [
+     -2.9106342218053126e-05,
+     0.0004937410495040687
+    ],
+    "beyond the codes": {
+     "adjusted": 0.001416157079969449,
+     "own noise": 0.0014543391501500025
+    }
+   },
+   "chapter of diag_1 times discharge_disposition_id": {
+    "extra weights": 590,
+    "raw gain": 0.01751651599225998,
+    "adjusted": 0.009692159231867281,
+    "adjusted, no signal: mean and spread": [
+     5.357298919853037e-06,
+     0.0004895755995364773
+    ],
+    "own noise": 0.009817707226745132,
+    "own noise, no signal: mean and spread": [
+     2.951786024232503e-06,
+     0.0004951307493727208
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0013573159875454044,
+     "own noise": 0.0014664355502762572
+    }
+   },
+   "chapter in any position times discharge_disposition_id": {
+    "extra weights": 658,
+    "raw gain": 0.018678415647801483,
+    "adjusted": 0.00995043051797817,
+    "adjusted, no signal: mean and spread": [
+     -2.6650283272200425e-06,
+     0.0004920428720325624
+    ],
+    "own noise": 0.010158379293828262,
+    "own noise, no signal: mean and spread": [
+     -2.755505140383113e-06,
+     0.0004993279969675443
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0016155872736562937,
+     "own noise": 0.001807107617359388
+    }
+   },
+   "chapter of diag_1 times number_inpatient": {
+    "extra weights": 551,
+    "raw gain": 0.01609968830566949,
+    "adjusted": 0.008783563843500763,
+    "adjusted, no signal: mean and spread": [
+     2.2553650228956947e-05,
+     0.00039493589407332884
+    ],
+    "own noise": 0.008783956643186347,
+    "own noise, no signal: mean and spread": [
+     2.31303745301982e-05,
+     0.0003967039707076076
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00044872059917888674,
+     "own noise": 0.0004326849667174726
+    }
+   },
+   "chapter in any position times number_inpatient": {
+    "extra weights": 566,
+    "raw gain": 0.016581716493831195,
+    "adjusted": 0.009069113602659828,
+    "adjusted, no signal: mean and spread": [
+     1.024107718962386e-05,
+     0.0004227244056084586
+    ],
+    "own noise": 0.009050547490864133,
+    "own noise, no signal: mean and spread": [
+     9.152613365926571e-06,
+     0.0004250391677645132
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0007342703583379517,
+     "own noise": 0.0006992758143952588
+    }
+   },
+   "chapter of diag_1 times age": {
+    "extra weights": 600,
+    "raw gain": 0.01650445031313319,
+    "adjusted": 0.008530082193261901,
+    "adjusted, no signal: mean and spread": [
+     3.727270523738724e-05,
+     0.0004083085772781919
+    ],
+    "own noise": 0.008611563654556093,
+    "own noise, no signal: mean and spread": [
+     3.7698024670344486e-05,
+     0.00041205989219661286
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00019523894894002414,
+     "own noise": 0.00026029197808721816
+    }
+   },
+   "chapter in any position times age": {
+    "extra weights": 646,
+    "raw gain": 0.01742252987299986,
+    "adjusted": 0.008838031695096893,
+    "adjusted, no signal: mean and spread": [
+     5.9132614690371454e-05,
+     0.00043185842935076563
+    ],
+    "own noise": 0.008969827069015446,
+    "own noise, no signal: mean and spread": [
+     6.352479480030495e-05,
+     0.00043419874384210494
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0005031884507750162,
+     "own noise": 0.0006185553925465714
+    }
+   },
+   "chapter of diag_1 times medical_specialty": {
+    "extra weights": 604,
+    "raw gain": 0.01625602121131775,
+    "adjusted": 0.008223817792742505,
+    "adjusted, no signal: mean and spread": [
+     -2.980562414622856e-06,
+     0.0004665784193753801
+    ],
+    "own noise": 0.008287919954399259,
+    "own noise, no signal: mean and spread": [
+     8.316857350912019e-06,
+     0.00047133537675227106
+    ],
+    "beyond the codes": {
+     "adjusted": -0.00011102545157937183,
+     "own noise": -6.335172206961559e-05
+    }
+   },
+   "chapter in any position times medical_specialty": {
+    "extra weights": 697,
+    "raw gain": 0.01784196165298607,
+    "adjusted": 0.008571971633597797,
+    "adjusted, no signal: mean and spread": [
+     3.1015238868919993e-06,
+     0.0005279105500483662
+    ],
+    "own noise": 0.008710360169558506,
+    "own noise, no signal: mean and spread": [
+     1.5177174523565637e-05,
+     0.0005330459721082894
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00023712838927592017,
+     "own noise": 0.0003590884930896321
+    }
+   },
+   "chapter of diag_1 times time_in_hospital": {
+    "extra weights": 663,
+    "raw gain": 0.017256527654453152,
+    "adjusted": 0.00843885925961474,
+    "adjusted, no signal: mean and spread": [
+     7.648824368114704e-05,
+     0.0004523169893447427
+    ],
+    "own noise": 0.00845419076407429,
+    "own noise, no signal: mean and spread": [
+     7.907742385566754e-05,
+     0.0004500725741380702
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00010401601529286264,
+     "own noise": 0.0001029190876054159
+    }
+   },
+   "chapter in any position times time_in_hospital": {
+    "extra weights": 727,
+    "raw gain": 0.018403480386668974,
+    "adjusted": 0.008735237804798235,
+    "adjusted, no signal: mean and spread": [
+     3.2959133035867506e-05,
+     0.0005163686266805369
+    ],
+    "own noise": 0.008727661731010736,
+    "own noise, no signal: mean and spread": [
+     3.392788334364745e-05,
+     0.0005155045077057578
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00040039456047635813,
+     "own noise": 0.00037639005454186136
+    }
+   },
+   "chapter of diag_1 times num_procedures": {
+    "extra weights": 587,
+    "raw gain": 0.01685738518902985,
+    "adjusted": 0.00906424768034042,
+    "adjusted, no signal: mean and spread": [
+     4.0971506185119574e-05,
+     0.000416949572211541
+    ],
+    "own noise": 0.009137214681980588,
+    "own noise, no signal: mean and spread": [
+     4.093018701969535e-05,
+     0.0004244971180999662
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0007294044360185437,
+     "own noise": 0.0007859430055117134
+    }
+   },
+   "chapter in any position times num_procedures": {
+    "extra weights": 619,
+    "raw gain": 0.017405031315399583,
+    "adjusted": 0.009186287543975213,
+    "adjusted, no signal: mean and spread": [
+     3.409526662628559e-05,
+     0.0004016946173524767
+    ],
+    "own noise": 0.009277491034030957,
+    "own noise, no signal: mean and spread": [
+     3.4503613198628645e-05,
+     0.0004085483512754847
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0008514442996533367,
+     "own noise": 0.0009262193575620831
+    }
+   },
+   "chapter of diag_1 times admission_source_id": {
+    "extra weights": 563,
+    "raw gain": 0.016307885493987928,
+    "adjusted": 0.008832106729833478,
+    "adjusted, no signal: mean and spread": [
+     1.0960719488031789e-05,
+     0.0003797549103365484
+    ],
+    "own noise": 0.00891371601601254,
+    "own noise, no signal: mean and spread": [
+     1.1403509780867973e-05,
+     0.000383456509575187
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0004972634855116009,
+     "own noise": 0.0005624443395436662
+    }
+   },
+   "chapter in any position times admission_source_id": {
+    "extra weights": 611,
+    "raw gain": 0.017158523830224176,
+    "adjusted": 0.009044568100606054,
+    "adjusted, no signal: mean and spread": [
+     6.791042224260635e-06,
+     0.00043914992406875896
+    ],
+    "own noise": 0.009185710608397846,
+    "own noise, no signal: mean and spread": [
+     -5.403063307252848e-06,
+     0.0004441074959782768
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0007097248562841774,
+     "own noise": 0.0008344389319289713
+    }
+   }
+  },
+  "all visits: <30 against the rest": {
+   "rows": 91589,
+   "share": 0.11185841262340546,
+   "other columns only": {
+    "weights": 355,
+    "raw": 0.05206920441865054,
+    "adjusted": 0.04838067688550607,
+    "own noise": 0.048329909358436535
+   },
+   "chapters by position": {
+    "extra weights": 58,
+    "raw gain": 0.001882000509240353,
+    "adjusted": 0.0012851630589487684,
+    "adjusted, no signal: mean and spread": [
+     -5.6734488089599244e-06,
+     0.00011667215605631756
+    ],
+    "own noise": 0.0012870966191095984,
+    "own noise, no signal: mean and spread": [
+     -5.32036332361336e-06,
+     0.00011743439790687358
+    ],
+    "without the other columns": 0.0034633413812224286
+   },
+   "sections by position": {
+    "extra weights": 236,
+    "raw gain": 0.006078031757691331,
+    "adjusted": 0.0036494896795322695,
+    "adjusted, no signal: mean and spread": [
+     5.6576291814713905e-06,
+     0.00020738881720868107
+    ],
+    "own noise": 0.003715890883147596,
+    "own noise, no signal: mean and spread": [
+     1.0028060484149059e-05,
+     0.0002125183350724006
+    ],
+    "without the other columns": 0.008950609192238243
+   },
+   "codes by position, 50 rows or more (as in the first model)": {
+    "extra weights": 568,
+    "raw gain": 0.011362318299843396,
+    "adjusted": 0.005516265735587278,
+    "adjusted, no signal: mean and spread": [
+     1.5394579349789495e-05,
+     0.00036619174756258234
+    ],
+    "own noise": 0.005311157307236733,
+    "own noise, no signal: mean and spread": [
+     2.3296500303945054e-05,
+     0.00036762574443383327
+    ],
+    "without the other columns": 0.016141799718610288
+   },
+   "codes by position, 10 rows or more": {
+    "extra weights": 1131,
+    "raw gain": 0.017443661302942684,
+    "adjusted": 0.005786204490148994,
+    "adjusted, no signal: mean and spread": [
+     -6.709268399111013e-05,
+     0.0005551289614619577
+    ],
+    "own noise": 0.0060854702015089995,
+    "own noise, no signal: mean and spread": [
+     -4.683844609531789e-05,
+     0.0005747326862636976
+    ],
+    "without the other columns": 0.017619342268991704
+   },
+   "codes in any position, 10 rows or more": {
+    "extra weights": 577,
+    "raw gain": 0.00995474995269955,
+    "adjusted": 0.004000301019577157,
+    "adjusted, no signal: mean and spread": [
+     8.818874589879843e-05,
+     0.0003534412228012735
+    ],
+    "own noise": 0.004442921320986462,
+    "own noise, no signal: mean and spread": [
+     7.8974116717692e-05,
+     0.00036485674648717057
+    ],
+    "without the other columns": 0.014858785442935542
+   },
+   "codes of diag_1 only, 50 rows or more": {
+    "extra weights": 201,
+    "raw gain": 0.005584777505139624,
+    "adjusted": 0.0035176983719428234,
+    "adjusted, no signal: mean and spread": [
+     4.298012969950749e-05,
+     0.0002289787473096889
+    ],
+    "own noise": 0.003489037888297561,
+    "own noise, no signal: mean and spread": [
+     4.240314520113538e-05,
+     0.00022856047065347715
+    ],
+    "without the other columns": 0.009563222300254137
+   },
+   "codes of diag_2 only, 50 rows or more": {
+    "extra weights": 184,
+    "raw gain": 0.0035958171083732074,
+    "adjusted": 0.001693986115922308,
+    "adjusted, no signal: mean and spread": [
+     -6.0039184038027106e-05,
+     0.00018153515890355164
+    ],
+    "own noise": 0.0016226154232266907,
+    "own noise, no signal: mean and spread": [
+     -5.1320942935056266e-05,
+     0.0001831590522505088
+    ],
+    "without the other columns": 0.0065382172545575545
+   },
+   "codes of diag_3 only, 50 rows or more": {
+    "extra weights": 183,
+    "raw gain": 0.0037530099369081707,
+    "adjusted": 0.001862540779479227,
+    "adjusted, no signal: mean and spread": [
+     2.2065364378348606e-05,
+     0.00017458202443886402
+    ],
+    "own noise": 0.0017499752178085637,
+    "own noise, no signal: mean and spread": [
+     2.2167581492817805e-05,
+     0.00017558156369690424
+    ],
+    "without the other columns": 0.007241579335585786
+   },
+   "pairs of sections present together": {
+    "extra weights": 1163,
+    "raw gain": 0.018431895904630916,
+    "adjusted": 0.006455059501844995,
+    "adjusted, no signal: mean and spread": [
+     2.8359541781333708e-05,
+     0.00048429355460486334
+    ],
+    "own noise": 0.006198775621870517,
+    "own noise, no signal: mean and spread": [
+     2.635064351258938e-05,
+     0.0004980900442563535
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0009387937662577173,
+     "own noise": 0.000887618314633784
+    }
+   },
+   "chapter of diag_1 times discharge_disposition_id": {
+    "extra weights": 685,
+    "raw gain": 0.017918446283376882,
+    "adjusted": 0.010925204553038026,
+    "adjusted, no signal: mean and spread": [
+     4.37546445177156e-05,
+     0.0003858539906503218
+    ],
+    "own noise": 0.010615970339637723,
+    "own noise, no signal: mean and spread": [
+     5.544154070685585e-05,
+     0.0003905640830710847
+    ],
+    "beyond the codes": {
+     "adjusted": 0.005408938817450748,
+     "own noise": 0.00530481303240099
+    }
+   },
+   "chapter in any position times discharge_disposition_id": {
+    "extra weights": 753,
+    "raw gain": 0.01762828672187257,
+    "adjusted": 0.00992451562751595,
+    "adjusted, no signal: mean and spread": [
+     5.813582797120076e-05,
+     0.00045406903998633616
+    ],
+    "own noise": 0.00944238064165382,
+    "own noise, no signal: mean and spread": [
+     7.537106354544281e-05,
+     0.00045150441342929745
+    ],
+    "beyond the codes": {
+     "adjusted": 0.004408249891928673,
+     "own noise": 0.004131223334417088
+    }
+   },
+   "chapter of diag_1 times number_inpatient": {
+    "extra weights": 635,
+    "raw gain": 0.012819585938347228,
+    "adjusted": 0.006289785279406157,
+    "adjusted, no signal: mean and spread": [
+     2.5107784135416922e-05,
+     0.00038063976407711023
+    ],
+    "own noise": 0.0058584625902382,
+    "own noise, no signal: mean and spread": [
+     3.306638192846108e-05,
+     0.0003873575611670171
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0007735195438188791,
+     "own noise": 0.0005473052830014674
+    }
+   },
+   "chapter in any position times number_inpatient": {
+    "extra weights": 644,
+    "raw gain": 0.013358139618212694,
+    "adjusted": 0.0067403597265354165,
+    "adjusted, no signal: mean and spread": [
+     -3.3324929839012586e-06,
+     0.00038147554014593513
+    ],
+    "own noise": 0.006283852268713565,
+    "own noise, no signal: mean and spread": [
+     6.799247973064866e-06,
+     0.0003877557195828014
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0012240939909481385,
+     "own noise": 0.0009726949614768318
+    }
+   },
+   "chapter of diag_1 times age": {
+    "extra weights": 681,
+    "raw gain": 0.012613256918370286,
+    "adjusted": 0.0056008725991554265,
+    "adjusted, no signal: mean and spread": [
+     -1.380371856886109e-05,
+     0.00042043153437777036
+    ],
+    "own noise": 0.005420709513554861,
+    "own noise, no signal: mean and spread": [
+     -1.3355400264291813e-06,
+     0.00042649720903222997
+    ],
+    "beyond the codes": {
+     "adjusted": 8.46068635681485e-05,
+     "own noise": 0.00010955220631812812
+    }
+   },
+   "chapter in any position times age": {
+    "extra weights": 725,
+    "raw gain": 0.012980311065884959,
+    "adjusted": 0.005512404656430991,
+    "adjusted, no signal: mean and spread": [
+     4.341504266401341e-05,
+     0.000361233378557871
+    ],
+    "own noise": 0.005344892360992247,
+    "own noise, no signal: mean and spread": [
+     5.3431115543823435e-05,
+     0.00036983581922985154
+    ],
+    "beyond the codes": {
+     "adjusted": -3.861079156286529e-06,
+     "own noise": 3.3735053755513944e-05
+    }
+   },
+   "chapter of diag_1 times medical_specialty": {
+    "extra weights": 696,
+    "raw gain": 0.013174813363035734,
+    "adjusted": 0.006012213320587434,
+    "adjusted, no signal: mean and spread": [
+     -1.7193803429571553e-06,
+     0.00041620292080766206
+    ],
+    "own noise": 0.005829514078366738,
+    "own noise, no signal: mean and spread": [
+     1.1864048731356422e-05,
+     0.00043260886813987516
+    ],
+    "beyond the codes": {
+     "adjusted": 0.000495947585000156,
+     "own noise": 0.0005183567711300047
+    }
+   },
+   "chapter in any position times medical_specialty": {
+    "extra weights": 812,
+    "raw gain": 0.014420497212746408,
+    "adjusted": 0.006060866484025262,
+    "adjusted, no signal: mean and spread": [
+     -5.513351079233786e-07,
+     0.0004674527862807389
+    ],
+    "own noise": 0.005966622794323369,
+    "own noise, no signal: mean and spread": [
+     2.5251259330056133e-05,
+     0.0004539683173883905
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0005446007484379844,
+     "own noise": 0.0006554654870866358
+    }
+   },
+   "chapter of diag_1 times time_in_hospital": {
+    "extra weights": 759,
+    "raw gain": 0.014226724089136666,
+    "adjusted": 0.006418619046708929,
+    "adjusted, no signal: mean and spread": [
+     4.233695606836729e-06,
+     0.0004937249435577442
+    ],
+    "own noise": 0.006039829576922756,
+    "own noise, no signal: mean and spread": [
+     1.6735234042771462e-05,
+     0.0005021430678969663
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0009023533111216508,
+     "own noise": 0.0007286722696860232
+    }
+   },
+   "chapter in any position times time_in_hospital": {
+    "extra weights": 809,
+    "raw gain": 0.01434673913254407,
+    "adjusted": 0.006017529762804341,
+    "adjusted, no signal: mean and spread": [
+     5.549604987481471e-06,
+     0.00045154521780408605
+    ],
+    "own noise": 0.0056415339401355985,
+    "own noise, no signal: mean and spread": [
+     1.4610006209393733e-05,
+     0.0004583456121717911
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0005012640272170632,
+     "own noise": 0.00033037663289886554
+    }
+   },
+   "chapter of diag_1 times num_procedures": {
+    "extra weights": 665,
+    "raw gain": 0.012836130895057418,
+    "adjusted": 0.00599338294480789,
+    "adjusted, no signal: mean and spread": [
+     5.409879913841065e-05,
+     0.0004302857363381918
+    ],
+    "own noise": 0.005779962708392539,
+    "own noise, no signal: mean and spread": [
+     6.768166717309211e-05,
+     0.00042762737545785597
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0004771172092206122,
+     "own noise": 0.0004688054011558057
+    }
+   },
+   "chapter in any position times num_procedures": {
+    "extra weights": 695,
+    "raw gain": 0.012943719802918807,
+    "adjusted": 0.005788884001691419,
+    "adjusted, no signal: mean and spread": [
+     4.251902172962285e-05,
+     0.0004023881517464387
+    ],
+    "own noise": 0.005627945086222615,
+    "own noise, no signal: mean and spread": [
+     5.558151131412042e-05,
+     0.0004042744462206522
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00027261826610414097,
+     "own noise": 0.0003167877789858817
+    }
+   },
+   "chapter of diag_1 times admission_source_id": {
+    "extra weights": 647,
+    "raw gain": 0.012240796039048943,
+    "adjusted": 0.005579364643204632,
+    "adjusted, no signal: mean and spread": [
+     3.615915364309774e-05,
+     0.00037303656328802157
+    ],
+    "own noise": 0.005392354357821261,
+    "own noise, no signal: mean and spread": [
+     4.6851748605275e-05,
+     0.0003743906265081331
+    ],
+    "beyond the codes": {
+     "adjusted": 6.309890761735382e-05,
+     "own noise": 8.119705058452775e-05
+    }
+   },
+   "chapter in any position times admission_source_id": {
+    "extra weights": 692,
+    "raw gain": 0.012541189371760686,
+    "adjusted": 0.005413038077617616,
+    "adjusted, no signal: mean and spread": [
+     2.8829167312535708e-05,
+     0.00040914445751630686
+    ],
+    "own noise": 0.005264622828861518,
+    "own noise, no signal: mean and spread": [
+     4.342758953011956e-05,
+     0.00040687643346895433
+    ],
+    "beyond the codes": {
+     "adjusted": -0.00010322765796966227,
+     "own noise": -4.6534478375215294e-05
+    }
+   }
+  },
+  "all visits: <30 against >30": {
+   "rows": 42234,
+   "share": 0.24257707595825195,
+   "other columns only": {
+    "weights": 310,
+    "raw": 0.050040543392534165,
+    "adjusted": 0.04301605965930155,
+    "own noise": 0.04301813217396078
+   },
+   "chapters by position": {
+    "extra weights": 56,
+    "raw gain": 0.003997514894051986,
+    "adjusted": 0.002752429021936398,
+    "adjusted, no signal: mean and spread": [
+     6.18699038164111e-05,
+     0.00032009888146156693
+    ],
+    "own noise": 0.002689535334443535,
+    "own noise, no signal: mean and spread": [
+     3.943255618455502e-05,
+     0.0003203289397690445
+    ],
+    "without the other columns": 0.005228845876429919
+   },
+   "sections by position": {
+    "extra weights": 182,
+    "raw gain": 0.010468852972221991,
+    "adjusted": 0.0064195872267995835,
+    "adjusted, no signal: mean and spread": [
+     -3.9437956804772024e-05,
+     0.00046690496554465066
+    ],
+    "own noise": 0.006262871467214458,
+    "own noise, no signal: mean and spread": [
+     -4.1278205563754536e-05,
+     0.0004737741414429056
+    ],
+    "without the other columns": 0.011926090345492201
+   },
+   "codes by position, 50 rows or more (as in the first model)": {
+    "extra weights": 350,
+    "raw gain": 0.015347635696966441,
+    "adjusted": 0.007534513248279806,
+    "adjusted, no signal: mean and spread": [
+     -2.7803906552009704e-05,
+     0.000503698553023389
+    ],
+    "own noise": 0.0073050198537300895,
+    "own noise, no signal: mean and spread": [
+     -1.567778575899976e-05,
+     0.0004994864157837854
+    ],
+    "without the other columns": 0.016273413248050934
+   },
+   "codes by position, 10 rows or more": {
+    "extra weights": 789,
+    "raw gain": 0.026700710092122742,
+    "adjusted": 0.00905797540700648,
+    "adjusted, no signal: mean and spread": [
+     -7.205609659606538e-05,
+     0.0007426208910796737
+    ],
+    "own noise": 0.00844538664912535,
+    "own noise, no signal: mean and spread": [
+     -4.466410835631401e-05,
+     0.0007890762724493637
+    ],
+    "without the other columns": 0.018852050903384095
+   },
+   "codes in any position, 10 rows or more": {
+    "extra weights": 424,
+    "raw gain": 0.01694336239773442,
+    "adjusted": 0.007465428888384307,
+    "adjusted, no signal: mean and spread": [
+     -5.549837176407335e-05,
+     0.0005977422730459432
+    ],
+    "own noise": 0.007360950500375205,
+    "own noise, no signal: mean and spread": [
+     -6.808992517398152e-05,
+     0.0006458020743836501
+    ],
+    "without the other columns": 0.01722278473612924
+   },
+   "codes of diag_1 only, 50 rows or more": {
+    "extra weights": 115,
+    "raw gain": 0.008024879428090784,
+    "adjusted": 0.0054741097337203115,
+    "adjusted, no signal: mean and spread": [
+     -2.9574927336509237e-05,
+     0.00029900374648744797
+    ],
+    "own noise": 0.0053965191498770645,
+    "own noise, no signal: mean and spread": [
+     -3.150075774197795e-05,
+     0.0002953336283174309
+    ],
+    "without the other columns": 0.011468644438106072
+   },
+   "codes of diag_2 only, 50 rows or more": {
+    "extra weights": 113,
+    "raw gain": 0.00442357019968153,
+    "adjusted": 0.0018818812481379288,
+    "adjusted, no signal: mean and spread": [
+     -1.6058944991095837e-05,
+     0.0003154309830317791
+    ],
+    "own noise": 0.0018098842251989475,
+    "own noise, no signal: mean and spread": [
+     -5.372477226514051e-06,
+     0.0003198261630443272
+    ],
+    "without the other columns": 0.004819850385386232
+   },
+   "codes of diag_3 only, 50 rows or more": {
+    "extra weights": 122,
+    "raw gain": 0.005151682653502507,
+    "adjusted": 0.0024118794474725647,
+    "adjusted, no signal: mean and spread": [
+     2.6692195859945312e-05,
+     0.00032478327052771897
+    ],
+    "own noise": 0.0023284852400038206,
+    "own noise, no signal: mean and spread": [
+     3.113518208192369e-05,
+     0.00032624747679173906
+    ],
+    "without the other columns": 0.005886247084166119
+   },
+   "pairs of sections present together": {
+    "extra weights": 679,
+    "raw gain": 0.024806205044762303,
+    "adjusted": 0.009646211865098064,
+    "adjusted, no signal: mean and spread": [
+     -0.00015198384652911068,
+     0.0009064057474902767
+    ],
+    "own noise": 0.009219236555718074,
+    "own noise, no signal: mean and spread": [
+     -0.00013681485007308557,
+     0.0009246810677611484
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0021116986168182583,
+     "own noise": 0.001914216701987985
+    }
+   },
+   "chapter of diag_1 times discharge_disposition_id": {
+    "extra weights": 422,
+    "raw gain": 0.0234141957045306,
+    "adjusted": 0.01409615441472889,
+    "adjusted, no signal: mean and spread": [
+     4.608629598899516e-05,
+     0.0006361247906783298
+    ],
+    "own noise": 0.013738463109947668,
+    "own noise, no signal: mean and spread": [
+     5.575854215446145e-05,
+     0.0006307783861059399
+    ],
+    "beyond the codes": {
+     "adjusted": 0.006561641166449084,
+     "own noise": 0.006433443256217579
+    }
+   },
+   "chapter in any position times discharge_disposition_id": {
+    "extra weights": 474,
+    "raw gain": 0.024374028454171054,
+    "adjusted": 0.013891238774964676,
+    "adjusted, no signal: mean and spread": [
+     -3.2753993554263116e-06,
+     0.0006456817380510268
+    ],
+    "own noise": 0.013357354364884118,
+    "own noise, no signal: mean and spread": [
+     6.822104948928272e-06,
+     0.0006394250866349686
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00635672552668487,
+     "own noise": 0.006052334511154028
+    }
+   },
+   "chapter of diag_1 times number_inpatient": {
+    "extra weights": 413,
+    "raw gain": 0.01787094737647618,
+    "adjusted": 0.008660789043363204,
+    "adjusted, no signal: mean and spread": [
+     -8.412196302448604e-06,
+     0.0004928006854251533
+    ],
+    "own noise": 0.008323496068121203,
+    "own noise, no signal: mean and spread": [
+     7.450547084978699e-06,
+     0.000495810624772904
+    ],
+    "beyond the codes": {
+     "adjusted": 0.001126275795083398,
+     "own noise": 0.0010184762143911133
+    }
+   },
+   "chapter in any position times number_inpatient": {
+    "extra weights": 424,
+    "raw gain": 0.017930422410161184,
+    "adjusted": 0.008469947202194628,
+    "adjusted, no signal: mean and spread": [
+     -4.343231115293556e-05,
+     0.0005491456950418009
+    ],
+    "own noise": 0.008129189720876742,
+    "own noise, no signal: mean and spread": [
+     -3.093412475091012e-05,
+     0.0005462104265255769
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0009354339539148215,
+     "own noise": 0.0008241698671466527
+    }
+   },
+   "chapter of diag_1 times age": {
+    "extra weights": 450,
+    "raw gain": 0.017828545260442585,
+    "adjusted": 0.0077715665331892225,
+    "adjusted, no signal: mean and spread": [
+     -6.389247866117053e-05,
+     0.0005854759678152556
+    ],
+    "own noise": 0.007470912076947153,
+    "own noise, no signal: mean and spread": [
+     -4.950809452279291e-05,
+     0.0005767715598235184
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00023705328490941646,
+     "own noise": 0.0001658922232170637
+    }
+   },
+   "chapter in any position times age": {
+    "extra weights": 482,
+    "raw gain": 0.01865503854525627,
+    "adjusted": 0.007880890510305938,
+    "adjusted, no signal: mean and spread": [
+     -9.140110273422875e-05,
+     0.0005889024027291871
+    ],
+    "own noise": 0.007592079206922772,
+    "own noise, no signal: mean and spread": [
+     -8.337102445556722e-05,
+     0.0005754914314496226
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00034637726202613184,
+     "own noise": 0.00028705935319268266
+    }
+   },
+   "chapter of diag_1 times medical_specialty": {
+    "extra weights": 443,
+    "raw gain": 0.01872426788299529,
+    "adjusted": 0.008843734810308757,
+    "adjusted, no signal: mean and spread": [
+     -7.953087183734386e-05,
+     0.0006120465784804952
+    ],
+    "own noise": 0.008576955337666975,
+    "own noise, no signal: mean and spread": [
+     -6.783140023444434e-05,
+     0.0006201081300572132
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0013092215620289505,
+     "own noise": 0.0012719354839368854
+    }
+   },
+   "chapter in any position times medical_specialty": {
+    "extra weights": 505,
+    "raw gain": 0.020315808782522385,
+    "adjusted": 0.009047290126037222,
+    "adjusted, no signal: mean and spread": [
+     -9.307701677267188e-05,
+     0.0005794477660628284
+    ],
+    "own noise": 0.008757714183805831,
+    "own noise, no signal: mean and spread": [
+     -8.349969774708484e-05,
+     0.0005722397259935241
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0015127768777574158,
+     "own noise": 0.001452694330075742
+    }
+   },
+   "chapter of diag_1 times time_in_hospital": {
+    "extra weights": 494,
+    "raw gain": 0.019433294815276864,
+    "adjusted": 0.00839934039936474,
+    "adjusted, no signal: mean and spread": [
+     -0.0001063177655343306,
+     0.0005880576870212244
+    ],
+    "own noise": 0.007997138909928043,
+    "own noise, no signal: mean and spread": [
+     -8.779469713453038e-05,
+     0.0005844334801928171
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0008648271510849348,
+     "own noise": 0.000692119056197954
+    }
+   },
+   "chapter in any position times time_in_hospital": {
+    "extra weights": 565,
+    "raw gain": 0.020363076028745417,
+    "adjusted": 0.007720341013334964,
+    "adjusted, no signal: mean and spread": [
+     -4.82514487705088e-05,
+     0.0006909884290985588
+    ],
+    "own noise": 0.00731165955492627,
+    "own noise, no signal: mean and spread": [
+     -3.8809389691597636e-05,
+     0.0006908691744985523
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00018582776505515763,
+     "own noise": 6.6397011961802366e-06
+    }
+   },
+   "chapter of diag_1 times num_procedures": {
+    "extra weights": 428,
+    "raw gain": 0.017799991217583314,
+    "adjusted": 0.008245762203310636,
+    "adjusted, no signal: mean and spread": [
+     3.5039371431250246e-05,
+     0.0005869333115513655
+    ],
+    "own noise": 0.007942780850232561,
+    "own noise, no signal: mean and spread": [
+     5.079393475350691e-05,
+     0.0005847383756483427
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0007112489550308299,
+     "own noise": 0.0006377609965024719
+    }
+   },
+   "chapter in any position times num_procedures": {
+    "extra weights": 462,
+    "raw gain": 0.018337426235177978,
+    "adjusted": 0.008015193597666892,
+    "adjusted, no signal: mean and spread": [
+     2.2424080118646493e-05,
+     0.0006611799350872605
+    ],
+    "own noise": 0.007711590665688543,
+    "own noise, no signal: mean and spread": [
+     3.7678934785629126e-05,
+     0.0006564380044945466
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0004806803493870859,
+     "own noise": 0.0004065708119584538
+    }
+   },
+   "chapter of diag_1 times admission_source_id": {
+    "extra weights": 405,
+    "raw gain": 0.016996736512671973,
+    "adjusted": 0.007954253030051817,
+    "adjusted, no signal: mean and spread": [
+     -1.7825514974004198e-05,
+     0.0005737831842348817
+    ],
+    "own noise": 0.007669737732880502,
+    "own noise, no signal: mean and spread": [
+     -5.268833952750719e-06,
+     0.0005713444319075421
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00041973978177201055,
+     "own noise": 0.0003647178791504127
+    }
+   },
+   "chapter in any position times admission_source_id": {
+    "extra weights": 439,
+    "raw gain": 0.017823684910038634,
+    "adjusted": 0.008018313928167209,
+    "adjusted, no signal: mean and spread": [
+     5.705528144086813e-05,
+     0.0005906874777944057
+    ],
+    "own noise": 0.007637757024269401,
+    "own noise, no signal: mean and spread": [
+     4.007505460285766e-05,
+     0.0005819481387986846
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00048380067988740283,
+     "own noise": 0.00033273717053931146
+    }
+   }
+  },
+  "all visits: returns against NO": {
+   "rows": 91589,
+   "share": 0.4611252546310425,
+   "other columns only": {
+    "weights": 355,
+    "raw": 0.12195847333022587,
+    "adjusted": 0.11854189443916929,
+    "own noise": 0.11876050471010907
+   },
+   "chapters by position": {
+    "extra weights": 58,
+    "raw gain": 0.004158636349240644,
+    "adjusted": 0.003616743798538158,
+    "adjusted, no signal: mean and spread": [
+     1.0616199337826205e-05,
+     0.00010676021724968664
+    ],
+    "own noise": 0.0036295970489973184,
+    "own noise, no signal: mean and spread": [
+     1.029520498194922e-05,
+     0.00010696791408812772
+    ],
+    "without the other columns": 0.012680178552042785
+   },
+   "sections by position": {
+    "extra weights": 236,
+    "raw gain": 0.009518175698694717,
+    "adjusted": 0.007293938953808254,
+    "adjusted, no signal: mean and spread": [
+     5.600668828140421e-05,
+     0.00019812115473517554
+    ],
+    "own noise": 0.007326780605648092,
+    "own noise, no signal: mean and spread": [
+     5.459389252474023e-05,
+     0.0002004420922024641
+    ],
+    "without the other columns": 0.026883367003553565
+   },
+   "codes by position, 50 rows or more (as in the first model)": {
+    "extra weights": 568,
+    "raw gain": 0.018573640608262845,
+    "adjusted": 0.013240549187349404,
+    "adjusted, no signal: mean and spread": [
+     -6.157531249709192e-06,
+     0.000372586560793873
+    ],
+    "own noise": 0.013250330350282308,
+    "own noise, no signal: mean and spread": [
+     -1.0000663802116685e-05,
+     0.00037449112333172826
+    ],
+    "without the other columns": 0.04475910710855817
+   },
+   "codes by position, 10 rows or more": {
+    "extra weights": 1131,
+    "raw gain": 0.02478503766368921,
+    "adjusted": 0.014129352424503971,
+    "adjusted, no signal: mean and spread": [
+     -3.787720752141954e-05,
+     0.0004787957133112469
+    ],
+    "own noise": 0.014389374640207037,
+    "own noise, no signal: mean and spread": [
+     -3.726269943309171e-05,
+     0.0004840318792349041
+    ],
+    "without the other columns": 0.047065740897475034
+   },
+   "codes in any position, 10 rows or more": {
+    "extra weights": 577,
+    "raw gain": 0.017896562002069363,
+    "adjusted": 0.012470316291662176,
+    "adjusted, no signal: mean and spread": [
+     -8.755709378028553e-05,
+     0.0003306478962354839
+    ],
+    "own noise": 0.012646917012903519,
+    "own noise, no signal: mean and spread": [
+     -9.111305116524596e-05,
+     0.00033664441616659623
+    ],
+    "without the other columns": 0.04314072015542544
+   },
+   "codes of diag_1 only, 50 rows or more": {
+    "extra weights": 201,
+    "raw gain": 0.00919378574285755,
+    "adjusted": 0.007303666506273565,
+    "adjusted, no signal: mean and spread": [
+     3.5026762822173985e-05,
+     0.00020718280226683362
+    ],
+    "own noise": 0.007330568443745605,
+    "own noise, no signal: mean and spread": [
+     3.5042136733823626e-05,
+     0.00021023899275345257
+    ],
+    "without the other columns": 0.02567068657370819
+   },
+   "codes of diag_2 only, 50 rows or more": {
+    "extra weights": 184,
+    "raw gain": 0.007388142274010176,
+    "adjusted": 0.005650549519147341,
+    "adjusted, no signal: mean and spread": [
+     -3.9631862389435946e-05,
+     0.00017097566941925456
+    ],
+    "own noise": 0.005650237033458419,
+    "own noise, no signal: mean and spread": [
+     -4.1116390444564596e-05,
+     0.0001695460407331679
+    ],
+    "without the other columns": 0.020712863191614167
+   },
+   "codes of diag_3 only, 50 rows or more": {
+    "extra weights": 183,
+    "raw gain": 0.0056168454435236576,
+    "adjusted": 0.0038784053505086513,
+    "adjusted, no signal: mean and spread": [
+     -3.3264479522371327e-06,
+     0.0001781003709886448
+    ],
+    "own noise": 0.0038689739380018684,
+    "own noise, no signal: mean and spread": [
+     -5.383350087207611e-06,
+     0.00017709819377791493
+    ],
+    "without the other columns": 0.01859447510713413
+   },
+   "pairs of sections present together": {
+    "extra weights": 1163,
+    "raw gain": 0.026374001588092097,
+    "adjusted": 0.015436952155911232,
+    "adjusted, no signal: mean and spread": [
+     2.3040318731865072e-05,
+     0.0004921586199546926
+    ],
+    "own noise": 0.015476798821147497,
+    "own noise, no signal: mean and spread": [
+     1.8067772826504958e-05,
+     0.0004945207470525484
+    ],
+    "beyond the codes": {
+     "adjusted": 0.002196402968561828,
+     "own noise": 0.0022264684708651894
+    }
+   },
+   "chapter of diag_1 times discharge_disposition_id": {
+    "extra weights": 685,
+    "raw gain": 0.02141595567181727,
+    "adjusted": 0.014993658013001121,
+    "adjusted, no signal: mean and spread": [
+     1.1978049928118573e-05,
+     0.00036176156444034954
+    ],
+    "own noise": 0.015089649573082925,
+    "own noise, no signal: mean and spread": [
+     7.777111830570976e-06,
+     0.0003641566747606419
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0017531088256517169,
+     "own noise": 0.0018393192228006172
+    }
+   },
+   "chapter in any position times discharge_disposition_id": {
+    "extra weights": 753,
+    "raw gain": 0.02214573954484443,
+    "adjusted": 0.01508118965457439,
+    "adjusted, no signal: mean and spread": [
+     -5.4932613260660903e-05,
+     0.0003453586344545108
+    ],
+    "own noise": 0.015204599016474613,
+    "own noise, no signal: mean and spread": [
+     -6.083136940619738e-05,
+     0.00034859291088537304
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0018406404672249854,
+     "own noise": 0.0019542686661923048
+    }
+   },
+   "chapter of diag_1 times number_inpatient": {
+    "extra weights": 635,
+    "raw gain": 0.019662869916303213,
+    "adjusted": 0.013699607418080295,
+    "adjusted, no signal: mean and spread": [
+     -1.9731839649500537e-05,
+     0.00036925481777945745
+    ],
+    "own noise": 0.01373711632723948,
+    "own noise, no signal: mean and spread": [
+     -2.2813692734124925e-05,
+     0.0003712201960591136
+    ],
+    "beyond the codes": {
+     "adjusted": 0.000459058230730891,
+     "own noise": 0.0004867859769571714
+    }
+   },
+   "chapter in any position times number_inpatient": {
+    "extra weights": 644,
+    "raw gain": 0.02055068135431555,
+    "adjusted": 0.014510997846293394,
+    "adjusted, no signal: mean and spread": [
+     -2.341680615857711e-05,
+     0.00037086438615053103
+    ],
+    "own noise": 0.014556870931015764,
+    "own noise, no signal: mean and spread": [
+     -2.6836842013596222e-05,
+     0.0003740859862994956
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00127044865894399,
+     "own noise": 0.0013065405807334562
+    }
+   },
+   "chapter of diag_1 times age": {
+    "extra weights": 681,
+    "raw gain": 0.020264849379927688,
+    "adjusted": 0.01386765676210222,
+    "adjusted, no signal: mean and spread": [
+     3.890063910099162e-05,
+     0.00040114526697391476
+    ],
+    "own noise": 0.013903512832721038,
+    "own noise, no signal: mean and spread": [
+     3.620622896151164e-05,
+     0.0004039470184907907
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0006271075747528165,
+     "own noise": 0.00065318248243873
+    }
+   },
+   "chapter in any position times age": {
+    "extra weights": 725,
+    "raw gain": 0.02110015794403776,
+    "adjusted": 0.014291158121347514,
+    "adjusted, no signal: mean and spread": [
+     -3.175102194205026e-05,
+     0.00041176312796772604
+    ],
+    "own noise": 0.01434636459091379,
+    "own noise, no signal: mean and spread": [
+     -3.547978810469199e-05,
+     0.0004120354531304161
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0010506089339981095,
+     "own noise": 0.0010960342406314827
+    }
+   },
+   "chapter of diag_1 times medical_specialty": {
+    "extra weights": 696,
+    "raw gain": 0.020009975169343344,
+    "adjusted": 0.013466083085804437,
+    "adjusted, no signal: mean and spread": [
+     1.0836636963743041e-05,
+     0.00042495342734906856
+    ],
+    "own noise": 0.013496173257484922,
+    "own noise, no signal: mean and spread": [
+     6.385825168525247e-06,
+     0.00042631532955568594
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00022553389845503258,
+     "own noise": 0.0002458429072026147
+    }
+   },
+   "chapter in any position times medical_specialty": {
+    "extra weights": 812,
+    "raw gain": 0.021339772961476475,
+    "adjusted": 0.013699507241462627,
+    "adjusted, no signal: mean and spread": [
+     5.351122307803713e-05,
+     0.00045136559263034986
+    ],
+    "own noise": 0.013763799823751255,
+    "own noise, no signal: mean and spread": [
+     5.882593775338868e-05,
+     0.00045449010302602146
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0004589580541132232,
+     "own noise": 0.0005134694734689471
+    }
+   },
+   "chapter of diag_1 times time_in_hospital": {
+    "extra weights": 759,
+    "raw gain": 0.020593238138100836,
+    "adjusted": 0.01345211654698264,
+    "adjusted, no signal: mean and spread": [
+     -2.9828891250635593e-05,
+     0.0004202744708420701
+    ],
+    "own noise": 0.013462527422367448,
+    "own noise, no signal: mean and spread": [
+     -3.403036437387638e-05,
+     0.0004231900008456622
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0002115673596332357,
+     "own noise": 0.00021219707208514071
+    }
+   },
+   "chapter in any position times time_in_hospital": {
+    "extra weights": 809,
+    "raw gain": 0.02143956274986518,
+    "adjusted": 0.01382937124807504,
+    "adjusted, no signal: mean and spread": [
+     -1.860939146938745e-05,
+     0.00044999375482622175
+    ],
+    "own noise": 0.013831337387941012,
+    "own noise, no signal: mean and spread": [
+     -2.177237702288004e-05,
+     0.0004549690329432512
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0005888220607256356,
+     "own noise": 0.000581007037658704
+    }
+   },
+   "chapter of diag_1 times num_procedures": {
+    "extra weights": 665,
+    "raw gain": 0.020810346187725967,
+    "adjusted": 0.014572568086338333,
+    "adjusted, no signal: mean and spread": [
+     -7.107864642749706e-06,
+     0.0003693603129554452
+    ],
+    "own noise": 0.014614032147032913,
+    "own noise, no signal: mean and spread": [
+     -9.865460547862914e-06,
+     0.000369986915500754
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0013320188989889292,
+     "own noise": 0.0013637017967506049
+    }
+   },
+   "chapter in any position times num_procedures": {
+    "extra weights": 695,
+    "raw gain": 0.021253444554496195,
+    "adjusted": 0.014733560455194694,
+    "adjusted, no signal: mean and spread": [
+     2.276212434826341e-06,
+     0.00043583715806418734
+    ],
+    "own noise": 0.014778530816730251,
+    "own noise, no signal: mean and spread": [
+     -2.079558647383878e-06,
+     0.00043753984505891176
+    ],
+    "beyond the codes": {
+     "adjusted": 0.00149301126784529,
+     "own noise": 0.0015282004664479432
+    }
+   },
+   "chapter of diag_1 times admission_source_id": {
+    "extra weights": 647,
+    "raw gain": 0.02004582993521918,
+    "adjusted": 0.013971850813690678,
+    "adjusted, no signal: mean and spread": [
+     -1.8220300435717318e-05,
+     0.00039290679871740265
+    ],
+    "own noise": 0.014004125246877802,
+    "own noise, no signal: mean and spread": [
+     -2.1935605536994515e-05,
+     0.00039530971206380814
+    ],
+    "beyond the codes": {
+     "adjusted": 0.0007313016263412742,
+     "own noise": 0.0007537948965954944
+    }
+   },
+   "chapter in any position times admission_source_id": {
+    "extra weights": 692,
+    "raw gain": 0.020730883533847236,
+    "adjusted": 0.014233674821902853,
+    "adjusted, no signal: mean and spread": [
+     -1.0491033098086744e-05,
+     0.0004119740510497651
+    ],
+    "own noise": 0.014295946706612495,
+    "own noise, no signal: mean and spread": [
+     -1.5471609502988592e-05,
+     0.00041744541251581243
+    ],
+    "beyond the codes": {
+     "adjusted": 0.000993125634553449,
+     "own noise": 0.0010456163563301868
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

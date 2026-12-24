@@ -1,0 +1,2188 @@
+{
+ "name": "diagnosis_codes__by_which_codes_carry_information_beyond_other_columns_and_which_codes_are_alike",
+ "kind": "exploration",
+ "script": "explorations/diagnosis_codes__by_which_codes_carry_information_beyond_other_columns_and_which_codes_are_alike.py",
+ "question": "Codes add a little to the other columns, but ICD-9 sections did not help the logistic regression, because codes of a section have\nunrelated weights. (1) Is the information of the codes held by a few of them or spread over hundreds? (2) Which are they, and what kind of\nstay do they describe? (3) Are codes alike when their patients are alike (planned or not, procedures, age, specialty, stay), rather than when\nthey stand close in ICD-9? (4) Does a first diagnosis say more once we know where the patient is discharged to, and at which destinations?",
+ "machine": "pc",
+ "seconds": 48.7,
+ "peak_memory_gb": 0.51,
+ "findings": {
+  "rows": 91589,
+  "first diagnoses with enough rows": 201,
+  "groups made by k-means": 65,
+  "<30 against the rest": {
+   "diag_1: share of variation held, in thousandths: average and spread over splits": [
+    3.6382050458485176,
+    0.7110892157764822
+   ],
+   "diag_1: held by the 5, 10, 20, 50 and 100 codes that were strongest in other patients": [
+    1.0892364037891107,
+    1.3036037858964449,
+    1.4276140795720917,
+    1.8261370638449317,
+    2.230141929458756
+   ],
+   "diag_2: share of variation held, in thousandths: average and spread over splits": [
+    1.8797269917391746,
+    0.5658104634680753
+   ],
+   "diag_2: held by the 5, 10, 20, 50 and 100 codes that were strongest in other patients": [
+    0.0966064492951632,
+    0.11498386025701018,
+    0.26289429639380946,
+    0.48832381234538885,
+    0.7227669112489206
+   ],
+   "diag_3: share of variation held, in thousandths: average and spread over splits": [
+    1.4007006493595888,
+    0.7016320727968459
+   ],
+   "diag_3: held by the 5, 10, 20, 50 and 100 codes that were strongest in other patients": [
+    0.062232710583869005,
+    0.17268594258733483,
+    0.16449460257402837,
+    0.48827293773762254,
+    0.9431493479673545
+   ],
+   "diag_1: codes tested, and how many are more than 3 and 4 errors away": [
+    201,
+    12,
+    5
+   ],
+   "diag_1: strongest codes": {
+    "V58": {
+     "rows": 207,
+     "observed": 0.4155,
+     "beyond": 0.2241,
+     "elective": 0.5169,
+     "procedures": 1.3285,
+     "days": 4.2705,
+     "earlier": 0.6957,
+     "errors away": 10.5076
+    },
+    "486": {
+     "rows": 3157,
+     "observed": 0.0871,
+     "beyond": -0.0267,
+     "elective": 0.0748,
+     "procedures": 0.4647,
+     "days": 5.0152,
+     "earlier": 0.332,
+     "errors away": -4.8839
+    },
+    "250.6": {
+     "rows": 1051,
+     "observed": 0.1846,
+     "beyond": 0.0427,
+     "elective": 0.1104,
+     "procedures": 1.0866,
+     "days": 4.7897,
+     "earlier": 0.4929,
+     "errors away": 4.5119
+    },
+    "428": {
+     "rows": 6161,
+     "observed": 0.143,
+     "beyond": 0.0169,
+     "elective": 0.0893,
+     "procedures": 0.7494,
+     "days": 4.5846,
+     "earlier": 0.4707,
+     "errors away": 4.3187
+    },
+    "250.7": {
+     "rows": 790,
+     "observed": 0.1911,
+     "beyond": 0.0446,
+     "elective": 0.3354,
+     "procedures": 2.219,
+     "days": 6.8911,
+     "earlier": 0.4557,
+     "errors away": 4.0842
+    },
+    "434": {
+     "rows": 1816,
+     "observed": 0.1575,
+     "beyond": 0.0265,
+     "elective": 0.0534,
+     "procedures": 0.6591,
+     "days": 4.7704,
+     "earlier": 0.2478,
+     "errors away": 3.6812
+    },
+    "250.41": {
+     "rows": 85,
+     "observed": 0.2471,
+     "beyond": 0.121,
+     "elective": 0.2588,
+     "procedures": 2.1294,
+     "days": 5.8471,
+     "earlier": 0.3294,
+     "errors away": 3.6341
+    },
+    "787": {
+     "rows": 245,
+     "observed": 0.1959,
+     "beyond": 0.0687,
+     "elective": 0.102,
+     "procedures": 0.5469,
+     "days": 3.351,
+     "earlier": 0.4857,
+     "errors away": 3.5031
+    },
+    "440": {
+     "rows": 746,
+     "observed": 0.1635,
+     "beyond": 0.0374,
+     "elective": 0.5027,
+     "procedures": 2.5965,
+     "days": 5.4531,
+     "earlier": 0.3767,
+     "errors away": 3.3313
+    },
+    "786": {
+     "rows": 3605,
+     "observed": 0.0713,
+     "beyond": -0.0167,
+     "elective": 0.0535,
+     "procedures": 0.7465,
+     "days": 2.1173,
+     "earlier": 0.2546,
+     "errors away": -3.2751
+    },
+    "572": {
+     "rows": 218,
+     "observed": 0.211,
+     "beyond": 0.0645,
+     "elective": 0.0413,
+     "procedures": 0.7202,
+     "days": 4.5138,
+     "earlier": 0.578,
+     "errors away": 3.1056
+    },
+    "443": {
+     "rows": 100,
+     "observed": 0.23,
+     "beyond": 0.0949,
+     "elective": 0.47,
+     "procedures": 2.14,
+     "days": 4.55,
+     "earlier": 0.46,
+     "errors away": 3.0935
+    },
+    "V55": {
+     "rows": 66,
+     "observed": 0.0303,
+     "beyond": -0.1023,
+     "elective": 0.6515,
+     "procedures": 2.9091,
+     "days": 6.0455,
+     "earlier": 0.6061,
+     "errors away": -2.7079
+    },
+    "997": {
+     "rows": 383,
+     "observed": 0.0914,
+     "beyond": -0.0409,
+     "elective": 0.2402,
+     "procedures": 1.4935,
+     "days": 5.4099,
+     "earlier": 0.577,
+     "errors away": -2.6106
+    },
+    "571": {
+     "rows": 248,
+     "observed": 0.1653,
+     "beyond": 0.0509,
+     "elective": 0.1129,
+     "procedures": 1.5444,
+     "days": 4.4395,
+     "earlier": 0.4234,
+     "errors away": 2.6099
+    },
+    "682": {
+     "rows": 1838,
+     "observed": 0.0898,
+     "beyond": -0.0184,
+     "elective": 0.1148,
+     "procedures": 0.7165,
+     "days": 4.8069,
+     "earlier": 0.3069,
+     "errors away": -2.5637
+    },
+    "197": {
+     "rows": 288,
+     "observed": 0.1424,
+     "beyond": 0.0459,
+     "elective": 0.2396,
+     "procedures": 1.8646,
+     "days": 5.816,
+     "earlier": 0.3681,
+     "errors away": 2.539
+    },
+    "593": {
+     "rows": 92,
+     "observed": 0.1957,
+     "beyond": 0.076,
+     "elective": 0.2391,
+     "procedures": 1.2283,
+     "days": 4.2283,
+     "earlier": 0.413,
+     "errors away": 2.3762
+    },
+    "386": {
+     "rows": 127,
+     "observed": 0.0315,
+     "beyond": -0.0628,
+     "elective": 0.0157,
+     "procedures": 0.2598,
+     "days": 2.8819,
+     "earlier": 0.2441,
+     "errors away": -2.3052
+    },
+    "599": {
+     "rows": 1427,
+     "observed": 0.11,
+     "beyond": -0.0181,
+     "elective": 0.0519,
+     "procedures": 0.3931,
+     "days": 4.3231,
+     "earlier": 0.3945,
+     "errors away": -2.2231
+    }
+   },
+   "diag_2: codes tested, and how many are more than 3 and 4 errors away": [
+    184,
+    5,
+    2
+   ],
+   "diag_2: strongest codes": {
+    "250.41": {
+     "rows": 206,
+     "observed": 0.267,
+     "beyond": 0.1074,
+     "elective": 0.0922,
+     "procedures": 1.7233,
+     "days": 5.2087,
+     "earlier": 0.534,
+     "errors away": 5.0248
+    },
+    "440": {
+     "rows": 363,
+     "observed": 0.2121,
+     "beyond": 0.0652,
+     "elective": 0.3691,
+     "procedures": 2.4187,
+     "days": 6.7025,
+     "earlier": 0.4628,
+     "errors away": 4.0459
+    },
+    "250.6": {
+     "rows": 783,
+     "observed": 0.1711,
+     "beyond": 0.0424,
+     "elective": 0.1852,
+     "procedures": 1.1992,
+     "days": 4.3116,
+     "earlier": 0.401,
+     "errors away": 3.869
+    },
+    "202": {
+     "rows": 158,
+     "observed": 0.2342,
+     "beyond": 0.0811,
+     "elective": 0.2911,
+     "procedures": 0.9114,
+     "days": 4.0696,
+     "earlier": 0.481,
+     "errors away": 3.3223
+    },
+    "342": {
+     "rows": 194,
+     "observed": 0.2165,
+     "beyond": 0.0714,
+     "elective": 0.0979,
+     "procedures": 0.6495,
+     "days": 4.5412,
+     "earlier": 0.1598,
+     "errors away": 3.2395
+    },
+    "250.01": {
+     "rows": 1354,
+     "observed": 0.1359,
+     "beyond": 0.025,
+     "elective": 0.2415,
+     "procedures": 1.243,
+     "days": 3.8095,
+     "earlier": 0.3264,
+     "errors away": 2.997
+    },
+    "250.7": {
+     "rows": 118,
+     "observed": 0.2203,
+     "beyond": 0.0841,
+     "elective": 0.1949,
+     "procedures": 1.3305,
+     "days": 6.0508,
+     "earlier": 0.4915,
+     "errors away": 2.9786
+    },
+    "203": {
+     "rows": 81,
+     "observed": 0.2346,
+     "beyond": 0.0959,
+     "elective": 0.2222,
+     "procedures": 1.0617,
+     "days": 4.642,
+     "earlier": 0.4938,
+     "errors away": 2.8111
+    },
+    "401": {
+     "rows": 3361,
+     "observed": 0.0705,
+     "beyond": -0.0146,
+     "elective": 0.2645,
+     "procedures": 1.2496,
+     "days": 3.0226,
+     "earlier": 0.1955,
+     "errors away": -2.7543
+    },
+    "285": {
+     "rows": 1359,
+     "observed": 0.0949,
+     "beyond": -0.0222,
+     "elective": 0.2855,
+     "procedures": 2.0074,
+     "days": 4.4106,
+     "earlier": 0.2789,
+     "errors away": -2.6657
+    },
+    "250.52": {
+     "rows": 52,
+     "observed": 0.2308,
+     "beyond": 0.113,
+     "elective": 0.1538,
+     "procedures": 1.5577,
+     "days": 5.0962,
+     "earlier": 0.1923,
+     "errors away": 2.6564
+    },
+    "577": {
+     "rows": 362,
+     "observed": 0.1657,
+     "beyond": 0.0415,
+     "elective": 0.0718,
+     "procedures": 1.2652,
+     "days": 4.942,
+     "earlier": 0.3812,
+     "errors away": 2.5717
+    },
+    "536": {
+     "rows": 173,
+     "observed": 0.1965,
+     "beyond": 0.0593,
+     "elective": 0.1098,
+     "procedures": 0.7746,
+     "days": 4.2543,
+     "earlier": 0.5665,
+     "errors away": 2.5413
+    },
+    "493": {
+     "rows": 787,
+     "observed": 0.0775,
+     "beyond": -0.0268,
+     "elective": 0.1512,
+     "procedures": 0.9492,
+     "days": 4.4447,
+     "earlier": 0.3075,
+     "errors away": -2.4456
+    },
+    "250.03": {
+     "rows": 213,
+     "observed": 0.1643,
+     "beyond": 0.0506,
+     "elective": 0.1549,
+     "procedures": 0.8592,
+     "days": 4.338,
+     "earlier": 0.3568,
+     "errors away": 2.4041
+    },
+    "465": {
+     "rows": 50,
+     "observed": 0.2,
+     "beyond": 0.1037,
+     "elective": 0.32,
+     "procedures": 0.24,
+     "days": 3.38,
+     "earlier": 0.26,
+     "errors away": 2.3889
+    },
+    "272": {
+     "rows": 376,
+     "observed": 0.0426,
+     "beyond": -0.0366,
+     "elective": 0.25,
+     "procedures": 1.6676,
+     "days": 2.8085,
+     "earlier": 0.1702,
+     "errors away": -2.311
+    },
+    "V43": {
+     "rows": 114,
+     "observed": 0.0526,
+     "beyond": -0.0662,
+     "elective": 0.7018,
+     "procedures": 1.2895,
+     "days": 5.2456,
+     "earlier": 0.5439,
+     "errors away": -2.3021
+    },
+    "599": {
+     "rows": 2981,
+     "observed": 0.1117,
+     "beyond": -0.0128,
+     "elective": 0.0929,
+     "procedures": 0.7826,
+     "days": 4.8299,
+     "earlier": 0.3506,
+     "errors away": -2.2818
+    },
+    "572": {
+     "rows": 73,
+     "observed": 0.2055,
+     "beyond": 0.0807,
+     "elective": 0.1096,
+     "procedures": 1.1644,
+     "days": 5.4932,
+     "earlier": 0.5753,
+     "errors away": 2.2479
+    }
+   },
+   "ICD-9 sections: groups; held by groups; held by relatives without the code itself": [
+    65,
+    [
+     2.142198586589017,
+     0.35090603240635104
+    ],
+    [
+     0.26472960622689734,
+     0.4331172500802731
+    ]
+   ],
+   "ICD-9 chapters: groups; held by groups; held by relatives without the code itself": [
+    18,
+    [
+     0.376393262950146,
+     0.11404677449799948
+    ],
+    [
+     -0.589542796395241,
+     0.3097016897161128
+    ]
+   ],
+   "alike in their average patient: groups; held by groups; held by relatives without the code itself": [
+    65,
+    [
+     1.9448203540885076,
+     0.27758057539218506
+    ],
+    [
+     0.21339508204831212,
+     0.4657682254308279
+    ]
+   ],
+   "the most frequent medical specialty: groups; held by groups; held by relatives without the code itself": [
+    16,
+    [
+     0.7331421074349517,
+     0.23464306297721196
+    ],
+    [
+     -0.057425786000616305,
+     0.30219300951285805
+    ]
+   ],
+   "codes dealt at random to the sections: held by groups; by relatives: average and spread over 20 deals": [
+    [
+     1.3701129872102986,
+     -0.11527606672263088
+    ],
+    [
+     0.5252494633022395,
+     0.4052207180808836
+    ]
+   ],
+   "diag_1 by kind of destination: held": [
+    9.190268306781881,
+    1.5627637369570948
+   ],
+   "diag_1 within each kind of destination: rows, held as a share of the variation there (thousandths)": {
+    "another short-term hospital": [
+     1893,
+     [
+      140.12750905214145,
+      18.699882725512804
+     ]
+    ],
+    "died, hospice, unknown or other": [
+     6975,
+     [
+      1.5756121512069778,
+      5.3490384174427525
+     ]
+    ],
+    "home": [
+     54187,
+     [
+      6.039818390354679,
+      0.9902043953828337
+     ]
+    ],
+    "home with care": [
+     11687,
+     [
+      10.226554438115725,
+      4.137822874148302
+     ]
+    ],
+    "nursing facility": [
+     13387,
+     [
+      2.7516208497002674,
+      3.1362419412527776
+     ]
+    ],
+    "other inpatient care": [
+     1669,
+     [
+      -5.077670883316602,
+      17.840635860138704
+     ]
+    ],
+    "rehabilitation": [
+     1791,
+     [
+      11.043728730212745,
+      12.028092879423518
+     ]
+    ]
+   },
+   "agreement of codes at home with codes at home with care, weighted by rows there": 0.2065232057809305,
+   "agreement of codes at home with codes at nursing facility, weighted by rows there": 0.05401216852780957,
+   "agreement of codes at home with codes at rehabilitation, weighted by rows there": -0.021569916468612702,
+   "agreement of codes at home with codes at another short-term hospital, weighted by rows there": -0.12061421317251479,
+   "cells tested, more than 4 errors away": [
+    288,
+    7
+   ],
+   "strongest cells": {
+    "V57 at another short-term hospital": {
+     "rows": 81,
+     "observed": 0.6543,
+     "beyond": 0.4529,
+     "errors away": 13.2823
+    },
+    "V58 at home": {
+     "rows": 151,
+     "observed": 0.4503,
+     "beyond": 0.2495,
+     "errors away": 9.9911
+    },
+    "410 at another short-term hospital": {
+     "rows": 327,
+     "observed": 0.0642,
+     "beyond": -0.0831,
+     "errors away": -4.8993
+    },
+    "434 at rehabilitation": {
+     "rows": 298,
+     "observed": 0.349,
+     "beyond": 0.077,
+     "errors away": 4.3298
+    },
+    "715 at home with care": {
+     "rows": 523,
+     "observed": 0.0249,
+     "beyond": -0.0574,
+     "errors away": -4.2813
+    },
+    "428 at home": {
+     "rows": 3413,
+     "observed": 0.1318,
+     "beyond": 0.0224,
+     "errors away": 4.2572
+    },
+    "V57 at home with care": {
+     "rows": 418,
+     "observed": 0.0837,
+     "beyond": -0.0627,
+     "errors away": -4.1747
+    },
+    "434 at died, hospice, unknown or other": {
+     "rows": 173,
+     "observed": 0.1445,
+     "beyond": 0.0886,
+     "errors away": 3.7968
+    },
+    "250.6 at home": {
+     "rows": 681,
+     "observed": 0.1747,
+     "beyond": 0.0434,
+     "errors away": 3.6867
+    },
+    "786 at home": {
+     "rows": 2979,
+     "observed": 0.0587,
+     "beyond": -0.0202,
+     "errors away": -3.5907
+    },
+    "250.7 at rehabilitation": {
+     "rows": 51,
+     "observed": 0.4706,
+     "beyond": 0.1518,
+     "errors away": 3.5332
+    },
+    "414 at another short-term hospital": {
+     "rows": 301,
+     "observed": 0.0831,
+     "beyond": -0.0623,
+     "errors away": -3.523
+    },
+    "486 at home": {
+     "rows": 1702,
+     "observed": 0.0717,
+     "beyond": -0.0256,
+     "errors away": -3.4353
+    },
+    "707 at home": {
+     "rows": 57,
+     "observed": 0.2281,
+     "beyond": 0.1359,
+     "errors away": 3.3446
+    },
+    "572 at home": {
+     "rows": 115,
+     "observed": 0.2261,
+     "beyond": 0.0879,
+     "errors away": 3.07
+    },
+    "250.7 at home with care": {
+     "rows": 170,
+     "observed": 0.2118,
+     "beyond": 0.071,
+     "errors away": 3.0173
+    },
+    "824 at nursing facility": {
+     "rows": 116,
+     "observed": 0.2155,
+     "beyond": 0.0852,
+     "errors away": 2.9917
+    },
+    "250.6 at nursing facility": {
+     "rows": 119,
+     "observed": 0.2437,
+     "beyond": 0.083,
+     "errors away": 2.9489
+    },
+    "202 at home": {
+     "rows": 53,
+     "observed": 0.2264,
+     "beyond": 0.1211,
+     "errors away": 2.8735
+    },
+    "997 at home with care": {
+     "rows": 67,
+     "observed": 0.0448,
+     "beyond": -0.1073,
+     "errors away": -2.8612
+    },
+    "682 at home": {
+     "rows": 1038,
+     "observed": 0.0626,
+     "beyond": -0.0269,
+     "errors away": -2.8239
+    },
+    "V57 at home": {
+     "rows": 348,
+     "observed": 0.0805,
+     "beyond": -0.0455,
+     "errors away": -2.7643
+    },
+    "250.4 at home": {
+     "rows": 142,
+     "observed": 0.0352,
+     "beyond": -0.07,
+     "errors away": -2.7177
+    },
+    "715 at died, hospice, unknown or other": {
+     "rows": 100,
+     "observed": 0.16,
+     "beyond": 0.0827,
+     "errors away": 2.6933
+    },
+    "250.41 at home": {
+     "rows": 64,
+     "observed": 0.2188,
+     "beyond": 0.1029,
+     "errors away": 2.6819
+    }
+   }
+  },
+  "<30 against >30": {
+   "diag_1: share of variation held, in thousandths: average and spread over splits": [
+    6.047626433774383,
+    1.831557662414001
+   ],
+   "diag_1: held by the 5, 10, 20, 50 and 100 codes that were strongest in other patients": [
+    1.1260673996787913,
+    0.9635478566961488,
+    1.2262532269820803,
+    1.5853895535091227,
+    2.728745086222229
+   ],
+   "diag_2: share of variation held, in thousandths: average and spread over splits": [
+    3.087176118063637,
+    1.5115293308910165
+   ],
+   "diag_2: held by the 5, 10, 20, 50 and 100 codes that were strongest in other patients": [
+    0.02598382510933319,
+    0.14100597444117638,
+    0.1328091094865941,
+    0.43821705615691997,
+    0.7761111938043184
+   ],
+   "diag_3: share of variation held, in thousandths: average and spread over splits": [
+    1.6628084243882357,
+    1.1344041629481845
+   ],
+   "diag_3: held by the 5, 10, 20, 50 and 100 codes that were strongest in other patients": [
+    0.12843977675067725,
+    0.292529315893338,
+    0.17209336256360358,
+    0.517991771681387,
+    0.9039166353870651
+   ],
+   "diag_1: codes tested, and how many are more than 3 and 4 errors away": [
+    115,
+    5,
+    3
+   ],
+   "diag_1: strongest codes": {
+    "V58": {
+     "rows": 148,
+     "observed": 0.5811,
+     "beyond": 0.2336,
+     "elective": 0.5338,
+     "procedures": 1.4189,
+     "days": 4.1689,
+     "earlier": 0.7432,
+     "errors away": 6.8107
+    },
+    "486": {
+     "rows": 1503,
+     "observed": 0.183,
+     "beyond": -0.0495,
+     "elective": 0.0798,
+     "procedures": 0.4923,
+     "days": 5.2701,
+     "earlier": 0.4118,
+     "errors away": -4.6031
+    },
+    "197": {
+     "rows": 100,
+     "observed": 0.41,
+     "beyond": 0.1723,
+     "elective": 0.23,
+     "procedures": 1.89,
+     "days": 5.39,
+     "earlier": 0.38,
+     "errors away": 4.1282
+    },
+    "198": {
+     "rows": 66,
+     "observed": 0.4545,
+     "beyond": 0.1758,
+     "elective": 0.303,
+     "procedures": 1.6061,
+     "days": 5.1364,
+     "earlier": 0.3788,
+     "errors away": 3.4221
+    },
+    "434": {
+     "rows": 826,
+     "observed": 0.3462,
+     "beyond": 0.0471,
+     "elective": 0.0545,
+     "procedures": 0.6562,
+     "days": 4.7857,
+     "earlier": 0.3099,
+     "errors away": 3.2422
+    },
+    "786": {
+     "rows": 1522,
+     "observed": 0.1689,
+     "beyond": -0.0305,
+     "elective": 0.0486,
+     "procedures": 0.7109,
+     "days": 2.3141,
+     "earlier": 0.3686,
+     "errors away": -2.8476
+    },
+    "250.4": {
+     "rows": 140,
+     "observed": 0.15,
+     "beyond": -0.0968,
+     "elective": 0.2714,
+     "procedures": 2.1143,
+     "days": 5.0214,
+     "earlier": 0.3929,
+     "errors away": -2.7459
+    },
+    "787": {
+     "rows": 135,
+     "observed": 0.3556,
+     "beyond": 0.0974,
+     "elective": 0.1407,
+     "procedures": 0.5556,
+     "days": 3.4222,
+     "earlier": 0.5481,
+     "errors away": 2.7132
+    },
+    "572": {
+     "rows": 124,
+     "observed": 0.371,
+     "beyond": 0.1016,
+     "elective": 0.0403,
+     "procedures": 0.5565,
+     "days": 4.1048,
+     "earlier": 0.6371,
+     "errors away": 2.7114
+    },
+    "682": {
+     "rows": 861,
+     "observed": 0.1916,
+     "beyond": -0.0381,
+     "elective": 0.1173,
+     "procedures": 0.7236,
+     "days": 5.0581,
+     "earlier": 0.4216,
+     "errors away": -2.6812
+    },
+    "571": {
+     "rows": 116,
+     "observed": 0.3534,
+     "beyond": 0.1029,
+     "elective": 0.1207,
+     "procedures": 1.3276,
+     "days": 4.5172,
+     "earlier": 0.4655,
+     "errors away": 2.6563
+    },
+    "250.7": {
+     "rows": 438,
+     "observed": 0.3447,
+     "beyond": 0.0526,
+     "elective": 0.3699,
+     "procedures": 2.3265,
+     "days": 6.9932,
+     "earlier": 0.5251,
+     "errors away": 2.6388
+    },
+    "250.8": {
+     "rows": 796,
+     "observed": 0.2048,
+     "beyond": -0.0385,
+     "elective": 0.1281,
+     "procedures": 1.0063,
+     "days": 4.6457,
+     "earlier": 0.4786,
+     "errors away": -2.6025
+    },
+    "824": {
+     "rows": 111,
+     "observed": 0.3784,
+     "beyond": 0.1027,
+     "elective": 0.0991,
+     "procedures": 1.5135,
+     "days": 4.6306,
+     "earlier": 0.2793,
+     "errors away": 2.5943
+    },
+    "507": {
+     "rows": 213,
+     "observed": 0.3615,
+     "beyond": 0.0725,
+     "elective": 0.0516,
+     "procedures": 0.7653,
+     "days": 6.2488,
+     "earlier": 0.4507,
+     "errors away": 2.5367
+    },
+    "584": {
+     "rows": 650,
+     "observed": 0.2785,
+     "beyond": 0.0408,
+     "elective": 0.0815,
+     "procedures": 0.9446,
+     "days": 5.2123,
+     "earlier": 0.4923,
+     "errors away": 2.4943
+    },
+    "440": {
+     "rows": 397,
+     "observed": 0.3073,
+     "beyond": 0.048,
+     "elective": 0.5038,
+     "procedures": 2.5894,
+     "days": 5.6196,
+     "earlier": 0.4282,
+     "errors away": 2.2912
+    },
+    "278": {
+     "rows": 60,
+     "observed": 0.3167,
+     "beyond": 0.123,
+     "elective": 0.5,
+     "procedures": 2.1667,
+     "days": 3.1333,
+     "earlier": 0.1167,
+     "errors away": 2.2841
+    },
+    "250.6": {
+     "rows": 650,
+     "observed": 0.2985,
+     "beyond": 0.0367,
+     "elective": 0.1123,
+     "procedures": 1.0615,
+     "days": 4.8892,
+     "earlier": 0.5892,
+     "errors away": 2.2397
+    },
+    "790": {
+     "rows": 63,
+     "observed": 0.3651,
+     "beyond": 0.1171,
+     "elective": 0.0952,
+     "procedures": 0.7143,
+     "days": 5.0794,
+     "earlier": 0.5873,
+     "errors away": 2.2271
+    }
+   },
+   "diag_2: codes tested, and how many are more than 3 and 4 errors away": [
+    113,
+    4,
+    0
+   ],
+   "diag_2: strongest codes": {
+    "162": {
+     "rows": 144,
+     "observed": 0.375,
+     "beyond": 0.1266,
+     "elective": 0.1597,
+     "procedures": 1.0556,
+     "days": 4.7431,
+     "earlier": 0.5208,
+     "errors away": 3.6395
+    },
+    "342": {
+     "rows": 84,
+     "observed": 0.5,
+     "beyond": 0.1517,
+     "elective": 0.0952,
+     "procedures": 0.5595,
+     "days": 4.4167,
+     "earlier": 0.1786,
+     "errors away": 3.3312
+    },
+    "440": {
+     "rows": 192,
+     "observed": 0.401,
+     "beyond": 0.0995,
+     "elective": 0.401,
+     "procedures": 2.4427,
+     "days": 6.9948,
+     "earlier": 0.5365,
+     "errors away": 3.3029
+    },
+    "250.41": {
+     "rows": 135,
+     "observed": 0.4074,
+     "beyond": 0.1129,
+     "elective": 0.1037,
+     "procedures": 1.5852,
+     "days": 5.0074,
+     "earlier": 0.5778,
+     "errors away": 3.1446
+    },
+    "197": {
+     "rows": 139,
+     "observed": 0.3669,
+     "beyond": 0.1041,
+     "elective": 0.2662,
+     "procedures": 1.7554,
+     "days": 5.2446,
+     "earlier": 0.4748,
+     "errors away": 2.9401
+    },
+    "202": {
+     "rows": 88,
+     "observed": 0.4205,
+     "beyond": 0.1269,
+     "elective": 0.2955,
+     "procedures": 1.0,
+     "days": 3.7727,
+     "earlier": 0.6136,
+     "errors away": 2.8533
+    },
+    "250.6": {
+     "rows": 432,
+     "observed": 0.3102,
+     "beyond": 0.0515,
+     "elective": 0.1597,
+     "procedures": 1.1829,
+     "days": 4.581,
+     "earlier": 0.4931,
+     "errors away": 2.5662
+    },
+    "493": {
+     "rows": 365,
+     "observed": 0.1671,
+     "beyond": -0.0557,
+     "elective": 0.1534,
+     "procedures": 0.9479,
+     "days": 4.8548,
+     "earlier": 0.4329,
+     "errors away": -2.5525
+    },
+    "198": {
+     "rows": 117,
+     "observed": 0.3504,
+     "beyond": 0.0953,
+     "elective": 0.2308,
+     "procedures": 1.6154,
+     "days": 5.5897,
+     "earlier": 0.4188,
+     "errors away": 2.4711
+    },
+    "785": {
+     "rows": 208,
+     "observed": 0.3317,
+     "beyond": 0.064,
+     "elective": 0.2548,
+     "procedures": 2.1298,
+     "days": 6.1587,
+     "earlier": 0.5385,
+     "errors away": 2.211
+    },
+    "V85": {
+     "rows": 54,
+     "observed": 0.3519,
+     "beyond": 0.1228,
+     "elective": 0.2037,
+     "procedures": 1.2963,
+     "days": 3.7593,
+     "earlier": 0.2963,
+     "errors away": 2.163
+    },
+    "285": {
+     "rows": 567,
+     "observed": 0.2275,
+     "beyond": -0.037,
+     "elective": 0.2716,
+     "procedures": 2.0335,
+     "days": 4.5679,
+     "earlier": 0.3721,
+     "errors away": -2.1093
+    },
+    "296": {
+     "rows": 53,
+     "observed": 0.3585,
+     "beyond": 0.1157,
+     "elective": 0.0566,
+     "procedures": 0.5849,
+     "days": 4.8302,
+     "earlier": 0.6226,
+     "errors away": 2.0189
+    },
+    "577": {
+     "rows": 187,
+     "observed": 0.3209,
+     "beyond": 0.0592,
+     "elective": 0.0856,
+     "procedures": 1.1497,
+     "days": 4.9305,
+     "earlier": 0.5561,
+     "errors away": 1.9413
+    },
+    "250.01": {
+     "rows": 644,
+     "observed": 0.2857,
+     "beyond": 0.0311,
+     "elective": 0.1832,
+     "procedures": 1.1149,
+     "days": 4.0932,
+     "earlier": 0.413,
+     "errors away": 1.8922
+    },
+    "272": {
+     "rows": 116,
+     "observed": 0.1379,
+     "beyond": -0.0712,
+     "elective": 0.2328,
+     "procedures": 1.5431,
+     "days": 2.8448,
+     "earlier": 0.3017,
+     "errors away": -1.8367
+    },
+    "413": {
+     "rows": 420,
+     "observed": 0.181,
+     "beyond": -0.0372,
+     "elective": 0.269,
+     "procedures": 2.45,
+     "days": 3.031,
+     "earlier": 0.3714,
+     "errors away": -1.8287
+    },
+    "276": {
+     "rows": 2896,
+     "observed": 0.2552,
+     "beyond": 0.0141,
+     "elective": 0.0894,
+     "procedures": 0.6488,
+     "days": 4.2604,
+     "earlier": 0.4548,
+     "errors away": 1.8203
+    },
+    "496": {
+     "rows": 1518,
+     "observed": 0.2181,
+     "beyond": -0.0187,
+     "elective": 0.1653,
+     "procedures": 1.0343,
+     "days": 4.2945,
+     "earlier": 0.4611,
+     "errors away": -1.7446
+    },
+    "728": {
+     "rows": 52,
+     "observed": 0.1538,
+     "beyond": -0.0995,
+     "elective": 0.0769,
+     "procedures": 1.0192,
+     "days": 5.5385,
+     "earlier": 0.5192,
+     "errors away": -1.7199
+    }
+   },
+   "ICD-9 sections: groups; held by groups; held by relatives without the code itself": [
+    65,
+    [
+     3.423984282174796,
+     0.688916736632835
+    ],
+    [
+     1.3425346702646785,
+     0.8554582334981807
+    ]
+   ],
+   "ICD-9 chapters: groups; held by groups; held by relatives without the code itself": [
+    18,
+    [
+     0.6466459301953541,
+     0.3360451752070719
+    ],
+    [
+     -0.35572264807571663,
+     0.4627172861809667
+    ]
+   ],
+   "alike in their average patient: groups; held by groups; held by relatives without the code itself": [
+    65,
+    [
+     3.1821214464260827,
+     0.6675972327677882
+    ],
+    [
+     1.3969564973173711,
+     1.1425699400095473
+    ]
+   ],
+   "the most frequent medical specialty: groups; held by groups; held by relatives without the code itself": [
+    16,
+    [
+     0.8300314756709526,
+     0.35320310918681114
+    ],
+    [
+     -0.014279072671710932,
+     0.5183068234675422
+    ]
+   ],
+   "codes dealt at random to the sections: held by groups; by relatives: average and spread over 20 deals": [
+    [
+     2.0011665072096863,
+     -0.07997263176520633
+    ],
+    [
+     0.5616636216705325,
+     1.0089460238494146
+    ]
+   ],
+   "diag_1 by kind of destination: held": [
+    12.244990663236697,
+    2.4376237097692344
+   ],
+   "diag_1 within each kind of destination: rows, held as a share of the variation there (thousandths)": {
+    "another short-term hospital": [
+     909,
+     [
+      188.7486932839389,
+      19.53006676068827
+     ]
+    ],
+    "died, hospice, unknown or other": [
+     2147,
+     [
+      10.435807666426523,
+      14.661871007658512
+     ]
+    ],
+    "home": [
+     24360,
+     [
+      6.611770978429745,
+      2.3837580999735826
+     ]
+    ],
+    "home with care": [
+     6371,
+     [
+      16.84686362523935,
+      6.819304629738967
+     ]
+    ],
+    "nursing facility": [
+     6646,
+     [
+      4.347737380382805,
+      5.2323692388085385
+     ]
+    ],
+    "other inpatient care": [
+     846,
+     [
+      1.1072956213119296,
+      20.79423833551314
+     ]
+    ],
+    "rehabilitation": [
+     955,
+     [
+      12.005988734214707,
+      21.04278936917454
+     ]
+    ]
+   },
+   "agreement of codes at home with codes at home with care, weighted by rows there": 0.20807504549788755,
+   "agreement of codes at home with codes at nursing facility, weighted by rows there": 0.028006492043480248,
+   "agreement of codes at home with codes at rehabilitation, weighted by rows there": -0.03464772473930814,
+   "agreement of codes at home with codes at another short-term hospital, weighted by rows there": -0.1503652294094807,
+   "cells tested, more than 4 errors away": [
+    147,
+    4
+   ],
+   "strongest cells": {
+    "V57 at another short-term hospital": {
+     "rows": 59,
+     "observed": 0.8983,
+     "beyond": 0.4978,
+     "errors away": 9.1642
+    },
+    "V58 at home": {
+     "rows": 114,
+     "observed": 0.5965,
+     "beyond": 0.2491,
+     "errors away": 6.3739
+    },
+    "410 at another short-term hospital": {
+     "rows": 137,
+     "observed": 0.1533,
+     "beyond": -0.1596,
+     "errors away": -4.4766
+    },
+    "414 at another short-term hospital": {
+     "rows": 148,
+     "observed": 0.1689,
+     "beyond": -0.1479,
+     "errors away": -4.3129
+    },
+    "715 at home with care": {
+     "rows": 171,
+     "observed": 0.076,
+     "beyond": -0.1243,
+     "errors away": -3.8969
+    },
+    "V57 at home with care": {
+     "rows": 205,
+     "observed": 0.1707,
+     "beyond": -0.1068,
+     "errors away": -3.6645
+    },
+    "434 at rehabilitation": {
+     "rows": 168,
+     "observed": 0.619,
+     "beyond": 0.1126,
+     "errors away": 3.4972
+    },
+    "786 at home": {
+     "rows": 1206,
+     "observed": 0.1451,
+     "beyond": -0.038,
+     "errors away": -3.1603
+    },
+    "486 at home": {
+     "rows": 800,
+     "observed": 0.1525,
+     "beyond": -0.0466,
+     "errors away": -3.1559
+    },
+    "250.4 at home": {
+     "rows": 78,
+     "observed": 0.0641,
+     "beyond": -0.148,
+     "errors away": -3.1329
+    },
+    "197 at home": {
+     "rows": 64,
+     "observed": 0.3594,
+     "beyond": 0.1519,
+     "errors away": 2.9122
+    },
+    "507 at nursing facility": {
+     "rows": 128,
+     "observed": 0.3906,
+     "beyond": 0.1039,
+     "errors away": 2.8167
+    },
+    "715 at nursing facility": {
+     "rows": 228,
+     "observed": 0.3509,
+     "beyond": 0.0763,
+     "errors away": 2.7609
+    },
+    "682 at home": {
+     "rows": 436,
+     "observed": 0.1491,
+     "beyond": -0.0476,
+     "errors away": -2.3795
+    },
+    "572 at home": {
+     "rows": 72,
+     "observed": 0.3611,
+     "beyond": 0.1162,
+     "errors away": 2.3637
+    },
+    "584 at home with care": {
+     "rows": 111,
+     "observed": 0.3153,
+     "beyond": 0.0916,
+     "errors away": 2.3135
+    },
+    "682 at died, hospice, unknown or other": {
+     "rows": 51,
+     "observed": 0.1176,
+     "beyond": -0.1351,
+     "errors away": -2.3117
+    },
+    "V57 at home": {
+     "rows": 160,
+     "observed": 0.175,
+     "beyond": -0.0761,
+     "errors away": -2.3058
+    },
+    "780 at home with care": {
+     "rows": 113,
+     "observed": 0.1239,
+     "beyond": -0.089,
+     "errors away": -2.2675
+    },
+    "250.6 at home": {
+     "rows": 409,
+     "observed": 0.291,
+     "beyond": 0.0455,
+     "errors away": 2.2036
+    },
+    "824 at nursing facility": {
+     "rows": 63,
+     "observed": 0.3968,
+     "beyond": 0.1148,
+     "errors away": 2.1834
+    },
+    "414 at home with care": {
+     "rows": 216,
+     "observed": 0.3148,
+     "beyond": 0.0609,
+     "errors away": 2.1458
+    },
+    "599 at nursing facility": {
+     "rows": 264,
+     "observed": 0.2311,
+     "beyond": -0.055,
+     "errors away": -2.1427
+    },
+    "820 at rehabilitation": {
+     "rows": 115,
+     "observed": 0.6,
+     "beyond": 0.0796,
+     "errors away": 2.0465
+    },
+    "787 at home": {
+     "rows": 97,
+     "observed": 0.3196,
+     "beyond": 0.085,
+     "errors away": 2.0071
+    }
+   }
+  },
+  "returns against NO": {
+   "diag_1: share of variation held, in thousandths: average and spread over splits": [
+    7.583912993910336,
+    0.6503324138718275
+   ],
+   "diag_1: held by the 5, 10, 20, 50 and 100 codes that were strongest in other patients": [
+    2.045922992934094,
+    2.4856805535767412,
+    2.924853954075475,
+    3.6990556977795674,
+    4.549957561543592
+   ],
+   "diag_2: share of variation held, in thousandths: average and spread over splits": [
+    5.904422771653856,
+    0.6175255838433853
+   ],
+   "diag_2: held by the 5, 10, 20, 50 and 100 codes that were strongest in other patients": [
+    0.9882680925488604,
+    1.3648922722390309,
+    1.9683705290004343,
+    2.381140022115095,
+    3.2478797562473676
+   ],
+   "diag_3: share of variation held, in thousandths: average and spread over splits": [
+    3.966991689148487,
+    0.6142709300256277
+   ],
+   "diag_3: held by the 5, 10, 20, 50 and 100 codes that were strongest in other patients": [
+    0.5112526103802014,
+    0.7090772488053588,
+    1.0760846072610615,
+    1.49588270839635,
+    1.9891687075232491
+   ],
+   "diag_1: codes tested, and how many are more than 3 and 4 errors away": [
+    201,
+    22,
+    10
+   ],
+   "diag_1: strongest codes": {
+    "428": {
+     "rows": 6161,
+     "observed": 0.596,
+     "beyond": 0.068,
+     "elective": 0.0893,
+     "procedures": 0.7494,
+     "days": 4.5846,
+     "earlier": 0.4707,
+     "errors away": 11.4203
+    },
+    "278": {
+     "rows": 343,
+     "observed": 0.1749,
+     "beyond": -0.1847,
+     "elective": 0.3265,
+     "procedures": 2.3294,
+     "days": 3.1108,
+     "earlier": 0.0525,
+     "errors away": -7.3227
+    },
+    "250.6": {
+     "rows": 1051,
+     "observed": 0.6185,
+     "beyond": 0.083,
+     "elective": 0.1104,
+     "procedures": 1.0866,
+     "days": 4.7897,
+     "earlier": 0.4929,
+     "errors away": 5.7589
+    },
+    "491": {
+     "rows": 2038,
+     "observed": 0.6011,
+     "beyond": 0.0542,
+     "elective": 0.0682,
+     "procedures": 0.4019,
+     "days": 4.7591,
+     "earlier": 0.4333,
+     "errors away": 5.2372
+    },
+    "V58": {
+     "rows": 207,
+     "observed": 0.715,
+     "beyond": 0.1553,
+     "elective": 0.5169,
+     "procedures": 1.3285,
+     "days": 4.2705,
+     "earlier": 0.6957,
+     "errors away": 4.7847
+    },
+    "654": {
+     "rows": 87,
+     "observed": 0.069,
+     "beyond": -0.2256,
+     "elective": 0.8276,
+     "procedures": 1.7241,
+     "days": 3.1724,
+     "earlier": 0.1379,
+     "errors away": -4.5056
+    },
+    "250": {
+     "rows": 222,
+     "observed": 0.2523,
+     "beyond": -0.1311,
+     "elective": 0.1036,
+     "procedures": 0.2973,
+     "days": 2.8063,
+     "earlier": 0.1441,
+     "errors away": -4.1834
+    },
+    "403": {
+     "rows": 466,
+     "observed": 0.5837,
+     "beyond": 0.0893,
+     "elective": 0.2639,
+     "procedures": 1.4871,
+     "days": 4.6803,
+     "earlier": 0.4056,
+     "errors away": 4.1281
+    },
+    "540": {
+     "rows": 176,
+     "observed": 0.233,
+     "beyond": -0.1442,
+     "elective": 0.0625,
+     "procedures": 1.517,
+     "days": 4.2955,
+     "earlier": 0.125,
+     "errors away": -4.096
+    },
+    "290": {
+     "rows": 73,
+     "observed": 0.2877,
+     "beyond": -0.2189,
+     "elective": 0.2466,
+     "procedures": 0.1918,
+     "days": 7.2603,
+     "earlier": 0.3973,
+     "errors away": -4.0041
+    },
+    "493": {
+     "rows": 957,
+     "observed": 0.5664,
+     "beyond": 0.0589,
+     "elective": 0.1034,
+     "procedures": 0.3156,
+     "days": 4.6928,
+     "earlier": 0.3699,
+     "errors away": 3.9005
+    },
+    "250.41": {
+     "rows": 85,
+     "observed": 0.6588,
+     "beyond": 0.195,
+     "elective": 0.2588,
+     "procedures": 2.1294,
+     "days": 5.8471,
+     "earlier": 0.3294,
+     "errors away": 3.8487
+    },
+    "415": {
+     "rows": 411,
+     "observed": 0.3942,
+     "beyond": -0.0854,
+     "elective": 0.0827,
+     "procedures": 0.6764,
+     "days": 6.0243,
+     "earlier": 0.3844,
+     "errors away": -3.7048
+    },
+    "443": {
+     "rows": 100,
+     "observed": 0.67,
+     "beyond": 0.1719,
+     "elective": 0.47,
+     "procedures": 2.14,
+     "days": 4.55,
+     "earlier": 0.46,
+     "errors away": 3.6804
+    },
+    "440": {
+     "rows": 746,
+     "observed": 0.5322,
+     "beyond": 0.0618,
+     "elective": 0.5027,
+     "procedures": 2.5965,
+     "days": 5.4531,
+     "earlier": 0.3767,
+     "errors away": 3.611
+    },
+    "574": {
+     "rows": 873,
+     "observed": 0.3711,
+     "beyond": -0.0564,
+     "elective": 0.1753,
+     "procedures": 2.008,
+     "days": 4.5109,
+     "earlier": 0.2073,
+     "errors away": -3.5701
+    },
+    "282": {
+     "rows": 61,
+     "observed": 0.8361,
+     "beyond": 0.2125,
+     "elective": 0.0656,
+     "procedures": 0.7541,
+     "days": 6.3443,
+     "earlier": 0.7377,
+     "errors away": 3.5532
+    },
+    "198": {
+     "rows": 213,
+     "observed": 0.3099,
+     "beyond": -0.1122,
+     "elective": 0.1784,
+     "procedures": 1.385,
+     "days": 5.939,
+     "earlier": 0.3474,
+     "errors away": -3.5061
+    },
+    "250.8": {
+     "rows": 1502,
+     "observed": 0.53,
+     "beyond": 0.0405,
+     "elective": 0.1292,
+     "procedures": 0.9055,
+     "days": 4.3968,
+     "earlier": 0.3868,
+     "errors away": 3.3633
+    },
+    "733": {
+     "rows": 330,
+     "observed": 0.5182,
+     "beyond": 0.085,
+     "elective": 0.3576,
+     "procedures": 1.497,
+     "days": 4.3788,
+     "earlier": 0.3152,
+     "errors away": 3.3048
+    }
+   },
+   "diag_2: codes tested, and how many are more than 3 and 4 errors away": [
+    184,
+    24,
+    8
+   ],
+   "diag_2: strongest codes": {
+    "403": {
+     "rows": 2542,
+     "observed": 0.6109,
+     "beyond": 0.0721,
+     "elective": 0.1672,
+     "procedures": 1.6381,
+     "days": 4.6483,
+     "earlier": 0.5106,
+     "errors away": 7.7791
+    },
+    "401": {
+     "rows": 3361,
+     "observed": 0.3466,
+     "beyond": -0.0458,
+     "elective": 0.2645,
+     "procedures": 1.2496,
+     "days": 3.0226,
+     "earlier": 0.1955,
+     "errors away": -5.6806
+    },
+    "648": {
+     "rows": 305,
+     "observed": 0.1508,
+     "beyond": -0.15,
+     "elective": 0.6492,
+     "procedures": 1.7508,
+     "days": 3.3016,
+     "earlier": 0.1869,
+     "errors away": -5.609
+    },
+    "250": {
+     "rows": 5458,
+     "observed": 0.3499,
+     "beyond": -0.0304,
+     "elective": 0.2732,
+     "procedures": 1.1693,
+     "days": 3.0791,
+     "earlier": 0.1951,
+     "errors away": -4.8129
+    },
+    "428": {
+     "rows": 6000,
+     "observed": 0.5283,
+     "beyond": 0.0282,
+     "elective": 0.135,
+     "procedures": 1.2983,
+     "days": 4.8325,
+     "earlier": 0.404,
+     "errors away": 4.6844
+    },
+    "491": {
+     "rows": 1394,
+     "observed": 0.5854,
+     "beyond": 0.0576,
+     "elective": 0.0818,
+     "procedures": 0.6801,
+     "days": 5.2633,
+     "earlier": 0.4326,
+     "errors away": 4.6004
+    },
+    "707": {
+     "rows": 1797,
+     "observed": 0.557,
+     "beyond": 0.0493,
+     "elective": 0.2042,
+     "procedures": 1.4146,
+     "days": 5.7129,
+     "earlier": 0.4513,
+     "errors away": 4.4768
+    },
+    "571": {
+     "rows": 381,
+     "observed": 0.6037,
+     "beyond": 0.099,
+     "elective": 0.1339,
+     "procedures": 0.9685,
+     "days": 4.1785,
+     "earlier": 0.5039,
+     "errors away": 4.1376
+    },
+    "250.41": {
+     "rows": 206,
+     "observed": 0.6553,
+     "beyond": 0.1262,
+     "elective": 0.0922,
+     "procedures": 1.7233,
+     "days": 5.2087,
+     "earlier": 0.534,
+     "errors away": 3.8781
+    },
+    "250.03": {
+     "rows": 213,
+     "observed": 0.5728,
+     "beyond": 0.1218,
+     "elective": 0.1549,
+     "procedures": 0.8592,
+     "days": 4.338,
+     "earlier": 0.3568,
+     "errors away": 3.8041
+    },
+    "496": {
+     "rows": 2960,
+     "observed": 0.5128,
+     "beyond": 0.0313,
+     "elective": 0.1784,
+     "procedures": 1.1324,
+     "days": 4.2642,
+     "earlier": 0.3676,
+     "errors away": 3.6412
+    },
+    "411": {
+     "rows": 2304,
+     "observed": 0.4609,
+     "beyond": 0.0344,
+     "elective": 0.2066,
+     "procedures": 3.3524,
+     "days": 3.5955,
+     "earlier": 0.2543,
+     "errors away": 3.5328
+    },
+    "250.01": {
+     "rows": 1354,
+     "observed": 0.4756,
+     "beyond": 0.0446,
+     "elective": 0.2415,
+     "procedures": 1.243,
+     "days": 3.8095,
+     "earlier": 0.3264,
+     "errors away": 3.5149
+    },
+    "294": {
+     "rows": 144,
+     "observed": 0.3194,
+     "beyond": -0.1367,
+     "elective": 0.2292,
+     "procedures": 0.3889,
+     "days": 5.8611,
+     "earlier": 0.2847,
+     "errors away": -3.5111
+    },
+    "250.6": {
+     "rows": 783,
+     "observed": 0.5517,
+     "beyond": 0.0586,
+     "elective": 0.1852,
+     "procedures": 1.1992,
+     "days": 4.3116,
+     "earlier": 0.401,
+     "errors away": 3.5089
+    },
+    "682": {
+     "rows": 1297,
+     "observed": 0.5466,
+     "beyond": 0.0453,
+     "elective": 0.1449,
+     "procedures": 1.2274,
+     "days": 5.6947,
+     "earlier": 0.3963,
+     "errors away": 3.4928
+    },
+    "585": {
+     "rows": 1661,
+     "observed": 0.5744,
+     "beyond": 0.0393,
+     "elective": 0.18,
+     "procedures": 1.5418,
+     "days": 4.245,
+     "earlier": 0.4871,
+     "errors away": 3.4291
+    },
+    "560": {
+     "rows": 352,
+     "observed": 0.3636,
+     "beyond": -0.0831,
+     "elective": 0.1392,
+     "procedures": 1.3125,
+     "days": 5.9062,
+     "earlier": 0.3153,
+     "errors away": -3.3376
+    },
+    "574": {
+     "rows": 316,
+     "observed": 0.3354,
+     "beyond": -0.0873,
+     "elective": 0.1266,
+     "procedures": 2.2595,
+     "days": 5.1234,
+     "earlier": 0.1646,
+     "errors away": -3.3238
+    },
+    "250.7": {
+     "rows": 118,
+     "observed": 0.6441,
+     "beyond": 0.1428,
+     "elective": 0.1949,
+     "procedures": 1.3305,
+     "days": 6.0508,
+     "earlier": 0.4915,
+     "errors away": 3.3217
+    }
+   },
+   "ICD-9 sections: groups; held by groups; held by relatives without the code itself": [
+    65,
+    [
+     2.8740500807341998,
+     0.31412293569768074
+    ],
+    [
+     0.304704518517977,
+     0.5146068073768093
+    ]
+   ],
+   "ICD-9 chapters: groups; held by groups; held by relatives without the code itself": [
+    18,
+    [
+     1.2062788033319698,
+     0.2097569309670064
+    ],
+    [
+     0.04957640508291103,
+     0.25677723025079796
+    ]
+   ],
+   "alike in their average patient: groups; held by groups; held by relatives without the code itself": [
+    65,
+    [
+     4.302655203148071,
+     0.26349312073039516
+    ],
+    [
+     1.4942414658781822,
+     0.6436728412343532
+    ]
+   ],
+   "the most frequent medical specialty: groups; held by groups; held by relatives without the code itself": [
+    16,
+    [
+     1.0499916306473565,
+     0.1653722346995309
+    ],
+    [
+     0.4549713195170175,
+     0.25664912897316094
+    ]
+   ],
+   "codes dealt at random to the sections: held by groups; by relatives: average and spread over 20 deals": [
+    [
+     2.894079672341922,
+     -0.10295412986055322
+    ],
+    [
+     0.5116339338355107,
+     0.9981121607036927
+    ]
+   ],
+   "diag_1 by kind of destination: held": [
+    10.40314293434003,
+    1.2167747381341691
+   ],
+   "diag_1 within each kind of destination: rows, held as a share of the variation there (thousandths)": {
+    "another short-term hospital": [
+     1893,
+     [
+      32.93850933580678,
+      13.637806800121018
+     ]
+    ],
+    "died, hospice, unknown or other": [
+     6975,
+     [
+      6.259390825060871,
+      3.179318808427441
+     ]
+    ],
+    "home": [
+     54187,
+     [
+      11.585507023259256,
+      1.0086587622537575
+     ]
+    ],
+    "home with care": [
+     11687,
+     [
+      9.487874192626775,
+      3.5056934382543936
+     ]
+    ],
+    "nursing facility": [
+     13387,
+     [
+      6.146243240687241,
+      2.7760145804964074
+     ]
+    ],
+    "other inpatient care": [
+     1669,
+     [
+      6.018169092650078,
+      19.700266692940097
+     ]
+    ],
+    "rehabilitation": [
+     1791,
+     [
+      8.787049465630448,
+      13.818277533884647
+     ]
+    ]
+   },
+   "agreement of codes at home with codes at home with care, weighted by rows there": 0.29788745443085124,
+   "agreement of codes at home with codes at nursing facility, weighted by rows there": 0.07914309924984783,
+   "agreement of codes at home with codes at rehabilitation, weighted by rows there": 0.04160898937555611,
+   "agreement of codes at home with codes at another short-term hospital, weighted by rows there": -0.01504300156322907,
+   "cells tested, more than 4 errors away": [
+    288,
+    12
+   ],
+   "strongest cells": {
+    "428 at home": {
+     "rows": 3413,
+     "observed": 0.6124,
+     "beyond": 0.093,
+     "errors away": 11.6376
+    },
+    "278 at home": {
+     "rows": 311,
+     "observed": 0.1576,
+     "beyond": -0.1953,
+     "errors away": -7.373
+    },
+    "491 at home": {
+     "rows": 1257,
+     "observed": 0.6062,
+     "beyond": 0.0694,
+     "errors away": 5.2645
+    },
+    "V58 at home": {
+     "rows": 151,
+     "observed": 0.755,
+     "beyond": 0.1834,
+     "errors away": 4.8246
+    },
+    "654 at home": {
+     "rows": 87,
+     "observed": 0.069,
+     "beyond": -0.2256,
+     "errors away": -4.5056
+    },
+    "574 at home": {
+     "rows": 678,
+     "observed": 0.3378,
+     "beyond": -0.078,
+     "errors away": -4.3453
+    },
+    "715 at home with care": {
+     "rows": 523,
+     "observed": 0.327,
+     "beyond": -0.0871,
+     "errors away": -4.2656
+    },
+    "250.6 at home": {
+     "rows": 681,
+     "observed": 0.6006,
+     "beyond": 0.0758,
+     "errors away": 4.2339
+    },
+    "540 at home": {
+     "rows": 141,
+     "observed": 0.1986,
+     "beyond": -0.1662,
+     "errors away": -4.2249
+    },
+    "V57 at another short-term hospital": {
+     "rows": 81,
+     "observed": 0.7284,
+     "beyond": 0.2109,
+     "errors away": 4.0627
+    },
+    "493 at home": {
+     "rows": 749,
+     "observed": 0.5634,
+     "beyond": 0.0693,
+     "errors away": 4.0592
+    },
+    "440 at home": {
+     "rows": 357,
+     "observed": 0.5322,
+     "beyond": 0.0991,
+     "errors away": 4.0087
+    },
+    "584 at nursing facility": {
+     "rows": 329,
+     "observed": 0.4255,
+     "beyond": -0.1012,
+     "errors away": -3.9289
+    },
+    "403 at home": {
+     "rows": 328,
+     "observed": 0.6006,
+     "beyond": 0.0994,
+     "errors away": 3.8558
+    },
+    "998 at home": {
+     "rows": 346,
+     "observed": 0.3699,
+     "beyond": -0.0951,
+     "errors away": -3.7856
+    },
+    "250.7 at home with care": {
+     "rows": 170,
+     "observed": 0.6941,
+     "beyond": 0.1349,
+     "errors away": 3.7662
+    },
+    "250.41 at home": {
+     "rows": 64,
+     "observed": 0.6719,
+     "beyond": 0.2106,
+     "errors away": 3.6062
+    },
+    "250 at home": {
+     "rows": 179,
+     "observed": 0.2291,
+     "beyond": -0.1239,
+     "errors away": -3.5497
+    },
+    "295 at home": {
+     "rows": 310,
+     "observed": 0.5645,
+     "beyond": 0.0911,
+     "errors away": 3.4327
+    },
+    "285 at nursing facility": {
+     "rows": 62,
+     "observed": 0.3226,
+     "beyond": -0.1982,
+     "errors away": -3.3417
+    },
+    "786 at home": {
+     "rows": 2979,
+     "observed": 0.4048,
+     "beyond": -0.028,
+     "errors away": -3.2737
+    },
+    "182 at home": {
+     "rows": 69,
+     "observed": 0.1594,
+     "beyond": -0.1668,
+     "errors away": -2.9662
+    },
+    "440 at home with care": {
+     "rows": 122,
+     "observed": 0.6557,
+     "beyond": 0.1245,
+     "errors away": 2.9448
+    },
+    "785 at home": {
+     "rows": 66,
+     "observed": 0.2576,
+     "beyond": -0.167,
+     "errors away": -2.9038
+    },
+    "590 at home": {
+     "rows": 220,
+     "observed": 0.3545,
+     "beyond": -0.0904,
+     "errors away": -2.8701
+    }
+   }
+  },
+  "codes that k-means put together (codes with 300 rows or more)": [
+   "427 453",
+   "996 998 997",
+   "486 491 434 402",
+   "789 530 558",
+   "428 250.8 415",
+   "780 435",
+   "562 578 535 285",
+   "786 401",
+   "38 584 518 482",
+   "682 493 250.82",
+   "276 560 8 458",
+   "296 295"
+  ]
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

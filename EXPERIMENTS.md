@@ -2592,3 +2592,300 @@ Not needed. The gain is too small to support a choice of the final model by itse
 - Correct only the discharge destination by history: one small set of products gives the whole gain for `<30`.
 
 **Note for the logs:** in "Which corrections matter?", drop the words "Added after no surprise, as a description"; the check was planned from the start.
+
+## logistic_regression__all_columns_one_hot_and_scaled_plus_diagnosis_sections_and_chapters__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled_plus_diagnosis_sections_and_chapters__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties), 3 (logistic regression), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Diagnoses
+**Researcher was in:** BROAD
+**Motivated by:** `diagnoses__by_variance_explained_beyond_other_columns_in_each_representation`: about 70% of what one-hot codes fit for `<30` is noise, and sections hold about 70% of the codes' information with under half of the columns. Sharing weights is the direct cure. The main alternative, combinations with the destination, was submitted at the same time.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the same logistic regression with codes only on every fold.
+- Why we expect it: each code must learn its weight from its own few rows. Codes of one section behave partly alike, so section and chapter columns let the penalty shrink a rare code towards its section instead of towards 0.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if groups with the codes dealt out at random gain half as much or more, or if the gain is not larger with a quarter of the training patients than with all.
+
+### Setup
+- Input features: as in the compared model (8 numeric columns scaled, all others one-hot, `?` its own category, categories under 50 training rows merged). Added: the ICD-9 section and chapter of each of the three diagnoses, one-hot, under 50 rows merged. Chapters are the usual ones, with diabetes (250) apart. V codes keep their own code as section, E codes form one group, missing is its own group. About 995 columns.
+- Model: multinomial logistic regression, then a factor per class.
+- Training choices: one L2 penalty for all columns, so a code's effect is its own weight plus those of its section and chapter.
+- Rows used: all
+
+### Model selection
+- What was being chosen: `C` and the factors of `>30` and `<30`.
+- Values tried: `C` = 0.001, 0.003, 0.01, 0.03, 0.1, 0.3; factors as in the compared model.
+- How the winner was picked: highest urgency score on the pooled predictions of 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.03, 0.01, 0.01, 0.03, 0.03. Factors for `>30`: 1.53, 1.49, 1.53, 1.49, 1.53. For `<30`: 4.60, 4.26, 4.48, 4.37, 4.37.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.474 | 0.479 | 0.478 | 0.469 | 0.474 | 0.472 |
+| Urgency score, training | 0.492 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.004 | -0.000 | +0.002 | +0.001 | +0.002 |
+| ROC-AUC <30, validation | 0.676 | 0.687 | 0.686 | 0.659 | 0.672 | 0.678 |
+| ROC-AUC <30, training | 0.698 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.000 | -0.000 | -0.001 | -0.001 | +0.000 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.686 | 0.612 | 0.646 | - | 0.701 |
+| >30 | 0.472 | 0.439 | 0.455 | - | 0.663 |
+| <30 | 0.212 | 0.369 | 0.269 | 0.321 | 0.676 |
+
+Macro-F1: 0.457. Accuracy: 0.524.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,183 | 12,274 | 6,898 |
+| >30 | 10,820 | 14,045 | 7,124 |
+| <30 | 3,017 | 3,449 | 3,779 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` is lower on 4 folds and higher on one (average -0.0005).
+- **Reason: Rejected.** Codes of one section are not alike for `<30`; that was confirmed instead.
+
+### Explanation
+- Reason: codes can borrow from their relatives.
+  Test: deal the codes at random to the groups (two deals), and train on a quarter of the patients.
+  Result: random groups cost 0.0021 and 0.0020, real groups 0.0005, so real groups are better than random but still no gain. With a quarter of the patients they do not help either: -0.0010, -0.0026 and -0.0038 at `C` = 0.01, 0.03 and 0.1. Rejected.
+- Reason (added after the first run): codes of a section are not alike beyond what the other columns say.
+  Test: learn the code weights for `<30` on two separate halves of the patients. Correlate each code with itself and with the average of its relatives in the other half.
+  Result: 0.42 with itself (0.40 to 0.47 on the folds), -0.10 with its relatives (-0.16 to -0.01). The weights are real, but neighbours in ICD-9 do not predict them. Confirmed.
+- **The extra columns only loosen the penalty on the diagnoses:** partly confirmed. Shrinking codes and groups to half their size turns the loss into +0.0011 over the unscaled codes, but codes alone at 0.7 already give +0.0006, and the rest is not positive on every fold.
+- Do diagnoses matter at all with a tuned penalty? Same `C` without any diagnosis: ROC-AUC of `<30` 0.6712 against 0.6768 with codes (+0.0039, +0.0067, +0.0028, +0.0083, +0.0062). For NO: 0.691 against 0.701. This corrects the first model, whose weaker penalty let the codes add as much noise as signal.
+- How fine must they be? Instead of codes, chapters give +0.0014 over no diagnoses, sections +0.0031, codes +0.0056. The detail is where the information is.
+- With a quarter of the patients, codes add +0.0036 at `C` = 0.01 and -0.0015 at `C` = 0.1: whether they help depends on the penalty.
+- Patients with a rare code (under 200 rows) do not gain: 0.6814 without groups, 0.6810 with.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Penalise the diagnosis columns more than the others.
+- Look at which codes hold the information, and with which other column.
+
+## logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties, products of columns), 3, 5
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Diagnoses
+**Researcher was in:** BROAD
+**Motivated by:** `diagnoses__by_variance_explained_beyond_other_columns_in_each_representation`: the illness with the destination could add 5.9 thousandths for `<30`, more than any other form. Pairs of illnesses promised only 1.5.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than without the combinations on every fold.
+- Why we expect it: (1) what an illness says about an early return depends on where the patient goes. (2) This happens where patients are handed over to other care, so the gain should come from destinations other than home.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if combinations with shuffled destinations gain half as much or more, or if another column combined with the destination gains as much. Reason 2 is wrong if combinations for destinations other than home give less than 80% of the gain.
+
+### Setup
+- Input features: as in the compared model, plus one 0/1 column for every combination of the ICD-9 chapter of `diag_1` and the discharge code with at least 50 training rows. All others share one column. About 814 columns.
+- Model: multinomial logistic regression, then a factor per class.
+- Training choices: one L2 penalty for all columns.
+- Rows used: all
+
+### Model selection
+- What was being chosen: `C` and the factors.
+- Values tried: `C` = 0.001, 0.003, 0.01, 0.03, 0.1, 0.3; factors as in the compared model.
+- How the winner was picked: highest urgency score on 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.03, 0.01, 0.01, 0.03, 0.01. Factors for `>30`: 1.53, 1.57, 1.57, 1.57, 1.53. For `<30`: 4.60, 4.71, 4.60, 4.71, 4.48.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.476 | 0.485 | 0.480 | 0.467 | 0.474 | 0.472 |
+| Urgency score, training | 0.491 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.002 | +0.002 | +0.000 | +0.001 | +0.002 |
+| ROC-AUC <30, validation | 0.680 | 0.691 | 0.688 | 0.663 | 0.676 | 0.680 |
+| ROC-AUC <30, training | 0.699 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.004 | +0.002 | +0.003 | +0.003 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.690 | 0.599 | 0.641 | - | 0.702 |
+| >30 | 0.468 | 0.439 | 0.453 | - | 0.664 |
+| <30 | 0.212 | 0.388 | 0.274 | 0.332 | 0.680 |
+
+Macro-F1: 0.456. Accuracy: 0.520.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,568 | 12,535 | 7,252 |
+| >30 | 10,409 | 14,049 | 7,531 |
+| <30 | 2,860 | 3,412 | 3,973 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds, by 0.0025 to 0.0037 (0.677 to 0.680).
+- **Reason: Partly confirmed.** The gain comes from destinations other than home, but the illness is not special: admission type gains almost as much.
+
+### Explanation
+- Reason: the pairing of illness and destination matters.
+  Test: shuffle destinations between patients, in the combinations only; and add the chapter alone.
+  Result (same `C`): real combinations +0.0032, shuffled -0.0008, chapter alone -0.0004. Confirmed.
+- Reason: this is special to the illness.
+  Test: combine 13 other columns with the destination in the same way.
+  Result: admission type +0.0029, payer +0.0027, admission source +0.0020, number_inpatient +0.0019, `diag_2` +0.0007. The illness is first on average, but admission type is ahead on fold 3, and payer on folds 1 and 5. Rejected. Admission type, source and illness may all describe the same thing: what kind of stay it was.
+- Is it still new when 11 other columns are combined with the destination? Those give +0.0076 together, and the illness adds another 0.0013 (0.0009 to 0.0016, all folds). About 40% of its gain is its own.
+- Reason: the gain comes from handing patients over.
+  Test: combinations for some destinations only.
+  Result: all but home +0.0034, home alone -0.0001. By destination: home with care +0.0011, nursing facility +0.0004, rehabilitation +0.0002, and everything outside codes 1, 3, 6 and 22 +0.0022. Confirmed.
+- Where exactly? Among patients sent to another short-term hospital (about 379 per fold), ROC-AUC of `<30` rises from 0.635 to 0.729, on all folds. Elsewhere at most from 0.638 to 0.644.
+- Where is the additive model most wrong (validation patients, observed against expected `<30`)? Bone and joint diseases sent home with care: 0.04 against 0.10. Circulation sent to another hospital: 0.09 against 0.14. Bones and joints at rehabilitation: 0.26 against 0.19. The combinations halve such errors but do not remove them.
+- Urgency: +0.0014 on all 5 folds (+0.0002 to +0.0020), so "better" by our rule but tiny. Accuracy is 0.001 lower, far inside the margin (0.013), so the winner may be luck by that guide.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Use the exact code instead of the chapter.
+- Treat patients sent to another hospital as a group of their own.
+- Give the combinations to the best product model.
+
+## logistic_regression__all_columns_one_hot_and_scaled_plus_code_of_first_diagnosis_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled_plus_code_of_first_diagnosis_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Diagnoses
+**Researcher was in:** FOCUS
+**Motivated by:** `diagnosis_codes__by_which_codes_carry_information_beyond_other_columns_and_which_codes_are_alike`: codes of a chapter are not alike, and the strongest combinations are single codes. This follows the promising approach; the alternative was to move on to pairs of illnesses, which promised less.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than with combinations of chapter and destination on every fold.
+- Why we expect it: (1) the exact reason for the stay matters, not the family of the illness: V57, V58 and other V codes share a chapter but deviate differently. (2) The information sits in a few combinations that describe a next step of care.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if chapters by the same kinds of destination rank `<30` as well. Reason 2 is wrong if the 10 combinations that deviate most in the training rows give less than half of the gain over the model without combinations.
+
+### Setup
+- Input features: as in the additive model, plus one 0/1 column for every combination of the exact `diag_1` code and the kind of destination with at least 50 training rows. All others share one. Seven kinds: home (1), home with care (6, 8), nursing facility (3, 4, 24), rehabilitation (22), another short-term hospital (2), other inpatient care (5, 9, 10, 15, 23, 27-30), and the rest. About 945 columns.
+- Model: multinomial logistic regression, then a factor per class.
+- Training choices: one L2 penalty. Destinations were grouped so that more combinations reach 50 rows. Two things therefore differ from the chapter model (code and grouping); `explain` separates them.
+- Rows used: all. The idea came from an exploration of the whole training file, but every weight and every choice of combinations uses training folds only.
+
+### Model selection
+- What was being chosen: `C` and the factors.
+- Values tried: `C` = 0.001, 0.003, 0.01, 0.03, 0.1, 0.3; factors as before.
+- How the winner was picked: highest urgency score on 3 inner splits.
+- Winner in each of the 5 folds: `C` = 0.03, 0.03, 0.01, 0.01, 0.01. Factors for `>30`: 1.49, 1.53, 1.57, 1.57, 1.57. For `<30`: 4.71, 4.60, 4.48, 4.71, 4.60.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.474 | 0.481 | 0.479 | 0.467 | 0.471 | 0.473 |
+| Urgency score, training | 0.492 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.004 | -0.001 | +0.000 | -0.003 | +0.001 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.002 | +0.001 | +0.001 | -0.002 | +0.003 |
+| ROC-AUC <30, validation | 0.679 | 0.689 | 0.688 | 0.663 | 0.677 | 0.679 |
+| ROC-AUC <30, training | 0.699 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.002 | -0.000 | -0.001 | +0.000 | -0.002 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.002 | +0.002 | +0.004 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.690 | 0.601 | 0.642 | - | 0.702 |
+| >30 | 0.468 | 0.432 | 0.448 | - | 0.664 |
+| <30 | 0.210 | 0.391 | 0.273 | 0.333 | 0.679 |
+
+Macro-F1: 0.454. Accuracy: 0.518.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,644 | 12,348 | 7,363 |
+| >30 | 10,472 | 13,805 | 7,712 |
+| <30 | 2,874 | 3,364 | 4,007 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` is lower than with chapters on 4 folds and higher on one (average -0.0009).
+- **Reason: Partly confirmed.** Few combinations matter, but exact codes are not better than chapters under this penalty.
+
+### Explanation
+- Reason: exact codes say more than chapters.
+  Test: chapters with the same kinds of destination, same `C`.
+  Result: gain over the additive model 0.0031 with chapters (both groupings of destinations), 0.0022 with codes. Rejected.
+- Reason: a few combinations carry it.
+  Test: only the combinations that deviate most from the additive model in the training rows.
+  Result: 1 combination gives +0.0007, 3 give +0.0013, 5 give +0.0014, 10 give +0.0011, 50 give +0.0020, all (about 238) +0.0022. All but the top 10 give +0.0006, and are negative on two folds. Confirmed, but only just: 10 give half on average, and less than half on folds 3, 4 and 5.
+- The most deviating one on every fold is V57 at another hospital: about 65 training rows, 0.65 observed against 0.19 expected.
+- Reason (added after the first run): one penalty cannot suit both. It is too strict for a few strong, rare combinations and right for the many weak ones.
+  Test: make the penalty on the combinations weaker by multiplying their columns.
+  Result: with all combinations, V57 at another hospital gets a probability of 0.30 (really 0.65). Multiplying the 5 strongest by 4 gives it 0.58 and raises their gain from 0.0014 to 0.0026 (positive on all folds), about 80% of what all chapter combinations give. Doing the same to all codes does not help (+0.0021 at 2, +0.0004 at 4), because it also frees the noise. Confirmed. The multipliers were compared on the validation folds, so this is evidence, not a result.
+- Within patients sent to another hospital: ROC-AUC of `<30` 0.638 without combinations, 0.688 with codes, 0.729 with chapters. Chapters have more rows per weight there.
+- Urgency: 0.4745, no clear difference from either compared model.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Choose a separate penalty for the combinations on inner splits, or an L1 penalty, which suits a few strong effects.
+- Add only about five markers for steps of care.
+
+## linear_regression__number_levels_plus_products_of_common_columns_plus_chapter_of_first_diagnosis_by_discharge_destination__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/linear_regression__number_levels_plus_products_of_common_columns_plus_chapter_of_first_diagnosis_by_discharge_destination__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 5
+**Compared with:** linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Diagnoses
+**Researcher was in:** FOCUS
+**Motivated by:** the direction must decide whether better diagnosis input helps every method. The best linear model was the hardest and most useful place to test it: its products leave out all categories under 1,000 rows, including V57.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the same model without the combinations on every fold.
+- Why we expect it: the products leave out most first diagnoses; chapters bring these patients in. The gain should be small (under 0.003).
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if combinations for patients with a common first diagnosis (1,000 rows or more) gain as much as those for patients with a rarer one.
+
+### Setup
+- Input features: exactly those of the compared model, plus the combinations of chapter and discharge code (50 training rows or more, the others sharing one column).
+- Model: linear regression on three 0/1 targets. L2 penalty (300) on main columns and combinations, L1 on the products.
+- Training choices: unchanged from the compared model. The combinations are treated as main columns.
+- Rows used: all
+
+### Model selection
+- What was being chosen: the L1 penalty and the factors.
+- Values tried: the same 14 values from 1,500 to 30.
+- How the winner was picked: highest urgency score on 3 inner splits.
+- Winner in each of the 5 folds: 100, 135, 135, 74, 182 (the compared model: 135 in all). Factors for `>30`: 1.49, 1.45, 1.53, 1.42, 1.49. For `<30`: 4.26, 4.16, 4.26, 3.96, 4.16.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.482 | 0.492 | 0.489 | 0.473 | 0.476 | 0.480 |
+| Urgency score, training | 0.517 | - | - | - | - | - |
+| Urgency score minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.000 | +0.002 | -0.001 | -0.001 | -0.004 |
+| ROC-AUC <30, validation | 0.681 | 0.689 | 0.691 | 0.665 | 0.674 | 0.683 |
+| ROC-AUC <30, training | 0.722 | - | - | - | - | - |
+| ROC-AUC <30 minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.001 | +0.001 | +0.000 | -0.001 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.695 | 0.611 | 0.650 | - | 0.711 |
+| >30 | 0.481 | 0.447 | 0.463 | - | 0.673 |
+| <30 | 0.215 | 0.386 | 0.276 | 0.333 | 0.681 |
+
+Macro-F1: 0.463. Accuracy: 0.529.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,144 | 12,062 | 7,149 |
+| >30 | 10,357 | 14,312 | 7,320 |
+| <30 | 2,890 | 3,395 | 3,960 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` rises on 3 folds and falls on 2 (average +0.0002).
+- **Reason: Confirmed.** What the combinations add comes from patients with a rarer first diagnosis.
+
+### Explanation
+- Reason: the combinations bring in patients whom the products leave out (53% have a first diagnosis under 1,000 rows).
+  Test: combinations for one group of patients only, at the same penalty.
+  Result: rarer first diagnosis +0.0009 (positive on all folds), common first diagnosis +0.0001. Confirmed. Shuffled destinations give -0.0008.
+- Why is the total gain gone? At the same L1 penalty the combinations do gain 0.0013, on all folds (+0.0004 to +0.0019). The two models chose different L1 penalties on folds 1, 4 and 5, and the new ones ranked `<30` worse on validation: without combinations they give 0.6792, against 0.6804 at 135. The gain is as small as the noise of choosing one penalty.
+- Where: patients sent to another hospital, 0.680 to 0.732 (up on all folds). Elsewhere the change is 0.005 or less, mostly down.
+- Overfitting: training ROC-AUC of `<30` is 0.722.
+- Urgency: 0.482 against 0.483, no clear difference (-0.0041 to +0.0023).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Fix the L1 penalty at 135 when comparing inputs, so that the choice of the penalty does not hide small effects.
