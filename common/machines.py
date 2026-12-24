@@ -20,6 +20,7 @@ class Machine:
     memory_gb: float
     gpu: bool = False
     quick: bool = False
+    backup: bool = False         # only used while no other suitable machine can be reached
     ssh: str = ""                # empty means this computer
     project: str = str(ROOT)     # the project folder on that machine
     uv: str = "uv"

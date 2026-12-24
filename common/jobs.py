@@ -58,7 +58,8 @@ def next_starts(state, machines):
 
     First come, first served. If a job must wait for a slot or memory, later jobs may not use the
     machines it is waiting for, so a large job is never overtaken forever. A job that only waits
-    for a GPU holds back other GPU jobs, but not the rest.
+    for a GPU holds back other GPU jobs, but not the rest. A backup machine is only used while
+    every other machine that fits the job is offline.
     """
     slots = {m.name: set(range(m.slots)) for m in machines}
     memory = {m.name: m.memory_gb for m in machines}
@@ -79,6 +80,7 @@ def next_starts(state, machines):
     for _, job_id in sorted(waiting):
         job = state["jobs"][job_id]
         possible = [m for m in machines if m.name not in state["offline"] and fits(job, m)]
+        possible = [m for m in possible if not m.backup] or possible
         for m in possible:
             if m.name in held or (job["gpu"] and (m.name in gpu_held or not gpu_free[m.name])):
                 continue

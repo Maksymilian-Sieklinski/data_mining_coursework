@@ -12,6 +12,8 @@ Run them from the project folder.
 | `python -m common.table <name>` | Prints the finished Results section for the log. `--score "<score>"` adds the score of the hypothesis. Only the main agent needs it |
 | `python -m common.setup_machines` | Installs the libraries on both machines. Only the main agent runs this |
 
+- Runs and quick checks use the PC and wait for a free place there. The laptop is only a backup for
+  when the PC cannot be reached.
 - Always do the quick check first. It does not count as a test.
 - **A quick check has only about 3,300 training rows** and 2 GB of memory. A script that takes a fixed
   number of rows must allow for fewer: `n = min(20_000, len(X_train))`. Otherwise the check fails
@@ -33,7 +35,7 @@ HYPOTHESIS = "..."
 COMPARE_TO = [...]    # full names of earlier experiments, or []
 LECTURES = [...]
 # Optional:
-MEMORY_GB = 3         # stopped if it uses more; the largest possible is 46
+MEMORY_GB = 3         # stopped if it uses more; the largest possible is 42
 GPU = False           # True to use the graphics card
 USES = [...]          # other experiments whose saved predictions this script loads
 

@@ -24,7 +24,7 @@ def main():
     here = subprocess.run([ROOT / ".venv/bin/python", "-c", SHOW], capture_output=True, text=True, check=True)
     print(f"laptop: {here.stdout.strip()}")
 
-    for machine in (m for m in load()[0] if m.ssh):
+    for machine in (m for m in load()[0] if m.ssh and not m.quick):
         try:
             machine.call(["true"], timeout=60)
         except MachineUnavailable as problem:

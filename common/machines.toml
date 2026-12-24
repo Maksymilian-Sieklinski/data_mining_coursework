@@ -1,5 +1,6 @@
 # Where scripts may run, in order of preference. Memory is the total for all runs together.
 # cores_per_run is the number of physical cores each run gets.
+# A machine with backup = true is only used while no other suitable machine can be reached.
 
 cores_per_run = 2
 default_memory_gb = 3
@@ -7,8 +8,18 @@ quick_memory_gb = 2
 
 [pc]
 slots = 6
-memory_gb = 46
+memory_gb = 42
 gpu = true
+ssh = "computer-remote-windows"
+project = "/home/maks/readmission"
+uv = "/home/maks/.local/bin/uv"
+
+# Quick checks have their own places, so they never wait behind long runs.
+[pc_quick]
+slots = 2
+memory_gb = 4
+gpu = true
+quick = true
 ssh = "computer-remote-windows"
 project = "/home/maks/readmission"
 uv = "/home/maks/.local/bin/uv"
@@ -17,10 +28,11 @@ uv = "/home/maks/.local/bin/uv"
 slots = 4
 memory_gb = 14
 gpu = true
+backup = true
 
-# Quick checks have their own places on the laptop, so they never wait behind long runs.
 [laptop_quick]
 slots = 2
 memory_gb = 4
 gpu = true
 quick = true
+backup = true
