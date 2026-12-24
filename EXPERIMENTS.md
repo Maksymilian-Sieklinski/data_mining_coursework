@@ -2260,3 +2260,100 @@ Not needed now. If this model becomes a candidate for the final model, it needs 
 ### Ideas this raises
 - Compare the top models by who they get right, not by their averages.
 - Report recall of `<30` next to the urgency score when choosing the final model.
+
+## logistic_regression__number_levels_plus_products_of_common_columns__cross_entropy_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__number_levels_plus_products_of_common_columns__cross_entropy_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (LASSO, ridge, polynomial features), 3 (logistic regression, cut-offs), 5 (model selection)
+**Compared with:** linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Logistic regression with the chosen products
+**Researcher was in:** FOCUS
+**Motivated by:** products gave the best model (urgency 0.483), but only with squared error. For additive models the loss hardly mattered; whether that still holds with products was unknown. Changing only the loss answers this directly. Handing over a finished list of products would have changed two things at once.
+
+### Hypothesis
+- What we expect: with cross-entropy instead of squared error, the urgency score changes by less than 0.005 on every fold.
+- Why we expect it: the two parts are the same information. Both losses pick the same products, and the final class only needs the order of the patients, which the products fix and the loss hardly touches. What cross-entropy does better is the level of the probabilities, which the chosen cut-offs already repair.
+- What result would prove it wrong: a difference of 0.005 or more on any fold. The reason is wrong if (a) under half of the `<30` products chosen with cross-entropy are also chosen with squared error at an equal number of products, (b) products gain less than three quarters, or more than four thirds, as much ROC-AUC with cross-entropy as with squared error, or (c) the log loss of the squared error model is not worse.
+
+### Setup
+- Input features: exactly those of the compared linear regression with products: all columns one-hot encoded (`?` is its own category, categories under 50 training rows merged), scaled numbers, one 0/1 column per value of the numbers, and about 2,555 to 2,596 products of common columns. The list of candidate products is built, and products are chosen, on the training rows of each fold only.
+- Model: softmax regression for three classes, with an L2 penalty on the main columns and an L1 penalty on the products, trained together.
+- Training choices: scikit-learn cannot give two groups of columns different penalties, so the script has its own solver. It replaces cross-entropy by a parabola around the current weights and solves the same LASSO as the compared experiment, repeatedly. In a small synthetic check without products, its largest weight difference from scikit-learn was 0.0002. In the real run the slope of an unused product exceeds its limit by at most 1.3%. The products keep the tiny ridge (1) of the compared model.
+- What differs from the compared model: the loss. The main penalty had to be chosen again, because the same number means a different strength under another loss.
+- Rows used: all
+- Run three times: the second and third runs added checks to `explain`; the scores did not change.
+
+### Model selection
+- What was being chosen: main penalty, L1 penalty, and the factors for `>30` and `<30` (NO is fixed at 1).
+- Values tried: main 100, 30 (what the additive logistic regression chose, `C` = 0.01 or 0.03); L1 1,500 (no products), 333, 247, 182, 135, 100, 74, 55, all taken from the grid of the compared model; the usual factor grid.
+- How the winner was picked: highest inner urgency score, 3 inner splits.
+- Winner in each of the 5 folds: main 30, 100, 100, 100, 100; L1 135, 182, 135, 135, 182. Factors for `>30`: 1.53, 1.49, 1.57, 1.42, 1.49. Factors for `<30`: 4.48, 4.37, 4.60, 4.48, 4.37. Main 100 is the upper edge of only two values and was not extended.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.482 | 0.486 | 0.487 | 0.475 | 0.479 | 0.481 |
+| Urgency score, training | 0.512 | - | - | - | - | - |
+| Urgency score minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.006 | +0.000 | +0.001 | +0.002 | -0.003 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.008 | +0.004 | +0.009 | +0.009 | +0.006 | +0.011 |
+| ROC-AUC <30, validation | 0.682 | 0.691 | 0.691 | 0.667 | 0.678 | 0.683 |
+| ROC-AUC <30, training | 0.716 | - | - | - | - | - |
+| ROC-AUC <30 minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.001 | +0.003 | +0.002 | +0.001 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.004 | +0.005 | +0.007 | +0.005 | +0.006 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.695 | 0.614 | 0.652 | - | 0.711 |
+| >30 | 0.483 | 0.437 | 0.458 | - | 0.674 |
+| <30 | 0.213 | 0.393 | 0.276 | 0.336 | 0.682 |
+
+Macro-F1: 0.462. Accuracy: 0.527.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,292 | 11,687 | 7,376 |
+| >30 | 10,427 | 13,977 | 7,585 |
+| <30 | 2,901 | 3,313 | 4,031 |
+
+### Status
+- **Prediction: Inconclusive.** Urgency stays within 0.003 on four folds, but falls by 0.0058 on fold 1 (average -0.0011).
+- **Reason: Partly confirmed.** Same products and better probabilities passed; "the loss hardly touches the order" failed for `<30`, whose ranking improves on every fold.
+
+### Explanation
+- Reason: both losses choose the same products.
+  Test: overlap at an equal number of products, taking the squared error products in the order they enter its path.
+  Result: 73% of the `<30` products are shared (66% to 76% per fold), 81% for NO and 70% for `>30`. Against the squared error model with the nearest number of products, every shared product has the same sign. Confirmed.
+- Reason: products and loss do not interact.
+  Test: gain in ROC-AUC over the same model without products, for both losses at L1 135.
+  Result: NO +0.0084 against +0.0087 and `>30` +0.0080 against +0.0084, so no interaction. For `<30`, +0.0071 against +0.0051 (ratio 1.39, above our limit of four thirds). Confirmed for NO and `>30`, rejected for `<30`.
+- Reason: cross-entropy gives better probabilities.
+  Test: log loss on the validation fold, after raising squared error outputs to at least 0.001 and making them add up to 1.
+  Result: 0.858 to 0.867 against 0.862 to 0.872, better on all folds (by 0.003 to 0.006). About 0.9% of the squared error outputs for `<30` are below 0. Confirmed.
+- Why does `<30` gain more? Reason (added after the first run): in a softmax the three classes share one total, so products chosen for NO and `>30` also move the probability of `<30`. Squared error fits `<30` alone.
+  Test: cross-entropy for `<30` against the rest, on the same columns and penalties, so nothing is shared.
+  Result, average ROC-AUC of `<30`:
+
+| Main penalty 30 | Without products | With products (L1 135) |
+|---|---|---|
+| Softmax of 3 classes | 0.6753 | 0.6822 |
+| `<30` against the rest | 0.6750 | 0.6810 |
+| Squared error (main penalty 300) | 0.6752 | 0.6804 |
+
+  Without products all three are equal. With products, the shared softmax adds 0.0012 (all folds, +0.0004 to +0.0026) and the loss itself 0.0006 (all folds, +0.0001 to +0.0011). Mostly confirmed: sharing gives about two thirds of the 0.0018, the loss a third. Taking the products of NO and `>30` out of the fitted softmax, without retraining, also lowers `<30` from 0.682 to 0.675 on average, and on every fold.
+- **Cross-entropy is worse for `<30` without products:** rejected. At main penalty 100, `<30` against the rest is 0.0020 below squared error, but at 30 only 0.0003. The gap was the penalty: `<30` varies little, so the same number weighs more on it.
+- Why does the better ranking not raise the urgency score? Reason (added after the second run): it sits away from the cut-off.
+  Test: share of `<30` patients found when a fixed share of patients is flagged. The model flags about 21%.
+  Result, cross-entropy minus squared error: 10% flagged -0.003 (lower on all folds), 20% -0.001 (folds disagree), 50% +0.002 (folds disagree), 80% +0.006 and 90% +0.007 (higher on all folds). Confirmed: cross-entropy sorts the safest patients better, and none of them is near the cut-off.
+- **The cut-offs were chosen badly:** rejected. With the best cut-offs for each validation fold itself, cross-entropy gives 0.4838 and squared error 0.4845.
+- Is the fold 1 loss of 0.0058 real? Drawing patients again at random gives the difference a standard deviation of about 0.002 on each fold. Fold 1 is 2.6 of these below zero, and fold 4 (+0.0021) about one above. The other folds do not repeat the loss, and its cause was not found.
+- The models give the same class to 93% of patients. Rank correlation of the outputs is 0.994 (NO), 0.986 (`>30`) and 0.968 (`<30`).
+- Overfitting is about the same: training urgency 0.512 for both, validation 0.482 and 0.483.
+- Against the additive logistic regression: urgency +0.0076 on all 5 folds (+0.0036 to +0.0112), ROC-AUC +0.010 NO, +0.011 `>30`, +0.005 `<30`. Two things differ there, number levels and products, so this is not the value of the products alone.
+- Margin: accuracy differs from the best linear regression by 0.002, far below 0.0137, so neither can be called the winner.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- If probabilities are shown to a doctor, or used to rule out risk, prefer cross-entropy; for the urgency score it does not matter.
+- Judge new features for `<30` by the patients found when about a fifth are flagged, because ROC-AUC can rise without that.
