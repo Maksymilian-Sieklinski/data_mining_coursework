@@ -568,3 +568,102 @@ Looking at the training data to understand it, oldest first. The entry format is
 **What this does not show:** the urgency values are only a guide. The combinations were picked after seeing the scores, and the models behind the cut-off predictions had been trained on rows of the scored fold. Low agreement about timing can mean different knowledge or different noise; this exploration cannot separate them. Regression scores were raised to at least 0.01 to turn them into probabilities. The kernel and the products use squared error, so part of the differences may come from the loss.
 **Ideas this raises:**
 - Test an average of networks, products and naive Bayes with pairs as an experiment, with cut-offs chosen on inner splits (other directions seem to have started on this).
+
+## averages_of_different_kinds_of_models__gain_split_into_less_noise_and_different_knowledge
+
+**Script:** explorations/averages_of_different_kinds_of_models__gain_split_into_less_noise_and_different_knowledge.py
+
+**Question:** (1) Which averages of the saved models rank better than their best member, and does the gain reach the urgency score and the share of `<30` found when 20% are flagged? (2) How much of what two kinds disagree about is noise from the choice of training patients, and how much is a lasting difference? (3) With the same number of patients, is an average of two kinds better than an average of two models of the same kind?
+
+**What was done:**
+- Kinds:
+  - "products": `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs`
+  - "naive Bayes": `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+  - "kernel": `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share`
+  - "networks": `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+  - "two questions": `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+  - "components": `ridge_regression_then_pca_then_ridge_regression__number_levels_plus_products_of_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+  - "additive ridge", a control: `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+- (1) uses saved validation predictions of all averages of the six kinds, with the final class from division by class shares.
+- (2) and (3): in each fold the training patients were split into two separate halves. Each kind was trained on each half with fixed settings: L1 penalty 135; caution 10, 300 pairs, pair penalty 0.001; kernel width 0.5 and penalty 10; one hidden layer of 256, 21 epochs, 8 starts; two questions `C` 0.1 and 0.03; 100 components, penalty 3000.
+- Two models of the same kind trained on different patients disagree only through noise. The product of the errors of two models trained on different halves contains no shared training noise, so it measures lasting error (the bias and variance of lecture 2).
+
+**What we saw:**
+
+(1) Averages of saved models. "Folds" counts folds above the best member on that fold:
+
+| Average | ROC-AUC NO | `>30` | `<30` | Urgency | `<30` found in top 20% |
+|---|---|---|---|---|---|
+| naive Bayes alone | 0.7143 | 0.6770 | 0.6875 | 0.4807 | 0.4049 |
+| networks alone | 0.7175 | 0.6789 | 0.6845 | 0.4813 | 0.4010 |
+| two questions alone | 0.7050 | 0.6663 | 0.6863 | 0.4802 | 0.4087 |
+| products + kernel | 0.7141 | 0.6763 | 0.6862 (5) | 0.4829 (3) | 0.4057 (2) |
+| naive Bayes + networks | 0.7193 | 0.6816 | 0.6903 (5) | 0.4850 (5) | 0.4073 (2) |
+| naive Bayes + networks + two questions | 0.7174 | 0.6796 | 0.6915 (5) | 0.4857 (4) | 0.4127 (2) |
+| all six | 0.7174 | 0.6798 | 0.6907 (4) | 0.4850 (3) | 0.4094 (1) |
+
+- Beyond three kinds nothing is gained. Averaging additive ridge with products lowers all three class ROC-AUC values on every fold.
+- Without patients who died, the average of all six still ranks `<30` better than its best member on 4 folds (+0.0017).
+
+(2) Noise against lasting difference:
+- Training noise costs 0.005 to 0.012 of the variance of `<30`. The best kind explains only about 0.05 (squared error 0.949, naive Bayes and two questions). The components model is noisiest for `<30` (0.0117), and additive ridge least noisy (0.0049).
+- Share of the squared disagreement between two of the six strong kinds that is lasting: 0.45 to 0.67 for NO (whether a patient returns), and 0.28 to 0.55 for `<30`. For products + kernel it is 0.64 and 0.48; for naive Bayes + networks 0.54 and 0.46.
+- A lasting difference is not automatically useful. Without training noise, the plain average of products + kernel would be worse than the better of the two for every class on every fold (`<30`: -0.0018 of the variance). Only naive Bayes + components would be better for all three classes on every fold. For `<30`, naive Bayes + two questions would also be better on every fold (+0.0009).
+
+(3) Same number of patients: two kinds on different halves, minus the better of the two same-kind averages (folds above 0 in brackets):
+
+| Pair | ROC-AUC NO | `>30` | `<30` | Urgency |
+|---|---|---|---|---|
+| products + kernel | -0.0014 (0) | -0.0016 (0) | -0.0035 (0) | -0.0020 (1) |
+| products + networks | -0.0024 (0) | -0.0021 (0) | -0.0023 (0) | -0.0009 (1) |
+| kernel + networks | -0.0004 (0) | -0.0002 (2) | -0.0005 (2) | -0.0005 (2) |
+| naive Bayes + kernel | +0.0015 (5) | +0.0009 (4) | +0.0012 (5) | +0.0010 (4) |
+| naive Bayes + networks | +0.0009 (5) | +0.0010 (5) | +0.0007 (3) | +0.0011 (3) |
+| naive Bayes + components | +0.0013 (5) | +0.0009 (5) | +0.0000 (3) | +0.0004 (3) |
+| naive Bayes + two questions | -0.0010 (1) | -0.0019 (0) | +0.0013 (5) | +0.0022 (4) |
+
+- So the gain of the kernel plus the products reported earlier comes from less noise: two kernels do better.
+- Only pairs with naive Bayes beat same-kind averages on ROC-AUC of `<30` on every fold.
+- The best weights without noise, learned on 4 folds and used on the fifth, are far from equal, some strongly negative (products -0.87 to -0.96 for `<30`). Their error is lower than that of the plain average on every fold.
+
+**What this does not show:**
+- Halves have more noise than all rows, so the noise shares are upper estimates for full models.
+- The kinds were compared on the validation folds that later experiments use.
+- "When" was not split by itself; `<30` mixes whether and when.
+- Very unequal weights help only without noise. With real predictions they would amplify it.
+
+**Ideas this raises:**
+- Join naive Bayes, networks and the two questions model (done next).
+- Learn weights for each question separately (done).
+- Find out what naive Bayes holds that the others lack (done).
+
+## naive_bayes_joined_with_networks_and_two_questions_model__by_which_part_of_naive_bayes_adds_something
+
+**Script:** explorations/naive_bayes_joined_with_networks_and_two_questions_model__by_which_part_of_naive_bayes_adds_something.py
+
+**Question:** What do the networks and the two questions model lack that naive Bayes with pairs supplies: evidence of pairs, evidence of rare categories, weights that are counted instead of fitted together, numbers cut into ranges, or only one more model?
+
+**What was done:** Networks and two questions model were joined by the logistic regression for each question of `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`. A third model was added, each time a different variant. Weights were learned on inner held-out predictions, and gains measured on the 5 validation folds. All rows were used.
+
+**What we saw:** without a third model, ROC-AUC is 0.7174 for NO, 0.6894 for `<30`, and 0.6334 for "when" (`<30` against `>30`). Gain from the third model (folds above 0):
+
+| Third model | ROC-AUC NO | ROC-AUC `<30` | when |
+|---|---|---|---|
+| naive Bayes with pairs | +0.0021 (5) | +0.0028 (5) | +0.0034 (5) |
+| the same, categories under 1,000 rows merged | +0.0007 (5) | +0.0009 (4) | +0.0015 (5) |
+| naive Bayes without pairs | +0.0001 (1) | +0.0001 (2) | +0.0003 (4) |
+| logistic regression on the same categories | -0.0001 | +0.0002 | +0.0000 |
+| networks from other random starts | +0.0001 | +0.0001 | -0.0000 |
+
+- **One more model of a kind already present adds nothing.** Counting instead of fitting, and ranges of numbers, add nothing either.
+- **The pairs carry the gain,** and about two thirds of it disappears when values with fewer than 1,000 rows are merged.
+- For patients with the rarest third of first diagnoses, merging removes the whole gain for `<30` (from +0.0026 to -0.0007). For the most common third, most of it stays (from +0.0031 to +0.0020).
+
+**What this does not show:**
+- Merging removes rare values from single columns too. Single columns alone add nothing, so this should matter little.
+- It does not say which pairs matter.
+- All gains are small.
+
+**Ideas this raises:**
+- Give the evidence of pairs to one model directly (done next).
+- Name the few pairs with uncommon values that carry most of the gain.

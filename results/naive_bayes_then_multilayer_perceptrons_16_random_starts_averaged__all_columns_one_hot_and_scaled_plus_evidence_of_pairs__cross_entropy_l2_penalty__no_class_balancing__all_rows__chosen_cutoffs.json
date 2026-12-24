@@ -1,0 +1,2122 @@
+{
+ "name": "naive_bayes_then_multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_evidence_of_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/naive_bayes_then_multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_evidence_of_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "naive_bayes_joined_with_networks_and_two_questions_model__by_which_part_of_naive_bayes_adds_something: without its pairs naive Bayes adds nothing to\nthe other models, and without categories under 1,000 rows only about a third of the gain is left. If that is what was missing, one model that\nreceives it should do without the combination. This explains the combination, while joining yet another model would only add to it.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher than that of the 16 averaged networks without the evidence of pairs on every fold.\nWhy: the networks could learn any combination of columns, but a pair with an uncommon value has too few rows to be found by small steps of gradient\ndescent under a penalty. Naive Bayes counts it directly, and shrinks it by the number of rows seen.\nWrong if: ROC-AUC of <30 is equal or lower on any fold. The reason is wrong if evidence of pairs without categories under 1,000 rows gives half\nof the gain or more, or if joining naive Bayes with these networks still gains half or more of what it gains with networks without the evidence.",
+ "compare_to": [
+  "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  4,
+  5,
+  9
+ ],
+ "machine": "pc",
+ "seconds": 1764.9,
+ "peak_memory_gb": 3.14,
+ "scores": [
+  {
+   "precision NO": 0.6936353829557713,
+   "recall NO": 0.6513371150729336,
+   "F1 NO": 0.671821126319089,
+   "F2 NO": 0.6593789737068789,
+   "ROC-AUC NO": 0.7211366295395207,
+   "precision >30": 0.5062977099236641,
+   "recall >30": 0.41453125,
+   "F1 >30": 0.4558419243986254,
+   "F2 >30": 0.43012321660181585,
+   "ROC-AUC >30": 0.6835612814465408,
+   "precision <30": 0.22830930537352556,
+   "recall <30": 0.4242571846078909,
+   "F1 <30": 0.29686434901158826,
+   "F2 <30": 0.3621019373077243,
+   "ROC-AUC <30": 0.6949028893132385,
+   "macro-F1": 0.4748424665764342,
+   "accuracy": 0.5431923601637108,
+   "urgency": 0.4965883293418129
+  },
+  {
+   "precision NO": 0.6879949979157982,
+   "recall NO": 0.6691668355969997,
+   "F1 NO": 0.678450313431302,
+   "F2 NO": 0.672849571952711,
+   "ROC-AUC NO": 0.7213729453678824,
+   "precision >30": 0.4990885891359825,
+   "recall >30": 0.42687870283754287,
+   "F1 >30": 0.46016806722689074,
+   "F2 >30": 0.4395992550253677,
+   "ROC-AUC >30": 0.6815750482000202,
+   "precision <30": 0.23159509202453987,
+   "recall <30": 0.3661493695441319,
+   "F1 <30": 0.28372792183389706,
+   "F2 <30": 0.3280326729231839,
+   "ROC-AUC <30": 0.6959145482666336,
+   "macro-F1": 0.4741154341640299,
+   "accuracy": 0.5503761858030749,
+   "urgency": 0.48888368452712555
+  },
+  {
+   "precision NO": 0.7084843183806073,
+   "recall NO": 0.5742353656066437,
+   "F1 NO": 0.6343346199026683,
+   "F2 NO": 0.5968546706246447,
+   "ROC-AUC NO": 0.7127799717657335,
+   "precision >30": 0.4633308439133682,
+   "recall >30": 0.4855979962429555,
+   "F1 >30": 0.47420316441183213,
+   "F2 >30": 0.4809749744162248,
+   "ROC-AUC >30": 0.6766547825851609,
+   "precision <30": 0.21276005547850207,
+   "recall <30": 0.37579617834394907,
+   "F1 <30": 0.27169677647892315,
+   "F2 <30": 0.3258560625371739,
+   "ROC-AUC <30": 0.6784835361619816,
+   "macro-F1": 0.46007818693114116,
+   "accuracy": 0.5211713926678686,
+   "urgency": 0.47813128228389146
+  },
+  {
+   "precision NO": 0.6938797934292935,
+   "recall NO": 0.6398176291793313,
+   "F1 NO": 0.6657529914079384,
+   "F2 NO": 0.6499454519256499,
+   "ROC-AUC NO": 0.7168461241847466,
+   "precision >30": 0.4852497485752598,
+   "recall >30": 0.45276822020644353,
+   "F1 >30": 0.4684466019417476,
+   "F2 >30": 0.4589119269545368,
+   "ROC-AUC >30": 0.6780007480991437,
+   "precision <30": 0.21388888888888888,
+   "recall <30": 0.3392070484581498,
+   "F1 <30": 0.262350936967632,
+   "F2 <30": 0.30362776025236593,
+   "ROC-AUC <30": 0.6852295963879397,
+   "macro-F1": 0.465516843439106,
+   "accuracy": 0.5409406238051019,
+   "urgency": 0.47927578453401737
+  },
+  {
+   "precision NO": 0.693659281894576,
+   "recall NO": 0.6437759546237213,
+   "F1 NO": 0.6677873502836731,
+   "F2 NO": 0.6531702805467064,
+   "ROC-AUC NO": 0.7169196082582007,
+   "precision >30": 0.4879243371052187,
+   "recall >30": 0.4519005161895824,
+   "F1 >30": 0.46922202371284716,
+   "F2 >30": 0.45867335598386944,
+   "ROC-AUC >30": 0.6805223018028767,
+   "precision <30": 0.22490706319702602,
+   "recall <30": 0.3548387096774194,
+   "F1 <30": 0.2753128555176337,
+   "F2 <30": 0.31808622502628814,
+   "ROC-AUC <30": 0.687844911917091,
+   "macro-F1": 0.470774076504718,
+   "accuracy": 0.5445063346439494,
+   "urgency": 0.4850318663409361
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7396090645473097,
+   "recall NO": 0.6976673505052807,
+   "F1 NO": 0.7180262489084677,
+   "F2 NO": 0.7056707791941632,
+   "ROC-AUC NO": 0.7793141925834081,
+   "precision >30": 0.5761189841448014,
+   "recall >30": 0.4813787174176404,
+   "F1 >30": 0.5245050031935278,
+   "F2 >30": 0.4977492585079645,
+   "ROC-AUC >30": 0.7498336494753097,
+   "precision <30": 0.269895484664253,
+   "recall <30": 0.4822998046875,
+   "F1 <30": 0.3461083614383952,
+   "F2 <30": 0.41671061235682494,
+   "ROC-AUC <30": 0.7482238883962788,
+   "macro-F1": 0.5295465378467968,
+   "accuracy": 0.5980426949115527,
+   "urgency": 0.5530806214862735
+  },
+  {
+   "precision NO": 0.7311533547158987,
+   "recall NO": 0.7100458355491402,
+   "F1 NO": 0.7204450268506385,
+   "F2 NO": 0.7141692773999644,
+   "ROC-AUC NO": 0.7765515951708756,
+   "precision >30": 0.5671221864951769,
+   "recall >30": 0.49653958944281523,
+   "F1 >30": 0.5294890237037964,
+   "F2 >30": 0.5092147050332018,
+   "ROC-AUC >30": 0.7466528212416649,
+   "precision <30": 0.29066048296817526,
+   "recall <30": 0.44421361358914824,
+   "F1 <30": 0.3513944608245928,
+   "F2 <30": 0.40176400371369203,
+   "ROC-AUC <30": 0.7484294325478178,
+   "macro-F1": 0.5337761704596758,
+   "accuracy": 0.6057995549305774,
+   "urgency": 0.5505660180893757
+  },
+  {
+   "precision NO": 0.7627904140496372,
+   "recall NO": 0.6336718928091993,
+   "F1 NO": 0.6922619294677569,
+   "F2 NO": 0.6558760919033987,
+   "ROC-AUC NO": 0.7782939815530858,
+   "precision >30": 0.5382397572078907,
+   "recall >30": 0.5541971016757158,
+   "F1 >30": 0.5461018841053867,
+   "F2 >30": 0.5509303842688951,
+   "ROC-AUC >30": 0.7452551473113763,
+   "precision <30": 0.2751274065685164,
+   "recall <30": 0.4737932715748415,
+   "F1 <30": 0.34811033494536986,
+   "F2 <30": 0.4140039195637355,
+   "ROC-AUC <30": 0.750068502075415,
+   "macro-F1": 0.5288247161728378,
+   "accuracy": 0.5880113527822504,
+   "urgency": 0.5507892443789597
+  },
+  {
+   "precision NO": 0.739744323602366,
+   "recall NO": 0.687324300367228,
+   "F1 NO": 0.7125715486005356,
+   "F2 NO": 0.697205423707913,
+   "ROC-AUC NO": 0.7761397295892221,
+   "precision >30": 0.5553805550825813,
+   "recall >30": 0.5097479976557922,
+   "F1 >30": 0.5315867745024141,
+   "F2 >30": 0.5182645862463455,
+   "ROC-AUC >30": 0.7408715738612869,
+   "precision <30": 0.27787529573380143,
+   "recall <30": 0.44391611801999514,
+   "F1 <30": 0.341797700070406,
+   "F2 <30": 0.3965280651695672,
+   "ROC-AUC <30": 0.7479970986883585,
+   "macro-F1": 0.528652007724452,
+   "accuracy": 0.5980595507764526,
+   "urgency": 0.5468954627575057
+  },
+  {
+   "precision NO": 0.736929283214448,
+   "recall NO": 0.6986474849298414,
+   "F1 NO": 0.7172779634132072,
+   "F2 NO": 0.7059823197293188,
+   "ROC-AUC NO": 0.7759049850168349,
+   "precision >30": 0.5577977720651243,
+   "recall >30": 0.5086341615877481,
+   "F1 >30": 0.5320827202877227,
+   "F2 >30": 0.5177611275492349,
+   "ROC-AUC >30": 0.7423243523443699,
+   "precision <30": 0.28234447465216694,
+   "recall <30": 0.4306622758873033,
+   "F1 <30": 0.3410770345327216,
+   "F2 <30": 0.38971789324974615,
+   "ROC-AUC <30": 0.7425670523301336,
+   "macro-F1": 0.5301459060778838,
+   "accuracy": 0.6022899409091529,
+   "urgency": 0.5463595256502254
+  }
+ ],
+ "confusion": [
+  [
+   31373,
+   11572,
+   6410
+  ],
+  [
+   10786,
+   14277,
+   6926
+  ],
+  [
+   2974,
+   3459,
+   3812
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  203.3,
+  201.1,
+  187.9,
+  190.0,
+  204.1
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen size, penalty, epochs": [
+    1.0,
+    0.003,
+    22
+   ],
+   "inner cross-entropy and epochs": {
+    "size 0.3, penalty 0.001": [
+     0.8611724376678467,
+     22
+    ],
+    "size 0.3, penalty 0.003": [
+     0.8620210886001587,
+     22
+    ],
+    "size 1.0, penalty 0.001": [
+     0.864136815071106,
+     11
+    ],
+    "size 1.0, penalty 0.003": [
+     0.860859751701355,
+     22
+    ],
+    "size 3.0, penalty 0.001": [
+     0.8762848377227783,
+     4
+    ],
+    "size 3.0, penalty 0.003": [
+     0.8708171844482422,
+     9
+    ]
+   },
+   "factors": [
+    1.0,
+    1.4190675485932571,
+    4.157857842756006
+   ],
+   "inner urgency": 0.48189806405680513,
+   "alone": {
+    "networks": {
+     "ROC-AUC NO": 0.7202105679780331,
+     "ROC-AUC >30": 0.6812592701781971,
+     "ROC-AUC <30": 0.6923374988804546,
+     "<30 against >30": 0.6388929310764735,
+     "urgency, divided by class shares": 0.4877813016873893,
+     "share of <30 found in the top 20%": 0.42084754018509496,
+     "urgency": 0.49453482491011386,
+     "recall <30": 0.41305406721870436,
+     "precision <30": 0.22481442205726404,
+     "F2 <30": 0.3538050734312417,
+     "F1 >30": 0.480495749582903,
+     "F1 NO": 0.649303651716197,
+     "cross-entropy": 0.8542867510215238
+    },
+    "naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7195949272179221,
+     "ROC-AUC >30": 0.6806968225890985,
+     "ROC-AUC <30": 0.6985530713621,
+     "<30 against >30": 0.6457118013273259,
+     "urgency, divided by class shares": 0.49100467948072096,
+     "share of <30 found in the top 20%": 0.4271797369702874,
+     "urgency": 0.4965399161736028,
+     "recall <30": 0.3989283974671213,
+     "precision <30": 0.23766686012768426,
+     "F2 <30": 0.3512609366958312,
+     "F1 >30": 0.4719393988759469,
+     "F1 NO": 0.6664194129490304,
+     "cross-entropy": 0.8530218669227374
+    },
+    "two questions": {
+     "ROC-AUC NO": 0.7074672332533346,
+     "ROC-AUC >30": 0.6677332416142557,
+     "ROC-AUC <30": 0.6990734354741915,
+     "<30 against >30": 0.6459075133950316,
+     "urgency, divided by class shares": 0.49234999694995496,
+     "share of <30 found in the top 20%": 0.4369215781782757,
+     "urgency": 0.49411105762651886,
+     "recall <30": 0.42669264490988795,
+     "precision <30": 0.24046115838594564,
+     "F2 <30": 0.36946436102910163,
+     "F1 >30": 0.45693191140278916,
+     "F1 NO": 0.6559369004476657,
+     "cross-entropy": 0.8615588538792411
+    },
+    "networks with evidence": {
+     "ROC-AUC NO": 0.7211366295395207,
+     "ROC-AUC >30": 0.6835612814465408,
+     "ROC-AUC <30": 0.6949028893132385,
+     "<30 against >30": 0.6447614771066732,
+     "urgency, divided by class shares": 0.49320327787648877,
+     "share of <30 found in the top 20%": 0.4271797369702874,
+     "urgency": 0.4965883293418129,
+     "recall <30": 0.4242571846078909,
+     "precision <30": 0.22830930537352556,
+     "F2 <30": 0.3621019373077243,
+     "F1 >30": 0.4558419243986254,
+     "F1 NO": 0.671821126319089,
+     "cross-entropy": 0.8530552561674459
+    },
+    "networks with evidence, categories under 1,000 rows merged": {
+     "ROC-AUC NO": 0.7191361505826575,
+     "ROC-AUC >30": 0.6813920335429771,
+     "ROC-AUC <30": 0.6951300163417711,
+     "<30 against >30": 0.644582242450073,
+     "urgency, divided by class shares": 0.4898887736739305,
+     "share of <30 found in the top 20%": 0.42912810521188505,
+     "urgency": 0.4930370146602525,
+     "recall <30": 0.41743789576229906,
+     "precision <30": 0.228960726689821,
+     "F2 <30": 0.3584274362191552,
+     "F1 >30": 0.4475718877595344,
+     "F1 NO": 0.673111720002068,
+     "cross-entropy": 0.8550442504467841
+    }
+   },
+   "training": {
+    "ROC-AUC NO": 0.7793141925834081,
+    "ROC-AUC >30": 0.7498336494753097,
+    "ROC-AUC <30": 0.7482238883962788,
+    "<30 against >30": 0.7242075242444264,
+    "urgency, divided by class shares": 0.5516211897802022,
+    "share of <30 found in the top 20%": 0.4847412109375,
+    "urgency": 0.5530806214862735,
+    "recall <30": 0.4822998046875,
+    "precision <30": 0.269895484664253,
+    "F2 <30": 0.41671061235682494,
+    "F1 >30": 0.5245050031935278,
+    "F1 NO": 0.7180262489084677
+   },
+   "joined": {
+    "networks + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7235216472971628,
+     "ROC-AUC >30": 0.6847485849056604,
+     "ROC-AUC <30": 0.7003256500188466,
+     "<30 against >30": 0.6480998082075012,
+     "urgency, divided by class shares": 0.49372631865206357,
+     "share of <30 found in the top 20%": 0.42571846078908915,
+     "urgency": 0.4986191968982165,
+     "recall <30": 0.43886994641987337,
+     "precision <30": 0.22519370157460636,
+     "F2 <30": 0.36886923769753543,
+     "F1 >30": 0.4719082852264412,
+     "F1 NO": 0.6550800677706727,
+     "cross-entropy": 0.8498272541274408
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7229389851521455,
+     "ROC-AUC >30": 0.6849144261006289,
+     "ROC-AUC <30": 0.6999015398718618,
+     "<30 against >30": 0.6493459266926449,
+     "urgency, divided by class shares": 0.49451132172929624,
+     "share of <30 found in the top 20%": 0.4335119337554798,
+     "urgency": 0.49769603595557715,
+     "recall <30": 0.43546030199707747,
+     "precision <30": 0.2234441389652587,
+     "F2 <30": 0.36600343895848686,
+     "F1 >30": 0.46709549727857497,
+     "F1 NO": 0.6599891716296697,
+     "cross-entropy": 0.8498918012707927
+    },
+    "networks + two questions": {
+     "ROC-AUC NO": 0.7202753028903648,
+     "ROC-AUC >30": 0.6814716457023061,
+     "ROC-AUC <30": 0.700331247745942,
+     "<30 against >30": 0.6473155899902583,
+     "urgency, divided by class shares": 0.4955361492253991,
+     "share of <30 found in the top 20%": 0.4320506575742815,
+     "urgency": 0.4996718557388257,
+     "recall <30": 0.4344861178762786,
+     "precision <30": 0.23486045286993154,
+     "F2 <30": 0.3713572023313905,
+     "F1 >30": 0.47130153597413094,
+     "F1 NO": 0.6563568289109556,
+     "cross-entropy": 0.8525497433829121
+    },
+    "networks with evidence + two questions": {
+     "ROC-AUC NO": 0.7214313399613957,
+     "ROC-AUC >30": 0.6834592767295598,
+     "ROC-AUC <30": 0.7007945419825939,
+     "<30 against >30": 0.6500248112518265,
+     "urgency, divided by class shares": 0.49792389746131366,
+     "share of <30 found in the top 20%": 0.43594739405747684,
+     "urgency": 0.5007508856236119,
+     "recall <30": 0.4120798830979055,
+     "precision <30": 0.24331320103537532,
+     "F2 <30": 0.36187868936607065,
+     "F1 >30": 0.4652173913043478,
+     "F1 NO": 0.6751565762004176,
+     "cross-entropy": 0.8513743820199157
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.7235509110246552,
+     "ROC-AUC >30": 0.6850007599580714,
+     "ROC-AUC <30": 0.7033875468712358,
+     "<30 against >30": 0.6512864557963955,
+     "urgency, divided by class shares": 0.49539791724506915,
+     "share of <30 found in the top 20%": 0.4403312226010716,
+     "urgency": 0.5017653011266198,
+     "recall <30": 0.42328300048709205,
+     "precision <30": 0.23873626373626375,
+     "F2 <30": 0.3666047924400945,
+     "F1 >30": 0.4819698173153296,
+     "F1 NO": 0.6567212936244351,
+     "cross-entropy": 0.848918992129996
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.7228433088211468,
+     "ROC-AUC >30": 0.6846837526205451,
+     "ROC-AUC <30": 0.7027497951291752,
+     "<30 against >30": 0.6520082653434,
+     "urgency, divided by class shares": 0.49858327139510444,
+     "share of <30 found in the top 20%": 0.43594739405747684,
+     "urgency": 0.49989189241787435,
+     "recall <30": 0.4534827082318558,
+     "precision <30": 0.227294921875,
+     "F2 <30": 0.3782092947676308,
+     "F1 >30": 0.45841066306731904,
+     "F1 NO": 0.6630557194186733,
+     "cross-entropy": 0.8493588165116871
+    }
+   },
+   "shares of the weight": {
+    "networks + naive Bayes with pairs": {
+     "whether": {
+      "networks": 0.5232017162122367,
+      "naive Bayes with pairs": 0.47679828378776345
+     },
+     "when": {
+      "networks": 0.3671866374005531,
+      "naive Bayes with pairs": 0.6328133625994469
+     }
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "whether": {
+      "networks with evidence": 0.5555120807812647,
+      "naive Bayes with pairs": 0.4444879192187352
+     },
+     "when": {
+      "networks with evidence": 0.5000890928836158,
+      "naive Bayes with pairs": 0.49991090711638414
+     }
+    },
+    "networks + two questions": {
+     "whether": {
+      "networks": 0.829620553851117,
+      "two questions": 0.170379446148883
+     },
+     "when": {
+      "networks": 0.4117477367112191,
+      "two questions": 0.5882522632887809
+     }
+    },
+    "networks with evidence + two questions": {
+     "whether": {
+      "networks with evidence": 0.749627818383972,
+      "two questions": 0.25037218161602803
+     },
+     "when": {
+      "networks with evidence": 0.5815896776972969,
+      "two questions": 0.41841032230270303
+     }
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks": 0.5635653318463187,
+      "naive Bayes with pairs": 0.45837349146225415,
+      "two questions": -0.021938823308572854
+     },
+     "when": {
+      "networks": 0.1299105606408611,
+      "naive Bayes with pairs": 0.4835171873925139,
+      "two questions": 0.3865722519666248
+     }
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks with evidence": 0.5160440465794771,
+      "naive Bayes with pairs": 0.37661274667099653,
+      "two questions": 0.10734320674952635
+     },
+     "when": {
+      "networks with evidence": 0.3333989044323851,
+      "naive Bayes with pairs": 0.33338645869375877,
+      "two questions": 0.3332146368738561
+     }
+    }
+   }
+  },
+  "fold 2": {
+   "chosen size, penalty, epochs": [
+    1.0,
+    0.003,
+    23
+   ],
+   "inner cross-entropy and epochs": {
+    "size 0.3, penalty 0.001": [
+     0.8620437383651733,
+     23
+    ],
+    "size 0.3, penalty 0.003": [
+     0.862835168838501,
+     25
+    ],
+    "size 1.0, penalty 0.001": [
+     0.8639413118362427,
+     12
+    ],
+    "size 1.0, penalty 0.003": [
+     0.8616558313369751,
+     23
+    ],
+    "size 3.0, penalty 0.001": [
+     0.8731838464736938,
+     3
+    ],
+    "size 3.0, penalty 0.003": [
+     0.8714830279350281,
+     4
+    ]
+   },
+   "factors": [
+    1.0,
+    1.3840306459807512,
+    3.857425530696974
+   ],
+   "inner urgency": 0.48219589190392176,
+   "alone": {
+    "networks": {
+     "ROC-AUC NO": 0.7235311001301346,
+     "ROC-AUC >30": 0.6820486373181401,
+     "ROC-AUC <30": 0.6941397750806092,
+     "<30 against >30": 0.6338423889061785,
+     "urgency, divided by class shares": 0.4854269784752511,
+     "share of <30 found in the top 20%": 0.4209505334626576,
+     "urgency": 0.4920296585780675,
+     "recall <30": 0.3467507274490786,
+     "precision <30": 0.2387312186978297,
+     "F2 <30": 0.31797562928044115,
+     "F1 >30": 0.49244361776331086,
+     "F1 NO": 0.6656697286904507,
+     "cross-entropy": 0.8525243350853837
+    },
+    "naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7185732300318367,
+     "ROC-AUC >30": 0.6781221446755579,
+     "ROC-AUC <30": 0.6927354289745172,
+     "<30 against >30": 0.6331576597870142,
+     "urgency, divided by class shares": 0.4836811526400926,
+     "share of <30 found in the top 20%": 0.41125121241513096,
+     "urgency": 0.4904828899329887,
+     "recall <30": 0.39864209505334625,
+     "precision <30": 0.22037533512064345,
+     "F2 <30": 0.34312906996159626,
+     "F1 >30": 0.47099805573558,
+     "F1 NO": 0.65732154410179,
+     "cross-entropy": 0.8553766360812339
+    },
+    "two questions": {
+     "ROC-AUC NO": 0.7081055803261581,
+     "ROC-AUC >30": 0.6670272387887244,
+     "ROC-AUC <30": 0.6917739867545881,
+     "<30 against >30": 0.6351728321019399,
+     "urgency, divided by class shares": 0.48523502680338937,
+     "share of <30 found in the top 20%": 0.41561590688651795,
+     "urgency": 0.48225105820294134,
+     "recall <30": 0.3802133850630456,
+     "precision <30": 0.23079187518398586,
+     "F2 <30": 0.3366251610133104,
+     "F1 >30": 0.449552787762267,
+     "F1 NO": 0.6605752258332468,
+     "cross-entropy": 0.8626503389018526
+    },
+    "networks with evidence": {
+     "ROC-AUC NO": 0.7213729453678824,
+     "ROC-AUC >30": 0.6815750482000202,
+     "ROC-AUC <30": 0.6959145482666336,
+     "<30 against >30": 0.6407795810389314,
+     "urgency, divided by class shares": 0.4888218094602559,
+     "share of <30 found in the top 20%": 0.41755577109602326,
+     "urgency": 0.48888368452712555,
+     "recall <30": 0.3661493695441319,
+     "precision <30": 0.23159509202453987,
+     "F2 <30": 0.3280326729231839,
+     "F1 >30": 0.46016806722689074,
+     "F1 NO": 0.678450313431302,
+     "cross-entropy": 0.8533053500346424
+    },
+    "networks with evidence, categories under 1,000 rows merged": {
+     "ROC-AUC NO": 0.7203347532729035,
+     "ROC-AUC >30": 0.6805282440406916,
+     "ROC-AUC <30": 0.692508853311472,
+     "<30 against >30": 0.636205067297924,
+     "urgency, divided by class shares": 0.4851439489331641,
+     "share of <30 found in the top 20%": 0.4151309408341416,
+     "urgency": 0.48640521248389185,
+     "recall <30": 0.35499515033947626,
+     "precision <30": 0.22946708463949844,
+     "F2 <30": 0.3199860115404791,
+     "F1 >30": 0.45973916701724865,
+     "F1 NO": 0.6794904588939479,
+     "cross-entropy": 0.8552297842965585
+    }
+   },
+   "training": {
+    "ROC-AUC NO": 0.7765515951708756,
+    "ROC-AUC >30": 0.7466528212416649,
+    "ROC-AUC <30": 0.7484294325478178,
+    "<30 against >30": 0.7228893460908694,
+    "urgency, divided by class shares": 0.5495996344816622,
+    "share of <30 found in the top 20%": 0.48735182695832824,
+    "urgency": 0.5505660180893757,
+    "recall <30": 0.44421361358914824,
+    "precision <30": 0.29066048296817526,
+    "F2 <30": 0.40176400371369203,
+    "F1 >30": 0.5294890237037964,
+    "F1 NO": 0.7204450268506385
+   },
+   "joined": {
+    "networks + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.724541477315614,
+     "ROC-AUC >30": 0.6837544077478069,
+     "ROC-AUC <30": 0.6974908964603436,
+     "<30 against >30": 0.6379906859903032,
+     "urgency, divided by class shares": 0.49051478719261926,
+     "share of <30 found in the top 20%": 0.41755577109602326,
+     "urgency": 0.49310433763641165,
+     "recall <30": 0.39088263821532493,
+     "precision <30": 0.22704225352112675,
+     "F2 <30": 0.3415833192066452,
+     "F1 >30": 0.4645236508994004,
+     "F1 NO": 0.6732060428031893,
+     "cross-entropy": 0.8503123692167432
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7221934134485638,
+     "ROC-AUC >30": 0.682350691300908,
+     "ROC-AUC <30": 0.6972334593212381,
+     "<30 against >30": 0.6408396158137343,
+     "urgency, divided by class shares": 0.4869005869208509,
+     "share of <30 found in the top 20%": 0.42531522793404464,
+     "urgency": 0.48981227779621245,
+     "recall <30": 0.4107662463627546,
+     "precision <30": 0.21574121242995414,
+     "F2 <30": 0.34787251519632,
+     "F1 >30": 0.4558178752107926,
+     "F1 NO": 0.6657464429815247,
+     "cross-entropy": 0.8514904097370491
+    },
+    "networks + two questions": {
+     "ROC-AUC NO": 0.7228595602020353,
+     "ROC-AUC >30": 0.6820662698778682,
+     "ROC-AUC <30": 0.6970842458718307,
+     "<30 against >30": 0.6383443921320271,
+     "urgency, divided by class shares": 0.4937306812172822,
+     "share of <30 found in the top 20%": 0.4262851600387973,
+     "urgency": 0.4949487833589943,
+     "recall <30": 0.4068865179437439,
+     "precision <30": 0.22936030617823946,
+     "F2 <30": 0.35234335629094576,
+     "F1 >30": 0.472208718198023,
+     "F1 NO": 0.6602942755880141,
+     "cross-entropy": 0.8518310067676779
+    },
+    "networks with evidence + two questions": {
+     "ROC-AUC NO": 0.721278044627647,
+     "ROC-AUC >30": 0.6811880533800453,
+     "ROC-AUC <30": 0.6980057111604152,
+     "<30 against >30": 0.6425331408591234,
+     "urgency, divided by class shares": 0.4904654264414345,
+     "share of <30 found in the top 20%": 0.42289039767216297,
+     "urgency": 0.4927453918804563,
+     "recall <30": 0.37875848690591657,
+     "precision <30": 0.23509933774834438,
+     "F2 <30": 0.33751080380293863,
+     "F1 >30": 0.47102221493565044,
+     "F1 NO": 0.6697031569027799,
+     "cross-entropy": 0.852422977214207
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.7246271462802115,
+     "ROC-AUC >30": 0.6841712759667872,
+     "ROC-AUC <30": 0.6985854362430503,
+     "<30 against >30": 0.6398580396846496,
+     "urgency, divided by class shares": 0.4917723953233411,
+     "share of <30 found in the top 20%": 0.42143549951503395,
+     "urgency": 0.49422814975408275,
+     "recall <30": 0.39233753637245394,
+     "precision <30": 0.2260407935177424,
+     "F2 <30": 0.34201403568106875,
+     "F1 >30": 0.4709650924024641,
+     "F1 NO": 0.6697053211787153,
+     "cross-entropy": 0.8498352325888384
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.7220980463362431,
+     "ROC-AUC >30": 0.68210129972225,
+     "ROC-AUC <30": 0.6983331228239085,
+     "<30 against >30": 0.6421789054435663,
+     "urgency, divided by class shares": 0.48834771374607305,
+     "share of <30 found in the top 20%": 0.4282250242483026,
+     "urgency": 0.492506865167893,
+     "recall <30": 0.3947623666343356,
+     "precision <30": 0.2265516281658781,
+     "F2 <30": 0.3437209695127101,
+     "F1 >30": 0.46055401195588114,
+     "F1 NO": 0.6732456140350878,
+     "cross-entropy": 0.851264982597479
+    }
+   },
+   "shares of the weight": {
+    "networks + naive Bayes with pairs": {
+     "whether": {
+      "networks": 0.5001527872561001,
+      "naive Bayes with pairs": 0.49984721274389987
+     },
+     "when": {
+      "networks": 0.34144505749176535,
+      "naive Bayes with pairs": 0.6585549425082347
+     }
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "whether": {
+      "networks with evidence": 0.5125843093425976,
+      "naive Bayes with pairs": 0.4874156906574025
+     },
+     "when": {
+      "networks with evidence": 0.5000339473998363,
+      "naive Bayes with pairs": 0.4999660526001636
+     }
+    },
+    "networks + two questions": {
+     "whether": {
+      "networks": 0.8028697842275005,
+      "two questions": 0.19713021577249945
+     },
+     "when": {
+      "networks": 0.4381313996350877,
+      "two questions": 0.5618686003649123
+     }
+    },
+    "networks with evidence + two questions": {
+     "whether": {
+      "networks with evidence": 0.7384918612971056,
+      "two questions": 0.2615081387028944
+     },
+     "when": {
+      "networks with evidence": 0.6260931123501704,
+      "two questions": 0.3739068876498296
+     }
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks": 0.5202009943800685,
+      "naive Bayes with pairs": 0.48274402941176386,
+      "two questions": -0.0029450237918323273
+     },
+     "when": {
+      "networks": 0.1259709470095631,
+      "naive Bayes with pairs": 0.5355638335706954,
+      "two questions": 0.33846521941974156
+     }
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks with evidence": 0.47243047931039645,
+      "naive Bayes with pairs": 0.4137493038145558,
+      "two questions": 0.11382021687504768
+     },
+     "when": {
+      "networks with evidence": 0.34954253297604865,
+      "naive Bayes with pairs": 0.3904199292558245,
+      "two questions": 0.26003753776812677
+     }
+    }
+   }
+  },
+  "fold 3": {
+   "chosen size, penalty, epochs": [
+    1.0,
+    0.003,
+    21
+   ],
+   "inner cross-entropy and epochs": {
+    "size 0.3, penalty 0.001": [
+     0.8583317995071411,
+     21
+    ],
+    "size 0.3, penalty 0.003": [
+     0.8595121502876282,
+     21
+    ],
+    "size 1.0, penalty 0.001": [
+     0.8616155385971069,
+     14
+    ],
+    "size 1.0, penalty 0.003": [
+     0.8580584526062012,
+     21
+    ],
+    "size 3.0, penalty 0.001": [
+     0.8736891746520996,
+     3
+    ],
+    "size 3.0, penalty 0.003": [
+     0.8688367605209351,
+     8
+    ]
+   },
+   "factors": [
+    1.0,
+    1.568312185490169,
+    4.4816890703380645
+   ],
+   "inner urgency": 0.4873428708931597,
+   "alone": {
+    "networks": {
+     "ROC-AUC NO": 0.7128180479186643,
+     "ROC-AUC >30": 0.6767122366186494,
+     "ROC-AUC <30": 0.6705372239041839,
+     "<30 against >30": 0.6148010861865263,
+     "urgency, divided by class shares": 0.47490242718424563,
+     "share of <30 found in the top 20%": 0.3802057814796668,
+     "urgency": 0.47513761035737795,
+     "recall <30": 0.3733463988241058,
+     "precision <30": 0.20511440107671602,
+     "F2 <30": 0.32073406852428654,
+     "F1 >30": 0.4704698506076322,
+     "F1 NO": 0.6342089119402152,
+     "cross-entropy": 0.8612557123447335
+    },
+    "naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7087384566717532,
+     "ROC-AUC >30": 0.6735074367039962,
+     "ROC-AUC <30": 0.6765829760600108,
+     "<30 against >30": 0.6200880540037559,
+     "urgency, divided by class shares": 0.47368857272077286,
+     "share of <30 found in the top 20%": 0.3934345908868202,
+     "urgency": 0.4778806246688956,
+     "recall <30": 0.36697697207251345,
+     "precision <30": 0.21424485125858123,
+     "F2 <30": 0.3211835334476844,
+     "F1 >30": 0.4665718349928876,
+     "F1 NO": 0.6458865055661146,
+     "cross-entropy": 0.8625336549744309
+    },
+    "two questions": {
+     "ROC-AUC NO": 0.7011614464208933,
+     "ROC-AUC >30": 0.6652936646056088,
+     "ROC-AUC <30": 0.6715098143934233,
+     "<30 against >30": 0.6159709824612968,
+     "urgency, divided by class shares": 0.47194010109007517,
+     "share of <30 found in the top 20%": 0.38510534051935325,
+     "urgency": 0.47135315521652316,
+     "recall <30": 0.3160215580597746,
+     "precision <30": 0.22419186652763295,
+     "F2 <30": 0.29209310750837786,
+     "F1 >30": 0.46835443037974683,
+     "F1 NO": 0.6536119277614447,
+     "cross-entropy": 0.8699678463951452
+    },
+    "networks with evidence": {
+     "ROC-AUC NO": 0.7127799717657335,
+     "ROC-AUC >30": 0.6766547825851609,
+     "ROC-AUC <30": 0.6784835361619816,
+     "<30 against >30": 0.6215585353110331,
+     "urgency, divided by class shares": 0.4773033168642042,
+     "share of <30 found in the top 20%": 0.3885350318471338,
+     "urgency": 0.47813128228389146,
+     "recall <30": 0.37579617834394907,
+     "precision <30": 0.21276005547850207,
+     "F2 <30": 0.3258560625371739,
+     "F1 >30": 0.47420316441183213,
+     "F1 NO": 0.6343346199026683,
+     "cross-entropy": 0.8601924248511408
+    },
+    "networks with evidence, categories under 1,000 rows merged": {
+     "ROC-AUC NO": 0.7108502353284076,
+     "ROC-AUC >30": 0.6770447749938184,
+     "ROC-AUC <30": 0.672448781048643,
+     "<30 against >30": 0.6194283622802063,
+     "urgency, divided by class shares": 0.4784447363065829,
+     "share of <30 found in the top 20%": 0.37922586967172955,
+     "urgency": 0.47723009798773575,
+     "recall <30": 0.3659970602645762,
+     "precision <30": 0.2094196804037006,
+     "F2 <30": 0.31838717926860455,
+     "F1 >30": 0.47865340474368784,
+     "F1 NO": 0.6346497099509147,
+     "cross-entropy": 0.8622668639954802
+    }
+   },
+   "training": {
+    "ROC-AUC NO": 0.7782939815530858,
+    "ROC-AUC >30": 0.7452551473113763,
+    "ROC-AUC <30": 0.750068502075415,
+    "<30 against >30": 0.7152875254312938,
+    "urgency, divided by class shares": 0.5474916468658183,
+    "share of <30 found in the top 20%": 0.492320819112628,
+    "urgency": 0.5507892443789597,
+    "recall <30": 0.4737932715748415,
+    "precision <30": 0.2751274065685164,
+    "F2 <30": 0.4140039195637355,
+    "F1 >30": 0.5461018841053867,
+    "F1 NO": 0.6922619294677569
+   },
+   "joined": {
+    "networks + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7142533590820564,
+     "ROC-AUC >30": 0.6788819836606141,
+     "ROC-AUC <30": 0.6779250973057487,
+     "<30 against >30": 0.622472945813086,
+     "urgency, divided by class shares": 0.4771264925966931,
+     "share of <30 found in the top 20%": 0.39196472317491426,
+     "urgency": 0.4809207589629005,
+     "recall <30": 0.37971582557569816,
+     "precision <30": 0.21349862258953167,
+     "F2 <30": 0.32855689333559435,
+     "F1 >30": 0.4702826104069905,
+     "F1 NO": 0.6439227731461167,
+     "cross-entropy": 0.858343104836596
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.713168591232565,
+     "ROC-AUC >30": 0.677794561298448,
+     "ROC-AUC <30": 0.6807092170461269,
+     "<30 against >30": 0.6243475563717737,
+     "urgency, divided by class shares": 0.477681695742344,
+     "share of <30 found in the top 20%": 0.39539441450269475,
+     "urgency": 0.48138951218041565,
+     "recall <30": 0.38461538461538464,
+     "precision <30": 0.21817676486937188,
+     "F2 <30": 0.33370175140282266,
+     "F1 >30": 0.46795523906408953,
+     "F1 NO": 0.6425115460743347,
+     "cross-entropy": 0.8586271132060216
+    },
+    "networks + two questions": {
+     "ROC-AUC NO": 0.712949938714095,
+     "ROC-AUC >30": 0.6774022236931343,
+     "ROC-AUC <30": 0.6742449445691814,
+     "<30 against >30": 0.6186337562743962,
+     "urgency, divided by class shares": 0.47599077447452126,
+     "share of <30 found in the top 20%": 0.3865752082312592,
+     "urgency": 0.477516217477349,
+     "recall <30": 0.3591376776090152,
+     "precision <30": 0.21426483484361297,
+     "F2 <30": 0.3163573586534312,
+     "F1 >30": 0.4737777091218043,
+     "F1 NO": 0.6424135846568115,
+     "cross-entropy": 0.86042868743455
+    },
+    "networks with evidence + two questions": {
+     "ROC-AUC NO": 0.7131606491886752,
+     "ROC-AUC >30": 0.6771336756838713,
+     "ROC-AUC <30": 0.6795081893619612,
+     "<30 against >30": 0.6225388306160774,
+     "urgency, divided by class shares": 0.4794988628267069,
+     "share of <30 found in the top 20%": 0.39049485546300833,
+     "urgency": 0.47985994787009156,
+     "recall <30": 0.3488486036256737,
+     "precision <30": 0.22139303482587064,
+     "F2 <30": 0.31282952548330406,
+     "F1 >30": 0.48099325567136725,
+     "F1 NO": 0.6457570624556035,
+     "cross-entropy": 0.8597145980748261
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.7143205360372584,
+     "ROC-AUC >30": 0.6790974132940725,
+     "ROC-AUC <30": 0.6786094447662544,
+     "<30 against >30": 0.6230865411843679,
+     "urgency, divided by class shares": 0.4792551962239662,
+     "share of <30 found in the top 20%": 0.3924546790788829,
+     "urgency": 0.4806670137113754,
+     "recall <30": 0.3753062224399804,
+     "precision <30": 0.21541057367829022,
+     "F2 <30": 0.3267918088737201,
+     "F1 >30": 0.4715650947830174,
+     "F1 NO": 0.6436441374773886,
+     "cross-entropy": 0.85811945501957
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.713315633188881,
+     "ROC-AUC >30": 0.6778786073657306,
+     "ROC-AUC <30": 0.6808746246167079,
+     "<30 against >30": 0.6245152213069766,
+     "urgency, divided by class shares": 0.47968844104036706,
+     "share of <30 found in the top 20%": 0.3914747672709456,
+     "urgency": 0.48190610820666024,
+     "recall <30": 0.3728564429201372,
+     "precision <30": 0.2172423636882672,
+     "F2 <30": 0.32613353904174164,
+     "F1 >30": 0.473363536947352,
+     "F1 NO": 0.6462212486308871,
+     "cross-entropy": 0.858588336963214
+    }
+   },
+   "shares of the weight": {
+    "networks + naive Bayes with pairs": {
+     "whether": {
+      "networks": 0.5132207408603721,
+      "naive Bayes with pairs": 0.48677925913962794
+     },
+     "when": {
+      "networks": 0.3844193243673647,
+      "naive Bayes with pairs": 0.6155806756326353
+     }
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "whether": {
+      "networks with evidence": 0.545287703221971,
+      "naive Bayes with pairs": 0.4547122967780291
+     },
+     "when": {
+      "networks with evidence": 0.5000018183438115,
+      "naive Bayes with pairs": 0.4999981816561886
+     }
+    },
+    "networks + two questions": {
+     "whether": {
+      "networks": 0.8179886744912768,
+      "two questions": 0.18201132550872326
+     },
+     "when": {
+      "networks": 0.4100930509521951,
+      "two questions": 0.5899069490478048
+     }
+    },
+    "networks with evidence + two questions": {
+     "whether": {
+      "networks with evidence": 0.7496029872745416,
+      "two questions": 0.2503970127254584
+     },
+     "when": {
+      "networks with evidence": 0.5124225324707383,
+      "two questions": 0.4875774675292616
+     }
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks": 0.5404934221455927,
+      "naive Bayes with pairs": 0.48041175283004983,
+      "two questions": -0.020905174975642586
+     },
+     "when": {
+      "networks": 0.18122088112743998,
+      "naive Bayes with pairs": 0.45798528814791134,
+      "two questions": 0.3607938307246489
+     }
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks with evidence": 0.5078612102276217,
+      "naive Bayes with pairs": 0.39073437522146326,
+      "two questions": 0.10140441455091503
+     },
+     "when": {
+      "networks with evidence": 0.3332973993095053,
+      "naive Bayes with pairs": 0.3334816875374757,
+      "two questions": 0.33322091315301916
+     }
+    }
+   }
+  },
+  "fold 4": {
+   "chosen size, penalty, epochs": [
+    0.3,
+    0.001,
+    22
+   ],
+   "inner cross-entropy and epochs": {
+    "size 0.3, penalty 0.001": [
+     0.8587160110473633,
+     22
+    ],
+    "size 0.3, penalty 0.003": [
+     0.859824001789093,
+     25
+    ],
+    "size 1.0, penalty 0.001": [
+     0.8619948625564575,
+     14
+    ],
+    "size 1.0, penalty 0.003": [
+     0.8589361906051636,
+     25
+    ],
+    "size 3.0, penalty 0.001": [
+     0.8733960390090942,
+     4
+    ],
+    "size 3.0, penalty 0.003": [
+     0.8692933320999146,
+     5
+    ]
+   },
+   "factors": [
+    1.0,
+    1.3840306459807512,
+    4.0551999668446745
+   ],
+   "inner urgency": 0.4868359257847163,
+   "alone": {
+    "networks": {
+     "ROC-AUC NO": 0.7147720292689641,
+     "ROC-AUC >30": 0.6764159801980056,
+     "ROC-AUC <30": 0.6820945286281014,
+     "<30 against >30": 0.6239312706126997,
+     "urgency, divided by class shares": 0.4747156609158682,
+     "share of <30 found in the top 20%": 0.39255996084189915,
+     "urgency": 0.4743067019105365,
+     "recall <30": 0.328928046989721,
+     "precision <30": 0.20683287165281625,
+     "F2 <30": 0.29419490412398214,
+     "F1 >30": 0.475571562793611,
+     "F1 NO": 0.6531536388140162,
+     "cross-entropy": 0.8585916293718487
+    },
+    "naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7122867876203615,
+     "ROC-AUC >30": 0.6768192663413858,
+     "ROC-AUC <30": 0.6858799340976676,
+     "<30 against >30": 0.6286930616395603,
+     "urgency, divided by class shares": 0.4782394031957109,
+     "share of <30 found in the top 20%": 0.3999021047479197,
+     "urgency": 0.4797471617306104,
+     "recall <30": 0.37591776798825255,
+     "precision <30": 0.2140468227424749,
+     "F2 <30": 0.32653061224489793,
+     "F1 >30": 0.45704495390389166,
+     "F1 NO": 0.6556659190430417,
+     "cross-entropy": 0.8591710247227754
+    },
+    "two questions": {
+     "ROC-AUC NO": 0.7034825614342384,
+     "ROC-AUC >30": 0.6662406161698695,
+     "ROC-AUC <30": 0.6824046947827802,
+     "<30 against >30": 0.6258541911921525,
+     "urgency, divided by class shares": 0.4778486868820599,
+     "share of <30 found in the top 20%": 0.40283896231032795,
+     "urgency": 0.477602465866473,
+     "recall <30": 0.33822809593734704,
+     "precision <30": 0.22362459546925567,
+     "F2 <30": 0.30678387497780146,
+     "F1 >30": 0.47779833487511564,
+     "F1 NO": 0.6482251877465017,
+     "cross-entropy": 0.8662794754349438
+    },
+    "networks with evidence": {
+     "ROC-AUC NO": 0.7168461241847466,
+     "ROC-AUC >30": 0.6780007480991437,
+     "ROC-AUC <30": 0.6852295963879397,
+     "<30 against >30": 0.6250643997347611,
+     "urgency, divided by class shares": 0.47718717378371694,
+     "share of <30 found in the top 20%": 0.3866862457170827,
+     "urgency": 0.47927578453401737,
+     "recall <30": 0.3392070484581498,
+     "precision <30": 0.21388888888888888,
+     "F2 <30": 0.30362776025236593,
+     "F1 >30": 0.4684466019417476,
+     "F1 NO": 0.6657529914079384,
+     "cross-entropy": 0.8565092784227009
+    },
+    "networks with evidence, categories under 1,000 rows merged": {
+     "ROC-AUC NO": 0.7159566001974945,
+     "ROC-AUC >30": 0.6779137013601977,
+     "ROC-AUC <30": 0.6837371211524771,
+     "<30 against >30": 0.625519274295178,
+     "urgency, divided by class shares": 0.47659187770772854,
+     "share of <30 found in the top 20%": 0.39255996084189915,
+     "urgency": 0.4780304744455702,
+     "recall <30": 0.33480176211453744,
+     "precision <30": 0.21137206427688504,
+     "F2 <30": 0.29978962131837306,
+     "F1 >30": 0.4665852665852666,
+     "F1 NO": 0.6677165354330709,
+     "cross-entropy": 0.8572430355902275
+    }
+   },
+   "training": {
+    "ROC-AUC NO": 0.7761397295892221,
+    "ROC-AUC >30": 0.7408715738612869,
+    "ROC-AUC <30": 0.7479970986883585,
+    "<30 against >30": 0.7114648493387254,
+    "urgency, divided by class shares": 0.546032445927979,
+    "share of <30 found in the top 20%": 0.48439405023165083,
+    "urgency": 0.5468954627575057,
+    "recall <30": 0.44391611801999514,
+    "precision <30": 0.27787529573380143,
+    "F2 <30": 0.3965280651695672,
+    "F1 >30": 0.5315867745024141,
+    "F1 NO": 0.7125715486005356
+   },
+   "joined": {
+    "networks + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7168082908796938,
+     "ROC-AUC >30": 0.6802146733665808,
+     "ROC-AUC <30": 0.6880749630605533,
+     "<30 against >30": 0.6305948537473411,
+     "urgency, divided by class shares": 0.4807270967525545,
+     "share of <30 found in the top 20%": 0.39500734214390604,
+     "urgency": 0.47939362902857424,
+     "recall <30": 0.34459128732256483,
+     "precision <30": 0.21568627450980393,
+     "F2 <30": 0.30779993004547046,
+     "F1 >30": 0.4762277747317302,
+     "F1 NO": 0.6541531823085222,
+     "cross-entropy": 0.8552153163614834
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7177302202545621,
+     "ROC-AUC >30": 0.6806635669861841,
+     "ROC-AUC <30": 0.6888256698878682,
+     "<30 against >30": 0.6302827494755776,
+     "urgency, divided by class shares": 0.481443201837274,
+     "share of <30 found in the top 20%": 0.39402838962310327,
+     "urgency": 0.48162949763079616,
+     "recall <30": 0.36612824278022515,
+     "precision <30": 0.2147573930519667,
+     "F2 <30": 0.3208923208923209,
+     "F1 >30": 0.4735932096824898,
+     "F1 NO": 0.6504029623175779,
+     "cross-entropy": 0.8545139912557479
+    },
+    "networks + two questions": {
+     "ROC-AUC NO": 0.7150094286048126,
+     "ROC-AUC >30": 0.6777948908651428,
+     "ROC-AUC <30": 0.6857910916283669,
+     "<30 against >30": 0.6289495122921008,
+     "urgency, divided by class shares": 0.4820214775218219,
+     "share of <30 found in the top 20%": 0.39745472344591287,
+     "urgency": 0.47970308128603883,
+     "recall <30": 0.3411649534997553,
+     "precision <30": 0.21585630226076186,
+     "F2 <30": 0.3056749407946671,
+     "F1 >30": 0.4744525547445255,
+     "F1 NO": 0.6589817483189241,
+     "cross-entropy": 0.857026534838293
+    },
+    "networks with evidence + two questions": {
+     "ROC-AUC NO": 0.7169639472199876,
+     "ROC-AUC >30": 0.6792089983209255,
+     "ROC-AUC <30": 0.6875471749900504,
+     "<30 against >30": 0.6293080073386225,
+     "urgency, divided by class shares": 0.48320001037376786,
+     "share of <30 found in the top 20%": 0.3935389133627019,
+     "urgency": 0.47978398839458186,
+     "recall <30": 0.3401860009789525,
+     "precision <30": 0.2169840774274118,
+     "F2 <30": 0.3054945054945055,
+     "F1 >30": 0.47253886010362695,
+     "F1 NO": 0.6613185995856133,
+     "cross-entropy": 0.8553631602532912
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.7168176096052042,
+     "ROC-AUC >30": 0.6807210292554499,
+     "ROC-AUC <30": 0.688852093901434,
+     "<30 against >30": 0.6324719959715047,
+     "urgency, divided by class shares": 0.4814307919447316,
+     "share of <30 found in the top 20%": 0.4008810572687225,
+     "urgency": 0.4839455047786272,
+     "recall <30": 0.3803230543318649,
+     "precision <30": 0.2170391061452514,
+     "F2 <30": 0.33058202859087815,
+     "F1 >30": 0.46495421764848877,
+     "F1 NO": 0.6563002680965148,
+     "cross-entropy": 0.8547534276903561
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.717720853494384,
+     "ROC-AUC >30": 0.6810075791643518,
+     "ROC-AUC <30": 0.6894763386501579,
+     "<30 against >30": 0.632078593015264,
+     "urgency, divided by class shares": 0.4846922781946636,
+     "share of <30 found in the top 20%": 0.3969652471855115,
+     "urgency": 0.48269352868650545,
+     "recall <30": 0.33480176211453744,
+     "precision <30": 0.22514812376563528,
+     "F2 <30": 0.3050847457627119,
+     "F1 >30": 0.4937490585931616,
+     "F1 NO": 0.6492467817036428,
+     "cross-entropy": 0.8541939990148103
+    }
+   },
+   "shares of the weight": {
+    "networks + naive Bayes with pairs": {
+     "whether": {
+      "networks": 0.5519490552750842,
+      "naive Bayes with pairs": 0.4480509447249158
+     },
+     "when": {
+      "networks": 0.4498880777249462,
+      "naive Bayes with pairs": 0.5501119222750537
+     }
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "whether": {
+      "networks with evidence": 0.6261331582342774,
+      "naive Bayes with pairs": 0.37386684176572244
+     },
+     "when": {
+      "networks with evidence": 0.5000193095091123,
+      "naive Bayes with pairs": 0.4999806904908876
+     }
+    },
+    "networks + two questions": {
+     "whether": {
+      "networks": 0.8376189462366249,
+      "two questions": 0.16238105376337508
+     },
+     "when": {
+      "networks": 0.37358564727574517,
+      "two questions": 0.6264143527242548
+     }
+    },
+    "networks with evidence + two questions": {
+     "whether": {
+      "networks with evidence": 0.8522733316753724,
+      "two questions": 0.14772666832462752
+     },
+     "when": {
+      "networks with evidence": 0.49992779807163185,
+      "two questions": 0.5000722019283682
+     }
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks": 0.5736860787179489,
+      "naive Bayes with pairs": 0.45607139599683544,
+      "two questions": -0.02975747471478437
+     },
+     "when": {
+      "networks": 0.22264913580389942,
+      "naive Bayes with pairs": 0.3954263865194702,
+      "two questions": 0.3819244776766304
+     }
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks with evidence": 0.6156230605645483,
+      "naive Bayes with pairs": 0.3627561340672009,
+      "two questions": 0.021620805368250975
+     },
+     "when": {
+      "networks with evidence": 0.3331733286243233,
+      "naive Bayes with pairs": 0.33341213399993014,
+      "two questions": 0.33341453737574667
+     }
+    }
+   }
+  },
+  "fold 5": {
+   "chosen size, penalty, epochs": [
+    1.0,
+    0.003,
+    23
+   ],
+   "inner cross-entropy and epochs": {
+    "size 0.3, penalty 0.001": [
+     0.8609347343444824,
+     22
+    ],
+    "size 0.3, penalty 0.003": [
+     0.8611108064651489,
+     23
+    ],
+    "size 1.0, penalty 0.001": [
+     0.8634716272354126,
+     11
+    ],
+    "size 1.0, penalty 0.003": [
+     0.8600407838821411,
+     23
+    ],
+    "size 3.0, penalty 0.001": [
+     0.8746250867843628,
+     2
+    ],
+    "size 3.0, penalty 0.003": [
+     0.8694765567779541,
+     5
+    ]
+   },
+   "factors": [
+    1.0,
+    1.3840306459807512,
+    3.857425530696974
+   ],
+   "inner urgency": 0.48451287239624646,
+   "alone": {
+    "networks": {
+     "ROC-AUC NO": 0.7169559028288246,
+     "ROC-AUC >30": 0.6809626273555899,
+     "ROC-AUC <30": 0.6873796808412056,
+     "<30 against >30": 0.6331837623598269,
+     "urgency, divided by class shares": 0.4785715104218582,
+     "share of <30 found in the top 20%": 0.4022482893450635,
+     "urgency": 0.48382739506187383,
+     "recall <30": 0.39833822091886606,
+     "precision <30": 0.21240552514985667,
+     "F2 <30": 0.33899010065718327,
+     "F1 >30": 0.4661146394404695,
+     "F1 NO": 0.6463774450879686,
+     "cross-entropy": 0.855733720076556
+    },
+    "naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7132611299419203,
+     "ROC-AUC >30": 0.6774521885808618,
+     "ROC-AUC <30": 0.6863577830397598,
+     "<30 against >30": 0.6325460750310511,
+     "urgency, divided by class shares": 0.47970101112849317,
+     "share of <30 found in the top 20%": 0.3998044965786901,
+     "urgency": 0.4817434814121566,
+     "recall <30": 0.36950146627565983,
+     "precision <30": 0.21563034797490016,
+     "F2 <30": 0.32335329341317365,
+     "F1 >30": 0.46967514802368376,
+     "F1 NO": 0.6522020027996124,
+     "cross-entropy": 0.8574383556849328
+    },
+    "two questions": {
+     "ROC-AUC NO": 0.7037118531790522,
+     "ROC-AUC >30": 0.6655444218231654,
+     "ROC-AUC <30": 0.6865455521409164,
+     "<30 against >30": 0.6306880585880299,
+     "urgency, divided by class shares": 0.47786408512941997,
+     "share of <30 found in the top 20%": 0.4056695992179863,
+     "urgency": 0.47744864678086313,
+     "recall <30": 0.3651026392961877,
+     "precision <30": 0.2252714113389626,
+     "F2 <30": 0.3247826086956522,
+     "F1 >30": 0.4527594358848944,
+     "F1 NO": 0.6548038957620427,
+     "cross-entropy": 0.86471399197991
+    },
+    "networks with evidence": {
+     "ROC-AUC NO": 0.7169196082582007,
+     "ROC-AUC >30": 0.6805223018028767,
+     "ROC-AUC <30": 0.687844911917091,
+     "<30 against >30": 0.6354191465830709,
+     "urgency, divided by class shares": 0.480465115960152,
+     "share of <30 found in the top 20%": 0.4046920821114369,
+     "urgency": 0.4850318663409361,
+     "recall <30": 0.3548387096774194,
+     "precision <30": 0.22490706319702602,
+     "F2 <30": 0.31808622502628814,
+     "F1 >30": 0.46922202371284716,
+     "F1 NO": 0.6677873502836731,
+     "cross-entropy": 0.8558004533529061
+    },
+    "networks with evidence, categories under 1,000 rows merged": {
+     "ROC-AUC NO": 0.7149101684772605,
+     "ROC-AUC >30": 0.6790475025468788,
+     "ROC-AUC <30": 0.686363672421073,
+     "<30 against >30": 0.6336041726968296,
+     "urgency, divided by class shares": 0.4786304697251806,
+     "share of <30 found in the top 20%": 0.39638318670576733,
+     "urgency": 0.4819531899816027,
+     "recall <30": 0.3460410557184751,
+     "precision <30": 0.2218740206831714,
+     "F2 <30": 0.3112087912087912,
+     "F1 >30": 0.4680539749634206,
+     "F1 NO": 0.6665968037725962,
+     "cross-entropy": 0.858231407420964
+    }
+   },
+   "training": {
+    "ROC-AUC NO": 0.7759049850168349,
+    "ROC-AUC >30": 0.7423243523443699,
+    "ROC-AUC <30": 0.7425670523301336,
+    "<30 against >30": 0.705552093273813,
+    "urgency, divided by class shares": 0.5437645804880465,
+    "share of <30 found in the top 20%": 0.47908281497743627,
+    "urgency": 0.5463595256502254,
+    "recall <30": 0.4306622758873033,
+    "precision <30": 0.28234447465216694,
+    "F2 <30": 0.38971789324974615,
+    "F1 >30": 0.5320827202877227,
+    "F1 NO": 0.7172779634132072
+   },
+   "joined": {
+    "networks + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.7187641261823475,
+     "ROC-AUC >30": 0.682928501416576,
+     "ROC-AUC <30": 0.6907612373902636,
+     "<30 against >30": 0.6375960449165518,
+     "urgency, divided by class shares": 0.48329041399812683,
+     "share of <30 found in the top 20%": 0.40615835777126097,
+     "urgency": 0.4849309640054371,
+     "recall <30": 0.3778103616813294,
+     "precision <30": 0.21719584152851926,
+     "F2 <30": 0.3291322489994039,
+     "F1 >30": 0.47136704418567554,
+     "F1 NO": 0.6542935988312321,
+     "cross-entropy": 0.852890541969211
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "ROC-AUC NO": 0.717359079818374,
+     "ROC-AUC >30": 0.6816300581088782,
+     "ROC-AUC <30": 0.6898703182273106,
+     "<30 against >30": 0.6376338887275749,
+     "urgency, divided by class shares": 0.48332302568909186,
+     "share of <30 found in the top 20%": 0.40811339198435975,
+     "urgency": 0.4863089045740045,
+     "recall <30": 0.3514173998044966,
+     "precision <30": 0.2276036720481165,
+     "F2 <30": 0.31693555496782155,
+     "F1 >30": 0.47776183644189385,
+     "F1 NO": 0.664229322312298,
+     "cross-entropy": 0.853835851794637
+    },
+    "networks + two questions": {
+     "ROC-AUC NO": 0.716970569484017,
+     "ROC-AUC >30": 0.6800828030417057,
+     "ROC-AUC <30": 0.69017452280086,
+     "<30 against >30": 0.6346083716014537,
+     "urgency, divided by class shares": 0.48336154735404663,
+     "share of <30 found in the top 20%": 0.4095796676441838,
+     "urgency": 0.4857750292601171,
+     "recall <30": 0.36950146627565983,
+     "precision <30": 0.22661870503597123,
+     "F2 <30": 0.328125,
+     "F1 >30": 0.46978791516606644,
+     "F1 NO": 0.659412172614285,
+     "cross-entropy": 0.8551133910769686
+    },
+    "networks with evidence + two questions": {
+     "ROC-AUC NO": 0.717308706699026,
+     "ROC-AUC >30": 0.6803675343003985,
+     "ROC-AUC <30": 0.6913079883207558,
+     "<30 against >30": 0.6376273138432355,
+     "urgency, divided by class shares": 0.4831220352456582,
+     "share of <30 found in the top 20%": 0.40811339198435975,
+     "urgency": 0.48735831758208703,
+     "recall <30": 0.37732160312805474,
+     "precision <30": 0.2260614934114202,
+     "F2 <30": 0.33278730925079747,
+     "F1 >30": 0.4675135528764463,
+     "F1 NO": 0.6617740906190173,
+     "cross-entropy": 0.8545638614208378
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.7188184960252464,
+     "ROC-AUC >30": 0.6826008688634203,
+     "ROC-AUC <30": 0.691636802094793,
+     "<30 against >30": 0.6377193622239868,
+     "urgency, divided by class shares": 0.4855027035828054,
+     "share of <30 found in the top 20%": 0.4115347018572825,
+     "urgency": 0.48505317578615453,
+     "recall <30": 0.3567937438905181,
+     "precision <30": 0.22572665429808286,
+     "F2 <30": 0.3196706953932387,
+     "F1 >30": 0.4794007490636704,
+     "F1 NO": 0.6560880829015544,
+     "cross-entropy": 0.852795845041762
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "ROC-AUC NO": 0.7175940463557761,
+     "ROC-AUC >30": 0.6813848553601033,
+     "ROC-AUC <30": 0.6915848192903439,
+     "<30 against >30": 0.6390231770789134,
+     "urgency, divided by class shares": 0.484178282020369,
+     "share of <30 found in the top 20%": 0.4046920821114369,
+     "urgency": 0.4858658554232533,
+     "recall <30": 0.36119257086999024,
+     "precision <30": 0.2293606455617629,
+     "F2 <30": 0.32395230580396284,
+     "F1 >30": 0.46662872937159583,
+     "F1 NO": 0.667016531094201,
+     "cross-entropy": 0.8535027746278092
+    }
+   },
+   "shares of the weight": {
+    "networks + naive Bayes with pairs": {
+     "whether": {
+      "networks": 0.5009228161960946,
+      "naive Bayes with pairs": 0.49907718380390537
+     },
+     "when": {
+      "networks": 0.37047543660485177,
+      "naive Bayes with pairs": 0.6295245633951482
+     }
+    },
+    "networks with evidence + naive Bayes with pairs": {
+     "whether": {
+      "networks with evidence": 0.5189192396062151,
+      "naive Bayes with pairs": 0.4810807603937849
+     },
+     "when": {
+      "networks with evidence": 0.5117611571151591,
+      "naive Bayes with pairs": 0.48823884288484093
+     }
+    },
+    "networks + two questions": {
+     "whether": {
+      "networks": 0.8068563489871879,
+      "two questions": 0.19314365101281208
+     },
+     "when": {
+      "networks": 0.3086640999177263,
+      "two questions": 0.6913359000822736
+     }
+    },
+    "networks with evidence + two questions": {
+     "whether": {
+      "networks with evidence": 0.7462029031789514,
+      "two questions": 0.25379709682104856
+     },
+     "when": {
+      "networks with evidence": 0.5387347581886095,
+      "two questions": 0.46126524181139056
+     }
+    },
+    "networks + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks": 0.5236655784860831,
+      "naive Bayes with pairs": 0.49813954086674067,
+      "two questions": -0.021805119352823733
+     },
+     "when": {
+      "networks": 0.0857566951878417,
+      "naive Bayes with pairs": 0.4614149271483206,
+      "two questions": 0.4528283776638377
+     }
+    },
+    "networks with evidence + naive Bayes with pairs + two questions": {
+     "whether": {
+      "networks with evidence": 0.5047306580219568,
+      "naive Bayes with pairs": 0.39177039170369404,
+      "two questions": 0.10349895027434908
+     },
+     "when": {
+      "networks with evidence": 0.3333640275144165,
+      "naive Bayes with pairs": 0.3333014366853773,
+      "two questions": 0.33333453580020633
+     }
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.00030204962243796096,
+    -0.006123902574293405,
+    0.008568241171639568,
+    -0.002577533462815973,
+    -0.005456778259252504
+   ],
+   "recall NO": [
+    0.0034440842787683,
+    0.008818163389418099,
+    -0.0170143812031599,
+    0.02634245187436668,
+    0.026942165501873783
+   ],
+   "F1 NO": [
+    0.001977695413711178,
+    0.0016375147610340202,
+    -0.006675536561784101,
+    0.013415133187727246,
+    0.012384853512256822
+   ],
+   "F2 NO": [
+    0.0028807083567670144,
+    0.006012315043806171,
+    -0.01334245712166049,
+    0.021494420248811763,
+    0.021466859597802812
+   ],
+   "ROC-AUC NO": [
+    0.0012122397253878647,
+    -0.0027991054648571767,
+    -3.807615293083266e-05,
+    0.0024204488863702744,
+    0.0007032313101834609
+   ],
+   "precision >30": [
+    0.004724764583514673,
+    5.367072924444827e-05,
+    -0.005208137056551987,
+    0.00642743452567307,
+    0.012215499433190835
+   ],
+   "recall >30": [
+    0.015937499999999993,
+    -0.01652634861241037,
+    0.007670632435817115,
+    0.01782921488895839,
+    0.0031284217112467205
+   ],
+   "F1 >30": [
+    0.011648993874509128,
+    -0.009410071962410005,
+    0.0010165556083603366,
+    0.012619688321029665,
+    0.007373987653606973
+   ],
+   "F2 >30": [
+    0.014461351256055577,
+    -0.01391693059096144,
+    0.0049552662959803095,
+    0.01585176891222223,
+    0.004760752749999209
+   ],
+   "ROC-AUC >30": [
+    0.00284785115303976,
+    -0.0008030265053577956,
+    -5.74540334885576e-05,
+    0.001715091855216233,
+    0.0020360726000140383
+   ],
+   "precision <30": [
+    0.008827491721308312,
+    -0.0032836307264579867,
+    0.0038221564651532702,
+    0.012574828442108332,
+    0.012021909135401382
+   ],
+   "recall <30": [
+    -0.004870920603994133,
+    -0.004849660523763344,
+    0.023027927486526267,
+    -0.03573176700930003,
+    -0.016617790811339184
+   ],
+   "F1 <30": [
+    0.006440745912857426,
+    -0.003920132311619029,
+    0.009258285500246266,
+    0.0003810327268659597,
+    0.004657584862363007
+   ],
+   "F2 <30": [
+    0.0018042111503547287,
+    -0.004431473100284189,
+    0.01577854315732896,
+    -0.016151817271220947,
+    -0.005207972693636986
+   ],
+   "ROC-AUC <30": [
+    0.0025133794657887787,
+    0.000741435046721195,
+    0.007946312257797739,
+    0.003537176239623352,
+    0.005092812442796357
+   ],
+   "macro-F1": [
+    0.006689145067025892,
+    -0.003897563170998375,
+    0.0011997681822741302,
+    0.008805284745207587,
+    0.008138808676075637
+   ],
+   "accuracy": [
+    0.006875852660300108,
+    -0.0015810707665466772,
+    -0.003933781347320142,
+    0.016441798219260395,
+    0.013761467889908285
+   ],
+   "urgency": [
+    0.005143633479525067,
+    -0.004068010100553354,
+    0.003373187401301714,
+    0.00329433474584534,
+    0.004850289490742232
+   ]
+  },
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.005592545879408273,
+    -0.014147365594913586,
+    0.012195827571568563,
+    0.0006774447391399985,
+    0.0010349251192758313
+   ],
+   "recall NO": [
+    0.018334683954619124,
+    0.05128724913845528,
+    -0.02805347376949563,
+    0.017831813576494437,
+    0.0302846146054897
+   ],
+   "F1 NO": [
+    0.00735198920387814,
+    0.02112876932951202,
+    -0.011551885663446337,
+    0.010087072364896699,
+    0.01712669930075328
+   ],
+   "F2 NO": [
+    0.014154399623244385,
+    0.03977517324876878,
+    -0.022147348652162724,
+    0.01491152276312091,
+    0.025332728460133902
+   ],
+   "ROC-AUC NO": [
+    0.001809389932050598,
+    0.002799715336045727,
+    0.004041515093980319,
+    0.004559336564385119,
+    0.004412694856626098
+   ],
+   "precision >30": [
+    0.013047071470544791,
+    0.008869364852677253,
+    -0.007783104379003314,
+    0.007507978150562589,
+    0.009300258481140078
+   ],
+   "recall >30": [
+    -0.007968749999999969,
+    -0.026348612410352357,
+    0.023481527864746388,
+    0.014701282452299014,
+    -0.005161895823556972
+   ],
+   "F1 >30": [
+    0.0006996924511418201,
+    -0.01082998850868927,
+    0.00763132941894451,
+    0.011401648037855927,
+    0.0016272085424198779
+   ],
+   "F2 >30": [
+    -0.004855227513749449,
+    -0.020572973177000464,
+    0.0170866093398529,
+    0.013446104250252333,
+    -0.002544562379611981
+   ],
+   "ROC-AUC >30": [
+    0.0031718881027252843,
+    0.0034529035244623696,
+    0.0031473458811647204,
+    0.0011814817577578962,
+    0.004147908177371207
+   ],
+   "precision <30": [
+    0.002502853760622342,
+    0.011219756903896427,
+    -0.0014847957800791511,
+    -0.00015793385358603418,
+    0.011446635698470264
+   ],
+   "recall <30": [
+    -0.005358012664393563,
+    -0.03249272550921434,
+    0.00881920627143562,
+    -0.03671071953010274,
+    -0.006353861192570864
+   ],
+   "F1 <30": [
+    0.0008415263903430725,
+    -0.00011185717162781605,
+    0.0011531608025641127,
+    -0.010424768946060037,
+    0.006975891102237897
+   ],
+   "F2 <30": [
+    -0.001819501873658813,
+    -0.015096397038412368,
+    0.004672529089489508,
+    -0.022902851992532003,
+    0.0008099069771725365
+   ],
+   "ROC-AUC <30": [
+    -0.0032720510934186597,
+    0.003179119292116339,
+    0.0019005601019708163,
+    -0.0006503377097278884,
+    0.003924701735889102
+   ],
+   "macro-F1": [
+    0.002964402681787659,
+    0.0033956412163982375,
+    -0.00092246514731259,
+    0.003687983818897511,
+    0.008576599648470407
+   ],
+   "accuracy": [
+    0.006493860845839028,
+    0.014720314033366044,
+    -0.005955307873026339,
+    0.010651663298192005,
+    0.013816076889471396
+   ],
+   "urgency": [
+    0.0020773932604537526,
+    -0.0015992054058631688,
+    0.000250657614995875,
+    -0.0004713771965930147,
+    0.006521271606781898
+   ]
+  },
+  "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.011522079390189455,
+    -0.026273354053088505,
+    0.005937465905835548,
+    -0.00724275100475702,
+    -0.00515226309693495
+   ],
+   "recall NO": [
+    0.025324149108589933,
+    0.0734846949118183,
+    -0.01802714198906219,
+    0.03232016210739608,
+    0.01843411323812416
+   ],
+   "F1 NO": [
+    0.00858867300292665,
+    0.028842708700452024,
+    -0.008373369986330537,
+    0.014792183678050241,
+    0.007748864074564654
+   ],
+   "F2 NO": [
+    0.01899101051364338,
+    0.05670850007482797,
+    -0.014604969693213898,
+    0.02577823007355129,
+    0.014396924037922587
+   ],
+   "ROC-AUC NO": [
+    -0.0022270151994985277,
+    -0.0032341708291770965,
+    -0.0016369381505583203,
+    0.00035612302110676897,
+    -0.0017075371256910499
+   ],
+   "precision >30": [
+    0.012713307324097312,
+    0.010647010271381097,
+    -0.009288394885411277,
+    0.007588151617084926,
+    0.007112056964508784
+   ],
+   "recall >30": [
+    -0.04828125,
+    -0.05737449329591521,
+    0.02489041953663118,
+    -0.018767594619956196,
+    -0.01845768809635534
+   ],
+   "F1 >30": [
+    -0.0218614866166153,
+    -0.026170302772326348,
+    0.007615768454638294,
+    -0.00613233714214978,
+    -0.006305769439679143
+   ],
+   "F2 >30": [
+    -0.038532838586311124,
+    -0.04548586132634247,
+    0.017933343150294434,
+    -0.013836442337987032,
+    -0.013739136946439134
+   ],
+   "ROC-AUC >30": [
+    -0.0012548480083858227,
+    -0.0026861943409756117,
+    -0.002373365292823615,
+    -0.0025291209774672696,
+    -0.0017985603249485171
+   ],
+   "precision <30": [
+    -0.01466822271636209,
+    0.010023853675671685,
+    -0.001525658807212199,
+    -0.0027826185174427975,
+    -0.0006591794340630175
+   ],
+   "recall <30": [
+    0.0029225523623965244,
+    -0.03734238603297768,
+    -0.018128368446839738,
+    -0.025942241801272636,
+    -0.0004887585532746819
+   ],
+   "F1 <30": [
+    -0.011348727774444178,
+    -0.002330183718793344,
+    -0.005879608813671333,
+    -0.00961406485518973,
+    -0.0006408358849094853
+   ],
+   "F2 <30": [
+    -0.005295276419764683,
+    -0.01854734873806746,
+    -0.011505468177831102,
+    -0.01750870121986825,
+    -0.0005777532326756707
+   ],
+   "ROC-AUC <30": [
+    -0.008512556390365189,
+    -0.0023748442031662487,
+    -0.00039604417400485037,
+    -0.0035885495780704213,
+    -0.0036929425620659817
+   ],
+   "macro-F1": [
+    -0.008207180462711017,
+    0.00011407406977737011,
+    -0.0022124034484545807,
+    -0.0003180727730964228,
+    0.00026741958332532345
+   ],
+   "accuracy": [
+    -0.002892223738062749,
+    0.01526551084941663,
+    -0.0030596077145823575,
+    0.007975091495056597,
+    0.0034403669724770714
+   ],
+   "urgency": [
+    -0.006189363344484444,
+    -0.005291647603313909,
+    -0.004087689903174374,
+    -0.0029496182279891703,
+    0.0002884471340698913
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6955307549152093,
+   "recall NO": 0.6356665800159259,
+   "F1 NO": 0.6636292802689342,
+   "F2 NO": 0.6464397897513182,
+   "ROC-AUC NO": 0.7178110558232168,
+   "precision >30": 0.4883782457306987,
+   "recall >30": 0.4463353370953048,
+   "F1 >30": 0.46557635633838856,
+   "F2 >30": 0.45365654579636294,
+   "ROC-AUC >30": 0.6800628324267485,
+   "precision <30": 0.22229208099249648,
+   "recall <30": 0.3720496981263082,
+   "F1 <30": 0.27799056796193483,
+   "F2 <30": 0.3275409316093472,
+   "ROC-AUC <30": 0.6884750964093769,
+   "macro-F1": 0.46906540152308585,
+   "accuracy": 0.5400373794167411,
+   "urgency": 0.4855821894055567
+  },
+  "training urgency": 0.549538174472468,
+  "urgency differences": {
+   "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0025186870033721996,
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0013557479759550683,
+   "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": -0.0036459743889784013
+  }
+ },
+ "number_of_models": 57,
+ "margin": 0.013866685547597834
+}

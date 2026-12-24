@@ -4033,3 +4033,264 @@ Not needed
 
 ### Ideas this raises
 - Use this schedule whenever a network is part of a combination; one network is then enough.
+
+## naive_bayes_with_pairs_and_perceptrons_and_logistic_regressions_by_question_averaged__evidence_of_columns_and_pairs_and_columns_one_hot_with_corrections_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/naive_bayes_with_pairs_and_perceptrons_and_logistic_regressions_by_question_averaged__evidence_of_columns_and_pairs_and_columns_one_hot_with_corrections_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+
+**Lectures:** 2 (bias and variance, penalties), 3, 4, 5, 9. Averaging different models is not a named method in NOTES.md; `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` is the taught version.
+
+**Compared with:** categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Direction:** Combining models that find different things
+
+**Researcher was in:** BROAD
+
+**Motivated by:** `averages_of_different_kinds_of_models__gain_split_into_less_noise_and_different_knowledge`. With equal numbers of patients, the kernel with the products was worse than two kernels, so that gain was less noise. Only averages with naive Bayes beat averages of the same kind: with the networks for NO and `>30`, with the two questions model for `<30`. These three are therefore joined, and not the kernel and the products.
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of each of the three parts alone on every fold.
+- Why we expect it: (a) the parts hold lasting differences: naive Bayes counts, the networks learn their own combinations, and the two questions model treats timing separately. (b) Still, more than half of the gain over one model is only less noise.
+- What result would prove it wrong: not higher than one part on any fold. (a) is wrong if, with equal numbers of models and patients, three different kinds do not rank `<30` better than three models of the best single kind on every fold. (b) is wrong if averaging three models of the best kind gives less than half of the gain in ROC-AUC of `<30` that averaging three different kinds gives over one model of the best kind.
+
+### Setup
+- Short names in this entry: "naive Bayes with pairs" is `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "the 16 networks" is `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "the two questions model" is `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+- Input features: all 47 columns, as each part uses them. For naive Bayes: categories, numbers in ranges, 300 pairs. For the networks: one-hot and scaled. For the two questions model: one-hot and scaled, with corrections by destination and products of administrative columns after transfer. `?` is its own category; categories under 50 rows are merged.
+- Model: the three probabilities per class are averaged with equal weights.
+- Training choices: fixed settings, so that the parts can be refitted on inner splits: caution 10, 300 pairs, pair penalty 0.001; one hidden layer of 256, learning rate 0.2, penalty 0.001, 21 epochs, 8 starts; `C` 0.1 (whether) and 0.03 (when), freedom 0.1, 3 and 3. All are values chosen most often, or typical of those chosen, by inner splits in the parts' own experiments.
+- Rows used: all
+- Whole approaches are compared (BROAD). The comparison with exactly the same parts is in the Explanation.
+- Warning: the three kinds were picked after seeing validation scores of these folds. `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` removes this doubt.
+
+### Model selection
+- What was being chosen: factors of `>30` and `<30`.
+- Values tried: 21 x 21 logarithmic grid, then a finer 13 x 13 grid.
+- How the winner was picked: urgency of the averaged held-out predictions of 3 inner splits.
+- Winner in each of the 5 folds: `>30` 1.49, 1.45, 1.53, 1.49, 1.49; `<30` 4.48, 4.26, 4.37, 4.16, 4.37.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.488 | 0.499 | 0.492 | 0.481 | 0.483 | 0.487 |
+| Urgency score, training | 0.537 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.005 | +0.001 | +0.003 | +0.003 | +0.009 |
+| Urgency score minus `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.008 | -0.001 | +0.006 | +0.007 | +0.007 |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.005 | +0.009 | +0.009 | +0.005 | +0.006 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.703 | 0.612 | 0.654 | - | 0.718 |
+| >30 | 0.483 | 0.460 | 0.471 | - | 0.680 |
+| <30 | 0.222 | 0.393 | 0.283 | 0.340 | 0.692 |
+
+Macro-F1: 0.469. Accuracy: 0.534.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,200 | 12,249 | 6,906 |
+| >30 | 10,100 | 14,714 | 7,175 |
+| <30 | 2,689 | 3,530 | 4,026 |
+
+### Status
+- **Prediction: Inconclusive.** Urgency beats naive Bayes and the two questions model on all folds, but the 16 networks on only 4.
+- **Reason: Confirmed.** Different kinds rank `<30` better than equal numbers of one kind, and just over half of the gain is less noise.
+
+### Explanation
+Urgency 0.4883. Minus naive Bayes with pairs: +0.0041 (all folds). Minus the two questions model: +0.0071 (all folds). Minus the 16 networks: +0.0053 (+0.0079, -0.0014, +0.0059, +0.0070, +0.0069). ROC-AUC of `<30` is higher than all three on every fold (+0.0044, +0.0055, +0.0073).
+
+- Reason (a), lasting differences.
+  Test: every model trained on two thirds of the training patients. An average of one model of each kind against three models of the same kind; both see all three thirds.
+  Result: ROC-AUC of `<30` 0.6904 against 0.6878 for the best kind, higher on every fold (+0.0014 to +0.0041). For NO and `>30`, the mix only equals three networks (-0.0002 and +0.0001, folds disagree). Confirmed for `<30`.
+- Reason (b), most is less noise.
+  Test: the same models. One naive Bayes 0.6844, three naive Bayes 0.6878, one of each kind 0.6904.
+  Result: 0.0034 of 0.0061, so 56% of the gain. Confirmed, but only just. Both averages also see more patients than one model, so this 56% includes the benefit of more patients.
+- Noise is then nearly used up: nine models (three of each kind) add only 0.0006 to ROC-AUC of `<30`.
+- The gain lies where the parts disagree. In the third of patients with most disagreement about `<30`, the average beats naive Bayes by 0.008 to 0.012 ROC-AUC on every fold. In the third with least, folds disagree.
+- **Only recognising patients who died:** rejected. Without them, ROC-AUC of `<30` is still higher than that of each part on every fold.
+- **Badly chosen cut-offs:** rejected. Factors that are best on the validation fold itself give 0.4904 against 0.4883.
+- Does it reach the decision? With 20% flagged it finds 41.3% of `<30`, against 40.6% (naive Bayes), 40.2% (networks) and 40.9% (two questions). Against naive Bayes fold 3 is lower, against the two questions model fold 4. The gain is real in the ranking and thin at the cut-off.
+- By group, compared with naive Bayes, it finds 84 more `<30` patients after a nursing facility or rehabilitation and 53 fewer sent home. Patients sent home without an earlier visit stay out of reach (ROC-AUC of `<30` against `>30` 0.566).
+- The parts pull in different directions: leaving out the two questions model raises ROC-AUC of NO on every fold (+0.0019) and lowers `<30` on every fold (-0.0010).
+- Overfitting: training urgency 0.537.
+- The margin is 0.0138. The error rate is only 0.0022 lower than that of naive Bayes with pairs, so by this guide the winner may be luck.
+
+### Verified
+Not needed now. If this model or `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` becomes the final choice, it needs a verifier.
+
+### Ideas this raises
+- Weights for each question (tested next).
+
+## naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.py
+
+**Lectures:** 2, 3 (logistic regression on the models' outputs), 4, 5, 9
+
+**Compared with:** naive_bayes_with_pairs_and_perceptrons_and_logistic_regressions_by_question_averaged__evidence_of_columns_and_pairs_and_columns_one_hot_with_corrections_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Direction:** Combining models that find different things
+
+**Researcher was in:** FOCUS
+
+**Motivated by:** In the plain average of the same three models, leaving out the two questions model ranked NO and `>30` better but `<30` worse. So a part can help one question and harm the other, and equal weights must compromise. Learning weights per question tests this directly. Adding more kinds to the plain average is less useful now, because the averages of saved models hardly gained beyond three kinds.
+
+### Hypothesis
+- What we expect: ROC-AUC of NO is higher than that of the plain average of the same three models on every fold.
+- Why we expect it: the parts are not equally good at both questions. The two questions model hardly uses combinations of columns to tell who returns, so it deserves little weight there, but it knows most about timing after transfers, so it deserves weight in telling early from late returns.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if the two questions model does not get a smaller share of the weight for returning than for early return on every fold, or if exchanging the weights of the two questions does not lower ROC-AUC of both NO and `<30`.
+
+### Setup
+- Short names in this entry: "the plain average" is `naive_bayes_with_pairs_and_perceptrons_and_logistic_regressions_by_question_averaged__evidence_of_columns_and_pairs_and_columns_one_hot_with_corrections_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "naive Bayes with pairs" is `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "the 16 networks" is `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "the two questions model" is `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+- The run took 42 minutes, above the limit of 30.
+- Input features: the log odds of returning, and of an early return given a return, from each of the three models. The parts are exactly those of the plain average.
+- Model: two logistic regressions, one per question; the second uses returning patients only. Their answers are multiplied into three class probabilities.
+- Training choices: the weights are learned only from predictions for training patients that the parts did not see (3 inner splits). The L2 penalty pulls the three weights towards each other, so a strong penalty gives equal weights.
+- Rows used: all
+
+### Model selection
+- What was being chosen: the penalty of each question, then the factors.
+- Values tried: `C` = 0.00001 to 1 in steps of 10; the factor grid as in the plain average.
+- How the winner was picked: log loss on 5 splits of the held-out predictions; factors by urgency of the same predictions.
+- Winner in each of the 5 folds: `C` 0.1 for whether in all; for when 0.1, 0.1, 0.1, 0.01, 0.1. Average factors 1.48 and 4.27; values per fold are in the results file.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.489 | 0.503 | 0.494 | 0.482 | 0.482 | 0.485 |
+| Urgency score, training | 0.546 | - | - | - | - | - |
+| Urgency score minus `naive_bayes_with_pairs_and_perceptrons_and_logistic_regressions_by_question_averaged__evidence_of_columns_and_pairs_and_columns_one_hot_with_corrections_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.003 | +0.003 | +0.002 | -0.001 | -0.002 |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.008 | +0.004 | +0.004 | +0.002 | +0.006 |
+| ROC-AUC NO, validation | 0.720 | 0.723 | 0.725 | 0.714 | 0.716 | 0.719 |
+| ROC-AUC NO, training | 0.760 | - | - | - | - | - |
+| ROC-AUC NO minus `naive_bayes_with_pairs_and_perceptrons_and_logistic_regressions_by_question_averaged__evidence_of_columns_and_pairs_and_columns_one_hot_with_corrections_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.003 | +0.002 | +0.001 | +0.002 |
+| ROC-AUC NO minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.004 | +0.006 | +0.006 | +0.004 | +0.006 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.704 | 0.609 | 0.653 | - | 0.720 |
+| >30 | 0.483 | 0.470 | 0.476 | - | 0.682 |
+| <30 | 0.224 | 0.388 | 0.284 | 0.338 | 0.692 |
+
+Macro-F1: 0.471. Accuracy: 0.536.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,075 | 12,531 | 6,749 |
+| >30 | 9,946 | 15,033 | 7,010 |
+| <30 | 2,682 | 3,589 | 3,974 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of NO rises on every fold, by 0.0013 to 0.0027.
+- **Reason: Confirmed.** The two questions model gets no weight for whether but 39% for when, and exchanging the weights harms both classes.
+
+### Explanation
+ROC-AUC of NO +0.0020, `>30` +0.0022 (all folds). `<30` +0.0004, urgency +0.0009, both without a clear difference. Against naive Bayes with pairs: urgency +0.0050, ROC-AUC of `<30` +0.0047, both on every fold.
+
+- Reason: the parts deserve different trust for the two questions.
+  Test 1: the learned shares.
+  Result, almost the same on every fold:
+
+| Average share of the weight | naive Bayes | networks | two questions |
+|---|---|---|---|
+| Whether the patient returns | 0.48 | 0.54 | -0.02 |
+| When (early against late) | 0.48 | 0.13 | 0.39 |
+
+  Test 2: exchange the weights of the two questions.
+  Result: ROC-AUC of NO -0.0036, `<30` -0.0025, urgency -0.0034, each on every fold. Confirmed.
+- Why the gain is only in whether: for when, the plain average was already as good (0.6368 against 0.6369), because there only the networks get a small share, and leaving them out hardly mattered.
+- **More kinds:** rejected. With products, kernel and components added, the same three models keep the weight: the added ones get -0.11 to +0.08 for whether and -0.04 to +0.09 for when. Against the plain average of three, six kinds with learned weights give `<30` +0.0006 and urgency +0.0015, folds disagree. These weights are learned inside the training folds, so they support the choice of the three parts without using validation scores.
+- **This is the taught version** (logistic regression on outputs), so the conclusion holds for it as well.
+- With 20% flagged it finds 41.4% of `<30`, against 40.6% for the same naive Bayes alone (higher on every fold, by 0.0005 to 0.0161). Recall at the chosen cut-offs does not rise clearly against naive Bayes with pairs (+0.0014, folds disagree).
+- Against older models (saved scores, urgency): the 16 networks +0.0062, products +0.0062, kernel +0.0081, all on every fold. Products of weighted components +0.0043, but fold 4 is lower (-0.0017).
+- Overfitting: training urgency 0.546.
+- The margin for 54 models is 0.0138 and the error rate is only 0.0038 lower than that of naive Bayes with pairs, so by this guide the winner may be luck. The equal direction on 5 folds against many models speaks against pure luck but does not remove it.
+
+### Verified
+Not needed now. It has the highest average so far, so it needs a verifier if it is considered as the final model.
+
+### Ideas this raises
+- Find out what naive Bayes knows, since it gets half of both questions (done).
+
+## naive_bayes_then_multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_evidence_of_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/naive_bayes_then_multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_evidence_of_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+
+**Lectures:** 2, 3, 4 (counts and smoothing), 5, 9
+
+**Compared with:** multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs
+
+**Direction:** Combining models that find different things
+
+**Researcher was in:** FOCUS
+
+**Motivated by:** `naive_bayes_joined_with_networks_and_two_questions_model__by_which_part_of_naive_bayes_adds_something`. Without its pairs, naive Bayes adds nothing to the other models, and without categories under 1,000 rows only about a third of the gain is left. If that is what was missing, one model that receives it should do without the combination. This explains the combination, while joining yet another model would only add to it.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the 16 averaged networks without the evidence of pairs on every fold.
+- Why we expect it: the networks could learn any combination of columns, but a pair with an uncommon value has too few rows to be found by small steps of gradient descent under a penalty. Naive Bayes counts it directly, and shrinks it by the number of rows seen.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if evidence of pairs without categories under 1,000 rows gives half of the gain or more, or if joining naive Bayes with these networks still gains half or more of what it gains with networks without the evidence.
+
+### Setup
+- Short names in this entry: "the 16 networks" is `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "naive Bayes with pairs" is `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "the learned weights" is `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
+- Input features: all columns one-hot and scaled, plus 600 inputs: for each of the 300 strongest pairs, the extra evidence for `>30` and for `<30` against NO. Evidence = log of how often two values occur together in a class, against what independence would give, with 10 rows added for caution. `?` is its own category; categories under 50 rows are merged.
+- Model: networks with one hidden layer of 256, 16 random starts averaged.
+- Training choices: training patients get their evidence from tables counted without their own fifth of the patients. Hidden units and learning rate (0.2) are fixed at typical earlier winners.
+- Rows used: all
+- The compared 16 networks chose their size and learning rate by selection. The check with exactly the same fixed networks is in the Explanation.
+
+### Model selection
+- What was being chosen: size of the evidence (a multiplier), penalty, epochs, then factors.
+- Values tried: 0.3, 1, 3; penalty 0.001, 0.003; up to 25 epochs.
+- How the winner was picked: cross-entropy on 3 inner splits, 2 starts; factors by inner urgency.
+- Winner in each of the 5 folds (size, penalty, epochs): (1, 0.003, 22), (1, 0.003, 23), (1, 0.003, 21), (0.3, 0.001, 22), (1, 0.003, 23). The penalty won at its upper edge on 4 folds, so a stronger one might do better.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.486 | 0.497 | 0.489 | 0.478 | 0.479 | 0.485 |
+| Urgency score, training | 0.550 | - | - | - | - | - |
+| Urgency score minus `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.005 | -0.004 | +0.003 | +0.003 | +0.005 |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.002 | -0.002 | +0.000 | -0.000 | +0.007 |
+| Urgency score minus `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | -0.004 | -0.006 | -0.005 | -0.004 | -0.003 | +0.000 |
+| ROC-AUC <30, validation | 0.688 | 0.695 | 0.696 | 0.678 | 0.685 | 0.688 |
+| ROC-AUC <30, training | 0.747 | - | - | - | - | - |
+| ROC-AUC <30 minus `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.003 | +0.001 | +0.008 | +0.004 | +0.005 |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.003 | +0.003 | +0.002 | -0.001 | +0.004 |
+| ROC-AUC <30 minus `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | -0.004 | -0.009 | -0.002 | -0.000 | -0.004 | -0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.696 | 0.636 | 0.664 | - | 0.718 |
+| >30 | 0.488 | 0.446 | 0.466 | - | 0.680 |
+| <30 | 0.222 | 0.372 | 0.278 | 0.328 | 0.688 |
+
+Macro-F1: 0.469. Accuracy: 0.540.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 31,373 | 11,572 | 6,410 |
+| >30 | 10,786 | 14,277 | 6,926 |
+| <30 | 2,974 | 3,459 | 3,812 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on every fold against the 16 networks (average +0.0040, smallest +0.0007).
+- **Reason: Partly confirmed.** Uncommon values carry most of the gain, but naive Bayes still adds half of what it added without the evidence.
+
+### Explanation
+Urgency 0.4856: +0.0025 against the 16 networks and +0.0014 against naive Bayes with pairs (folds disagree in both), and -0.0036 against the learned weights (lower on 4 folds).
+
+- Against networks with the same fixed settings: ROC-AUC of `<30` +0.0032, `<30` against `>30` +0.0046 (all folds). NO +0.0002, folds disagree. So the evidence helps timing.
+- Reason, part 1: uncommon values.
+  Test: the same evidence with categories under 1,000 rows merged.
+  Result: +0.0007 instead of +0.0032, so 23% of the gain. Confirmed on average; on fold 1 merging costs nothing (+0.0028 against +0.0026). For `<30` against `>30` alone, merged evidence keeps 64% of the gain, so timing depends less on rare values.
+- Reason, part 2: once the networks have the evidence, naive Bayes is no longer needed.
+  Test: join naive Bayes with both kinds of networks, with learned weights.
+  Result: ROC-AUC of `<30` +0.0028 against +0.0056 before, a share of 0.504, just above the limit of one half. For cross-entropy the share is 0.66. Not confirmed.
+- So half of what naive Bayes adds is information the networks can take over as an input. The other half needs the separate model. A likely cause is that naive Bayes gives each pair one weight, while the networks have 600 x 256 weights for the same evidence and overfit: training urgency 0.550 against 0.486 in validation. This cause was not tested.
+- One model does not replace the combination. Networks joined with naive Bayes have a lower cross-entropy than networks with evidence on every fold (0.8533 against 0.8558). Replacing the plain networks by these in the combination of three changes nothing clear (`<30` +0.0004, urgency -0.0006, folds disagree).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the evidence of pairs its own, stronger penalty in the networks.
