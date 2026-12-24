@@ -28,72 +28,101 @@ the brief marks the reasoning, including why methods fail.
 |---|---|
 | `CLAUDE.md` | These rules and definitions |
 | `NOTES.md` | Techniques from the lectures: idea, assumptions, strengths, weaknesses, lecture number. No suggestions about what to try |
+| `STATE.md` | Research directions, and progress of the first round |
 | `EXPERIMENTS.md` | Experiments only: tests of a hypothesis |
 | `EXPLORATION.md` | Explorations only: looking at the data to understand it |
 | `LEARNED.md` | What we concluded, in at most 15 sentences |
 | `experiments/<name>.py` | One script per experiment |
 | `explorations/<name>.py` | One script per exploration |
+| `verifications/<name>.py` | Scripts written by verifiers |
 | `results/<name>.json` | Scores saved by `common/`, never edited by hand |
 | `common/` | Shared code that knows nothing about any method |
 
 Do not store graphs. Write findings as numbers.
 
-## Workflow
-1. Read `LEARNED.md`, then the relevant parts of `NOTES.md` and the logs. Do not repeat past work.
-2. Choose an experiment or an exploration (see "Research broadly").
-3. For an experiment, write its entry up to and including the hypothesis **before** running.
-4. Run it. If it crashes, does not converge or is too slow, fix it until it runs.
-   Training on fewer rows is allowed if the name and the entry say so.
-5. Complete the entry, including the tests of the explanation.
-6. Update `LEARNED.md`.
-7. Continue with the next one. The user decides when to stop.
+## Who does what
+One main agent leads and launches subagents. It does not need to ask the user before launching them.
 
-Record everything that was run, including what did not work. Never edit a hypothesis after
-seeing a result. If a bug is found later, fix it, rerun, replace the results and add one line
-saying what was wrong.
+| Role | Purpose | Writes |
+|---|---|---|
+| **Main agent** | Opens and closes directions, checks reports, connects findings | All `.md` files |
+| **Researcher** | Pursues one direction, choosing each step from its last result | Its own scripts in `experiments/` and `explorations/` |
+| **Verifier** | Tries to disprove one conclusion | Its own scripts in `verifications/` |
 
-### Research broadly
-The aim is to understand the whole problem, not to polish one idea.
+Subagents never edit `.md` files, `common/` or another agent's scripts. They report what they
+found, and the main agent writes it down.
 
-**Areas.** Every experiment belongs to exactly one area: the area of **the thing it changes**
-compared with the earlier experiment. For example, filling missing values differently in an
-existing model belongs to input features. An experiment compared with nothing belongs to the area of its model.
+### Main agent
+1. Read `STATE.md` and `LEARNED.md`, then the logs if needed. Do not repeat past work.
+2. Open directions and give each to one researcher: the question, what is already known, and which
+   other directions are active. Do not prescribe the experiments.
+3. When a report arrives, check it: the numbers match `results/`, comparisons change one thing, and
+   the explanation tests could really have failed. If something is missing, ask the same researcher.
+4. Write every experiment and exploration from the report into the logs, including failures. Then
+   update `LEARNED.md` and `STATE.md`.
+5. Decide what to open or close next, without waiting for the other researchers.
 
-1. Linear and polynomial regression, with their penalties
-2. Logistic regression
-3. Naive Bayes
-4. Kernel methods
-5. Clustering
-6. Dimensionality reduction
-7. Neural networks
-8. Input features: missing values, grouping of categories, new features
-9. Class imbalance and final class choice
-10. Structure: several stages, or several models working together
+The user decides when to stop.
 
-**Stage 1: cover every area.**
-- Start with explorations of the target, the missing values and the main groups of columns.
-- The first experiment is a simple logistic regression, as a baseline for the others.
-- Then do one **fair try** in every area before doing a second one in any area.
+### Researcher
+- Runs **at most 10 tests** per direction. Each experiment or exploration script is one test; the
+  checks inside `explain` are part of their experiment. Ten is a maximum, not a target.
+- Reports when it reaches 10, has no specific untested idea left, finds something that affects other
+  directions, or is blocked. If there is more to explore, the main agent starts a new researcher
+  from the report.
+- Writes the hypothesis in the script **before** running it, and never edits it after seeing a result.
+- If a script crashes, does not converge or is too slow, fixes it until it runs. Training on fewer
+  rows is allowed if the name and the entry say so.
+- Reports a complete entry for every test, why it switched between BROAD and FOCUS, what it learned
+  about the direction as a whole, and which ideas it left untested.
 
-A try is fair only if all three are true:
-1. The preprocessing suits the method, for example scaled numbers for methods using distances.
-2. Its main settings were chosen by model selection. If the winner is the smallest or largest
-   value tried, the range was extended, unless the value cannot go further.
-3. Its Explanation is complete.
+### Verifier
+Researchers always test their own explanations. A separate verifier is called only when a
+conclusion would **close a direction** or **support the final model**.
+- It gets the conclusion, the scripts and the results.
+- It looks for mistakes and other explanations, and runs at least one new test that could show the
+  conclusion is wrong.
+- It answers "holds", "does not hold" or "cannot be decided", with the numbers.
 
-**Stage 2: go deeper where there is a reason.**
-- Every new experiment comes from something specific: a tested explanation, an exploration, a
-  combination of earlier findings, or a request from the user. "Motivated by" in the entry names
-  it. "It might score higher" is not a reason.
-- At most 3 experiments in a row in one area. The next one is then in the area with the fewest
-  experiments that still has an untested idea.
-- After 2 experiments in a row in one area without a better model, leave that area. Return only
-  with a new reason that came from elsewhere.
-- Do not run an experiment that only changes the values tried for a setting. That is model
-  selection and belongs inside one experiment.
-- After an "Unexplained" result, do an exploration of that question next.
+### Running scripts
+Every run goes through the queue in `common/`, so that agents together do not overload the machine.
+Submit the script as a background command: it waits for a free slot, runs, and the agent is
+notified when it finishes. Do other work meanwhile.
 
-A direct request from the user overrides these limits.
+If a bug is found later, fix it, rerun, replace the results and add one line to the entry saying
+what was wrong.
+
+## BROAD and FOCUS
+BROAD is choosing between options. FOCUS is going deep on one.
+
+**Researcher:** always in one of the two, and switches by itself.
+
+| | BROAD | FOCUS |
+|---|---|---|
+| **Question** | Which approach is worth pursuing? | Why does this approach behave like this, and can it be improved? |
+| **Consecutive tests** | Try different approaches | Change one thing at a time in the same approach |
+| **Switch when** | An approach is promising, and it can say why | No specific idea is left for this approach |
+
+An approach is **promising** if it scores well, has a weakness we understand and can try to fix, or
+gets different patients right than other approaches. One failed test is not a reason to leave FOCUS.
+Returning to BROAD means using what was learned, not starting again.
+
+**Main agent:** labels each direction it opens, and may have both kinds active at once.
+- **BROAD:** a new question.
+- **FOCUS:** a narrower question following up a specific finding, which it names.
+
+A researcher starts in BROAD within its own question, whichever label the direction has.
+
+### First round
+The first experiment of the project is one simple model chosen by the main agent, finished before any
+researcher starts, so that later results have something to be compared with.
+
+The first round then ends when every taught method has had a fair try, or has been ruled out in
+writing using evidence we already have. Until then most directions are BROAD. `STATE.md` records
+the progress; once it says "complete", skip this section.
+
+A **fair try** needs preprocessing that suits the method, model selection for its main settings
+(with a wider range if the winner is at its edge), and a tested explanation.
 
 ### When the user's request does not fit the problem
 Say that it does not fit, explain why, and propose what would. Do not silently run a substitute.
@@ -176,6 +205,18 @@ difference". Always report the size of the difference too.
 All except number 2 are measured on validation folds. If a hypothesis is about another score,
 that score is also reported and compared on each fold.
 
+### Lucky winners
+The more models are compared on the same folds, the more likely one wins by chance (L5 p23-24):
+
+`true error <= validation error + sqrt(ln(number of models / 0.05) / (2 * validation rows))`
+
+- The last term is the **margin**. With one fold of about 18,300 rows it is 0.009 for 1 model and
+  0.014 for 50. Count every experiment; values tried on inner splits do not count.
+- When two models are close, compare the difference in their error rates (1 - accuracy) with the
+  margin. If it is smaller, say that the winner may be luck.
+- It is only a guide: it covers error rate, not the urgency score, and it assumes independent rows
+  and models chosen in advance. It never changes the order of the models.
+
 ## Shared code and script interface
 `common/` loads the data, provides the folds, calls the script, calculates the scores and saves them
 to `results/<name>.json`. It contains no preprocessing, tuning or other method choices.
@@ -218,8 +259,9 @@ Add new entries at the end of `EXPERIMENTS.md`, with exactly these fields:
 **Script:** path
 **Lectures:** numbers and topics
 **Compared with:** full names, or "none"
-**Area:** one of the 10 areas
-**Motivated by:** the earlier finding, exploration or user request that led to this, or "covering the area" in stage 1
+**Direction:** as written in `STATE.md`
+**Researcher was in:** BROAD or FOCUS
+**Motivated by:** what we learned that led to this, and why it was more useful now than the main alternative
 
 ### Hypothesis
 - What we expect: a named score and a direction that can be checked on each fold
@@ -316,4 +358,11 @@ finds is an idea; an experiment must test whether it helps prediction.
 - At most 15 bullets, one sentence each, naming the experiment or exploration behind it.
 - Edit, merge or replace bullets instead of only adding. Remove what later work contradicts.
 - Below them, at most 5 open questions, one sentence each.
-- The last line gives the number of experiments done in each of the 10 areas.
+
+## STATE.md
+- **First round:** one line per taught method: "not yet", "tried: <experiment name>" or "ruled out:
+  <evidence>". Then "in progress" or "complete".
+- **Directions:** one line each: the question, BROAD or FOCUS (with the finding it follows), and:
+  - **active:** a researcher is working on it
+  - **waiting:** why it is worth pursuing
+  - **closed:** why, and what would reopen it
