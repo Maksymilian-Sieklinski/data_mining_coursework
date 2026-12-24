@@ -1,0 +1,1930 @@
+{
+ "name": "multilayer_perceptrons_for_returning_then_multilayer_perceptrons_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/multilayer_perceptrons_for_returning_then_multilayer_perceptrons_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher than that of the 16 averaged networks for three classes on every fold.\nWhy: the loss of a network for three classes is exactly the loss of 'returns or not' plus, for returning patients, the loss of 'within 30\ndays or not'. The first question has more rows and a stronger signal, so it (a) shapes the shared hidden layer and (b) decides the shared\npenalty and number of epochs. A network that only sees returning patients can learn what matters for timing, such as effects that change\nwith the discharge destination, which the shared network ranks worse than products of columns do.\nWrong if: ROC-AUC of <30 is not higher on every fold. The reason is wrong if the separate network does not rank <30 against >30 better on\nevery fold. (a) is wrong if giving the timing part of the loss 3 or 10 times the weight in the shared network does not improve that pair.\n(b) is wrong if the timing network does as well with the settings of the network for returning.",
+ "compare_to": [
+  "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  5,
+  9
+ ],
+ "machine": "pc",
+ "seconds": 1838.2,
+ "peak_memory_gb": 2.11,
+ "scores": [
+  {
+   "precision NO": 0.6902673350041771,
+   "recall NO": 0.6695705024311183,
+   "F1 NO": 0.6797614150555327,
+   "F2 NO": 0.6736099788031958,
+   "ROC-AUC NO": 0.7200255785589917,
+   "precision >30": 0.4981697751438034,
+   "recall >30": 0.4465625,
+   "F1 >30": 0.47095657905577987,
+   "F2 >30": 0.45601046686026103,
+   "ROC-AUC >30": 0.6807779350104821,
+   "precision <30": 0.24601593625498008,
+   "recall <30": 0.3609352167559669,
+   "F1 <30": 0.29259624876604146,
+   "F2 <30": 0.330096222380613,
+   "ROC-AUC <30": 0.693279847799297,
+   "macro-F1": 0.48110474762578465,
+   "accuracy": 0.5571077762619372,
+   "urgency": 0.4936047388306419
+  },
+  {
+   "precision NO": 0.6927545763455004,
+   "recall NO": 0.6405838232312994,
+   "F1 NO": 0.6656485333614197,
+   "F2 NO": 0.65037973120382,
+   "ROC-AUC NO": 0.720644209088908,
+   "precision >30": 0.4943820224719101,
+   "recall >30": 0.40473963205487995,
+   "F1 >30": 0.4450921560222889,
+   "F2 >30": 0.4199695861778885,
+   "ROC-AUC >30": 0.679111476362593,
+   "precision <30": 0.21547379032258066,
+   "recall <30": 0.4146459747817653,
+   "F1 <30": 0.2835820895522388,
+   "F2 <30": 0.349950884086444,
+   "ROC-AUC <30": 0.6931967722947354,
+   "macro-F1": 0.46477425964531577,
+   "accuracy": 0.5327118089630356,
+   "urgency": 0.48689719115671753
+  },
+  {
+   "precision NO": 0.6812077043206664,
+   "recall NO": 0.6626493822159206,
+   "F1 NO": 0.6718004004312337,
+   "F2 NO": 0.6662797091708926,
+   "ROC-AUC NO": 0.7124474392291262,
+   "precision >30": 0.4846034749698951,
+   "recall >30": 0.4409830932999374,
+   "F1 >30": 0.46176542906319157,
+   "F2 >30": 0.4490674318507891,
+   "ROC-AUC >30": 0.6769036493362107,
+   "precision <30": 0.22287694974003466,
+   "recall <30": 0.31504164625183734,
+   "F1 <30": 0.26106374340235483,
+   "F2 <30": 0.29097655896461216,
+   "ROC-AUC <30": 0.6707026917325319,
+   "macro-F1": 0.46487652429892673,
+   "accuracy": 0.5465224280172649,
+   "urgency": 0.4748474628196791
+  },
+  {
+   "precision NO": 0.6985762241000115,
+   "recall NO": 0.6114488348530902,
+   "F1 NO": 0.652115187206224,
+   "F2 NO": 0.6270911698081839,
+   "ROC-AUC NO": 0.71430038887666,
+   "precision >30": 0.47401892353032415,
+   "recall >30": 0.47794807632155145,
+   "F1 >30": 0.4759753913246632,
+   "F2 >30": 0.47715704337507414,
+   "ROC-AUC >30": 0.6763220345734078,
+   "precision <30": 0.2104936355169202,
+   "recall <30": 0.33186490455212925,
+   "F1 <30": 0.25759878419452886,
+   "F2 <30": 0.2975511278855438,
+   "ROC-AUC <30": 0.6826260485638458,
+   "macro-F1": 0.46189645424180537,
+   "accuracy": 0.5336210192822418,
+   "urgency": 0.47521390213881026
+  },
+  {
+   "precision NO": 0.7031738398653522,
+   "recall NO": 0.5924237820318039,
+   "F1 NO": 0.6430652520477159,
+   "F2 NO": 0.6116921146203723,
+   "ROC-AUC NO": 0.7164749637615395,
+   "precision >30": 0.4709141274238227,
+   "recall >30": 0.4520569372751447,
+   "F1 >30": 0.461292897047087,
+   "F2 >30": 0.4557065817275852,
+   "ROC-AUC >30": 0.6804203308460163,
+   "precision <30": 0.2100077780658543,
+   "recall <30": 0.39589442815249265,
+   "F1 <30": 0.2744367270879214,
+   "F2 <30": 0.3363508014284528,
+   "ROC-AUC <30": 0.687444794562154,
+   "macro-F1": 0.4595982920609081,
+   "accuracy": 0.5214613368283093,
+   "urgency": 0.4802363168410852
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7160753210599574,
+   "recall NO": 0.690575690803637,
+   "F1 NO": 0.703094378545642,
+   "F2 NO": 0.6955292869204985,
+   "ROC-AUC NO": 0.756763943499946,
+   "precision >30": 0.5264963128108386,
+   "recall >30": 0.4798937043260776,
+   "F1 >30": 0.5021160018808906,
+   "F2 >30": 0.48854232972628897,
+   "ROC-AUC >30": 0.7174401444905074,
+   "precision <30": 0.2555845907443311,
+   "recall <30": 0.3701171875,
+   "F1 <30": 0.30236848666168037,
+   "F2 <30": 0.3396742174721606,
+   "ROC-AUC <30": 0.717972559632263,
+   "macro-F1": 0.5025262890294043,
+   "accuracy": 0.5811585499017252,
+   "urgency": 0.5149615326328977
+  },
+  {
+   "precision NO": 0.7053996750832944,
+   "recall NO": 0.6487376231355567,
+   "F1 NO": 0.6758831754742368,
+   "F2 NO": 0.6593299120310079,
+   "ROC-AUC NO": 0.733048568920174,
+   "precision >30": 0.5150147296398365,
+   "recall >30": 0.42381231671554254,
+   "F1 >30": 0.4649835910855623,
+   "F2 >30": 0.439373794042774,
+   "ROC-AUC >30": 0.6990664416359624,
+   "precision <30": 0.23388315285822212,
+   "recall <30": 0.45398997922522305,
+   "F1 <30": 0.3087214858519965,
+   "F2 <30": 0.382075859799243,
+   "ROC-AUC <30": 0.7138474802515957,
+   "macro-F1": 0.48319608413726517,
+   "accuracy": 0.5484456701298347,
+   "urgency": 0.5076475421196807
+  },
+  {
+   "precision NO": 0.7037479856526485,
+   "recall NO": 0.6857982320609913,
+   "F1 NO": 0.6946571740106472,
+   "F2 NO": 0.6893145551380361,
+   "ROC-AUC NO": 0.7429373116632021,
+   "precision >30": 0.5171544114449711,
+   "recall >30": 0.46455216593101833,
+   "F1 >30": 0.4894440100415655,
+   "F2 >30": 0.47419877034473407,
+   "ROC-AUC >30": 0.7046422266038066,
+   "precision <30": 0.25806178586542533,
+   "recall <30": 0.37164797659678206,
+   "F1 <30": 0.30461061991108446,
+   "F2 <30": 0.34157872330891087,
+   "ROC-AUC <30": 0.7154610533632619,
+   "macro-F1": 0.49623726798776574,
+   "accuracy": 0.5733427939852086,
+   "urgency": 0.5085599691203745
+  },
+  {
+   "precision NO": 0.724043321299639,
+   "recall NO": 0.6349246549322528,
+   "F1 NO": 0.6765618674942653,
+   "F2 NO": 0.6509490301975956,
+   "ROC-AUC NO": 0.745646373119841,
+   "precision >30": 0.5099058647445744,
+   "recall >30": 0.5058019144364133,
+   "F1 >30": 0.5078455986191747,
+   "F2 >30": 0.506617411109111,
+   "ROC-AUC >30": 0.708834013690555,
+   "precision <30": 0.2515073861923425,
+   "recall <30": 0.4068519873201658,
+   "F1 <30": 0.3108523521192361,
+   "F2 <30": 0.36211910756142024,
+   "ROC-AUC <30": 0.7201461442911895,
+   "macro-F1": 0.4984199394108921,
+   "accuracy": 0.5642995551431457,
+   "urgency": 0.51550885789162
+  },
+  {
+   "precision NO": 0.7256744737622295,
+   "recall NO": 0.6199533964844739,
+   "F1 NO": 0.6686608752663498,
+   "F2 NO": 0.6385593087687443,
+   "ROC-AUC NO": 0.742464667031189,
+   "precision >30": 0.5076739497181418,
+   "recall >30": 0.48202844194405375,
+   "F1 >30": 0.4945189282350348,
+   "F2 >30": 0.48694814779732726,
+   "ROC-AUC >30": 0.7059907193886558,
+   "precision <30": 0.23871687221201784,
+   "recall <30": 0.44383461397731433,
+   "F1 <30": 0.31045514652561534,
+   "F2 <30": 0.3787468776019983,
+   "ROC-AUC <30": 0.7183559131783284,
+   "macro-F1": 0.49121165000899997,
+   "accuracy": 0.5520695443317821,
+   "urgency": 0.5139755603677942
+  }
+ ],
+ "confusion": [
+  [
+   31357,
+   11689,
+   6309
+  ],
+  [
+   10865,
+   14217,
+   6907
+  ],
+  [
+   3039,
+   3479,
+   3727
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  177.8,
+  270.1,
+  217.8,
+  347.1,
+  333.0
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen": {
+    "returning": {
+     "hidden": [
+      256
+     ],
+     "rate": 0.2,
+     "penalty": 0.001,
+     "epochs": 22,
+     "cross-entropy": 0.615891695022583
+    },
+    "early": {
+     "hidden": [
+      256
+     ],
+     "rate": 0.8,
+     "penalty": 0.003,
+     "epochs": 24,
+     "cross-entropy": 0.535126805305481
+    }
+   },
+   "chosen factors": [
+    1.0,
+    1.4190675485932571,
+    3.9550767229205763
+   ],
+   "inner urgency": 0.48002728951426277,
+   "inner cross-entropy, returning": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.61751,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.6181,
+     24
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.61641,
+     25
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.617,
+     25
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.61654,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.61706,
+     24
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.61589,
+     22
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.6163,
+     25
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.61816,
+     22
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.61651,
+     22
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.6178,
+     12
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.61595,
+     22
+    ],
+    "[256] rate 0.4 penalty 0.001": [
+     0.61615,
+     22
+    ],
+    "[256] rate 0.2 penalty 0.000333": [
+     0.61889,
+     12
+    ],
+    "[512] rate 0.2 penalty 0.001": [
+     0.61624,
+     22
+    ]
+   },
+   "inner cross-entropy, early": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.53724,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.53645,
+     24
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.53697,
+     21
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.53556,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.53726,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.53614,
+     24
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.53739,
+     10
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.53555,
+     21
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.53793,
+     10
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.53615,
+     24
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.53782,
+     10
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.53581,
+     21
+    ],
+    "[256] rate 0.4 penalty 0.003": [
+     0.53527,
+     21
+    ],
+    "[256] rate 0.2 penalty 0.009": [
+     0.53721,
+     24
+    ],
+    "[512] rate 0.2 penalty 0.003": [
+     0.53557,
+     21
+    ],
+    "[256] rate 0.8 penalty 0.003": [
+     0.53513,
+     24
+    ],
+    "[256] rate 1.6 penalty 0.003": [
+     0.53636,
+     24
+    ]
+   },
+   "separate networks": {
+    "returning against NO": 0.7200255785589917,
+    "<30 against >30": 0.6393062743546031,
+    "<30 against >30, home": 0.6061094603190867,
+    "<30 against >30, elsewhere": 0.6390480330362964,
+    "urgency": 0.4936047388306419,
+    "ROC-AUC NO": 0.7200255785589917,
+    "ROC-AUC >30": 0.6807779350104821,
+    "ROC-AUC <30": 0.693279847799297,
+    "<30 against NO": 0.7536656243264985,
+    ">30 against NO": 0.7162405667544569,
+    "cross-entropy": 0.8542025732576304,
+    "F1 NO": 0.6797614150555327,
+    "F1 >30": 0.47095657905577987,
+    "F2 <30": 0.330096222380613,
+    "recall <30": 0.3609352167559669,
+    "precision <30": 0.24601593625498008
+   },
+   "shared networks": {
+    "returning against NO": 0.7199243838223787,
+    "<30 against >30": 0.6385003653190453,
+    "<30 against >30, home": 0.6103520669766171,
+    "<30 against >30, elsewhere": 0.6351543142795044
+   },
+   "logistic regression in two stages": {
+    "returning against NO": 0.7034418529495056,
+    "<30 against >30": 0.6337382032391622,
+    "<30 against >30, home": 0.6040743432765091,
+    "<30 against >30, elsewhere": 0.6277215098167066
+   },
+   "products": {
+    "returning against NO": 0.7146270559626007,
+    "<30 against >30": 0.640606734047735,
+    "<30 against >30, home": 0.6129253813543041,
+    "<30 against >30, elsewhere": 0.636659421864812
+   },
+   "ROC-AUC of <30 by source of: returning, early": {
+    "shared, shared": 0.6923895098474497,
+    "shared, separate": 0.6931908529187926,
+    "separate, shared": 0.6925928839537889,
+    "separate, separate": 0.693279847799297
+   },
+   "separate, <30 against >30 on training rows": 0.6653396014316759,
+   "shared networks, number of 16 that did not diverge": [
+    16,
+    16,
+    16
+   ],
+   "shared networks, timing loss times": {
+    "1": {
+     "returning against NO": 0.7199243898141329,
+     "<30 against >30": 0.6385003653190453,
+     "<30 against >30, home": 0.6103520669766171,
+     "<30 against >30, elsewhere": 0.6351543142795044
+    },
+    "3": {
+     "returning against NO": 0.7182200952506768,
+     "<30 against >30": 0.637045177788602,
+     "<30 against >30, home": 0.6077453987730062,
+     "<30 against >30, elsewhere": 0.6370477432442222
+    },
+    "10": {
+     "returning against NO": 0.7117950413584428,
+     "<30 against >30": 0.6334050779347298,
+     "<30 against >30, home": 0.6036055218993216,
+     "<30 against >30, elsewhere": 0.6355553140621604
+    }
+   },
+   "timing network with settings of returning": {
+    "returning against NO": 0.7200255785589917,
+    "<30 against >30": 0.6369286562347783,
+    "<30 against >30, home": 0.6063626825655016,
+    "<30 against >30, elsewhere": 0.6351735130044193
+   },
+   "timing network, penalty times": {
+    "0.1": {
+     "returning against NO": 0.7200255785589917,
+     "<30 against >30": 0.6318823824890405,
+     "<30 against >30, home": 0.6009494900333431,
+     "<30 against >30, elsewhere": 0.6366923857132507
+    },
+    "0.33": {
+     "returning against NO": 0.7200255785589917,
+     "<30 against >30": 0.6400783152703361,
+     "<30 against >30, home": 0.6077518027075836,
+     "<30 against >30, elsewhere": 0.6436061001231617
+    },
+    "3": {
+     "returning against NO": 0.7200255785589917,
+     "<30 against >30": 0.6317575651485631,
+     "<30 against >30, home": 0.604883907339336,
+     "<30 against >30, elsewhere": 0.6215543722379193
+    }
+   }
+  },
+  "fold 2": {
+   "chosen": {
+    "returning": {
+     "hidden": [
+      1024
+     ],
+     "rate": 0.2,
+     "penalty": 0.003,
+     "epochs": 25,
+     "cross-entropy": 0.6177822351455688
+    },
+    "early": {
+     "hidden": [
+      256
+     ],
+     "rate": 0.4,
+     "penalty": 0.003,
+     "epochs": 23,
+     "cross-entropy": 0.5328577756881714
+    }
+   },
+   "chosen factors": [
+    1.0,
+    1.4918246976412701,
+    4.371035772929757
+   ],
+   "inner urgency": 0.48013484271418344,
+   "inner cross-entropy, returning": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.61933,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.61979,
+     24
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.61872,
+     23
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.61872,
+     25
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.61867,
+     23
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.61872,
+     25
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.61825,
+     18
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.61802,
+     25
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.61987,
+     12
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.61859,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.61886,
+     12
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.61821,
+     22
+    ],
+    "[256] rate 0.4 penalty 0.003": [
+     0.61926,
+     22
+    ],
+    "[256] rate 0.2 penalty 0.009": [
+     0.62772,
+     25
+    ],
+    "[512] rate 0.2 penalty 0.003": [
+     0.6179,
+     23
+    ],
+    "[512] rate 0.1 penalty 0.003": [
+     0.61838,
+     24
+    ],
+    "[512] rate 0.4 penalty 0.003": [
+     0.61909,
+     22
+    ],
+    "[512] rate 0.2 penalty 0.001": [
+     0.61851,
+     12
+    ],
+    "[512] rate 0.2 penalty 0.009": [
+     0.62767,
+     25
+    ],
+    "[1024] rate 0.2 penalty 0.003": [
+     0.61778,
+     25
+    ],
+    "[1024] rate 0.1 penalty 0.003": [
+     0.61818,
+     25
+    ],
+    "[1024] rate 0.4 penalty 0.003": [
+     0.61887,
+     22
+    ],
+    "[1024] rate 0.2 penalty 0.001": [
+     0.61956,
+     12
+    ],
+    "[1024] rate 0.2 penalty 0.009": [
+     0.62759,
+     25
+    ]
+   },
+   "inner cross-entropy, early": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.53537,
+     23
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.53492,
+     23
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.53499,
+     23
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.53397,
+     23
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.53555,
+     23
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.53472,
+     23
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.53574,
+     23
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.53353,
+     23
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.53669,
+     17
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.53483,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.53702,
+     10
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.53414,
+     23
+    ],
+    "[256] rate 0.4 penalty 0.003": [
+     0.53286,
+     23
+    ],
+    "[256] rate 0.2 penalty 0.009": [
+     0.536,
+     23
+    ],
+    "[512] rate 0.2 penalty 0.003": [
+     0.53378,
+     23
+    ],
+    "[256] rate 0.8 penalty 0.003": [
+     0.533,
+     23
+    ]
+   },
+   "separate networks": {
+    "returning against NO": 0.7206442090889079,
+    "<30 against >30": 0.6334725021072659,
+    "<30 against >30, home": 0.6070334653711209,
+    "<30 against >30, elsewhere": 0.6398784076863168,
+    "urgency": 0.48689719115671753,
+    "ROC-AUC NO": 0.720644209088908,
+    "ROC-AUC >30": 0.679111476362593,
+    "ROC-AUC <30": 0.6931967722947354,
+    "<30 against NO": 0.7555378345287572,
+    ">30 against NO": 0.7170219386931751,
+    "cross-entropy": 0.8560316099347448,
+    "F1 NO": 0.6656485333614197,
+    "F1 >30": 0.4450921560222889,
+    "F2 <30": 0.349950884086444,
+    "recall <30": 0.4146459747817653,
+    "precision <30": 0.21547379032258066
+   },
+   "shared networks": {
+    "returning against NO": 0.7241720627909982,
+    "<30 against >30": 0.6349102366700873,
+    "<30 against >30, home": 0.6076197251638122,
+    "<30 against >30, elsewhere": 0.6440913877953506
+   },
+   "logistic regression in two stages": {
+    "returning against NO": 0.7050166784224321,
+    "<30 against >30": 0.6275135592395031,
+    "<30 against >30, home": 0.5996125979269132,
+    "<30 against >30, elsewhere": 0.6315457982981953
+   },
+   "products": {
+    "returning against NO": 0.713826859674236,
+    "<30 against >30": 0.6327100453451575,
+    "<30 against >30, home": 0.5975606886524936,
+    "<30 against >30, elsewhere": 0.6467242622236244
+   },
+   "ROC-AUC of <30 by source of: returning, early": {
+    "shared, shared": 0.6951730983253777,
+    "shared, separate": 0.6944086512224243,
+    "separate, shared": 0.6930246510508392,
+    "separate, separate": 0.6931967722947354
+   },
+   "separate, <30 against >30 on training rows": 0.6745137386965252,
+   "shared networks, number of 16 that did not diverge": [
+    16,
+    16,
+    16
+   ],
+   "shared networks, timing loss times": {
+    "1": {
+     "returning against NO": 0.7195218428116564,
+     "<30 against >30": 0.6307147586042534,
+     "<30 against >30, home": 0.6080580432240184,
+     "<30 against >30, elsewhere": 0.6352021026417142
+    },
+    "3": {
+     "returning against NO": 0.7184825625151451,
+     "<30 against >30": 0.6343461063743623,
+     "<30 against >30, home": 0.6056794605809129,
+     "<30 against >30, elsewhere": 0.643486322007782
+    },
+    "10": {
+     "returning against NO": 0.7118101770903299,
+     "<30 against >30": 0.6239005848324637,
+     "<30 against >30, home": 0.5905052948621413,
+     "<30 against >30, elsewhere": 0.6373655557536879
+    }
+   },
+   "timing network with settings of returning": {
+    "returning against NO": 0.7206442090889079,
+    "<30 against >30": 0.6330806126389986,
+    "<30 against >30, home": 0.6054331413511911,
+    "<30 against >30, elsewhere": 0.6399024121854457
+   },
+   "timing network, penalty times": {
+    "0.1": {
+     "returning against NO": 0.7206442090889079,
+     "<30 against >30": 0.627222685462844,
+     "<30 against >30, home": 0.5961418498373893,
+     "<30 against >30, elsewhere": 0.6379508083038801
+    },
+    "0.33": {
+     "returning against NO": 0.7206442090889079,
+     "<30 against >30": 0.6315274207699755,
+     "<30 against >30, home": 0.6018314735897723,
+     "<30 against >30, elsewhere": 0.6408126780333685
+    },
+    "3": {
+     "returning against NO": 0.7206442090889079,
+     "<30 against >30": 0.6244917837042333,
+     "<30 against >30, home": 0.6027348944231725,
+     "<30 against >30, elsewhere": 0.6252737655972092
+    }
+   }
+  },
+  "fold 3": {
+   "chosen": {
+    "returning": {
+     "hidden": [
+      256,
+      64
+     ],
+     "rate": 0.2,
+     "penalty": 0.003,
+     "epochs": 24,
+     "cross-entropy": 0.6147465109825134
+    },
+    "early": {
+     "hidden": [
+      256
+     ],
+     "rate": 0.8,
+     "penalty": 0.003,
+     "epochs": 22,
+     "cross-entropy": 0.533226490020752
+    }
+   },
+   "chosen factors": [
+    1.0,
+    1.4918246976412701,
+    4.157857842756006
+   ],
+   "inner urgency": 0.48389256325360114,
+   "inner cross-entropy, returning": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.61633,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.61726,
+     24
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.61488,
+     24
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.61571,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.61588,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.61641,
+     24
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.61495,
+     21
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.61497,
+     24
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.61644,
+     21
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.61544,
+     21
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.61637,
+     12
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.61475,
+     24
+    ],
+    "[256, 64] rate 0.4 penalty 0.003": [
+     0.61606,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.009": [
+     0.6254,
+     24
+    ],
+    "[512, 128] rate 0.2 penalty 0.003": [
+     0.61484,
+     24
+    ],
+    "[64, 16] rate 0.2 penalty 0.003": [
+     0.61554,
+     24
+    ]
+   },
+   "inner cross-entropy, early": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.5353,
+     23
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.53463,
+     23
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.53511,
+     15
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.53389,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.5356,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.53464,
+     23
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.53591,
+     12
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.53379,
+     24
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.53669,
+     15
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.53492,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.53688,
+     12
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.5345,
+     15
+    ],
+    "[256] rate 0.4 penalty 0.003": [
+     0.53331,
+     22
+    ],
+    "[256] rate 0.2 penalty 0.009": [
+     0.53567,
+     24
+    ],
+    "[512] rate 0.2 penalty 0.003": [
+     0.53361,
+     24
+    ],
+    "[256] rate 0.8 penalty 0.003": [
+     0.53323,
+     22
+    ],
+    "[256] rate 1.6 penalty 0.003": [
+     0.53431,
+     22
+    ]
+   },
+   "separate networks": {
+    "returning against NO": 0.7124474392291263,
+    "<30 against >30": 0.612289793730712,
+    "<30 against >30, home": 0.576492039593811,
+    "<30 against >30, elsewhere": 0.6096276153171786,
+    "urgency": 0.4748474628196791,
+    "ROC-AUC NO": 0.7124474392291262,
+    "ROC-AUC >30": 0.6769036493362107,
+    "ROC-AUC <30": 0.6707026917325319,
+    "<30 against NO": 0.7343035723908607,
+    ">30 against NO": 0.7112569851639741,
+    "cross-entropy": 0.8621414163284258,
+    "F1 NO": 0.6718004004312337,
+    "F1 >30": 0.46176542906319157,
+    "F2 <30": 0.29097655896461216,
+    "recall <30": 0.31504164625183734,
+    "precision <30": 0.22287694974003466
+   },
+   "shared networks": {
+    "returning against NO": 0.7128180359034693,
+    "<30 against >30": 0.6148010861865263,
+    "<30 against >30, home": 0.5854743248870807,
+    "<30 against >30, elsewhere": 0.6084884711684926
+   },
+   "logistic regression in two stages": {
+    "returning against NO": 0.6964651692834039,
+    "<30 against >30": 0.6117252092897112,
+    "<30 against >30, home": 0.5832360572764839,
+    "<30 against >30, elsewhere": 0.6003520571173033
+   },
+   "products": {
+    "returning against NO": 0.706559993682891,
+    "<30 against >30": 0.6129871448701739,
+    "<30 against >30, home": 0.5833908447320371,
+    "<30 against >30, elsewhere": 0.6090207131812062
+   },
+   "ROC-AUC of <30 by source of: returning, early": {
+    "shared, shared": 0.6705372841619509,
+    "shared, separate": 0.6701613359532608,
+    "separate, shared": 0.6708364037176391,
+    "separate, separate": 0.6707026917325319
+   },
+   "separate, <30 against >30 on training rows": 0.6666216986168358,
+   "shared networks, number of 16 that did not diverge": [
+    16,
+    16,
+    16
+   ],
+   "shared networks, timing loss times": {
+    "1": {
+     "returning against NO": 0.7117438894863511,
+     "<30 against >30": 0.6111971337733016,
+     "<30 against >30, home": 0.5826576544831341,
+     "<30 against >30, elsewhere": 0.597962548327036
+    },
+    "3": {
+     "returning against NO": 0.711270989434246,
+     "<30 against >30": 0.6166774608319064,
+     "<30 against >30, home": 0.586422782458276,
+     "<30 against >30, elsewhere": 0.6145655742941348
+    },
+    "10": {
+     "returning against NO": 0.7056569075968786,
+     "<30 against >30": 0.6121785028702458,
+     "<30 against >30, home": 0.5826348463977961,
+     "<30 against >30, elsewhere": 0.6141961221378041
+    }
+   },
+   "timing network with settings of returning": {
+    "returning against NO": 0.7124474392291263,
+    "<30 against >30": 0.6135636177214934,
+    "<30 against >30, home": 0.581626677771727,
+    "<30 against >30, elsewhere": 0.6090164798752482
+   },
+   "timing network, penalty times": {
+    "0.1": {
+     "returning against NO": 0.7124474392291263,
+     "<30 against >30": 0.6114104348642435,
+     "<30 against >30, home": 0.5820069833744435,
+     "<30 against >30, elsewhere": 0.6137385402483488
+    },
+    "0.33": {
+     "returning against NO": 0.7124474392291263,
+     "<30 against >30": 0.6145180653215224,
+     "<30 against >30, home": 0.5826591921068648,
+     "<30 against >30, elsewhere": 0.6156666186891991
+    },
+    "3": {
+     "returning against NO": 0.7124474392291263,
+     "<30 against >30": 0.6059011154243458,
+     "<30 against >30, home": 0.5740356856840824,
+     "<30 against >30, elsewhere": 0.5927340306229657
+    }
+   }
+  },
+  "fold 4": {
+   "chosen": {
+    "returning": {
+     "hidden": [
+      1024,
+      256
+     ],
+     "rate": 0.2,
+     "penalty": 0.003,
+     "epochs": 23,
+     "cross-entropy": 0.6140609979629517
+    },
+    "early": {
+     "hidden": [
+      256
+     ],
+     "rate": 0.4,
+     "penalty": 0.003,
+     "epochs": 22,
+     "cross-entropy": 0.5335026979446411
+    }
+   },
+   "chosen factors": [
+    1.0,
+    1.4549914146182013,
+    4.0551999668446745
+   ],
+   "inner urgency": 0.4851122887741095,
+   "inner cross-entropy, returning": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.61613,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.61711,
+     25
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.61486,
+     22
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.61566,
+     25
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.61561,
+     25
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.6163,
+     25
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.61486,
+     22
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.61512,
+     25
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.6168,
+     20
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.61525,
+     25
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.61615,
+     16
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.61442,
+     23
+    ],
+    "[256, 64] rate 0.4 penalty 0.003": [
+     0.61512,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.009": [
+     0.62508,
+     25
+    ],
+    "[512, 128] rate 0.2 penalty 0.003": [
+     0.61413,
+     23
+    ],
+    "[64, 16] rate 0.2 penalty 0.003": [
+     0.61514,
+     23
+    ],
+    "[512, 128] rate 0.1 penalty 0.003": [
+     0.61466,
+     23
+    ],
+    "[512, 128] rate 0.4 penalty 0.003": [
+     0.61488,
+     23
+    ],
+    "[512, 128] rate 0.2 penalty 0.001": [
+     0.61688,
+     9
+    ],
+    "[512, 128] rate 0.2 penalty 0.009": [
+     0.6247,
+     25
+    ],
+    "[1024, 256] rate 0.2 penalty 0.003": [
+     0.61406,
+     23
+    ],
+    "[1024, 256] rate 0.1 penalty 0.003": [
+     0.61468,
+     23
+    ],
+    "[1024, 256] rate 0.4 penalty 0.003": [
+     0.61487,
+     23
+    ],
+    "[1024, 256] rate 0.2 penalty 0.001": [
+     0.6171,
+     9
+    ],
+    "[1024, 256] rate 0.2 penalty 0.009": [
+     0.62448,
+     25
+    ]
+   },
+   "inner cross-entropy, early": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.53542,
+     22
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.53495,
+     22
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.53521,
+     20
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.53387,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.53526,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.53443,
+     22
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.53577,
+     10
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.5337,
+     22
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.53612,
+     13
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.53456,
+     22
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.53621,
+     13
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.53429,
+     19
+    ],
+    "[256] rate 0.4 penalty 0.003": [
+     0.5335,
+     22
+    ],
+    "[256] rate 0.2 penalty 0.009": [
+     0.53591,
+     22
+    ],
+    "[512] rate 0.2 penalty 0.003": [
+     0.53391,
+     22
+    ],
+    "[256] rate 0.8 penalty 0.003": [
+     0.53428,
+     24
+    ]
+   },
+   "separate networks": {
+    "returning against NO": 0.7143003888766601,
+    "<30 against >30": 0.624469051458699,
+    "<30 against >30, home": 0.5985025776692443,
+    "<30 against >30, elsewhere": 0.6185344753600301,
+    "urgency": 0.47521390213881026,
+    "ROC-AUC NO": 0.71430038887666,
+    "ROC-AUC >30": 0.6763220345734078,
+    "ROC-AUC <30": 0.6826260485638458,
+    "<30 against NO": 0.7455099355746089,
+    ">30 against NO": 0.7117826394362243,
+    "cross-entropy": 0.8591533145255851,
+    "F1 NO": 0.652115187206224,
+    "F1 >30": 0.4759753913246632,
+    "F2 <30": 0.2975511278855438,
+    "recall <30": 0.33186490455212925,
+    "precision <30": 0.2104936355169202
+   },
+   "shared networks": {
+    "returning against NO": 0.714425657285376,
+    "<30 against >30": 0.6237159286169991,
+    "<30 against >30, home": 0.5976256254034031,
+    "<30 against >30, elsewhere": 0.618689720806132
+   },
+   "logistic regression in two stages": {
+    "returning against NO": 0.6998040305649393,
+    "<30 against >30": 0.6173153030917538,
+    "<30 against >30, home": 0.5955084010639566,
+    "<30 against >30, elsewhere": 0.6003661809048101
+   },
+   "products": {
+    "returning against NO": 0.7091909713078123,
+    "<30 against >30": 0.6223270378142994,
+    "<30 against >30, home": 0.5909314450981118,
+    "<30 against >30, elsewhere": 0.6241706097865661
+   },
+   "ROC-AUC of <30 by source of: returning, early": {
+    "shared, shared": 0.6816924201483164,
+    "shared, separate": 0.6816603381455133,
+    "separate, shared": 0.6817360889907809,
+    "separate, separate": 0.6826260485638458
+   },
+   "separate, <30 against >30 on training rows": 0.6755743730808799,
+   "shared networks, number of 16 that did not diverge": [
+    16,
+    16,
+    16
+   ],
+   "shared networks, timing loss times": {
+    "1": {
+     "returning against NO": 0.7140784567037722,
+     "<30 against >30": 0.6215545472069003,
+     "<30 against >30, home": 0.5995468009356898,
+     "<30 against >30, elsewhere": 0.6080899279272063
+    },
+    "3": {
+     "returning against NO": 0.7132822220452946,
+     "<30 against >30": 0.6205421412726169,
+     "<30 against >30, home": 0.5920689392911616,
+     "<30 against >30, elsewhere": 0.6219674213426252
+    },
+    "10": {
+     "returning against NO": 0.7087869457144609,
+     "<30 against >30": 0.6129383411485713,
+     "<30 against >30, home": 0.5846249943472166,
+     "<30 against >30, elsewhere": 0.6198721799779148
+    }
+   },
+   "timing network with settings of returning": {
+    "returning against NO": 0.7143003888766601,
+    "<30 against >30": 0.6227035226827158,
+    "<30 against >30, home": 0.5974830210941322,
+    "<30 against >30, elsewhere": 0.6174332625765022
+   },
+   "timing network, penalty times": {
+    "0.1": {
+     "returning against NO": 0.7143003888766601,
+     "<30 against >30": 0.6188742934018998,
+     "<30 against >30, home": 0.5900516664405554,
+     "<30 against >30, elsewhere": 0.6228687603822776
+    },
+    "0.33": {
+     "returning against NO": 0.7143003888766601,
+     "<30 against >30": 0.6218778281339686,
+     "<30 against >30, home": 0.5942488581377471,
+     "<30 against >30, elsewhere": 0.6222149748918145
+    },
+    "3": {
+     "returning against NO": 0.7143003888766601,
+     "<30 against >30": 0.616512957035253,
+     "<30 against >30, home": 0.5973694515361182,
+     "<30 against >30, elsewhere": 0.5949112297384667
+    }
+   }
+  },
+  "fold 5": {
+   "chosen": {
+    "returning": {
+     "hidden": [
+      1024,
+      256
+     ],
+     "rate": 0.2,
+     "penalty": 0.003,
+     "epochs": 21,
+     "cross-entropy": 0.6155654191970825
+    },
+    "early": {
+     "hidden": [
+      256
+     ],
+     "rate": 0.4,
+     "penalty": 0.003,
+     "epochs": 25,
+     "cross-entropy": 0.534984827041626
+    }
+   },
+   "chosen factors": [
+    1.0,
+    1.4918246976412701,
+    4.263114515168816
+   ],
+   "inner urgency": 0.4819988844337037,
+   "inner cross-entropy, returning": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.61721,
+     23
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.61804,
+     23
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.6163,
+     21
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.61701,
+     23
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.61692,
+     23
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.61723,
+     23
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.61634,
+     21
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.61611,
+     23
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.61838,
+     21
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.61664,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.6183,
+     11
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.61584,
+     23
+    ],
+    "[256, 64] rate 0.4 penalty 0.003": [
+     0.61634,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.009": [
+     0.62577,
+     23
+    ],
+    "[512, 128] rate 0.2 penalty 0.003": [
+     0.6157,
+     21
+    ],
+    "[64, 16] rate 0.2 penalty 0.003": [
+     0.61669,
+     23
+    ],
+    "[512, 128] rate 0.1 penalty 0.003": [
+     0.61612,
+     21
+    ],
+    "[512, 128] rate 0.4 penalty 0.003": [
+     0.61627,
+     23
+    ],
+    "[512, 128] rate 0.2 penalty 0.001": [
+     0.61763,
+     11
+    ],
+    "[512, 128] rate 0.2 penalty 0.009": [
+     0.62548,
+     23
+    ],
+    "[1024, 256] rate 0.2 penalty 0.003": [
+     0.61557,
+     21
+    ],
+    "[1024, 256] rate 0.1 penalty 0.003": [
+     0.6161,
+     21
+    ],
+    "[1024, 256] rate 0.4 penalty 0.003": [
+     0.61608,
+     23
+    ],
+    "[1024, 256] rate 0.2 penalty 0.001": [
+     0.6177,
+     11
+    ],
+    "[1024, 256] rate 0.2 penalty 0.009": [
+     0.62524,
+     23
+    ]
+   },
+   "inner cross-entropy, early": {
+    "[64] rate 0.1 penalty 0.001": [
+     0.53676,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.53592,
+     25
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.5369,
+     14
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.53559,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.53688,
+     14
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.53591,
+     25
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.5371,
+     7
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.53537,
+     25
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.53707,
+     7
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.53571,
+     21
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.53707,
+     7
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.53551,
+     14
+    ],
+    "[256] rate 0.4 penalty 0.003": [
+     0.53498,
+     25
+    ],
+    "[256] rate 0.2 penalty 0.009": [
+     0.53663,
+     25
+    ],
+    "[512] rate 0.2 penalty 0.003": [
+     0.53554,
+     25
+    ],
+    "[256] rate 0.8 penalty 0.003": [
+     0.53521,
+     20
+    ]
+   },
+   "separate networks": {
+    "returning against NO": 0.7164749637615395,
+    "<30 against >30": 0.632356320810931,
+    "<30 against >30, home": 0.5976232692944348,
+    "<30 against >30, elsewhere": 0.6359933369318544,
+    "urgency": 0.4802363168410852,
+    "ROC-AUC NO": 0.7164749637615395,
+    "ROC-AUC >30": 0.6804203308460163,
+    "ROC-AUC <30": 0.687444794562154,
+    "<30 against NO": 0.7485162739816194,
+    ">30 against NO": 0.7148280424016006,
+    "cross-entropy": 0.8568769824815867,
+    "F1 NO": 0.6430652520477159,
+    "F1 >30": 0.461292897047087,
+    "F2 <30": 0.3363508014284528,
+    "recall <30": 0.39589442815249265,
+    "precision <30": 0.2100077780658543
+   },
+   "shared networks": {
+    "returning against NO": 0.7162163529436715,
+    "<30 against >30": 0.6244908478374518,
+    "<30 against >30, home": 0.5922470890024921,
+    "<30 against >30, elsewhere": 0.6229906806041645
+   },
+   "logistic regression in two stages": {
+    "returning against NO": 0.7007663399351165,
+    "<30 against >30": 0.6218548543823668,
+    "<30 against >30, home": 0.590711871670353,
+    "<30 against >30, elsewhere": 0.6159894288605263
+   },
+   "products": {
+    "returning against NO": 0.7112540065803352,
+    "<30 against >30": 0.6306638232585464,
+    "<30 against >30, home": 0.593896298823821,
+    "<30 against >30, elsewhere": 0.6383285062848365
+   },
+   "ROC-AUC of <30 by source of: returning, early": {
+    "shared, shared": 0.6827520994742946,
+    "shared, separate": 0.6873467784302971,
+    "separate, shared": 0.6832002934113809,
+    "separate, separate": 0.687444794562154
+   },
+   "separate, <30 against >30 on training rows": 0.674909024806653,
+   "shared networks, number of 16 that did not diverge": [
+    16,
+    16,
+    16
+   ],
+   "shared networks, timing loss times": {
+    "1": {
+     "returning against NO": 0.7160043945715757,
+     "<30 against >30": 0.6245257100148791,
+     "<30 against >30, home": 0.5928505637169776,
+     "<30 against >30, elsewhere": 0.6221665031854651
+    },
+    "3": {
+     "returning against NO": 0.7152513782485126,
+     "<30 against >30": 0.633116560925707,
+     "<30 against >30, home": 0.5950080429444489,
+     "<30 against >30, elsewhere": 0.6411419307033175
+    },
+    "10": {
+     "returning against NO": 0.7107085318297683,
+     "<30 against >30": 0.6239160041706173,
+     "<30 against >30, home": 0.5816930093407832,
+     "<30 against >30, elsewhere": 0.6384879246400028
+    }
+   },
+   "timing network with settings of returning": {
+    "returning against NO": 0.7164749637615395,
+    "<30 against >30": 0.6304388246002814,
+    "<30 against >30, home": 0.5965003544176279,
+    "<30 against >30, elsewhere": 0.6326567726682647
+   },
+   "timing network, penalty times": {
+    "0.1": {
+     "returning against NO": 0.7164749637615395,
+     "<30 against >30": 0.6275039797163289,
+     "<30 against >30, home": 0.5892127054149733,
+     "<30 against >30, elsewhere": 0.6378680503560795
+    },
+    "0.33": {
+     "returning against NO": 0.7164749637615395,
+     "<30 against >30": 0.6321120562125089,
+     "<30 against >30, home": 0.5941478947186696,
+     "<30 against >30, elsewhere": 0.640869913461371
+    },
+    "3": {
+     "returning against NO": 0.7164749637615395,
+     "<30 against >30": 0.6183123296359547,
+     "<30 against >30, home": 0.5884251671043572,
+     "<30 against >30, elsewhere": 0.6086058826146932
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.0030659983291562165,
+    -0.0013643241445912002,
+    -0.018708372888301406,
+    0.0021188972079020374,
+    0.004057779711523657
+   ],
+   "recall NO": [
+    0.021677471636952994,
+    -0.01976484897628228,
+    0.07139963540611705,
+    -0.0020263424518743856,
+    -0.024410007090043595
+   ],
+   "F1 NO": [
+    0.00991798415015488,
+    -0.011164265308848287,
+    0.030790243966781317,
+    -0.0002226710139872079,
+    -0.012337244723700347
+   ],
+   "F2 NO": [
+    0.017111713453083932,
+    -0.016457525705084852,
+    0.05608258142458744,
+    -0.0013598618686542219,
+    -0.02001130632853132
+   ],
+   "ROC-AUC NO": [
+    0.00010118874485887108,
+    -0.0035278417438315834,
+    -0.0003706086895380878,
+    -0.00012528642171627524,
+    0.00025858681352231017
+   ],
+   "precision >30": [
+    -0.003403170196346006,
+    -0.0046528959348279275,
+    0.016064493999974894,
+    -0.004803390519262596,
+    -0.0047947102482051585
+   ],
+   "recall >30": [
+    0.04796874999999995,
+    -0.038665419395073286,
+    -0.036944270507201005,
+    0.04300907100406631,
+    0.0032848427968090177
+   ],
+   "F1 >30": [
+    0.026763648531663575,
+    -0.024485983167011838,
+    -0.01142117974028023,
+    0.02014847770394529,
+    -0.0005551390121532052
+   ],
+   "F2 >30": [
+    0.04034860151450076,
+    -0.03354659943844063,
+    -0.026952276269455344,
+    0.03409688533275956,
+    0.0017939784937149872
+   ],
+   "ROC-AUC >30": [
+    6.450471698105087e-05,
+    -0.0032665983427850875,
+    0.00019141271756129008,
+    3.637832948033548e-05,
+    0.0019341016431536628
+   ],
+   "precision <30": [
+    0.026534122602762833,
+    -0.019404932428417204,
+    0.013939050726685859,
+    0.009179575070139667,
+    -0.0028773759957703426
+   ],
+   "recall <30": [
+    -0.06819288845591814,
+    0.04364694471387004,
+    -0.03772660460558547,
+    -0.04307391091532059,
+    0.024437927663734094
+   ],
+   "F1 <30": [
+    0.0021726456673106243,
+    -0.004065964593277294,
+    -0.0013747475763220551,
+    -0.004371120046237187,
+    0.0037814564326507094
+   ],
+   "F2 <30": [
+    -0.030201503776756566,
+    0.017486738062975904,
+    -0.019100960415232793,
+    -0.022228449638043102,
+    0.013056603708527681
+   ],
+   "ROC-AUC <30": [
+    0.000890337951847231,
+    -0.001976340925176956,
+    0.00016546782834803153,
+    0.0009336284155294639,
+    0.004692695087859411
+   ],
+   "macro-F1": [
+    0.012951426116376341,
+    -0.01323873768971251,
+    0.005998105550059696,
+    0.005184895547906965,
+    -0.0030369757677342624
+   ],
+   "accuracy": [
+    0.02079126875852655,
+    -0.019245447606585975,
+    0.02141725400207617,
+    0.009122193696400327,
+    -0.009283529925731782
+   ],
+   "urgency": [
+    0.0021600429683540368,
+    -0.00605450347096137,
+    8.936793708935742e-05,
+    -0.0007675476493617661,
+    5.4739990891339296e-05
+   ]
+  },
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.00457997073807026,
+    0.01276324279550578,
+    -0.007606827228090807,
+    0.010914252269025648,
+    0.01656546434763473
+   ],
+   "recall NO": [
+    0.07262965964343593,
+    0.004358402594769828,
+    0.07889406522179465,
+    -0.006889564336372778,
+    -0.012053074040311973
+   ],
+   "F1 NO": [
+    0.037577575901170945,
+    0.008267792930985562,
+    0.03985214914299773,
+    0.0009548777903797268,
+    0.0001350069628788253
+   ],
+   "F2 NO": [
+    0.05935910844942571,
+    0.00585770635527294,
+    0.06415702824159297,
+    -0.003970767943858311,
+    -0.007600596653079439
+   ],
+   "ROC-AUC NO": [
+    0.016583725609486066,
+    0.01562753066647604,
+    0.015982275953319913,
+    0.014496358311720692,
+    0.015708623826423018
+   ],
+   "precision >30": [
+    0.030058856599609274,
+    0.012122534387179307,
+    0.019878773841759012,
+    0.0023949919063925296,
+    0.006564431974163121
+   ],
+   "recall >30": [
+    0.02453124999999995,
+    -0.021203617087620807,
+    0.008922980588603635,
+    0.04644979668439159,
+    0.046613483497575436
+   ],
+   "F1 >30": [
+    0.027078189573446265,
+    -0.007263171405478275,
+    0.013967911418995893,
+    0.025305675545506057,
+    0.028391018132681967
+   ],
+   "F2 >30": [
+    0.025503613178399387,
+    -0.016159528473623286,
+    0.010846987914426343,
+    0.03818930965140582,
+    0.03970863603842811
+   ],
+   "ROC-AUC >30": [
+    0.016179140461215824,
+    0.016006429910928044,
+    0.01333230503795535,
+    0.01466755602558123,
+    0.016555555726163296
+   ],
+   "precision <30": [
+    0.030993844944228965,
+    -0.008844259590361891,
+    0.023427500290585213,
+    0.00027588007303411266,
+    0.003965182721624494
+   ],
+   "recall <30": [
+    -0.06575742815392105,
+    0.03976721629485935,
+    -0.07545320921117099,
+    -0.03671071953010274,
+    -0.010752688172043057
+   ],
+   "F1 <30": [
+    0.006648803034035589,
+    0.002899446124497329,
+    -0.0029746862812628505,
+    -0.01013454913880446,
+    0.000932453583647852
+   ],
+   "F2 <30": [
+    -0.02640711475108165,
+    0.019439510732587317,
+    -0.03673725682486151,
+    -0.022765360118539968,
+    -0.004019023477454586
+   ],
+   "ROC-AUC <30": [
+    0.005843129056406382,
+    0.006581626816835384,
+    0.00849821314630439,
+    0.007988930324631438,
+    0.009457595192534196
+   ],
+   "macro-F1": [
+    0.023768189502884174,
+    0.0013013558833348537,
+    0.01694845809357698,
+    0.0053753347323604594,
+    0.009819492893069548
+   ],
+   "accuracy": [
+    0.040327421555252374,
+    -0.0005997164976556668,
+    0.03726165109544877,
+    0.008412082809854171,
+    0.008573612931411123
+   ],
+   "urgency": [
+    0.01274955024117852,
+    0.006814710752698183,
+    0.0056942679123773154,
+    0.0011650644057819015,
+    0.008169000539368643
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6931959359271416,
+   "recall NO": 0.6353352649526465,
+   "F1 NO": 0.6624781576204252,
+   "F2 NO": 0.645810540721293,
+   "ROC-AUC NO": 0.7167785159030451,
+   "precision >30": 0.4844176647079511,
+   "recall >30": 0.4444580477903027,
+   "F1 >30": 0.4630164905026021,
+   "F2 >30": 0.4515822219983196,
+   "ROC-AUC >30": 0.678707085225742,
+   "precision <30": 0.220973617980074,
+   "recall <30": 0.36367643409883826,
+   "F1 <30": 0.2738555186006171,
+   "F2 <30": 0.3209851189491332,
+   "ROC-AUC <30": 0.6854500309905128,
+   "macro-F1": 0.4664500555745481,
+   "accuracy": 0.5382848738705578,
+   "urgency": 0.4821599223573868
+  },
+  "training urgency": 0.5121306924264735,
+  "urgency differences": {
+   "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": -0.0009035800447976805,
+   "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.006918518770280912
+  }
+ },
+ "number_of_models": 55,
+ "margin": 0.013831457773414543
+}

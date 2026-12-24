@@ -3736,3 +3736,300 @@ Not needed
 
 ### Ideas this raises
 - Groups for separate weights should be chosen for what they change, such as the discharge destination, and not by similarity.
+
+## multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3 (loss matrices and cut-offs), 5, 9 (neural networks)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class; linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Neural networks
+**Researcher was in:** BROAD
+**Motivated by:** The first network ranked every class better than a linear model, but was scored with the most probable class and chose the largest size tried. Until that was repaired, the family could not be compared with any other, so this came before new network designs.
+
+### Hypothesis
+- What we expect: the urgency score is higher than that of the logistic regression with chosen cut-offs on every fold.
+- Why we expect it: (a) the hidden layer ranks every class better, and a sensible final class choice turns this into urgency. (b) The gain is smaller and less steady than the ranking suggests, because the level of the probabilities differs between random starts, so cut-offs chosen on some networks do not quite fit the next one.
+- What result would prove it wrong: not higher on every fold. (a) is wrong if the same network without hidden layer has half or more of the gain. (b) is wrong if giving every start its own best cut-offs does not make urgency at least a third less spread between starts.
+
+### Setup
+- Input features: as in the first network. All 47 columns; the 8 numeric ones scaled to mean 0 and standard deviation 1, the others one-hot. `?` is its own category. Categories under 50 training rows are merged, and unseen ones join them.
+- Model: multilayer perceptron with ReLU units and softmax output.
+- Training choices: plain stochastic gradient descent, batches of 128, He initialisation, learning rate falling by a factor e every 10 epochs, L2 penalty on the weights. Many networks are trained side by side on the graphics card, which allows a wider search in less time.
+- Final class: probability times one factor per class, as in the compared logistic regression. The factors maximise urgency on held-out inner predictions of 4 random starts together, so that they suit a typical start.
+- Rows used: all
+- The run took 42 minutes, above the limit of 30.
+
+### Model selection
+- What was being chosen: hidden layers, learning rate, penalty, epochs (up to 25), and the factors.
+- Values tried: hidden 64; 256; 64 then 32; 256 then 64. Rates 0.05, 0.1, 0.2. Penalties 0.0001, 0.0003, 0.001, 0.003. Rate, penalty and width were extended while the winner was at an edge, with widths up to 2048.
+- How the winner was picked: lowest cross-entropy, averaged over 3 inner splits and 2 random starts.
+- Winner in each of the 5 folds (units, rate, penalty, epochs): (256, 0.2, 0.001, 22), (256, 0.4, 0.001, 22), (256, 0.2, 0.001, 21), (2048, 0.2, 0.003, 25), (256, 0.2, 0.001, 20). More width gives almost nothing: on fold 4, 2048 units have inner cross-entropy 0.86087 and 256 have 0.86119. This settles the open question about size.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.479 | 0.482 | 0.486 | 0.473 | 0.477 | 0.475 |
+| Urgency score, training | 0.510 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | -0.001 | +0.008 | +0.006 | +0.003 | +0.005 |
+| Urgency score minus `multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class` | +0.082 | +0.084 | +0.120 | +0.067 | +0.067 | +0.071 |
+| Urgency score minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | -0.004 | -0.010 | -0.001 | -0.002 | -0.000 | -0.009 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.709 | 0.584 | 0.640 | - | 0.715 |
+| >30 | 0.475 | 0.474 | 0.470 | - | 0.677 |
+| <30 | 0.212 | 0.384 | 0.269 | 0.326 | 0.684 |
+
+Macro-F1: 0.460. Accuracy: 0.523.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 28,820 | 13,142 | 7,393 |
+| >30 | 9,283 | 15,151 | 7,555 |
+| <30 | 2,562 | 3,745 | 3,938 |
+
+### Status
+- **Prediction: Inconclusive.** Higher on 4 folds and 0.0006 lower on fold 1 (average +0.0042).
+- **Reason: Confirmed.** The hidden layer gives the gain, and shifting probability levels between random starts make it unsteady; the second part holds on average.
+
+### Explanation
+- Reason (a): the hidden layer ranks better.
+  Test: the same network without hidden layer, tuned and given cut-offs in the same way; averages of 8 random starts.
+  Result: urgency 0.4797 with and 0.4694 without, higher on all folds (+0.0064 to +0.0138). The network without hidden layer has none of the gain: it is even below the logistic regression (0.4743). ROC-AUC rises by 0.015 (NO), 0.015 (`>30`) and 0.0075 (`<30`). Confirmed.
+- Reason (b): the level shifts between starts.
+  Test: spread between 8 starts with fixed cut-offs, and with each start's own best cut-offs (possible only after seeing the answers).
+  Result: the spread of urgency falls from 0.0031 to 0.0015, half on average. By fold the fall is 0.49, 0.51, 0.46, 0.71 and 0.31, so fold 5 is just below the required third. ROC-AUC of `<30` differs by only 0.0009 between starts, but recall of `<30` by 0.044. The average probability given to NO differs by 0.023. Confirmed on average.
+- The shift is as large **without** a hidden layer (0.021), where the loss has only one optimum. So different local optima (L9 p55) cannot be its main cause. This led to the next experiment.
+- Against the best products model the network ranks all classes better on all folds (ROC-AUC +0.0044 NO, +0.0039 `>30`, +0.0037 `<30`), yet its urgency is 0.0045 lower on all folds. It loses in the final step, not in what it learned.
+- **Overfitting:** moderate. ROC-AUC of `<30` is 0.715 in training and 0.684 in validation.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Average several random starts to remove the shift.
+- Let the learning rate fall further.
+
+## multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5, 9 (random restarts, learning-rate decay)
+**Compared with:** multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Neural networks
+**Researcher was in:** FOCUS
+**Motivated by:** One network ranked better than the best model but lost urgency because its probability level is random. Repairing a diagnosed weakness was more useful than trying another design that would have the same weakness.
+
+### Hypothesis
+- What we expect: urgency is higher than that of the logistic regression with chosen cut-offs on every fold, and on average higher than that of one network.
+- Why we expect it: (a) averaging removes the shared shift in level, which gives most of the gain; the ranking improves only a little. (b) The shift comes from the last noisy steps of stochastic gradient descent, not from different local optima.
+- What result would prove it wrong: not higher than the logistic regression on every fold. (a) is wrong if single networks whose level is corrected with the training rows gain less than half of what averaging gains. (b) is wrong if a few more epochs with a rate falling to almost zero remove less than half of the difference in level.
+
+### Setup
+- Input features, training and model selection: the same code as for one network.
+- Model: 16 networks that differ only in first weights and order of the rows; their probabilities are averaged. Averaging is not a named lecture method (the lecture keeps the best start, L9 p56). It is used here as a combination of a taught method with itself, and `multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs__other_learning_rate_falls_to_almost_zero_at_the_end` reaches the same score with one network and taught learning-rate decay.
+- The run took 38 minutes, above the limit of 30.
+- Final class: factors chosen on the averaged held-out probabilities.
+- Rows used: all
+
+### Model selection
+- What was being chosen, values tried, and how: as for one network.
+- Winner in each of the 5 folds (units, rate, penalty, epochs): (256, 0.2, 0.001, 22), (256, 0.4, 0.001, 18), (256, 0.2, 0.001, 21), (512, 0.2, 0.001, 20), (1024 then 256, 0.2, 0.003, 23). Folds 4 and 5 differ from the run with one network although the code is the same. The checks below therefore compare networks within this run.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.483 | 0.491 | 0.493 | 0.475 | 0.476 | 0.480 |
+| Urgency score, training | 0.519 | - | - | - | - | - |
+| Urgency score minus `multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.009 | +0.007 | +0.002 | -0.001 | +0.005 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.009 | +0.008 | +0.015 | +0.008 | +0.003 | +0.010 |
+| Urgency score minus `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.001 | +0.006 | +0.000 | -0.001 | -0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.697 | 0.626 | 0.659 | - | 0.718 |
+| >30 | 0.485 | 0.441 | 0.461 | - | 0.679 |
+| <30 | 0.215 | 0.380 | 0.275 | 0.329 | 0.685 |
+
+Macro-F1: 0.465. Accuracy: 0.534.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,894 | 11,588 | 6,873 |
+| >30 | 10,564 | 14,098 | 7,327 |
+| <30 | 2,899 | 3,454 | 3,892 |
+
+### Status
+- **Prediction: Supported.** Higher than the logistic regression on all 5 folds (average +0.0088), and 0.0046 above one network on average.
+- **Reason: Confirmed.** Correcting the level gives 61% of the gain, and a falling learning rate removes 94% of the shift.
+
+### Explanation
+- Reason (a): averaging fixes the level.
+  Test: correct each network so that its average probabilities on its own training rows equal the class shares, without averaging anything.
+  Result: 16 single networks average 0.4785 and their average model 0.4831. The corrected single networks reach 0.4813, which is 61% of the gain (by fold 0.46, 0.55, 0.81, 0.59, 0.69). The rest comes from a slightly better ranking: ROC-AUC +0.0021 NO, +0.0023 `>30`, +0.0014 `<30`. Confirmed on average; fold 1 is just below half.
+- Reason (b): the shift is noise of the last steps.
+  Test: 4 more epochs in which the rate falls to 1%.
+  Result: the difference in the average probability of NO between starts falls from 0.0238 to 0.0015. Single networks then reach 0.4829, almost the 0.4831 of the 16. Confirmed.
+- Few networks suffice: averages of 2, 4, 8 and 16 give 0.4807, 0.4818, 0.4824 and 0.4831.
+- Compared with the lecture's remedy (keep the best start on held-out rows; all trained on 80% of the training rows): an average start gives 0.4762, the best by held-out cross-entropy 0.4773, the best by held-out urgency 0.4789, and averaging 0.4814. Choosing one start does not remove its noise.
+- Against the best products model: urgency +0.0001 (folds -0.0008, +0.0060, +0.0003, -0.0009, -0.0042), no clear difference. ROC-AUC is higher on all folds: +0.0064 NO, +0.0062 `>30`, +0.0041 `<30`.
+- Accuracy is 0.0132 higher than that of the logistic regression, just below the margin (0.0137), so by that guide the size may be partly luck.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Train one network with a falling learning rate as a model of its own.
+- Test whether separate networks for returning and for timing help.
+
+## multilayer_perceptrons_for_returning_then_multilayer_perceptrons_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/multilayer_perceptrons_for_returning_then_multilayer_perceptrons_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5, 9
+**Compared with:** multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Neural networks
+**Researcher was in:** BROAD
+**Motivated by:** The direction asks above all about `<30` against `>30`. The exploration early_against_late_return__by_every_kind_of_model_inside_groups_of_history_and_destination showed the first network behind products, naive Bayes with pairs and the kernel at exactly this for patients not sent home. The main alternative, more tuning of the shared network, could not show whether the shared layer is the cause.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the 16 averaged three-class networks on every fold.
+- Why we expect it: the three-class loss is exactly the loss of "returns or not" plus, for returning patients, the loss of "within 30 days or not". The first question has more rows and a stronger signal, so it (a) shapes the shared hidden layer and (b) decides the shared penalty and epochs. A separate network can learn what matters for timing.
+- What result would prove it wrong: not higher on every fold. The reason is wrong if the separate network does not rank `<30` against `>30` better on every fold. (a) is wrong if giving the timing loss 3 or 10 times the weight in the shared network does not improve that pair. (b) is wrong if the timing network does as well with the settings of the other one.
+
+### Setup
+- Input features: as in the compared networks.
+- Model: 16 averaged networks for returning (all rows) and 16 for early return (only returning patients in training). P(`<30`) = P(returning) x P(early if returning); the other two classes follow in the same way.
+- Training choices: as in the compared networks. To save time fewer settings were searched, so the comparison changes the search a little as well as the split into two questions.
+- Final class: factors chosen on held-out inner probabilities.
+- Rows used: all
+- Correction: the first run failed in `explain`, because networks with 10 times the timing weight diverged. Their learning rate was lowered (divided by 2 for weight 3 and by 5 for weight 10), and the inner splits are now trained side by side, which is only faster. The rerun's urgency differs by 0.0005 from the first run (0.4822 against 0.4827).
+
+### Model selection
+- What was being chosen: layers, rate, penalty and epochs for each question, and the factors.
+- Values tried: hidden 64; 256; 256 then 64. Rates 0.1, 0.2. Penalties 0.001, 0.003. All extended at the edges.
+- How the winner was picked: lowest cross-entropy of each question over 3 inner splits and 2 starts.
+- Winner in each fold, returning: (256, 0.2, 0.001, 22), (1024, 0.2, 0.003, 25), (256 then 64, 0.2, 0.003, 24), (1024 then 256, 0.2, 0.003, 23), (1024 then 256, 0.2, 0.003, 21).
+- Winner in each fold, early return: 256 units and penalty 0.003 in all five; rate and epochs (0.8, 24), (0.4, 23), (0.8, 22), (0.4, 22), (0.4, 25).
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.482 | 0.494 | 0.487 | 0.475 | 0.475 | 0.480 |
+| Urgency score, training | 0.512 | - | - | - | - | - |
+| Urgency score minus `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | +0.002 | -0.006 | +0.000 | -0.001 | +0.000 |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.013 | +0.007 | +0.006 | +0.001 | +0.008 |
+| ROC-AUC <30, validation | 0.685 | 0.693 | 0.693 | 0.671 | 0.683 | 0.687 |
+| ROC-AUC <30, training | 0.717 | - | - | - | - | - |
+| ROC-AUC <30 minus `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | -0.002 | +0.000 | +0.001 | +0.005 |
+| ROC-AUC <30 minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.008 | +0.006 | +0.007 | +0.008 | +0.008 | +0.009 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.693 | 0.635 | 0.662 | - | 0.717 |
+| >30 | 0.484 | 0.444 | 0.463 | - | 0.679 |
+| <30 | 0.221 | 0.364 | 0.274 | 0.321 | 0.685 |
+
+Macro-F1: 0.466. Accuracy: 0.538.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 31,357 | 11,689 | 6,309 |
+| >30 | 10,865 | 14,217 | 6,907 |
+| <30 | 3,039 | 3,479 | 3,727 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` is higher on 4 folds and lower on fold 2 (average +0.0009, about the variation between random starts).
+- **Reason: Rejected.** Separate networks do not rank `<30` against `>30` better on every fold; the results fit a shortage of information about timing instead.
+
+### Explanation
+- Reason: the shared network neglects timing.
+  Test: ROC-AUC of `<30` against `>30`, separate against shared.
+  Result: 0.6284 against 0.6273; by fold +0.0008, -0.0014, -0.0025, +0.0008, +0.0079. Among patients not sent home, where the weakness was seen: 0.6286 against 0.6259, again not on every fold. Rejected.
+- Part (a), the shared layer serves the stronger question.
+  Test: three-class networks in which the timing loss counts 1, 3 or 10 times.
+  Result: 0.6253, 0.6283 and 0.6213. Weight 3 helps on average but is lower on folds 1 and 4; weight 10 is worse than weight 1 on 4 folds, and also harms returning against NO (0.7163 to 0.7098). Rejected.
+- Part (b), timing needs other settings.
+  Test: the timing network with the settings of the network for returning.
+  Result: 0.6273 against 0.6284, lower on 4 folds by 0.0004 to 0.0024 and higher on fold 3. Timing does choose a larger rate, but this is worth only about 0.001. Rejected as an explanation of any size.
+- What fits instead: little information about timing.
+  Evidence: shared (0.6273), timing weighted 3 times (0.6283), separate (0.6284) and products of columns (0.6279) all end within about 0.001. A penalty 10 times weaker (0.6234) or 3 times stronger (0.6194) is worse. Training reaches 0.671 against 0.628 in validation, so the networks can fit more, but it does not carry over to new patients. This agrees with pairs_of_classes__by_variance_explained_with_unlimited_rows. It supports the reason but does not prove it.
+- Swapping the parts: with the returning part of the shared networks, the separate timing part changes ROC-AUC of `<30` from 0.6845 to 0.6854. The other swap gives 0.6843.
+- Against the two-stage logistic regression, the hidden layers gain on all folds: urgency +0.0069, ROC-AUC +0.0157 NO, +0.0153 `>30`, +0.0077 `<30`.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Look for new information about timing in the columns, not for another way to train on the same ones.
+
+## multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs__other_learning_rate_falls_to_almost_zero_at_the_end
+
+**Script:** experiments/multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs__other_learning_rate_falls_to_almost_zero_at_the_end.py
+**Lectures:** 2, 3, 5, 9 (learning-rate decay)
+**Compared with:** multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Neural networks
+**Researcher was in:** FOCUS
+**Motivated by:** The check inside multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs suggested that a few last epochs with a falling learning rate give one network nearly all that averaging 16 networks gives. A model trained in a check is only evidence, so this tests it as a model of its own. It was preferred to combining the network with other kinds of models, which other directions already study, because it asks what is wrong with the network itself.
+
+### Hypothesis
+- What we expect: urgency is higher than that of the same network without these last epochs on every fold.
+- Why we expect it: with small batches, stochastic gradient descent keeps jumping around the optimum by an amount that grows with the learning rate, which was still about a tenth of its start when training stopped. (a) A falling rate lets the network settle, so the level agrees between starts. (b) The falling rate helps, not the longer training. (c) This is a property of the training, so a network without hidden layer gains as well.
+- What result would prove it wrong: not higher on every fold. (a) is wrong if the spread of the average probabilities does not at least halve. (b) is wrong if 4 more epochs at an unchanged rate gain half as much or more, averaged over starts. (c) is wrong if a network without hidden layer gains less than half as much.
+
+### Setup
+- Input features, model, training and model selection: as in the compared single network.
+- The one change: after the chosen number of epochs, 4 more in which the learning rate falls evenly on a logarithmic scale to 1% of its value. The cut-offs are chosen on networks trained in the same way.
+- `other` was needed because the learning-rate schedule fits none of the six parts, and without it this experiment would have the same name as the compared one.
+- Rows used: all
+
+### Model selection
+- As in the compared network, with the same winners in all 5 folds: (256, 0.2, 0.001, 22), (256, 0.4, 0.001, 22), (256, 0.2, 0.001, 21), (2048, 0.2, 0.003, 25), (256, 0.2, 0.001, 20). The number 4 and the 1% were fixed beforehand.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.492 | 0.492 | 0.476 | 0.475 | 0.483 |
+| Urgency score, training | 0.518 | - | - | - | - | - |
+| Urgency score minus `multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.010 | +0.006 | +0.004 | -0.002 | +0.008 |
+| Urgency score minus `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | -0.001 | +0.002 | -0.001 | +0.003 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.009 | +0.009 | +0.014 | +0.010 | +0.002 | +0.013 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.700 | 0.616 | 0.655 | - | 0.716 |
+| >30 | 0.484 | 0.455 | 0.469 | - | 0.678 |
+| <30 | 0.214 | 0.376 | 0.273 | 0.327 | 0.684 |
+
+Macro-F1: 0.466. Accuracy: 0.533.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,420 | 11,984 | 6,951 |
+| >30 | 10,234 | 14,564 | 7,191 |
+| <30 | 2,831 | 3,558 | 3,856 |
+
+### Status
+- **Prediction: Inconclusive.** Higher on 4 folds and 0.0017 lower on fold 4 (average +0.0052).
+- **Reason: Confirmed.** The falling rate settles the probability level, longer training alone does not, and a network without hidden layer gains as well.
+
+### Explanation
+- Reason (a): the network settles.
+  Test: spread between 8 random starts.
+  Result: the spread of the average probability of NO falls from 0.0232 to 0.0016, and that of urgency from 0.0031 to 0.0011. Confirmed.
+- Reason (b): the falling rate, not longer training.
+  Test: 4 more epochs at an unchanged rate.
+  Result: +0.0003 urgency, against +0.0035 with the falling rate (averages of 8 starts). Confirmed on average. On fold 4 the two gain the same (0.0020 and 0.0019).
+- Reason (c): not a property of the hidden layer.
+  Test: the same on a network without hidden layer.
+  Result: +0.0044 (all folds, 0.0023 to 0.0069), as much as with a hidden layer. Confirmed.
+- Why fold 4 disagrees: each fold compares one start with one start. The old network of fold 4 scored 0.4765, while 8 starts of it average 0.4719. Averaged over 8 starts, the gain is positive on all five folds (+0.0019 to +0.0052). So the inconclusive prediction mostly shows the noise that this change removes.
+- The gain is in the level, not in what was learned: ROC-AUC of `<30` rises by 0.0004 and `<30` against `>30` by 0.0007 (8 starts).
+- Averaging then adds little: 8 settled networks averaged give 0.4841, against 0.4833 for one.
+- With both networks settled, the hidden layer is worth +0.0095 urgency (0.4833 against 0.4738). Without it the network matches the logistic regression (0.4743), as theory says it should.
+- Against the logistic regression with chosen cut-offs: +0.0094 on all 5 folds (0.0015 to 0.0140). Against the best products model: +0.0007 (folds +0.0001, +0.0051, +0.0019, -0.0021, -0.0015), no clear difference.
+- **Overfitting:** moderate. ROC-AUC of `<30` is 0.717 in training and 0.684 in validation.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Use this schedule whenever a network is part of a combination; one network is then enough.

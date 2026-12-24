@@ -1,0 +1,1812 @@
+{
+ "name": "multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class",
+ "kind": "experiment",
+ "script": "experiments/multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class.py",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher than that of the logistic regression on the same inputs on every fold.\nWhy: the hidden layer learns combinations of columns (interactions) and curved effects of single columns, such as the\nnumber of earlier visits, that a linear model cannot represent; combinations matter more than curves.\nWrong if: ROC-AUC of <30 is not higher on every fold. The reason is wrong if a network without hidden layer that is\ntrained in the same way gains as much (then the gain is only better regularisation), or if the gain disappears\nonce numeric columns are also given as bins to both networks (then only curves mattered, not combinations).",
+ "compare_to": [
+  "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class"
+ ],
+ "lectures": [
+  2,
+  3,
+  5,
+  9
+ ],
+ "machine": "pc",
+ "seconds": 4211.2,
+ "peak_memory_gb": 1.93,
+ "scores": [
+  {
+   "precision NO": 0.6223677356946201,
+   "recall NO": 0.8472447325769854,
+   "F1 NO": 0.7176011325125478,
+   "F2 NO": 0.7901449165832184,
+   "ROC-AUC NO": 0.715460299259841,
+   "precision >30": 0.5198154749423359,
+   "recall >30": 0.38734375,
+   "F1 >30": 0.44390724326260184,
+   "F2 >30": 0.4081464651453785,
+   "ROC-AUC >30": 0.6751621658805032,
+   "precision <30": 0.48717948717948717,
+   "recall <30": 0.027764247442766683,
+   "F1 <30": 0.052534562211981564,
+   "F2 <30": 0.034217793252491295,
+   "ROC-AUC <30": 0.6898490098428997,
+   "macro-F1": 0.40468097932904373,
+   "accuracy": 0.5948158253751705,
+   "urgency": 0.3985753896758803
+  },
+  {
+   "precision NO": 0.5949691317483252,
+   "recall NO": 0.9182039326981553,
+   "F1 NO": 0.7220628088633827,
+   "F2 NO": 0.8282135673797769,
+   "ROC-AUC NO": 0.7181722995166855,
+   "precision >30": 0.5378712045378712,
+   "recall >30": 0.2513252260679763,
+   "F1 >30": 0.342577834449049,
+   "F2 >30": 0.2812968973580428,
+   "ROC-AUC >30": 0.6768647497185587,
+   "precision <30": 0.453781512605042,
+   "recall <30": 0.026188166828322017,
+   "F1 <30": 0.04951856946354883,
+   "F2 <30": 0.0322696306920043,
+   "ROC-AUC <30": 0.6913966486105186,
+   "macro-F1": 0.37138640425866015,
+   "accuracy": 0.5847235852142624,
+   "urgency": 0.3656367580014786
+  },
+  {
+   "precision NO": 0.6341695776436964,
+   "recall NO": 0.8089933157788131,
+   "F1 NO": 0.7109924343569204,
+   "F2 NO": 0.766720417722491,
+   "ROC-AUC NO": 0.7092173462985618,
+   "precision >30": 0.5137401855817273,
+   "recall >30": 0.45068879148403257,
+   "F1 >30": 0.4801534356237492,
+   "F2 >30": 0.46202978559506996,
+   "ROC-AUC >30": 0.673437947935846,
+   "precision <30": 0.39805825242718446,
+   "recall <30": 0.020088192062714356,
+   "F1 <30": 0.03824626865671642,
+   "F2 <30": 0.024797387202128946,
+   "ROC-AUC <30": 0.6645034781084436,
+   "macro-F1": 0.40979737954579537,
+   "accuracy": 0.5959678741189969,
+   "urgency": 0.4053144190609328
+  },
+  {
+   "precision NO": 0.6549759658180523,
+   "recall NO": 0.7454913880445795,
+   "F1 NO": 0.6973085670962851,
+   "F2 NO": 0.7254407067082068,
+   "ROC-AUC NO": 0.7105821813719397,
+   "precision >30": 0.4880458124552613,
+   "recall >30": 0.5331560838285893,
+   "F1 >30": 0.5096046042305105,
+   "F2 >30": 0.5234790086299561,
+   "ROC-AUC >30": 0.6713951996516503,
+   "precision <30": 0.3977272727272727,
+   "recall <30": 0.017131669114047968,
+   "F1 <30": 0.0328484279680901,
+   "F2 <30": 0.0211864406779661,
+   "ROC-AUC <30": 0.6784922704644054,
+   "macro-F1": 0.41325386643162854,
+   "accuracy": 0.5900475228054842,
+   "urgency": 0.4093665373349205
+  },
+  {
+   "precision NO": 0.6301798279906177,
+   "recall NO": 0.8163678719740707,
+   "F1 NO": 0.7112915324537793,
+   "F2 NO": 0.7708197850120501,
+   "ROC-AUC NO": 0.7099529650449798,
+   "precision >30": 0.5090266145542528,
+   "recall >30": 0.42781166901298295,
+   "F1 >30": 0.46489886112527623,
+   "F2 >30": 0.4419130715786072,
+   "ROC-AUC >30": 0.6731069790694573,
+   "precision <30": 0.40268456375838924,
+   "recall <30": 0.02932551319648094,
+   "F1 <30": 0.05466970387243736,
+   "F2 <30": 0.03600144005760231,
+   "ROC-AUC <30": 0.6822064903626285,
+   "macro-F1": 0.41028669915049765,
+   "accuracy": 0.5927806902577545,
+   "urgency": 0.40406394454555256
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.6362445251375735,
+   "recall NO": 0.8609274877795506,
+   "F1 NO": 0.7317267433725473,
+   "F2 NO": 0.8041332715108962,
+   "ROC-AUC NO": 0.7406094711207571,
+   "precision >30": 0.5542062835882596,
+   "recall >30": 0.4191254054476533,
+   "F1 >30": 0.4772924501012438,
+   "F2 >30": 0.44060374009925396,
+   "ROC-AUC >30": 0.7067833482379061,
+   "precision <30": 0.5061728395061729,
+   "recall <30": 0.030029296875,
+   "F1 <30": 0.056695091034800645,
+   "F2 <30": 0.036988031515005716,
+   "ROC-AUC <30": 0.7061210437227825,
+   "macro-F1": 0.42190476150286393,
+   "accuracy": 0.6137120550338502,
+   "urgency": 0.41533574166293225
+  },
+  {
+   "precision NO": 0.6016203932417745,
+   "recall NO": 0.9251690344146472,
+   "F1 NO": 0.7291124083221074,
+   "F2 NO": 0.8353225231157572,
+   "ROC-AUC NO": 0.7300753867129863,
+   "precision >30": 0.5756581645206266,
+   "recall >30": 0.27444770283479963,
+   "F1 >30": 0.37169031984748996,
+   "F2 >30": 0.3065252897557056,
+   "ROC-AUC >30": 0.6954143108405975,
+   "precision <30": 0.5792682926829268,
+   "recall <30": 0.023218868385677625,
+   "F1 <30": 0.044648102455645634,
+   "F2 <30": 0.028735632183908046,
+   "ROC-AUC <30": 0.705322638998458,
+   "macro-F1": 0.3818169435417476,
+   "accuracy": 0.5971985200759076,
+   "urgency": 0.3765127867845018
+  },
+  {
+   "precision NO": 0.6505964214711729,
+   "recall NO": 0.828879714292951,
+   "F1 NO": 0.7289961127632796,
+   "F2 NO": 0.785812394344552,
+   "ROC-AUC NO": 0.7414044685795834,
+   "precision >30": 0.5390531229162036,
+   "recall >30": 0.4736533729151205,
+   "F1 >30": 0.5042415169660679,
+   "F2 >30": 0.4854322292412269,
+   "ROC-AUC >30": 0.7062634671432392,
+   "precision <30": 0.5193482688391039,
+   "recall <30": 0.031082398829839104,
+   "F1 <30": 0.058654399079930995,
+   "F2 <30": 0.038280241390698654,
+   "ROC-AUC <30": 0.7104876094053557,
+   "macro-F1": 0.43063067626975954,
+   "accuracy": 0.6154790819528969,
+   "urgency": 0.4238392903733487
+  },
+  {
+   "precision NO": 0.6711188281910868,
+   "recall NO": 0.7635304546030138,
+   "F1 NO": 0.7143483360384802,
+   "F2 NO": 0.7430667153039998,
+   "ROC-AUC NO": 0.7362973431613864,
+   "precision >30": 0.5112733519433111,
+   "recall >30": 0.5581558898222309,
+   "F1 >30": 0.5336869828343015,
+   "F2 >30": 0.5481039271957152,
+   "ROC-AUC >30": 0.7021268187510722,
+   "precision <30": 0.5239234449760766,
+   "recall <30": 0.026700804681784932,
+   "F1 <30": 0.05081206496519722,
+   "F2 <30": 0.03295611870222115,
+   "ROC-AUC <30": 0.7031159134961461,
+   "macro-F1": 0.432949127945993,
+   "accuracy": 0.6093310772085915,
+   "urgency": 0.4269971458583343
+  },
+  {
+   "precision NO": 0.6436363636363637,
+   "recall NO": 0.8338483359505597,
+   "F1 NO": 0.7264983670226851,
+   "F2 NO": 0.7873138254622677,
+   "ROC-AUC NO": 0.7340907644962466,
+   "precision >30": 0.5369638957297523,
+   "recall >30": 0.45147679324894513,
+   "F1 >30": 0.4905235902116009,
+   "F2 >30": 0.4663250070618619,
+   "ROC-AUC >30": 0.6980305729606308,
+   "precision <30": 0.49834983498349833,
+   "recall <30": 0.036833760214660324,
+   "F1 <30": 0.06859738784781375,
+   "F2 <30": 0.045206873839889826,
+   "ROC-AUC <30": 0.7025761286255718,
+   "macro-F1": 0.42853978169403323,
+   "accuracy": 0.6111058040039848,
+   "urgency": 0.4207429436913919
+  }
+ ],
+ "confusion": [
+  [
+   40829,
+   8412,
+   114
+  ],
+  [
+   18660,
+   13114,
+   215
+  ],
+  [
+   5796,
+   4202,
+   247
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  524.3,
+  501.0,
+  474.1,
+  473.8,
+  461.4
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen": {
+    "hidden": [
+     256
+    ],
+    "rate": 0.1,
+    "penalty": 3.3333333333333335e-05,
+    "epochs": 17
+   },
+   "inner cross-entropy and epochs": {
+    "[16] rate 0.03 penalty 0.0001": [
+     0.87391,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.001": [
+     0.87421,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.003": [
+     0.87548,
+     40
+    ],
+    "[16] rate 0.1 penalty 0.0001": [
+     0.87336,
+     21
+    ],
+    "[16] rate 0.1 penalty 0.001": [
+     0.87361,
+     18
+    ],
+    "[16] rate 0.1 penalty 0.003": [
+     0.8752,
+     21
+    ],
+    "[64] rate 0.03 penalty 0.0001": [
+     0.87259,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.001": [
+     0.87285,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.003": [
+     0.87409,
+     40
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.87124,
+     15
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.87064,
+     18
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.87193,
+     21
+    ],
+    "[256] rate 0.03 penalty 0.0001": [
+     0.87011,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.001": [
+     0.87064,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.003": [
+     0.87227,
+     40
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.86434,
+     17
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.87068,
+     17
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.87238,
+     20
+    ],
+    "[64, 32] rate 0.03 penalty 0.0001": [
+     0.87034,
+     39
+    ],
+    "[64, 32] rate 0.03 penalty 0.001": [
+     0.87023,
+     39
+    ],
+    "[64, 32] rate 0.03 penalty 0.003": [
+     0.87144,
+     39
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.86604,
+     12
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.87065,
+     10
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.87225,
+     16
+    ],
+    "[256] rate 0.3 penalty 0.0001": [
+     0.87205,
+     8
+    ],
+    "[256] rate 0.1 penalty 3.33e-05": [
+     0.86431,
+     17
+    ],
+    "[256] rate 0.1 penalty 1.11e-05": [
+     0.86436,
+     17
+    ]
+   },
+   "network, training": {
+    "ROC-AUC <30": 0.7061210437227825,
+    "ROC-AUC NO": 0.7406094711207571,
+    "ROC-AUC >30": 0.7067833482379061,
+    "<30 against NO": 0.7685598073854571,
+    "<30 against >30": 0.6636893624106672,
+    ">30 against NO": 0.7421257802745093,
+    "cross-entropy": 0.8350910456391544,
+    "urgency if divided by class shares": 0.5070438197456738
+   },
+   "network": {
+    "ROC-AUC <30": 0.6898490098428997,
+    "ROC-AUC NO": 0.715460299259841,
+    "ROC-AUC >30": 0.6751621658805032,
+    "<30 against NO": 0.7501513281350531,
+    "<30 against >30": 0.6316014673648319,
+    ">30 against NO": 0.7107981063867503,
+    "cross-entropy": 0.8599971186203362,
+    "urgency if divided by class shares": 0.4853043984234702
+   },
+   "chosen without hidden layer": {
+    "hidden": [],
+    "rate": 0.03,
+    "penalty": 1.371742112482853e-07,
+    "epochs": 40
+   },
+   "chosen without hidden layer, with bins": {
+    "hidden": [],
+    "rate": 0.03,
+    "penalty": 1.371742112482853e-07,
+    "epochs": 40
+   },
+   "best inner cross-entropy without hidden layer": 0.87707,
+   "best inner cross-entropy without hidden layer, with bins": 0.87535,
+   "network, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6863214988402228,
+     "ROC-AUC NO": 0.7145575695891919,
+     "ROC-AUC >30": 0.6759866941823899,
+     "<30 against NO": 0.745967527064398,
+     "<30 against >30": 0.6326293838285436,
+     ">30 against NO": 0.7105871878798622,
+     "cross-entropy": 0.8610053100317375,
+     "urgency if divided by class shares": 0.4871386155393651
+    },
+    {
+     "ROC-AUC <30": 0.685699298003114,
+     "ROC-AUC NO": 0.7143602850905407,
+     "ROC-AUC >30": 0.6741720125786164,
+     "<30 against NO": 0.7480902162388756,
+     "<30 against >30": 0.629529347296639,
+     ">30 against NO": 0.7094161359147082,
+     "cross-entropy": 0.8617976606788069,
+     "urgency if divided by class shares": 0.48050344634301584
+    },
+    {
+     "ROC-AUC <30": 0.6890249166507415,
+     "ROC-AUC NO": 0.7158590984356056,
+     "ROC-AUC >30": 0.6749117859014675,
+     "<30 against NO": 0.7501182698205813,
+     "<30 against >30": 0.6307409887968827,
+     ">30 against NO": 0.7107627158883711,
+     "cross-entropy": 0.8594779290925829,
+     "urgency if divided by class shares": 0.4889243234215959
+    }
+   ],
+   "no hidden layer, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6807086548883303,
+     "ROC-AUC NO": 0.7001959579242722,
+     "ROC-AUC >30": 0.6637404284591195,
+     "<30 against NO": 0.7360116456053953,
+     "<30 against >30": 0.6313731429615197,
+     ">30 against NO": 0.6964505830885332,
+     "cross-entropy": 0.8734621419874942,
+     "urgency if divided by class shares": 0.4787254076849606
+    },
+    {
+     "ROC-AUC <30": 0.6819491052257746,
+     "ROC-AUC NO": 0.6998776639578825,
+     "ROC-AUC >30": 0.6635343684486373,
+     "<30 against NO": 0.7365740316775624,
+     "<30 against >30": 0.6322298922308816,
+     ">30 against NO": 0.6961275735666532,
+     "cross-entropy": 0.8735709449628413,
+     "urgency if divided by class shares": 0.4788306075559749
+    },
+    {
+     "ROC-AUC <30": 0.6814656052897144,
+     "ROC-AUC NO": 0.69973291516002,
+     "ROC-AUC >30": 0.6637675511006289,
+     "<30 against NO": 0.7356978383217507,
+     "<30 against >30": 0.6328621986117876,
+     ">30 against NO": 0.6962645139029578,
+     "cross-entropy": 0.8736906505847711,
+     "urgency if divided by class shares": 0.4795452283605995
+    }
+   ],
+   "network with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.684172645158942,
+     "ROC-AUC NO": 0.7122056622652359,
+     "ROC-AUC >30": 0.6725687237945492,
+     "<30 against NO": 0.7444620908959573,
+     "<30 against >30": 0.6275849366780323,
+     ">30 against NO": 0.7077839470218801,
+     "cross-entropy": 0.8624651458919437,
+     "urgency if divided by class shares": 0.48169414960770435
+    },
+    {
+     "ROC-AUC <30": 0.6852671355107354,
+     "ROC-AUC NO": 0.7145577793005887,
+     "ROC-AUC >30": 0.6743746986373166,
+     "<30 against NO": 0.7470929406387141,
+     "<30 against >30": 0.6284798161227472,
+     ">30 against NO": 0.7104125145613858,
+     "cross-entropy": 0.8631874410919702,
+     "urgency if divided by class shares": 0.47736938891568764
+    },
+    {
+     "ROC-AUC <30": 0.6870512538669218,
+     "ROC-AUC NO": 0.7148249336449174,
+     "ROC-AUC >30": 0.6757547235324948,
+     "<30 against NO": 0.7472247298296915,
+     "<30 against >30": 0.633357814783244,
+     ">30 against NO": 0.7107620986122366,
+     "cross-entropy": 0.860247916549651,
+     "urgency if divided by class shares": 0.4883312723065258
+    }
+   ],
+   "no hidden layer with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6813126855631565,
+     "ROC-AUC NO": 0.7021037084932014,
+     "ROC-AUC >30": 0.6665305031446541,
+     "<30 against NO": 0.7361068732873819,
+     "<30 against >30": 0.6353487274719922,
+     ">30 against NO": 0.6992998980702998,
+     "cross-entropy": 0.8705071240275394,
+     "urgency if divided by class shares": 0.483587185313148
+    },
+    {
+     "ROC-AUC <30": 0.6810477663931384,
+     "ROC-AUC NO": 0.7019356457797631,
+     "ROC-AUC >30": 0.6662044025157233,
+     "<30 against NO": 0.7360243755235055,
+     "<30 against >30": 0.6339298435216757,
+     ">30 against NO": 0.6989090989667747,
+     "cross-entropy": 0.8706842940232676,
+     "urgency if divided by class shares": 0.4795542855315154
+    },
+    {
+     "ROC-AUC <30": 0.6800151653502728,
+     "ROC-AUC NO": 0.7020250487441188,
+     "ROC-AUC >30": 0.6661958660901467,
+     "<30 against NO": 0.7352797739955995,
+     "<30 against >30": 0.6326817462250366,
+     ">30 against NO": 0.698963450921799,
+     "cross-entropy": 0.8708864497959108,
+     "urgency if divided by class shares": 0.4820835998179098
+    }
+   ]
+  },
+  "fold 2": {
+   "chosen": {
+    "hidden": [
+     256
+    ],
+    "rate": 0.30000000000000004,
+    "penalty": 0.001,
+    "epochs": 10
+   },
+   "inner cross-entropy and epochs": {
+    "[16] rate 0.03 penalty 0.0001": [
+     0.87671,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.001": [
+     0.8769,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.003": [
+     0.87777,
+     40
+    ],
+    "[16] rate 0.1 penalty 0.0001": [
+     0.86918,
+     19
+    ],
+    "[16] rate 0.1 penalty 0.001": [
+     0.86625,
+     38
+    ],
+    "[16] rate 0.1 penalty 0.003": [
+     0.86993,
+     22
+    ],
+    "[64] rate 0.03 penalty 0.0001": [
+     0.87413,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.001": [
+     0.8744,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.003": [
+     0.8756,
+     40
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.86759,
+     12
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.86776,
+     12
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.86907,
+     19
+    ],
+    "[256] rate 0.03 penalty 0.0001": [
+     0.8723,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.001": [
+     0.8727,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.003": [
+     0.87419,
+     40
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.86682,
+     14
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.86355,
+     27
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.86748,
+     18
+    ],
+    "[64, 32] rate 0.03 penalty 0.0001": [
+     0.87118,
+     40
+    ],
+    "[64, 32] rate 0.03 penalty 0.001": [
+     0.87109,
+     40
+    ],
+    "[64, 32] rate 0.03 penalty 0.003": [
+     0.87217,
+     40
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.86648,
+     16
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.8703,
+     10
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.87218,
+     10
+    ],
+    "[256] rate 0.3 penalty 0.001": [
+     0.86325,
+     10
+    ],
+    "[256] rate 0.9 penalty 0.001": [
+     0.87283,
+     6
+    ]
+   },
+   "network, training": {
+    "ROC-AUC <30": 0.705322638998458,
+    "ROC-AUC NO": 0.7300753867129863,
+    "ROC-AUC >30": 0.6954143108405975,
+    "<30 against NO": 0.7648427994279741,
+    "<30 against >30": 0.6677204117111399,
+    ">30 against NO": 0.7299551942240023,
+    "cross-entropy": 0.8544384018343584,
+    "urgency if divided by class shares": 0.4870457189465098
+   },
+   "network": {
+    "ROC-AUC <30": 0.6913966486105186,
+    "ROC-AUC NO": 0.7181722995166855,
+    "ROC-AUC >30": 0.6768647497185587,
+    "<30 against NO": 0.753324666928697,
+    "<30 against >30": 0.6312952207782624,
+    ">30 against NO": 0.7145539913670752,
+    "cross-entropy": 0.8692500127558828,
+    "urgency if divided by class shares": 0.4692466193022999
+   },
+   "chosen without hidden layer": {
+    "hidden": [],
+    "rate": 0.30000000000000004,
+    "penalty": 0.0001,
+    "epochs": 15
+   },
+   "chosen without hidden layer, with bins": {
+    "hidden": [],
+    "rate": 0.30000000000000004,
+    "penalty": 0.0001,
+    "epochs": 15
+   },
+   "best inner cross-entropy without hidden layer": 0.87291,
+   "best inner cross-entropy without hidden layer, with bins": 0.87094,
+   "network, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6887993694249757,
+     "ROC-AUC NO": 0.7163589730993711,
+     "ROC-AUC >30": 0.6737201807142617,
+     "<30 against NO": 0.7514968767714334,
+     "<30 against >30": 0.6259664918248364,
+     ">30 against NO": 0.7120904529804463,
+     "cross-entropy": 0.8664873824643076,
+     "urgency if divided by class shares": 0.4715832728874931
+    },
+    {
+     "ROC-AUC <30": 0.6905886349933392,
+     "ROC-AUC NO": 0.7181149477084484,
+     "ROC-AUC >30": 0.6765554740980966,
+     "<30 against NO": 0.7529943434063,
+     "<30 against >30": 0.6303230959676289,
+     ">30 against NO": 0.7143883637878853,
+     "cross-entropy": 0.8612839754507704,
+     "urgency if divided by class shares": 0.4512199393284069
+    },
+    {
+     "ROC-AUC <30": 0.691833743628118,
+     "ROC-AUC NO": 0.7176474754633275,
+     "ROC-AUC >30": 0.6763225648454703,
+     "<30 against NO": 0.7529730100121452,
+     "<30 against >30": 0.6329845872435328,
+     ">30 against NO": 0.7141319025740053,
+     "cross-entropy": 0.8644717265838008,
+     "urgency if divided by class shares": 0.4712123545512236
+    }
+   ],
+   "no hidden layer, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6810325844758434,
+     "ROC-AUC NO": 0.7030899458597017,
+     "ROC-AUC >30": 0.6592955378043127,
+     "<30 against NO": 0.7436733214403758,
+     "<30 against >30": 0.6123862325895373,
+     ">30 against NO": 0.6969002500674615,
+     "cross-entropy": 0.8780465864814636,
+     "urgency if divided by class shares": 0.45829726166090845
+    },
+    {
+     "ROC-AUC <30": 0.6868798511499771,
+     "ROC-AUC NO": 0.7049786690974778,
+     "ROC-AUC >30": 0.6607801300579697,
+     "<30 against NO": 0.7452856148235041,
+     "<30 against >30": 0.6268402473130279,
+     ">30 against NO": 0.6984658344485264,
+     "cross-entropy": 0.8858688192384561,
+     "urgency if divided by class shares": 0.4193717902580601
+    },
+    {
+     "ROC-AUC <30": 0.6815449713667463,
+     "ROC-AUC NO": 0.7020609974986193,
+     "ROC-AUC >30": 0.659407927400177,
+     "<30 against NO": 0.7434847617630075,
+     "<30 against >30": 0.6224992945535908,
+     ">30 against NO": 0.6971325648314797,
+     "cross-entropy": 0.8953786112870485,
+     "urgency if divided by class shares": 0.4131860435657748
+    }
+   ],
+   "network with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6895035979238211,
+     "ROC-AUC NO": 0.7156194205754947,
+     "ROC-AUC >30": 0.6727975233690888,
+     "<30 against NO": 0.7519077166524148,
+     "<30 against >30": 0.625792436344236,
+     ">30 against NO": 0.7112838698996867,
+     "cross-entropy": 0.8698222476215077,
+     "urgency if divided by class shares": 0.47103267149418454
+    },
+    {
+     "ROC-AUC <30": 0.6907343184380043,
+     "ROC-AUC NO": 0.7168252554977617,
+     "ROC-AUC >30": 0.6740968038247152,
+     "<30 against NO": 0.752835768453435,
+     "<30 against >30": 0.6281533000828389,
+     ">30 against NO": 0.7125099817441461,
+     "cross-entropy": 0.8635018448381707,
+     "urgency if divided by class shares": 0.4426287404625337
+    },
+    {
+     "ROC-AUC <30": 0.6909883298341105,
+     "ROC-AUC NO": 0.716717134902646,
+     "ROC-AUC >30": 0.6743422022625306,
+     "<30 against NO": 0.7530765801998969,
+     "<30 against >30": 0.6311253238777808,
+     ">30 against NO": 0.7125959323598522,
+     "cross-entropy": 0.862692803818496,
+     "urgency if divided by class shares": 0.47234949992509795
+    }
+   ],
+   "no hidden layer with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6776552040312952,
+     "ROC-AUC NO": 0.7051170440868467,
+     "ROC-AUC >30": 0.6627419647288157,
+     "<30 against NO": 0.7429810183913519,
+     "<30 against >30": 0.6101399944411124,
+     ">30 against NO": 0.6998824946519089,
+     "cross-entropy": 0.8779359944280946,
+     "urgency if divided by class shares": 0.4602914216076978
+    },
+    {
+     "ROC-AUC <30": 0.6862055308769663,
+     "ROC-AUC NO": 0.7070028794051713,
+     "ROC-AUC >30": 0.6634368954084136,
+     "<30 against NO": 0.745743348847397,
+     "<30 against >30": 0.6249687350385629,
+     ">30 against NO": 0.7011925501754694,
+     "cross-entropy": 0.8856439675481874,
+     "urgency if divided by class shares": 0.4259612403663917
+    },
+    {
+     "ROC-AUC <30": 0.6794165274524149,
+     "ROC-AUC NO": 0.7037010427697163,
+     "ROC-AUC >30": 0.661584659709635,
+     "<30 against NO": 0.7436255425023147,
+     "<30 against >30": 0.6222504602414033,
+     ">30 against NO": 0.6995178959011148,
+     "cross-entropy": 0.9057984646193303,
+     "urgency if divided by class shares": 0.4010558076948578
+    }
+   ]
+  },
+  "fold 3": {
+   "chosen": {
+    "hidden": [
+     256
+    ],
+    "rate": 0.1,
+    "penalty": 0.001,
+    "epochs": 22
+   },
+   "inner cross-entropy and epochs": {
+    "[16] rate 0.03 penalty 0.0001": [
+     0.87216,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.001": [
+     0.87245,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.003": [
+     0.8736,
+     40
+    ],
+    "[16] rate 0.1 penalty 0.0001": [
+     0.86521,
+     16
+    ],
+    "[16] rate 0.1 penalty 0.001": [
+     0.86482,
+     23
+    ],
+    "[16] rate 0.1 penalty 0.003": [
+     0.86658,
+     24
+    ],
+    "[64] rate 0.03 penalty 0.0001": [
+     0.86966,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.001": [
+     0.8701,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.003": [
+     0.87169,
+     40
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.86253,
+     22
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.86187,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.86433,
+     25
+    ],
+    "[256] rate 0.03 penalty 0.0001": [
+     0.86686,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.001": [
+     0.8673,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.003": [
+     0.86902,
+     40
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.86258,
+     10
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.86078,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.86258,
+     25
+    ],
+    "[64, 32] rate 0.03 penalty 0.0001": [
+     0.86652,
+     39
+    ],
+    "[64, 32] rate 0.03 penalty 0.001": [
+     0.86655,
+     40
+    ],
+    "[64, 32] rate 0.03 penalty 0.003": [
+     0.86791,
+     40
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.86334,
+     10
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.86152,
+     15
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.86534,
+     10
+    ],
+    "[256] rate 0.3 penalty 0.001": [
+     0.86347,
+     10
+    ]
+   },
+   "network, training": {
+    "ROC-AUC <30": 0.7104876094053557,
+    "ROC-AUC NO": 0.7414044685795834,
+    "ROC-AUC >30": 0.7062634671432392,
+    "<30 against NO": 0.7726744854566004,
+    "<30 against >30": 0.665811602389145,
+    ">30 against NO": 0.7417524745591154,
+    "cross-entropy": 0.8356630418460382,
+    "urgency if divided by class shares": 0.5062183707988939
+   },
+   "network": {
+    "ROC-AUC <30": 0.6645034781084436,
+    "ROC-AUC NO": 0.7092173462985618,
+    "ROC-AUC >30": 0.673437947935846,
+    "<30 against NO": 0.7288173961041906,
+    "<30 against >30": 0.6068716699028709,
+    ">30 against NO": 0.707913098909757,
+    "cross-entropy": 0.8649983217449005,
+    "urgency if divided by class shares": 0.46840657416893805
+   },
+   "chosen without hidden layer": {
+    "hidden": [],
+    "rate": 0.1,
+    "penalty": 1.371742112482853e-07,
+    "epochs": 36
+   },
+   "chosen without hidden layer, with bins": {
+    "hidden": [],
+    "rate": 0.1,
+    "penalty": 1.371742112482853e-07,
+    "epochs": 16
+   },
+   "best inner cross-entropy without hidden layer": 0.86846,
+   "best inner cross-entropy without hidden layer, with bins": 0.86872,
+   "network, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6666234216758395,
+     "ROC-AUC NO": 0.7081802006744224,
+     "ROC-AUC >30": 0.6716751286442187,
+     "<30 against NO": 0.7298605248274262,
+     "<30 against >30": 0.6088039584264592,
+     ">30 against NO": 0.706491080031693,
+     "cross-entropy": 0.8655210915665318,
+     "urgency if divided by class shares": 0.47310441352210164
+    },
+    {
+     "ROC-AUC <30": 0.6678439276832075,
+     "ROC-AUC NO": 0.7103960849880879,
+     "ROC-AUC >30": 0.675608765753875,
+     "<30 against NO": 0.730820191343808,
+     "<30 against >30": 0.6137027504719316,
+     ">30 against NO": 0.7097421245958311,
+     "cross-entropy": 0.8642172096868689,
+     "urgency if divided by class shares": 0.47119451733928114
+    },
+    {
+     "ROC-AUC <30": 0.6687584447494426,
+     "ROC-AUC NO": 0.7090260764094791,
+     "ROC-AUC >30": 0.6732910939547531,
+     "<30 against NO": 0.7316095592312228,
+     "<30 against >30": 0.612285115066006,
+     ">30 against NO": 0.7072812332065301,
+     "cross-entropy": 0.8641652211433153,
+     "urgency if divided by class shares": 0.4742461473950981
+    }
+   ],
+   "no hidden layer, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6602854946719781,
+     "ROC-AUC NO": 0.6952014351045022,
+     "ROC-AUC >30": 0.6621609745612512,
+     "<30 against NO": 0.7179331204732794,
+     "<30 against >30": 0.610040276400171,
+     ">30 against NO": 0.6936493430245514,
+     "cross-entropy": 0.8753467814422873,
+     "urgency if divided by class shares": 0.46821905229675725
+    },
+    {
+     "ROC-AUC <30": 0.6596713776389814,
+     "ROC-AUC NO": 0.6949759339248862,
+     "ROC-AUC >30": 0.662114740684314,
+     "<30 against NO": 0.7172164470763764,
+     "<30 against >30": 0.6098156237948604,
+     ">30 against NO": 0.6935331165167016,
+     "cross-entropy": 0.8754703368666785,
+     "urgency if divided by class shares": 0.4677387551517486
+    },
+    {
+     "ROC-AUC <30": 0.6597600017498856,
+     "ROC-AUC NO": 0.6951893658411322,
+     "ROC-AUC >30": 0.6621388561378854,
+     "<30 against NO": 0.7174968046677703,
+     "<30 against >30": 0.6096742667612013,
+     ">30 against NO": 0.6936520699321151,
+     "cross-entropy": 0.8754047354809323,
+     "urgency if divided by class shares": 0.4669953469519559
+    }
+   ],
+   "network with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.663694261490147,
+     "ROC-AUC NO": 0.7087626973276501,
+     "ROC-AUC >30": 0.6726824595844443,
+     "<30 against NO": 0.7278062231842926,
+     "<30 against >30": 0.6058335432340833,
+     ">30 against NO": 0.707508121428306,
+     "cross-entropy": 0.865854056668049,
+     "urgency if divided by class shares": 0.467220726175314
+    },
+    {
+     "ROC-AUC <30": 0.6646392388576308,
+     "ROC-AUC NO": 0.7084091742453911,
+     "ROC-AUC >30": 0.6720018138815146,
+     "<30 against NO": 0.7284968456545616,
+     "<30 against >30": 0.608458044035899,
+     ">30 against NO": 0.7070812811240035,
+     "cross-entropy": 0.8663782299547367,
+     "urgency if divided by class shares": 0.46773843544223004
+    },
+    {
+     "ROC-AUC <30": 0.6652905801262291,
+     "ROC-AUC NO": 0.7087317642081423,
+     "ROC-AUC >30": 0.6724065606646537,
+     "<30 against NO": 0.7292356499339002,
+     "<30 against >30": 0.6110888341902705,
+     ">30 against NO": 0.7070332431593621,
+     "cross-entropy": 0.8656645264362653,
+     "urgency if divided by class shares": 0.47090448005812924
+    }
+   ],
+   "no hidden layer with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6592776533890083,
+     "ROC-AUC NO": 0.6979474538516186,
+     "ROC-AUC >30": 0.6652133104165358,
+     "<30 against NO": 0.7184827702148492,
+     "<30 against >30": 0.6090927317480688,
+     ">30 against NO": 0.6971380248995833,
+     "cross-entropy": 0.8746557196548428,
+     "urgency if divided by class shares": 0.46345751827134535
+    },
+    {
+     "ROC-AUC <30": 0.6582387642915606,
+     "ROC-AUC NO": 0.6979967461890745,
+     "ROC-AUC >30": 0.6655768158982525,
+     "<30 against NO": 0.7177835633439942,
+     "<30 against >30": 0.6084851189316568,
+     ">30 against NO": 0.6974178658612608,
+     "cross-entropy": 0.8742076958987257,
+     "urgency if divided by class shares": 0.4664599977635862
+    },
+    {
+     "ROC-AUC <30": 0.6580633388672058,
+     "ROC-AUC NO": 0.6979346636765491,
+     "ROC-AUC >30": 0.6645844758229276,
+     "<30 against NO": 0.7179465677135037,
+     "<30 against >30": 0.6076122795160083,
+     ">30 against NO": 0.6971928484249064,
+     "cross-entropy": 0.8753724495000481,
+     "urgency if divided by class shares": 0.4656376935966784
+    }
+   ]
+  },
+  "fold 4": {
+   "chosen": {
+    "hidden": [
+     256
+    ],
+    "rate": 0.1,
+    "penalty": 0.001,
+    "epochs": 17
+   },
+   "inner cross-entropy and epochs": {
+    "[16] rate 0.03 penalty 0.0001": [
+     0.87527,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.001": [
+     0.87538,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.003": [
+     0.87609,
+     40
+    ],
+    "[16] rate 0.1 penalty 0.0001": [
+     0.87004,
+     12
+    ],
+    "[16] rate 0.1 penalty 0.001": [
+     0.86924,
+     24
+    ],
+    "[16] rate 0.1 penalty 0.003": [
+     0.87068,
+     20
+    ],
+    "[64] rate 0.03 penalty 0.0001": [
+     0.87316,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.001": [
+     0.87351,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.003": [
+     0.87472,
+     40
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.86559,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.86479,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.86877,
+     20
+    ],
+    "[256] rate 0.03 penalty 0.0001": [
+     0.87033,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.001": [
+     0.87083,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.003": [
+     0.87243,
+     40
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.86529,
+     15
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.86443,
+     17
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.86669,
+     17
+    ],
+    "[64, 32] rate 0.03 penalty 0.0001": [
+     0.87037,
+     40
+    ],
+    "[64, 32] rate 0.03 penalty 0.001": [
+     0.87028,
+     40
+    ],
+    "[64, 32] rate 0.03 penalty 0.003": [
+     0.8713,
+     40
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.86906,
+     13
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.86885,
+     10
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.86921,
+     12
+    ],
+    "[256] rate 0.3 penalty 0.001": [
+     0.87027,
+     4
+    ]
+   },
+   "network, training": {
+    "ROC-AUC <30": 0.7031159134961461,
+    "ROC-AUC NO": 0.7362973431613864,
+    "ROC-AUC >30": 0.7021268187510722,
+    "<30 against NO": 0.7647151911388262,
+    "<30 against >30": 0.6592141416153626,
+    ">30 against NO": 0.7368394619107411,
+    "cross-entropy": 0.8451991286385726,
+    "urgency if divided by class shares": 0.49383460659549455
+   },
+   "network": {
+    "ROC-AUC <30": 0.6784922704644054,
+    "ROC-AUC NO": 0.7105821813719397,
+    "ROC-AUC >30": 0.6713951996516503,
+    "<30 against NO": 0.7417832706238368,
+    "<30 against >30": 0.6197839659702998,
+    ">30 against NO": 0.7074024882116244,
+    "cross-entropy": 0.8676743012043483,
+    "urgency if divided by class shares": 0.46415179837309894
+   },
+   "chosen without hidden layer": {
+    "hidden": [],
+    "rate": 0.1,
+    "penalty": 1.371742112482853e-07,
+    "epochs": 30
+   },
+   "chosen without hidden layer, with bins": {
+    "hidden": [],
+    "rate": 0.1,
+    "penalty": 1.371742112482853e-07,
+    "epochs": 26
+   },
+   "best inner cross-entropy without hidden layer": 0.87285,
+   "best inner cross-entropy without hidden layer, with bins": 0.87035,
+   "network, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6791372962853013,
+     "ROC-AUC NO": 0.7093317188881559,
+     "ROC-AUC >30": 0.6721527708143449,
+     "<30 against NO": 0.7402759118665015,
+     "<30 against >30": 0.6221702584302985,
+     ">30 against NO": 0.706902019021759,
+     "cross-entropy": 0.8631521688960195,
+     "urgency if divided by class shares": 0.4700677181110972
+    },
+    {
+     "ROC-AUC <30": 0.6797039980796544,
+     "ROC-AUC NO": 0.7118712997544587,
+     "ROC-AUC >30": 0.6729045786834122,
+     "<30 against NO": 0.7424562384914807,
+     "<30 against >30": 0.6205380074412027,
+     ">30 against NO": 0.708932497189773,
+     "cross-entropy": 0.8621835989448237,
+     "urgency if divided by class shares": 0.4756243267463682
+    },
+    {
+     "ROC-AUC <30": 0.6774278461912945,
+     "ROC-AUC NO": 0.7117784967766936,
+     "ROC-AUC >30": 0.673709096401943,
+     "<30 against NO": 0.7407473861124625,
+     "<30 against >30": 0.618401505572022,
+     ">30 against NO": 0.7093312214243406,
+     "cross-entropy": 0.8647167715197035,
+     "urgency if divided by class shares": 0.47030583914129737
+    }
+   ],
+   "no hidden layer, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6724621480520024,
+     "ROC-AUC NO": 0.7004483976175285,
+     "ROC-AUC >30": 0.6633452437900773,
+     "<30 against NO": 0.7315460754864636,
+     "<30 against >30": 0.6144599738711234,
+     ">30 against NO": 0.6970145358538067,
+     "cross-entropy": 0.8730026872707801,
+     "urgency if divided by class shares": 0.47264527637806414
+    },
+    {
+     "ROC-AUC <30": 0.6722509214697577,
+     "ROC-AUC NO": 0.7005453315767055,
+     "ROC-AUC >30": 0.6636412854103522,
+     "<30 against NO": 0.7314367739993385,
+     "<30 against >30": 0.6143042662211927,
+     ">30 against NO": 0.697266307477343,
+     "cross-entropy": 0.8730109240270446,
+     "urgency if divided by class shares": 0.47041035769854495
+    },
+    {
+     "ROC-AUC <30": 0.6712733533505769,
+     "ROC-AUC NO": 0.700353697270394,
+     "ROC-AUC >30": 0.6633313541211527,
+     "<30 against NO": 0.7307087586495216,
+     "<30 against >30": 0.6135181492806139,
+     ">30 against NO": 0.696990957518114,
+     "cross-entropy": 0.873172710154923,
+     "urgency if divided by class shares": 0.4717022877305097
+    }
+   ],
+   "network with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6771714911257448,
+     "ROC-AUC NO": 0.7095768698184854,
+     "ROC-AUC >30": 0.6720647591503839,
+     "<30 against NO": 0.7393084151730698,
+     "<30 against >30": 0.6180121598947619,
+     ">30 against NO": 0.7068536263892282,
+     "cross-entropy": 0.8640156874590155,
+     "urgency if divided by class shares": 0.47291591748698725
+    },
+    {
+     "ROC-AUC <30": 0.6774875710830042,
+     "ROC-AUC NO": 0.7103269251484181,
+     "ROC-AUC >30": 0.6716456731803961,
+     "<30 against NO": 0.7403312569026318,
+     "<30 against >30": 0.6173845064917229,
+     ">30 against NO": 0.7073715574916833,
+     "cross-entropy": 0.8642248400204122,
+     "urgency if divided by class shares": 0.4751092578723577
+    },
+    {
+     "ROC-AUC <30": 0.6766368111428199,
+     "ROC-AUC NO": 0.7105143984516507,
+     "ROC-AUC >30": 0.6726018482291893,
+     "<30 against NO": 0.7394347268281096,
+     "<30 against >30": 0.6194482069965556,
+     ">30 against NO": 0.7078921031273303,
+     "cross-entropy": 0.8663775790060438,
+     "urgency if divided by class shares": 0.4717273300393047
+    }
+   ],
+   "no hidden layer with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6706921454348815,
+     "ROC-AUC NO": 0.7020016226110708,
+     "ROC-AUC >30": 0.6662913108357981,
+     "<30 against NO": 0.730531614860043,
+     "<30 against >30": 0.6142988309984077,
+     ">30 against NO": 0.6996159488426174,
+     "cross-entropy": 0.8709113159818014,
+     "urgency if divided by class shares": 0.4686898529896318
+    },
+    {
+     "ROC-AUC <30": 0.6705144304005929,
+     "ROC-AUC NO": 0.7022732946822381,
+     "ROC-AUC >30": 0.6661558143585096,
+     "<30 against NO": 0.73070424574783,
+     "<30 against >30": 0.612644303251136,
+     ">30 against NO": 0.6996872859846126,
+     "cross-entropy": 0.8713772325071184,
+     "urgency if divided by class shares": 0.4702374037904859
+    },
+    {
+     "ROC-AUC <30": 0.6705437736958394,
+     "ROC-AUC NO": 0.7021291606578299,
+     "ROC-AUC >30": 0.6662458608983528,
+     "<30 against NO": 0.7304490932291101,
+     "<30 against >30": 0.613753548013916,
+     ">30 against NO": 0.6996974430499211,
+     "cross-entropy": 0.8710275474628393,
+     "urgency if divided by class shares": 0.46987293982206896
+    }
+   ]
+  },
+  "fold 5": {
+   "chosen": {
+    "hidden": [
+     64
+    ],
+    "rate": 0.1,
+    "penalty": 0.0001,
+    "epochs": 26
+   },
+   "inner cross-entropy and epochs": {
+    "[16] rate 0.03 penalty 0.0001": [
+     0.87453,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.001": [
+     0.87471,
+     40
+    ],
+    "[16] rate 0.03 penalty 0.003": [
+     0.8757,
+     40
+    ],
+    "[16] rate 0.1 penalty 0.0001": [
+     0.87212,
+     22
+    ],
+    "[16] rate 0.1 penalty 0.001": [
+     0.87206,
+     22
+    ],
+    "[16] rate 0.1 penalty 0.003": [
+     0.8736,
+     22
+    ],
+    "[64] rate 0.03 penalty 0.0001": [
+     0.87226,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.001": [
+     0.87263,
+     40
+    ],
+    "[64] rate 0.03 penalty 0.003": [
+     0.87385,
+     40
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.86208,
+     26
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.86951,
+     15
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.8637,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.0001": [
+     0.87051,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.001": [
+     0.87083,
+     40
+    ],
+    "[256] rate 0.03 penalty 0.003": [
+     0.8721,
+     40
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.86917,
+     10
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.8684,
+     14
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.86996,
+     22
+    ],
+    "[64, 32] rate 0.03 penalty 0.0001": [
+     0.86873,
+     40
+    ],
+    "[64, 32] rate 0.03 penalty 0.001": [
+     0.86858,
+     40
+    ],
+    "[64, 32] rate 0.03 penalty 0.003": [
+     0.86975,
+     40
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.87097,
+     10
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.87063,
+     10
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.87133,
+     10
+    ],
+    "[64] rate 0.3 penalty 0.0001": [
+     0.8691,
+     6
+    ],
+    "[64] rate 0.1 penalty 3.33e-05": [
+     0.86944,
+     15
+    ]
+   },
+   "network, training": {
+    "ROC-AUC <30": 0.7025761286255718,
+    "ROC-AUC NO": 0.7340907644962466,
+    "ROC-AUC >30": 0.6980305729606308,
+    "<30 against NO": 0.7645633839054888,
+    "<30 against >30": 0.6556794209959436,
+    ">30 against NO": 0.7334740525450782,
+    "cross-entropy": 0.840736399545186,
+    "urgency if divided by class shares": 0.49965401898673933
+   },
+   "network": {
+    "ROC-AUC <30": 0.6822064903626285,
+    "ROC-AUC NO": 0.7099529650449798,
+    "ROC-AUC >30": 0.6731069790694573,
+    "<30 against NO": 0.7428269125419712,
+    "<30 against >30": 0.6259348759235227,
+    ">30 against NO": 0.7075867268414923,
+    "cross-entropy": 0.8620026586114469,
+    "urgency if divided by class shares": 0.47389274827027067
+   },
+   "chosen without hidden layer": {
+    "hidden": [],
+    "rate": 0.30000000000000004,
+    "penalty": 0.0001,
+    "epochs": 18
+   },
+   "chosen without hidden layer, with bins": {
+    "hidden": [],
+    "rate": 0.30000000000000004,
+    "penalty": 0.0001,
+    "epochs": 14
+   },
+   "best inner cross-entropy without hidden layer": 0.87201,
+   "best inner cross-entropy without hidden layer, with bins": 0.87184,
+   "network, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6822519527806234,
+     "ROC-AUC NO": 0.7109141710578716,
+     "ROC-AUC >30": 0.6741294971045695,
+     "<30 against NO": 0.7435841838464827,
+     "<30 against >30": 0.6248283840509208,
+     ">30 against NO": 0.7086675580434636,
+     "cross-entropy": 0.8613003901954361,
+     "urgency if divided by class shares": 0.4763835362652668
+    },
+    {
+     "ROC-AUC <30": 0.6823464232645465,
+     "ROC-AUC NO": 0.709617300277573,
+     "ROC-AUC >30": 0.6735566158697753,
+     "<30 against NO": 0.7426845869225378,
+     "<30 against >30": 0.6264617840963945,
+     ">30 against NO": 0.7072650124118935,
+     "cross-entropy": 0.8628693412728953,
+     "urgency if divided by class shares": 0.4727046168810561
+    },
+    {
+     "ROC-AUC <30": 0.6822810992085513,
+     "ROC-AUC NO": 0.7110001066153012,
+     "ROC-AUC >30": 0.6736151671469996,
+     "<30 against NO": 0.7431985928030861,
+     "<30 against >30": 0.6241413850895996,
+     ">30 against NO": 0.708324867059901,
+     "cross-entropy": 0.8615824986296085,
+     "urgency if divided by class shares": 0.4765872763285248
+    }
+   ],
+   "no hidden layer, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6751343199609523,
+     "ROC-AUC NO": 0.6994229247286011,
+     "ROC-AUC >30": 0.6625391395569922,
+     "<30 against NO": 0.733518965544725,
+     "<30 against >30": 0.61855907892904,
+     ">30 against NO": 0.6958749178860595,
+     "cross-entropy": 0.8714828555446639,
+     "urgency if divided by class shares": 0.46959507286583363
+    },
+    {
+     "ROC-AUC <30": 0.67792660785218,
+     "ROC-AUC NO": 0.6995986785463693,
+     "ROC-AUC >30": 0.6627043535049866,
+     "<30 against NO": 0.7355179598100173,
+     "<30 against >30": 0.6215838315337263,
+     ">30 against NO": 0.6956304079485044,
+     "cross-entropy": 0.8717643933542777,
+     "urgency if divided by class shares": 0.46561317722015455
+    },
+    {
+     "ROC-AUC <30": 0.6767692693044605,
+     "ROC-AUC NO": 0.6992723694726799,
+     "ROC-AUC >30": 0.6618406319406607,
+     "<30 against NO": 0.73572092851947,
+     "<30 against >30": 0.6195921002917567,
+     ">30 against NO": 0.6951015104402163,
+     "cross-entropy": 0.8743720193048743,
+     "urgency if divided by class shares": 0.4607045013245706
+    }
+   ],
+   "network with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6773510560441939,
+     "ROC-AUC NO": 0.7115684755105326,
+     "ROC-AUC >30": 0.6745988784743339,
+     "<30 against NO": 0.7410252434659175,
+     "<30 against >30": 0.6199055540800291,
+     ">30 against NO": 0.7093685615228306,
+     "cross-entropy": 0.8621218442821316,
+     "urgency if divided by class shares": 0.47672213743726194
+    },
+    {
+     "ROC-AUC <30": 0.6769151366594877,
+     "ROC-AUC NO": 0.7085299754326324,
+     "ROC-AUC >30": 0.6718638651767043,
+     "<30 against NO": 0.7390905556283273,
+     "<30 against >30": 0.6211735893318068,
+     ">30 against NO": 0.7061106840544554,
+     "cross-entropy": 0.8646034992586858,
+     "urgency if divided by class shares": 0.47359715783487033
+    },
+    {
+     "ROC-AUC <30": 0.6803387151461305,
+     "ROC-AUC NO": 0.7106528357467723,
+     "ROC-AUC >30": 0.672991438232366,
+     "<30 against NO": 0.7423870644972183,
+     "<30 against >30": 0.6216767973401993,
+     ">30 against NO": 0.7083235520644486,
+     "cross-entropy": 0.8623725220985072,
+     "urgency if divided by class shares": 0.4744941587608827
+    }
+   ],
+   "no hidden layer with bins, seeds 1 to 3": [
+    {
+     "ROC-AUC <30": 0.6749450785144673,
+     "ROC-AUC NO": 0.7028393432233397,
+     "ROC-AUC >30": 0.6660070838711908,
+     "<30 against NO": 0.7357993932522706,
+     "<30 against >30": 0.6173594683456781,
+     ">30 against NO": 0.6995963074864322,
+     "cross-entropy": 0.8725025972357536,
+     "urgency if divided by class shares": 0.4633412548992651
+    },
+    {
+     "ROC-AUC <30": 0.6757709290282677,
+     "ROC-AUC NO": 0.7017658928901852,
+     "ROC-AUC >30": 0.6647142640583468,
+     "<30 against NO": 0.7354636533040979,
+     "<30 against >30": 0.6137637711334749,
+     ">30 against NO": 0.6982152453950244,
+     "cross-entropy": 0.8720392523984218,
+     "urgency if divided by class shares": 0.4658370650987555
+    },
+    {
+     "ROC-AUC <30": 0.6751494791082612,
+     "ROC-AUC NO": 0.7029169252684828,
+     "ROC-AUC >30": 0.6661894898337908,
+     "<30 against NO": 0.7353610798489794,
+     "<30 against >30": 0.6142638446039848,
+     ">30 against NO": 0.7000617841899491,
+     "cross-entropy": 0.8759370057057209,
+     "urgency if divided by class shares": 0.45705864781030786
+    }
+   ]
+  }
+ },
+ "warnings": {
+  "UserWarning: Bins whose width are too small (i.e., <= 1e-8) in feature 0 are removed. Consider decreasing the number of bins.": 40,
+  "UserWarning: Bins whose width are too small (i.e., <= 1e-8) in feature 2 are removed. Consider decreasing the number of bins.": 40,
+  "UserWarning: Bins whose width are too small (i.e., <= 1e-8) in feature 4 are removed. Consider decreasing the number of bins.": 40,
+  "UserWarning: Bins whose width are too small (i.e., <= 1e-8) in feature 5 are removed. Consider decreasing the number of bins.": 40,
+  "UserWarning: Bins whose width are too small (i.e., <= 1e-8) in feature 6 are removed. Consider decreasing the number of bins.": 40,
+  "UserWarning: Bins whose width are too small (i.e., <= 1e-8) in feature 7 are removed. Consider decreasing the number of bins.": 40
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class": {
+   "precision NO": [
+    0.00408057830028008,
+    -0.02241444713669738,
+    0.01793038885753473,
+    0.03730258774198969,
+    0.012824456089791214
+   ],
+   "recall NO": [
+    0.004051863857374438,
+    0.07297790391242653,
+    -0.02805347376949563,
+    -0.09371833839918953,
+    -0.015901954826293974
+   ],
+   "F1 NO": [
+    0.004166377852166336,
+    0.0085044295368093,
+    0.0011238437874795393,
+    -0.014289371048044841,
+    0.002410024452226489
+   ],
+   "F2 NO": [
+    0.004135209495533587,
+    0.041084761051786156,
+    -0.014352387902367258,
+    -0.057599565554980914,
+    -0.0072757416725451884
+   ],
+   "ROC-AUC NO": [
+    0.014277661196882119,
+    0.015414918807729161,
+    0.015584224558419346,
+    0.013083586686183257,
+    0.012404395642169441
+   ],
+   "precision >30": [
+    0.010946058400339798,
+    0.03197858122927233,
+    -0.0016312917880421107,
+    -0.020472075108622867,
+    0.005785970606939417
+   ],
+   "recall >30": [
+    0.015312500000000007,
+    -0.11007171811661987,
+    0.07279273638071387,
+    0.15968095089146067,
+    0.05130611606444552
+   ],
+   "F1 >30": [
+    0.014085057144721136,
+    -0.07903002295364292,
+    0.044098522328951506,
+    0.07894635355422552,
+    0.03415440872728054
+   ],
+   "F2 >30": [
+    0.0149696759515478,
+    -0.10199564844525105,
+    0.06283677064600263,
+    0.12905511856653118,
+    0.04543802628129212
+   ],
+   "ROC-AUC >30": [
+    0.01491596567085951,
+    0.017879892649734774,
+    0.014211326787453848,
+    0.010786410999084395,
+    0.014148384960493976
+   ],
+   "precision <30": [
+    0.05002101723413199,
+    0.09805028730859933,
+    0.03573941184747431,
+    0.009667571234735384,
+    0.02825534001409702
+   ],
+   "recall <30": [
+    -0.011203117389186557,
+    -0.017458777885548015,
+    -0.016658500734933853,
+    -0.021047479197258932,
+    -0.010752688172043008
+   ],
+   "F1 <30": [
+    -0.0190217884141365,
+    -0.02823521023407536,
+    -0.02847970999097041,
+    -0.03667028860945001,
+    -0.017736477143015184
+   ],
+   "F2 <30": [
+    -0.013429615919634971,
+    -0.020665318137545165,
+    -0.020000128029026235,
+    -0.02539184667423741,
+    -0.01279065800261428
+   ],
+   "ROC-AUC <30": [
+    0.011362098825566935,
+    0.012988779053279664,
+    0.010324279583746487,
+    0.014073420596381059,
+    0.011226963654945243
+   ],
+   "macro-F1": [
+    -0.00025678447241628266,
+    -0.03292026788363639,
+    0.005580885375153555,
+    0.009328897965576843,
+    0.006275985345497281
+   ],
+   "accuracy": [
+    0.0062755798090040615,
+    -0.0011994329953113336,
+    0.008413921215101317,
+    0.002895067460534251,
+    0.008136740934906128
+   ],
+   "urgency": [
+    0.0016072730257508105,
+    -0.030396970518126343,
+    0.008407412695801586,
+    0.01308837861064771,
+    0.00792459172563087
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6273324477790624,
+   "recall NO": 0.8272602482145208,
+   "F1 NO": 0.7118512950565831,
+   "F2 NO": 0.7762678786811487,
+   "ROC-AUC NO": 0.7126770182984016,
+   "precision >30": 0.5136998584142897,
+   "recall >30": 0.4100651040787162,
+   "F1 >30": 0.4482283957382373,
+   "F2 >30": 0.423373045661411,
+   "ROC-AUC >30": 0.6739934084512031,
+   "precision <30": 0.42788621773947516,
+   "recall <30": 0.024099557728866395,
+   "F1 <30": 0.045563506434554854,
+   "F2 <30": 0.029694538376438588,
+   "ROC-AUC <30": 0.6812895794777791,
+   "macro-F1": 0.4018810657431251,
+   "accuracy": 0.5916670995543336,
+   "urgency": 0.39659140972375295
+  },
+  "training urgency": 0.4126855816741018,
+  "urgency differences": {
+   "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class": 0.0001261371079409268
+  }
+ },
+ "number_of_models": 28,
+ "margin": 0.013147855678265225
+}

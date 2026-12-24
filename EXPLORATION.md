@@ -541,3 +541,30 @@ Looking at the training data to understand it, oldest first. The entry format is
 **What this does not show:** which other interactions make up the gain. The models differ in how they choose the final class, so their urgency scores are not a pure comparison of ranking.
 **Ideas this raises:**
 - Report every model's scores without the patients who died, because the clinical question only concerns those who can return.
+
+## averaged_networks_products_naive_bayes_pairs_and_kernel__by_what_their_corrections_share_and_what_averaging_adds
+
+**Script:** explorations/averaged_networks_products_naive_bayes_pairs_and_kernel__by_what_their_corrections_share_and_what_averaging_adds.py
+**Question:** four different non-linear models reach the same urgency. Do they correct the logistic regression in the same way, and does each hold something the others lack?
+**What was done:** saved validation predictions of the 16 averaged networks, products of columns, naive Bayes with pairs, the kernel on all rows, and two logistic regressions as controls. A "correction" is the part of a model's log-odds that the logistic regression does not explain, within each fold. Models were combined by averaging their probabilities with equal weights. Cut-offs for each fold were chosen on the predictions of the other four.
+**What we saw:**
+
+| Correlation of corrections | Returning or not | `<30` or `>30` |
+|---|---|---|
+| networks with products | 0.62 | 0.34 |
+| networks with naive Bayes with pairs | 0.66 | 0.36 |
+| networks with kernel | 0.71 | 0.44 |
+| products with naive Bayes with pairs | 0.46 | 0.24 |
+| products with kernel | 0.50 | 0.40 |
+| naive Bayes with pairs with kernel | 0.55 | 0.33 |
+
+- With shuffled patients the correlation is 0.00. So the models largely share what they find about whether patients return, and agree much less about when.
+- Averaging two different non-linear models ranks `<30` against `>30` better than the better of the two on all 5 folds for five of the six pairs (+0.0020 to +0.0034). Networks with the kernel gain on 4 folds (+0.0009).
+- Networks with naive Bayes with pairs gain on all folds for all three classes: +0.0018 NO, +0.0026 `>30`, +0.0024 `<30`.
+- The control behaves differently: averaging the networks with a logistic regression lowers every class on average (`<30` by 0.0011). So the gains are not a general effect of averaging.
+- Urgency of the averages: products with naive Bayes 0.4872 (+0.0037 over the better member, all folds); networks, products and naive Bayes 0.4884 (+0.0043, all folds); all four 0.4880.
+- Even the average of all four reaches only 0.6358 for `<30` against `>30`.
+
+**What this does not show:** the urgency values are only a guide. The combinations were picked after seeing the scores, and the models behind the cut-off predictions had been trained on rows of the scored fold. Low agreement about timing can mean different knowledge or different noise; this exploration cannot separate them. Regression scores were raised to at least 0.01 to turn them into probabilities. The kernel and the products use squared error, so part of the differences may come from the loss.
+**Ideas this raises:**
+- Test an average of networks, products and naive Bayes with pairs as an experiment, with cut-offs chosen on inner splits (other directions seem to have started on this).
