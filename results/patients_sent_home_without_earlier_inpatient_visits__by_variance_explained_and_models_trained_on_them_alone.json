@@ -1,0 +1,1265 @@
+{
+ "name": "patients_sent_home_without_earlier_inpatient_visits__by_variance_explained_and_models_trained_on_them_alone",
+ "kind": "exploration",
+ "script": "explorations/patients_sent_home_without_earlier_inpatient_visits__by_variance_explained_and_models_trained_on_them_alone.py",
+ "question": "Models rank <30 against >30 almost by chance (ROC-AUC 0.52) among patients sent home without an earlier inpatient visit. Do the columns lack\nthe information there, or do models trained on everybody miss it? Two answers that could disagree: adjusted R squared inside the group (what the\ncolumns could explain with unlimited rows; a planted 1% must be found again, shuffled classes must give 0), and logistic regressions trained on\nthis group alone, scored on unseen patients. The same for patients sent home with earlier visits, and for those sent elsewhere.",
+ "machine": "pc",
+ "seconds": 123.3,
+ "peak_memory_gb": 0.84,
+ "findings": {
+  "<30 against >30: home, no earlier visit": {
+   "rows": 14047,
+   "share of the first class": 0.17747561756958782,
+   "all visits": {
+    "rows": 14047,
+    "main columns": {
+     "adjusted R2": 0.013247914472082511,
+     "belonging ROC-AUC": 0.5848990245822455,
+     "free weights": 393,
+     "shuffled: mean, spread": [
+      -0.00019087038968969018,
+      0.0017661204771425828
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.008842164492798588,
+      0.001981155448606506
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.015588884218887378,
+     "belonging ROC-AUC": 0.5920786044274482,
+     "free weights": 1052,
+     "shuffled: mean, spread": [
+      -0.00022463025929908564,
+      0.003856523892903848
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010287831733694252,
+      0.0025348439268630743
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 13402,
+    "main columns": {
+     "adjusted R2": 0.014205731225150564,
+     "belonging ROC-AUC": 0.5876465450109043,
+     "free weights": 382,
+     "shuffled: mean, spread": [
+      -0.00030551039774082687,
+      0.0020383160887990958
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.01002269280456113,
+      0.0026348566159683476
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.017664636059500083,
+     "belonging ROC-AUC": 0.5977113176508158,
+     "free weights": 1004,
+     "shuffled: mean, spread": [
+      -0.000717838680111299,
+      0.003427495667479863
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.008618717758819372,
+      0.0036769394747875567
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.547847849557997,
+    [
+     0.558842947413137,
+     0.5724746999123461,
+     0.5206217331039896,
+     0.5520655606147834,
+     0.5352343067457292
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.5556768979005231,
+    [
+     0.5710754553339115,
+     0.5527942380272813,
+     0.5437283946493879,
+     0.5628731180544652,
+     0.5479132834375692
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.003,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  "<30 against >30: home, some": {
+   "rows": 10313,
+   "share of the first class": 0.24696984388635704,
+   "all visits": {
+    "rows": 10313,
+    "main columns": {
+     "adjusted R2": 0.044557712647471215,
+     "belonging ROC-AUC": 0.638365017359529,
+     "free weights": 351,
+     "shuffled: mean, spread": [
+      -0.00027681776334966267,
+      0.0025573687552970445
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.00939874215766343,
+      0.00413025987768556
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.05213044219356733,
+     "belonging ROC-AUC": 0.6497065254757317,
+     "free weights": 963,
+     "shuffled: mean, spread": [
+      -0.00013498334539854828,
+      0.004599935193387962
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.00883180283813163,
+      0.004560248791303864
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 6786,
+    "main columns": {
+     "adjusted R2": 0.029247833479311702,
+     "belonging ROC-AUC": 0.616304464935613,
+     "free weights": 294,
+     "shuffled: mean, spread": [
+      0.0008826021174222265,
+      0.0033573111205553265
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.007384333746039251,
+      0.0047825688619978
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.03754895658665447,
+     "belonging ROC-AUC": 0.6317864331440715,
+     "free weights": 905,
+     "shuffled: mean, spread": [
+      0.0011972244060569459,
+      0.005531696942205163
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009190920516286494,
+      0.008013776553377799
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.6000976076203641,
+    [
+     0.627180779064521,
+     0.5952146938476272,
+     0.5811811969514957,
+     0.6013563214040135,
+     0.5955550468341632
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6041062241804014,
+    [
+     0.6124041209204392,
+     0.6058520168071078,
+     0.6028935846183133,
+     0.5967296882984159,
+     0.6026517102577309
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.003,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  "<30 against >30: elsewhere, no earlier visit": {
+   "rows": 9405,
+   "share of the first class": 0.2809144072301967,
+   "all visits": {
+    "rows": 9405,
+    "main columns": {
+     "adjusted R2": 0.0556608717204371,
+     "belonging ROC-AUC": 0.6487547522923679,
+     "free weights": 340,
+     "shuffled: mean, spread": [
+      -0.00023331588730013397,
+      0.0026267933994664136
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010750463685749978,
+      0.003208536692978951
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.08160781123906191,
+     "belonging ROC-AUC": 0.6804600231610201,
+     "free weights": 1002,
+     "shuffled: mean, spread": [
+      -2.8697922180520586e-06,
+      0.006347976113421521
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010642551446310721,
+      0.0037639474640240784
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 9018,
+    "main columns": {
+     "adjusted R2": 0.05670144496110363,
+     "belonging ROC-AUC": 0.6496130309579851,
+     "free weights": 335,
+     "shuffled: mean, spread": [
+      0.00031569727580905147,
+      0.0021245956400943373
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010279042204569622,
+      0.00332664778207231
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.08097584355965304,
+     "belonging ROC-AUC": 0.67912324912006,
+     "free weights": 985,
+     "shuffled: mean, spread": [
+      0.001889405493703028,
+      0.004171319380092412
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.01089817571726861,
+      0.004094628460461344
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.618396695811151,
+    [
+     0.6300985151342091,
+     0.6082122608079377,
+     0.5993858214811933,
+     0.6295807722173885,
+     0.6247061094150261
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6246543731811854,
+    [
+     0.6283723586521988,
+     0.6322823462969525,
+     0.6075809088894186,
+     0.6222766633387196,
+     0.6327595887286381
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.03,
+     0.03
+    ],
+    [
+     0.03,
+     0.03
+    ],
+    [
+     0.03,
+     0.03
+    ],
+    [
+     0.03,
+     0.03
+    ],
+    [
+     0.03,
+     0.03
+    ]
+   ]
+  },
+  "<30 against >30: elsewhere, some": {
+   "rows": 8469,
+   "share of the first class": 0.30263313260125163,
+   "all visits": {
+    "rows": 8469,
+    "main columns": {
+     "adjusted R2": 0.04557833551515533,
+     "belonging ROC-AUC": 0.6317005443613274,
+     "free weights": 336,
+     "shuffled: mean, spread": [
+      -0.0007514635714979123,
+      0.003950875994933027
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.00824091808705223,
+      0.004193497583407543
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.04581679724030063,
+     "belonging ROC-AUC": 0.6320476683153935,
+     "free weights": 953,
+     "shuffled: mean, spread": [
+      0.0004507609529430079,
+      0.005501972913743703
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.008237336056507182,
+      0.005180628709132068
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 5692,
+    "main columns": {
+     "adjusted R2": 0.054600271204117146,
+     "belonging ROC-AUC": 0.6465054960114345,
+     "free weights": 289,
+     "shuffled: mean, spread": [
+      0.0009211204199206901,
+      0.003958762566432069
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010939112306309895,
+      0.004576940622269155
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.06092987591270704,
+     "belonging ROC-AUC": 0.6548434556781647,
+     "free weights": 922,
+     "shuffled: mean, spread": [
+      0.0013314063525889709,
+      0.009332068593046094
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.011266137551512966,
+      0.007285507169697338
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.5981704595456594,
+    [
+     0.6078657166508987,
+     0.6157070211921474,
+     0.5973094308503539,
+     0.5806614389197552,
+     0.5893086901151418
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6062202769507008,
+    [
+     0.618461743140965,
+     0.6227495852825338,
+     0.5918807293930052,
+     0.5948888810746185,
+     0.6031204458623813
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.03,
+     0.03
+    ],
+    [
+     0.03,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ],
+    [
+     0.01,
+     0.03
+    ]
+   ]
+  },
+  "<30 against NO: home, no earlier visit": {
+   "rows": 26433,
+   "share of the first class": 0.09431392577459993,
+   "all visits": {
+    "rows": 26433,
+    "main columns": {
+     "adjusted R2": 0.029706528276424615,
+     "belonging ROC-AUC": 0.6639740234332434,
+     "free weights": 519,
+     "shuffled: mean, spread": [
+      -0.0005824937575369948,
+      0.001111296381235237
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.0096512507266291,
+      0.0021123363278502958
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.03509952593186172,
+     "belonging ROC-AUC": 0.6777594246016331,
+     "free weights": 1351,
+     "shuffled: mean, spread": [
+      -0.0007650245735844219,
+      0.0022070006029853116
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.00898008518755139,
+      0.0023852976186641505
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 26372,
+    "main columns": {
+     "adjusted R2": 0.02950427174323378,
+     "belonging ROC-AUC": 0.6643341650878725,
+     "free weights": 519,
+     "shuffled: mean, spread": [
+      -0.0002577947442144013,
+      0.001261594089083196
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009402393775221517,
+      0.002855650019744654
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.03502234161128792,
+     "belonging ROC-AUC": 0.6785402821551189,
+     "free weights": 1351,
+     "shuffled: mean, spread": [
+      -0.000673877323272476,
+      0.001452697715670006
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009251069075676865,
+      0.002361020745743501
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.6380017448711113,
+    [
+     0.6280455687949833,
+     0.6515845805866591,
+     0.6180243294428254,
+     0.6440794885606791,
+     0.6482747569704093
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6372307061227122,
+    [
+     0.6364554649097974,
+     0.6383385634766189,
+     0.619717965975892,
+     0.6416212559660265,
+     0.6500202802852258
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ]
+   ]
+  },
+  "<30 against NO: home, some": {
+   "rows": 8434,
+   "share of the first class": 0.30199193739625324,
+   "all visits": {
+    "rows": 8434,
+    "main columns": {
+     "adjusted R2": 0.15939576888244145,
+     "belonging ROC-AUC": 0.7487801026769321,
+     "free weights": 336,
+     "shuffled: mean, spread": [
+      -0.00026480624345419644,
+      0.0031757036513029016
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.011388016495569864,
+      0.0034362588865014146
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.17261218662115174,
+     "belonging ROC-AUC": 0.7591148657185325,
+     "free weights": 920,
+     "shuffled: mean, spread": [
+      -3.268560639309026e-05,
+      0.00644537606037087
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009844424086002746,
+      0.004856900231847891
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 7387,
+    "main columns": {
+     "adjusted R2": 0.11862575726212687,
+     "belonging ROC-AUC": 0.7287147019402596,
+     "free weights": 308,
+     "shuffled: mean, spread": [
+      0.0009590793474510473,
+      0.0037837424139729745
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010659402601241975,
+      0.004797709481198079
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.13224908579150196,
+     "belonging ROC-AUC": 0.7414988892903334,
+     "free weights": 896,
+     "shuffled: mean, spread": [
+      0.002012873775288848,
+      0.007356079413028848
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009385575150440851,
+      0.005553558038761657
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.7127493935889678,
+    [
+     0.7083629820192123,
+     0.7282406456711533,
+     0.6988408393541183,
+     0.7213583941272729,
+     0.7069441067730821
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.7149404415998571,
+    [
+     0.7016578176742658,
+     0.7309879838955576,
+     0.69536460401726,
+     0.7302558235052514,
+     0.7164359789069509
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ]
+   ]
+  },
+  "<30 against NO: elsewhere, no earlier visit": {
+   "rows": 16177,
+   "share of the first class": 0.16331829140137233,
+   "all visits": {
+    "rows": 16177,
+    "main columns": {
+     "adjusted R2": 0.06417275328990535,
+     "belonging ROC-AUC": 0.6917848957355517,
+     "free weights": 449,
+     "shuffled: mean, spread": [
+      6.941257812087542e-07,
+      0.0018128201578043398
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.01049018857547226,
+      0.0027152105031297918
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.08216163826763645,
+     "belonging ROC-AUC": 0.716447385563123,
+     "free weights": 1145,
+     "shuffled: mean, spread": [
+      -0.0002025581896323736,
+      0.003392719921242417
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010904279312799225,
+      0.0029955725585448364
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 16122,
+    "main columns": {
+     "adjusted R2": 0.06269485239306649,
+     "belonging ROC-AUC": 0.6903294969988738,
+     "free weights": 447,
+     "shuffled: mean, spread": [
+      -0.0009183791058261171,
+      0.001576679502281347
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010852863695498182,
+      0.0019692437999205884
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.08047625301279715,
+     "belonging ROC-AUC": 0.7150698644280279,
+     "free weights": 1143,
+     "shuffled: mean, spread": [
+      -0.0011661285488348439,
+      0.0029179123956655216
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.011449990633120077,
+      0.0032655799832514622
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.6646436521384416,
+    [
+     0.6901244754999208,
+     0.6691083187783233,
+     0.6491594155085433,
+     0.6479465617887912,
+     0.6668794891166294
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6672717285248017,
+    [
+     0.6882943871907864,
+     0.6752118344033232,
+     0.6542338515677621,
+     0.6491099361244232,
+     0.6695086333377129
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ]
+   ]
+  },
+  "<30 against NO: elsewhere, some": {
+   "rows": 8556,
+   "share of the first class": 0.29955586722767646,
+   "all visits": {
+    "rows": 8556,
+    "main columns": {
+     "adjusted R2": 0.1155947352840353,
+     "belonging ROC-AUC": 0.711607861329039,
+     "free weights": 341,
+     "shuffled: mean, spread": [
+      -0.0002702320793543378,
+      0.002434418672221215
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.008412741214549258,
+      0.0032761503414378817
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.13436523611963436,
+     "belonging ROC-AUC": 0.7284674913165232,
+     "free weights": 918,
+     "shuffled: mean, spread": [
+      0.0002122262069804981,
+      0.0057241815909387
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.008253155006979662,
+      0.003769658593514457
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 7352,
+    "main columns": {
+     "adjusted R2": 0.10236838296137885,
+     "belonging ROC-AUC": 0.71272641337856,
+     "free weights": 320,
+     "shuffled: mean, spread": [
+      -0.001026688059317199,
+      0.0030494295456416722
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.012076411735512615,
+      0.003584635721568576
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.12410802540474752,
+     "belonging ROC-AUC": 0.7342544179801994,
+     "free weights": 881,
+     "shuffled: mean, spread": [
+      -0.0013626033192537744,
+      0.005828579738368644
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.014692917241719283,
+      0.006377304173778673
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.6855909729949414,
+    [
+     0.6958436763063176,
+     0.7143959287726898,
+     0.6803036803888367,
+     0.6574888352153478,
+     0.6799227442915151
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6898965313512897,
+    [
+     0.7044697157751024,
+     0.7157520461559104,
+     0.6764683726307722,
+     0.6769764593354114,
+     0.6758160628592522
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ]
+   ]
+  },
+  ">30 against NO: home, no earlier visit": {
+   "rows": 35494,
+   "share of the first class": 0.32551980616442217,
+   "all visits": {
+    "rows": 35494,
+    "main columns": {
+     "adjusted R2": 0.0799531675346703,
+     "belonging ROC-AUC": 0.671789980465969,
+     "free weights": 584,
+     "shuffled: mean, spread": [
+      -7.888465485134111e-05,
+      0.0008598354051277593
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.01017615911434303,
+      0.001643018347914499
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.09864665389090543,
+     "belonging ROC-AUC": 0.6911932049753096,
+     "free weights": 1777,
+     "shuffled: mean, spread": [
+      0.00015685329163824812,
+      0.001842177201576533
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009508932047110041,
+      0.0024793961860071047
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 34324,
+    "main columns": {
+     "adjusted R2": 0.08126406652392182,
+     "belonging ROC-AUC": 0.6749944190578493,
+     "free weights": 573,
+     "shuffled: mean, spread": [
+      -0.0004508328255958094,
+      0.0009351121567289431
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010309364627606964,
+      0.0012200040057978383
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.09922944253101806,
+     "belonging ROC-AUC": 0.6937034809789795,
+     "free weights": 1737,
+     "shuffled: mean, spread": [
+      -0.00047824304610591395,
+      0.001953819709724562
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.011046104623668595,
+      0.001798577624392814
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.6595812940466015,
+    [
+     0.6566523100546958,
+     0.6622319163059536,
+     0.6534966287333714,
+     0.6598904684489016,
+     0.6656351466900847
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6579268475985283,
+    [
+     0.6519839503431842,
+     0.6629858870338365,
+     0.6542480832120707,
+     0.6592013000133513,
+     0.6612150173901991
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ]
+   ]
+  },
+  ">30 against NO: home, some": {
+   "rows": 13653,
+   "share of the first class": 0.5688127151541785,
+   "all visits": {
+    "rows": 13653,
+    "main columns": {
+     "adjusted R2": 0.09315496534567858,
+     "belonging ROC-AUC": 0.6763868282640991,
+     "free weights": 400,
+     "shuffled: mean, spread": [
+      0.0005397769538605102,
+      0.0016374358948391815
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010927147069337095,
+      0.0020829116319368434
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.10390005386747803,
+     "belonging ROC-AUC": 0.6865802061885847,
+     "free weights": 992,
+     "shuffled: mean, spread": [
+      0.001833086049879812,
+      0.003283120954940907
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.0109442099870098,
+      0.0027428974395111686
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 10634,
+    "main columns": {
+     "adjusted R2": 0.086805951721182,
+     "belonging ROC-AUC": 0.668591586516202,
+     "free weights": 359,
+     "shuffled: mean, spread": [
+      -0.0018710069471422008,
+      0.0027697699622396513
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.010516981691215743,
+      0.0027353240859006203
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.09226732080511624,
+     "belonging ROC-AUC": 0.6739637000369105,
+     "free weights": 975,
+     "shuffled: mean, spread": [
+      -0.0025424322199210534,
+      0.005664534513215303
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.013371504995733297,
+      0.003329287885853143
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.6605178371274766,
+    [
+     0.6440523414953274,
+     0.6740005426554475,
+     0.6587655667976509,
+     0.6770226537216829,
+     0.6487480809672741
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6623349188413223,
+    [
+     0.6445785570971279,
+     0.6704829151835957,
+     0.6671451423635676,
+     0.6766275935967789,
+     0.6528403859655418
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ],
+    [
+     0.03,
+     0.1
+    ]
+   ]
+  },
+  ">30 against NO: elsewhere, no earlier visit": {
+   "rows": 20298,
+   "share of the first class": 0.333185535520741,
+   "all visits": {
+    "rows": 20298,
+    "main columns": {
+     "adjusted R2": 0.08240721430361808,
+     "belonging ROC-AUC": 0.6734896355638409,
+     "free weights": 502,
+     "shuffled: mean, spread": [
+      0.0010638701909148397,
+      0.0010079322318394199
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.01083311637571871,
+      0.0020855221534050485
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.09538661895383171,
+     "belonging ROC-AUC": 0.6869195881811715,
+     "free weights": 1169,
+     "shuffled: mean, spread": [
+      0.0006837389566618391,
+      0.0025008040019261876
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.00994361988880611,
+      0.002648926566128385
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 19702,
+    "main columns": {
+     "adjusted R2": 0.081290200476139,
+     "belonging ROC-AUC": 0.6736376902348616,
+     "free weights": 495,
+     "shuffled: mean, spread": [
+      0.0003713733198200897,
+      0.0016313674584108589
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009911449458983135,
+      0.0025441118582452044
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.09388683654761432,
+     "belonging ROC-AUC": 0.6868492940379007,
+     "free weights": 1141,
+     "shuffled: mean, spread": [
+      0.0009094569371104588,
+      0.002696929915940281
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009748969634516236,
+      0.0032942199763944294
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.6566002005667414,
+    [
+     0.6671941814700564,
+     0.6516804734487979,
+     0.6491806555835904,
+     0.6623756811366939,
+     0.6525700111945689
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6623479778156899,
+    [
+     0.6727994362301883,
+     0.6613156018422366,
+     0.6522740657096393,
+     0.6666725682120286,
+     0.6586782170843565
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ]
+   ]
+  },
+  ">30 against NO: elsewhere, some": {
+   "rows": 11899,
+   "share of the first class": 0.49634423060761407,
+   "all visits": {
+    "rows": 11899,
+    "main columns": {
+     "adjusted R2": 0.13542872331313893,
+     "belonging ROC-AUC": 0.712169516247682,
+     "free weights": 384,
+     "shuffled: mean, spread": [
+      -0.0007746938540891535,
+      0.002325028109887832
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009259248701850764,
+      0.003206910215481109
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.1466413639975379,
+     "belonging ROC-AUC": 0.7211490499789774,
+     "free weights": 996,
+     "shuffled: mean, spread": [
+      -0.0009695948944358878,
+      0.0038134902823796584
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.00969319271919845,
+      0.0039128830675875465
+     ]
+    }
+   },
+   "one visit per patient": {
+    "rows": 9344,
+    "main columns": {
+     "adjusted R2": 0.1216600893341866,
+     "belonging ROC-AUC": 0.7029524571324112,
+     "free weights": 347,
+     "shuffled: mean, spread": [
+      0.0005656774375983109,
+      0.0022946294233010356
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.011165527673090014,
+      0.003429217831971
+     ]
+    },
+    "plus products": {
+     "adjusted R2": 0.12676351146505405,
+     "belonging ROC-AUC": 0.7073160992012084,
+     "free weights": 957,
+     "shuffled: mean, spread": [
+      0.001130798433031166,
+      0.003780838337208427
+     ],
+     "planted 0.01 found: mean, spread": [
+      0.009373167670329408,
+      0.0042207693322488795
+     ]
+    }
+   },
+   "ROC-AUC on unseen patients, trained on this group alone": [
+    0.6821972855556446,
+    [
+     0.6924593356770099,
+     0.6791902342514133,
+     0.6846217536656392,
+     0.6737337324676054,
+     0.6809813717165556
+    ]
+   ],
+   "ROC-AUC on unseen patients, trained on everybody": [
+    0.6824007339124567,
+    [
+     0.6969227737469865,
+     0.6764551775675247,
+     0.6870759101361908,
+     0.6723662759648087,
+     0.6791835321467729
+    ]
+   ],
+   "chosen C: alone, everybody": [
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ],
+    [
+     0.1,
+     0.1
+    ]
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

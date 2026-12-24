@@ -203,3 +203,130 @@ Looking at the training data to understand it, oldest first. The entry format is
 **What this does not show:** it does not prove that returns are planned. The strongest evidence, the rate by payer and specialty, was added after seeing the first results, and payer stands in for the hospital, which the file does not name.
 **Ideas this raises:**
 - Test whether a model gains when it knows how common rehabilitation stays are for the same way of recording.
+
+## earlier_inpatient_visits__by_base_rate_and_ranking_inside_each_group
+
+**Script:** explorations/earlier_inpatient_visits__by_base_rate_and_ranking_inside_each_group.py
+**Question:** are `<30` patients without earlier inpatient visits missed because `<30` is rarer in their group, or because they are ranked worse inside it?
+**What was done:** saved validation predictions of five models (logistic regression with chosen cut-offs, linear regression with products, naive Bayes with pairs, kernel on weighted columns with all rows, neural network), all rows, 5 folds. For each number of earlier visits: ROC-AUC inside the group (ignores the share), recall when the same part of every group is called `<30`, and recall when the odds of `<30` are multiplied so that the group has the share of the other group.
+**What we saw:**
+
+| Logistic regression | 0 visits | 1 | 2 | 3 or more | 1 or more |
+|---|---|---|---|---|---|
+| Share really `<30` | 0.084 | 0.130 | 0.175 | 0.259 | 0.167 |
+| Recall of `<30` | 0.195 | 0.381 | 0.542 | 0.871 | 0.576 |
+| Precision of `<30` | 0.183 | 0.175 | 0.192 | 0.284 | 0.221 |
+| Called `<30` | 0.090 | 0.283 | 0.495 | 0.794 | 0.435 |
+| ROC-AUC of `<30` inside the group | 0.642 | 0.609 | 0.558 | 0.620 | 0.640 |
+| Recall if the top 20% of the group is called | 0.351 | 0.307 | 0.254 | 0.305 | 0.333 |
+
+- The ranking is not worse without earlier visits. All five models agree (ROC-AUC inside none / some): logistic 0.642 / 0.640, products 0.645 / 0.647, naive Bayes with pairs 0.657 / 0.651, kernel 0.653 / 0.642, network 0.650 / 0.643.
+- The share explains the gap. With the odds of the other group and the same rule, recall without visits would rise from 0.195 to 0.818 (naive Bayes with pairs: 0.223 to 0.748). The patients with visits would fall from 0.576 to 0.116.
+- That recall would not be free: 66% of the patients without visits who are not `<30` would then be called `<30` too, against 8% now.
+- Where the overall ROC-AUC comes from (logistic): 34% of all pairs compare two patients without visits (0.642), 16% two with visits (0.640), and 34% a `<30` with visits against another without (0.919). The remaining 16% compare a `<30` without visits against another patient with visits, and these are mostly lost (0.262).
+- Never calling anybody without visits `<30` lowers urgency only from 0.474 to 0.463. The same for patients with visits lowers it to 0.428.
+- Different models mostly find the same patients of this group. The top 20% of two models overlap by 69 to 76%; 48% of the real `<30` are in the top 20% of no model, and 22% in that of all five. The average rank of all five models gives 0.640 to 0.664 per fold.
+- Probabilities are about right in the group: in the highest twentieth, 0.195 predicted and 0.221 observed (logistic).
+
+**What this does not show:** the group is treated as one; it may hide parts with good and bad ranking. The factors of the final choice were recovered from the saved classes (they reproduce at least 99.9% of them). The saved network has no chosen cut-offs, so only its ranking is meaningful.
+**Ideas this raises:**
+- Test whether cut-offs per group gain anything when the probabilities are right.
+- Look inside the group by discharge destination.
+
+## patients_with_and_without_earlier_inpatient_visits__by_variance_explained_and_columns_whose_effect_differs
+
+**Script:** explorations/patients_with_and_without_earlier_inpatient_visits__by_variance_explained_and_columns_whose_effect_differs.py
+**Question:** is there less to know about `<30` without earlier visits, even with unlimited rows, and do columns mean something else for these patients?
+**What was done:** all rows, linear regression on 0/1 targets, adjusted R² (removes the noise that many columns fit). First inside each group, with 20 shuffles of the classes as a check. Then on all rows with a second weight for the group on every column, against 5 shuffles of the group.
+**What we saw:**
+
+| Adjusted R², main columns / plus products | None | Some |
+|---|---|---|
+| `<30` against all others | 0.033 / 0.048 | 0.050 / 0.058 |
+| `<30` against `>30` | 0.055 / 0.080 | 0.048 / 0.057 |
+| `<30` against NO | 0.058 / 0.082 | 0.134 / 0.156 |
+
+- About when patients return, the columns say at least as much without earlier visits as with them. About `<30` against NO they say much less. Shuffled classes give about 0 (spread at most 0.0052).
+- Products add more without visits (`<30` against `>30`: +0.026, against +0.009).
+- Effects differ between the groups. Second weights add 0.0039 to 0.0540 for `<30` against all others (shuffled groups: 0.0001 to 0.0015), 0.0032 to 0.0522 against `>30` (shuffled: -0.0011 to 0.0025), and 0.0093 to 0.1285 against NO (shuffled: -0.0006 to 0.0016).
+- For `<30` against all others, discharge destination differs most (0.0009), then `diag_1`, `diag_3`, age and `diag_2` (0.0007 to 0.0005).
+- Without visits, discharge destination is by far the strongest column: alone it explains 2.1% of `<30` against all others (1.0% with visits) and 3.6% of `<30` against `>30` (1.2%).
+
+**What this does not show:** visits of one patient are not independent, so values on all visits may be somewhat off. The evidence for different effects is weakest for `<30` against `>30`. Explained variance is not a gain in urgency.
+**Ideas this raises:**
+- Give each group its own weights, or common weights with corrections.
+
+## found_and_missed_patients_without_earlier_inpatient_visits__by_discharge_destination_and_signal_left_in_the_errors
+
+**Script:** explorations/found_and_missed_patients_without_earlier_inpatient_visits__by_discharge_destination_and_signal_left_in_the_errors.py
+**Question:** is the ranking in this group a general ability, or does it come from a few destinations? Do the columns still explain the models' errors?
+**What was done:** saved predictions of the logistic regression with chosen cut-offs and of naive Bayes with pairs, by kind of discharge destination. Then adjusted R² of the errors (real minus predicted probability on validation patients) inside the group, with shuffled errors as a check.
+**What we saw,** logistic regression, no earlier inpatient visit:
+
+| Destination | Real `<30` | Share `<30` | Recall | Precision | ROC-AUC `<30` inside |
+|---|---|---|---|---|---|
+| Home | 2,493 | 0.066 | 0.024 | 0.135 | 0.595 |
+| Home with care | 660 | 0.096 | 0.109 | 0.134 | 0.568 |
+| Nursing facility | 1,000 | 0.125 | 0.307 | 0.157 | 0.564 |
+| Rehabilitation | 346 | 0.270 | 0.905 | 0.272 | 0.584 |
+| Other hospital | 331 | 0.142 | 0.607 | 0.197 | 0.640 |
+| Died, hospice, unknown or other | 305 | 0.068 | 0.148 | 0.132 | 0.691 |
+
+- The 19% recall is an average of almost nobody (home, 2%) and almost everybody (rehabilitation, 91%).
+- Giving every patient only the mean score of the destination already ranks at 0.594, against 0.642 for the full score.
+- Found `<30` patients resemble the false alarms, and missed ones resemble the correctly uncalled patients. Mean age: found 71.6, false alarms 72.2, missed 67.6, uncalled and not `<30` 64.8. Mean days in hospital: 5.8, 5.9, 4.4, 4.0.
+- Naive Bayes with pairs gains mainly after transfers: ROC-AUC inside rehabilitation 0.662 (logistic 0.584) and other hospital 0.709 (0.640), but only 0.603 (0.595) at home.
+- 50,323 of the 60,927 visits have no emergency or outpatient visit either; they are ranked no worse (0.646).
+- Something is left in the errors. Main columns explain 0.0029 of the logistic errors and 0.0007 of those of naive Bayes with pairs; with products 0.0152 and 0.0071 (shuffled: -0.0004, spread 0.0012). For comparison, the class itself: 0.032 and 0.044.
+
+**What this does not show:** what is left in the errors is an estimate for unlimited rows and may not be reachable with ours. It was not split by destination. Whether these transfers are planned care is not tested.
+**Ideas this raises:**
+- Examine the patients sent home separately: is there any information about timing?
+
+## patients_sent_home_without_earlier_inpatient_visits__by_variance_explained_and_models_trained_on_them_alone
+
+**Script:** explorations/patients_sent_home_without_earlier_inpatient_visits__by_variance_explained_and_models_trained_on_them_alone.py
+**Question:** among patients sent home without an earlier visit, do the columns lack the information about `<30` against `>30`, or do models trained on everybody miss it?
+**What was done:** four groups (home or elsewhere, none or some). (a) Adjusted R² inside each group, on all visits and on one random visit per patient, with 20 shuffles and with made-up results that the columns explain for exactly 1%. (b) Binary logistic regressions with tuned `C` (0.0003 to 0.1, 3 inner splits), trained on the group alone or on everybody, scored on the 5 validation folds. (Patient numbers were used only to keep one visit each.)
+**What we saw,** `<30` against `>30`:
+
+| Group | Adjusted R², main columns | Plus products | ROC-AUC, trained on group alone | Trained on everybody |
+|---|---|---|---|---|
+| Home, none | 0.013 | 0.016 | 0.548 | 0.556 |
+| Home, some | 0.045 | 0.052 | 0.600 | 0.604 |
+| Elsewhere, none | 0.056 | 0.082 | 0.618 | 0.625 |
+| Elsewhere, some | 0.046 | 0.046 | 0.598 | 0.606 |
+
+- For patients sent home without earlier visits, over 98% of the variation between `<30` and `>30` stays unexplained, even with products and unlimited rows. One visit per patient gives the same (0.014 and 0.018).
+- The method could have shown otherwise: in this group the planted 1% is found as 0.009 to 0.010 (spread 0.002 to 0.004) and shuffled classes give 0.000. The small signal is therefore real, but tiny.
+- Training on the group alone does not reveal anything hidden: 0.548, less than training on everybody (0.556).
+- Whether these patients return can be ranked: `>30` against NO 0.658, similar to the other groups (0.662 to 0.682). `<30` against NO is 0.637, the lowest of the four (others 0.667 to 0.715).
+
+**What this does not show:** only main columns and products of common columns were tried, not combinations of three. For the groups with visits, one visit per patient gives somewhat different values (home, some: 0.029 instead of 0.045).
+**Ideas this raises:**
+- Check whether non-linear models fail in the same place.
+
+## early_against_late_return__by_every_kind_of_model_inside_groups_of_history_and_destination
+
+**Script:** explorations/early_against_late_return__by_every_kind_of_model_inside_groups_of_history_and_destination.py
+**Question:** is the failure on patients sent home without an earlier visit a limit of linear models, or do all kinds of model fail there?
+**What was done:** saved predictions of six models. `<30` and `>30` patients are ranked by the score of `<30` relative to that of `>30`, average of the 5 folds.
+**What we saw,** ROC-AUC of `<30` against `>30`:
+
+| Model | Home, none | Home, some | Elsewhere, none | Elsewhere, some |
+|---|---|---|---|---|
+| Logistic regression | 0.556 | 0.602 | 0.624 | 0.605 |
+| Linear regression with products | 0.558 | 0.605 | 0.642 | 0.616 |
+| Naive Bayes with pairs | 0.557 | 0.610 | 0.654 | 0.618 |
+| Kernel | 0.562 | 0.603 | 0.645 | 0.613 |
+| Neural network | 0.558 | 0.604 | 0.629 | 0.602 |
+| Logistic regression in two stages | 0.555 | 0.605 | 0.624 | 0.605 |
+| Average of all | 0.563 | 0.611 | 0.646 | 0.617 |
+
+- Six different models lie within 0.007 of each other for patients sent home without a visit, and their average is hardly better (0.563).
+- Flexible models do gain where there is information: elsewhere without visits, from 0.624 to 0.654.
+- Each of the four groups holds about a quarter of all `<30` patients (24%, 25%, 26%, 25%), but the logistic regression finds 2%, 41%, 36% and 75% of them. Of all the `<30` patients it misses, 39% were sent home without an earlier visit.
+
+**What this does not show:** agreement between models does not prove that no model could do better, but it agrees with the 1.3 to 1.8% estimate, which uses no trained classifier. The saved network has no chosen cut-offs, so its recall must not be used.
+**Ideas this raises:**
+- Look for further gains among patients sent elsewhere, not among those sent home.

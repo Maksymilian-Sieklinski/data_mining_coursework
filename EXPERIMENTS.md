@@ -2357,3 +2357,238 @@ Not needed
 ### Ideas this raises
 - If probabilities are shown to a doctor, or used to rule out risk, prefer cross-entropy; for the urgency score it does not matter.
 - Judge new features for `<30` by the patients found when about a fifth are flagged, because ROC-AUC can rise without that.
+
+## logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__cutoffs_chosen_separately_for_patients_with_and_without_earlier_inpatient_visits
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__cutoffs_chosen_separately_for_patients_with_and_without_earlier_inpatient_visits.py
+**Lectures:** 2 (penalties), 3 (loss matrices), 5 (choosing by our own metric)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Patients without earlier inpatient visits
+**Researcher was in:** BROAD
+**Motivated by:** `earlier_inpatient_visits__by_base_rate_and_ranking_inside_each_group` showed that the low recall comes from the share and not from the ranking. Group-specific cut-offs are the obvious repair, so they were tested before group-specific weights.
+
+### Hypothesis
+- What we expect: urgency differs by less than 0.004 from the same model with common cut-offs on every fold.
+- Why we expect it: (1) the score counts a found patient or a false alarm the same whoever it is, so one loss matrix is best for everybody if the probabilities are right in both groups. (2) A higher recall in this group must therefore be paid for.
+- What result would prove it wrong: a difference of 0.004 or more on any fold. Reason 1 is wrong if the mean probability of `<30` is off by more than 0.01 in either group, or if ideal separate cut-offs beat ideal common ones by more than 0.004 on average. Reason 2 is wrong if reaching the recall of the other group costs less than 0.01 urgency.
+
+### Setup
+- Input features: as in the compared experiment (8 numbers scaled, the rest one-hot, `?` as its own category, categories under 50 rows merged).
+- Model: the same multinomial logistic regression with the same `C`, so the same probabilities. Factors for `>30` and `<30` are chosen separately for none and some.
+- Training choices: only the final class choice differs.
+- Rows used: all
+- Time: 4 minutes on the PC.
+
+### Model selection
+- What was being chosen: `C`, exactly as in the compared experiment; then four factors.
+- Values tried: `C` 0.0001 to 3 (10 values). Factors: for each group the 21 x 21 grid and then the finer 13 x 13 grid of the compared experiment, with every combination of the two groups.
+- How the winner was picked: urgency score on the pooled predictions of 3 inner splits.
+- Winner in each of the 5 folds: `C` 0.03, 0.01, 0.01, 0.03, 0.03. None: `>30` 1.49, 1.49, 1.49, 1.42, 1.45; `<30` 4.16, 4.60, 4.60, 4.48, 4.37. Some: `>30` 1.82, 1.78, 1.78, 2.17, 1.69; `<30` 5.61, 4.95, 4.95, 6.05, 4.83. Common, for comparison: about 1.52 and 4.55.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.476 | 0.484 | 0.482 | 0.468 | 0.472 | 0.473 |
+| Urgency score, training | 0.490 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | +0.004 | +0.001 | -0.001 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.687 | 0.609 | 0.646 | - | 0.701 |
+| >30 | 0.474 | 0.440 | 0.457 | - | 0.663 |
+| <30 | 0.212 | 0.375 | 0.271 | 0.325 | 0.677 |
+
+Macro-F1: 0.458. Accuracy: 0.524.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,050 | 12,159 | 7,146 |
+| >30 | 10,735 | 14,091 | 7,163 |
+| <30 | 2,952 | 3,447 | 3,846 |
+
+### Status
+- **Prediction: Supported.** Urgency changes by -0.0013 to +0.0037, always less than 0.004.
+- **Reason: Confirmed.** Probabilities are right in both groups, ideal separate cut-offs gain 0.002, and equal recall costs 0.032 urgency.
+
+### Explanation
+- Reason 1: the probabilities are right in both groups, so one loss matrix serves everybody.
+  Test: predicted and observed share of `<30` per group; best cut-offs on the validation fold itself.
+  Result: none 0.086 predicted, 0.084 observed; some 0.163 and 0.167. Ideal common cut-offs give 0.4757, ideal separate ones 0.4780. Shuffled groups give 0.4774, 0.4774 and 0.4770, so most of even this gain is the freedom of two more factors fitting noise. Confirmed.
+- Reason 2: a higher recall in this group must be paid for.
+  Test: call more patients without visits `<30`, highest scores first, and leave the others unchanged.
+  Result: confirmed. The cost of equal recall is 0.018 to 0.056 per fold.
+
+| Recall without visits | Precision without visits | Called `<30` without visits | Urgency | F2 of `<30`, everybody |
+|---|---|---|---|---|
+| 0.10 | 0.243 | 3.6% | 0.472 | 0.306 |
+| 0.20 | 0.184 | 9.2% | 0.475 | 0.331 |
+| 0.30 | 0.153 | 16.6% | 0.471 | 0.348 |
+| 0.40 | 0.140 | 24.2% | 0.465 | 0.362 |
+| 0.50 | 0.128 | 32.9% | 0.455 | 0.371 |
+| 0.58 (that of the others) | 0.121 | 40.4% | 0.442 | 0.374 |
+
+- The common rule already stands near the best point of this table. Recall 0.30 without visits costs only 0.003 urgency, so clinical judgement could choose it.
+- What the separate cut-offs actually do: they hardly touch the group without visits (recall 0.194 against 0.195). They raise the `>30` factor for the others, whose `>30` is slightly underestimated (0.428 predicted, 0.446 observed). F1 of `>30` rises on 4 folds and F2 of `<30` falls on 3.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Report the table of recall against precision without visits as a choice for clinicians.
+
+## logistic_regression_for_each_group_with_and_without_earlier_inpatient_visits__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression_for_each_group_with_and_without_earlier_inpatient_visits__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Patients without earlier inpatient visits
+**Researcher was in:** BROAD
+**Motivated by:** `patients_with_and_without_earlier_inpatient_visits__by_variance_explained_and_columns_whose_effect_differs` showed that columns have different effects in the two groups. Cut-offs had just been shown not to be the problem, so the weights were next.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of one model for everybody on every fold.
+- Why we expect it: (1) columns mean something different without earlier visits, so own weights help. (2) The group has two thirds of the rows, so own weights gain more than the lost rows cost.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if, inside the group, its own model does not beat a model trained on equally many random patients. Reason 2 is wrong if, inside the group, its own model does not beat the model trained on everybody.
+
+### Setup
+- Input features: as in the compared experiment. Scaling and categories are learned on both groups together, so that only the weights differ.
+- Model: two multinomial logistic regressions, one for none and one for some. Each patient gets the probabilities of the own group's model.
+- Training choices: L2 penalty per group; common cut-offs for both groups.
+- Rows used: all
+- Time: 8 minutes on the PC.
+
+### Model selection
+- What was being chosen: `C` for each group, and two common factors.
+- Values tried: `C` = 0.001, 0.003, 0.01, 0.03, 0.1, 0.3 for each group (36 combinations); factor grids as before.
+- How the winner was picked: urgency score on the pooled predictions of 3 inner splits.
+- Winner in each of the 5 folds: `C` without visits 0.03 in all; with visits 0.03, 0.03, 0.01, 0.03, 0.01; none at the edge. Factors for `>30`: 1.46, 1.53, 1.49, 1.46, 1.49. For `<30`: 4.06, 4.37, 4.26, 4.16, 4.16.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.475 | 0.483 | 0.480 | 0.469 | 0.473 | 0.469 |
+| Urgency score, training | 0.495 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.000 | +0.002 | +0.002 | -0.000 | -0.002 |
+| ROC-AUC <30, validation | 0.676 | 0.685 | 0.688 | 0.660 | 0.672 | 0.675 |
+| ROC-AUC <30, training | 0.702 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.002 | +0.002 | -0.000 | -0.001 | -0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.685 | 0.617 | 0.649 | - | 0.702 |
+| >30 | 0.473 | 0.432 | 0.452 | - | 0.664 |
+| <30 | 0.213 | 0.372 | 0.271 | 0.324 | 0.676 |
+
+Macro-F1: 0.457. Accuracy: 0.525.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,431 | 11,976 | 6,948 |
+| >30 | 11,010 | 13,820 | 7,159 |
+| <30 | 3,013 | 3,417 | 3,815 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` is higher on one fold and lower on four (-0.0029 to +0.0024, average -0.0007).
+- **Reason: Partly confirmed.** Own weights help at equal numbers of rows, but the rows of the other group are worth about as much.
+
+### Explanation
+Test for both reasons: models trained on different patients and scored inside one group, all at `C` = 0.03. ROC-AUC of `<30`:
+
+| Trained on | Scored on none | Scored on some |
+|---|---|---|
+| Own group | 0.6441 | 0.6358 |
+| Equally many random patients (average of 3) | 0.6396 | 0.6321 |
+| Everybody | 0.6427 | 0.6402 |
+| Only the other group | 0.5982 | 0.5962 |
+
+- Reason 1: columns mean something different in the two groups.
+  Result: at equal numbers of rows, own patients teach more than random ones: +0.0045 without visits, on all 5 folds, and +0.0037 with visits. At `C` = 0.01 the gain without visits is +0.0020 and fold 1 is lower. Confirmed, but small.
+- Reason 2: own weights gain more than the lost rows cost.
+  Result: without visits, the own model is only +0.0014 above the model trained on everybody, and fold 1 is lower. Rejected.
+- What happens instead: both groups share most of their pattern. A model trained only on the other group still reaches 0.598 and 0.596. With visits (one third of the rows), going from random patients of the same number to everybody is worth 0.0081, twice what own weights give (0.0037), so that group loses 0.0044.
+- **More overfitting:** consistent, not a separate test. Training urgency is 0.495 (compared model 0.490), validation 0.475 (0.474).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Common weights with penalised corrections per group: all rows are used, and weights can still differ.
+
+## logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_patients_with_and_without_earlier_inpatient_visits__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_patients_with_and_without_earlier_inpatient_visits__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (feature maps, penalties), 3, 5
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression_for_each_group_with_and_without_earlier_inpatient_visits__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Patients without earlier inpatient visits
+**Researcher was in:** FOCUS
+**Motivated by:** separate models showed that own weights and the rows of the other group are both worth something and cancel out. Corrections were a direct repair of that diagnosed weakness; the alternative, more flexible models, belongs to other directions.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the same model without corrections on every fold.
+- Why we expect it: (1) the weights really differ between the groups. (2) Separate models lose the other group's rows; common weights with penalised corrections keep them.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if corrections for shuffled groups give half of the gain or more. Reason 2 is wrong if the separate models rank `<30` as well or better on any fold. No gain is expected for `<30` against `>30` among patients sent home without visits.
+
+### Setup
+- Input features: those of the compared experiment, plus one copy of all columns per group that is zero for the other group.
+- Model: one multinomial logistic regression. A patient's weight is the common weight plus the correction of the group.
+- Training choices: L2 penalty; multiplying the copies by the root of `freedom` penalises corrections 1/`freedom` times as strongly as common weights. It uses the technique of the corrections per discharge destination, with other groups.
+- Rows used: all
+- Time: 22 minutes on the PC.
+
+### Model selection
+- What was being chosen: `C`, freedom of the corrections, and two factors.
+- Values tried: `C` = 0.01, 0.03, 0.1; freedom = 0, 0.03, 0.1, 0.3, 1; factor grids as before.
+- How the winner was picked: urgency score on the pooled predictions of 3 inner splits.
+- Winner in each of the 5 folds: `C` 0.03 in all; freedom 0.1, 0.1, 0.03, 0.03, 0.1; none at the edge. Factors for `>30`: 1.49, 1.49, 1.53, 1.53, 1.53. For `<30`: 4.37, 4.37, 4.37, 4.48, 4.37.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.476 | 0.483 | 0.482 | 0.469 | 0.473 | 0.473 |
+| Urgency score, training | 0.495 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.000 | +0.004 | +0.002 | +0.000 | +0.003 |
+| Urgency score minus `logistic_regression_for_each_group_with_and_without_earlier_inpatient_visits__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.000 | +0.002 | +0.000 | +0.000 | +0.004 |
+| ROC-AUC <30, validation | 0.679 | 0.687 | 0.690 | 0.663 | 0.675 | 0.678 |
+| ROC-AUC <30, training | 0.701 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.000 | +0.004 | +0.003 | +0.002 | +0.001 |
+| ROC-AUC <30 minus `logistic_regression_for_each_group_with_and_without_earlier_inpatient_visits__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.002 | +0.001 | +0.003 | +0.003 | +0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.690 | 0.606 | 0.645 | - | 0.704 |
+| >30 | 0.473 | 0.437 | 0.454 | - | 0.666 |
+| <30 | 0.210 | 0.383 | 0.271 | 0.329 | 0.679 |
+
+Macro-F1: 0.457. Accuracy: 0.522.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,925 | 12,145 | 7,285 |
+| >30 | 10,563 | 13,988 | 7,438 |
+| <30 | 2,886 | 3,439 | 3,920 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all 5 folds, by 0.0002 to 0.0037 (average 0.0018).
+- **Reason: Confirmed.** Corrections for shuffled groups lower the ranking, and separate models are worse on every fold.
+
+### Explanation
+- Reason 1: the weights really differ.
+  Test: corrections for groups shuffled between patients, at `C` = 0.03.
+  Result: real groups gain +0.0015 (freedom 0.1) and +0.0010 (0.3); shuffled groups lose 0.0011 and 0.0022. Confirmed.
+- Reason 2: common weights must be kept.
+  Test: compare with the separate models, and vary the freedom.
+  Result: separate models are lower on all folds (by 0.0013 to 0.0035). By freedom 0.03, 0.1, 0.3 and 1 the gain is +0.0015, +0.0015, +0.0010 and -0.0004: only small corrections pay. Confirmed.
+- Which corrections matter? For discharge destination alone they give the whole gain for `<30` (+0.0015, positive on all folds). Age alone gives +0.0005 (3 folds), diagnoses alone 0.0000. For NO, age matters most (+0.0018 of +0.0021 at freedom 0.3).
+- What they say: without earlier visits, the destination weighs more for `<30`. Difference of the weights (none minus some), same sign on all folds: home -0.08 to -0.16, nursing facility +0.07 to +0.13, rehabilitation +0.04 to +0.12. This is association, not cause.
+- Who gains? Patients without visits: ROC-AUC of `<30` inside the group +0.0015 to +0.0057 on all folds (0.6425 to 0.6462). Patients with visits: 0.6397 to 0.6398, folds disagree. With equally many alarms, recall without visits rises from 0.149 to 0.161 on average (4 of 5 folds) and with visits falls from 0.645 to 0.628, so alarms partly move from one group to the other.
+- Where nothing was expected: `<30` against `>30` for patients sent home without visits goes from 0.5555 to 0.5566, and the folds disagree.
+- Urgency is higher on all 5 folds, but on folds 1 and 4 by only 0.0004 and 0.00003 (average +0.0019). By our definition this is "better"; in practice it is tiny. The margin for 46 models is 0.014.
+- Cost: training urgency 0.495 against 0.490, so slightly more overfitting.
+
+### Verified
+Not needed. The gain is too small to support a choice of the final model by itself.
+
+### Ideas this raises
+- Correct only the discharge destination by history: one small set of products gives the whole gain for `<30`.
+
+**Note for the logs:** in "Which corrections matter?", drop the words "Added after no surprise, as a description"; the check was planned from the start.
