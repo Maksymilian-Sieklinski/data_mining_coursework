@@ -1,0 +1,593 @@
+{
+ "name": "outcomes_of_most_similar_patients__compared_with_what_ridge_regression_expects",
+ "kind": "exploration",
+ "script": "explorations/outcomes_of_most_similar_patients__compared_with_what_ridge_regression_expects.py",
+ "question": "If two different patients look almost the same, how much more alike are their outcomes than those of two random patients, and is that\nmore than a linear model already expects? For two visits with the same columns, the covariance of their outcomes equals the variance of\nthe true probability, which is the most any model could explain. If it is not above what ridge regression explains, the columns lack the\ninformation; if it is, the model misses it. Asked for returning against NO, <30 against the rest, and <30 against >30 among returning visits.",
+ "machine": "pc",
+ "seconds": 43.8,
+ "peak_memory_gb": 2.98,
+ "findings": {
+  "returning against NO": {
+   "visits": 91589,
+   "share": 0.46112524429789603,
+   "ridge, share of variance explained on validation (R2, squared correlation), by fold": [
+    [
+     0.11961771989959702,
+     0.1197181972910997
+    ],
+    [
+     0.12222600201846379,
+     0.1223240538902087
+    ],
+    [
+     0.10871485868667596,
+     0.10894844900341233
+    ],
+    [
+     0.1158676013527703,
+     0.11587963411312915
+    ],
+    [
+     0.1148210176268023,
+     0.1148387494070947
+    ]
+   ],
+   "equal columns": {
+    "most similar": {
+     "median distance / average": 0.2947163498295797,
+     "outcomes agree": 0.09895666984720411,
+     "standard error": 0.003287065371178916,
+     "ridge expects": 0.07294023138766305,
+     "ridge score of one with outcome of other": 0.07631655665770468,
+     "errors of ridge agree": 0.019263787919457785
+    },
+    "2nd to 5th": {
+     "median distance / average": 0.3399605189727767,
+     "outcomes agree": 0.08933645000762716,
+     "standard error": 0.0018010069408857957,
+     "ridge expects": 0.06669946133399018,
+     "ridge score of one with outcome of other": 0.07027986313668975,
+     "errors of ridge agree": 0.015476185068237855
+    },
+    "6th to 20th": {
+     "median distance / average": 0.387714891462422,
+     "outcomes agree": 0.07753976213438758,
+     "standard error": 0.0011260900488288261,
+     "ridge expects": 0.059473522194595806,
+     "ridge score of one with outcome of other": 0.06290532152494094,
+     "errors of ridge agree": 0.01120264127910147
+    },
+    "21st to 100th": {
+     "median distance / average": 0.4491933907456437,
+     "outcomes agree": 0.06276804977633837,
+     "standard error": 0.0007591552307404482,
+     "ridge expects": 0.04983707659299473,
+     "ridge score of one with outcome of other": 0.05302029100501709,
+     "errors of ridge agree": 0.0065645443592989355
+    },
+    "random visit": {
+     "outcomes agree": -0.0025432871656242187,
+     "standard error": 0.0033027103820064906,
+     "ridge expects": -0.0005759978310002608,
+     "ridge score of one with outcome of other": -0.0007544934664608755,
+     "errors of ridge agree": -0.0016102980637027317
+    },
+    "most similar visit, by distance, closest to farthest fifth": [
+     {
+      "median distance / average": 0.20278662902306904,
+      "outcomes agree": 0.0872007435499384,
+      "standard error": 0.007175412001469386,
+      "ridge expects": 0.05022988408476799,
+      "ridge score of one with outcome of other": 0.06077618652261471,
+      "errors of ridge agree": 0.015878254589477
+     },
+     {
+      "median distance / average": 0.25399487077676064,
+      "outcomes agree": 0.08101994640770342,
+      "standard error": 0.007298535403448159,
+      "ridge expects": 0.04921237452044347,
+      "ridge score of one with outcome of other": 0.05555797316727305,
+      "errors of ridge agree": 0.01911637459360082
+     },
+     {
+      "median distance / average": 0.2947163498295797,
+      "outcomes agree": 0.07206203856322113,
+      "standard error": 0.007323895209286472,
+      "ridge expects": 0.05114351787898707,
+      "ridge score of one with outcome of other": 0.05991149477426415,
+      "errors of ridge agree": 0.0033825668936799708
+     },
+     {
+      "median distance / average": 0.33925094472287454,
+      "outcomes agree": 0.09754922161278157,
+      "standard error": 0.0073742062107394575,
+      "ridge expects": 0.05813992226558737,
+      "ridge score of one with outcome of other": 0.06553710207650222,
+      "errors of ridge agree": 0.024614939725364483
+     },
+     {
+      "median distance / average": 0.4125763705583849,
+      "outcomes agree": 0.11814729981281831,
+      "standard error": 0.00735109048069415,
+      "ridge expects": 0.12641022627093512,
+      "ridge score of one with outcome of other": 0.10613135352680905,
+      "errors of ridge agree": 0.03229481903013535
+     }
+    ]
+   },
+   "columns times square root of ridge weights": {
+    "most similar": {
+     "median distance / average": 0.21764664127901198,
+     "outcomes agree": 0.1305088307634652,
+     "standard error": 0.003270855285208728,
+     "ridge expects": 0.09458271803363827,
+     "ridge score of one with outcome of other": 0.0983724384034095,
+     "errors of ridge agree": 0.028346671990284462
+    },
+    "2nd to 5th": {
+     "median distance / average": 0.26190532794127486,
+     "outcomes agree": 0.11792723003671161,
+     "standard error": 0.0018483847468731961,
+     "ridge expects": 0.08908597031526956,
+     "ridge score of one with outcome of other": 0.09389875697221092,
+     "errors of ridge agree": 0.01921568640755939
+    },
+    "6th to 20th": {
+     "median distance / average": 0.3112337379353769,
+     "outcomes agree": 0.10684416461101345,
+     "standard error": 0.0012413982745156074,
+     "ridge expects": 0.08196251994684317,
+     "ridge score of one with outcome of other": 0.08740313227443354,
+     "errors of ridge agree": 0.01400042000898955
+    },
+    "21st to 100th": {
+     "median distance / average": 0.3771713838061864,
+     "outcomes agree": 0.0903462478697171,
+     "standard error": 0.0009199872243968197,
+     "ridge expects": 0.07064569504464967,
+     "ridge score of one with outcome of other": 0.07615532392722935,
+     "errors of ridge agree": 0.008681295059908094
+    },
+    "random visit": {
+     "outcomes agree": -0.0025432871656242187,
+     "standard error": 0.0033027103820064906,
+     "ridge expects": -0.0005759978310002608,
+     "ridge score of one with outcome of other": -0.0007544934664608755,
+     "errors of ridge agree": -0.0016102980637027317
+    },
+    "most similar visit, by distance, closest to farthest fifth": [
+     {
+      "median distance / average": 0.12920469791699551,
+      "outcomes agree": 0.09836178878572745,
+      "standard error": 0.007152856674451759,
+      "ridge expects": 0.046881034348670594,
+      "ridge score of one with outcome of other": 0.056357678613142954,
+      "errors of ridge agree": 0.032527465908112174
+     },
+     {
+      "median distance / average": 0.1779337409130169,
+      "outcomes agree": 0.0971189635048374,
+      "standard error": 0.007227147921650456,
+      "ridge expects": 0.05537318197960148,
+      "ridge score of one with outcome of other": 0.06329567051115433,
+      "errors of ridge agree": 0.025900804462130212
+     },
+     {
+      "median distance / average": 0.21764989763474735,
+      "outcomes agree": 0.09386467707183677,
+      "standard error": 0.007307790036096612,
+      "ridge expects": 0.06649672279540969,
+      "ridge score of one with outcome of other": 0.07403275443295661,
+      "errors of ridge agree": 0.01229589100133326
+     },
+     {
+      "median distance / average": 0.26421011571404274,
+      "outcomes agree": 0.12587278604248367,
+      "standard error": 0.007333092253246116,
+      "ridge expects": 0.08524753967869073,
+      "ridge score of one with outcome of other": 0.09079193792088398,
+      "errors of ridge agree": 0.029536449879406405
+     },
+     {
+      "median distance / average": 0.34894755710818753,
+      "outcomes agree": 0.18965049961071356,
+      "standard error": 0.007256549845381307,
+      "ridge expects": 0.18397512581858863,
+      "ridge score of one with outcome of other": 0.16683393445085457,
+      "errors of ridge agree": 0.03995775652759313
+     }
+    ]
+   }
+  },
+  "<30 against the rest": {
+   "visits": 91589,
+   "share": 0.11185841094454574,
+   "ridge, share of variance explained on validation (R2, squared correlation), by fold": [
+    [
+     0.0552109639165963,
+     0.05543416765410945
+    ],
+    [
+     0.05283655444857682,
+     0.05284120858009996
+    ],
+    [
+     0.03745216055601608,
+     0.03867572533402031
+    ],
+    [
+     0.0435089640834887,
+     0.043686221086421756
+    ],
+    [
+     0.046830543504112865,
+     0.0469853401059319
+    ]
+   ],
+   "equal columns": {
+    "most similar": {
+     "median distance / average": 0.2947163498295797,
+     "outcomes agree": 0.03813410424727916,
+     "standard error": 0.003579668137826167,
+     "ridge expects": 0.03097183081773802,
+     "ridge score of one with outcome of other": 0.03129203847578648,
+     "errors of ridge agree": 0.00652185811344425
+    },
+    "2nd to 5th": {
+     "median distance / average": 0.3399605189727767,
+     "outcomes agree": 0.03482096556282945,
+     "standard error": 0.0019116177275495631,
+     "ridge expects": 0.028574053302577413,
+     "ridge score of one with outcome of other": 0.029447250092813283,
+     "errors of ridge agree": 0.004500518679780323
+    },
+    "6th to 20th": {
+     "median distance / average": 0.387714891462422,
+     "outcomes agree": 0.030174088010539588,
+     "standard error": 0.0011575585616317263,
+     "ridge expects": 0.025827932542837915,
+     "ridge score of one with outcome of other": 0.02681694622220357,
+     "errors of ridge agree": 0.002368128108970343
+    },
+    "21st to 100th": {
+     "median distance / average": 0.4491933907456437,
+     "outcomes agree": 0.02531402945402547,
+     "standard error": 0.000741706257789434,
+     "ridge expects": 0.02187949743500476,
+     "ridge score of one with outcome of other": 0.022834167452496123,
+     "errors of ridge agree": 0.0015251919840379863
+    },
+    "random visit": {
+     "outcomes agree": 0.0015491283767983483,
+     "standard error": 0.0033246650499182497,
+     "ridge expects": -7.091316109334777e-05,
+     "ridge score of one with outcome of other": 5.080398481923554e-05,
+     "errors of ridge agree": 0.0013766072460665198
+    },
+    "most similar visit, by distance, closest to farthest fifth": [
+     {
+      "median distance / average": 0.20278662902306904,
+      "outcomes agree": 0.01456489366431882,
+      "standard error": 0.006190649521822569,
+      "ridge expects": 0.015518002403012284,
+      "ridge score of one with outcome of other": 0.015371982341422966,
+      "errors of ridge agree": -0.0006610686155148242
+     },
+     {
+      "median distance / average": 0.25399487077676064,
+      "outcomes agree": 0.04190652717600591,
+      "standard error": 0.007547355267903797,
+      "ridge expects": 0.01768383166781971,
+      "ridge score of one with outcome of other": 0.018223923082596405,
+      "errors of ridge agree": 0.02314251267863279
+     },
+     {
+      "median distance / average": 0.2947163498295797,
+      "outcomes agree": 0.008536395358428124,
+      "standard error": 0.0070993529896355165,
+      "ridge expects": 0.01959769545591428,
+      "ridge score of one with outcome of other": 0.017170893113096875,
+      "errors of ridge agree": -0.006207695411851351
+     },
+     {
+      "median distance / average": 0.33925094472287454,
+      "outcomes agree": 0.025017504519050715,
+      "standard error": 0.00792946747736858,
+      "ridge expects": 0.02350132943628056,
+      "ridge score of one with outcome of other": 0.023663053177471687,
+      "errors of ridge agree": 0.0011927276003878592
+     },
+     {
+      "median distance / average": 0.4125763705583849,
+      "outcomes agree": 0.08028441958245727,
+      "standard error": 0.010289749560807002,
+      "ridge expects": 0.06388408389963407,
+      "ridge score of one with outcome of other": 0.06472160723634045,
+      "errors of ridge agree": 0.014725289009410444
+     }
+    ]
+   },
+   "columns times square root of ridge weights": {
+    "most similar": {
+     "median distance / average": 0.21779513701681683,
+     "outcomes agree": 0.05216359787104226,
+     "standard error": 0.0037767685670571757,
+     "ridge expects": 0.04453417226874964,
+     "ridge score of one with outcome of other": 0.04399353557320272,
+     "errors of ridge agree": 0.008710698993386409
+    },
+    "2nd to 5th": {
+     "median distance / average": 0.259062168952734,
+     "outcomes agree": 0.0507120348856632,
+     "standard error": 0.0020656451650701347,
+     "ridge expects": 0.0424373139576434,
+     "ridge score of one with outcome of other": 0.042771002757507594,
+     "errors of ridge agree": 0.007607343328291366
+    },
+    "6th to 20th": {
+     "median distance / average": 0.3024100652716303,
+     "outcomes agree": 0.04627290981176236,
+     "standard error": 0.0013206236422017446,
+     "ridge expects": 0.03977517300940602,
+     "ridge score of one with outcome of other": 0.04079827694686546,
+     "errors of ridge agree": 0.004451528927437457
+    },
+    "21st to 100th": {
+     "median distance / average": 0.3579132288744591,
+     "outcomes agree": 0.03891946958975974,
+     "standard error": 0.0009060896486018362,
+     "ridge expects": 0.03548046237763699,
+     "ridge score of one with outcome of other": 0.03615860891868109,
+     "errors of ridge agree": 0.002082714130034574
+    },
+    "random visit": {
+     "outcomes agree": 0.0015491283767983483,
+     "standard error": 0.0033246650499182497,
+     "ridge expects": -7.091316109334777e-05,
+     "ridge score of one with outcome of other": 5.080398481923554e-05,
+     "errors of ridge agree": 0.0013766072460665198
+    },
+    "most similar visit, by distance, closest to farthest fifth": [
+     {
+      "median distance / average": 0.1306919422682299,
+      "outcomes agree": 0.01608459492363732,
+      "standard error": 0.005930980430930895,
+      "ridge expects": 0.016648671384991254,
+      "ridge score of one with outcome of other": 0.015289615703355878,
+      "errors of ridge agree": 0.002154034901916818
+     },
+     {
+      "median distance / average": 0.1785150480665469,
+      "outcomes agree": 0.011475874369469558,
+      "standard error": 0.006608538027323436,
+      "ridge expects": 0.021467019131879022,
+      "ridge score of one with outcome of other": 0.019405627577098426,
+      "errors of ridge agree": -0.005868361652848261
+     },
+     {
+      "median distance / average": 0.21779547542429334,
+      "outcomes agree": 0.026939389646977185,
+      "standard error": 0.007619093606315087,
+      "ridge expects": 0.02684838252700991,
+      "ridge score of one with outcome of other": 0.026263107060540143,
+      "errors of ridge agree": 0.0012615580529068146
+     },
+     {
+      "median distance / average": 0.2630153067601808,
+      "outcomes agree": 0.04180252393348599,
+      "standard error": 0.008422807437443962,
+      "ridge expects": 0.036385235365944436,
+      "ridge score of one with outcome of other": 0.03264063349268102,
+      "errors of ridge agree": 0.012906492314068391
+     },
+     {
+      "median distance / average": 0.3434365587447905,
+      "outcomes agree": 0.12105685223747355,
+      "standard error": 0.011571812503128484,
+      "ridge expects": 0.08644812483691201,
+      "ridge score of one with outcome of other": 0.0875100522643452,
+      "errors of ridge agree": 0.03248487254569518
+     }
+    ]
+   }
+  },
+  "<30 against >30, returning visits only": {
+   "visits": 42234,
+   "share": 0.24257707060662026,
+   "ridge, share of variance explained on validation (R2, squared correlation), by fold": [
+    [
+     0.04938667789026152,
+     0.04953278739668029
+    ],
+    [
+     0.04100563369596888,
+     0.04134787290160541
+    ],
+    [
+     0.032675633603341914,
+     0.033802589019527665
+    ],
+    [
+     0.037496439799456494,
+     0.037728062214558274
+    ],
+    [
+     0.041306017739202616,
+     0.041402554691666635
+    ]
+   ],
+   "equal columns": {
+    "most similar": {
+     "median distance / average": 0.31680193183497957,
+     "outcomes agree": 0.02866344932717767,
+     "standard error": 0.004914873188189283,
+     "ridge expects": 0.0220709869642954,
+     "ridge score of one with outcome of other": 0.02058200178279412,
+     "errors of ridge agree": 0.009570432725884826
+    },
+    "2nd to 5th": {
+     "median distance / average": 0.3651270103549171,
+     "outcomes agree": 0.025240415961068588,
+     "standard error": 0.002524057292647809,
+     "ridge expects": 0.018773914403172092,
+     "ridge score of one with outcome of other": 0.019090370355816167,
+     "errors of ridge agree": 0.005833589652608368
+    },
+    "6th to 20th": {
+     "median distance / average": 0.41790056245042084,
+     "outcomes agree": 0.02031986867862595,
+     "standard error": 0.0013902303060104716,
+     "ridge expects": 0.015762149042749522,
+     "ridge score of one with outcome of other": 0.0160800600212512,
+     "errors of ridge agree": 0.003921897678873088
+    },
+    "21st to 100th": {
+     "median distance / average": 0.487099329513084,
+     "outcomes agree": 0.015711847232259154,
+     "standard error": 0.0007312911287824651,
+     "ridge expects": 0.012006285864985469,
+     "ridge score of one with outcome of other": 0.012525408235834217,
+     "errors of ridge agree": 0.002667316625576183
+    },
+    "random visit": {
+     "outcomes agree": 0.007115339382539374,
+     "standard error": 0.004899587164613045,
+     "ridge expects": -4.905568145687849e-05,
+     "ridge score of one with outcome of other": -0.00039781757396534337,
+     "errors of ridge agree": 0.007861918849013202
+    },
+    "most similar visit, by distance, closest to farthest fifth": [
+     {
+      "median distance / average": 0.221341135566827,
+      "outcomes agree": 0.010124249103643436,
+      "standard error": 0.010133755919271296,
+      "ridge expects": 0.015609172894622242,
+      "ridge score of one with outcome of other": 0.013309235734270971,
+      "errors of ridge agree": -0.000885049470276248
+     },
+     {
+      "median distance / average": 0.2762829812453752,
+      "outcomes agree": 0.04438113941863875,
+      "standard error": 0.010939328811531545,
+      "ridge expects": 0.015825512479773415,
+      "ridge score of one with outcome of other": 0.012594705768429113,
+      "errors of ridge agree": 0.03501724036155396
+     },
+     {
+      "median distance / average": 0.31680541878495994,
+      "outcomes agree": 0.009155730570206489,
+      "standard error": 0.010771226904244868,
+      "ridge expects": 0.01820403696674239,
+      "ridge score of one with outcome of other": 0.0135617070080913,
+      "errors of ridge agree": 0.00023635352076623197
+     },
+     {
+      "median distance / average": 0.3627262893722443,
+      "outcomes agree": 0.03163379703880157,
+      "standard error": 0.011178465071721077,
+      "ridge expects": 0.018860979233874413,
+      "ridge score of one with outcome of other": 0.020099889512471082,
+      "errors of ridge agree": 0.01029499724773381
+     },
+     {
+      "median distance / average": 0.43991452676275544,
+      "outcomes agree": 0.04149295919620315,
+      "standard error": 0.011747890155518774,
+      "ridge expects": 0.03685583959422738,
+      "ridge score of one with outcome of other": 0.037705991314091844,
+      "errors of ridge agree": 0.00293681616224689
+     }
+    ]
+   },
+   "columns times square root of ridge weights": {
+    "most similar": {
+     "median distance / average": 0.24041026726492465,
+     "outcomes agree": 0.05962833032786213,
+     "standard error": 0.005065499184411861,
+     "ridge expects": 0.03650013384355466,
+     "ridge score of one with outcome of other": 0.03772271293113969,
+     "errors of ridge agree": 0.020683038309137335
+    },
+    "2nd to 5th": {
+     "median distance / average": 0.2863325885423216,
+     "outcomes agree": 0.04330977243412781,
+     "standard error": 0.0027033332515157553,
+     "ridge expects": 0.03366471334552923,
+     "ridge score of one with outcome of other": 0.03464352875017318,
+     "errors of ridge agree": 0.007687428279310666
+    },
+    "6th to 20th": {
+     "median distance / average": 0.3364991607351595,
+     "outcomes agree": 0.03949802107578434,
+     "standard error": 0.0016626050103888848,
+     "ridge expects": 0.03036313107818791,
+     "ridge score of one with outcome of other": 0.03199523794999913,
+     "errors of ridge agree": 0.005870676253973977
+    },
+    "21st to 100th": {
+     "median distance / average": 0.40507617334947366,
+     "outcomes agree": 0.031047966158938168,
+     "standard error": 0.0010417492712539677,
+     "ridge expects": 0.025905589925037727,
+     "ridge score of one with outcome of other": 0.027197291046525258,
+     "errors of ridge agree": 0.0025589739909253483
+    },
+    "random visit": {
+     "outcomes agree": 0.007115339382539374,
+     "standard error": 0.004899587164613045,
+     "ridge expects": -4.905568145687849e-05,
+     "ridge score of one with outcome of other": -0.00039781757396534337,
+     "errors of ridge agree": 0.007861918849013202
+    },
+    "most similar visit, by distance, closest to farthest fifth": [
+     {
+      "median distance / average": 0.14817393789894123,
+      "outcomes agree": 0.02685482132498239,
+      "standard error": 0.010214745463725212,
+      "ridge expects": 0.02032612620939267,
+      "ridge score of one with outcome of other": 0.021424320535877527,
+      "errors of ridge agree": 0.004332306462619983
+     },
+     {
+      "median distance / average": 0.19877729014526113,
+      "outcomes agree": 0.030546816720499827,
+      "standard error": 0.01048597282442586,
+      "ridge expects": 0.023932425751674966,
+      "ridge score of one with outcome of other": 0.023081918626473606,
+      "errors of ridge agree": 0.00831540521922755
+     },
+     {
+      "median distance / average": 0.24041026726492465,
+      "outcomes agree": 0.04509457990404763,
+      "standard error": 0.010845264976767775,
+      "ridge expects": 0.025872989585231165,
+      "ridge score of one with outcome of other": 0.026394128869032522,
+      "errors of ridge agree": 0.018179311751213744
+     },
+     {
+      "median distance / average": 0.28863668508027296,
+      "outcomes agree": 0.09022310410575446,
+      "standard error": 0.011889225970891527,
+      "ridge expects": 0.03546140514252164,
+      "ridge score of one with outcome of other": 0.03852520571952302,
+      "errors of ridge agree": 0.04863409780923011
+     },
+     {
+      "median distance / average": 0.3723593716060204,
+      "outcomes agree": 0.08268103404402664,
+      "standard error": 0.012588245021793145,
+      "ridge expects": 0.0585134795990147,
+      "ridge score of one with outcome of other": 0.059214070745417034,
+      "errors of ridge agree": 0.02276637215220733
+     }
+    ]
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

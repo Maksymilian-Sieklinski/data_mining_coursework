@@ -409,3 +409,58 @@ Looking at the training data to understand it, oldest first. The entry format is
 **What this does not show:** no visit was linked to another, so we cannot see that a return was planned. The combinations were chosen because they stood out on this file. Early returns after V57 may as well be patients going back to rehabilitation after a complication.
 **Ideas this raises:**
 - Mark stays by their role in care (rehabilitation, aftercare, planned surgery, transfer for treatment) instead of by illness.
+
+## kernel_ridge_and_product_models__by_who_is_ranked_better_and_what_errors_are_left
+
+**Script:** explorations/kernel_ridge_and_product_models__by_who_is_ranked_better_and_what_errors_are_left.py
+
+**Question:** (1) Which pairs of classes do kernels separate better than ridge, when pairs are ranked by the ratio of two scores? (2) For which patients? (3) Do the kernel's errors still agree between similar patients? (4) Does the kernel add to the model with products, or have both found the same thing?
+
+**What was done:** ("Kernel alone" is `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share`; "products model" is `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs`.) saved out-of-fold scores of nine models, all with the same final class choice (score divided by class share). ROC-AUC was compared per fold, per group of patients, and for averages of two models. The agreement of errors was measured between each visit and its 5 most similar visits in the same validation fold. The previous researcher wrote the script; I ran it unchanged.
+
+**What we saw:**
+
+(1) On all rows, the kernel alone beats ridge for all three pairs on all folds:
+
+| Pair | Gain in ROC-AUC |
+|---|---|
+| `>30` against NO | +0.0144 |
+| `<30` against NO | +0.0109 |
+| `<30` against `>30` | +0.0099 (0.629 against 0.619) |
+
+(2) Gain over ridge in ROC-AUC of `<30`, by group:
+
+| Group | Visits | Kernel alone | Products model |
+|---|---|---|---|
+| No earlier inpatient visit | 60,927 | +0.0159 (all folds) | +0.0074 (all folds) |
+| 1 to 3 | 27,387 | +0.0099 (all folds) | +0.0075 (all folds) |
+| 4 or more | 3,275 | **-0.0623** (+0.0135, +0.0016, -0.1654, -0.1429, -0.0181) | -0.0032 (folds disagree) |
+| Discharged home | 54,187 | +0.0074 (all folds) | +0.0030 (all folds) |
+| Nursing facility or rehabilitation (3, 22) | 14,398 | +0.0258 (all folds) | +0.0151 (all folds) |
+| Home with care (6) | 11,589 | +0.0014 (folds disagree) | +0.0017 (folds disagree) |
+
+- The collapse for 4 or more visits is on folds 3 and 4, exactly the two where the narrow width 0.125 was chosen.
+
+(3) Errors still agree between similar patients (share of the variance, standard error in brackets):
+
+| Question | Ridge | Kernel alone | Products model |
+|---|---|---|---|
+| Returning | 0.0226 (0.0014) | 0.0132 (0.0013) | 0.0116 (0.0013) |
+| `<30` | 0.0115 (0.0016) | 0.0102 (0.0016) | 0.0091 (0.0016) |
+
+- For returning, both models use up about half of the agreement that ridge leaves. For `<30` there is no clear change.
+
+(4) The average of the kernel alone and the products model beats the products model on every fold:
+- ROC-AUC: NO +0.0030, `>30` +0.0036, `<30` +0.0058, `<30` against `>30` +0.0050.
+- Urgency with the same class choice: 0.4829 against 0.4789, higher on all folds.
+- Averaging the products model with ridge on number levels makes all six ROC-AUC values worse on every fold, so averaging alone does not explain the gain.
+
+**What this does not show:**
+- The averages were not chosen or tuned as an experiment. An average of two equally good models of the same kind was not tried, so part of the gain may only be less noise.
+- The standard errors treat visits as independent, although they share neighbours.
+- The 20,000-row polynomial kernel has a variance explained of -0.71 for `<30`, although it ranks well. A few extreme scores would produce this; I did not check.
+
+**Ideas this raises:**
+- Let the kernel correct ridge, so that unusual patients fall back to ridge (tested next).
+- Combine the kernel and the products model in one experiment with chosen cut-offs.
+- Use the kernel for patients without earlier inpatient visits.

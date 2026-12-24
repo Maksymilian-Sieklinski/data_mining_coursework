@@ -1,0 +1,1800 @@
+{
+ "name": "ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share",
+ "kind": "experiment",
+ "script": "experiments/ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share.py",
+ "hypothesis": "Prediction: the urgency score is higher than that of the RBF kernel on unweighted columns, on every fold.\nWhy: an RBF kernel gives every column the same say in who is similar. Most of the one-hot columns say little about\nreadmission, so the most similar patients are alike in things that do not matter. Multiplying every column by the size of its ridge\nweight makes patients similar when they agree on what matters.\nWrong if: the urgency score is lower on every fold. The reason is wrong if the 20 most similar training patients of a real <30\npatient do not contain a larger share of <30 patients than with unweighted columns, or if the same ridge weights handed to the wrong\ncolumns (shuffled) work as well.",
+ "compare_to": [
+  "kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share",
+  "ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share"
+ ],
+ "lectures": [
+  2,
+  5,
+  6
+ ],
+ "machine": "pc",
+ "seconds": 597.7,
+ "peak_memory_gb": 1.8,
+ "scores": [
+  {
+   "precision NO": 0.6909706019598694,
+   "recall NO": 0.5999797406807131,
+   "F1 NO": 0.6422684883973108,
+   "F2 NO": 0.6162089055347483,
+   "ROC-AUC NO": 0.7018820735054984,
+   "precision >30": 0.4757761518686969,
+   "recall >30": 0.3759375,
+   "F1 >30": 0.4200052369730296,
+   "F2 >30": 0.39240630198649573,
+   "ROC-AUC >30": 0.6635975497903563,
+   "precision <30": 0.2063458262350937,
+   "recall <30": 0.4719922065270336,
+   "F1 <30": 0.2871536523929471,
+   "F2 <30": 0.3753486210102262,
+   "ROC-AUC <30": 0.682544784211512,
+   "macro-F1": 0.4498091259210959,
+   "accuracy": 0.507394270122783,
+   "urgency": 0.47920744879352223
+  },
+  {
+   "precision NO": 0.7060594163067662,
+   "recall NO": 0.546827488343807,
+   "F1 NO": 0.6163248986119838,
+   "F2 NO": 0.5726568304850865,
+   "ROC-AUC NO": 0.7078300142150211,
+   "precision >30": 0.46095812900792155,
+   "recall >30": 0.3810414717804802,
+   "F1 >30": 0.41720723796517584,
+   "F2 >30": 0.39472834162413595,
+   "ROC-AUC >30": 0.6624297677761821,
+   "precision <30": 0.18281163178366364,
+   "recall <30": 0.4786614936954413,
+   "F1 <30": 0.26457579412947324,
+   "F2 <30": 0.36161793800835346,
+   "ROC-AUC <30": 0.6721906822173553,
+   "macro-F1": 0.43270264356887767,
+   "accuracy": 0.4811907098462545,
+   "urgency": 0.46505002486183766
+  },
+  {
+   "precision NO": 0.6949065779370361,
+   "recall NO": 0.5499291067449869,
+   "F1 NO": 0.6139755766621439,
+   "F2 NO": 0.5738744451490171,
+   "ROC-AUC NO": 0.6855704993608758,
+   "precision >30": 0.44898684678279416,
+   "recall >30": 0.39542892924232936,
+   "F1 >30": 0.42050940569335776,
+   "F2 >30": 0.40509333504394124,
+   "ROC-AUC >30": 0.6526836013076343,
+   "precision <30": 0.1885667283569813,
+   "recall <30": 0.44928956393924546,
+   "F1 <30": 0.2656431054461182,
+   "F2 <30": 0.3519613111230521,
+   "ROC-AUC <30": 0.648512994979142,
+   "macro-F1": 0.4333760292672066,
+   "accuracy": 0.4847839152051576,
+   "urgency": 0.46214876449285125
+  },
+  {
+   "precision NO": 0.6910792264504055,
+   "recall NO": 0.5611955420466058,
+   "F1 NO": 0.6194017332960582,
+   "F2 NO": 0.5831140120012633,
+   "ROC-AUC NO": 0.6986201921650894,
+   "precision >30": 0.4617529186269385,
+   "recall >30": 0.4144510478573663,
+   "F1 >30": 0.43682518750515126,
+   "F2 >30": 0.42311991058598114,
+   "ROC-AUC >30": 0.6595787541733663,
+   "precision <30": 0.19042389633208873,
+   "recall <30": 0.4243759177679883,
+   "F1 <30": 0.26288659793814434,
+   "F2 <30": 0.3406679764243615,
+   "ROC-AUC <30": 0.6727366809127614,
+   "macro-F1": 0.43970450624645124,
+   "accuracy": 0.49467416835090405,
+   "urgency": 0.4656316324085236
+  },
+  {
+   "precision NO": 0.6989081567116249,
+   "recall NO": 0.5510989567507343,
+   "F1 NO": 0.6162645826254389,
+   "F2 NO": 0.5754383738392876,
+   "ROC-AUC NO": 0.69394450893812,
+   "precision >30": 0.44899801408196427,
+   "recall >30": 0.38901923979352415,
+   "F1 >30": 0.41686221924237343,
+   "F2 >30": 0.3996978560637717,
+   "ROC-AUC >30": 0.6554974084875297,
+   "precision <30": 0.19005613472333602,
+   "recall <30": 0.4633431085043988,
+   "F1 <30": 0.2695479101506966,
+   "F2 <30": 0.35985423625873064,
+   "ROC-AUC <30": 0.6667376096732006,
+   "macro-F1": 0.43422490400616964,
+   "accuracy": 0.4847094801223242,
+   "urgency": 0.4643270127088477
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7031216361679224,
+   "recall NO": 0.6049268383033896,
+   "F1 NO": 0.6503385105535643,
+   "F2 NO": 0.6223086010441675,
+   "ROC-AUC NO": 0.7191607947071268,
+   "precision >30": 0.5015985790408526,
+   "recall >30": 0.4056888378106594,
+   "F1 >30": 0.4485743785243428,
+   "F2 >30": 0.4218199199378622,
+   "ROC-AUC >30": 0.6850885245537519,
+   "precision <30": 0.21161417322834647,
+   "recall <30": 0.4796965640339134,
+   "F1 <30": 0.2936757273596503,
+   "F2 <30": 0.3827257191683281,
+   "ROC-AUC <30": 0.7045135952962767,
+   "macro-F1": 0.4641962054791858,
+   "accuracy": 0.52155,
+   "urgency": 0.4938795360820784
+  },
+  {
+   "precision NO": 0.7341756919374248,
+   "recall NO": 0.5630826026765113,
+   "F1 NO": 0.6373465656829459,
+   "F2 NO": 0.5906098741529525,
+   "ROC-AUC NO": 0.740313062751771,
+   "precision >30": 0.5239242685025818,
+   "recall >30": 0.4404572420778469,
+   "F1 >30": 0.47857872808741453,
+   "F2 >30": 0.454953069887009,
+   "ROC-AUC >30": 0.7113285757483309,
+   "precision <30": 0.23197278911564626,
+   "recall <30": 0.6051464063886424,
+   "F1 <30": 0.3353823457093681,
+   "F2 <30": 0.4578410311493018,
+   "ROC-AUC <30": 0.7494715681832297,
+   "macro-F1": 0.48376921315990945,
+   "accuracy": 0.52545,
+   "urgency": 0.5245887749732208
+  },
+  {
+   "precision NO": 0.7956271576524742,
+   "recall NO": 0.6455046214172346,
+   "F1 NO": 0.7127467656306375,
+   "F2 NO": 0.6708192649512943,
+   "ROC-AUC NO": 0.8049275578396666,
+   "precision >30": 0.6532154340836013,
+   "recall >30": 0.5796005706134094,
+   "F1 >30": 0.6142101284958428,
+   "F2 >30": 0.5929655575014594,
+   "ROC-AUC >30": 0.8041555009394916,
+   "precision <30": 0.37151277013752454,
+   "recall <30": 0.8297498903027644,
+   "F1 <30": 0.5132311032704573,
+   "F2 <30": 0.6655638462621427,
+   "ROC-AUC <30": 0.8923164988282248,
+   "macro-F1": 0.6133959991323126,
+   "accuracy": 0.6434,
+   "urgency": 0.6641735801295411
+  },
+  {
+   "precision NO": 0.7279596977329975,
+   "recall NO": 0.5885402203091734,
+   "F1 NO": 0.6508675845830988,
+   "F2 NO": 0.6119816732760944,
+   "ROC-AUC NO": 0.7375260040514643,
+   "precision >30": 0.5256241787122208,
+   "recall >30": 0.4595720235530662,
+   "F1 >30": 0.49038387862999006,
+   "F2 >30": 0.4714201532115498,
+   "ROC-AUC >30": 0.7108342509428445,
+   "precision <30": 0.25357280803398996,
+   "recall <30": 0.5877350044762757,
+   "F1 <30": 0.35429033998920667,
+   "F2 <30": 0.4651409947569789,
+   "ROC-AUC <30": 0.7590735414360626,
+   "macro-F1": 0.4985139344007652,
+   "accuracy": 0.54355,
+   "urgency": 0.5354641526566892
+  },
+  {
+   "precision NO": 0.8048494787396041,
+   "recall NO": 0.6346757805283576,
+   "F1 NO": 0.7097040747818003,
+   "F2 NO": 0.6626994078046334,
+   "ROC-AUC NO": 0.8057525412080526,
+   "precision >30": 0.6556478145072849,
+   "recall >30": 0.5999139908256881,
+   "F1 >30": 0.6265439029867506,
+   "F2 >30": 0.6102896141394698,
+   "ROC-AUC >30": 0.8042819435854485,
+   "precision <30": 0.3637795275590551,
+   "recall <30": 0.8407643312101911,
+   "F1 <30": 0.5078318219291014,
+   "F2 <30": 0.6660899653979239,
+   "ROC-AUC <30": 0.8954644681630378,
+   "macro-F1": 0.6146932665658841,
+   "accuracy": 0.6452,
+   "urgency": 0.6674459810554915
+  }
+ ],
+ "confusion": [
+  [
+   27728,
+   11695,
+   9932
+  ],
+  [
+   9597,
+   12513,
+   9879
+  ],
+  [
+   2502,
+   3055,
+   4688
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  22.6,
+  21.6,
+  28.1,
+  22.0,
+  28.4
+ ],
+ "explain": {
+  "fold 1": {
+   "width": 2.0,
+   "penalty": 10.0,
+   "inner urgency and ROC-AUC <30": {
+    "width 0.125, penalty 0.1": [
+     0.420312365012078,
+     0.5949212298723905
+    ],
+    "width 0.125, penalty 1.0": [
+     0.44691509510097155,
+     0.6282020073289406
+    ],
+    "width 0.125, penalty 10.0": [
+     0.46510027749107036,
+     0.6590997263040321
+    ],
+    "width 0.125, penalty 100.0": [
+     0.4619144619124148,
+     0.6504360069377081
+    ],
+    "width 0.5, penalty 0.1": [
+     0.43261638515551726,
+     0.6038443430760653
+    ],
+    "width 0.5, penalty 1.0": [
+     0.4544744930046861,
+     0.6488148153196976
+    ],
+    "width 0.5, penalty 10.0": [
+     0.4673665469467997,
+     0.6714116281601916
+    ],
+    "width 0.5, penalty 100.0": [
+     0.46239338534858493,
+     0.6667292895815857
+    ],
+    "width 2.0, penalty 0.1": [
+     0.4540398439788156,
+     0.6438753691668764
+    ],
+    "width 2.0, penalty 1.0": [
+     0.46528970856155516,
+     0.6684983749748495
+    ],
+    "width 2.0, penalty 10.0": [
+     0.4679508330459682,
+     0.6706102510443956
+    ],
+    "width 2.0, penalty 100.0": [
+     0.4536425646048217,
+     0.6628073776369112
+    ],
+    "width 8.0, penalty 0.1": [
+     0.463864943451782,
+     0.6662815198725129
+    ],
+    "width 8.0, penalty 1.0": [
+     0.4665611324746924,
+     0.6687623739246812
+    ],
+    "width 8.0, penalty 10.0": [
+     0.46235404296313537,
+     0.6662856280227945
+    ],
+    "width 8.0, penalty 100.0": [
+     0.42296954466651726,
+     0.6549759070780048
+    ]
+   },
+   "training: urgency, ROC-AUC NO, >30, <30": [
+    0.4938795360820784,
+    0.7191607947071268,
+    0.6850885245537519,
+    0.7045135952962767
+   ],
+   "this model: ROC-AUC NO, >30, <30": [
+    0.7018820735054984,
+    0.6635975497903563,
+    0.682544784211512
+   ],
+   "this model: ROC-AUC by pair": {
+    "<30 against NO": 0.7386502911894757,
+    "<30 against >30": 0.630975249634681,
+    ">30 against NO": 0.6971194255216775
+   },
+   "unweighted kernel: ROC-AUC NO, >30, <30": [
+    0.7036566393621628,
+    0.6656854887316561,
+    0.6741498399588869
+   ],
+   "unweighted kernel: ROC-AUC by pair": {
+    "<30 against NO": 0.7331304901472407,
+    "<30 against >30": 0.6254860265465173,
+    ">30 against NO": 0.6998342850992706
+   },
+   "ridge: ROC-AUC NO, >30, <30": [
+    0.6949794708121042,
+    0.6513740893605869,
+    0.677032938822291
+   ],
+   "ridge: ROC-AUC by pair": {
+    "<30 against NO": 0.7337684169350147,
+    "<30 against >30": 0.624436419264491,
+    ">30 against NO": 0.6869855873936386
+   },
+   "average with ridge: urgency, ROC-AUC NO, >30, <30": [
+    0.4740339494870696,
+    0.7008453023017348,
+    0.660515107442348,
+    0.6819010755299222
+   ],
+   "rank correlation of <30 scores with ridge, with unweighted kernel": [
+    0.9292817689718796,
+    0.9028424029408963
+   ],
+   "largest weights": {
+    "onehotencoder__discharge_disposition_id_11": 0.8462979974976891,
+    "onehotencoder__discharge_disposition_id_14": 0.4432575660117366,
+    "onehotencoder__discharge_disposition_id_13": 0.38426521954636456,
+    "onehotencoder__discharge_disposition_id_22": 0.3816874278088481,
+    "onehotencoder__admission_type_id_6": 0.31103535114045583,
+    "onehotencoder__weight_?": 0.29523949846166,
+    "onehotencoder__diag_1_428": 0.27045262929949354,
+    "onehotencoder__discharge_disposition_id_6": 0.2690463802244806,
+    "onehotencoder__discharge_disposition_id_5": 0.2607512851127596,
+    "onehotencoder__diag_1_278": 0.2530672824361477,
+    "onehotencoder__discharge_disposition_id_infrequent_sklearn": 0.24580046952227214,
+    "onehotencoder__admission_source_id_7": 0.24415983719612008,
+    "onehotencoder__discharge_disposition_id_1": 0.24037476473377722,
+    "onehotencoder__diag_1_491": 0.23819134402194778,
+    "onehotencoder__medical_specialty_Surgery-Neuro": 0.23406628793625664,
+    "onehotencoder__admission_source_id_4": 0.2335925068175419,
+    "onehotencoder__diag_2_682": 0.23303260603879522,
+    "standardscaler__number_inpatient": 0.2317393715050657,
+    "onehotencoder__diag_1_507": 0.21899006219433295,
+    "onehotencoder__diag_2_571": 0.2186201166906067
+   },
+   "share of the distance, weighted": {
+    "number_inpatient": 0.2645219809280406,
+    "discharge_disposition_id": 0.21189864595017832,
+    "admission_source_id": 0.10391822740062033,
+    "diag_1": 0.06453928196931501,
+    "diag_2": 0.04830324944450254,
+    "admission_type_id": 0.04029892543514238,
+    "medical_specialty": 0.03549056643931474,
+    "diag_3": 0.03533700848533006,
+    "race": 0.03424463851124148,
+    "payer_code": 0.024055893404754104
+   },
+   "share of the distance, unweighted": {
+    "num_medications": 0.052838486520912976,
+    "number_diagnoses": 0.052838486520912345,
+    "number_emergency": 0.05283848652091043,
+    "number_inpatient": 0.052838486520908556,
+    "num_lab_procedures": 0.05283848652090501,
+    "num_procedures": 0.05283848652090377,
+    "number_outpatient": 0.05283848652090045,
+    "time_in_hospital": 0.052838486520897385,
+    "diag_1": 0.04991222852377272,
+    "diag_2": 0.049503741581868224
+   },
+   "neighbours, this model": {
+    "share of <30 near real <30, >30, NO": [
+     0.1556746225036532,
+     0.12317968750000001,
+     0.09313209076175041
+    ],
+    "share of >30 near real >30, NO": [
+     0.375140625,
+     0.2937803889789303
+    ],
+    "median distance to them / median distance": 0.21960172057151794
+   },
+   "base share of <30, >30 in training": [
+    0.11205,
+    0.34805
+   ],
+   "weights none: width, penalty": [
+    0.5,
+    10.0
+   ],
+   "weights none: urgency, ROC-AUC NO, >30, <30": [
+    0.4755715716040872,
+    0.7036566393621628,
+    0.6656854887316561,
+    0.6741498399588869
+   ],
+   "neighbours, weights none": {
+    "share of <30 near real <30, >30, NO": [
+     0.13989283974671216,
+     0.11891406250000001,
+     0.09397285251215559
+    ],
+    "share of >30 near real >30, NO": [
+     0.37096874999999996,
+     0.30885838735818477
+    ],
+    "median distance to them / median distance": 0.40769901871681213
+   },
+   "weights shuffled: width, penalty": [
+    32.0,
+    0.1
+   ],
+   "weights shuffled: urgency, ROC-AUC NO, >30, <30": [
+    0.4633659125731057,
+    0.6866884049106692,
+    0.6437154939727464,
+    0.6732556404733749
+   ],
+   "neighbours, weights shuffled": {
+    "share of <30 near real <30, >30, NO": [
+     0.12333170969313201,
+     0.1079296875,
+     0.09281300648298217
+    ],
+    "share of >30 near real >30, NO": [
+     0.3640781249999999,
+     0.3202339951377634
+    ],
+    "median distance to them / median distance": 0.2577613592147827
+   },
+   "weights square root: width, penalty": [
+    0.5,
+    10.0
+   ],
+   "weights square root: urgency, ROC-AUC NO, >30, <30": [
+    0.48202961351504187,
+    0.707922906159926,
+    0.6689909001572327,
+    0.6815571296244409
+   ],
+   "neighbours, weights square root": {
+    "share of <30 near real <30, >30, NO": [
+     0.15321480759863615,
+     0.1207109375,
+     0.08988553484602918
+    ],
+    "share of >30 near real >30, NO": [
+     0.3729921875,
+     0.29065032414910863
+    ],
+    "median distance to them / median distance": 0.3643763065338135
+   }
+  },
+  "fold 2": {
+   "width": 2.0,
+   "penalty": 1.0,
+   "inner urgency and ROC-AUC <30": {
+    "width 0.125, penalty 0.1": [
+     0.4251068850733379,
+     0.6000775074892465
+    ],
+    "width 0.125, penalty 1.0": [
+     0.44519844667917513,
+     0.631596065796497
+    ],
+    "width 0.125, penalty 10.0": [
+     0.4579835932009595,
+     0.6598713900857892
+    ],
+    "width 0.125, penalty 100.0": [
+     0.4564474065673941,
+     0.6530936970031971
+    ],
+    "width 0.5, penalty 0.1": [
+     0.432926633785665,
+     0.6025510388968877
+    ],
+    "width 0.5, penalty 1.0": [
+     0.45523105171340406,
+     0.6463871810293214
+    ],
+    "width 0.5, penalty 10.0": [
+     0.46367779303143675,
+     0.6709687448126068
+    ],
+    "width 0.5, penalty 100.0": [
+     0.4565081249206086,
+     0.6690668943963047
+    ],
+    "width 2.0, penalty 0.1": [
+     0.4569628172235185,
+     0.639299990264646
+    ],
+    "width 2.0, penalty 1.0": [
+     0.4639884274049505,
+     0.6647769886852396
+    ],
+    "width 2.0, penalty 10.0": [
+     0.4636764287910181,
+     0.673461374357512
+    ],
+    "width 2.0, penalty 100.0": [
+     0.45062100875248906,
+     0.6688794985900992
+    ],
+    "width 8.0, penalty 0.1": [
+     0.4606550494786864,
+     0.6607598217923166
+    ],
+    "width 8.0, penalty 1.0": [
+     0.460852160726864,
+     0.6701666004583405
+    ],
+    "width 8.0, penalty 10.0": [
+     0.4606814530508556,
+     0.6716960722926512
+    ],
+    "width 8.0, penalty 100.0": [
+     0.42962924652136963,
+     0.6634264146191345
+    ]
+   },
+   "training: urgency, ROC-AUC NO, >30, <30": [
+    0.5245887749732208,
+    0.740313062751771,
+    0.7113285757483309,
+    0.7494715681832297
+   ],
+   "this model: ROC-AUC NO, >30, <30": [
+    0.7078300142150211,
+    0.6624297677761821,
+    0.6721906822173553
+   ],
+   "this model: ROC-AUC by pair": {
+    "<30 against NO": 0.7374276507921964,
+    "<30 against >30": 0.6007039493203671,
+    ">30 against NO": 0.7011446049340552
+   },
+   "unweighted kernel: ROC-AUC NO, >30, <30": [
+    0.698230510167055,
+    0.6541619402518426,
+    0.6698350668585877
+   ],
+   "unweighted kernel: ROC-AUC by pair": {
+    "<30 against NO": 0.7297992911021264,
+    "<30 against >30": 0.6089932092654979,
+    ">30 against NO": 0.6925339935554263
+   },
+   "ridge: ROC-AUC NO, >30, <30": [
+    0.6946315407010811,
+    0.648396995108579,
+    0.665581396249437
+   ],
+   "ridge: ROC-AUC by pair": {
+    "<30 against NO": 0.7254127225284379,
+    "<30 against >30": 0.605907542817497,
+    ">30 against NO": 0.6871529066352232
+   },
+   "average with ridge: urgency, ROC-AUC NO, >30, <30": [
+    0.4648423986150115,
+    0.70422018665024,
+    0.6585859547159267,
+    0.6717991495816423
+   ],
+   "rank correlation of <30 scores with ridge, with unweighted kernel": [
+    0.9420728843955983,
+    0.9299388278462798
+   ],
+   "largest weights": {
+    "onehotencoder__discharge_disposition_id_11": 0.8132627966889019,
+    "onehotencoder__discharge_disposition_id_13": 0.4240701648082605,
+    "onehotencoder__discharge_disposition_id_22": 0.41330278331443593,
+    "onehotencoder__discharge_disposition_id_14": 0.37652065271828355,
+    "onehotencoder__admission_type_id_6": 0.33742914464474927,
+    "onehotencoder__discharge_disposition_id_6": 0.3139765053910278,
+    "onehotencoder__diag_1_493": 0.30181657653605837,
+    "onehotencoder__discharge_disposition_id_1": 0.26763838491528125,
+    "onehotencoder__weight_?": 0.25359016587467387,
+    "onehotencoder__diag_1_278": 0.2322713790553487,
+    "onehotencoder__diag_1_295": 0.23164403601103334,
+    "onehotencoder__diag_2_648": 0.22787451691298155,
+    "standardscaler__number_inpatient": 0.21887652722270942,
+    "onehotencoder__admission_source_id_7": 0.21401703659278337,
+    "onehotencoder__medical_specialty_Orthopedics-Reconstructive": 0.2127555094596329,
+    "onehotencoder__medical_specialty_Surgery-Cardiovascular/Thoracic": 0.21259116506184908,
+    "onehotencoder__diag_1_577": 0.2098583097969527,
+    "onehotencoder__diag_2_491": 0.20945162397548897,
+    "onehotencoder__discharge_disposition_id_3": 0.2045915091886885,
+    "onehotencoder__discharge_disposition_id_2": 0.19475665814267723
+   },
+   "share of the distance, weighted": {
+    "discharge_disposition_id": 0.253747383572566,
+    "number_inpatient": 0.24516597202294613,
+    "admission_source_id": 0.0866361296407678,
+    "admission_type_id": 0.06301519374080351,
+    "diag_1": 0.05102261971342737,
+    "diag_2": 0.044481435700967825,
+    "payer_code": 0.041901517770061174,
+    "diag_3": 0.03267584635028738,
+    "medical_specialty": 0.028223989817845577,
+    "number_emergency": 0.02062128686391965
+   },
+   "share of the distance, unweighted": {
+    "num_procedures": 0.0527214890093106,
+    "number_outpatient": 0.05272148900930972,
+    "number_inpatient": 0.05272148900930311,
+    "num_lab_procedures": 0.05272148900930241,
+    "time_in_hospital": 0.052721489009302305,
+    "num_medications": 0.052721489009302035,
+    "number_emergency": 0.052721489009299446,
+    "number_diagnoses": 0.05272148900929381,
+    "diag_1": 0.04958364226852077,
+    "diag_2": 0.049331815703798076
+   },
+   "neighbours, this model": {
+    "share of <30 near real <30, >30, NO": [
+     0.15574684772065955,
+     0.12129716245712503,
+     0.08992499493209001
+    ],
+    "share of >30 near real >30, NO": [
+     0.37659806672903023,
+     0.29357895803770523
+    ],
+    "median distance to them / median distance": 0.2109561562538147
+   },
+   "base share of <30, >30 in training": [
+    0.1127,
+    0.34555
+   ],
+   "weights none: width, penalty": [
+    8.0,
+    1.0
+   ],
+   "weights none: urgency, ROC-AUC NO, >30, <30": [
+    0.4675865212387282,
+    0.698230510167055,
+    0.6541619402518426,
+    0.6698350668585877
+   ],
+   "neighbours, weights none": {
+    "share of <30 near real <30, >30, NO": [
+     0.13913676042677012,
+     0.12050202681633926,
+     0.09493209000608151
+    ],
+    "share of >30 near real >30, NO": [
+     0.3688338010601808,
+     0.3115446989661464
+    ],
+    "median distance to them / median distance": 0.40516331791877747
+   },
+   "weights shuffled: width, penalty": [
+    32.0,
+    0.1
+   ],
+   "weights shuffled: urgency, ROC-AUC NO, >30, <30": [
+    0.45841036291816173,
+    0.6873747491994424,
+    0.6414025808525408,
+    0.6655050766532338
+   ],
+   "neighbours, weights shuffled": {
+    "share of <30 near real <30, >30, NO": [
+     0.13421435499515033,
+     0.1169940754599314,
+     0.09859112102169065
+    ],
+    "share of >30 near real >30, NO": [
+     0.3656610539444965,
+     0.3177782282586661
+    ],
+    "median distance to them / median distance": 0.12461167573928833
+   },
+   "weights square root: width, penalty": [
+    2.0,
+    10.0
+   ],
+   "weights square root: urgency, ROC-AUC NO, >30, <30": [
+    0.4678067344534849,
+    0.7017952730343086,
+    0.657891651436527,
+    0.6764980327298465
+   ],
+   "neighbours, weights square root": {
+    "share of <30 near real <30, >30, NO": [
+     0.15545586808923376,
+     0.12125038977237294,
+     0.09049260085140888
+    ],
+    "share of >30 near real >30, NO": [
+     0.37131275335204245,
+     0.2928542469085749
+    ],
+    "median distance to them / median distance": 0.35250338912010193
+   }
+  },
+  "fold 3": {
+   "width": 0.125,
+   "penalty": 10.0,
+   "inner urgency and ROC-AUC <30": {
+    "width 0.03125, penalty 0.1": [
+     0.442096812064667,
+     0.613377562377992
+    ],
+    "width 0.03125, penalty 1.0": [
+     0.4495035297185348,
+     0.6228519893487141
+    ],
+    "width 0.03125, penalty 10.0": [
+     0.45810793193237753,
+     0.6345829655559732
+    ],
+    "width 0.03125, penalty 100.0": [
+     0.45757110614062074,
+     0.636066130991296
+    ],
+    "width 0.125, penalty 0.1": [
+     0.4357966378846426,
+     0.6005120409128668
+    ],
+    "width 0.125, penalty 1.0": [
+     0.4547614327646503,
+     0.6360696936402763
+    ],
+    "width 0.125, penalty 10.0": [
+     0.47555812303909184,
+     0.6681130412144272
+    ],
+    "width 0.125, penalty 100.0": [
+     0.468608336513471,
+     0.6606565620039215
+    ],
+    "width 0.5, penalty 0.1": [
+     0.44132853052950827,
+     0.6113489638452294
+    ],
+    "width 0.5, penalty 1.0": [
+     0.4636338032995225,
+     0.6553821286689667
+    ],
+    "width 0.5, penalty 10.0": [
+     0.4752216091116283,
+     0.6776221108195449
+    ],
+    "width 0.5, penalty 100.0": [
+     0.4665978103704228,
+     0.6731848986943939
+    ],
+    "width 2.0, penalty 0.1": [
+     0.4637762261918172,
+     0.6466665154247748
+    ],
+    "width 2.0, penalty 1.0": [
+     0.46826587115312907,
+     0.6705191509677778
+    ],
+    "width 2.0, penalty 10.0": [
+     0.47161234506417316,
+     0.6767471781088797
+    ],
+    "width 2.0, penalty 100.0": [
+     0.45743358709093396,
+     0.6722523884272482
+    ],
+    "width 8.0, penalty 0.1": [
+     0.46468444841797324,
+     0.665919764683551
+    ],
+    "width 8.0, penalty 1.0": [
+     0.4669964404302303,
+     0.6737601985536912
+    ],
+    "width 8.0, penalty 10.0": [
+     0.4642833585186124,
+     0.6739546082983876
+    ],
+    "width 8.0, penalty 100.0": [
+     0.4298446271083022,
+     0.6683254821605848
+    ]
+   },
+   "training: urgency, ROC-AUC NO, >30, <30": [
+    0.6641735801295411,
+    0.8049275578396666,
+    0.8041555009394916,
+    0.8923164988282248
+   ],
+   "this model: ROC-AUC NO, >30, <30": [
+    0.6855704993608758,
+    0.6526836013076343,
+    0.648512994979142
+   ],
+   "this model: ROC-AUC by pair": {
+    "<30 against NO": 0.7071137488652961,
+    "<30 against >30": 0.5961825317374536,
+    ">30 against NO": 0.6826718278359933
+   },
+   "unweighted kernel: ROC-AUC NO, >30, <30": [
+    0.6980233238003976,
+    0.6613333369244841,
+    0.6504507642522724
+   ],
+   "unweighted kernel: ROC-AUC by pair": {
+    "<30 against NO": 0.7134573231735051,
+    "<30 against >30": 0.6006430632889878,
+    ">30 against NO": 0.6949528048400453
+   },
+   "ridge: ROC-AUC NO, >30, <30": [
+    0.6867564411597997,
+    0.6494910266338138,
+    0.649566617100636
+   ],
+   "ridge: ROC-AUC by pair": {
+    "<30 against NO": 0.7074730531695939,
+    "<30 against >30": 0.6012752966196724,
+    ">30 against NO": 0.6824962435262898
+   },
+   "average with ridge: urgency, ROC-AUC NO, >30, <30": [
+    0.4630831851318404,
+    0.6952751603409749,
+    0.6599138951522355,
+    0.6587450500504026
+   ],
+   "rank correlation of <30 scores with ridge, with unweighted kernel": [
+    0.7877878433147008,
+    0.8158884290314302
+   ],
+   "largest weights": {
+    "onehotencoder__discharge_disposition_id_11": 0.8746709599093743,
+    "onehotencoder__discharge_disposition_id_22": 0.5392847638984737,
+    "onehotencoder__discharge_disposition_id_14": 0.43644647155332783,
+    "onehotencoder__discharge_disposition_id_13": 0.3908374504552941,
+    "onehotencoder__diag_1_V58": 0.349192899113847,
+    "onehotencoder__weight_?": 0.30189293580295057,
+    "onehotencoder__discharge_disposition_id_infrequent_sklearn": 0.27566506429435644,
+    "onehotencoder__discharge_disposition_id_5": 0.2647397840173048,
+    "onehotencoder__diag_1_250.6": 0.2585915546442935,
+    "onehotencoder__discharge_disposition_id_6": 0.25482046835920485,
+    "onehotencoder__diag_1_493": 0.25357767825268696,
+    "onehotencoder__discharge_disposition_id_1": 0.2402919064041515,
+    "onehotencoder__diag_2_403": 0.23295125775434308,
+    "standardscaler__number_inpatient": 0.23228649890382128,
+    "onehotencoder__diag_1_428": 0.23125111223685169,
+    "onehotencoder__diag_2_648": 0.23046070088113832,
+    "onehotencoder__medical_specialty_Surgery-Cardiovascular/Thoracic": 0.22960726386761265,
+    "onehotencoder__admission_type_id_6": 0.22849020820864321,
+    "onehotencoder__diag_2_250.41": 0.223310352775038,
+    "onehotencoder__diag_1_491": 0.21378775447196033
+   },
+   "share of the distance, weighted": {
+    "number_inpatient": 0.2794197047588102,
+    "discharge_disposition_id": 0.2373116115951128,
+    "admission_source_id": 0.07997846202758083,
+    "diag_1": 0.07309480043011661,
+    "diag_2": 0.04165177862471058,
+    "medical_specialty": 0.036669973433170674,
+    "payer_code": 0.0337517954216423,
+    "diag_3": 0.03324260950676476,
+    "admission_type_id": 0.02432091189540943,
+    "number_outpatient": 0.022770329838349274
+   },
+   "share of the distance, unweighted": {
+    "num_procedures": 0.05271612360979244,
+    "number_outpatient": 0.05271612360978835,
+    "number_emergency": 0.05271612360978738,
+    "num_lab_procedures": 0.052716123609784435,
+    "num_medications": 0.05271612360978054,
+    "number_diagnoses": 0.05271612360977871,
+    "time_in_hospital": 0.05271612360977816,
+    "number_inpatient": 0.052716123609777905,
+    "diag_1": 0.049703793834313836,
+    "diag_2": 0.04955687004410276
+   },
+   "neighbours, this model": {
+    "share of <30 near real <30, >30, NO": [
+     0.15365017148456636,
+     0.12093769567939887,
+     0.09350820336236582
+    ],
+    "share of >30 near real >30, NO": [
+     0.39184408265497805,
+     0.3084211059347782
+    ],
+    "median distance to them / median distance": 0.2258080095052719
+   },
+   "base share of <30, >30 in training": [
+    0.11395,
+    0.3505
+   ],
+   "weights none: width, penalty": [
+    2.0,
+    1.0
+   ],
+   "weights none: urgency, ROC-AUC NO, >30, <30": [
+    0.45977047345334504,
+    0.6980233238003976,
+    0.6613333369244841,
+    0.6504507642522724
+   ],
+   "neighbours, weights none": {
+    "share of <30 near real <30, >30, NO": [
+     0.13096521313081824,
+     0.11642924232936758,
+     0.09388798865707919
+    ],
+    "share of >30 near real >30, NO": [
+     0.37723857232310587,
+     0.31926271014786306
+    ],
+    "median distance to them / median distance": 0.405935138463974
+   },
+   "weights shuffled: width, penalty": [
+    8.0,
+    0.1
+   ],
+   "weights shuffled: urgency, ROC-AUC NO, >30, <30": [
+    0.45397392610796167,
+    0.6932203216933889,
+    0.6558586756904403,
+    0.648625044296991
+   ],
+   "neighbours, weights shuffled": {
+    "share of <30 near real <30, >30, NO": [
+     0.1211170994610485,
+     0.11369755792110207,
+     0.09903281344946323
+    ],
+    "share of >30 near real >30, NO": [
+     0.37622103944896684,
+     0.32542029572614944
+    ],
+    "median distance to them / median distance": 0.24283716082572937
+   },
+   "weights square root: width, penalty": [
+    0.125,
+    10.0
+   ],
+   "weights square root: urgency, ROC-AUC NO, >30, <30": [
+    0.46384281018763956,
+    0.6877425582508068,
+    0.6543471471766591,
+    0.6514044488670967
+   ],
+   "neighbours, weights square root": {
+    "share of <30 near real <30, >30, NO": [
+     0.14774620284174425,
+     0.11920006261740765,
+     0.09130544865302816
+    ],
+    "share of >30 near real >30, NO": [
+     0.3804242329367565,
+     0.30059752886368246
+    ],
+    "median distance to them / median distance": 0.3636341691017151
+   }
+  },
+  "fold 4": {
+   "width": 0.5,
+   "penalty": 10.0,
+   "inner urgency and ROC-AUC <30": {
+    "width 0.125, penalty 0.1": [
+     0.4237399644137832,
+     0.5998691689453917
+    ],
+    "width 0.125, penalty 1.0": [
+     0.450976414936137,
+     0.6337789627036563
+    ],
+    "width 0.125, penalty 10.0": [
+     0.4693814087380009,
+     0.6646973537202833
+    ],
+    "width 0.125, penalty 100.0": [
+     0.4677637990863734,
+     0.6563895196671355
+    ],
+    "width 0.5, penalty 0.1": [
+     0.4423738367033548,
+     0.6076074914081099
+    ],
+    "width 0.5, penalty 1.0": [
+     0.46378703722975523,
+     0.6545191517554594
+    ],
+    "width 0.5, penalty 10.0": [
+     0.4733013936677115,
+     0.6778805201243264
+    ],
+    "width 0.5, penalty 100.0": [
+     0.466908086861595,
+     0.6746498277588169
+    ],
+    "width 2.0, penalty 0.1": [
+     0.45861133803394366,
+     0.6489540354783925
+    ],
+    "width 2.0, penalty 1.0": [
+     0.47093671405173554,
+     0.6743771768449778
+    ],
+    "width 2.0, penalty 10.0": [
+     0.47189137555395666,
+     0.6796242911475046
+    ],
+    "width 2.0, penalty 100.0": [
+     0.45885582828635896,
+     0.6744509861571057
+    ],
+    "width 8.0, penalty 0.1": [
+     0.46819619312866473,
+     0.671232809671891
+    ],
+    "width 8.0, penalty 1.0": [
+     0.4696118094318672,
+     0.6776367365776136
+    ],
+    "width 8.0, penalty 10.0": [
+     0.4669059375045149,
+     0.6769157913679396
+    ],
+    "width 8.0, penalty 100.0": [
+     0.4338287618836419,
+     0.6681922442439191
+    ]
+   },
+   "training: urgency, ROC-AUC NO, >30, <30": [
+    0.5354641526566892,
+    0.7375260040514643,
+    0.7108342509428445,
+    0.7590735414360626
+   ],
+   "this model: ROC-AUC NO, >30, <30": [
+    0.6986201921650894,
+    0.6595787541733663,
+    0.6727366809127614
+   ],
+   "this model: ROC-AUC by pair": {
+    "<30 against NO": 0.7311806296340929,
+    "<30 against >30": 0.6094146326302299,
+    ">30 against NO": 0.6938614405158838
+   },
+   "unweighted kernel: ROC-AUC NO, >30, <30": [
+    0.6981072179413326,
+    0.6574600676613296,
+    0.6602722359578941
+   ],
+   "unweighted kernel: ROC-AUC by pair": {
+    "<30 against NO": 0.7213403714762792,
+    "<30 against >30": 0.6036771042847776,
+    ">30 against NO": 0.6939535275440281
+   },
+   "ridge: ROC-AUC NO, >30, <30": [
+    0.691710951628009,
+    0.6481530179926877,
+    0.6623227153340416
+   ],
+   "ridge: ROC-AUC by pair": {
+    "<30 against NO": 0.721183709317555,
+    "<30 against >30": 0.6043828411700825,
+    ">30 against NO": 0.6849820738096981
+   },
+   "average with ridge: urgency, ROC-AUC NO, >30, <30": [
+    0.4607178913345699,
+    0.6981836050714522,
+    0.6580311785520616,
+    0.670338852160112
+   ],
+   "rank correlation of <30 scores with ridge, with unweighted kernel": [
+    0.923978253924525,
+    0.9058088010957004
+   ],
+   "largest weights": {
+    "onehotencoder__discharge_disposition_id_11": 0.8636232553730209,
+    "onehotencoder__discharge_disposition_id_22": 0.42458244933110223,
+    "onehotencoder__discharge_disposition_id_14": 0.42032716148666716,
+    "onehotencoder__discharge_disposition_id_6": 0.34068460828326547,
+    "onehotencoder__diag_1_V58": 0.33769243427292195,
+    "onehotencoder__discharge_disposition_id_13": 0.328334856816148,
+    "onehotencoder__discharge_disposition_id_5": 0.31912993922818667,
+    "onehotencoder__admission_type_id_6": 0.28943359058764095,
+    "onehotencoder__diag_1_278": 0.26417766857397923,
+    "onehotencoder__discharge_disposition_id_1": 0.2494604864999875,
+    "onehotencoder__weight_[75-100)": 0.24884008682697253,
+    "standardscaler__number_inpatient": 0.24099105230115625,
+    "onehotencoder__admission_source_id_7": 0.23707975899915237,
+    "onehotencoder__weight_?": 0.232659785843566,
+    "onehotencoder__diag_1_493": 0.23257227804825703,
+    "onehotencoder__medical_specialty_Surgery-Cardiovascular/Thoracic": 0.2283195683022639,
+    "onehotencoder__discharge_disposition_id_2": 0.21747049097832732,
+    "onehotencoder__diag_2_707": 0.2134028753590875,
+    "onehotencoder__medical_specialty_ObstetricsandGynecology": 0.20891979850219983,
+    "onehotencoder__diag_1_428": 0.20715749611788523
+   },
+   "share of the distance, weighted": {
+    "number_inpatient": 0.28197475090596136,
+    "discharge_disposition_id": 0.24288265336272052,
+    "admission_source_id": 0.09991187104716362,
+    "diag_1": 0.05956021462037558,
+    "diag_2": 0.039784863677513375,
+    "medical_specialty": 0.03836969573623575,
+    "admission_type_id": 0.033107867662138246,
+    "number_emergency": 0.029778239222688834,
+    "diag_3": 0.02950006017029571,
+    "race": 0.02810355077515481
+   },
+   "share of the distance, unweighted": {
+    "number_outpatient": 0.05274559497755552,
+    "num_lab_procedures": 0.05274559497754834,
+    "num_medications": 0.05274559497754617,
+    "time_in_hospital": 0.05274559497754607,
+    "number_emergency": 0.052745594977545725,
+    "num_procedures": 0.05274559497754259,
+    "number_diagnoses": 0.05274559497753444,
+    "number_inpatient": 0.05274559497753414,
+    "diag_1": 0.04974338480815015,
+    "diag_2": 0.04933498832518256
+   },
+   "neighbours, this model": {
+    "share of <30 near real <30, >30, NO": [
+     0.15408712677435146,
+     0.12113700344072567,
+     0.09239108409321176
+    ],
+    "share of >30 near real >30, NO": [
+     0.38377385048482954,
+     0.30140830800405266
+    ],
+    "median distance to them / median distance": 0.20493032038211823
+   },
+   "base share of <30, >30 in training": [
+    0.1117,
+    0.34815
+   ],
+   "weights none: width, penalty": [
+    8.0,
+    0.1
+   ],
+   "weights none: urgency, ROC-AUC NO, >30, <30": [
+    0.4572141615798862,
+    0.6981072179413326,
+    0.6574600676613296,
+    0.6602722359578941
+   ],
+   "neighbours, weights none": {
+    "share of <30 near real <30, >30, NO": [
+     0.1315222711698483,
+     0.11127619643415702,
+     0.08956433637284701
+    ],
+    "share of >30 near real >30, NO": [
+     0.37427275570847673,
+     0.31531408308004055
+    ],
+    "median distance to them / median distance": 0.40158799290657043
+   },
+   "weights shuffled: width, penalty": [
+    8.0,
+    0.1
+   ],
+   "weights shuffled: urgency, ROC-AUC NO, >30, <30": [
+    0.45669229753330964,
+    0.696929918260607,
+    0.6540948752609269,
+    0.6619976819097713
+   ],
+   "neighbours, weights shuffled": {
+    "share of <30 near real <30, >30, NO": [
+     0.12395986294664708,
+     0.11230059430716298,
+     0.09691995947315096
+    ],
+    "share of >30 near real >30, NO": [
+     0.3844854551141695,
+     0.34079027355623104
+    ],
+    "median distance to them / median distance": 0.258806049823761
+   },
+   "weights square root: width, penalty": [
+    0.5,
+    10.0
+   ],
+   "weights square root: urgency, ROC-AUC NO, >30, <30": [
+    0.46679701183291683,
+    0.7008146019144936,
+    0.6616782340827216,
+    0.6726441366739064
+   ],
+   "neighbours, weights square root": {
+    "share of <30 near real <30, >30, NO": [
+     0.1492168379833578,
+     0.11672661870503598,
+     0.08843465045592706
+    ],
+    "share of >30 near real >30, NO": [
+     0.38219424460431656,
+     0.2997011144883486
+    ],
+    "median distance to them / median distance": 0.35224083065986633
+   }
+  },
+  "fold 5": {
+   "width": 0.125,
+   "penalty": 10.0,
+   "inner urgency and ROC-AUC <30": {
+    "width 0.03125, penalty 0.1": [
+     0.4381965484540459,
+     0.6082361578786764
+    ],
+    "width 0.03125, penalty 1.0": [
+     0.4477733073618898,
+     0.6159142783939964
+    ],
+    "width 0.03125, penalty 10.0": [
+     0.45561951431012543,
+     0.6257111905467456
+    ],
+    "width 0.03125, penalty 100.0": [
+     0.4554469171399368,
+     0.6276210067618131
+    ],
+    "width 0.125, penalty 0.1": [
+     0.4326339683446364,
+     0.623124946083368
+    ],
+    "width 0.125, penalty 1.0": [
+     0.451534501846358,
+     0.6520340194803537
+    ],
+    "width 0.125, penalty 10.0": [
+     0.46996999681312684,
+     0.6706659674997558
+    ],
+    "width 0.125, penalty 100.0": [
+     0.46265442947457763,
+     0.6561612628917308
+    ],
+    "width 0.5, penalty 0.1": [
+     0.43742123043922304,
+     0.6294252419985161
+    ],
+    "width 0.5, penalty 1.0": [
+     0.4634141297935342,
+     0.6663846659067467
+    ],
+    "width 0.5, penalty 10.0": [
+     0.46846248502553517,
+     0.6797379384922407
+    ],
+    "width 0.5, penalty 100.0": [
+     0.4590374124885441,
+     0.6731960666720547
+    ],
+    "width 2.0, penalty 0.1": [
+     0.4586139464475137,
+     0.6580501022789109
+    ],
+    "width 2.0, penalty 1.0": [
+     0.46705690640931935,
+     0.6755302539357841
+    ],
+    "width 2.0, penalty 10.0": [
+     0.4664028442534609,
+     0.6779469717347686
+    ],
+    "width 2.0, penalty 100.0": [
+     0.4530968081377821,
+     0.6708051633504837
+    ],
+    "width 8.0, penalty 0.1": [
+     0.4662130766149163,
+     0.6716773619882996
+    ],
+    "width 8.0, penalty 1.0": [
+     0.464946751126071,
+     0.6758806969633256
+    ],
+    "width 8.0, penalty 10.0": [
+     0.4591498027577396,
+     0.6745040261317786
+    ],
+    "width 8.0, penalty 100.0": [
+     0.4285508669039131,
+     0.6638472569571847
+    ]
+   },
+   "training: urgency, ROC-AUC NO, >30, <30": [
+    0.6674459810554915,
+    0.8057525412080526,
+    0.8042819435854485,
+    0.8954644681630378
+   ],
+   "this model: ROC-AUC NO, >30, <30": [
+    0.69394450893812,
+    0.6554974084875297,
+    0.6667376096732006
+   ],
+   "this model: ROC-AUC by pair": {
+    "<30 against NO": 0.7271178769987839,
+    "<30 against >30": 0.605031177948633,
+    ">30 against NO": 0.6882978507159809
+   },
+   "unweighted kernel: ROC-AUC NO, >30, <30": [
+    0.7018146937248931,
+    0.6617977043988472,
+    0.6640835870274477
+   ],
+   "unweighted kernel: ROC-AUC by pair": {
+    "<30 against NO": 0.7267918894495776,
+    "<30 against >30": 0.6074061637858735,
+    ">30 against NO": 0.6974467335346608
+   },
+   "ridge: ROC-AUC NO, >30, <30": [
+    0.6904885972936996,
+    0.6463507186465522,
+    0.6603459332439829
+   ],
+   "ridge: ROC-AUC by pair": {
+    "<30 against NO": 0.7203746624160069,
+    "<30 against >30": 0.6048513625071654,
+    ">30 against NO": 0.6825986287385855
+   },
+   "average with ridge: urgency, ROC-AUC NO, >30, <30": [
+    0.4643955706904202,
+    0.7001534069721845,
+    0.6589294726735355,
+    0.6714226726036439
+   ],
+   "rank correlation of <30 scores with ridge, with unweighted kernel": [
+    0.8302790482701664,
+    0.8346142749844901
+   ],
+   "largest weights": {
+    "onehotencoder__discharge_disposition_id_11": 0.8787225105126037,
+    "onehotencoder__discharge_disposition_id_22": 0.45054216352014265,
+    "onehotencoder__discharge_disposition_id_14": 0.4019772305654531,
+    "onehotencoder__weight_?": 0.3021861097941457,
+    "onehotencoder__discharge_disposition_id_13": 0.2884439282595514,
+    "onehotencoder__discharge_disposition_id_6": 0.27135867030802574,
+    "onehotencoder__diag_1_197": 0.2690381033853039,
+    "onehotencoder__medical_specialty_Orthopedics-Reconstructive": 0.24682333362297967,
+    "onehotencoder__diag_1_278": 0.244292674140394,
+    "standardscaler__number_inpatient": 0.24361157191137547,
+    "onehotencoder__medical_specialty_Surgery-Cardiovascular/Thoracic": 0.24170800483922766,
+    "onehotencoder__diag_3_250.6": 0.2216612740837633,
+    "onehotencoder__diag_1_428": 0.22090475632455062,
+    "onehotencoder__admission_type_id_6": 0.21365341035395014,
+    "onehotencoder__diag_1_518": 0.21349408224118654,
+    "onehotencoder__discharge_disposition_id_2": 0.21303171547017077,
+    "onehotencoder__admission_source_id_7": 0.21265615680027525,
+    "onehotencoder__discharge_disposition_id_1": 0.21158199420660148,
+    "onehotencoder__discharge_disposition_id_5": 0.20893712671701042,
+    "onehotencoder__diag_2_403": 0.2069125880642753
+   },
+   "share of the distance, weighted": {
+    "number_inpatient": 0.30157991996084516,
+    "discharge_disposition_id": 0.21720184023591954,
+    "admission_source_id": 0.07362639081614444,
+    "diag_1": 0.06702733467726348,
+    "race": 0.04388369164121013,
+    "diag_2": 0.04291459655586987,
+    "payer_code": 0.03774406143220703,
+    "medical_specialty": 0.0364460343492243,
+    "diag_3": 0.030586562851114284,
+    "admission_type_id": 0.023918338849355257
+   },
+   "share of the distance, unweighted": {
+    "number_emergency": 0.05275583093813001,
+    "num_medications": 0.05275583093812797,
+    "number_inpatient": 0.05275583093812529,
+    "num_lab_procedures": 0.0527558309381182,
+    "number_diagnoses": 0.05275583093811716,
+    "number_outpatient": 0.05275583093811673,
+    "num_procedures": 0.05275583093811445,
+    "time_in_hospital": 0.05275583093811371,
+    "diag_1": 0.04963867195072571,
+    "diag_2": 0.0494592359169576
+   },
+   "neighbours, this model": {
+    "share of <30 near real <30, >30, NO": [
+     0.15371456500488762,
+     0.11832473017362741,
+     0.09124886052871468
+    ],
+    "share of >30 near real >30, NO": [
+     0.3850696073830752,
+     0.2999189709308214
+    ],
+    "median distance to them / median distance": 0.23264500498771667
+   },
+   "base share of <30, >30 in training": [
+    0.1099,
+    0.3488
+   ],
+   "weights none: width, penalty": [
+    2.0,
+    1.0
+   ],
+   "weights none: urgency, ROC-AUC NO, >30, <30": [
+    0.464905388045553,
+    0.7018146937248931,
+    0.6617977043988472,
+    0.6640835870274477
+   ],
+   "neighbours, weights none": {
+    "share of <30 near real <30, >30, NO": [
+     0.1338954056695992,
+     0.1111058970749257,
+     0.09049934163881293
+    ],
+    "share of >30 near real >30, NO": [
+     0.3743078366963866,
+     0.31544616631216443
+    ],
+    "median distance to them / median distance": 0.40130868554115295
+   },
+   "weights shuffled: width, penalty": [
+    2.0,
+    1.0
+   ],
+   "weights shuffled: urgency, ROC-AUC NO, >30, <30": [
+    0.45629864187931135,
+    0.6943305348227022,
+    0.6507411195337547,
+    0.6607621111821442
+   ],
+   "neighbours, weights shuffled": {
+    "share of <30 near real <30, >30, NO": [
+     0.11911045943304009,
+     0.10859533865165025,
+     0.09473817482021675
+    ],
+    "share of >30 near real >30, NO": [
+     0.36946660409823245,
+     0.32948445254735137
+    ],
+    "median distance to them / median distance": 0.28179582953453064
+   },
+   "weights square root: width, penalty": [
+    0.5,
+    10.0
+   ],
+   "weights square root: urgency, ROC-AUC NO, >30, <30": [
+    0.4689959784894145,
+    0.7042343197643128,
+    0.6650382285442642,
+    0.6732171160084321
+   ],
+   "neighbours, weights square root": {
+    "share of <30 near real <30, >30, NO": [
+     0.14958455522971653,
+     0.11328797121852026,
+     0.08754684493061887
+    ],
+    "share of >30 near real >30, NO": [
+     0.3797669325825121,
+     0.2968601235693305
+    ],
+    "median distance to them / median distance": 0.36366021633148193
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share": {
+   "precision NO": [
+    -0.008295901707612297,
+    0.00917308393212568,
+    -0.0018526813222231597,
+    -0.004359649179400904,
+    -0.0055135668310652974
+   ],
+   "recall NO": [
+    0.020563209076175037,
+    -0.01804175957834986,
+    0.001215312943082858,
+    0.029787234042553123,
+    0.01377494176035643
+   ],
+   "F1 NO": [
+    0.008543693360749671,
+    -0.007646438789348564,
+    3.789960831945827e-05,
+    0.016943658405178308,
+    0.006634612503627846
+   ],
+   "F2 NO": [
+    0.01622568828208404,
+    -0.0144567996533429,
+    0.0008079364334984129,
+    0.025396347929126928,
+    0.011352713630453648
+   ],
+   "ROC-AUC NO": [
+    -0.0017745658566644673,
+    0.009599504047966168,
+    -0.012452824439521781,
+    0.0005129742237568458,
+    -0.007870184786773149
+   ],
+   "precision >30": [
+    0.0019238564595152607,
+    -0.003393627721069603,
+    -0.006931597619697805,
+    -0.0008383222489738995,
+    -0.008679333575009218
+   ],
+   "recall >30": [
+    0.0050000000000000044,
+    0.028687246647957576,
+    0.01737633061991234,
+    0.017985611510791366,
+    0.00250273736899731
+   ],
+   "F1 >30": [
+    0.003879031889769291,
+    0.01653353882502867,
+    0.007158956399391125,
+    0.009841862593579775,
+    -0.002235474109051283
+   ],
+   "F2 >30": [
+    0.004624531323313752,
+    0.02451571508021827,
+    0.013670598488461305,
+    0.01498621661380184,
+    0.0007762842708040618
+   ],
+   "ROC-AUC >30": [
+    -0.0020879389412997718,
+    0.008267827524339522,
+    -0.008649735616849896,
+    0.002118686512036727,
+    -0.006300295911317533
+   ],
+   "precision <30": [
+    0.010435407539864883,
+    -0.0066735817979354795,
+    0.008260801014725094,
+    0.016157103522249555,
+    0.005552232828129777
+   ],
+   "recall <30": [
+    -0.018022406234778354,
+    -0.024733268671193076,
+    -0.01273885350318471,
+    -0.026431718061673992,
+    -0.02199413489736074
+   ],
+   "F1 <30": [
+    0.007242689677309955,
+    -0.010755770857264146,
+    0.0062565011275925175,
+    0.011521969117183617,
+    0.00218118963373376
+   ],
+   "F2 <30": [
+    -0.0015150936822140304,
+    -0.016496589166351494,
+    -6.198288919218031e-05,
+    -0.0015331085128459376,
+    -0.006134264404692613
+   ],
+   "ROC-AUC <30": [
+    0.008394944252625103,
+    0.0023556153587676043,
+    -0.0019377692731303853,
+    0.012464444954867315,
+    0.0026540226457528737
+   ],
+   "macro-F1": [
+    0.006555138309276398,
+    -0.0006228902738613651,
+    0.0044844523784343115,
+    0.01276916337198053,
+    0.0021934426761033854
+   ],
+   "accuracy": [
+    0.010804911323328725,
+    -0.0024533856722276925,
+    0.005299677648472945,
+    0.01939148959414433,
+    0.00584316295325471
+   ],
+   "urgency": [
+    0.003635877189435033,
+    -0.002536496376890518,
+    0.0023782910395062085,
+    0.008417470828637419,
+    -0.0005783753367052946
+   ]
+  },
+  "ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share": {
+   "precision NO": [
+    -0.0050086457703510945,
+    0.006402062590371904,
+    0.0066464319890141565,
+    -0.0013096404536968587,
+    0.006985637275599088
+   ],
+   "recall NO": [
+    0.0564222042139384,
+    0.008716805189539878,
+    0.005468908243872805,
+    0.029381965552178313,
+    0.01924440392990978
+   ],
+   "F1 NO": [
+    0.03187149146863366,
+    0.007982971260087401,
+    0.006002718307606125,
+    0.01783162270067684,
+    0.014844355847292046
+   ],
+   "F2 NO": [
+    0.04775261501396355,
+    0.008493776842308343,
+    0.005671008025546986,
+    0.025433554722412488,
+    0.017782419207907685
+   ],
+   "ROC-AUC NO": [
+    0.006902614676902563,
+    0.013198449597422779,
+    -0.0011859417989240617,
+    0.006909234532746944,
+    0.0034558936411610564
+   ],
+   "precision >30": [
+    0.03251374052117917,
+    0.008655816981498365,
+    0.011330265553270158,
+    0.01837084138659356,
+    0.010865718362119914
+   ],
+   "recall >30": [
+    0.02437499999999998,
+    0.0180854381041472,
+    0.039918597370068865,
+    0.04457303722239603,
+    0.03675895510714844
+   ],
+   "F1 >30": [
+    0.027882546139986752,
+    0.014473910398356382,
+    0.028179786621059244,
+    0.03351686554062194,
+    0.026330700990400857
+   ],
+   "F2 >30": [
+    0.025670091268018724,
+    0.016843070708965346,
+    0.0357169321943267,
+    0.04055763300590998,
+    0.03306592066392794
+   ],
+   "ROC-AUC >30": [
+    0.01222345387840651,
+    0.01403278573844069,
+    0.0031925681046421905,
+    0.011425716488331461,
+    0.009146729212003324
+   ],
+   "precision <30": [
+    0.011906396735183983,
+    -0.003562543354556441,
+    0.005839969918361637,
+    0.012938733127340951,
+    0.004851047852478058
+   ],
+   "recall <30": [
+    -0.05260594252313683,
+    -0.02812803103782735,
+    -0.02547770700636942,
+    -0.0440528634361233,
+    -0.0420332355816227
+   ],
+   "F1 <30": [
+    0.003433947440365459,
+    -0.007949958902212784,
+    0.0017542165572292934,
+    0.005455528671163834,
+    -0.001523003468388462
+   ],
+   "F2 <30": [
+    -0.016259262052823742,
+    -0.015502235214309823,
+    -0.00780701144322099,
+    -0.012104067220580994,
+    -0.015681465056007482
+   ],
+   "ROC-AUC <30": [
+    0.005511875323590543,
+    0.006609300862453038,
+    -0.0010536221214939578,
+    0.01041390538734499,
+    0.006391661405285576
+   ],
+   "macro-F1": [
+    0.021062661682995365,
+    0.004835640918743722,
+    0.011978907161964869,
+    0.018934672304154132,
+    0.013217351123101517
+   ],
+   "accuracy": [
+    0.03301500682128233,
+    0.007850834151128583,
+    0.014041413975850958,
+    0.026492598459605665,
+    0.018512450851900397
+   ],
+   "urgency": [
+    0.014498258518598983,
+    0.00231821548137795,
+    0.008791831161814756,
+    0.013081473673572597,
+    0.008497863927228455
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6963847958731404,
+   "recall NO": 0.5618061669133694,
+   "F1 NO": 0.6216470559185872,
+   "F2 NO": 0.5842585134018805,
+   "ROC-AUC NO": 0.6975694576369209,
+   "precision >30": 0.45929441207366306,
+   "recall >30": 0.39117563773474,
+   "F1 >30": 0.42228185747581753,
+   "F2 >30": 0.4030091490608651,
+   "ROC-AUC >30": 0.6587574163070137,
+   "precision <30": 0.19164084348623267,
+   "recall <30": 0.4575324580868215,
+   "F1 <30": 0.2699614120114759,
+   "F2 <30": 0.3578900165649448,
+   "ROC-AUC <30": 0.6685445503987942,
+   "macro-F1": 0.43796344180196023,
+   "accuracy": 0.4905505087294847,
+   "urgency": 0.4672729766531165
+  },
+  "training urgency": 0.5771104049794042,
+  "urgency differences": {
+   "kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share": 0.0022633534687965693,
+   "ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share": 0.009437528552518549
+  }
+ },
+ "number_of_models": 16,
+ "margin": 0.012553030161691514
+}

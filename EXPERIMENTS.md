@@ -1613,7 +1613,17 @@ Not needed
 - What was being chosen: degree, scale and penalty.
 - Values tried: degrees 1, 2, 3; scales 0.25, 1, 4 and penalties 0.1 to 1,000, extended when the winner was at an edge.
 - How the winner was picked: highest average urgency score on 5 inner splits.
-- Winner in each of the 5 folds: not saved, because `explain` did not finish.
+- Winner in each of the 5 folds:
+
+| Fold | Degree | Scale | Penalty |
+|---|---|---|---|
+| 1 | 2 | 1 | 10 |
+| 2 | 3 | 16 | 1 |
+| 3 | 3 | 0.25 | 1,000 |
+| 4 | 2 | 4 | 1 |
+| 5 | 3 | 0.25 | 1,000 |
+
+The best inner scores of degrees 2 and 3 are close. On fold 1 they are 0.4663 and 0.4636; on fold 2, 0.4609 and 0.4619.
 
 ### Results
 | Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
@@ -1625,7 +1635,7 @@ Not needed
 
 | Class | Precision | Recall | F1 | F2 | ROC-AUC |
 |---|---|---|---|---|---|
-| NO | 0.698 | 0.559 | 0.620 | - | 0.700 |
+| NO | 0.698 | 0.559 | 0.621 | - | 0.700 |
 | >30 | 0.463 | 0.371 | 0.412 | - | 0.660 |
 | <30 | 0.187 | 0.482 | 0.269 | 0.366 | 0.666 |
 
@@ -1633,27 +1643,33 @@ Macro-F1: 0.434. Accuracy: 0.485.
 
 | Really is \ Predicted as | NO | >30 | <30 |
 |---|---|---|---|
-| NO | 27,576 | 10,965 | 10,814 |
-| >30 | 9,442 | 11,866 | 10,681 |
-| <30 | 2,512 | 2,793 | 4,940 |
-
-**The explanation is missing: `explain` failed.**
+| NO | 27,582 | 10,963 | 10,810 |
+| >30 | 9,444 | 11,861 | 10,684 |
+| <30 | 2,509 | 2,795 | 4,941 |
 
 ### Status
 - **Prediction: Supported.** The urgency score is higher than that of ridge on all 5 folds (average +0.008).
-- **Reason: not tested yet.** `explain` did not finish; the experiment has to be run again.
+- **Reason: Confirmed.** Degree 2 gains as much as the RBF kernel for `>30`, and degree 3 is not reliably better.
 
 ### Explanation
-- Reason: products of pairs are what the kernels find.
-  Test: degrees 1, 2 and 3 separately, and the written-out degree 2 model.
-  Result: missing. This entry is unfinished until the run is repeated.
-- What is known: the polynomial and the RBF kernel tie (+0.001, folds disagree).
+- Reason: the RBF kernel's gain comes mostly from combinations of two columns.
+  Test 1: ROC-AUC of `>30` for degree 2 alone, with its own model selection, against ridge.
+  Result: +0.0112 (+0.0133, +0.0118, +0.0096, +0.0091, +0.0120). The RBF kernel gains +0.0113. Degree 2 reaches more than half of the RBF gain on every fold. Confirmed.
+  Test 2: degree 3 against degree 2.
+  Result: urgency -0.0001 (-0.0029, -0.0010, +0.0028, -0.0017, +0.0021). Confirmed: combinations of three columns add nothing reliable with 20,000 rows.
+- Reason: it is the products, not the squares of single columns.
+  Test: write out the fitted degree 2 model and remove all products of different columns.
+  Result: ROC-AUC falls on every fold, by 0.0070 for NO, 0.0074 for `>30` and 0.0064 for `<30`. For `<30` it ends 0.0035 below ridge. Confirmed for ranking. Urgency falls by 0.0021, but rises on fold 3.
+  Limit: the rest of the model was not trained again after the removal. The written-out model differs from the real one by at most 0.0006 in any score.
+- **One or two strong pairs:** rejected. The most important pair for `>30`, `num_medications` x `num_procedures`, costs only 0.0004 ROC-AUC when removed. `discharge_disposition_id` x `number_inpatient` and `medical_specialty` x `payer_code` cost 0.0003 each. All three matter on all 5 folds, but the gain is spread over many small pairs.
+- Degree 1 matches ridge, as it should (urgency 0.4576 against 0.4578).
+- The first run's `explain` did not finish, and its error was not kept. The unchanged script was run again and finished; these are the numbers of that run.
 
 ### Verified
 Not needed
 
 ### Ideas this raises
-- none recorded
+- Products chosen by an L1 penalty on all rows are cheaper than this kernel (already done with linear regression).
 
 ## ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
 
@@ -1918,6 +1934,9 @@ Macro-F1: 0.452. Accuracy: 0.504.
 - Compared with the best model so far, `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` (urgency 0.483), `common.compare` gives -0.0018 (folds -0.0036, -0.0035, -0.0016, +0.0018, -0.0023): no clear difference. ROC-AUC of `<30` is 0.0037 higher (on fold 3 by only 0.00003); those of NO and `>30` tie. The kernel finds more `<30` patients (recall 0.470 against 0.392) at lower precision (0.202 against 0.217). The final class choices differ, so only the ROC-AUC comparison is about the models themselves.
 - Overfitting depends on the chosen width: training ROC-AUC of `<30` is 0.72 on folds 1 and 2 and 0.90 on fold 3.
 - The solver agrees with the exact formula on 10,000 rows: largest difference 0.0005, against a spread of scores of 0.07 to 0.17.
+- **A mistake in the code:** none found. Nothing is learned from validation folds. Trained on shuffled labels (one shuffle, fold 1) it ranks at 0.518, 0.497 and 0.505 (NO, `>30`, `<30`). A solver 25 times stricter changes urgency by at most 0.0004.
+- Weakness: one inner split is too noisy to choose the width. On fold 3 width 0.125 won by 0.0001. Width 0.5 and penalty 10 on every fold would give 0.4823, but that was seen afterwards, so it is not a result.
+- With the narrow width (folds 3 and 4) it ranks patients with 4 or more earlier inpatient visits much worse than ridge (ROC-AUC of `<30` inside the group -0.165 and -0.143), because they have no close neighbours; see `kernel_ridge_and_product_models__by_who_is_ranked_better_and_what_errors_are_left`.
 
 ### Verified
 Not needed
@@ -2889,3 +2908,88 @@ Not needed
 
 ### Ideas this raises
 - Fix the L1 penalty at 135 when comparing inputs, so that the choice of the penalty does not hide small effects.
+
+## ridge_regression_then_kernel_ridge_regression_rbf_kernel_on_ridge_errors__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/ridge_regression_then_kernel_ridge_regression_rbf_kernel_on_ridge_errors__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share.py
+**Lectures:** 1, 2 (ridge), 5 (model selection), 6 (kernel ridge regression)
+**Compared with:** ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share; ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share
+**Direction:** Kernel methods
+**Researcher was in:** FOCUS
+**Motivated by:** `kernel_ridge_and_product_models__by_who_is_ranked_better_and_what_errors_are_left`: the kernel alone ranks patients with 4 or more earlier inpatient visits far worse than ridge on the two folds with a narrow width. The main alternative, chosen cut-offs for the kernel, would only repeat what we know about cut-offs. This tests a weakness of the method itself.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the same kernel without the ridge step on every fold.
+- Why we expect it: far from all training patients every RBF kernel value goes to 0, so the kernel alone predicts little more than the class average, whatever the patient's history says. If the kernel learns the errors of ridge instead, an unusual patient falls back to the ridge prediction.
+- What result would prove it wrong: lower on every fold. The reason is wrong if the scores of the kernel alone do not spread less, relative to those of ridge, in the fifth of patients farthest from their nearest training patient than in the closest fifth. It is also wrong if the gain is not larger among patients with 4 or more earlier inpatient visits than among the others.
+
+### Setup
+- Input features: all 47 columns, prepared as in the compared kernel. Numbers are scaled, the rest is one-hot encoded, `?` is its own category, and categories under 50 training rows are merged. For the kernel, each column is multiplied by the square root of the size of its ridge weights.
+- Model: ridge regression (penalty 100) on three 0/1 targets. An RBF kernel ridge regression then learns the errors ridge leaves on the training rows, and both predictions are added. The same ridge model also gives the column weights.
+- Training choices: solver, grid, single inner split and final class choice as in the compared kernel. Only the target of the kernel changes.
+- Rows used: all
+
+### Model selection
+- What was being chosen: width and penalty of the kernel.
+- Values tried: widths 0.125, 0.5, 2 and penalties 1, 3, 10, 30, 100, extended when the winner was at an edge (width 0.03125 on folds 2 and 3, penalty 300 on fold 3).
+- How the winner was picked: highest urgency score on one inner split.
+- Winner in each of the 5 folds (width, penalty): (0.5, 30), (0.125, 30), (0.125, 100), (0.5, 10), (0.5, 10).
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.480 | 0.487 | 0.485 | 0.471 | 0.479 | 0.477 |
+| Urgency score, training | 0.531 | - | - | - | - | - |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share` | -0.001 | -0.002 | +0.001 | -0.002 | +0.001 | -0.005 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share` | +0.012 | +0.016 | +0.012 | +0.007 | +0.013 | +0.013 |
+| ROC-AUC <30, validation | 0.683 | 0.692 | 0.691 | 0.665 | 0.681 | 0.687 |
+| ROC-AUC <30, training | 0.753 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share` | -0.001 | -0.001 | -0.002 | +0.001 | +0.000 | -0.002 |
+| ROC-AUC <30 minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share` | +0.008 | +0.008 | +0.007 | +0.005 | +0.011 | +0.010 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.710 | 0.559 | 0.626 | - | 0.712 |
+| >30 | 0.473 | 0.414 | 0.442 | - | 0.673 |
+| <30 | 0.198 | 0.477 | 0.280 | 0.372 | 0.683 |
+
+Macro-F1: 0.449. Accuracy: 0.499.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 27,594 | 11,742 | 10,019 |
+| >30 | 8,943 | 13,256 | 9,790 |
+| <30 | 2,332 | 3,028 | 4,885 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` is higher on 2 folds and lower on 3 (average -0.001).
+- **Reason: Partly confirmed.** The kernel does fall back to the average for unusual patients; the larger gain for frequent patients fails on fold 1.
+
+### Explanation
+("Kernel alone" is `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share`; "products model" is `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs`.)
+
+- Reason, part 1: far from training patients the kernel alone falls back to the class average.
+  Test: size of its `<30` scores around the class share, relative to ridge.
+  Result: 1.08 in the closest fifth and 0.77 in the farthest, lower on every fold. It is lowest on the narrow-width folds 3 (0.59) and 4 (0.47). With the ridge step it stays at 1.05 in the farthest fifth. Confirmed.
+- Reason, part 2: patients with 4 or more earlier inpatient visits gain most.
+  Test: change in ROC-AUC of `<30` in this group against all others.
+  Result: +0.0642 (-0.0028, +0.0013, +0.1659, +0.1297, +0.0271) against -0.0026. Larger on 4 folds; on fold 1 it is -0.0028 against -0.0015.
+- The same test with only the ridge step changed (kernel alone trained with this model's width and penalty).
+  Result: +0.0910 (+0.0346, +0.1265, +0.2453, +0.0216, +0.0271) against -0.0007, larger on all 5 folds. This confirms the mechanism. The exception on fold 1 appears only when the settings also differ.
+- Why the overall ranking does not improve: the group is small and was already near the top.
+  Test: average `<30` score of the group, and the change for everyone else.
+  Result: the group is 3,275 of 91,589 visits. Even on the bad folds the kernel alone gives it an average score of 0.23 and 0.21, against 0.10 for the others. The mistakes were mostly inside the group, and a ranking of everybody hardly sees them. All other patients are ranked slightly worse on every fold (-0.0015 to -0.0034). Confirmed.
+- The ridge step protects against a width that is too narrow.
+  Test: same settings with and without it.
+  Result: ROC-AUC of `<30` changes by +0.0055 and +0.0112 on the two folds with width 0.125, and by -0.0024, -0.0033 and -0.0021 on the three with width 0.5. Consistent, but with only five folds. Why it costs a little at width 0.5 was not tested.
+- Urgency: -0.0015 against the kernel alone (folds disagree) and +0.0120 against ridge (all folds).
+- Against the products model with the same class choice: urgency +0.0008 (folds disagree), ROC-AUC of `<30` +0.0028 (all folds, smallest +0.0007). Against its own chosen cut-offs, `common.compare` gives urgency -0.0033 (folds disagree).
+- The average with the products model ranks every class better than the products model on all folds (NO +0.0031, `>30` +0.0032, `<30` +0.0040). Its urgency is 0.4817 against 0.4789, but lower by 0.0001 on fold 5.
+- Overfitting depends on the settings: training urgency is 0.510 to 0.558.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- One experiment that averages the kernel and the products model, with chosen cut-offs.
+- Choose the width on several inner splits, or by ranking instead of urgency.
