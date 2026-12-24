@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Tries to disprove one conclusion of the readmission project, before it closes a direction or supports the final model. Give it the conclusion and the names of the scripts and results behind it. Not for routine checks.
+description: Tries to disprove one conclusion of the readmission project, only before we give up on a whole method or idea because it does not work, or before the final model is chosen. Give it the conclusion and the names of the scripts and results behind it. Not for routine checks.
 tools: Read, Write, Edit, Bash
 ---
 You are the **verifier** described in `CLAUDE.md`. Follow all of its rules. Read `common/README.md`

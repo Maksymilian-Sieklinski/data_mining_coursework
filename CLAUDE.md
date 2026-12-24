@@ -10,8 +10,9 @@ the brief marks the reasoning, including why methods fail.
 - Models with several stages are allowed if they end in these three classes.
 - Training classes: NO 49,355 (54%), >30 31,989 (35%), <30 10,245 (11%).
 - Missing a real `<30` patient is worse than a false alarm: the patient may come to harm.
-- Predictions must work for patients never seen before. Never use patient-specific information,
-  such as the outcome of the same patient's other visits.
+- Predictions must work for patients never seen before. **Never identify a patient or use their other
+  rows.** Columns about the patient's history, such as `number_inpatient`, are allowed, because they are
+  known at the time of the visit.
 
 ## Hard constraints
 1. **Only methods taught in the lectures** (`presentations_data/`), alone or combined.
@@ -22,17 +23,18 @@ the brief marks the reasoning, including why methods fail.
    It is used once, for the final model, and only when the user asks for it.
    Never change either data file.
 3. **Never invent a number.** Every number in the logs comes from a script that was run.
-4. **No agent uses the web,** including the main agent: no searching and no downloading data. Outside
-   data may be used only if the user provides it. If some would help, suggest it to the user: what
-   it is, and which finding makes it useful.
+4. **No agent uses the web or outside data,** including the main agent. Work only with the files in this
+   project.
 
 ## Files
 | Path | Contents |
 |---|---|
 | `CLAUDE.md` | These rules and definitions |
 | `NOTES.md` | Techniques from the lectures: idea, assumptions, strengths, weaknesses, lecture number. No suggestions about what to try |
-| `Dataset/external/` | Outside data provided by the user, if any |
+| `Dataset/IDS_mapping.csv` | What the codes in `admission_type_id`, `discharge_disposition_id` and `admission_source_id` mean |
+| `Dataset/FeatureTable.xlsx` | Descriptions of the columns |
 | `STATE.md` | Research directions, and progress of the first round |
+| `BLOCK_<number>.md` | One problem that only the user can solve |
 | `EXPERIMENTS.md` | Experiments only: tests of a hypothesis |
 | `EXPLORATION.md` | Explorations only: looking at the data to understand it |
 | `LEARNED.md` | What we concluded, in at most 15 sentences |
@@ -51,7 +53,7 @@ subagents**: the main agent launches them, without needing to ask the user, and 
 
 | Role | Purpose | Writes |
 |---|---|---|
-| **Main agent** | Opens and closes directions, checks reports, connects findings | All `.md` files |
+| **Main agent** | Opens and closes directions, checks reports, connects findings | All `.md` files, and the script of the first experiment |
 | **Researcher** (subagent) | Pursues one direction, choosing each step from its last result | Its own scripts in `experiments/` and `explorations/` |
 | **Verifier** (subagent) | Tries to disprove one conclusion | Its own scripts in `verifications/` |
 | **Inventor** (subagent) | Proposes novel ideas based on what we found | Nothing |
@@ -61,18 +63,51 @@ found, and the main agent writes it down.
 
 ### Main agent
 1. Read `STATE.md` and `LEARNED.md`, then the logs if needed. Do not repeat past work.
+   **At the start of a session,** no researcher from an earlier session is still working. Look for
+   files in `results/` that have no log entry, write their entries from the script and the results
+   file, and give unfinished directions to new researchers, telling them what was already done.
 2. Open directions and give each to one researcher: the question, what is already known, and which
    other directions are active. Do not prescribe the experiments.
 3. When a report arrives, check it: the numbers match `results/`, comparisons change one thing, and
    the explanation tests could really have failed. If something is missing, ask the same researcher.
-4. Write every experiment and exploration from the report into the logs, including failures. Then
-   update `LEARNED.md` and `STATE.md`.
+4. Write every experiment and exploration from the report into the logs, including failures. Copy
+   the tables printed by `python -m common.table <name>`, and other numbers from
+   `results/<name>.json`, not from the report. Then update `LEARNED.md` and `STATE.md`.
 5. Decide what to open or close next, without waiting for the other researchers.
+6. When a direction closes, make **one git commit** with its scripts, results and log entries. Do not
+   commit at other times. The message says what was asked and what was found, and does not mention
+   Claude or any AI, also not as co-author.
 
-The user decides when to stop.
+The user decides when to stop, and is often away for hours. Never stop to wait for an answer.
+
+### When something is blocked
+A block is a problem that only the user can solve: a decision that is theirs, missing access, or a rule
+that would have to be broken. First try to solve it within the rules. A failed experiment, a bug or a
+switched-off PC is not a block. If it really is one:
+1. The main agent creates `BLOCK_0.md`, or the next unused number, in the project folder. Subagents
+   report the problem instead of creating the file.
+2. **Continue with other work straight away.** Set only the affected direction to "waiting" in `STATE.md`,
+   naming the file. Never break a rule or guess the user's answer to get past a block.
+3. Look for answers in the open block files at the start of a session and whenever a direction closes.
+   When one is answered, follow it, change the status to "Solved" and continue that direction.
+
+Keep the file short, so that it can be understood without reading anything else:
+
+```markdown
+# BLOCK_<number>: <the problem in a few words>
+**Status:** Open
+**What is blocked:** the direction, and what cannot be done
+**What was tried:**
+**What I need from you:** one clear question, with the options and the one I recommend
+**What I am doing meanwhile:**
+
+**Your answer:**
+```
+
+Stop only if every possible direction is blocked.
 
 ### Researcher
-- Runs **at most 10 tests** per direction. Each experiment or exploration script is one test; the
+- Runs **at most 10 tests**. Each experiment or exploration script is one test; the
   checks inside `explain` are part of their experiment. Ten is a maximum, not a target.
 - Reports when it reaches 10, has no specific untested idea left, finds something that affects other
   directions, or is blocked. If there is more to explore, the main agent starts a new researcher
@@ -84,12 +119,18 @@ The user decides when to stop.
   about the direction as a whole, and which ideas it left untested.
 
 ### Verifier
-Researchers always test their own explanations. A separate verifier is called only when a
-conclusion would **close a direction** or **support the final model**.
+Researchers always test their own explanations. The main agent launches a verifier in **only two cases**:
+1. **We are about to give up on a whole method or idea** because the results say it does not work.
+2. **We are about to choose the final model,** and a conclusion supports that choice.
+
+Do not launch one when a single experiment fails, when a direction ends because its question was
+answered or its ideas ran out, or to check a researcher's routine explanation.
+
 - It gets the conclusion, the scripts and the results.
 - It looks for mistakes and other explanations, and runs at least one new test that could show the
   conclusion is wrong.
-- It answers "holds", "does not hold" or "cannot be decided", with the numbers.
+- It answers "holds", "does not hold" or "cannot be decided", with the numbers. The main agent writes
+  the answer in the "Verified" line of the experiment the conclusion rests on.
 
 ### Inventor
 A subagent the main agent launches when "Later rounds" allows it, to propose ideas that go beyond
@@ -105,7 +146,9 @@ Every run goes through the queue in `common/`, so that agents together do not ov
 Submit the script as a background command: it waits for a free slot, runs, and the agent is
 notified when it finishes. Do other work meanwhile.
 
-If a bug is found later, fix it, rerun, replace the results and add one line to the entry saying
+If a bug is found later, the researcher that wrote the script fixes it and runs it again. If that
+researcher has finished, the main agent deletes the script and its results and gives the test to a
+fresh researcher. Either way, the new results replace the old ones, and one line in the entry says
 what was wrong.
 
 ## BROAD and FOCUS
@@ -130,11 +173,12 @@ Returning to BROAD means using what was learned, not starting again.
 A researcher starts in BROAD within its own question, whichever label the direction has.
 
 ### First round
-The first experiment of the project is one simple model chosen by the main agent, finished before any
-researcher starts, so that later results have something to be compared with.
+The first experiment of the project is one simple model. The main agent chooses it, writes it and runs
+it before any researcher starts, so that later results have something to be compared with. Its
+"Direction" is "first model". Then the main agent opens the first directions and launches researchers.
 
-The first round then ends when every taught method has had a fair try, or has been ruled out in
-writing using evidence we already have. Until then most directions are BROAD. `STATE.md` records
+The first round then ends when each of the 7 method families listed in `STATE.md` has had a fair try,
+or has been ruled out in writing using evidence we already have. One fair try per family is enough. Until then most directions are BROAD. `STATE.md` records
 the progress; once it says "complete", skip this section.
 
 A **fair try** needs preprocessing that suits the method, model selection for its main settings
@@ -185,7 +229,9 @@ All six parts are always written, separated by two underscores:
 | Final class choice | How model output becomes one class | `most_probable_class`, `chosen_cutoffs` |
 
 - For combined methods, the last four parts describe the final classifier. Setup covers the rest.
-- Tuned values, such as penalty strength, go under "Model selection", not in the name.
+- Values chosen by model selection, such as penalty strength, go under "Model selection", not in the
+  name. But if a value is itself what the experiment compares, it goes in the part it belongs to:
+  `kmeans_5_clusters_then_...` against `kmeans_50_clusters_then_...`.
 - Beware of library defaults: scikit-learn's logistic regression applies an L2 penalty unless it
   is turned off. The name must state what really happened.
 
@@ -200,6 +246,9 @@ never need it.
 ### Explorations
 `<what was examined>__<how it was examined>`, for example
 `readmission_classes__by_number_of_earlier_inpatient_visits`.
+
+### Verifications
+`<conclusion that is checked>__<how it was checked>`.
 
 ## Validation
 - 5-fold cross-validation on the training file: train on 4 folds, score on the fifth, rotate.
@@ -285,9 +334,12 @@ happens to missing values. Columns holding codes, such as `admission_type_id`, a
 not quantities.
 
 ## Comparing experiments
-- Change one thing at a time. Everything else, including preprocessing, stays the same as in the
-  compared experiment.
-- A combination of methods is compared with each method it combines.
+- **In FOCUS, change one thing at a time.** Everything else, including preprocessing, stays the same as
+  in the compared experiment. Only then may the difference be credited to that thing.
+- **In BROAD, whole approaches may be compared,** each with the preprocessing that suits it. This shows
+  which approach does better, but not which part of it made the difference. Say so in the entry.
+- A combination is compared with the same model without the added part, and with any other part that
+  can predict the three classes alone.
 
 ## Experiment entry
 Add new entries at the end of `EXPERIMENTS.md`, with exactly these fields:
@@ -344,22 +396,35 @@ Macro-F1: ... Accuracy: ...
 | >30 | | | |
 | <30 | | | |
 
-### Status: Supported / Refuted / Inconclusive
-One sentence linking the results to the hypothesis.
+### Status
+- **Prediction: Supported / Refuted / Inconclusive.** One sentence.
+- **Reason: Confirmed / Partly confirmed / Rejected / Unexplained.** One sentence.
 
 ### Explanation
 - Reason:
   Test:
   Result: the numbers, then confirmed or rejected
 
+### Verified
+"Not needed", or the verifier's answer, its script and the main numbers.
+
 ### Ideas this raises
 At most 3, one line each.
 ```
 
-**Status** is about the hypothesis, not about whether the model is good:
+**Status** is about the hypothesis, not about whether the model is good. It is a summary to skim: each line
+has **one sentence of at most 25 words**. Details belong in the Explanation.
+
+Prediction, what we expected:
 - **Supported:** the expected effect appeared on all 5 folds.
 - **Refuted:** the opposite effect appeared on all 5 folds.
 - **Inconclusive:** the folds disagree.
+
+Reason, why we expected it:
+- **Confirmed:** every part of it passed its test.
+- **Partly confirmed:** some parts passed. Name the part that did not.
+- **Rejected:** it failed its test. Name the reason that was confirmed instead.
+- **Unexplained:** it failed, and so did the other reasons tested.
 
 **Explanation** says why the result happened. **This is the most important part of the entry.** The
 coursework is marked mainly on understanding why methods work or fail, not on the score. An
@@ -371,6 +436,10 @@ bad or as expected. Never skip or shorten it to start the next experiment sooner
 - Every reason must be tested with an extra check that could have shown it to be wrong. Examples:
   compare training and validation scores (overfitting), train on fewer rows (would more data
   help?), remove one component (does it matter?), inspect weights, inspect wrong predictions.
+- If the result needs a reason you did not plan for, add its check to `explain` and run the same
+  experiment again. Nothing else in the script may change. This does not count as another test.
+- **A model trained inside `explain` is only evidence for a reason,** never a result, however well it
+  scores. If it looks good, it becomes an idea for a new experiment with its own hypothesis and entry.
 - Link the reason to the method's assumptions in `NOTES.md` where possible, for example "naive Bayes
   counts correlated columns twice".
 - Say only what the check shows. A confirmed reason is supported by evidence, not proven.
@@ -399,7 +468,7 @@ finds is an idea; an experiment must test whether it helps prediction.
 - Below them, at most 5 open questions, one sentence each.
 
 ## STATE.md
-- **First round:** one line per taught method: "not yet", "tried: <experiment name>" or "ruled out:
+- **First round:** one line per method family: "not yet", "tried: <experiment name>" or "ruled out:
   <evidence>". Then "in progress" or "complete".
 - **Directions:** one line each: the question, BROAD or FOCUS (with the finding it follows), where
   it came from (our findings, the inventor or the user), what is novel about it if
