@@ -1,0 +1,2981 @@
+{
+ "name": "patterns_of_empty_fields__by_whether_late_returns_are_missing_or_all_returns_differ",
+ "kind": "exploration",
+ "script": "explorations/patterns_of_empty_fields__by_whether_late_returns_are_missing_or_all_returns_differ.py",
+ "motivated_by": "`linear_regression__number_levels_plus_products_of_administrative_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs`\nfound NO at 0.70 and >30 at 0.19 for one pattern of empty fields and 0.47 and 0.44 for another, while <30 hardly moved, but it did not hold the\npatients fixed. What the pattern does must be known before asking how much is lost on a new pattern, because it decides what a remedy could be.",
+ "mode": "BROAD",
+ "question": "With the patient held fixed by a model without administrative columns, which single number per pattern describes the outcomes best on new patients?\nIf late returns are missing, it multiplies the probability of >30, gives the rest to NO and leaves <30 alone. If patients or their habits differ, it shifts the odds\nof returning, so <30 and >30 move together. Expected: the first wins on every fold for patients sent home, and after a transfer a shift of timing is also needed.",
+ "machine": "pc",
+ "seconds": 56.5,
+ "peak_memory_gb": 0.39,
+ "findings": {
+  "letters": "P payer, S specialty, T type, O admission source, W weight; dash = empty",
+  "gain in validation log loss over no pattern, times 1000, one value per fold": {
+   "one number per pattern, everybody": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     2.4768161311697456,
+     2.693075392361309,
+     2.611029804615971,
+     2.6994330573554457,
+     2.492848311239814
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     2.3618536734291715,
+     2.858313439468012,
+     3.120502298542979,
+     2.650536602097092,
+     2.412733713778218
+    ],
+    "odds of returning, timing fixed": [
+     1.9860672544007507,
+     2.4009758598119615,
+     2.9972020862823014,
+     2.3212786931835785,
+     2.283099371089638
+    ],
+    "timing, returning fixed": [
+     0.20310024790775277,
+     0.4311143811840849,
+     0.31212984504778124,
+     0.719312318847102,
+     0.16428162554413014
+    ],
+    "odds of <30 only": [
+     -0.08696423709923355,
+     0.1530543386228527,
+     0.28044601690493387,
+     0.45015440816408825,
+     -0.00486706492524609
+    ],
+    "two numbers: returning and timing": [
+     2.189167502308505,
+     2.8320902409960467,
+     3.3093319313300826,
+     3.0405910120306805,
+     2.4473809966337687
+    ]
+   },
+   "one number per pattern, home": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     2.853095438413094,
+     3.079462066763106,
+     2.7840335788490145,
+     3.045295299015467,
+     2.7132373330101798
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     2.901207955534954,
+     3.1977731934347364,
+     3.1730063045753565,
+     3.0131698978839543,
+     2.698634885838689
+    ],
+    "odds of returning, timing fixed": [
+     2.5301171641114477,
+     2.8282452281039023,
+     2.8866729462862337,
+     2.480922096509068,
+     2.1972356156247517
+    ],
+    "timing, returning fixed": [
+     -0.17674055575177466,
+     0.10119150934092837,
+     0.3288459607938843,
+     0.6525880267923913,
+     -0.16980710631551607
+    ],
+    "odds of <30 only": [
+     -0.520606845258208,
+     -0.04324541781814429,
+     0.06404658391782823,
+     0.090568524001425,
+     -0.7216895886873193
+    ],
+    "two numbers: returning and timing": [
+     2.353376608359674,
+     2.929436737444831,
+     3.215518907080117,
+     3.1335101233014604,
+     2.0274285093092357
+    ]
+   },
+   "one number per pattern, transferred": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     1.333823662639668,
+     1.5995205078597774,
+     2.557238860138646,
+     1.8259273082245755,
+     2.5443429018819517
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     0.9740492088775224,
+     1.6573684690816173,
+     3.631862128015785,
+     1.9712267679612736,
+     2.4949862851796127
+    ],
+    "odds of returning, timing fixed": [
+     0.33679345789084947,
+     0.9063670973212199,
+     4.027605501217075,
+     2.2266376723300967,
+     3.8410014631414238
+    ],
+    "timing, returning fixed": [
+     1.9985234653192456,
+     1.3665761676921675,
+     0.27356681727743515,
+     1.5476852874727887,
+     1.2672505098266074
+    ],
+    "odds of <30 only": [
+     1.6556497214759278,
+     0.8065397867105043,
+     1.0891858685789995,
+     2.1721464028019324,
+     2.490412967490767
+    ],
+    "two numbers: returning and timing": [
+     2.3353169232100983,
+     2.272943265013391,
+     4.301172318494512,
+     3.7743229598028862,
+     5.108251972968034
+    ]
+   },
+   "one number per pattern, other": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     2.1031317494538944,
+     1.9679262521631897,
+     1.049196212089829,
+     1.6993104806274701,
+     0.33022975684643524
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     1.139401341177166,
+     2.846906727536273,
+     1.1642496301841774,
+     0.9748732733911545,
+     -0.4334603318856017
+    ],
+    "odds of returning, timing fixed": [
+     1.4366092372945518,
+     2.342363139041848,
+     1.1971731473029978,
+     1.0417427142678368,
+     -1.033224273959835
+    ],
+    "timing, returning fixed": [
+     -1.1785101195281855,
+     1.0458379986581137,
+     0.2549446287232931,
+     -0.8368587866629592,
+     0.3298839683189039
+    ],
+    "odds of <30 only": [
+     -0.8223758838514232,
+     0.2664101725166703,
+     0.15130239251977806,
+     -0.6672953388451285,
+     0.011131953951293
+    ],
+    "two numbers: returning and timing": [
+     0.25809911776636546,
+     3.3882011376999617,
+     1.4521177760262938,
+     0.2048839276048698,
+     -0.7033403056409319
+    ]
+   },
+   "one number per pattern and place, everybody": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     2.067971670748739,
+     2.411550538255104,
+     1.879812853147486,
+     2.6148026623187173,
+     1.7971060252171556
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     2.3560807831623176,
+     3.0506284581025995,
+     2.3995506408911935,
+     2.656967158274685,
+     1.6041596335336639
+    ],
+    "odds of returning, timing fixed": [
+     2.4477979312154705,
+     2.6279761563029775,
+     2.5454961523970807,
+     2.210779048989894,
+     1.2557941499322725
+    ],
+    "timing, returning fixed": [
+     0.5701593353443818,
+     0.7212001472894681,
+     0.3977308624152249,
+     1.3817219796297153,
+     1.004632915362287
+    ],
+    "odds of <30 only": [
+     0.6970077447571409,
+     0.2854336454077023,
+     0.6697721291983916,
+     0.9914647040310622,
+     0.6746445983959243
+    ],
+    "two numbers: returning and timing": [
+     3.0179572665598533,
+     3.3491763035924462,
+     2.9432270148123045,
+     3.5925010286196084,
+     2.26042706529456
+    ]
+   },
+   "one number per pattern and place, home": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     2.6327903715782695,
+     2.5880997840956272,
+     2.8073531789570714,
+     3.2513834154740167,
+     1.9432365988298081
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     2.5655424038154604,
+     2.982963320777116,
+     3.183214355146839,
+     3.2435566759804226,
+     1.8360264002127602
+    ],
+    "odds of returning, timing fixed": [
+     2.301553202802717,
+     2.666957310141439,
+     3.040206497363811,
+     2.673370665464817,
+     1.3188698889519228
+    ],
+    "timing, returning fixed": [
+     -0.03323410599488113,
+     0.09974891368947096,
+     0.18030765535273868,
+     0.7160223878631335,
+     0.48305758463909415
+    ],
+    "odds of <30 only": [
+     -0.28166604881105717,
+     -0.08482378518050412,
+     0.07077689755082554,
+     0.13819843763667308,
+     -0.015858945753365265
+    ],
+    "two numbers: returning and timing": [
+     2.268319096807837,
+     2.7667062238309112,
+     3.2205141527165484,
+     3.3893930533279484,
+     1.8019274735910178
+    ]
+   },
+   "one number per pattern and place, transferred": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     -0.05332086001633205,
+     0.6454792195138364,
+     -0.4007035124584668,
+     0.11117995226907867,
+     2.232072376380669
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     1.4047183602427393,
+     1.9880258838671934,
+     0.5948522387150424,
+     0.07678052903940358,
+     1.046375310943332
+    ],
+    "odds of returning, timing fixed": [
+     1.8865425902802841,
+     0.8591525976276522,
+     1.511582644889843,
+     0.45975374222225635,
+     0.25390742714377085
+    ],
+    "timing, returning fixed": [
+     2.931338575610655,
+     2.4575731800672336,
+     1.266969181530372,
+     5.20700477975518,
+     3.2982673689618616
+    ],
+    "odds of <30 only": [
+     3.5079440573247074,
+     1.1491603111835473,
+     1.860967041464338,
+     6.072775130912318,
+     2.8025632145195662
+    ],
+    "two numbers: returning and timing": [
+     4.817881165890937,
+     3.3167257776948826,
+     2.7785518264202156,
+     5.666758521977436,
+     3.552174796105632
+    ]
+   },
+   "one number per pattern and place, other": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     2.6188781149935925,
+     5.378887710755499,
+     -0.8979337053010344,
+     3.1487818595052803,
+     -0.6932416235694066
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     3.0118325485851334,
+     6.444278248470313,
+     -0.29022311706427856,
+     3.8731351676990426,
+     0.9417962077213157
+    ],
+    "odds of returning, timing fixed": [
+     5.349354673882534,
+     6.87481841224984,
+     0.5515593084883895,
+     2.417734308126289,
+     3.3162636422333645
+    ],
+    "timing, returning fixed": [
+     -0.2788233582492639,
+     1.9460178194813453,
+     0.10878423640034987,
+     -2.3765148660815023,
+     -0.2435833001785764
+    ],
+    "odds of <30 only": [
+     2.1127436439466614,
+     1.460055616125523,
+     3.254444826516915,
+     -4.298108589598634,
+     1.4168075964157283
+    ],
+    "two numbers: returning and timing": [
+     5.070531315633272,
+     8.820836231731187,
+     0.6603435448887378,
+     0.04121944204478652,
+     3.0726803420547872
+    ]
+   },
+   "shuffled patterns, per pattern and place, everybody": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     -0.007253479425815353,
+     -0.31782836385582036,
+     -0.04250213137104269,
+     -0.05521743136150458,
+     0.4976794633377113
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     -0.029092292632574183,
+     -0.3392244078820491,
+     -0.1440746729067512,
+     -0.21442852369655796,
+     0.11632436035530049
+    ],
+    "odds of returning, timing fixed": [
+     0.21891553097985175,
+     -0.2255442824334614,
+     -0.024582525191900663,
+     -0.24515023769919048,
+     0.05465416763973998
+    ],
+    "timing, returning fixed": [
+     -0.17682567540859298,
+     -0.5156244383250845,
+     -0.2997503257206551,
+     -0.20274988427140067,
+     -0.21859031403758852
+    ],
+    "odds of <30 only": [
+     0.011287953862451022,
+     -0.5592486780603879,
+     -0.16113124019182154,
+     -0.2698670517813223,
+     -0.18776740596081556
+    ],
+    "two numbers: returning and timing": [
+     0.042089855571258585,
+     -0.7411687207585457,
+     -0.3243328509125575,
+     -0.44790012197059453,
+     -0.16393614639784929
+    ]
+   },
+   "shuffled patterns, per pattern and place, home": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     0.14979778883193598,
+     -0.1479010324522504,
+     -0.03264495000900476,
+     -0.281338873420563,
+     0.2301568201223996
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     -0.0073778196122349865,
+     -0.28699531789323934,
+     0.016796109142683462,
+     -0.3037775275606071,
+     0.06264450627254013
+    ],
+    "odds of returning, timing fixed": [
+     0.10449890005429183,
+     -0.38505150146197076,
+     0.05776803872914761,
+     -0.3424892975907555,
+     0.0876498213377693
+    ],
+    "timing, returning fixed": [
+     -0.058411982913881055,
+     -0.4355422223956774,
+     -0.2936554892821568,
+     -0.01574426850271875,
+     -0.3248026269398101
+    ],
+    "odds of <30 only": [
+     0.013807202598229354,
+     -0.6276948563098766,
+     -0.232079210661832,
+     -0.04735839026627121,
+     -0.33366947457624474
+    ],
+    "two numbers: returning and timing": [
+     0.04608691714041119,
+     -0.8205937238576482,
+     -0.23588745055301125,
+     -0.35823356609347695,
+     -0.23715280560204108
+    ]
+   },
+   "shuffled patterns, per pattern and place, transferred": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     -0.47711243306282614,
+     -0.8618998385962033,
+     -0.2306313584463417,
+     0.04654983067466017,
+     2.1046789264418764
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     -0.07714921773326171,
+     -0.3434762654357104,
+     -0.9612911269076062,
+     -0.6475569534146957,
+     0.5196659929182608
+    ],
+    "odds of returning, timing fixed": [
+     0.35926542577260384,
+     0.5174576969241043,
+     -0.6351746074042833,
+     -0.4223869789037833,
+     -0.25048675786087665
+    ],
+    "timing, returning fixed": [
+     -0.4598932270587213,
+     -0.5805443538482611,
+     -0.4268477884485152,
+     -0.6585301336843156,
+     0.18084949867281927
+    ],
+    "odds of <30 only": [
+     -0.11198331583548109,
+     -0.1883549044605801,
+     -0.18861532888639457,
+     -0.49084360959124146,
+     -0.13147565017244814
+    ],
+    "two numbers: returning and timing": [
+     -0.10062780128612053,
+     -0.06308665692415469,
+     -1.0620223958527983,
+     -1.0809171125881032,
+     -0.06963725918806052
+    ]
+   },
+   "shuffled patterns, per pattern and place, other": {
+    "no pattern": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "late returns missing: >30 multiplied, rest to NO": [
+     -0.18296612949738492,
+     -0.4722693226885546,
+     0.3883535827030796,
+     1.8427140915556448,
+     -1.2773435297786275
+    ],
+    "odds of >30 against NO, <30 fixed": [
+     -0.09973485519615984,
+     -0.8112043484183858,
+     0.5586756681972034,
+     1.7902265135964697,
+     -0.4530333657043677
+    ],
+    "odds of returning, timing fixed": [
+     0.9005450182283881,
+     -0.6856438483296111,
+     0.8752006616156042,
+     1.1577934711210602,
+     0.5554250587924259
+    ],
+    "timing, returning fixed": [
+     -0.5044804433447719,
+     -1.0871855874748153,
+     -0.0030807098514390513,
+     -0.7872980111791656,
+     -0.2945277639850931
+    ],
+    "odds of <30 only": [
+     0.32572815827386237,
+     -0.8922966780139504,
+     0.6185358806151059,
+     -1.8171698525299727,
+     1.005719247850567
+    ],
+    "two numbers: returning and timing": [
+     0.39606457488361835,
+     -1.7728294358044292,
+     0.8721199517641621,
+     0.3704954599418865,
+     0.2608972948073335
+    ]
+   }
+  },
+  "numbers per pattern (logarithms)": {
+   "one number per pattern, fold 1": {
+    "-----": {
+     "late returns missing: >30 multiplied, rest to NO": -0.057886606262341364,
+     "odds of >30 against NO, <30 fixed": -0.048987097813417806,
+     "odds of returning, timing fixed": -0.068905175353417,
+     "timing, returning fixed": -0.09701283124850331,
+     "odds of <30 only": -0.10133500172657525
+    },
+    "---O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.23163230251796,
+     "odds of >30 against NO, <30 fixed": 0.4058574871564813,
+     "odds of returning, timing fixed": 0.4735959506936308,
+     "timing, returning fixed": 0.21098206754453275,
+     "odds of <30 only": 0.44939849738056337
+    },
+    "--T--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.2022032455448692,
+     "odds of >30 against NO, <30 fixed": 0.3768890318443923,
+     "odds of returning, timing fixed": 0.3317757124417559,
+     "timing, returning fixed": -0.1143236459337049,
+     "odds of <30 only": 0.048343703695769284
+    },
+    "--TO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.031936119096394024,
+     "odds of >30 against NO, <30 fixed": -0.04503924686206391,
+     "odds of returning, timing fixed": -0.003398713986786349,
+     "timing, returning fixed": 0.15658945075823835,
+     "odds of <30 only": 0.13264846269150085
+    },
+    "-S---": {
+     "late returns missing: >30 multiplied, rest to NO": 0.10765075953373116,
+     "odds of >30 against NO, <30 fixed": 0.30421203166337435,
+     "odds of returning, timing fixed": 0.24530323245867,
+     "timing, returning fixed": -0.2136091049777218,
+     "odds of <30 only": -0.06721270614448596
+    },
+    "-S-O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.156402815849894,
+     "odds of >30 against NO, <30 fixed": 0.3189235987592505,
+     "odds of returning, timing fixed": 0.2859622656208946,
+     "timing, returning fixed": -0.12178152139147891,
+     "odds of <30 only": 0.06523241786322763
+    },
+    "-ST--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.14673369394413344,
+     "odds of >30 against NO, <30 fixed": 0.3774366819587257,
+     "odds of returning, timing fixed": 0.3074027184654791,
+     "timing, returning fixed": -0.15490916035238858,
+     "odds of <30 only": 0.011908733596385364
+    },
+    "-STO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.01598409406732481,
+     "odds of >30 against NO, <30 fixed": -0.007231941368307837,
+     "odds of returning, timing fixed": 0.0077091599870324585,
+     "timing, returning fixed": 0.07214358924246686,
+     "odds of <30 only": 0.06432233526939943
+    },
+    "P----": {
+     "late returns missing: >30 multiplied, rest to NO": -0.6211033364430855,
+     "odds of >30 against NO, <30 fixed": -1.0177412848954746,
+     "odds of returning, timing fixed": -0.7666416763938585,
+     "timing, returning fixed": 0.7103860926244485,
+     "odds of <30 only": 0.030796438633401372
+    },
+    "P--O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.15706552244114041,
+     "odds of >30 against NO, <30 fixed": 0.37895404205728034,
+     "odds of returning, timing fixed": 0.2870278507966827,
+     "timing, returning fixed": -0.42663481369146566,
+     "odds of <30 only": -0.237624859104965
+    },
+    "P-TO-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.018418392633541135,
+     "odds of >30 against NO, <30 fixed": 0.07531079426349323,
+     "odds of returning, timing fixed": 0.0611667967003992,
+     "timing, returning fixed": -0.04533052111909704,
+     "odds of <30 only": -0.009507180383517472
+    },
+    "P-TOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.12016203111265669,
+     "odds of >30 against NO, <30 fixed": 0.28980880081818283,
+     "odds of returning, timing fixed": 0.2991109795690341,
+     "timing, returning fixed": 0.03250109986637903,
+     "odds of <30 only": 0.17500748811619782
+    },
+    "PS---": {
+     "late returns missing: >30 multiplied, rest to NO": -0.4257011537181617,
+     "odds of >30 against NO, <30 fixed": -0.737541919129669,
+     "odds of returning, timing fixed": -0.6798968312669499,
+     "timing, returning fixed": 0.2124094676988513,
+     "odds of <30 only": -0.20040643620999904
+    },
+    "PST--": {
+     "late returns missing: >30 multiplied, rest to NO": -0.4522108811117282,
+     "odds of >30 against NO, <30 fixed": -0.7185513101821086,
+     "odds of returning, timing fixed": -0.6076394963853279,
+     "timing, returning fixed": 0.42462802696893825,
+     "odds of <30 only": -0.0653161159306221
+    },
+    "PSTO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.0899020181264886,
+     "odds of >30 against NO, <30 fixed": -0.1697349140042193,
+     "odds of returning, timing fixed": -0.1702877100816396,
+     "timing, returning fixed": 0.003875010461372778,
+     "odds of <30 only": -0.09436343403049836
+    },
+    "PSTOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.15618990266008173,
+     "odds of >30 against NO, <30 fixed": 0.36290423854967274,
+     "odds of returning, timing fixed": 0.3122252628177471,
+     "timing, returning fixed": -0.30772760427644,
+     "odds of <30 only": -0.13391870446956056
+    }
+   },
+   "one number per pattern, fold 2": {
+    "-----": {
+     "late returns missing: >30 multiplied, rest to NO": 0.01354113268019565,
+     "odds of >30 against NO, <30 fixed": 0.10159618579549197,
+     "odds of returning, timing fixed": 0.08036299661973186,
+     "timing, returning fixed": -0.10847172796610417,
+     "odds of <30 only": -0.0406981434369234
+    },
+    "---O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.18281853419984873,
+     "odds of >30 against NO, <30 fixed": 0.40700499159171616,
+     "odds of returning, timing fixed": 0.4541766679040386,
+     "timing, returning fixed": 0.1216721854832194,
+     "odds of <30 only": 0.3905613538967522
+    },
+    "--T--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.17340279041749554,
+     "odds of >30 against NO, <30 fixed": 0.4116801958266498,
+     "odds of returning, timing fixed": 0.3731372747756667,
+     "timing, returning fixed": -0.09846107592930367,
+     "odds of <30 only": 0.07370704900968822
+    },
+    "--TO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.02248143658094497,
+     "odds of >30 against NO, <30 fixed": -0.02433770932543684,
+     "odds of returning, timing fixed": 0.020295722191811468,
+     "timing, returning fixed": 0.1533340737535614,
+     "odds of <30 only": 0.1500543156213183
+    },
+    "-S---": {
+     "late returns missing: >30 multiplied, rest to NO": 0.09954469994714056,
+     "odds of >30 against NO, <30 fixed": 0.2753171030890971,
+     "odds of returning, timing fixed": 0.22781326477275785,
+     "timing, returning fixed": -0.14415393854765768,
+     "odds of <30 only": -0.016271461607363497
+    },
+    "-S-O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.173915079979343,
+     "odds of >30 against NO, <30 fixed": 0.34563677997483233,
+     "odds of returning, timing fixed": 0.2988431254091353,
+     "timing, returning fixed": -0.19324863400295197,
+     "odds of <30 only": 0.003874604398029625
+    },
+    "-ST--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.08383095663244763,
+     "odds of >30 against NO, <30 fixed": 0.23573050356487016,
+     "odds of returning, timing fixed": 0.20825079575247252,
+     "timing, returning fixed": -0.013115439059003685,
+     "odds of <30 only": 0.09077846938163453
+    },
+    "-STO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.028300006787277586,
+     "odds of >30 against NO, <30 fixed": -0.03348726973630277,
+     "odds of returning, timing fixed": -0.01753194669463967,
+     "timing, returning fixed": 0.061714630845774984,
+     "odds of <30 only": 0.04466752322737065
+    },
+    "P----": {
+     "late returns missing: >30 multiplied, rest to NO": -0.5868081651898088,
+     "odds of >30 against NO, <30 fixed": -0.9647425870760564,
+     "odds of returning, timing fixed": -0.7276633637606674,
+     "timing, returning fixed": 0.698764704160892,
+     "odds of <30 only": 0.07360708563430014
+    },
+    "P--O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.15675734377490416,
+     "odds of >30 against NO, <30 fixed": 0.36342765949616623,
+     "odds of returning, timing fixed": 0.28461292432834556,
+     "timing, returning fixed": -0.3326196991114408,
+     "odds of <30 only": -0.1589659698486634
+    },
+    "P-TO-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.021545517178613353,
+     "odds of >30 against NO, <30 fixed": 0.08340409131347373,
+     "odds of returning, timing fixed": 0.0629264312136715,
+     "timing, returning fixed": -0.0669032688626798,
+     "odds of <30 only": -0.027002340932264217
+    },
+    "P-TOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.10638641655699393,
+     "odds of >30 against NO, <30 fixed": 0.24450655428317375,
+     "odds of returning, timing fixed": 0.23957565959640725,
+     "timing, returning fixed": -0.053815719065951506,
+     "odds of <30 only": 0.08126433074340934
+    },
+    "PS---": {
+     "late returns missing: >30 multiplied, rest to NO": -0.42503692410171806,
+     "odds of >30 against NO, <30 fixed": -0.754486508056561,
+     "odds of returning, timing fixed": -0.754988793260737,
+     "timing, returning fixed": 0.08300984834373124,
+     "odds of <30 only": -0.34372902387173443
+    },
+    "PST--": {
+     "late returns missing: >30 multiplied, rest to NO": -0.4362567221081314,
+     "odds of >30 against NO, <30 fixed": -0.7348442710188249,
+     "odds of returning, timing fixed": -0.535652673712993,
+     "timing, returning fixed": 0.6729402170667426,
+     "odds of <30 only": 0.19716235868607612
+    },
+    "PSTO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.0918097690264426,
+     "odds of >30 against NO, <30 fixed": -0.16745850706895207,
+     "odds of returning, timing fixed": -0.16350097899026603,
+     "timing, returning fixed": 0.024826976905982668,
+     "odds of <30 only": -0.07153142668464119
+    },
+    "PSTOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.11859804313105175,
+     "odds of >30 against NO, <30 fixed": 0.24113490893375525,
+     "odds of returning, timing fixed": 0.19824541046134753,
+     "timing, returning fixed": -0.2751226825333897,
+     "odds of <30 only": -0.16117392860695373
+    }
+   },
+   "one number per pattern, fold 3": {
+    "-----": {
+     "late returns missing: >30 multiplied, rest to NO": -0.015569605239170375,
+     "odds of >30 against NO, <30 fixed": 0.02607473730429535,
+     "odds of returning, timing fixed": 0.003993957442722393,
+     "timing, returning fixed": -0.10321393370743688,
+     "odds of <30 only": -0.07564756099419306
+    },
+    "---O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.17260098330960894,
+     "odds of >30 against NO, <30 fixed": 0.29418848544560544,
+     "odds of returning, timing fixed": 0.37321311808059954,
+     "timing, returning fixed": 0.31733217198572944,
+     "odds of <30 only": 0.4962794165275426
+    },
+    "--T--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.14047681336697515,
+     "odds of >30 against NO, <30 fixed": 0.30831441591619674,
+     "odds of returning, timing fixed": 0.2825737051623609,
+     "timing, returning fixed": -0.04160651373556857,
+     "odds of <30 only": 0.07977426057256344
+    },
+    "--TO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.031949674275609206,
+     "odds of >30 against NO, <30 fixed": -0.04468348227496853,
+     "odds of returning, timing fixed": -0.005619191427202889,
+     "timing, returning fixed": 0.13399040045564328,
+     "odds of <30 only": 0.11744320069962969
+    },
+    "-S---": {
+     "late returns missing: >30 multiplied, rest to NO": 0.11855524396752812,
+     "odds of >30 against NO, <30 fixed": 0.3001121656392461,
+     "odds of returning, timing fixed": 0.2240952836297769,
+     "timing, returning fixed": -0.2916200317123946,
+     "odds of <30 only": -0.1469882974643293
+    },
+    "-S-O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.2045578907224437,
+     "odds of >30 against NO, <30 fixed": 0.40604805015333206,
+     "odds of returning, timing fixed": 0.3618416409616502,
+     "timing, returning fixed": -0.17339247887132683,
+     "odds of <30 only": 0.05560301987225474
+    },
+    "-ST--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.10142166990746769,
+     "odds of >30 against NO, <30 fixed": 0.2898254640893598,
+     "odds of returning, timing fixed": 0.24245316920881757,
+     "timing, returning fixed": -0.0266649156792855,
+     "odds of <30 only": 0.05716920329925582
+    },
+    "-STO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.021942440271198797,
+     "odds of >30 against NO, <30 fixed": -0.016375957254866225,
+     "odds of returning, timing fixed": -0.0012722237403791268,
+     "timing, returning fixed": 0.06503672688978515,
+     "odds of <30 only": 0.05696968237784599
+    },
+    "P----": {
+     "late returns missing: >30 multiplied, rest to NO": -0.6247175491956305,
+     "odds of >30 against NO, <30 fixed": -1.0219394222670863,
+     "odds of returning, timing fixed": -0.8049425669437498,
+     "timing, returning fixed": 0.6758285839918121,
+     "odds of <30 only": -0.003092390952919251
+    },
+    "P--O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.14767727220697976,
+     "odds of >30 against NO, <30 fixed": 0.34302957510124016,
+     "odds of returning, timing fixed": 0.25253827760080905,
+     "timing, returning fixed": -0.3936960280720037,
+     "odds of <30 only": -0.2350570303552374
+    },
+    "P-TO-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.015703325705897202,
+     "odds of >30 against NO, <30 fixed": 0.07161645721652658,
+     "odds of returning, timing fixed": 0.05865128294077073,
+     "timing, returning fixed": -0.035099054717011705,
+     "odds of <30 only": -0.0022893185670161626
+    },
+    "P-TOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.12299226870266461,
+     "odds of >30 against NO, <30 fixed": 0.2805803543498185,
+     "odds of returning, timing fixed": 0.2775530283718624,
+     "timing, returning fixed": -0.013808981038649483,
+     "odds of <30 only": 0.1254228000072599
+    },
+    "PS---": {
+     "late returns missing: >30 multiplied, rest to NO": -0.35228725978375647,
+     "odds of >30 against NO, <30 fixed": -0.6142892185725133,
+     "odds of returning, timing fixed": -0.5677688134752736,
+     "timing, returning fixed": 0.24245731463367193,
+     "odds of <30 only": -0.11586067320887478
+    },
+    "PST--": {
+     "late returns missing: >30 multiplied, rest to NO": -0.4672377926212698,
+     "odds of >30 against NO, <30 fixed": -0.7692502663041442,
+     "odds of returning, timing fixed": -0.6213252523062104,
+     "timing, returning fixed": 0.5612604932243772,
+     "odds of <30 only": 0.05833844871518882
+    },
+    "PSTO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.08285103947688204,
+     "odds of >30 against NO, <30 fixed": -0.1566419827992462,
+     "odds of returning, timing fixed": -0.15451447513926034,
+     "timing, returning fixed": 0.015240206701363746,
+     "odds of <30 only": -0.0737090526878542
+    },
+    "PSTOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.1815172754819896,
+     "odds of >30 against NO, <30 fixed": 0.3791838412160448,
+     "odds of returning, timing fixed": 0.315064292269768,
+     "timing, returning fixed": -0.39744648807907945,
+     "odds of <30 only": -0.2168043307607855
+    }
+   },
+   "one number per pattern, fold 4": {
+    "-----": {
+     "late returns missing: >30 multiplied, rest to NO": -0.037894664691075185,
+     "odds of >30 against NO, <30 fixed": -0.036437204716103684,
+     "odds of returning, timing fixed": -0.03923133296579331,
+     "timing, returning fixed": -0.032205193872595884,
+     "odds of <30 only": -0.02674664946992061
+    },
+    "---O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.17003676387040692,
+     "odds of >30 against NO, <30 fixed": 0.31788858560235556,
+     "odds of returning, timing fixed": 0.40597629259089285,
+     "timing, returning fixed": 0.31955802410349976,
+     "odds of <30 only": 0.5075398652890573
+    },
+    "--T--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.15710718192705794,
+     "odds of >30 against NO, <30 fixed": 0.32687926945807577,
+     "odds of returning, timing fixed": 0.2691480438142838,
+     "timing, returning fixed": -0.2672644834206072,
+     "odds of <30 only": -0.10331791614321699
+    },
+    "--TO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.027815554566275692,
+     "odds of >30 against NO, <30 fixed": -0.022744824151423877,
+     "odds of returning, timing fixed": 0.009856745523740577,
+     "timing, returning fixed": 0.11745897581412111,
+     "odds of <30 only": 0.11229322213592934
+    },
+    "-S---": {
+     "late returns missing: >30 multiplied, rest to NO": 0.1211541371865053,
+     "odds of >30 against NO, <30 fixed": 0.3002145966040534,
+     "odds of returning, timing fixed": 0.23851832341693113,
+     "timing, returning fixed": -0.2347904188230943,
+     "odds of <30 only": -0.09040602975759207
+    },
+    "-S-O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.15410782174636645,
+     "odds of >30 against NO, <30 fixed": 0.2964663888670667,
+     "odds of returning, timing fixed": 0.2691173305499022,
+     "timing, returning fixed": -0.11699016020208318,
+     "odds of <30 only": 0.0591814256842164
+    },
+    "-ST--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.09848049553387728,
+     "odds of >30 against NO, <30 fixed": 0.22518835275336646,
+     "odds of returning, timing fixed": 0.16215341109125347,
+     "timing, returning fixed": -0.050891200417979836,
+     "odds of <30 only": 0.02353336704083094
+    },
+    "-STO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.016415024142534866,
+     "odds of >30 against NO, <30 fixed": -0.018160229963368166,
+     "odds of returning, timing fixed": -0.007099436195543034,
+     "timing, returning fixed": 0.05137687877324542,
+     "odds of <30 only": 0.042365803866898616
+    },
+    "P----": {
+     "late returns missing: >30 multiplied, rest to NO": -0.557019251818908,
+     "odds of >30 against NO, <30 fixed": -0.9123250305021656,
+     "odds of returning, timing fixed": -0.6966210748275165,
+     "timing, returning fixed": 0.6499487356547757,
+     "odds of <30 only": 0.04393707681769096
+    },
+    "P--O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.16076263847846856,
+     "odds of >30 against NO, <30 fixed": 0.43204016405892076,
+     "odds of returning, timing fixed": 0.3558471762651855,
+     "timing, returning fixed": -0.33411832274077136,
+     "odds of <30 only": -0.12147471930485981
+    },
+    "P-TO-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.02184566006669963,
+     "odds of >30 against NO, <30 fixed": 0.08098699037508422,
+     "odds of returning, timing fixed": 0.06413639121914268,
+     "timing, returning fixed": -0.04979856800858096,
+     "odds of <30 only": -0.010497666694791822
+    },
+    "P-TOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.11315557521084817,
+     "odds of >30 against NO, <30 fixed": 0.2566384424575106,
+     "odds of returning, timing fixed": 0.2651768774334846,
+     "timing, returning fixed": 0.03952676936558241,
+     "odds of <30 only": 0.1662124863018514
+    },
+    "PS---": {
+     "late returns missing: >30 multiplied, rest to NO": -0.3633465318728152,
+     "odds of >30 against NO, <30 fixed": -0.6477737387929561,
+     "odds of returning, timing fixed": -0.5970745204089216,
+     "timing, returning fixed": 0.20978992363973992,
+     "odds of <30 only": -0.16330672844435493
+    },
+    "PST--": {
+     "late returns missing: >30 multiplied, rest to NO": -0.6407387960151897,
+     "odds of >30 against NO, <30 fixed": -0.9855522286137485,
+     "odds of returning, timing fixed": -0.8069257578241185,
+     "timing, returning fixed": 0.6150011266237271,
+     "odds of <30 only": -0.04078038030496656
+    },
+    "PSTO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.09365756109417937,
+     "odds of >30 against NO, <30 fixed": -0.17279351987422986,
+     "odds of returning, timing fixed": -0.16849779823764255,
+     "timing, returning fixed": 0.02132167102601009,
+     "odds of <30 only": -0.07555840593330482
+    },
+    "PSTOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.10515724234903205,
+     "odds of >30 against NO, <30 fixed": 0.2307843499689314,
+     "odds of returning, timing fixed": 0.19452733545610568,
+     "timing, returning fixed": -0.22020978679012204,
+     "odds of <30 only": -0.10166228594659284
+    }
+   },
+   "one number per pattern, fold 5": {
+    "-----": {
+     "late returns missing: >30 multiplied, rest to NO": -0.03651943043265903,
+     "odds of >30 against NO, <30 fixed": -0.031165536064500746,
+     "odds of returning, timing fixed": -0.036207361309367435,
+     "timing, returning fixed": -0.07975129903203092,
+     "odds of <30 only": -0.06433905108943676
+    },
+    "---O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.17712210102021012,
+     "odds of >30 against NO, <30 fixed": 0.3661638826533177,
+     "odds of returning, timing fixed": 0.41499206942759936,
+     "timing, returning fixed": 0.18393540917922346,
+     "odds of <30 only": 0.4069416595923468
+    },
+    "--T--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.22821919558358378,
+     "odds of >30 against NO, <30 fixed": 0.47888802819492404,
+     "odds of returning, timing fixed": 0.36573756388633444,
+     "timing, returning fixed": -0.3881377230907472,
+     "odds of <30 only": -0.18482658365888513
+    },
+    "--TO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.034468352378012324,
+     "odds of >30 against NO, <30 fixed": -0.05043864305193296,
+     "odds of returning, timing fixed": -0.007131178409693898,
+     "timing, returning fixed": 0.15535532259926532,
+     "odds of <30 only": 0.13601880695825275
+    },
+    "-S---": {
+     "late returns missing: >30 multiplied, rest to NO": 0.10480476765368141,
+     "odds of >30 against NO, <30 fixed": 0.2940782077988886,
+     "odds of returning, timing fixed": 0.23025901012276961,
+     "timing, returning fixed": -0.260337127139853,
+     "odds of <30 only": -0.12094910604424261
+    },
+    "-S--W": {
+     "late returns missing: >30 multiplied, rest to NO": 0.45903564739679026,
+     "odds of >30 against NO, <30 fixed": 1.221830338310833,
+     "odds of returning, timing fixed": 1.1179851938861396,
+     "timing, returning fixed": -0.5166722722458836,
+     "odds of <30 only": 0.038121432938934816
+    },
+    "-S-O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.17720793101852775,
+     "odds of >30 against NO, <30 fixed": 0.36624773220715473,
+     "odds of returning, timing fixed": 0.3373668482185914,
+     "timing, returning fixed": -0.10545235493411848,
+     "odds of <30 only": 0.10656321892062333
+    },
+    "-ST--": {
+     "late returns missing: >30 multiplied, rest to NO": 0.0645220020229218,
+     "odds of >30 against NO, <30 fixed": 0.19034999508499226,
+     "odds of returning, timing fixed": 0.12237196336761912,
+     "timing, returning fixed": -0.1863443698023934,
+     "odds of <30 only": -0.12824047119337423
+    },
+    "-STO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.025950341125978563,
+     "odds of >30 against NO, <30 fixed": -0.028335106086437536,
+     "odds of returning, timing fixed": -0.006437463470631657,
+     "timing, returning fixed": 0.09001293725021808,
+     "odds of <30 only": 0.07604883687883472
+    },
+    "P----": {
+     "late returns missing: >30 multiplied, rest to NO": -0.6105332042591032,
+     "odds of >30 against NO, <30 fixed": -1.0085612801859831,
+     "odds of returning, timing fixed": -0.7755496434184245,
+     "timing, returning fixed": 0.6692197036797369,
+     "odds of <30 only": 0.019945117161994954
+    },
+    "P--O-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.15421038456939506,
+     "odds of >30 against NO, <30 fixed": 0.3864368910406513,
+     "odds of returning, timing fixed": 0.31991395976028947,
+     "timing, returning fixed": -0.2935771272860166,
+     "odds of <30 only": -0.1069924461132536
+    },
+    "P-TO-": {
+     "late returns missing: >30 multiplied, rest to NO": 0.022290823562760853,
+     "odds of >30 against NO, <30 fixed": 0.0918274118621019,
+     "odds of returning, timing fixed": 0.07009528735242744,
+     "timing, returning fixed": -0.0734571720323215,
+     "odds of <30 only": -0.029165143603675604
+    },
+    "P-TOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.13072663699704548,
+     "odds of >30 against NO, <30 fixed": 0.27722105039124084,
+     "odds of returning, timing fixed": 0.27151011506596806,
+     "timing, returning fixed": -0.03425997989576349,
+     "odds of <30 only": 0.10268290030361392
+    },
+    "PS---": {
+     "late returns missing: >30 multiplied, rest to NO": -0.4343076561412171,
+     "odds of >30 against NO, <30 fixed": -0.7422532283855349,
+     "odds of returning, timing fixed": -0.6917405994201109,
+     "timing, returning fixed": 0.1762011551381355,
+     "odds of <30 only": -0.25961165281286164
+    },
+    "PST--": {
+     "late returns missing: >30 multiplied, rest to NO": -0.46337249949567455,
+     "odds of >30 against NO, <30 fixed": -0.7693096491177008,
+     "odds of returning, timing fixed": -0.5865608750661976,
+     "timing, returning fixed": 0.6317814720288231,
+     "odds of <30 only": 0.13351214533084954
+    },
+    "PSTO-": {
+     "late returns missing: >30 multiplied, rest to NO": -0.09296450082758217,
+     "odds of >30 against NO, <30 fixed": -0.17166578553480016,
+     "odds of returning, timing fixed": -0.1702944070068646,
+     "timing, returning fixed": 0.014993816740558552,
+     "odds of <30 only": -0.08353681898200585
+    },
+    "PSTOW": {
+     "late returns missing: >30 multiplied, rest to NO": 0.13687180383700343,
+     "odds of >30 against NO, <30 fixed": 0.3392813895720709,
+     "odds of returning, timing fixed": 0.3037514214807543,
+     "timing, returning fixed": -0.23279099112557433,
+     "odds of <30 only": -0.06253542274127347
+    }
+   }
+  },
+  "patterns": {
+   "P-TO-": {
+    "all": {
+     "rows": 26765,
+     "observed shares NO, >30, <30": [
+      0.5073043153371941,
+      0.3800112086680366,
+      0.11268447599476929
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9720052712657352,
+      1.0441864115803865,
+      0.9871235291370092
+     ],
+     "errors": [
+      0.005518708469745354,
+      0.0078126243160754,
+      0.016634586723319845
+     ]
+    },
+    "home": {
+     "rows": 19746,
+     "observed shares NO, >30, <30": [
+      0.49731591208345993,
+      0.3985617340220804,
+      0.10412235389445963
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9649339718392278,
+      1.0432554599024713,
+      1.0150861646218647
+     ],
+     "errors": [
+      0.006546469133644327,
+      0.008790273986102335,
+      0.020666115015200756
+     ]
+    },
+    "transferred": {
+     "rows": 6072,
+     "observed shares NO, >30, <30": [
+      0.48797760210803687,
+      0.36100131752305664,
+      0.15102108036890646
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9776111210559416,
+      1.0563595142563307,
+      0.9491855809164167
+     ],
+     "errors": [
+      0.012316327773147444,
+      0.01741932281383929,
+      0.028842524206790218
+     ]
+    }
+   },
+   "PSTO-": {
+    "all": {
+     "rows": 23233,
+     "observed shares NO, >30, <30": [
+      0.5761201738905867,
+      0.3170490250936168,
+      0.10683080101579649
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0665969210035933,
+      0.9173127066360679,
+      0.935275020411342
+     ],
+     "errors": [
+      0.005705161401651227,
+      0.008748876068637374,
+      0.017732329821674383
+     ]
+    },
+    "home": {
+     "rows": 17145,
+     "observed shares NO, >30, <30": [
+      0.5819772528433945,
+      0.3221347331583552,
+      0.09588801399825021
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0749349956742678,
+      0.8974117395558058,
+      0.9624094986485779
+     ],
+     "errors": [
+      0.006657505573082921,
+      0.009918599838691197,
+      0.022434569388898894
+     ]
+    },
+    "transferred": {
+     "rows": 5428,
+     "observed shares NO, >30, <30": [
+      0.5215549005158437,
+      0.329587324981577,
+      0.14885777450257923
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0340349927979082,
+      0.9981833280375171,
+      0.8998517486529721
+     ],
+     "errors": [
+      0.012845693458389002,
+      0.018930813860046275,
+      0.02962795625012103
+     ]
+    }
+   },
+   "-STO-": {
+    "all": {
+     "rows": 16312,
+     "observed shares NO, >30, <30": [
+      0.5599558607160373,
+      0.3283472290338401,
+      0.11169691025012261
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0026690625000871,
+      0.9807014954688352,
+      1.0465745613407176
+     ],
+     "errors": [
+      0.006601734320077375,
+      0.010712942506361482,
+      0.022093817557320785
+     ]
+    },
+    "home": {
+     "rows": 12495,
+     "observed shares NO, >30, <30": [
+      0.5579831932773109,
+      0.34789915966386553,
+      0.09411764705882353
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0070913171500575,
+      0.9924375025376174,
+      0.986603790821157
+     ],
+     "errors": [
+      0.007653578040349769,
+      0.011862558102629452,
+      0.02703057841529267
+     ]
+    },
+    "transferred": {
+     "rows": 2609,
+     "observed shares NO, >30, <30": [
+      0.5143733231123035,
+      0.28478344193177463,
+      0.2008432349559218
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9935725202113206,
+      0.8946625695987384,
+      1.2247631624694812
+     ],
+     "errors": [
+      0.018125384633602255,
+      0.028103021559395782,
+      0.0431416315159631
+     ]
+    }
+   },
+   "--TO-": {
+    "all": {
+     "rows": 12501,
+     "observed shares NO, >30, <30": [
+      0.5557155427565795,
+      0.3206943444524438,
+      0.12359011279097672
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0004791692426578,
+      0.9621301633522652,
+      1.1110860885844442
+     ],
+     "errors": [
+      0.007626147455138761,
+      0.012295859628688649,
+      0.024731612083024292
+     ]
+    },
+    "home": {
+     "rows": 7939,
+     "observed shares NO, >30, <30": [
+      0.5398664819246757,
+      0.35558634588739135,
+      0.10454717218793298
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9997190939286602,
+      0.9821996704806879,
+      1.067339222185067
+     ],
+     "errors": [
+      0.009936379581792859,
+      0.014555527253901331,
+      0.033504719382297085
+     ]
+    },
+    "transferred": {
+     "rows": 1707,
+     "observed shares NO, >30, <30": [
+      0.4938488576449912,
+      0.28002343292325715,
+      0.22612770943175162
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9597235229618314,
+      0.867771345370932,
+      1.3895604675209354
+     ],
+     "errors": [
+      0.022652033627458226,
+      0.0344003134750836,
+      0.05362833010511534
+     ]
+    }
+   },
+   "-S---": {
+    "all": {
+     "rows": 2599,
+     "observed shares NO, >30, <30": [
+      0.4805694497883801,
+      0.42093112735667565,
+      0.09849942285494422
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9016206593252026,
+      1.1665430718158452,
+      0.9278619562025201
+     ],
+     "errors": [
+      0.017449984836582486,
+      0.025322347320019926,
+      0.05592970078485417
+     ]
+    },
+    "home": {
+     "rows": 1846,
+     "observed shares NO, >30, <30": [
+      0.4582881906825569,
+      0.447453954496208,
+      0.09425785482123511
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8608002815034981,
+      1.2041376713866445,
+      0.9817997165143373
+     ],
+     "errors": [
+      0.020904517343164064,
+      0.029527563817242686,
+      0.07047444318419165
+     ]
+    },
+    "transferred": {
+     "rows": 485,
+     "observed shares NO, >30, <30": [
+      0.4845360824742268,
+      0.3958762886597938,
+      0.11958762886597939
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9342527148413058,
+      1.1825850617277416,
+      0.8156850294070789
+     ],
+     "errors": [
+      0.042081007806315615,
+      0.0626750363353028,
+      0.10794009537262166
+     ]
+    }
+   },
+   "-S-O-": {
+    "all": {
+     "rows": 1841,
+     "observed shares NO, >30, <30": [
+      0.4926670287887018,
+      0.3981531776208582,
+      0.10917979359043997
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8786010730340873,
+      1.1888847710484096,
+      1.0461507739244718
+     ],
+     "errors": [
+      0.01969984141042012,
+      0.032037937254182317,
+      0.06669997916163417
+     ]
+    },
+    "home": {
+     "rows": 1011,
+     "observed shares NO, >30, <30": [
+      0.5143422354104846,
+      0.39762611275964393,
+      0.08803165182987141
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9233790908449102,
+      1.1604037168881862,
+      0.8775401798021668
+     ],
+     "errors": [
+      0.02671034116394069,
+      0.042515257395328895,
+      0.09189723202204543
+     ]
+    },
+    "transferred": {
+     "rows": 269,
+     "observed shares NO, >30, <30": [
+      0.3643122676579926,
+      0.35687732342007433,
+      0.2788104089219331
+     ],
+     "observed over expected NO, >30, <30": [
+      0.697625501228477,
+      1.117782720530192,
+      1.7589459855787999
+     ],
+     "errors": [
+      0.05572999461325632,
+      0.08727112353647672,
+      0.13727126743627818
+     ]
+    }
+   },
+   "P--O-": {
+    "all": {
+     "rows": 1610,
+     "observed shares NO, >30, <30": [
+      0.46645962732919255,
+      0.4409937888198758,
+      0.09254658385093167
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8747347192598883,
+      1.2298933304564938,
+      0.8554950717961056
+     ],
+     "errors": [
+      0.0221312114155844,
+      0.03218570496624435,
+      0.0705371978211636
+     ]
+    },
+    "home": {
+     "rows": 1026,
+     "observed shares NO, >30, <30": [
+      0.46101364522417154,
+      0.442495126705653,
+      0.09649122807017543
+     ],
+     "observed over expected NO, >30, <30": [
+      0.855387855883834,
+      1.2044617838784821,
+      1.030148750098862
+     ],
+     "errors": [
+      0.0274407302891743,
+      0.03961665302626726,
+      0.09606217975405784
+     ]
+    },
+    "transferred": {
+     "rows": 537,
+     "observed shares NO, >30, <30": [
+      0.44320297951582865,
+      0.46368715083798884,
+      0.0931098696461825
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8832547015137735,
+      1.2886895362898,
+      0.6727436869188098
+     ],
+     "errors": [
+      0.041310217791640035,
+      0.05598704968095711,
+      0.10627804806526739
+     ]
+    }
+   },
+   "-----": {
+    "all": {
+     "rows": 1145,
+     "observed shares NO, >30, <30": [
+      0.5266375545851528,
+      0.3650655021834061,
+      0.10829694323144105
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0062130069346442,
+      1.0065945340894615,
+      0.9504700357715452
+     ],
+     "errors": [
+      0.02652484739533875,
+      0.0377558757591467,
+      0.08085775792532086
+     ]
+    },
+    "home": {
+     "rows": 648,
+     "observed shares NO, >30, <30": [
+      0.529320987654321,
+      0.39351851851851855,
+      0.07716049382716049
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0157004591086611,
+      1.0413596160949237,
+      0.764177407326537
+     ],
+     "errors": [
+      0.03584648160615505,
+      0.04895259141869573,
+      0.11565054218202335
+     ]
+    },
+    "transferred": {
+     "rows": 291,
+     "observed shares NO, >30, <30": [
+      0.44673539518900346,
+      0.3745704467353952,
+      0.17869415807560138
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8902294453691936,
+      1.0916949843749353,
+      1.152341980713147
+     ],
+     "errors": [
+      0.05610792858157994,
+      0.07951840630197192,
+      0.13463255155489892
+     ]
+    }
+   },
+   "P-TOW": {
+    "all": {
+     "rows": 1072,
+     "observed shares NO, >30, <30": [
+      0.4458955223880597,
+      0.4291044776119403,
+      0.125
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8831851212836583,
+      1.1183358458284747,
+      1.1217927002486883
+     ],
+     "errors": [
+      0.028476552475993577,
+      0.03731667350866973,
+      0.08397447811154965
+     ]
+    },
+    "home": {
+     "rows": 820,
+     "observed shares NO, >30, <30": [
+      0.4317073170731707,
+      0.46219512195121953,
+      0.10609756097560975
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8782517430121313,
+      1.1432415881556506,
+      1.018580045255096
+     ],
+     "errors": [
+      0.03370908088855029,
+      0.041096082964436016,
+      0.10002386342522769
+     ]
+    },
+    "transferred": {
+     "rows": 203,
+     "observed shares NO, >30, <30": [
+      0.4236453201970443,
+      0.37438423645320196,
+      0.2019704433497537
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8648499069993146,
+      1.0436195306080538,
+      1.3338839797720528
+     ],
+     "errors": [
+      0.06863416489255969,
+      0.09197978037355965,
+      0.16179382210821233
+     ]
+    }
+   },
+   "PSTOW": {
+    "all": {
+     "rows": 963,
+     "observed shares NO, >30, <30": [
+      0.45067497403946,
+      0.45794392523364486,
+      0.09138110072689512
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8819462025032956,
+      1.1846000635103724,
+      0.8922329540467328
+     ],
+     "errors": [
+      0.029870472600191895,
+      0.03920078006257868,
+      0.09365169242625197
+     ]
+    },
+    "home": {
+     "rows": 788,
+     "observed shares NO, >30, <30": [
+      0.4289340101522843,
+      0.4847715736040609,
+      0.08629441624365482
+     ],
+     "observed over expected NO, >30, <30": [
+      0.854917159095786,
+      1.2093335715047402,
+      0.8858364886549795
+     ],
+     "errors": [
+      0.03372704748239675,
+      0.042172186880582135,
+      0.1064331053582726
+     ]
+    },
+    "transferred": {
+     "rows": 149,
+     "observed shares NO, >30, <30": [
+      0.5033557046979866,
+      0.37583892617449666,
+      0.12080536912751678
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9736422937527406,
+      1.0791827294396297,
+      0.8964796445456553
+     ],
+     "errors": [
+      0.07614972709442648,
+      0.10963543037731494,
+      0.2051217077609083
+     ]
+    }
+   },
+   "P----": {
+    "all": {
+     "rows": 600,
+     "observed shares NO, >30, <30": [
+      0.6866666666666666,
+      0.18833333333333332,
+      0.125
+     ],
+     "observed over expected NO, >30, <30": [
+      1.284744267457909,
+      0.5472114767890996,
+      1.0300486608726098
+     ],
+     "errors": [
+      0.03531011722467642,
+      0.05399822267533376,
+      0.10673514272113593
+     ]
+    },
+    "home": {
+     "rows": 335,
+     "observed shares NO, >30, <30": [
+      0.6925373134328359,
+      0.17313432835820897,
+      0.13432835820895522
+     ],
+     "observed over expected NO, >30, <30": [
+      1.27365901328851,
+      0.48252582968113006,
+      1.378388589066262
+     ],
+     "errors": [
+      0.0467481698932055,
+      0.07004737912975184,
+      0.16248147143437625
+     ]
+    },
+    "transferred": {
+     "rows": 230,
+     "observed shares NO, >30, <30": [
+      0.6347826086956522,
+      0.2391304347826087,
+      0.12608695652173912
+     ],
+     "observed over expected NO, >30, <30": [
+      1.3401408674345656,
+      0.6616656032220726,
+      0.7645124994803931
+     ],
+     "errors": [
+      0.06620309122873817,
+      0.08583222545818842,
+      0.1451895788692746
+     ]
+    }
+   },
+   "PS---": {
+    "all": {
+     "rows": 595,
+     "observed shares NO, >30, <30": [
+      0.6487394957983194,
+      0.24705882352941178,
+      0.10420168067226891
+     ],
+     "observed over expected NO, >30, <30": [
+      1.272797312398376,
+      0.67605533159188,
+      0.8345318369575714
+     ],
+     "errors": [
+      0.037730946843875755,
+      0.05226434700436328,
+      0.10466772401361826
+     ]
+    },
+    "home": {
+     "rows": 375,
+     "observed shares NO, >30, <30": [
+      0.624,
+      0.256,
+      0.12
+     ],
+     "observed over expected NO, >30, <30": [
+      1.267330381474383,
+      0.6525522560636506,
+      1.0405766714122044
+     ],
+     "errors": [
+      0.049460018653485247,
+      0.06256369629285885,
+      0.1366527643437347
+     ]
+    },
+    "transferred": {
+     "rows": 188,
+     "observed shares NO, >30, <30": [
+      0.648936170212766,
+      0.26063829787234044,
+      0.09042553191489362
+     ],
+     "observed over expected NO, >30, <30": [
+      1.295219715216485,
+      0.7459348304620633,
+      0.6045927228835398
+     ],
+     "errors": [
+      0.06961086696006223,
+      0.09749334613267764,
+      0.17070691886692632
+     ]
+    }
+   },
+   "---O-": {
+    "all": {
+     "rows": 471,
+     "observed shares NO, >30, <30": [
+      0.4416135881104034,
+      0.3885350318471338,
+      0.16985138004246284
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8249554144870411,
+      1.125476118619103,
+      1.4217847124072598
+     ],
+     "errors": [
+      0.04050870300920051,
+      0.0617372050733469,
+      0.12122100671204297
+     ]
+    },
+    "home": {
+     "rows": 362,
+     "observed shares NO, >30, <30": [
+      0.4585635359116022,
+      0.39502762430939226,
+      0.1464088397790055
+     ],
+     "observed over expected NO, >30, <30": [
+      0.856502958334505,
+      1.1137382493620356,
+      1.3319184051547914
+     ],
+     "errors": [
+      0.04632336308731265,
+      0.06914222684276748,
+      0.1446777975923098
+     ]
+    }
+   },
+   "--T--": {
+    "all": {
+     "rows": 320,
+     "observed shares NO, >30, <30": [
+      0.446875,
+      0.4375,
+      0.115625
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8620179002359195,
+      1.1975980369422616,
+      0.9943693386074007
+     ],
+     "errors": [
+      0.051405309802220384,
+      0.0716591940589996,
+      0.15144930171737953
+     ]
+    },
+    "home": {
+     "rows": 213,
+     "observed shares NO, >30, <30": [
+      0.40375586854460094,
+      0.4835680751173709,
+      0.11267605633802817
+     ],
+     "observed over expected NO, >30, <30": [
+      0.7837391253392854,
+      1.2659207169496738,
+      1.0955950172670414
+     ],
+     "errors": [
+      0.06414723336840994,
+      0.08531307185081553,
+      0.19958040665865748
+     ]
+    }
+   },
+   "-ST--": {
+    "all": {
+     "rows": 265,
+     "observed shares NO, >30, <30": [
+      0.4867924528301887,
+      0.4,
+      0.11320754716981132
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9162090930100958,
+      1.1205180795966792,
+      1.0133989294970267
+     ],
+     "errors": [
+      0.05421974652143256,
+      0.07951725252251678,
+      0.16966346846384392
+     ]
+    },
+    "home": {
+     "rows": 187,
+     "observed shares NO, >30, <30": [
+      0.44385026737967914,
+      0.41711229946524064,
+      0.13903743315508021
+     ],
+     "observed over expected NO, >30, <30": [
+      0.866284762280644,
+      1.0913122610369197,
+      1.318795222801012
+     ],
+     "errors": [
+      0.06762986083125215,
+      0.09046379777932122,
+      0.20864356355802205
+     ]
+    }
+   },
+   "PST--": {
+    "all": {
+     "rows": 258,
+     "observed shares NO, >30, <30": [
+      0.7015503875968992,
+      0.18604651162790697,
+      0.1124031007751938
+     ],
+     "observed over expected NO, >30, <30": [
+      1.2336208072572314,
+      0.5765219958481821,
+      1.0349912378569461
+     ],
+     "errors": [
+      0.0512974744214098,
+      0.08731632056083488,
+      0.1736457361481022
+     ]
+    },
+    "home": {
+     "rows": 187,
+     "observed shares NO, >30, <30": [
+      0.679144385026738,
+      0.22459893048128343,
+      0.0962566844919786
+     ],
+     "observed over expected NO, >30, <30": [
+      1.1728359730356355,
+      0.6860703667533333,
+      1.0287329126300087
+     ],
+     "errors": [
+      0.059087500853793475,
+      0.1014820749665328,
+      0.22225075344986128
+     ]
+    }
+   },
+   "-S--W": {
+    "all": {
+     "rows": 244,
+     "observed shares NO, >30, <30": [
+      0.32786885245901637,
+      0.5737704918032787,
+      0.09836065573770492
+     ],
+     "observed over expected NO, >30, <30": [
+      0.5604442238434907,
+      1.7829094815251627,
+      1.0557453849468434
+     ],
+     "errors": [
+      0.05190699790845217,
+      0.09068193079505746,
+      0.19692214194426738
+     ]
+    },
+    "home": {
+     "rows": 193,
+     "observed shares NO, >30, <30": [
+      0.3005181347150259,
+      0.6269430051813472,
+      0.07253886010362694
+     ],
+     "observed over expected NO, >30, <30": [
+      0.518968605798006,
+      1.8726040944223652,
+      0.8421575808225557
+     ],
+     "errors": [
+      0.05947556110872049,
+      0.09945922890645743,
+      0.23205218797201596
+     ]
+    }
+   },
+   "-STOW": {
+    "all": {
+     "rows": 207,
+     "observed shares NO, >30, <30": [
+      0.33816425120772947,
+      0.5362318840579711,
+      0.12560386473429952
+     ],
+     "observed over expected NO, >30, <30": [
+      0.6573868040712041,
+      1.4112793628622435,
+      1.1890742254331268
+     ],
+     "errors": [
+      0.06420293966897232,
+      0.08589924663940038,
+      0.19906572375260517
+     ]
+    },
+    "home": {
+     "rows": 156,
+     "observed shares NO, >30, <30": [
+      0.3076923076923077,
+      0.5897435897435898,
+      0.10256410256410256
+     ],
+     "observed over expected NO, >30, <30": [
+      0.6103252199397274,
+      1.4763888397755072,
+      1.0638864839266469
+     ],
+     "errors": [
+      0.07590799221607186,
+      0.0953689429231942,
+      0.24241814555711447
+     ]
+    }
+   },
+   "P-T--": {
+    "all": {
+     "rows": 203,
+     "observed shares NO, >30, <30": [
+      0.729064039408867,
+      0.1921182266009852,
+      0.07881773399014778
+     ],
+     "observed over expected NO, >30, <30": [
+      1.3816492176513173,
+      0.538211652341789,
+      0.6831931226778819
+     ],
+     "errors": [
+      0.06277507354791757,
+      0.09110144962686074,
+      0.1895923959603185
+     ]
+    },
+    "home": {
+     "rows": 115,
+     "observed shares NO, >30, <30": [
+      0.7913043478260869,
+      0.16521739130434782,
+      0.043478260869565216
+     ],
+     "observed over expected NO, >30, <30": [
+      1.527109006384074,
+      0.4259146108990997,
+      0.46294590211202635
+     ],
+     "errors": [
+      0.08630307974671811,
+      0.11427345571672881,
+      0.2859468282299052
+     ]
+    }
+   }
+  },
+  "by third of expected >30": {
+   "P-TO-": [
+    {
+     "rows": 7664,
+     "observed shares NO, >30, <30": [
+      0.6897181628392485,
+      0.23055845511482254,
+      0.07972338204592902
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9987608866318982,
+      1.0205578302233542,
+      0.9546339925810087
+     ],
+     "errors": [
+      0.007468836140979109,
+      0.020869470502306302,
+      0.03705988711960306
+     ]
+    },
+    {
+     "rows": 8886,
+     "observed shares NO, >30, <30": [
+      0.5443394103083502,
+      0.36090479405806886,
+      0.09475579563358091
+     ],
+     "observed over expected NO, >30, <30": [
+      0.979595691598066,
+      1.0545627095666656,
+      0.9281533597697835
+     ],
+     "errors": [
+      0.009412213728084717,
+      0.01468246910617484,
+      0.030982361075442246
+     ]
+    },
+    {
+     "rows": 10215,
+     "observed shares NO, >30, <30": [
+      0.33822809593734704,
+      0.5087616250611845,
+      0.15301027900146844
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9241055106866134,
+      1.046069540151297,
+      1.0363838477407432
+     ],
+     "errors": [
+      0.012603853190602001,
+      0.010047772060512456,
+      0.023259771977117746
+     ]
+    }
+   ],
+   "PSTO-": [
+    {
+     "rows": 8181,
+     "observed shares NO, >30, <30": [
+      0.7310842195330645,
+      0.19581958195819582,
+      0.07309619850873976
+     ],
+     "observed over expected NO, >30, <30": [
+      1.061076976278373,
+      0.8592907091115477,
+      0.879481793960778
+     ],
+     "errors": [
+      0.007265135977918213,
+      0.02013445565391358,
+      0.03581868184973041
+     ]
+    },
+    {
+     "rows": 7515,
+     "observed shares NO, >30, <30": [
+      0.5870924817032601,
+      0.31350632069194945,
+      0.09940119760479042
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0632477339320605,
+      0.9191261470254184,
+      0.9312526580772081
+     ],
+     "errors": [
+      0.0102803310068609,
+      0.01600569176030305,
+      0.032657776456253194
+     ]
+    },
+    {
+     "rows": 7537,
+     "observed shares NO, >30, <30": [
+      0.39697492370969883,
+      0.4521692981292291,
+      0.15085577816107204
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0828880287105218,
+      0.9460505618045032,
+      0.9704067244692679
+     ],
+     "errors": [
+      0.014608264021362775,
+      0.01191801891074832,
+      0.02609754561875242
+     ]
+    }
+   ],
+   "-STO-": [
+    {
+     "rows": 6173,
+     "observed shares NO, >30, <30": [
+      0.7053296614288028,
+      0.21561639397375668,
+      0.07905394459744047
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0111643028689086,
+      0.9603350650496082,
+      1.0143461707434887
+     ],
+     "errors": [
+      0.008217241517969145,
+      0.023402577404682944,
+      0.04297201822677189
+     ]
+    },
+    {
+     "rows": 5416,
+     "observed shares NO, >30, <30": [
+      0.5548375184638109,
+      0.33825701624815363,
+      0.10690546528803545
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9982741297902944,
+      0.9916724635792992,
+      1.0368528020126442
+     ],
+     "errors": [
+      0.01203441403666394,
+      0.018853718480141897,
+      0.039320554403364065
+     ]
+    },
+    {
+     "rows": 4723,
+     "observed shares NO, >30, <30": [
+      0.37582045310184203,
+      0.46432352318441666,
+      0.15985602371374127
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9896501274012366,
+      0.9842740387803066,
+      1.076420417514933
+     ],
+     "errors": [
+      0.018088351770785712,
+      0.015272966722660009,
+      0.034035967069828824
+     ]
+    }
+   ],
+   "--TO-": [
+    {
+     "rows": 4708,
+     "observed shares NO, >30, <30": [
+      0.6943500424808836,
+      0.205607476635514,
+      0.10004248088360237
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0129711421317735,
+      0.9067388932561422,
+      1.1396144285125278
+     ],
+     "errors": [
+      0.009673072080140033,
+      0.026624880915623966,
+      0.046138352284865264
+     ]
+    },
+    {
+     "rows": 4347,
+     "observed shares NO, >30, <30": [
+      0.544973544973545,
+      0.33494363929146537,
+      0.12008281573498965
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9891178647512184,
+      0.9818327469109112,
+      1.1130167618743225
+     ],
+     "errors": [
+      0.013573592635360692,
+      0.021043653109682366,
+      0.042852558623433644
+     ]
+    },
+    {
+     "rows": 3446,
+     "observed shares NO, >30, <30": [
+      0.3798607080673244,
+      0.4599535693557748,
+      0.16018572257690075
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9905642157929021,
+      0.9806390905765714,
+      1.0861053236591078
+     ],
+     "errors": [
+      0.02103575025121709,
+      0.017965794011155806,
+      0.04008943935442878
+     ]
+    }
+   ],
+   "-S---": [
+    {
+     "rows": 755,
+     "observed shares NO, >30, <30": [
+      0.6503311258278146,
+      0.2913907284768212,
+      0.05827814569536424
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9381815644354301,
+      1.2626031578458687,
+      0.7664976850673817
+     ],
+     "errors": [
+      0.02376411111539181,
+      0.06564602222216769,
+      0.12545847563995943
+     ]
+    },
+    {
+     "rows": 893,
+     "observed shares NO, >30, <30": [
+      0.49720044792833146,
+      0.43561030235162373,
+      0.0671892497200448
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8853611986730949,
+      1.2731947003487913,
+      0.6978439017945943
+     ],
+     "errors": [
+      0.02939145865285334,
+      0.046327068970347066,
+      0.10142823543637167
+     ]
+    },
+    {
+     "rows": 951,
+     "observed shares NO, >30, <30": [
+      0.3301787592008412,
+      0.5099894847528917,
+      0.1598317560462671
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8711570914308718,
+      1.0588599478400011,
+      1.1469963297495345
+     ],
+     "errors": [
+      0.04043462645065402,
+      0.03330881725531122,
+      0.07921690440803657
+     ]
+    }
+   ],
+   "-S-O-": [
+    {
+     "rows": 672,
+     "observed shares NO, >30, <30": [
+      0.6339285714285714,
+      0.2976190476190476,
+      0.06845238095238096
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9153297906925977,
+      1.2842569331038352,
+      0.9044098360053004
+     ],
+     "errors": [
+      0.025266251717956673,
+      0.06963373518222456,
+      0.1322949853385177
+     ]
+    },
+    {
+     "rows": 675,
+     "observed shares NO, >30, <30": [
+      0.482962962962963,
+      0.4177777777777778,
+      0.09925925925925926
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8679142648206001,
+      1.2239067879896544,
+      0.9713360301479924
+     ],
+     "errors": [
+      0.0340877650109235,
+      0.05337554219507982,
+      0.11235697771090712
+     ]
+    },
+    {
+     "rows": 494,
+     "observed shares NO, >30, <30": [
+      0.31376518218623484,
+      0.5080971659919028,
+      0.17813765182186234
+     ],
+     "observed over expected NO, >30, <30": [
+      0.81022989665346,
+      1.089398323107595,
+      1.2172541198953521
+     ],
+     "errors": [
+      0.05516312683723855,
+      0.04780755306018102,
+      0.10615076356317826
+     ]
+    }
+   ],
+   "P--O-": [
+    {
+     "rows": 470,
+     "observed shares NO, >30, <30": [
+      0.7212765957446808,
+      0.23191489361702128,
+      0.04680851063829787
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0275163997672694,
+      1.060401555138591,
+      0.5900178135354758
+     ],
+     "errors": [
+      0.029454389180163586,
+      0.08611563137226044,
+      0.15492246827251846
+     ]
+    },
+    {
+     "rows": 553,
+     "observed shares NO, >30, <30": [
+      0.4213381555153707,
+      0.4719710669077758,
+      0.10669077757685352
+     ],
+     "observed over expected NO, >30, <30": [
+      0.75953758355549,
+      1.3826798899137884,
+      1.0266129679563076
+     ],
+     "errors": [
+      0.03788053192953432,
+      0.05897744074246075,
+      0.12365926709386671
+     ]
+    },
+    {
+     "rows": 587,
+     "observed shares NO, >30, <30": [
+      0.3049403747870528,
+      0.5792163543441227,
+      0.11584327086882454
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8068199510956581,
+      1.1899315436007445,
+      0.8563087604293812
+     ],
+     "errors": [
+      0.051698988746768676,
+      0.04184174215725211,
+      0.10311804640194597
+     ]
+    }
+   ],
+   "-----": [
+    {
+     "rows": 318,
+     "observed shares NO, >30, <30": [
+      0.7044025157232704,
+      0.1949685534591195,
+      0.10062893081761007
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9946780794525344,
+      0.9146370791431211,
+      1.2792292781963182
+     ],
+     "errors": [
+      0.03496733375159373,
+      0.10572077972958777,
+      0.1893741613070178
+     ]
+    },
+    {
+     "rows": 388,
+     "observed shares NO, >30, <30": [
+      0.538659793814433,
+      0.3711340206185567,
+      0.09020618556701031
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9817892049214544,
+      1.078309505394421,
+      0.8417309355048834
+     ],
+     "errors": [
+      0.045757930105111276,
+      0.06995717407697519,
+      0.14499009427050455
+     ]
+    },
+    {
+     "rows": 439,
+     "observed shares NO, >30, <30": [
+      0.38724373576309795,
+      0.48291571753986334,
+      0.12984054669703873
+     ],
+     "observed over expected NO, >30, <30": [
+      1.0545804422925882,
+      0.990965708143984,
+      0.892497556484751
+     ],
+     "errors": [
+      0.06071166478112885,
+      0.04839312095400393,
+      0.11344135450942316
+     ]
+    }
+   ],
+   "P-TOW": [
+    {
+     "rows": 255,
+     "observed shares NO, >30, <30": [
+      0.6352941176470588,
+      0.2549019607843137,
+      0.10980392156862745
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9159218361967074,
+      1.1498608828116237,
+      1.296270212907993
+     ],
+     "errors": [
+      0.039899890634042895,
+      0.11550826874241736,
+      0.1927469363121854
+     ]
+    },
+    {
+     "rows": 327,
+     "observed shares NO, >30, <30": [
+      0.5015290519877675,
+      0.4036697247706422,
+      0.09480122324159021
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8962299192830281,
+      1.1714755599242783,
+      0.9893774459022358
+     ],
+     "errors": [
+      0.04881141402438473,
+      0.07614251749089493,
+      0.16855598979757655
+     ]
+    },
+    {
+     "rows": 490,
+     "observed shares NO, >30, <30": [
+      0.31020408163265306,
+      0.536734693877551,
+      0.15306122448979592
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8380975334226698,
+      1.0862450935846213,
+      1.1275077389151422
+     ],
+     "errors": [
+      0.05728836540086767,
+      0.04512270300923045,
+      0.11188776273652554
+     ]
+    }
+   ],
+   "PSTOW": [
+    {
+     "rows": 226,
+     "observed shares NO, >30, <30": [
+      0.6460176991150443,
+      0.26548672566371684,
+      0.08849557522123894
+     ],
+     "observed over expected NO, >30, <30": [
+      0.9258167096333092,
+      1.152214152552439,
+      1.2324570636778849
+     ],
+     "errors": [
+      0.042963998204233224,
+      0.12035960746197513,
+      0.2343387030399823
+     ]
+    },
+    {
+     "rows": 301,
+     "observed shares NO, >30, <30": [
+      0.4950166112956811,
+      0.4219269102990033,
+      0.08305647840531562
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8779591219690213,
+      1.2268012571266491,
+      0.9003501199983354
+     ],
+     "errors": [
+      0.050314666808435264,
+      0.07946771976854938,
+      0.17814511131569455
+     ]
+    },
+    {
+     "rows": 436,
+     "observed shares NO, >30, <30": [
+      0.31880733944954126,
+      0.5825688073394495,
+      0.09862385321100918
+     ],
+     "observed over expected NO, >30, <30": [
+      0.8440451557495012,
+      1.1722212792569726,
+      0.7870523806460904
+     ],
+     "errors": [
+      0.05987964395773143,
+      0.047517706749286626,
+      0.12466354795345722
+     ]
+    }
+   ],
+   "P----": [
+    {
+     "rows": 197,
+     "observed shares NO, >30, <30": [
+      0.8426395939086294,
+      0.08121827411167512,
+      0.07614213197969544
+     ],
+     "observed over expected NO, >30, <30": [
+      1.1527070192820046,
+      0.41878937577977593,
+      1.0144870162921489
+     ],
+     "errors": [
+      0.04173676358874458,
+      0.14225482483442378,
+      0.24460944486681008
+     ]
+    },
+    {
+     "rows": 191,
+     "observed shares NO, >30, <30": [
+      0.6858638743455497,
+      0.20418848167539266,
+      0.1099476439790576
+     ],
+     "observed over expected NO, >30, <30": [
+      1.2945910133106278,
+      0.5954713869621757,
+      0.8636498364827545
+     ],
+     "errors": [
+      0.06705055402220292,
+      0.09998684691381883,
+      0.18368096506633314
+     ]
+    },
+    {
+     "rows": 212,
+     "observed shares NO, >30, <30": [
+      0.5424528301886793,
+      0.27358490566037735,
+      0.18396226415094338
+     ],
+     "observed over expected NO, >30, <30": [
+      1.5234352570609906,
+      0.5641923276205663,
+      1.1568963204814977
+     ],
+     "errors": [
+      0.08990689599840541,
+      0.07008935657711213,
+      0.1551896082564238
+     ]
+    }
+   ],
+   "PS---": [
+    {
+     "rows": 164,
+     "observed shares NO, >30, <30": [
+      0.8109756097560976,
+      0.1402439024390244,
+      0.04878048780487805
+     ],
+     "observed over expected NO, >30, <30": [
+      1.1852082187167812,
+      0.6250645548710317,
+      0.5337877120840979
+     ],
+     "errors": [
+      0.05113230883748827,
+      0.14286403271575115,
+      0.23596190514878423
+     ]
+    },
+    {
+     "rows": 199,
+     "observed shares NO, >30, <30": [
+      0.6482412060301508,
+      0.24120603015075376,
+      0.11055276381909548
+     ],
+     "observed over expected NO, >30, <30": [
+      1.2070376430103464,
+      0.7027909802835072,
+      0.923296417147634
+     ],
+     "errors": [
+      0.06464214383446397,
+      0.09790995417092625,
+      0.18471834358432665
+     ]
+    },
+    {
+     "rows": 232,
+     "observed shares NO, >30, <30": [
+      0.5344827586206896,
+      0.3275862068965517,
+      0.13793103448275862
+     ],
+     "observed over expected NO, >30, <30": [
+      1.4730473516260292,
+      0.6765025863112665,
+      0.901961001536342
+     ],
+     "errors": [
+      0.08423731736532383,
+      0.06708183131574047,
+      0.1507084177554729
+     ]
+    }
+   ]
+  },
+  "history: mean earlier inpatient, outpatient, emergency visits, share with an earlier inpatient visit, mean age, days in hospital": {
+   "P-TO-": [
+    0.6787595740706146,
+    0.5557631234821595,
+    0.22914253689519895,
+    0.35210162525686534,
+    67.30151317018493,
+    4.2473005791145155
+   ],
+   "PSTO-": [
+    0.6554900357250463,
+    0.2078939439590238,
+    0.30504024447983474,
+    0.3357723927172556,
+    66.34291740197133,
+    4.303060302156416
+   ],
+   "-STO-": [
+    0.6245095635115253,
+    0.15681706718979893,
+    0.07019372241294752,
+    0.3312285434036292,
+    63.128984796468856,
+    4.546897989210398
+   ],
+   "--TO-": [
+    0.5789936805055595,
+    0.19230461563074955,
+    0.0831933445324374,
+    0.31773458123350135,
+    65.21278297736181,
+    4.750579953603712
+   ],
+   "-S---": [
+    0.5332820315505964,
+    0.4417083493651404,
+    0.23008849557522124,
+    0.31512120046171604,
+    66.78914967295114,
+    4.085417468257022
+   ],
+   "-S-O-": [
+    0.5578489951113526,
+    0.1287343834872352,
+    0.034220532319391636,
+    0.28788701792504073,
+    64.84790874524714,
+    4.589896795219989
+   ],
+   "P--O-": [
+    0.446583850931677,
+    1.3316770186335403,
+    0.17701863354037267,
+    0.2850931677018634,
+    67.18012422360249,
+    3.819254658385093
+   ],
+   "-----": [
+    0.5572052401746724,
+    0.4820960698689956,
+    0.3205240174672489,
+    0.31353711790393013,
+    66.79039301310044,
+    4.2663755458515285
+   ],
+   "P-TOW": [
+    0.7080223880597015,
+    1.0942164179104477,
+    0.3414179104477612,
+    0.3675373134328358,
+    67.2294776119403,
+    4.94589552238806
+   ],
+   "PSTOW": [
+    0.5462097611630322,
+    1.4122533748701973,
+    0.24299065420560748,
+    0.32710280373831774,
+    67.37798546209761,
+    4.4485981308411215
+   ],
+   "P----": [
+    0.665,
+    0.9833333333333333,
+    0.355,
+    0.3416666666666667,
+    68.36666666666667,
+    4.245
+   ],
+   "PS---": [
+    0.8319327731092437,
+    1.173109243697479,
+    0.4235294117647059,
+    0.3949579831932773,
+    68.12605042016807,
+    3.7445378151260504
+   ],
+   "---O-": [
+    0.9787685774946921,
+    0.04670912951167728,
+    0.03397027600849257,
+    0.416135881104034,
+    64.42675159235668,
+    5.195329087048832
+   ],
+   "--T--": [
+    0.4625,
+    0.278125,
+    0.328125,
+    0.290625,
+    69.78125,
+    4.540625
+   ],
+   "-ST--": [
+    0.5547169811320755,
+    0.5735849056603773,
+    0.39622641509433965,
+    0.2830188679245283,
+    68.24528301886792,
+    4.071698113207547
+   ],
+   "PST--": [
+    0.5310077519379846,
+    0.7635658914728682,
+    0.1937984496124031,
+    0.3178294573643411,
+    66.08527131782947,
+    3.7674418604651163
+   ],
+   "-S--W": [
+    0.3524590163934426,
+    0.4713114754098361,
+    0.020491803278688523,
+    0.2459016393442623,
+    67.00819672131148,
+    4.782786885245901
+   ],
+   "-STOW": [
+    0.5169082125603864,
+    1.1304347826086956,
+    0.19806763285024154,
+    0.34299516908212563,
+    67.70531400966183,
+    5.260869565217392
+   ],
+   "P-T--": [
+    0.4827586206896552,
+    0.6403940886699507,
+    0.3448275862068966,
+    0.28078817733990147,
+    71.1576354679803,
+    4.078817733990148
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

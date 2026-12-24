@@ -1,0 +1,279 @@
+{
+ "name": "groups_with_and_without_late_returns__by_whether_they_look_like_one_place_at_two_times",
+ "kind": "exploration",
+ "script": "explorations/groups_with_and_without_late_returns__by_whether_they_look_like_one_place_at_two_times.py",
+ "motivated_by": "`patterns_with_few_late_returns__by_whether_other_patients_with_the_same_habits_of_care_also_lack_them`: a glucose serum test was done for 51% to 93% of the patients with payer filled\nand source empty, who lack late returns, for about half of those with payer and source both empty, who do not lack them, and for about 1% or less when payer, type and source are filled. A place that first left the payer empty,\nthen recorded it, and then stopped being followed would look like this.",
+ "mode": "FOCUS",
+ "question": "(1) Do habits of care tell the two groups with an empty source apart worse than they tell either from the rest? (2) Does the glucose test, which is not an administrative field, mark the same\nplace elsewhere: do patients with a test, a filled payer and a FILLED source also lack >30, and those with a test and an empty payer not? (3) Do codes that came into use late, a sign of time and\nnot of place, go with fewer >30 but not fewer <30 in the rest of the data? Expected: yes to all three. No to (2) would tie the effect to the empty source itself.",
+ "machine": "pc",
+ "seconds": 9.6,
+ "peak_memory_gb": 0.24,
+ "findings": {
+  "habits tell two groups apart (ROC-AUC)": {
+   "all habits": {
+    "payer filled, source empty | payer empty, source empty": 0.850411328125,
+    "payer filled, source empty | payer filled, source filled": 0.9701207031250001,
+    "payer filled, source empty | payer empty, source filled": 0.9621867187500001,
+    "payer empty, source empty | payer filled, source filled": 0.8427140624999999,
+    "payer empty, source empty | payer empty, source filled": 0.795563671875,
+    "payer filled, source filled | payer empty, source filled": 0.6566576171875
+   },
+   "without the glucose test": {
+    "payer filled, source empty | payer empty, source empty": 0.84737421875,
+    "payer filled, source empty | payer filled, source filled": 0.8693417968749999,
+    "payer filled, source empty | payer empty, source filled": 0.91337890625,
+    "payer empty, source empty | payer filled, source filled": 0.6366146484374999,
+    "payer empty, source empty | payer empty, source filled": 0.65101171875,
+    "payer filled, source filled | payer empty, source filled": 0.6728902343750001
+   }
+  },
+  "glucose test by group": {
+   "payer filled, source empty, tested": {
+    "rows": 1420,
+    "observed over expected NO, >30, <30": [
+     1.3165207747413314,
+     0.6008957962869663,
+     0.9070744220979661
+    ],
+    "errors": [
+     0.024921439264866774,
+     0.03362432281728757,
+     0.06803914147745624
+    ]
+   },
+   "payer filled, source empty, not tested": {
+    "rows": 241,
+    "observed over expected NO, >30, <30": [
+     1.2921833073408713,
+     0.4280820767812805,
+     1.0217507521831108
+    ],
+    "errors": [
+     0.05126684876066375,
+     0.0945441780710968,
+     0.20368813511208975
+    ]
+   },
+   "payer empty, source empty, tested": {
+    "rows": 2061,
+    "observed over expected NO, >30, <30": [
+     0.9584511216883004,
+     1.069892194023625,
+     0.9619860449112332
+    ],
+    "errors": [
+     0.020388648185200257,
+     0.02801452873675937,
+     0.05990312505900361
+    ]
+   },
+   "payer empty, source empty, not tested": {
+    "rows": 2639,
+    "observed over expected NO, >30, <30": [
+     0.8421192641772095,
+     1.2634195606441274,
+     0.9522849045777689
+    ],
+    "errors": [
+     0.016971751484797758,
+     0.02612565910435778,
+     0.05706842462069564
+    ]
+   },
+   "payer filled, source filled, tested": {
+    "rows": 292,
+    "observed over expected NO, >30, <30": [
+     0.6502237794160683,
+     1.282158466652426,
+     1.0852452578263798
+    ],
+    "errors": [
+     0.06575663907757487,
+     0.06221191064802889,
+     0.1361181242907822
+    ]
+   },
+   "payer filled, source filled, not tested": {
+    "rows": 53389,
+    "observed over expected NO, >30, <30": [
+     1.0073252667383021,
+     1.0008669368271799,
+     0.9629373165023044
+    ],
+    "errors": [
+     0.00387617436254794,
+     0.005685849612660151,
+     0.011833459180308415
+    ]
+   },
+   "payer empty, source filled, tested": {
+    "rows": 1023,
+    "observed over expected NO, >30, <30": [
+     0.7767124974218631,
+     1.2410615233556548,
+     1.2107284580501865
+    ],
+    "errors": [
+     0.029150997864790952,
+     0.04049793563771539,
+     0.0804990245045768
+    ]
+   },
+   "payer empty, source filled, not tested": {
+    "rows": 30524,
+    "observed over expected NO, >30, <30": [
+     0.9974559154755718,
+     0.9815569530383231,
+     1.0699448941747982
+    ],
+    "errors": [
+     0.004916765083276889,
+     0.00789237216487366,
+     0.016073855536404568
+    ]
+   }
+  },
+  "share tested": {
+   "payer filled, source empty": 0.8549066827212523,
+   "payer empty, source empty": 0.43851063829787235,
+   "payer filled, source filled": 0.005439540992157374,
+   "payer empty, source filled": 0.03242780613053539
+  },
+  "mean earlier inpatient visits, tested": {
+   "payer filled, source empty": [
+    0.7492957746478873,
+    0.041939852737659204
+   ],
+   "payer empty, source empty": [
+    0.5235322658903445,
+    0.02199042979892719
+   ],
+   "payer filled, source filled": [
+    1.5410958904109588,
+    0.12110447350896195
+   ],
+   "payer empty, source filled": [
+    1.0,
+    0.05229488123204402
+   ]
+  },
+  "late codes by group": {
+   "payer filled, source empty": {
+    "rows": 0
+   },
+   "payer empty, source empty": {
+    "rows": 5
+   },
+   "payer filled, source filled": {
+    "rows": 369,
+    "observed over expected NO, >30, <30": [
+     1.1853896019968722,
+     0.7108952274803637,
+     1.0349852621074442
+    ],
+    "errors": [
+     0.04618922850239817,
+     0.06823885257891342,
+     0.15093053098855896
+    ]
+   },
+   "payer empty, source filled": {
+    "rows": 61,
+    "observed over expected NO, >30, <30": [
+     0.9078978316599584,
+     1.141850752698448,
+     1.0279816364490615
+    ],
+    "errors": [
+     0.11089937478105133,
+     0.17422601401505505,
+     0.3898687462224066
+    ]
+   }
+  },
+  "code V85": {
+   "rows": 247,
+   "observed over expected NO, >30, <30": [
+    1.1932002985818486,
+    0.6370252046774763,
+    1.2060805347784265
+   ],
+   "errors": [
+    0.055280771455016364,
+    0.08533170496828293,
+    0.19562514316675259
+   ]
+  },
+  "code 327": {
+   "rows": 129,
+   "observed over expected NO, >30, <30": [
+    1.0948026956887646,
+    1.0020600611752166,
+    0.476448166803199
+   ],
+   "errors": [
+    0.07946617346544727,
+    0.11194305226731595,
+    0.2644394790939117
+   ]
+  },
+  "code 338": {
+   "rows": 63,
+   "observed over expected NO, >30, <30": [
+    1.1213938303378594,
+    0.6705820882944555,
+    1.4070521489687393
+   ],
+   "errors": [
+    0.11468867400555861,
+    0.16598999536784606,
+    0.2997366626853639
+   ]
+  },
+  "comparison, obesity 278, without a late code": {
+   "rows": 1124,
+   "observed over expected NO, >30, <30": [
+    1.127373222148505,
+    0.8249386780417275,
+    0.7593292747337455
+   ],
+   "errors": [
+    0.02391892111300956,
+    0.043160547410699676,
+    0.09650826696406378
+   ]
+  },
+  "comparison, sleep and general symptoms 780, without a late code": {
+   "rows": 4235,
+   "observed over expected NO, >30, <30": [
+    1.0002045734123601,
+    1.013682716656762,
+    0.9540378639397619
+   ],
+   "errors": [
+    0.013677441035227767,
+    0.020370103565553046,
+    0.043357476644538775
+   ]
+  },
+  "comparison, other V codes, without a late code": {
+   "rows": 5641,
+   "observed over expected NO, >30, <30": [
+    1.0108655555360264,
+    1.002173663160598,
+    0.9464705314725582
+   ],
+   "errors": [
+    0.012014858187620435,
+    0.017878267821312483,
+    0.03478882575097311
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

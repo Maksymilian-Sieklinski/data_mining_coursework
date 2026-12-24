@@ -4294,3 +4294,230 @@ Not needed
 
 ### Ideas this raises
 - Give the evidence of pairs its own, stronger penalty in the networks.
+
+## logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 3 (logistic regression), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** What the way of recording means
+**Researcher was in:** FOCUS
+**Motivated by:** `ways_of_recording_never_seen_in_training__by_what_three_logistic_regressions_lose_on_them`: at one fixed penalty, dropping the administrative columns is worse on known ways and better on new ones. Before building a model with both advantages, we need to know what these columns add. More forms of models would only repeat the loss.
+
+### Hypothesis
+- What we expect: ROC-AUC of `>30` is lower on every fold than with all columns.
+- Why we expect it: administrative columns mostly say how common `>30` is in each way of recording, a level for a whole group, and little about which patient inside a group returns.
+- What result would prove it wrong: equal or higher on any fold. The reason is wrong if one number per pattern regains less than half of the loss, or if ROC-AUC of `>30` inside patterns falls by more than half as much as the overall one.
+
+### Setup
+- **Notation:** a pattern such as `P-TO-` shows which fields are filled, in the order payer (P), specialty (S), type (T), admission source (O), weight (W); a dash means empty. "Never seen" means that each validation patient is predicted by a model trained without any patient of the same way of recording (9 ways, 91,553 rows), with the class factors chosen on known ways. "Expected" classes come from a logistic regression that sees no administrative columns.
+- Input features: all columns except payer, medical specialty, admission type, admission source and weight. Numbers scaled; categories one-hot, values with fewer than 50 rows merged. `?` in other columns is its own category.
+- Model: multinomial logistic regression with L2 penalty.
+- Training choices: identical to the compared model, so only the columns differ.
+- Rows used: all
+
+### Model selection
+- What was being chosen: C (inverse penalty strength) and the class factors.
+- Values tried: 10 values of C from 0.0001 to 3; a grid of factors.
+- How the winner was picked: highest inner urgency, 3 inner splits.
+- Winner in each of the 5 folds: C = 0.03, 0.01, 0.03, 0.03, 0.03. Factors for `>30`: 1.49, 1.53, 1.57, 1.61, 1.57. For `<30`: 4.26, 4.48, 4.60, 4.71, 4.48.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.464 | 0.471 | 0.467 | 0.460 | 0.464 | 0.460 |
+| Urgency score, training | 0.481 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.010 | -0.012 | -0.011 | -0.007 | -0.010 | -0.010 |
+| ROC-AUC >30, validation | 0.650 | 0.652 | 0.647 | 0.653 | 0.649 | 0.649 |
+| ROC-AUC >30, training | 0.663 | - | - | - | - | - |
+| ROC-AUC >30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.013 | -0.013 | -0.015 | -0.010 | -0.015 | -0.015 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.674 | 0.606 | 0.638 | - | 0.689 |
+| >30 | 0.457 | 0.418 | 0.436 | - | 0.650 |
+| <30 | 0.210 | 0.366 | 0.266 | 0.318 | 0.675 |
+
+Macro-F1: 0.447. Accuracy: 0.514.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,931 | 12,475 | 6,949 |
+| >30 | 11,411 | 13,367 | 7,211 |
+| <30 | 3,048 | 3,447 | 3,750 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `>30` falls on all folds, by 0.0100 to 0.0153.
+- **Reason: Rejected.** Most of the loss lies inside patterns, so the columns also help to rank patients recorded in the same way.
+
+### Explanation
+- Reason: the columns give mostly a level per way of recording.
+  Test 1: add one share of missing late returns per pattern to this model.
+  Result: ROC-AUC of `>30` 0.6497 to 0.6554, or 42% of the loss of 0.0135. A shift of returning gives 0.6550. Below half: rejected.
+  Test 2: average ROC-AUC of `>30` inside patterns.
+  Result: 0.6584 to 0.6486, or 73% of the overall loss. Above half: rejected.
+- Second reason, added after the first run: named values, such as the kind of admission source, separate patients.
+  Test: add only the named values, with empty fields as zero everywhere.
+  Result: all five together give 0.6623, 93% of the loss. One at a time: admission source 0.6550, specialty 0.6523, type 0.6518, weight 0.6515, payer 0.6512. Admission source also regains 0.0054 of the 0.0098 lost inside patterns. Partly confirmed, because "some value is named" also reveals that the field was filled. The inside-pattern numbers do not have this problem.
+- `<30` hardly needs these columns: ROC-AUC changes by -0.0038 to +0.0004, folds disagree.
+- On ways of recording never seen, this model has higher urgency than all columns on every fold (0.4562 against 0.4495). ROC-AUC of `>30` is 0.6346 against 0.6275, also on every fold. The price on known ways is 0.010 urgency, lower on every fold.
+- The experiment was run twice. The second run only added the checks with named values; nothing else changed.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Separate the level of a pattern from the named values (next experiment).
+
+## logistic_regression__named_values_one_hot_and_scaled_plus_one_column_for_each_pattern_of_empty_fields__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__named_values_one_hot_and_scaled_plus_one_column_for_each_pattern_of_empty_fields__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 3 (logistic regression, penalty), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** What the way of recording means. Novel part: effects are learned by comparing patients recorded in the same way, because we found that levels do not carry over.
+**Researcher was in:** FOCUS
+**Motivated by:** `logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`: most of what the administrative columns add lies inside patterns (0.0098 of 0.0135), so dropping them loses named values just to be rid of the empty fields. Separating the two is more useful than another way of dropping columns.
+
+### Hypothesis
+- What we expect: on ways of recording never seen, ROC-AUC of `>30` is higher on every fold than with all columns.
+- Why we expect it: with all columns, one weight per empty field must describe many places, and these weights add up wrongly for a new combination. Here each pattern has its own level, the other weights are learned inside patterns, and a new pattern gets the average level.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if named values without pattern columns do as well on new ways. Urgency on known ways should show no clear difference.
+
+### Setup
+- **Notation:** a pattern such as `P-TO-` shows which fields are filled, in the order payer (P), specialty (S), type (T), admission source (O), weight (W); a dash means empty. "Never seen" means that each validation patient is predicted by a model trained without any patient of the same way of recording (9 ways, 91,553 rows), with the class factors chosen on known ways. "Expected" classes come from a logistic regression that sees no administrative columns.
+- Input features: scaled numbers and one-hot values as in the compared model, but an empty payer, specialty, type, source or weight is zero everywhere. Plus one 0/1 column for each of the 21 patterns with at least 50 training rows.
+- Model: multinomial logistic regression with L2 penalty.
+- Training choices: the penalty on a pattern's level is 10 times weaker, so that the level goes there and not into other weights. This value was fixed, not tuned. The rest is as in the compared model.
+- Rows used: all
+
+### Model selection
+- What was being chosen: C and the class factors.
+- Values tried: the same 10 values of C and grid of factors.
+- How the winner was picked: highest inner urgency, 3 inner splits.
+- Winner in each of the 5 folds: C = 0.03, 0.03, 0.03, 0.03, 0.01. Factors for `>30`: 1.53, 1.49, 1.45, 1.53, 1.57. For `<30`: 4.71, 4.48, 4.48, 4.60, 4.60.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.475 | 0.481 | 0.480 | 0.466 | 0.473 | 0.475 |
+| Urgency score, training | 0.492 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.002 | +0.002 | -0.000 | -0.000 | +0.005 |
+| Urgency score minus `logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.011 | +0.011 | +0.013 | +0.007 | +0.009 | +0.015 |
+| ROC-AUC >30, validation | 0.666 | 0.668 | 0.666 | 0.666 | 0.667 | 0.666 |
+| ROC-AUC >30, training | 0.680 | - | - | - | - | - |
+| ROC-AUC >30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.003 | +0.004 | +0.003 | +0.003 | +0.003 |
+| ROC-AUC >30 minus `logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.017 | +0.016 | +0.019 | +0.013 | +0.018 | +0.018 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.688 | 0.607 | 0.645 | - | 0.703 |
+| >30 | 0.474 | 0.428 | 0.450 | - | 0.666 |
+| <30 | 0.208 | 0.388 | 0.271 | 0.331 | 0.676 |
+
+Macro-F1: 0.455. Accuracy: 0.520.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,949 | 11,916 | 7,490 |
+| >30 | 10,601 | 13,699 | 7,689 |
+| <30 | 2,975 | 3,291 | 3,979 |
+
+### Status
+- **Prediction: Supported.** On ways never seen, ROC-AUC of `>30` is higher on all folds, by 0.0055 to 0.0086.
+- **Reason: Partly confirmed.** Learning inside patterns carries over better, but a new pattern did not get the average level, which spoiled probabilities and urgency.
+
+### Explanation
+- Reason: weights learned inside patterns carry over better.
+  Test: named values without pattern columns.
+  Result: 0.6297 on new ways, below 0.6342 on every fold. Confirmed.
+- Reason: a new pattern simply gets the average level.
+  Test: log loss and urgency on new ways.
+  Result: worse than all columns on every fold (log loss 0.8977 against 0.8909, urgency 0.4377 against 0.4495). Rejected.
+- Why, with a check added for a second run: a new pattern gets level 0, which is not the level of the average patient. The large patterns have levels below 0 for both kinds of return, so the model expected too many returns.
+  Test: give new patterns the average level of the training patients.
+  Result: log loss 0.8873, urgency 0.4550, ROC-AUC of `>30` 0.6363. All three are now better than all columns on every fold. Confirmed.
+- On known ways: urgency shows no clear difference from all columns (+0.001, folds disagree). ROC-AUC of `>30` rises on every fold (+0.0029 to +0.0036) and of NO too (+0.0011 to +0.0027). `<30` does not gain (-0.0016 to +0.0001).
+- One number learned from 300 patients of the new way helps further. ROC-AUC of `>30` rises to 0.6494 with a shift of returning, and to 0.6493 for all columns with a share of missing late returns. After such a repair, the two designs are about equal. With 100 patients the number is unreliable: urgency per fold 0.430 to 0.453.
+- The levels fit the first exploration: for `>30` against NO about -0.8 to -1.2 when the payer is filled and the source empty, and +0.9 to +1.2 for `----W` and `-S--W`.
+- What this does not show: the average level was only used inside `explain`. It is evidence for the reason, not a result.
+- The experiment was run twice. The second run added two checks: the average level for new patterns, and one more repair for each of the average-level and all-columns models. The trained model did not change.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Use pattern levels, with the average level for new patterns, in naive Bayes with pairs or the products model.
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_except_administrative_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_except_administrative_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 3 (logistic regression), 4 (naive Bayes), 5 (model selection)
+**Compared with:** categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** What the way of recording means
+**Researcher was in:** FOCUS
+**Motivated by:** `models_that_tie__by_what_each_loses_on_ways_of_recording_never_seen_in_training`: naive Bayes with pairs kept the highest urgency on new ways, but gave too much probability to `<30` there. Logistic regression gained by giving up the administrative columns. If this holds here too, the best version depends on where the model is used.
+
+### Hypothesis
+- What we expect: ROC-AUC of `>30` is lower on every fold than with the administrative columns, on known ways.
+- Why we expect it: the model learns the habits of each way of recording from these columns, and the same habits mislead it on a new way.
+- What result would prove it wrong: equal or higher on any fold. The reason is wrong if urgency on new ways is not higher on every fold than 0.4657, 0.4649, 0.4534, 0.4578 and 0.4599, or if observed over expected `<30` there does not come closer to 1 than 0.87.
+
+### Setup
+- **Notation:** a pattern such as `P-TO-` shows which fields are filled, in the order payer (P), specialty (S), type (T), admission source (O), weight (W); a dash means empty. "Never seen" means that each validation patient is predicted by a model trained without any patient of the same way of recording (9 ways, 91,553 rows), with the class factors chosen on known ways. "Expected" classes come from a logistic regression that sees no administrative columns.
+- Input features: all columns except the five administrative ones, as categories. Numbers are cut into ranges, and values with fewer than 50 rows are merged.
+- Model: evidence of each column and of the strongest pairs from naive Bayes; logistic regression gives each one weight.
+- Training choices: unchanged from the compared naive Bayes model.
+- Rows used: all
+
+### Model selection
+- What was being chosen: caution of the pair counts, number of pairs, penalty on pairs, class factors.
+- Values tried: caution 10, 50; pairs 10, 30, 100, 300; penalty 0.0001, 0.001, 0.01.
+- How the winner was picked: as in the compared model: inner urgency (3 splits) after dividing by class shares, then the factors.
+- Winner in each of the 5 folds: caution 10, 10, 10, 50, 50; pairs 300, 300, 300, 100, 100; penalty 0.001 on all. 300 pairs is the edge of the range, as in the compared model. Factors for `>30`: 1.53, 1.53, 1.57, 1.53, 1.61. For `<30`: 4.37, 4.26, 4.37, 4.37, 4.48.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.475 | 0.483 | 0.480 | 0.466 | 0.471 | 0.473 |
+| Urgency score, training | 0.542 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.010 | -0.012 | -0.010 | -0.012 | -0.009 | -0.006 |
+| Urgency score minus `logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.010 | +0.012 | +0.013 | +0.007 | +0.007 | +0.013 |
+| ROC-AUC >30, validation | 0.661 | 0.664 | 0.661 | 0.661 | 0.660 | 0.661 |
+| ROC-AUC >30, training | 0.718 | - | - | - | - | - |
+| ROC-AUC >30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.016 | -0.017 | -0.017 | -0.012 | -0.017 | -0.015 |
+| ROC-AUC >30 minus `logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.012 | +0.012 | +0.014 | +0.009 | +0.011 | +0.013 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.689 | 0.594 | 0.638 | - | 0.701 |
+| >30 | 0.463 | 0.444 | 0.453 | - | 0.661 |
+| <30 | 0.215 | 0.386 | 0.276 | 0.333 | 0.684 |
+
+Macro-F1: 0.456. Accuracy: 0.518.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,298 | 12,910 | 7,147 |
+| >30 | 10,498 | 14,208 | 7,283 |
+| <30 | 2,709 | 3,585 | 3,951 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `>30` falls on all folds, by 0.0123 to 0.0173.
+- **Reason: Partly confirmed.** On new ways `<30` becomes better ranked and calibrated, but urgency rises on only 4 of 5 folds.
+
+### Explanation
+- Reason: habits learned from these columns mislead the model on a new way.
+  Test 1: urgency on new ways against the model with them (values from the exploration).
+  Result: 0.4710, 0.4688, 0.4517, 0.4596, 0.4628, on average 0.4628 against 0.4603. Fold 3 is lower. By the rule set in advance, this part is rejected.
+  Test 2: observed over expected `<30` on new ways.
+  Result: 0.974 instead of 0.870. Confirmed.
+- What else changes on new ways: ROC-AUC of `<30` is higher on every fold without the columns (0.6774 against 0.6722), but that of `>30` is lower on every fold (0.6453 against 0.6512). So these columns mislead about `<30` but still help with `>30`. This differs from logistic regression, where dropping them helped `>30`. Why naive Bayes keeps this help was not tested.
+- The price on known ways is 0.0097 urgency, lower on every fold (-0.0057 to -0.0117). ROC-AUC of `<30` changes by -0.0057 to +0.0010.
+- Without these columns, naive Bayes with pairs beats logistic regression without them on all folds: urgency +0.0066 to +0.0129, ROC-AUC of `<30` +0.0051 to +0.0141. So its advantage does not rest on the way of recording.
+- The strongest remaining pairs are the discharge destination with earlier inpatient visits, number of diagnoses and first diagnosis, and age with earlier inpatient visits.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Keep the administrative columns only for the question whether, not for when, in a model meant for other hospitals.

@@ -667,3 +667,150 @@ Looking at the training data to understand it, oldest first. The entry format is
 **Ideas this raises:**
 - Give the evidence of pairs to one model directly (done next).
 - Name the few pairs with uncommon values that carry most of the gain.
+
+## patterns_of_empty_fields__by_whether_late_returns_are_missing_or_all_returns_differ
+
+**Script:** explorations/patterns_of_empty_fields__by_whether_late_returns_are_missing_or_all_returns_differ.py
+**Notation:** a pattern such as `P-TO-` shows which fields are filled, in the order payer (P), specialty (S), type (T), admission source (O), weight (W); a dash means empty. "Never seen" means that each validation patient is predicted by a model trained without any patient of the same way of recording (9 ways, 91,553 rows), with the class factors chosen on known ways. "Expected" classes come from a logistic regression that sees no administrative columns.
+**Motivated by:** `linear_regression__number_levels_plus_products_of_administrative_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs` found large differences in NO and `>30` between patterns, but did not hold the patients fixed. What a pattern does decides what a remedy could be.
+**Question:** with the patient held fixed, which single number per pattern describes the outcomes of new patients best: a share of missing late returns, or a shift of the odds of returning?
+**What was done:** all rows, 5 folds.
+- Logistic regression without the five administrative columns (C = 0.03) gives each patient's probabilities.
+- One number per pattern (at least 200 training rows) is learned on inner out-of-fold probabilities and scored on the validation fold.
+- Control: patterns shuffled within home, transferred and other.
+
+**What we saw:** gain in validation log loss, times 1000, average of 5 folds.
+
+| Form | All, one number per pattern | Home | Transferred, own number per place |
+|---|---|---|---|
+| Late returns missing (`>30` multiplied, rest to NO) | 2.59 | 2.90 | 0.51 |
+| Odds of `>30` against NO, `<30` fixed | 2.68 | 3.00 | 1.02 |
+| Odds of returning, timing fixed | 2.40 | 2.58 | 0.99 |
+| Timing, returning fixed | 0.37 | 0.15 | 3.03 |
+| Odds of `<30` only | 0.16 | -0.23 | 3.08 |
+| Two numbers: returning and timing | 2.76 | 2.73 | 4.03 |
+
+- At home, exchanging only `>30` and NO beats shifting returns on all 5 folds. The stricter form, a fixed share missing, beats it on 4 of 5 (fold 3: 2.78 against 2.89).
+- After a transfer, timing matters most. Two numbers beat a shift of returning on every fold.
+- Shuffled patterns gain about nothing (all patients: between -0.74 and +0.50).
+- Observed divided by expected, with standard errors:
+
+| Pattern | Rows | `>30` | `<30` |
+|---|---|---|---|
+| `P----` | 600 | 0.55 (0.05) | 1.03 (0.11) |
+| `PS---` | 595 | 0.68 (0.05) | 0.83 (0.10) |
+| `PST--` | 258 | 0.58 (0.09) | 1.04 (0.17) |
+| `P-T--` | 203 | 0.54 (0.09) | 0.68 (0.19) |
+| `-S---` | 2,599 | 1.17 (0.03) | 0.93 (0.06) |
+| `-S--W` | 244 | 1.78 (0.09) | 1.06 (0.20) |
+| `-STOW` | 207 | 1.41 (0.09) | 1.19 (0.20) |
+
+- In `P----` and `PS---`, `>30` is low at every level of risk: 0.42, 0.60, 0.56 and 0.63, 0.70, 0.68 by third of expected `>30` (errors 0.07 to 0.14).
+- Patients in these two patterns do not have fewer earlier inpatient visits (0.67 and 0.83, against 0.68 in `P-TO-` and 0.66 in `PSTO-`).
+
+**What this does not show:** which form is "the truth". The two one-number forms differ by only about 0.0003 log loss, and all ratios are relative to the average way of recording. A place whose patients really return late less often would look the same as short follow-up. Returns to another hospital would probably also remove early returns, so they fit less well, but this was not tested.
+**Ideas this raises:**
+- Is the group without late returns a time or a place?
+- How much do models lose on a pattern they never saw?
+
+## patterns_with_few_late_returns__by_whether_other_patients_with_the_same_habits_of_care_also_lack_them
+
+**Script:** explorations/patterns_with_few_late_returns__by_whether_other_patients_with_the_same_habits_of_care_also_lack_them.py
+**Notation:** a pattern such as `P-TO-` shows which fields are filled, in the order payer (P), specialty (S), type (T), admission source (O), weight (W); a dash means empty. "Never seen" means that each validation patient is predicted by a model trained without any patient of the same way of recording (9 ways, 91,553 rows), with the class factors chosen on known ways. "Expected" classes come from a logistic regression that sees no administrative columns.
+**Motivated by:** `patterns_of_empty_fields__by_whether_late_returns_are_missing_or_all_returns_differ`: with payer filled and source empty, about half to two thirds of the expected `>30` appear, but roughly as many `<30` as expected. If this were a period near the end of the data, similar patients with filled fields should show it too.
+**Question:** do patients outside the group, but with the same drugs, tests and diagnosis codes, also lack `>30`?
+**What was done:** all rows, 5 folds. A logistic regression recognises each group from drugs, tests and codes only. Patients outside the group are sorted by how much they look like it. Expected classes come from a model without administrative columns, drugs, tests or exact codes.
+**What we saw:**
+- Habits of care recognise the group with ROC-AUC 0.94 to 0.96, mainly by a glucose serum test and few laboratory procedures.
+- Inside the group, observed over expected is 0.58 (error 0.03) for `>30` and 0.92 (0.06) for `<30`.
+- The 5% of outsiders most like the group do **not** lack `>30`: 1.08 (0.02), with `<30` 1.00 (0.04). The top tenth is above the lowest fifth on all folds (+0.03 to +0.07).
+- Recorded weight: the group has `>30` 1.29 (0.02). Its 5% closest outsiders have 1.02 (0.02).
+- Payer and type both empty: the group has `>30` 1.17 (0.02), but its 5% closest outsiders have 0.87 (0.02), the opposite direction.
+- The glucose test was done for 51% to 93% of patients in the four patterns of the group, but for 1% in `P-TO-` and almost nobody in `PSTO-`.
+- Codes V85, 327 and 338 (435 patients) go with `>30` 0.76 (0.06) and `<30` 1.03 (0.14). None of these patients is in the group.
+
+**What this does not show:** what the group is. It is narrow and has its own habits, so a hospital or a short period at one hospital fits better than a period for everybody. That codes V85, 327 and 338 came into use late is general knowledge, not in the project files, and should not be used in the report without a source.
+**Ideas this raises:**
+- Test whether the group is the later part of a place that is also seen earlier.
+
+## groups_with_and_without_late_returns__by_whether_they_look_like_one_place_at_two_times
+
+**Script:** explorations/groups_with_and_without_late_returns__by_whether_they_look_like_one_place_at_two_times.py
+**Notation:** a pattern such as `P-TO-` shows which fields are filled, in the order payer (P), specialty (S), type (T), admission source (O), weight (W); a dash means empty. "Never seen" means that each validation patient is predicted by a model trained without any patient of the same way of recording (9 ways, 91,553 rows), with the class factors chosen on known ways. "Expected" classes come from a logistic regression that sees no administrative columns.
+**Motivated by:** `patterns_with_few_late_returns__by_whether_other_patients_with_the_same_habits_of_care_also_lack_them`: glucose tests are also common when payer and source are both empty, where late returns are not missing. A place that first left the payer empty, then recorded it, and then stopped being followed would look like this.
+**Question:** (1) Do the two groups with an empty source have similar habits? (2) Does the glucose test mark the same lack of `>30` when the source is filled? (3) Do codes that came into use late go with fewer `>30`?
+**What was done:** (1) ROC-AUC of telling two groups apart from habits, equal numbers of rows. (2) and (3) observed over expected classes, as before.
+**What we saw:** the reading was mostly not supported.
+1. With all habits, the two groups are told apart with 0.85, against 0.97 and 0.96 for the group without late returns against patients with a filled source. Without the glucose test the first value stays 0.85 and the others fall to 0.87 and 0.91. So the likeness rests mostly on that one test.
+2. No. With test, filled payer and **filled** source, `>30` is 1.28 (0.06), not low. In the group itself it is low with the test (0.60) and without it (0.43). The effect belongs to the empty source together with a filled payer, not to the test.
+3. Mixed. V85 0.64 (0.09) and 338 0.67 (0.17), but 327 1.00 (0.11). The old obesity code 278 also has 0.82 (0.04), so illness explains part of it.
+- Among tested patients, earlier inpatient visits are higher in the group without late returns (0.75, error 0.04) than in the one with both fields empty (0.52, 0.02).
+
+**What this does not show:** time order. The file has no date.
+**Ideas this raises:**
+- Only a date or hospital column could settle this. The order of `encounter_id` may stand for time, but the project removes that column. Whether it may be used is the user's decision.
+
+## ways_of_recording_never_seen_in_training__by_what_three_logistic_regressions_lose_on_them
+
+**Script:** explorations/ways_of_recording_never_seen_in_training__by_what_three_logistic_regressions_lose_on_them.py
+**Notation:** a pattern such as `P-TO-` shows which fields are filled, in the order payer (P), specialty (S), type (T), admission source (O), weight (W); a dash means empty. "Never seen" means that each validation patient is predicted by a model trained without any patient of the same way of recording (9 ways, 91,553 rows), with the class factors chosen on known ways. "Expected" classes come from a logistic regression that sees no administrative columns.
+**Motivated by:** `patterns_with_few_late_returns__by_whether_other_patients_with_the_same_habits_of_care_also_lack_them`: a way of recording stands for a narrow place or period. Our folds never show what happens on a new one, because every way is in all folds.
+**Question:** how much worse is a way of recording predicted when it was left out of training than when equally many random rows were left out, and does one number per group repair it?
+**What was done:** 5 folds, 9 ways of recording, C = 0.03. Three logistic regressions: all columns, no administrative columns, and all columns plus products of administrative columns. The random-rows control was run for the first two.
+**What we saw:**
+
+| Model | Urgency known | Never seen | ROC-AUC `>30` known | Never seen | ROC-AUC `<30` known | Never seen |
+|---|---|---|---|---|---|---|
+| All columns | 0.475 | 0.450 | 0.663 | 0.627 | 0.677 | 0.670 |
+| No administrative columns | 0.465 | 0.456 | 0.650 | 0.634 | 0.676 | 0.669 |
+| All columns and administrative products | 0.474 | 0.445 | 0.669 | 0.621 | 0.673 | 0.667 |
+
+- **The order turns around.** Products rank `>30` best on known ways and worst on new ones.
+- It is not the smaller training set: leaving out random rows costs all columns less than 0.001 urgency.
+- The level is wrong more than the ranking. For all columns, observed over expected `>30` ranges from 0.53 (payer filled, source empty) to 1.38 (payer and source empty). Inside a way, ROC-AUC of `>30` falls by at most 0.025.
+- Extra log loss against random rows, times 1000, all columns / no administrative columns: `P-TO-` about 28 / 6, weight recorded 44 / 10, payer filled and source empty 57 / 59. For the last group, dropping the columns does not help.
+- Values never seen are not the main reason. Only 0% to 13% of a group has an administrative value with fewer than 50 remaining training rows, and the group with 13% is not the one that loses most.
+- One number per group repairs part of it (all columns, log loss, number learned from all training patients of the group):
+
+| Way of recording | Not repaired | Share of missing late returns | Shift of returning |
+|---|---|---|---|
+| Payer filled, source empty | 0.873 | **0.781** | 0.802 |
+| Weight recorded | 0.944 | 0.914 | **0.909** |
+| Payer and source empty | 0.922 | 0.903 | **0.899** |
+
+- About 300 patients are nearly enough: 0.784 instead of 0.781 for the first group.
+
+**What this does not show:** performance in a real new hospital. These ways are only stand-ins, and one way can hold several hospitals. The pooled ROC-AUC compares patients scored by different models, so part of its fall is a difference of level between ways.
+**Ideas this raises:**
+- Give each pattern its own level, so that other weights are learned inside patterns.
+- Compare the models that tie in the same way.
+
+## models_that_tie__by_what_each_loses_on_ways_of_recording_never_seen_in_training
+
+**Script:** explorations/models_that_tie__by_what_each_loses_on_ways_of_recording_never_seen_in_training.py
+**Notation:** a pattern such as `P-TO-` shows which fields are filled, in the order payer (P), specialty (S), type (T), admission source (O), weight (W); a dash means empty. "Never seen" means that each validation patient is predicted by a model trained without any patient of the same way of recording (9 ways, 91,553 rows), with the class factors chosen on known ways. "Expected" classes come from a logistic regression that sees no administrative columns.
+**Motivated by:** `ways_of_recording_never_seen_in_training__by_what_three_logistic_regressions_lose_on_them`: the order of three models turned around on new ways, so this may separate models that tie in our folds.
+**Question:** how much do three of our best models lose on ways of recording never seen?
+**What was done:** each model is trained again without each way of recording, with the settings and class factors it had chosen in that fold. "Known" uses the saved predictions of the same patients.
+
+Models:
+- Products: `linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs`
+- Naive Bayes with pairs: `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+- Two questions: `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+
+**What we saw:**
+
+| Model | Urgency known | Never seen | ROC-AUC `>30` known | Never seen | ROC-AUC `<30` known | Never seen |
+|---|---|---|---|---|---|---|
+| Products | 0.483 | 0.458 | 0.673 | 0.636 | 0.680 | 0.670 |
+| Naive Bayes with pairs | 0.484 | 0.460 | 0.677 | 0.651 | 0.687 | 0.672 |
+| Two questions | 0.481 | 0.453 | 0.666 | 0.628 | 0.686 | 0.673 |
+
+- All lose about as much as plain logistic regression with all columns (0.025): products 0.026, naive Bayes 0.024, two questions 0.029. The expectation that all three lose clearly more is not supported, and the two-question model loses most, not least.
+- On new ways, naive Bayes has higher urgency than the products on all 5 folds (+0.0006 to +0.0045), and higher ROC-AUC of `>30` on all folds.
+- Naive Bayes gives too much probability to `<30` on new ways: observed is 0.87 of expected (0.99 on known ways). The other two stay at 0.99.
+
+**What this does not show:** the network, the kernel, the products of components and the averages were not checked. The random-rows control was not repeated for these models.
+**Ideas this raises:**
+- Naive Bayes with pairs without the administrative columns (tested below).
+- The same check for any candidate for the final model.
