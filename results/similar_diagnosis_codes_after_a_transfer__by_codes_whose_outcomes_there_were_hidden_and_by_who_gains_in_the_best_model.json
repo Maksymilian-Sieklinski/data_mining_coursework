@@ -1,0 +1,492 @@
+{
+ "name": "similar_diagnosis_codes_after_a_transfer__by_codes_whose_outcomes_there_were_hidden_and_by_who_gains_in_the_best_model",
+ "kind": "exploration",
+ "script": "explorations/similar_diagnosis_codes_after_a_transfer__by_codes_whose_outcomes_there_were_hidden_and_by_who_gains_in_the_best_model.py",
+ "motivated_by": "`naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`:\nthe best model ranks <30 better on every fold when it knows which codes are alike, but patients sent to another hospital, 2% of all, save 10 to 25 thousandths of log loss each and all others below 2. Earlier work found one strong\ncombination there (rehabilitation care V57, 81 patients). So the gain could be one code learned better, not borrowing between codes. This decides whether the finding is general, so it comes before giving the similarity to further models.",
+ "mode": "FOCUS",
+ "question": "(1) If all training patients with a certain first diagnosis at another hospital are removed, do the scales still improve when for exactly those codes there? The same for all destinations except home.\nFixed before running: codes borrow if the scales save log loss of when on hidden codes on average over the folds and on at least 4 of 5, and more than codes with swapped places do.\n(2) Which codes gain in the best model after such a transfer, and does ROC-AUC of <30 of the best model still rise on every fold without V57, and without all patients sent to another hospital?",
+ "machine": "pc",
+ "seconds": 187.7,
+ "peak_memory_gb": 1.85,
+ "findings": {
+  "when, first diagnoses at another hospital, outcomes seen in training": {
+   "rows": [
+    181.8,
+    [
+     194.0,
+     168.0,
+     170.0,
+     175.0,
+     202.0
+    ]
+   ],
+   "log loss without": [
+    0.5581460000711695,
+    [
+     0.5337550792562831,
+     0.5350962221808049,
+     0.5623561613605744,
+     0.5749876753155854,
+     0.5845348622426002
+    ]
+   ],
+   "saved by the scales": [
+    0.050941011830757776,
+    [
+     0.07017613567482378,
+     0.037256626659087244,
+     0.03894782975474165,
+     0.07151774299919345,
+     0.036806724065942764
+    ]
+   ],
+   "saved by swapped codes": [
+    0.012557129459691785,
+    [
+     0.01325448357214054,
+     0.010506791483233857,
+     0.014868645467558284,
+     0.011807975646262014,
+     0.012347751129264228
+    ]
+   ],
+   "ROC-AUC without": [
+    0.7244102586762733,
+    [
+     0.8032749341577923,
+     0.6942205453610015,
+     0.744090909090909,
+     0.7319528329019269,
+     0.6485120718697361
+    ]
+   ],
+   "ROC-AUC gained by the scales": [
+    0.05777315101695002,
+    [
+     0.04408565212412685,
+     0.06808437660778599,
+     0.04681818181818198,
+     0.07204486626402073,
+     0.05783267827063454
+    ]
+   ],
+   "ROC-AUC gained by swapped codes": [
+    0.018841056498457222,
+    [
+     0.014542539791595144,
+     0.022123134968273006,
+     0.01570707070707078,
+     0.013421531972006462,
+     0.02841100505334071
+    ]
+   ]
+  },
+  "when, first diagnoses at another hospital, outcomes hidden in training": {
+   "rows": [
+    181.8,
+    [
+     194.0,
+     168.0,
+     170.0,
+     175.0,
+     202.0
+    ]
+   ],
+   "log loss without": [
+    0.586178910466745,
+    [
+     0.5772849871755417,
+     0.5569314951374567,
+     0.5858311347986247,
+     0.605644964522606,
+     0.6052019706994958
+    ]
+   ],
+   "saved by the scales": [
+    0.042274958741979264,
+    [
+     0.05057419906235883,
+     0.045068463211521026,
+     0.025470299989935996,
+     0.04929340476202437,
+     0.04096842668405609
+    ]
+   ],
+   "saved by swapped codes": [
+    -0.0033550254664428624,
+    [
+     -0.005647338943390201,
+     0.0050296882468326976,
+     -0.013941175696996155,
+     -0.0008811507667920715,
+     -0.001335150171868582
+    ]
+   ],
+   "ROC-AUC without": [
+    0.6799365276130677,
+    [
+     0.7418985457460208,
+     0.6770708283313325,
+     0.6996969696969697,
+     0.6727063560540696,
+     0.6083099382369456
+    ]
+   ],
+   "ROC-AUC gained by the scales": [
+    0.07750949880149408,
+    [
+     0.07454482995534184,
+     0.08351912193448818,
+     0.06121212121212127,
+     0.08685648547598512,
+     0.08141493542953393
+    ]
+   ],
+   "ROC-AUC gained by swapped codes": [
+    -0.003994687472835534,
+    [
+     -0.009198824382609772,
+     0.008060367003944524,
+     -0.02176767676767677,
+     -0.004553734061930825,
+     0.007486430844095171
+    ]
+   ]
+  },
+  "when, first diagnoses at every destination except home, outcomes seen in training": {
+   "rows": [
+    3574.8,
+    [
+     3643.0,
+     3584.0,
+     3547.0,
+     3568.0,
+     3532.0
+    ]
+   ],
+   "log loss without": [
+    0.5754177678672562,
+    [
+     0.5699022095396492,
+     0.5676352055422178,
+     0.5855178408339662,
+     0.5773398575302353,
+     0.5766937258902123
+    ]
+   ],
+   "saved by the scales": [
+    0.0037056494926642316,
+    [
+     0.004192014951008072,
+     0.0022231733864073178,
+     0.005013390651245286,
+     0.003295266966456878,
+     0.003804401508203603
+    ]
+   ],
+   "saved by swapped codes": [
+    -0.00035889432862288293,
+    [
+     -0.0005501254197197714,
+     -0.0005915477050290052,
+     5.3931436022169876e-05,
+     -0.0004747590308807892,
+     -0.00023197092350701887
+    ]
+   ],
+   "ROC-AUC without": [
+    0.6413429702198528,
+    [
+     0.6623882489313917,
+     0.6541995680714252,
+     0.6183378347486687,
+     0.6304979106709312,
+     0.641291288676847
+    ]
+   ],
+   "ROC-AUC gained by the scales": [
+    0.006152616054103044,
+    [
+     0.004480185466927522,
+     0.0029853214392945304,
+     0.011346414505307378,
+     0.004092453049695743,
+     0.007858705809290045
+    ]
+   ],
+   "ROC-AUC gained by swapped codes": [
+    -0.0012567250293664678,
+    [
+     -0.0032930039363423536,
+     -0.002129541994156603,
+     0.0022348006998038628,
+     -0.002058241835786956,
+     -0.0010376380803502894
+    ]
+   ]
+  },
+  "when, first diagnoses at every destination except home, outcomes hidden in training": {
+   "rows": [
+    3574.8,
+    [
+     3643.0,
+     3584.0,
+     3547.0,
+     3568.0,
+     3532.0
+    ]
+   ],
+   "log loss without": [
+    0.5804603206780101,
+    [
+     0.5768926663645991,
+     0.5732073861661965,
+     0.5911467700466752,
+     0.5816987544249738,
+     0.5793560263876059
+    ]
+   ],
+   "saved by the scales": [
+    0.002084423531254731,
+    [
+     0.0015264031235041609,
+     0.002433580716616368,
+     0.0021683199627214877,
+     0.0011162863556302138,
+     0.0031775274978014245
+    ]
+   ],
+   "saved by swapped codes": [
+    -0.002194631431964167,
+    [
+     -0.0032623001091109938,
+     -0.0009112552291304921,
+     -0.0018505022363924928,
+     -0.0023219531351905687,
+     -0.002627146449996287
+    ]
+   ],
+   "ROC-AUC without": [
+    0.6312518045914457,
+    [
+     0.6488676374701151,
+     0.6424000231662467,
+     0.604955200077585,
+     0.6222985099107243,
+     0.6377376523325575
+    ]
+   ],
+   "ROC-AUC gained by the scales": [
+    0.004499519560891674,
+    [
+     0.002679127725856767,
+     0.004566189167645951,
+     0.004062819181648081,
+     0.003435616051692514,
+     0.007753845677615057
+    ]
+   ],
+   "ROC-AUC gained by swapped codes": [
+    -0.004983736209882928,
+    [
+     -0.008156318674684138,
+     -0.0036409363837588415,
+     -0.0020459695976793313,
+     -0.004740898401963678,
+     -0.006334557991328649
+    ]
+   ]
+  },
+  "log loss saved: all, at another hospital, V57 there": [
+   51.45840641176178,
+   30.507879895160904,
+   10.024461808068086
+  ],
+  "codes at another hospital, by log loss saved": {
+   "V57": {
+    "rows": 81,
+    "<30": 0.654,
+    "said before": 0.311,
+    "says now": 0.387,
+    "log loss saved, sum": 10.02
+   },
+   "296": {
+    "rows": 36,
+    "<30": 0.667,
+    "said before": 0.279,
+    "says now": 0.363,
+    "log loss saved, sum": 6.89
+   },
+   "414": {
+    "rows": 301,
+    "<30": 0.083,
+    "said before": 0.118,
+    "says now": 0.101,
+    "log loss saved, sum": 2.14
+   },
+   "410": {
+    "rows": 327,
+    "<30": 0.064,
+    "said before": 0.11,
+    "says now": 0.097,
+    "log loss saved, sum": 2.01
+   },
+   "428": {
+    "rows": 160,
+    "<30": 0.169,
+    "said before": 0.165,
+    "says now": 0.152,
+    "log loss saved, sum": 0.87
+   },
+   "996": {
+    "rows": 41,
+    "<30": 0.195,
+    "said before": 0.173,
+    "says now": 0.163,
+    "log loss saved, sum": -0.83
+   },
+   "486": {
+    "rows": 32,
+    "<30": 0.031,
+    "said before": 0.123,
+    "says now": 0.114,
+    "log loss saved, sum": 0.41
+   },
+   "518": {
+    "rows": 26,
+    "<30": 0.154,
+    "said before": 0.152,
+    "says now": 0.135,
+    "log loss saved, sum": 0.28
+   },
+   "780": {
+    "rows": 31,
+    "<30": 0.097,
+    "said before": 0.147,
+    "says now": 0.15,
+    "log loss saved, sum": 0.28
+   },
+   "584": {
+    "rows": 21,
+    "<30": 0.238,
+    "said before": 0.167,
+    "says now": 0.15,
+    "log loss saved, sum": -0.26
+   },
+   "434": {
+    "rows": 21,
+    "<30": 0.095,
+    "said before": 0.173,
+    "says now": 0.184,
+    "log loss saved, sum": -0.19
+   },
+   "786": {
+    "rows": 30,
+    "<30": 0.067,
+    "said before": 0.116,
+    "says now": 0.112,
+    "log loss saved, sum": 0.16
+   },
+   "38": {
+    "rows": 31,
+    "<30": 0.065,
+    "said before": 0.144,
+    "says now": 0.137,
+    "log loss saved, sum": 0.15
+   },
+   "820": {
+    "rows": 16,
+    "<30": 0.188,
+    "said before": 0.179,
+    "says now": 0.188,
+    "log loss saved, sum": -0.15
+   },
+   "427": {
+    "rows": 84,
+    "<30": 0.095,
+    "said before": 0.136,
+    "says now": 0.127,
+    "log loss saved, sum": 0.08
+   },
+   "411": {
+    "rows": 41,
+    "<30": 0.024,
+    "said before": 0.101,
+    "says now": 0.091,
+    "log loss saved, sum": 0.06
+   },
+   "577": {
+    "rows": 18,
+    "<30": 0.167,
+    "said before": 0.173,
+    "says now": 0.177,
+    "log loss saved, sum": 0.02
+   },
+   "491": {
+    "rows": 20,
+    "<30": 0.25,
+    "said before": 0.197,
+    "says now": 0.187,
+    "log loss saved, sum": 0.0
+   }
+  },
+  "gain in ROC-AUC of <30: average, folds": {
+   "all patients": [
+    0.0018164268706109877,
+    [
+     0.0014678916768562367,
+     0.001168371991601802,
+     0.001669923498546777,
+     0.0020450320567224622,
+     0.00273091512932766
+    ]
+   ],
+   "without V57": [
+    0.0015722909596328715,
+    [
+     0.001578501908152341,
+     0.0008357334304448516,
+     0.0014279011433622202,
+     0.0018143244964554661,
+     0.002204993819749479
+    ]
+   ],
+   "without another hospital": [
+    0.0011212933917459146,
+    [
+     0.0006811206746019094,
+     0.00043343113317872994,
+     0.0013005979759355135,
+     0.0009753128788917431,
+     0.0022160042961216764
+    ]
+   ],
+   "only another hospital": [
+    0.030083650326760813,
+    [
+     0.028717213460403124,
+     0.03190476190476188,
+     0.012863534675615296,
+     0.052971645218134356,
+     0.023961096374889412
+    ]
+   ],
+   "only another hospital, without V57": [
+    0.029709910520349835,
+    [
+     0.025641025641025772,
+     0.03606887992553531,
+     0.012255541069100317,
+     0.047016393442622983,
+     0.027567712523464794
+    ]
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

@@ -1,0 +1,3489 @@
+{
+ "name": "diagnosis_codes_that_share_patients_or_companions__by_whether_they_change_other_columns_alike",
+ "kind": "exploration",
+ "script": "explorations/diagnosis_codes_that_share_patients_or_companions__by_whether_they_change_other_columns_alike.py",
+ "motivated_by": "`diagnosis_codes__by_which_codes_carry_information_beyond_other_columns_and_which_codes_are_alike` grouped first diagnoses by their average patient: relatives say nothing about <30 and a little about returning, for the\ncodes ALONE. It did not look at codes in combination with other columns, where most of the information about when lies (`diag_1` with the destination holds 9.2 thousandths against 3.6 alone), used one profile only and one position only.\nWhether relatives agree in combination decides if any grouping can help a model, so it comes before training one.",
+ "mode": "BROAD",
+ "question": "For a code together with a value of another column (destination, earlier visits, ...): does the deviation of its relatives, in other patients, tell its own deviation? Is this more so for codes with similar patients, or for\ncodes with similar companion illnesses, than for neighbours in ICD-9 and for codes dealt to random groups of the same sizes? Is it more so for rare codes, which need to borrow?\nFixed before running: a grouping knows something if its value is above all 40 random deals.",
+ "machine": "pc",
+ "seconds": 21.7,
+ "peak_memory_gb": 1.52,
+ "findings": {
+  "codes": 465,
+  "rows": 91589,
+  "when: <30 against >30": {
+   "none (codes alone)": {
+    "held by the cell itself": 8.154522134885733,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      1.132,
+      -0.033,
+      0.626,
+      1.354
+     ],
+     "average patient, 20": [
+      2.302,
+      -0.159,
+      0.616,
+      1.288
+     ],
+     "companion illnesses, 20": [
+      1.694,
+      -0.109,
+      0.857,
+      1.464
+     ],
+     "both, 20": [
+      2.567,
+      -0.098,
+      0.671,
+      1.718
+     ],
+     "ICD-9 order, 60": [
+      2.453,
+      0.094,
+      0.811,
+      2.025
+     ],
+     "average patient, 60": [
+      4.443,
+      -0.266,
+      1.464,
+      2.986
+     ],
+     "companion illnesses, 60": [
+      3.089,
+      -0.467,
+      1.511,
+      2.841
+     ],
+     "both, 60": [
+      4.647,
+      0.035,
+      1.437,
+      3.192
+     ],
+     "ICD-9 order, 150": [
+      2.01,
+      -0.438,
+      1.62,
+      2.997
+     ],
+     "average patient, 150": [
+      4.493,
+      0.055,
+      2.468,
+      5.281
+     ],
+     "companion illnesses, 150": [
+      7.603,
+      0.042,
+      2.149,
+      5.744
+     ],
+     "both, 150": [
+      5.571,
+      -0.16,
+      2.317,
+      7.183
+     ]
+    },
+    "by size of the code": {
+     "ICD-9 order, 20": {
+      "under 200 rows": 0.262,
+      "200 to 1,000 rows": 0.668,
+      "over 1,000 rows": 0.203
+     },
+     "average patient, 20": {
+      "under 200 rows": 0.465,
+      "200 to 1,000 rows": 1.674,
+      "over 1,000 rows": 0.163
+     },
+     "companion illnesses, 20": {
+      "under 200 rows": 0.187,
+      "200 to 1,000 rows": 1.433,
+      "over 1,000 rows": 0.075
+     },
+     "both, 20": {
+      "under 200 rows": 0.179,
+      "200 to 1,000 rows": 1.779,
+      "over 1,000 rows": 0.609
+     },
+     "ICD-9 order, 60": {
+      "under 200 rows": 0.5,
+      "200 to 1,000 rows": 1.199,
+      "over 1,000 rows": 0.754
+     },
+     "average patient, 60": {
+      "under 200 rows": 0.441,
+      "200 to 1,000 rows": 2.131,
+      "over 1,000 rows": 1.871
+     },
+     "companion illnesses, 60": {
+      "under 200 rows": 0.32,
+      "200 to 1,000 rows": 1.037,
+      "over 1,000 rows": 1.732
+     },
+     "both, 60": {
+      "under 200 rows": 0.501,
+      "200 to 1,000 rows": 2.438,
+      "over 1,000 rows": 1.708
+     },
+     "ICD-9 order, 150": {
+      "under 200 rows": 0.478,
+      "200 to 1,000 rows": 1.376,
+      "over 1,000 rows": 0.156
+     },
+     "average patient, 150": {
+      "under 200 rows": 0.276,
+      "200 to 1,000 rows": 1.702,
+      "over 1,000 rows": 2.515
+     },
+     "companion illnesses, 150": {
+      "under 200 rows": 0.748,
+      "200 to 1,000 rows": 3.662,
+      "over 1,000 rows": 3.193
+     },
+     "both, 150": {
+      "under 200 rows": 0.604,
+      "200 to 1,000 rows": 2.867,
+      "over 1,000 rows": 2.099
+     }
+    }
+   },
+   "discharge_disposition_id": {
+    "held by the cell itself": 9.684689077473937,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      3.968,
+      -1.335,
+      1.361,
+      1.866
+     ],
+     "average patient, 20": [
+      3.652,
+      -0.87,
+      1.992,
+      2.791
+     ],
+     "companion illnesses, 20": [
+      0.345,
+      -0.53,
+      1.836,
+      3.418
+     ],
+     "both, 20": [
+      6.267,
+      -0.57,
+      1.644,
+      2.513
+     ],
+     "ICD-9 order, 60": [
+      3.875,
+      -0.662,
+      3.001,
+      6.754
+     ],
+     "average patient, 60": [
+      6.122,
+      0.082,
+      2.731,
+      5.703
+     ],
+     "companion illnesses, 60": [
+      8.074,
+      -0.356,
+      3.247,
+      7.462
+     ],
+     "both, 60": [
+      7.32,
+      -1.258,
+      2.892,
+      4.235
+     ],
+     "ICD-9 order, 150": [
+      3.36,
+      0.058,
+      2.686,
+      5.079
+     ],
+     "average patient, 150": [
+      3.563,
+      -0.792,
+      3.199,
+      7.572
+     ],
+     "companion illnesses, 150": [
+      5.804,
+      -0.657,
+      3.098,
+      6.955
+     ],
+     "both, 150": [
+      3.51,
+      -0.367,
+      4.135,
+      7.044
+     ]
+    },
+    "by size of the code": {
+     "ICD-9 order, 20": {
+      "under 200 rows": 0.592,
+      "200 to 1,000 rows": 0.442,
+      "over 1,000 rows": 2.933
+     },
+     "average patient, 20": {
+      "under 200 rows": 0.261,
+      "200 to 1,000 rows": 0.61,
+      "over 1,000 rows": 2.781
+     },
+     "companion illnesses, 20": {
+      "under 200 rows": 0.397,
+      "200 to 1,000 rows": 0.156,
+      "over 1,000 rows": -0.208
+     },
+     "both, 20": {
+      "under 200 rows": 0.492,
+      "200 to 1,000 rows": 0.679,
+      "over 1,000 rows": 5.097
+     },
+     "ICD-9 order, 60": {
+      "under 200 rows": 0.552,
+      "200 to 1,000 rows": 0.798,
+      "over 1,000 rows": 2.526
+     },
+     "average patient, 60": {
+      "under 200 rows": 0.591,
+      "200 to 1,000 rows": 2.104,
+      "over 1,000 rows": 3.427
+     },
+     "companion illnesses, 60": {
+      "under 200 rows": 0.524,
+      "200 to 1,000 rows": 2.635,
+      "over 1,000 rows": 4.916
+     },
+     "both, 60": {
+      "under 200 rows": 0.565,
+      "200 to 1,000 rows": 2.475,
+      "over 1,000 rows": 4.279
+     },
+     "ICD-9 order, 150": {
+      "under 200 rows": 0.122,
+      "200 to 1,000 rows": 0.864,
+      "over 1,000 rows": 2.374
+     },
+     "average patient, 150": {
+      "under 200 rows": 0.15,
+      "200 to 1,000 rows": 1.56,
+      "over 1,000 rows": 1.853
+     },
+     "companion illnesses, 150": {
+      "under 200 rows": 0.537,
+      "200 to 1,000 rows": 0.924,
+      "over 1,000 rows": 4.343
+     },
+     "both, 150": {
+      "under 200 rows": 0.944,
+      "200 to 1,000 rows": 0.591,
+      "over 1,000 rows": 1.975
+     }
+    }
+   },
+   "admission_type_id": {
+    "held by the cell itself": -5.112208686992169,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.115,
+      -0.333,
+      0.693,
+      1.952
+     ],
+     "average patient, 20": [
+      0.046,
+      -0.393,
+      0.957,
+      1.707
+     ],
+     "companion illnesses, 20": [
+      -0.507,
+      -0.442,
+      0.99,
+      1.803
+     ],
+     "both, 20": [
+      -0.009,
+      -0.365,
+      0.671,
+      0.742
+     ],
+     "ICD-9 order, 60": [
+      -1.061,
+      -0.209,
+      1.264,
+      2.553
+     ],
+     "average patient, 60": [
+      0.979,
+      -0.6,
+      1.658,
+      3.52
+     ],
+     "companion illnesses, 60": [
+      -0.272,
+      -0.271,
+      1.68,
+      4.067
+     ],
+     "both, 60": [
+      0.665,
+      -0.081,
+      1.424,
+      3.615
+     ],
+     "ICD-9 order, 150": [
+      0.136,
+      -0.37,
+      1.892,
+      3.899
+     ],
+     "average patient, 150": [
+      -0.828,
+      -0.571,
+      2.876,
+      6.066
+     ],
+     "companion illnesses, 150": [
+      -1.619,
+      -0.746,
+      2.165,
+      3.722
+     ],
+     "both, 150": [
+      -0.363,
+      -0.251,
+      2.887,
+      6.077
+     ]
+    },
+    "by size of the code": null
+   },
+   "admission_source_id": {
+    "held by the cell itself": -5.095407081343177,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -1.028,
+      -0.636,
+      0.857,
+      0.978
+     ],
+     "average patient, 20": [
+      -0.539,
+      -0.616,
+      0.899,
+      1.582
+     ],
+     "companion illnesses, 20": [
+      -0.203,
+      -0.453,
+      0.866,
+      1.324
+     ],
+     "both, 20": [
+      0.077,
+      -0.62,
+      0.82,
+      1.377
+     ],
+     "ICD-9 order, 60": [
+      -2.287,
+      -0.651,
+      1.446,
+      2.286
+     ],
+     "average patient, 60": [
+      -0.038,
+      -0.795,
+      1.354,
+      1.705
+     ],
+     "companion illnesses, 60": [
+      0.696,
+      -0.837,
+      1.594,
+      2.377
+     ],
+     "both, 60": [
+      -0.004,
+      -0.329,
+      1.472,
+      2.596
+     ],
+     "ICD-9 order, 150": [
+      -0.011,
+      -0.51,
+      1.869,
+      3.973
+     ],
+     "average patient, 150": [
+      -1.704,
+      -0.304,
+      2.391,
+      4.286
+     ],
+     "companion illnesses, 150": [
+      -2.674,
+      -0.368,
+      2.781,
+      5.639
+     ],
+     "both, 150": [
+      -1.928,
+      -0.388,
+      2.838,
+      7.013
+     ]
+    },
+    "by size of the code": null
+   },
+   "age": {
+    "held by the cell itself": -3.54795071650382,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.325,
+      -0.586,
+      0.996,
+      1.285
+     ],
+     "average patient, 20": [
+      -1.057,
+      -0.642,
+      1.082,
+      3.661
+     ],
+     "companion illnesses, 20": [
+      -1.126,
+      -0.41,
+      1.081,
+      2.047
+     ],
+     "both, 20": [
+      -0.984,
+      -0.466,
+      1.034,
+      2.379
+     ],
+     "ICD-9 order, 60": [
+      -1.095,
+      -0.35,
+      1.637,
+      4.176
+     ],
+     "average patient, 60": [
+      -1.077,
+      -0.542,
+      2.089,
+      4.193
+     ],
+     "companion illnesses, 60": [
+      -1.489,
+      -0.55,
+      1.783,
+      2.48
+     ],
+     "both, 60": [
+      -1.695,
+      -0.213,
+      2.318,
+      4.473
+     ],
+     "ICD-9 order, 150": [
+      -2.276,
+      -0.904,
+      2.202,
+      4.434
+     ],
+     "average patient, 150": [
+      -0.754,
+      0.472,
+      2.727,
+      6.658
+     ],
+     "companion illnesses, 150": [
+      -1.669,
+      -0.763,
+      2.221,
+      4.1
+     ],
+     "both, 150": [
+      -0.773,
+      0.199,
+      3.551,
+      5.869
+     ]
+    },
+    "by size of the code": null
+   },
+   "medical_specialty": {
+    "held by the cell itself": -2.042220217434899,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -2.114,
+      -1.609,
+      1.656,
+      4.076
+     ],
+     "average patient, 20": [
+      0.106,
+      -1.486,
+      1.719,
+      1.582
+     ],
+     "companion illnesses, 20": [
+      -1.983,
+      -1.565,
+      1.243,
+      0.759
+     ],
+     "both, 20": [
+      -1.279,
+      -2.061,
+      1.647,
+      1.602
+     ],
+     "ICD-9 order, 60": [
+      -2.758,
+      -1.613,
+      2.225,
+      3.053
+     ],
+     "average patient, 60": [
+      -0.125,
+      -1.308,
+      2.982,
+      5.176
+     ],
+     "companion illnesses, 60": [
+      -1.148,
+      -1.919,
+      2.717,
+      5.155
+     ],
+     "both, 60": [
+      -0.838,
+      -1.276,
+      2.529,
+      6.145
+     ],
+     "ICD-9 order, 150": [
+      1.107,
+      -2.135,
+      2.549,
+      4.273
+     ],
+     "average patient, 150": [
+      -1.553,
+      -1.42,
+      3.259,
+      3.814
+     ],
+     "companion illnesses, 150": [
+      0.357,
+      -1.253,
+      3.363,
+      7.964
+     ],
+     "both, 150": [
+      0.26,
+      -1.211,
+      3.556,
+      3.249
+     ]
+    },
+    "by size of the code": null
+   },
+   "payer_code": {
+    "held by the cell itself": -6.590095730517523,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.002,
+      -0.834,
+      0.943,
+      1.363
+     ],
+     "average patient, 20": [
+      -1.018,
+      -0.908,
+      1.339,
+      2.775
+     ],
+     "companion illnesses, 20": [
+      0.204,
+      -1.014,
+      1.423,
+      4.47
+     ],
+     "both, 20": [
+      -0.103,
+      -0.922,
+      0.817,
+      0.529
+     ],
+     "ICD-9 order, 60": [
+      0.704,
+      -1.281,
+      1.541,
+      3.938
+     ],
+     "average patient, 60": [
+      -0.012,
+      -1.247,
+      1.664,
+      2.366
+     ],
+     "companion illnesses, 60": [
+      0.135,
+      -0.497,
+      1.84,
+      2.797
+     ],
+     "both, 60": [
+      0.225,
+      -0.72,
+      1.989,
+      3.836
+     ],
+     "ICD-9 order, 150": [
+      1.445,
+      -1.024,
+      2.539,
+      4.583
+     ],
+     "average patient, 150": [
+      -0.598,
+      -1.395,
+      2.845,
+      6.606
+     ],
+     "companion illnesses, 150": [
+      1.349,
+      -0.536,
+      2.578,
+      4.931
+     ],
+     "both, 150": [
+      1.071,
+      -1.185,
+      2.402,
+      3.623
+     ]
+    },
+    "by size of the code": null
+   },
+   "insulin": {
+    "held by the cell itself": -4.420575502365674,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.03,
+      -0.273,
+      0.427,
+      0.677
+     ],
+     "average patient, 20": [
+      -0.78,
+      -0.137,
+      0.626,
+      1.092
+     ],
+     "companion illnesses, 20": [
+      -0.599,
+      -0.311,
+      0.733,
+      1.322
+     ],
+     "both, 20": [
+      -0.347,
+      -0.287,
+      0.539,
+      0.854
+     ],
+     "ICD-9 order, 60": [
+      -0.637,
+      0.224,
+      1.188,
+      3.547
+     ],
+     "average patient, 60": [
+      -0.237,
+      0.058,
+      1.447,
+      2.929
+     ],
+     "companion illnesses, 60": [
+      -0.621,
+      -0.419,
+      1.371,
+      1.864
+     ],
+     "both, 60": [
+      -0.825,
+      0.075,
+      1.595,
+      3.54
+     ],
+     "ICD-9 order, 150": [
+      0.143,
+      -0.386,
+      1.755,
+      3.157
+     ],
+     "average patient, 150": [
+      -2.894,
+      -0.189,
+      2.721,
+      5.426
+     ],
+     "companion illnesses, 150": [
+      -0.598,
+      -0.154,
+      2.303,
+      4.506
+     ],
+     "both, 150": [
+      0.702,
+      -0.475,
+      2.378,
+      5.057
+     ]
+    },
+    "by size of the code": null
+   },
+   "change": {
+    "held by the cell itself": -4.622215004248905,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.11,
+      -0.039,
+      0.31,
+      0.638
+     ],
+     "average patient, 20": [
+      -0.061,
+      -0.034,
+      0.503,
+      0.922
+     ],
+     "companion illnesses, 20": [
+      -0.383,
+      0.025,
+      0.665,
+      2.311
+     ],
+     "both, 20": [
+      -0.071,
+      -0.083,
+      0.386,
+      0.666
+     ],
+     "ICD-9 order, 60": [
+      -0.756,
+      -0.047,
+      0.932,
+      2.458
+     ],
+     "average patient, 60": [
+      -0.383,
+      -0.062,
+      1.013,
+      3.136
+     ],
+     "companion illnesses, 60": [
+      -0.075,
+      -0.216,
+      1.133,
+      3.893
+     ],
+     "both, 60": [
+      -0.395,
+      -0.008,
+      1.157,
+      4.065
+     ],
+     "ICD-9 order, 150": [
+      -0.908,
+      -0.007,
+      1.559,
+      5.144
+     ],
+     "average patient, 150": [
+      -1.307,
+      -0.07,
+      1.428,
+      2.575
+     ],
+     "companion illnesses, 150": [
+      -0.864,
+      -0.382,
+      1.844,
+      3.158
+     ],
+     "both, 150": [
+      0.257,
+      -0.127,
+      1.619,
+      4.986
+     ]
+    },
+    "by size of the code": null
+   },
+   "A1Cresult": {
+    "held by the cell itself": -5.203319453268369,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.197,
+      -0.229,
+      0.459,
+      0.845
+     ],
+     "average patient, 20": [
+      -0.293,
+      -0.237,
+      0.532,
+      1.009
+     ],
+     "companion illnesses, 20": [
+      -0.387,
+      -0.33,
+      0.65,
+      1.465
+     ],
+     "both, 20": [
+      -0.725,
+      -0.224,
+      0.532,
+      0.922
+     ],
+     "ICD-9 order, 60": [
+      -0.341,
+      -0.466,
+      0.982,
+      1.369
+     ],
+     "average patient, 60": [
+      -0.563,
+      -0.269,
+      1.271,
+      2.528
+     ],
+     "companion illnesses, 60": [
+      -0.223,
+      -0.179,
+      0.882,
+      1.504
+     ],
+     "both, 60": [
+      -0.046,
+      -0.406,
+      1.163,
+      2.454
+     ],
+     "ICD-9 order, 150": [
+      0.986,
+      -0.244,
+      1.424,
+      3.381
+     ],
+     "average patient, 150": [
+      -0.567,
+      -0.189,
+      2.283,
+      4.303
+     ],
+     "companion illnesses, 150": [
+      -0.055,
+      -0.145,
+      1.801,
+      4.627
+     ],
+     "both, 150": [
+      0.784,
+      -0.051,
+      1.765,
+      4.731
+     ]
+    },
+    "by size of the code": null
+   },
+   "race": {
+    "held by the cell itself": -6.148639521326112,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.595,
+      -0.426,
+      0.676,
+      0.559
+     ],
+     "average patient, 20": [
+      -0.802,
+      -0.374,
+      0.726,
+      1.025
+     ],
+     "companion illnesses, 20": [
+      -0.77,
+      -0.265,
+      0.72,
+      1.381
+     ],
+     "both, 20": [
+      -0.886,
+      -0.387,
+      0.663,
+      0.899
+     ],
+     "ICD-9 order, 60": [
+      0.493,
+      -0.31,
+      1.282,
+      2.982
+     ],
+     "average patient, 60": [
+      -1.498,
+      -0.423,
+      1.266,
+      1.735
+     ],
+     "companion illnesses, 60": [
+      -1.094,
+      -0.433,
+      1.788,
+      3.135
+     ],
+     "both, 60": [
+      -0.717,
+      -0.408,
+      1.534,
+      2.335
+     ],
+     "ICD-9 order, 150": [
+      0.421,
+      -0.475,
+      1.745,
+      2.43
+     ],
+     "average patient, 150": [
+      -2.315,
+      -0.085,
+      2.276,
+      7.01
+     ],
+     "companion illnesses, 150": [
+      2.055,
+      -0.572,
+      1.55,
+      2.636
+     ],
+     "both, 150": [
+      -0.324,
+      -0.333,
+      2.268,
+      5.371
+     ]
+    },
+    "by size of the code": null
+   },
+   "number_inpatient": {
+    "held by the cell itself": -5.213410810146714,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.393,
+      -0.137,
+      0.664,
+      1.338
+     ],
+     "average patient, 20": [
+      0.31,
+      -0.141,
+      0.878,
+      1.794
+     ],
+     "companion illnesses, 20": [
+      0.245,
+      -0.158,
+      0.867,
+      2.226
+     ],
+     "both, 20": [
+      -0.355,
+      -0.129,
+      0.615,
+      1.233
+     ],
+     "ICD-9 order, 60": [
+      1.388,
+      -0.254,
+      1.44,
+      3.418
+     ],
+     "average patient, 60": [
+      -0.068,
+      -0.371,
+      1.794,
+      4.37
+     ],
+     "companion illnesses, 60": [
+      0.277,
+      -0.243,
+      1.283,
+      1.956
+     ],
+     "both, 60": [
+      0.732,
+      0.239,
+      1.966,
+      7.741
+     ],
+     "ICD-9 order, 150": [
+      0.704,
+      -0.49,
+      1.954,
+      5.759
+     ],
+     "average patient, 150": [
+      1.226,
+      -0.347,
+      2.738,
+      5.852
+     ],
+     "companion illnesses, 150": [
+      1.307,
+      -0.449,
+      2.358,
+      4.89
+     ],
+     "both, 150": [
+      0.066,
+      0.421,
+      2.494,
+      6.178
+     ]
+    },
+    "by size of the code": null
+   },
+   "number_emergency": {
+    "held by the cell itself": -3.17646077049988,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.331,
+      -0.28,
+      0.493,
+      0.773
+     ],
+     "average patient, 20": [
+      -0.58,
+      -0.247,
+      0.627,
+      1.356
+     ],
+     "companion illnesses, 20": [
+      -0.051,
+      -0.046,
+      0.717,
+      1.926
+     ],
+     "both, 20": [
+      0.215,
+      -0.323,
+      0.734,
+      1.533
+     ],
+     "ICD-9 order, 60": [
+      -0.262,
+      -0.585,
+      0.989,
+      1.393
+     ],
+     "average patient, 60": [
+      0.227,
+      -0.248,
+      1.532,
+      3.0
+     ],
+     "companion illnesses, 60": [
+      -1.114,
+      -0.099,
+      1.118,
+      2.202
+     ],
+     "both, 60": [
+      -1.19,
+      -0.085,
+      1.333,
+      3.311
+     ],
+     "ICD-9 order, 150": [
+      -0.327,
+      -0.323,
+      1.438,
+      2.243
+     ],
+     "average patient, 150": [
+      -0.532,
+      0.011,
+      2.321,
+      4.621
+     ],
+     "companion illnesses, 150": [
+      -0.169,
+      0.221,
+      2.765,
+      6.243
+     ],
+     "both, 150": [
+      -0.219,
+      -0.129,
+      2.073,
+      4.042
+     ]
+    },
+    "by size of the code": null
+   },
+   "number_outpatient": {
+    "held by the cell itself": -5.219092282238987,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.137,
+      -0.202,
+      0.496,
+      0.811
+     ],
+     "average patient, 20": [
+      -0.125,
+      -0.118,
+      0.779,
+      1.084
+     ],
+     "companion illnesses, 20": [
+      -0.565,
+      -0.28,
+      0.637,
+      1.342
+     ],
+     "both, 20": [
+      -0.423,
+      -0.208,
+      0.597,
+      0.728
+     ],
+     "ICD-9 order, 60": [
+      -0.344,
+      0.121,
+      0.766,
+      2.107
+     ],
+     "average patient, 60": [
+      0.188,
+      -0.332,
+      1.287,
+      3.927
+     ],
+     "companion illnesses, 60": [
+      0.22,
+      -0.031,
+      1.127,
+      2.099
+     ],
+     "both, 60": [
+      0.023,
+      -0.349,
+      1.469,
+      2.107
+     ],
+     "ICD-9 order, 150": [
+      1.097,
+      -0.189,
+      1.453,
+      2.2
+     ],
+     "average patient, 150": [
+      2.272,
+      -0.43,
+      2.521,
+      4.796
+     ],
+     "companion illnesses, 150": [
+      -0.824,
+      0.1,
+      1.508,
+      4.055
+     ],
+     "both, 150": [
+      0.077,
+      -0.004,
+      2.222,
+      3.649
+     ]
+    },
+    "by size of the code": null
+   },
+   "time_in_hospital": {
+    "held by the cell itself": -2.130765265978194,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.664,
+      -0.347,
+      0.575,
+      0.793
+     ],
+     "average patient, 20": [
+      -0.073,
+      -0.313,
+      0.84,
+      1.073
+     ],
+     "companion illnesses, 20": [
+      0.182,
+      -0.409,
+      0.763,
+      0.992
+     ],
+     "both, 20": [
+      -0.14,
+      -0.325,
+      0.783,
+      1.438
+     ],
+     "ICD-9 order, 60": [
+      -0.169,
+      -0.073,
+      1.372,
+      2.435
+     ],
+     "average patient, 60": [
+      0.476,
+      0.156,
+      1.812,
+      5.017
+     ],
+     "companion illnesses, 60": [
+      -0.093,
+      0.057,
+      1.335,
+      3.265
+     ],
+     "both, 60": [
+      1.378,
+      -0.542,
+      1.832,
+      4.584
+     ],
+     "ICD-9 order, 150": [
+      1.49,
+      -0.416,
+      2.32,
+      5.212
+     ],
+     "average patient, 150": [
+      1.005,
+      -0.383,
+      3.047,
+      6.111
+     ],
+     "companion illnesses, 150": [
+      -2.044,
+      -0.088,
+      2.755,
+      9.09
+     ],
+     "both, 150": [
+      1.728,
+      -0.414,
+      2.973,
+      5.86
+     ]
+    },
+    "by size of the code": null
+   },
+   "num_medications": {
+    "held by the cell itself": -5.7300820122480145,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.464,
+      -0.29,
+      0.726,
+      1.315
+     ],
+     "average patient, 20": [
+      1.07,
+      -0.529,
+      0.549,
+      0.783
+     ],
+     "companion illnesses, 20": [
+      -0.6,
+      -0.354,
+      0.897,
+      1.27
+     ],
+     "both, 20": [
+      -0.054,
+      -0.478,
+      0.824,
+      1.362
+     ],
+     "ICD-9 order, 60": [
+      1.147,
+      -0.244,
+      1.382,
+      3.429
+     ],
+     "average patient, 60": [
+      0.177,
+      -0.661,
+      1.809,
+      4.059
+     ],
+     "companion illnesses, 60": [
+      -0.79,
+      -0.421,
+      1.387,
+      2.936
+     ],
+     "both, 60": [
+      -0.456,
+      -0.115,
+      1.864,
+      3.052
+     ],
+     "ICD-9 order, 150": [
+      0.792,
+      -0.236,
+      2.597,
+      5.393
+     ],
+     "average patient, 150": [
+      0.463,
+      0.026,
+      2.544,
+      4.55
+     ],
+     "companion illnesses, 150": [
+      -0.845,
+      -0.684,
+      2.657,
+      4.622
+     ],
+     "both, 150": [
+      -0.037,
+      -0.338,
+      2.939,
+      5.089
+     ]
+    },
+    "by size of the code": null
+   },
+   "num_procedures": {
+    "held by the cell itself": -4.7783024188067245,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.028,
+      -0.202,
+      0.439,
+      0.796
+     ],
+     "average patient, 20": [
+      0.429,
+      -0.1,
+      0.636,
+      1.238
+     ],
+     "companion illnesses, 20": [
+      -0.351,
+      -0.446,
+      0.981,
+      0.947
+     ],
+     "both, 20": [
+      -0.057,
+      -0.329,
+      0.509,
+      0.589
+     ],
+     "ICD-9 order, 60": [
+      0.794,
+      -0.053,
+      0.99,
+      2.168
+     ],
+     "average patient, 60": [
+      -0.23,
+      -0.155,
+      1.016,
+      2.182
+     ],
+     "companion illnesses, 60": [
+      -0.532,
+      -0.163,
+      1.174,
+      2.443
+     ],
+     "both, 60": [
+      -0.079,
+      -0.39,
+      1.106,
+      1.658
+     ],
+     "ICD-9 order, 150": [
+      1.618,
+      -0.518,
+      1.588,
+      2.625
+     ],
+     "average patient, 150": [
+      -0.644,
+      0.039,
+      2.276,
+      5.32
+     ],
+     "companion illnesses, 150": [
+      -0.568,
+      -0.766,
+      2.406,
+      5.7
+     ],
+     "both, 150": [
+      -1.276,
+      -0.864,
+      2.227,
+      3.033
+     ]
+    },
+    "by size of the code": null
+   },
+   "num_lab_procedures": {
+    "held by the cell itself": -4.864797459586691,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.301,
+      -0.292,
+      0.579,
+      1.114
+     ],
+     "average patient, 20": [
+      0.563,
+      -0.245,
+      0.619,
+      1.442
+     ],
+     "companion illnesses, 20": [
+      -0.239,
+      -0.441,
+      0.909,
+      1.591
+     ],
+     "both, 20": [
+      -0.088,
+      -0.348,
+      0.846,
+      3.745
+     ],
+     "ICD-9 order, 60": [
+      -0.673,
+      -0.09,
+      1.719,
+      4.842
+     ],
+     "average patient, 60": [
+      0.712,
+      0.038,
+      1.432,
+      2.701
+     ],
+     "companion illnesses, 60": [
+      -0.789,
+      -0.607,
+      1.48,
+      2.543
+     ],
+     "both, 60": [
+      0.306,
+      -0.004,
+      1.474,
+      3.011
+     ],
+     "ICD-9 order, 150": [
+      0.479,
+      -0.184,
+      1.972,
+      4.709
+     ],
+     "average patient, 150": [
+      0.509,
+      -0.64,
+      3.116,
+      5.468
+     ],
+     "companion illnesses, 150": [
+      -0.478,
+      -0.471,
+      2.113,
+      5.417
+     ],
+     "both, 150": [
+      -0.648,
+      -0.773,
+      2.788,
+      5.472
+     ]
+    },
+    "by size of the code": null
+   },
+   "number_diagnoses": {
+    "held by the cell itself": -4.127119844857222,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.407,
+      -0.267,
+      0.515,
+      0.527
+     ],
+     "average patient, 20": [
+      0.134,
+      -0.246,
+      0.572,
+      1.058
+     ],
+     "companion illnesses, 20": [
+      -0.4,
+      -0.212,
+      1.042,
+      5.006
+     ],
+     "both, 20": [
+      -0.074,
+      -0.25,
+      0.841,
+      1.182
+     ],
+     "ICD-9 order, 60": [
+      -1.191,
+      -0.191,
+      0.897,
+      1.715
+     ],
+     "average patient, 60": [
+      0.216,
+      -0.378,
+      1.432,
+      2.956
+     ],
+     "companion illnesses, 60": [
+      -1.016,
+      -0.102,
+      1.205,
+      2.726
+     ],
+     "both, 60": [
+      -0.23,
+      -0.197,
+      1.294,
+      2.356
+     ],
+     "ICD-9 order, 150": [
+      -0.139,
+      -0.141,
+      1.496,
+      3.877
+     ],
+     "average patient, 150": [
+      1.892,
+      0.096,
+      1.883,
+      3.277
+     ],
+     "companion illnesses, 150": [
+      -0.917,
+      -0.155,
+      2.334,
+      5.411
+     ],
+     "both, 150": [
+      1.063,
+      0.372,
+      2.106,
+      6.073
+     ]
+    },
+    "by size of the code": null
+   }
+  },
+  "whether: returns against NO": {
+   "none (codes alone)": {
+    "held by the cell itself": 13.841388914859333,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      1.207,
+      -0.241,
+      0.985,
+      3.119
+     ],
+     "average patient, 20": [
+      2.464,
+      -0.134,
+      0.852,
+      1.421
+     ],
+     "companion illnesses, 20": [
+      3.8,
+      -0.238,
+      1.802,
+      2.935
+     ],
+     "both, 20": [
+      4.778,
+      -0.314,
+      0.889,
+      1.406
+     ],
+     "ICD-9 order, 60": [
+      2.399,
+      0.074,
+      1.43,
+      3.79
+     ],
+     "average patient, 60": [
+      5.921,
+      -0.501,
+      1.554,
+      3.642
+     ],
+     "companion illnesses, 60": [
+      7.624,
+      0.008,
+      1.585,
+      5.368
+     ],
+     "both, 60": [
+      5.696,
+      -0.414,
+      2.174,
+      6.399
+     ],
+     "ICD-9 order, 150": [
+      2.088,
+      0.181,
+      1.725,
+      5.032
+     ],
+     "average patient, 150": [
+      5.227,
+      -1.122,
+      3.09,
+      7.331
+     ],
+     "companion illnesses, 150": [
+      9.939,
+      -0.086,
+      2.267,
+      3.978
+     ],
+     "both, 150": [
+      4.203,
+      -0.722,
+      2.209,
+      5.849
+     ]
+    },
+    "by size of the code": {
+     "ICD-9 order, 20": {
+      "under 200 rows": 0.392,
+      "200 to 1,000 rows": 0.631,
+      "over 1,000 rows": 0.184
+     },
+     "average patient, 20": {
+      "under 200 rows": 0.633,
+      "200 to 1,000 rows": 0.935,
+      "over 1,000 rows": 0.896
+     },
+     "companion illnesses, 20": {
+      "under 200 rows": 1.058,
+      "200 to 1,000 rows": 0.912,
+      "over 1,000 rows": 1.83
+     },
+     "both, 20": {
+      "under 200 rows": 1.022,
+      "200 to 1,000 rows": 1.21,
+      "over 1,000 rows": 2.546
+     },
+     "ICD-9 order, 60": {
+      "under 200 rows": 0.667,
+      "200 to 1,000 rows": 0.57,
+      "over 1,000 rows": 1.162
+     },
+     "average patient, 60": {
+      "under 200 rows": 1.39,
+      "200 to 1,000 rows": 1.447,
+      "over 1,000 rows": 3.084
+     },
+     "companion illnesses, 60": {
+      "under 200 rows": 1.407,
+      "200 to 1,000 rows": 1.282,
+      "over 1,000 rows": 4.935
+     },
+     "both, 60": {
+      "under 200 rows": 1.342,
+      "200 to 1,000 rows": 1.129,
+      "over 1,000 rows": 3.226
+     },
+     "ICD-9 order, 150": {
+      "under 200 rows": 0.967,
+      "200 to 1,000 rows": 0.894,
+      "over 1,000 rows": 0.227
+     },
+     "average patient, 150": {
+      "under 200 rows": 1.624,
+      "200 to 1,000 rows": 1.76,
+      "over 1,000 rows": 1.843
+     },
+     "companion illnesses, 150": {
+      "under 200 rows": 1.474,
+      "200 to 1,000 rows": 1.196,
+      "over 1,000 rows": 7.268
+     },
+     "both, 150": {
+      "under 200 rows": 1.498,
+      "200 to 1,000 rows": 1.061,
+      "over 1,000 rows": 1.644
+     }
+    }
+   },
+   "discharge_disposition_id": {
+    "held by the cell itself": 3.964466026136703,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.524,
+      -0.353,
+      0.62,
+      0.731
+     ],
+     "average patient, 20": [
+      1.583,
+      -0.463,
+      0.585,
+      0.905
+     ],
+     "companion illnesses, 20": [
+      1.511,
+      -0.537,
+      0.77,
+      2.187
+     ],
+     "both, 20": [
+      1.272,
+      -0.49,
+      0.505,
+      0.651
+     ],
+     "ICD-9 order, 60": [
+      0.98,
+      -0.351,
+      0.938,
+      1.646
+     ],
+     "average patient, 60": [
+      2.126,
+      -0.412,
+      1.091,
+      2.202
+     ],
+     "companion illnesses, 60": [
+      1.869,
+      -0.363,
+      0.948,
+      2.548
+     ],
+     "both, 60": [
+      1.993,
+      -0.374,
+      1.169,
+      2.617
+     ],
+     "ICD-9 order, 150": [
+      1.308,
+      -0.477,
+      1.273,
+      2.315
+     ],
+     "average patient, 150": [
+      1.094,
+      -0.556,
+      1.986,
+      4.846
+     ],
+     "companion illnesses, 150": [
+      2.101,
+      -0.259,
+      1.867,
+      4.519
+     ],
+     "both, 150": [
+      2.872,
+      0.039,
+      2.048,
+      5.884
+     ]
+    },
+    "by size of the code": {
+     "ICD-9 order, 20": {
+      "under 200 rows": 0.126,
+      "200 to 1,000 rows": 0.191,
+      "over 1,000 rows": 0.206
+     },
+     "average patient, 20": {
+      "under 200 rows": 0.246,
+      "200 to 1,000 rows": 0.443,
+      "over 1,000 rows": 0.894
+     },
+     "companion illnesses, 20": {
+      "under 200 rows": 0.418,
+      "200 to 1,000 rows": 0.811,
+      "over 1,000 rows": 0.282
+     },
+     "both, 20": {
+      "under 200 rows": 0.225,
+      "200 to 1,000 rows": 0.436,
+      "over 1,000 rows": 0.611
+     },
+     "ICD-9 order, 60": {
+      "under 200 rows": 0.269,
+      "200 to 1,000 rows": 0.671,
+      "over 1,000 rows": 0.041
+     },
+     "average patient, 60": {
+      "under 200 rows": 0.44,
+      "200 to 1,000 rows": 0.545,
+      "over 1,000 rows": 1.14
+     },
+     "companion illnesses, 60": {
+      "under 200 rows": 0.401,
+      "200 to 1,000 rows": 0.664,
+      "over 1,000 rows": 0.804
+     },
+     "both, 60": {
+      "under 200 rows": 0.373,
+      "200 to 1,000 rows": 0.591,
+      "over 1,000 rows": 1.029
+     },
+     "ICD-9 order, 150": {
+      "under 200 rows": 0.619,
+      "200 to 1,000 rows": 0.813,
+      "over 1,000 rows": -0.124
+     },
+     "average patient, 150": {
+      "under 200 rows": 0.726,
+      "200 to 1,000 rows": 0.849,
+      "over 1,000 rows": -0.48
+     },
+     "companion illnesses, 150": {
+      "under 200 rows": 0.399,
+      "200 to 1,000 rows": 1.302,
+      "over 1,000 rows": 0.401
+     },
+     "both, 150": {
+      "under 200 rows": 0.723,
+      "200 to 1,000 rows": 0.826,
+      "over 1,000 rows": 1.323
+     }
+    }
+   },
+   "admission_type_id": {
+    "held by the cell itself": 0.6496228752955125,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.347,
+      -0.22,
+      0.356,
+      0.503
+     ],
+     "average patient, 20": [
+      0.645,
+      -0.194,
+      0.489,
+      1.811
+     ],
+     "companion illnesses, 20": [
+      0.373,
+      -0.271,
+      0.652,
+      1.904
+     ],
+     "both, 20": [
+      0.829,
+      -0.116,
+      0.378,
+      0.789
+     ],
+     "ICD-9 order, 60": [
+      -0.385,
+      0.01,
+      0.626,
+      1.183
+     ],
+     "average patient, 60": [
+      1.586,
+      -0.141,
+      0.726,
+      1.617
+     ],
+     "companion illnesses, 60": [
+      0.443,
+      -0.122,
+      0.905,
+      1.82
+     ],
+     "both, 60": [
+      1.815,
+      0.05,
+      0.854,
+      1.679
+     ],
+     "ICD-9 order, 150": [
+      0.647,
+      -0.028,
+      0.984,
+      2.645
+     ],
+     "average patient, 150": [
+      0.869,
+      -0.089,
+      1.321,
+      3.943
+     ],
+     "companion illnesses, 150": [
+      0.474,
+      -0.08,
+      1.759,
+      5.604
+     ],
+     "both, 150": [
+      0.737,
+      0.274,
+      1.528,
+      3.762
+     ]
+    },
+    "by size of the code": null
+   },
+   "admission_source_id": {
+    "held by the cell itself": 1.928660137113722,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.387,
+      -0.358,
+      0.572,
+      0.395
+     ],
+     "average patient, 20": [
+      0.751,
+      -0.373,
+      0.44,
+      0.506
+     ],
+     "companion illnesses, 20": [
+      0.441,
+      -0.157,
+      0.448,
+      0.724
+     ],
+     "both, 20": [
+      1.327,
+      -0.332,
+      0.528,
+      0.76
+     ],
+     "ICD-9 order, 60": [
+      0.637,
+      -0.063,
+      0.84,
+      1.688
+     ],
+     "average patient, 60": [
+      2.175,
+      -0.41,
+      0.899,
+      1.301
+     ],
+     "companion illnesses, 60": [
+      1.181,
+      -0.16,
+      0.847,
+      2.027
+     ],
+     "both, 60": [
+      2.39,
+      -0.37,
+      1.321,
+      2.529
+     ],
+     "ICD-9 order, 150": [
+      0.466,
+      0.017,
+      1.251,
+      3.168
+     ],
+     "average patient, 150": [
+      0.495,
+      -0.446,
+      1.177,
+      1.959
+     ],
+     "companion illnesses, 150": [
+      1.93,
+      -0.176,
+      1.421,
+      4.023
+     ],
+     "both, 150": [
+      1.564,
+      0.301,
+      1.321,
+      3.318
+     ]
+    },
+    "by size of the code": null
+   },
+   "age": {
+    "held by the cell itself": 1.806522374059,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.339,
+      -0.408,
+      0.551,
+      0.691
+     ],
+     "average patient, 20": [
+      0.329,
+      -0.3,
+      0.495,
+      0.563
+     ],
+     "companion illnesses, 20": [
+      1.123,
+      -0.407,
+      0.756,
+      0.77
+     ],
+     "both, 20": [
+      0.821,
+      -0.284,
+      0.464,
+      0.758
+     ],
+     "ICD-9 order, 60": [
+      0.336,
+      -0.264,
+      0.737,
+      1.328
+     ],
+     "average patient, 60": [
+      2.07,
+      -0.225,
+      1.22,
+      3.371
+     ],
+     "companion illnesses, 60": [
+      1.842,
+      -0.251,
+      1.081,
+      2.207
+     ],
+     "both, 60": [
+      1.324,
+      -0.498,
+      1.066,
+      1.772
+     ],
+     "ICD-9 order, 150": [
+      -0.006,
+      -0.479,
+      1.419,
+      2.244
+     ],
+     "average patient, 150": [
+      3.053,
+      -0.041,
+      1.711,
+      3.83
+     ],
+     "companion illnesses, 150": [
+      1.75,
+      -0.257,
+      1.828,
+      2.731
+     ],
+     "both, 150": [
+      1.392,
+      -0.333,
+      1.827,
+      5.233
+     ]
+    },
+    "by size of the code": null
+   },
+   "medical_specialty": {
+    "held by the cell itself": 0.673381754844874,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.936,
+      -0.949,
+      0.583,
+      0.705
+     ],
+     "average patient, 20": [
+      -0.308,
+      -1.058,
+      0.744,
+      0.507
+     ],
+     "companion illnesses, 20": [
+      -0.865,
+      -0.963,
+      0.846,
+      0.459
+     ],
+     "both, 20": [
+      -0.38,
+      -0.935,
+      0.718,
+      0.572
+     ],
+     "ICD-9 order, 60": [
+      -1.51,
+      -0.803,
+      1.102,
+      1.443
+     ],
+     "average patient, 60": [
+      0.694,
+      -0.506,
+      1.656,
+      3.782
+     ],
+     "companion illnesses, 60": [
+      0.504,
+      -0.794,
+      1.14,
+      1.209
+     ],
+     "both, 60": [
+      0.056,
+      -0.744,
+      1.191,
+      1.848
+     ],
+     "ICD-9 order, 150": [
+      0.174,
+      -0.666,
+      1.527,
+      2.304
+     ],
+     "average patient, 150": [
+      0.236,
+      -0.659,
+      1.668,
+      4.158
+     ],
+     "companion illnesses, 150": [
+      0.656,
+      -0.253,
+      1.564,
+      4.34
+     ],
+     "both, 150": [
+      0.632,
+      -0.878,
+      1.645,
+      2.39
+     ]
+    },
+    "by size of the code": null
+   },
+   "payer_code": {
+    "held by the cell itself": 1.6905548782949904,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.686,
+      -0.394,
+      0.458,
+      0.507
+     ],
+     "average patient, 20": [
+      0.518,
+      -0.477,
+      0.488,
+      1.094
+     ],
+     "companion illnesses, 20": [
+      0.132,
+      -0.339,
+      0.533,
+      0.822
+     ],
+     "both, 20": [
+      0.569,
+      -0.428,
+      0.442,
+      0.615
+     ],
+     "ICD-9 order, 60": [
+      1.328,
+      -0.234,
+      1.031,
+      1.497
+     ],
+     "average patient, 60": [
+      1.663,
+      -0.332,
+      0.894,
+      1.773
+     ],
+     "companion illnesses, 60": [
+      1.261,
+      -0.391,
+      0.741,
+      1.022
+     ],
+     "both, 60": [
+      1.536,
+      -0.128,
+      1.024,
+      1.72
+     ],
+     "ICD-9 order, 150": [
+      1.076,
+      -0.37,
+      1.06,
+      1.838
+     ],
+     "average patient, 150": [
+      0.278,
+      -0.444,
+      1.71,
+      2.268
+     ],
+     "companion illnesses, 150": [
+      2.088,
+      -0.105,
+      1.609,
+      3.633
+     ],
+     "both, 150": [
+      1.821,
+      -0.386,
+      1.457,
+      2.349
+     ]
+    },
+    "by size of the code": null
+   },
+   "insulin": {
+    "held by the cell itself": -0.6054336440718207,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.174,
+      -0.142,
+      0.274,
+      0.576
+     ],
+     "average patient, 20": [
+      -0.06,
+      -0.122,
+      0.342,
+      0.831
+     ],
+     "companion illnesses, 20": [
+      -0.147,
+      -0.111,
+      0.345,
+      0.679
+     ],
+     "both, 20": [
+      0.052,
+      -0.144,
+      0.255,
+      0.343
+     ],
+     "ICD-9 order, 60": [
+      -0.065,
+      -0.102,
+      0.507,
+      1.336
+     ],
+     "average patient, 60": [
+      0.043,
+      -0.228,
+      0.731,
+      1.354
+     ],
+     "companion illnesses, 60": [
+      0.512,
+      -0.055,
+      0.502,
+      0.766
+     ],
+     "both, 60": [
+      0.211,
+      -0.406,
+      0.745,
+      0.905
+     ],
+     "ICD-9 order, 150": [
+      0.219,
+      -0.052,
+      0.777,
+      1.596
+     ],
+     "average patient, 150": [
+      -0.844,
+      0.02,
+      1.339,
+      3.397
+     ],
+     "companion illnesses, 150": [
+      0.052,
+      -0.18,
+      0.987,
+      2.044
+     ],
+     "both, 150": [
+      0.484,
+      -0.118,
+      1.138,
+      3.333
+     ]
+    },
+    "by size of the code": null
+   },
+   "change": {
+    "held by the cell itself": -1.200312354569963,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.08,
+      -0.033,
+      0.153,
+      0.319
+     ],
+     "average patient, 20": [
+      0.161,
+      -0.075,
+      0.18,
+      0.287
+     ],
+     "companion illnesses, 20": [
+      0.055,
+      -0.006,
+      0.208,
+      0.496
+     ],
+     "both, 20": [
+      0.302,
+      -0.045,
+      0.195,
+      0.445
+     ],
+     "ICD-9 order, 60": [
+      -0.024,
+      0.022,
+      0.326,
+      0.598
+     ],
+     "average patient, 60": [
+      0.206,
+      -0.079,
+      0.43,
+      0.692
+     ],
+     "companion illnesses, 60": [
+      0.445,
+      -0.124,
+      0.39,
+      0.637
+     ],
+     "both, 60": [
+      0.402,
+      -0.027,
+      0.503,
+      1.732
+     ],
+     "ICD-9 order, 150": [
+      0.262,
+      -0.006,
+      0.593,
+      1.459
+     ],
+     "average patient, 150": [
+      0.19,
+      0.02,
+      0.785,
+      1.227
+     ],
+     "companion illnesses, 150": [
+      0.311,
+      -0.187,
+      0.718,
+      1.294
+     ],
+     "both, 150": [
+      0.366,
+      -0.055,
+      0.698,
+      1.415
+     ]
+    },
+    "by size of the code": null
+   },
+   "A1Cresult": {
+    "held by the cell itself": -0.6238036151817876,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.161,
+      -0.07,
+      0.212,
+      0.602
+     ],
+     "average patient, 20": [
+      0.197,
+      -0.134,
+      0.293,
+      0.328
+     ],
+     "companion illnesses, 20": [
+      0.076,
+      -0.031,
+      0.381,
+      0.839
+     ],
+     "both, 20": [
+      -0.195,
+      -0.094,
+      0.246,
+      0.381
+     ],
+     "ICD-9 order, 60": [
+      0.046,
+      -0.131,
+      0.544,
+      0.979
+     ],
+     "average patient, 60": [
+      0.025,
+      -0.186,
+      0.605,
+      1.646
+     ],
+     "companion illnesses, 60": [
+      -0.165,
+      -0.155,
+      0.752,
+      2.601
+     ],
+     "both, 60": [
+      0.457,
+      -0.075,
+      0.587,
+      1.231
+     ],
+     "ICD-9 order, 150": [
+      -0.135,
+      -0.236,
+      0.903,
+      1.424
+     ],
+     "average patient, 150": [
+      0.932,
+      -0.11,
+      0.894,
+      2.346
+     ],
+     "companion illnesses, 150": [
+      -0.673,
+      -0.166,
+      1.048,
+      1.878
+     ],
+     "both, 150": [
+      0.206,
+      -0.071,
+      1.065,
+      2.571
+     ]
+    },
+    "by size of the code": null
+   },
+   "race": {
+    "held by the cell itself": -0.9828389138685537,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.005,
+      -0.183,
+      0.223,
+      0.276
+     ],
+     "average patient, 20": [
+      -0.122,
+      -0.205,
+      0.314,
+      0.344
+     ],
+     "companion illnesses, 20": [
+      -0.096,
+      -0.118,
+      0.383,
+      0.714
+     ],
+     "both, 20": [
+      0.072,
+      -0.258,
+      0.461,
+      0.517
+     ],
+     "ICD-9 order, 60": [
+      -0.049,
+      -0.189,
+      0.533,
+      1.548
+     ],
+     "average patient, 60": [
+      0.048,
+      -0.109,
+      0.789,
+      2.067
+     ],
+     "companion illnesses, 60": [
+      0.614,
+      -0.24,
+      0.616,
+      1.137
+     ],
+     "both, 60": [
+      0.005,
+      -0.142,
+      1.149,
+      3.906
+     ],
+     "ICD-9 order, 150": [
+      -0.535,
+      -0.25,
+      0.682,
+      1.036
+     ],
+     "average patient, 150": [
+      0.525,
+      -0.602,
+      1.042,
+      1.253
+     ],
+     "companion illnesses, 150": [
+      0.182,
+      -0.359,
+      0.839,
+      1.432
+     ],
+     "both, 150": [
+      0.705,
+      -0.312,
+      0.933,
+      1.197
+     ]
+    },
+    "by size of the code": null
+   },
+   "number_inpatient": {
+    "held by the cell itself": 2.0878313817228182,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.541,
+      -0.233,
+      0.315,
+      0.603
+     ],
+     "average patient, 20": [
+      1.314,
+      -0.15,
+      0.441,
+      0.488
+     ],
+     "companion illnesses, 20": [
+      0.808,
+      -0.158,
+      0.528,
+      1.07
+     ],
+     "both, 20": [
+      1.465,
+      -0.151,
+      0.461,
+      0.705
+     ],
+     "ICD-9 order, 60": [
+      0.096,
+      -0.063,
+      0.612,
+      1.241
+     ],
+     "average patient, 60": [
+      2.058,
+      -0.152,
+      0.952,
+      1.49
+     ],
+     "companion illnesses, 60": [
+      0.932,
+      -0.018,
+      0.795,
+      1.661
+     ],
+     "both, 60": [
+      1.266,
+      -0.295,
+      0.969,
+      3.121
+     ],
+     "ICD-9 order, 150": [
+      0.731,
+      -0.004,
+      0.883,
+      2.651
+     ],
+     "average patient, 150": [
+      2.573,
+      -0.164,
+      1.441,
+      3.459
+     ],
+     "companion illnesses, 150": [
+      2.262,
+      -0.372,
+      1.376,
+      2.852
+     ],
+     "both, 150": [
+      1.522,
+      -0.028,
+      1.375,
+      2.771
+     ]
+    },
+    "by size of the code": null
+   },
+   "number_emergency": {
+    "held by the cell itself": -0.1125446323256778,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.153,
+      -0.155,
+      0.19,
+      0.32
+     ],
+     "average patient, 20": [
+      0.646,
+      -0.197,
+      0.269,
+      0.538
+     ],
+     "companion illnesses, 20": [
+      0.296,
+      -0.206,
+      0.432,
+      0.863
+     ],
+     "both, 20": [
+      0.472,
+      -0.135,
+      0.299,
+      0.347
+     ],
+     "ICD-9 order, 60": [
+      0.305,
+      -0.089,
+      0.503,
+      1.747
+     ],
+     "average patient, 60": [
+      1.083,
+      -0.225,
+      0.806,
+      1.747
+     ],
+     "companion illnesses, 60": [
+      0.63,
+      0.099,
+      0.562,
+      2.057
+     ],
+     "both, 60": [
+      0.713,
+      -0.085,
+      0.707,
+      2.284
+     ],
+     "ICD-9 order, 150": [
+      0.531,
+      -0.046,
+      0.612,
+      1.229
+     ],
+     "average patient, 150": [
+      1.089,
+      -0.049,
+      0.979,
+      1.811
+     ],
+     "companion illnesses, 150": [
+      1.091,
+      -0.178,
+      0.856,
+      2.191
+     ],
+     "both, 150": [
+      1.388,
+      -0.079,
+      0.839,
+      1.994
+     ]
+    },
+    "by size of the code": null
+   },
+   "number_outpatient": {
+    "held by the cell itself": -0.9336129070500213,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.113,
+      -0.083,
+      0.211,
+      0.351
+     ],
+     "average patient, 20": [
+      0.014,
+      -0.108,
+      0.252,
+      0.411
+     ],
+     "companion illnesses, 20": [
+      -0.174,
+      -0.061,
+      0.449,
+      1.401
+     ],
+     "both, 20": [
+      -0.173,
+      -0.146,
+      0.23,
+      0.292
+     ],
+     "ICD-9 order, 60": [
+      0.008,
+      -0.211,
+      0.53,
+      0.972
+     ],
+     "average patient, 60": [
+      0.262,
+      -0.131,
+      0.618,
+      1.18
+     ],
+     "companion illnesses, 60": [
+      0.125,
+      0.056,
+      0.54,
+      1.733
+     ],
+     "both, 60": [
+      0.11,
+      -0.348,
+      0.539,
+      0.913
+     ],
+     "ICD-9 order, 150": [
+      -0.193,
+      0.03,
+      0.75,
+      1.918
+     ],
+     "average patient, 150": [
+      0.609,
+      -0.323,
+      0.975,
+      2.032
+     ],
+     "companion illnesses, 150": [
+      0.035,
+      -0.012,
+      0.833,
+      1.775
+     ],
+     "both, 150": [
+      0.333,
+      -0.226,
+      1.116,
+      2.818
+     ]
+    },
+    "by size of the code": null
+   },
+   "time_in_hospital": {
+    "held by the cell itself": -0.047384860820110584,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.044,
+      -0.2,
+      0.309,
+      0.37
+     ],
+     "average patient, 20": [
+      0.13,
+      -0.164,
+      0.32,
+      0.612
+     ],
+     "companion illnesses, 20": [
+      0.316,
+      -0.059,
+      0.436,
+      1.198
+     ],
+     "both, 20": [
+      0.294,
+      -0.107,
+      0.314,
+      0.523
+     ],
+     "ICD-9 order, 60": [
+      0.347,
+      -0.233,
+      0.646,
+      0.904
+     ],
+     "average patient, 60": [
+      0.241,
+      0.1,
+      0.73,
+      2.235
+     ],
+     "companion illnesses, 60": [
+      0.317,
+      -0.125,
+      0.742,
+      1.359
+     ],
+     "both, 60": [
+      0.307,
+      -0.088,
+      0.977,
+      3.069
+     ],
+     "ICD-9 order, 150": [
+      0.341,
+      -0.244,
+      0.897,
+      1.673
+     ],
+     "average patient, 150": [
+      0.621,
+      -0.249,
+      1.479,
+      3.727
+     ],
+     "companion illnesses, 150": [
+      1.027,
+      -0.418,
+      1.479,
+      1.913
+     ],
+     "both, 150": [
+      0.855,
+      -0.286,
+      1.447,
+      2.68
+     ]
+    },
+    "by size of the code": null
+   },
+   "num_medications": {
+    "held by the cell itself": 0.13956428840865742,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.233,
+      -0.113,
+      0.232,
+      0.28
+     ],
+     "average patient, 20": [
+      0.923,
+      -0.065,
+      0.37,
+      0.97
+     ],
+     "companion illnesses, 20": [
+      0.349,
+      0.037,
+      0.499,
+      1.334
+     ],
+     "both, 20": [
+      0.901,
+      -0.095,
+      0.323,
+      0.653
+     ],
+     "ICD-9 order, 60": [
+      0.109,
+      -0.261,
+      0.596,
+      1.407
+     ],
+     "average patient, 60": [
+      1.267,
+      0.082,
+      0.878,
+      2.531
+     ],
+     "companion illnesses, 60": [
+      0.31,
+      -0.296,
+      0.82,
+      1.716
+     ],
+     "both, 60": [
+      0.997,
+      -0.031,
+      0.866,
+      2.221
+     ],
+     "ICD-9 order, 150": [
+      -0.181,
+      0.274,
+      1.381,
+      4.132
+     ],
+     "average patient, 150": [
+      1.114,
+      0.109,
+      1.513,
+      3.033
+     ],
+     "companion illnesses, 150": [
+      0.263,
+      0.233,
+      1.798,
+      3.746
+     ],
+     "both, 150": [
+      0.96,
+      -0.159,
+      1.508,
+      4.059
+     ]
+    },
+    "by size of the code": null
+   },
+   "num_procedures": {
+    "held by the cell itself": -0.19189968697794693,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      0.084,
+      -0.103,
+      0.203,
+      0.207
+     ],
+     "average patient, 20": [
+      0.682,
+      -0.1,
+      0.224,
+      0.355
+     ],
+     "companion illnesses, 20": [
+      0.666,
+      -0.03,
+      0.297,
+      0.612
+     ],
+     "both, 20": [
+      0.727,
+      -0.186,
+      0.21,
+      0.392
+     ],
+     "ICD-9 order, 60": [
+      -0.34,
+      -0.089,
+      0.398,
+      0.935
+     ],
+     "average patient, 60": [
+      1.086,
+      -0.116,
+      0.519,
+      1.1
+     ],
+     "companion illnesses, 60": [
+      0.781,
+      -0.085,
+      0.58,
+      0.981
+     ],
+     "both, 60": [
+      0.859,
+      -0.145,
+      0.662,
+      0.919
+     ],
+     "ICD-9 order, 150": [
+      0.165,
+      -0.059,
+      0.8,
+      2.284
+     ],
+     "average patient, 150": [
+      0.965,
+      0.219,
+      1.116,
+      4.06
+     ],
+     "companion illnesses, 150": [
+      0.247,
+      -0.223,
+      1.157,
+      2.347
+     ],
+     "both, 150": [
+      0.634,
+      -0.204,
+      1.044,
+      2.923
+     ]
+    },
+    "by size of the code": null
+   },
+   "num_lab_procedures": {
+    "held by the cell itself": -0.20636410509437284,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.09,
+      -0.113,
+      0.271,
+      0.37
+     ],
+     "average patient, 20": [
+      0.146,
+      -0.115,
+      0.217,
+      0.389
+     ],
+     "companion illnesses, 20": [
+      0.129,
+      -0.218,
+      0.615,
+      0.689
+     ],
+     "both, 20": [
+      -0.177,
+      -0.11,
+      0.353,
+      0.579
+     ],
+     "ICD-9 order, 60": [
+      -0.494,
+      -0.067,
+      0.634,
+      0.972
+     ],
+     "average patient, 60": [
+      0.066,
+      -0.403,
+      0.79,
+      0.924
+     ],
+     "companion illnesses, 60": [
+      -0.22,
+      0.003,
+      1.013,
+      3.52
+     ],
+     "both, 60": [
+      0.241,
+      -0.025,
+      0.722,
+      1.901
+     ],
+     "ICD-9 order, 150": [
+      -0.318,
+      -0.22,
+      1.007,
+      2.048
+     ],
+     "average patient, 150": [
+      1.177,
+      -0.16,
+      1.242,
+      3.064
+     ],
+     "companion illnesses, 150": [
+      0.77,
+      -0.11,
+      1.4,
+      2.267
+     ],
+     "both, 150": [
+      1.213,
+      -0.203,
+      1.392,
+      2.416
+     ]
+    },
+    "by size of the code": null
+   },
+   "number_diagnoses": {
+    "held by the cell itself": -0.4781249694109439,
+    "held by relatives, then random deals: average, spread, largest": {
+     "ICD-9 order, 20": [
+      -0.087,
+      -0.09,
+      0.198,
+      0.511
+     ],
+     "average patient, 20": [
+      0.36,
+      -0.044,
+      0.245,
+      0.62
+     ],
+     "companion illnesses, 20": [
+      -0.048,
+      -0.116,
+      0.426,
+      0.59
+     ],
+     "both, 20": [
+      0.123,
+      -0.125,
+      0.199,
+      0.356
+     ],
+     "ICD-9 order, 60": [
+      -0.169,
+      -0.132,
+      0.442,
+      0.628
+     ],
+     "average patient, 60": [
+      0.011,
+      -0.211,
+      0.588,
+      1.147
+     ],
+     "companion illnesses, 60": [
+      -0.167,
+      -0.047,
+      0.446,
+      0.73
+     ],
+     "both, 60": [
+      -0.19,
+      0.041,
+      0.552,
+      1.356
+     ],
+     "ICD-9 order, 150": [
+      -0.268,
+      -0.187,
+      0.768,
+      1.258
+     ],
+     "average patient, 150": [
+      0.372,
+      -0.253,
+      0.93,
+      1.68
+     ],
+     "companion illnesses, 150": [
+      -0.854,
+      -0.044,
+      0.873,
+      1.376
+     ],
+     "both, 150": [
+      0.259,
+      -0.157,
+      0.774,
+      1.753
+     ]
+    },
+    "by size of the code": null
+   }
+  },
+  "contents: rows, then the most frequent codes": {
+   "ICD-9 order, 60": [
+    "16265: 428",
+    "16119: 250",
+    "12461: 276",
+    "11586: 414",
+    "11140: 401",
+    "10526: 427",
+    "7816: 496 493 494",
+    "7413: 599 600 618 625 620 608 611 614 616",
+    "5629: 786 785",
+    "5564: 780 784 781 782 783",
+    "5516: 682 648 681 626 642 654 659 627 680",
+    "5238: 530 535 536 558 553 531 552 532 557",
+    "5203: 486 490 487",
+    "5176: V45 998 V42 V15 V10 V43 V12 V09 999",
+    "5153: 584 578 581 583 579",
+    "5109: 403",
+    "4890: 285 287 288 286 292 293 290 291 289",
+    "4717: 162 70 112 153 196 185 157 174 135",
+    "4691: 305 331 342 348 311 340 345 332 337",
+    "4675: 820 799 824 812 805 808 821 823 807",
+    "4606: 577 574 571 572 575 576 573",
+    "4582: 250.13 250.4 250.11 250.12 250.41 250.1 250.42 250.22 250.5",
+    "4568: 425 424 423",
+    "4536: 715 722 710 721 719 723 714 716 711",
+    "4523: 440 435 438 443 444 437 441 436 447",
+    "4441: 410 404",
+    "4404: V57 V58 E878 V85 E849 E888 E885 V54 E932",
+    "4354: 197 198 244 202 211 218 204 242 203",
+    "4302: 491 492",
+    "4294: 250.8 250.82 263 250.92 250.81 255 250.83 253 252",
+    "4291: 38 41 8 42 53 9 54 47 34",
+    "4269: 296 295 294 303 300 304 301 298 297",
+    "4248: 250.02 250.03",
+    "4191: 250.6 250.7 250.51 250.52 250.53",
+    "4051: 585 590 586 588",
+    "3942: 996 997 995 969 972",
+    "3927: 518 515 512 519 516 514 517 522 527",
+    "3887: 560 562 569 564 567 568 566 570 565",
+    "3852: 453 458 482 466 459 455 465 456 473",
+    "3486: 707 693 696 709 705 692 694 686 695",
+    "3445: 434 433 431 429 432 430",
+    "3351: 733 724 730 728 729 731 726 727 738",
+    "3294: 411 412",
+    "3285: 789 787 788 790 794 792 796 791",
+    "3115: 278 280 284 282 277 281 283 279",
+    "2473: 272 274 275 273",
+    "2231: 250.01",
+    "1903: 511 507 510",
+    "1807: 357 396 397 398 386 362 368 358 394",
+    "1705: 593 592 591 595 596 594 598",
+    "1337: 413",
+    "1064: 402",
+    "982: 415 416 420 421",
+    "772: 426",
+    "0: ",
+    "0: ",
+    "0: ",
+    "0: ",
+    "0: ",
+    "0: "
+   ],
+   "average patient, 60": [
+    "36888: 428 427 496 511 453 287 515 416 286",
+    "31952: 250 401 272 278 244 V10 V12 355 V17",
+    "15846: 414 411 413 746",
+    "13630: 276 112 572 288 514 570 250.3 250.32",
+    "13442: 599 486 8 507 263 348 V66",
+    "10597: 584 518 38 250.82 482 995 481 349 421",
+    "10176: 403 585 250.4 404 567 999",
+    "9862: 491 250.8 41 799 415 790 728 292 255",
+    "8191: 780 458 787 593 558 564 242 E932 783",
+    "6815: 560 280 562 578 569 531 532 557 576",
+    "6813: 786 435 782 490 386 465 79 473 351",
+    "6510: 996 998 440 997 444",
+    "6315: 707 250.7 785 730 731 711 V49 94 510",
+    "5964: 425 402 710 340 274 250.5 275 337 714",
+    "5319: 410 426 492 423 394 239 745 117 208",
+    "5306: 250.6 250.41 V42 250.42 250.81 135 581 250.51 250.52",
+    "4963: 493 784 590 466 357 729 345 487 368",
+    "4843: 682 V85 681 327 V09 201 958 680 892",
+    "4455: 250.02 250.92 250.22 250.2 461",
+    "4386: 305 577 536 70 42 282 250.23 V08",
+    "4357: 197 162 198 202 284 157 204 203 238",
+    "4349: 530 789 571 535 555 533 522 273 579",
+    "3886: 434 438 342 781 437 436 332",
+    "3736: 285 733 E878 E928 836",
+    "3104: 424 396 719 397 E942 E879 E935 E944",
+    "2606: V45 412 443 794 709 796 565",
+    "2510: 574 575 552 540 456 566 873 550 47",
+    "2300: 433 553 211 174 568 447 442 V64 252",
+    "2281: 715 736",
+    "2252: 250.01 250.9",
+    "2214: 722 724 721 723 738 225 737 756",
+    "1625: 788 591 595 596 608 604 753 521",
+    "1517: 250.13 250.11",
+    "1467: 153 196 441 154 512 151 155 V55 235",
+    "1422: 296 301 309",
+    "1346: 294 331 293 290",
+    "1299: 295 298 V62 312",
+    "1202: 820 821",
+    "1081: V57",
+    "1073: 303 304 291 307",
+    "1036: 805 808 807 924 850 802 860 801 923",
+    "1035: 300 311 346 969 319 E950 297",
+    "1020: 812 E849 E888 E885 E884 E880",
+    "970: 648 642 654 659 664",
+    "904: V15 250.83 277 250.93 V65 462 382 250.33 791",
+    "855: 600 185 189 188 594",
+    "818: 250.12 250.1",
+    "801: V58",
+    "740: 618 218 625 626 617",
+    "699: 824 823 813 822 825 844",
+    "644: 431 852 344 432 191 851 430",
+    "538: 250.03 V18",
+    "509: 592 601 598",
+    "499: 726 716 727 840 718 905 717",
+    "470: V43 V54",
+    "454: 182 620 614 616 220 627 621",
+    "232: V27 644 646 656 658 661 663 652",
+    "136: 478 227",
+    "103: 241 193",
+    "42: 607"
+   ],
+   "companion illnesses, 60": [
+    "61582: 428 414 427 496 410 411 425 424 V45",
+    "40719: 250 401 786 715 272 278 733 244 V12",
+    "18659: 276 8 458 787 V42 112 202 348 728",
+    "15699: 486 491 518 511 507 799 482 515 487",
+    "14108: 780 250.02 493 466 250.92 710 340 135 490",
+    "13971: 403 585 996 250.4 404 250.41 250.42 444 581",
+    "12571: 599 584 38 263 481 586 261 694 262",
+    "8705: 682 250.8 440 785 443 250.83 962 94",
+    "7805: 577 560 530 574 558 564 575 552 238",
+    "6991: 280 562 578 535 569 553 531 532 211",
+    "5526: 434 435 433 729 782 436 431 386 432",
+    "4396: 707 250.82 250.81 681",
+    "3917: 305 295 V15 311 292 346 965 V63 54",
+    "3916: 998 41 790 726 711 566 608 999 611",
+    "3522: 453 997 V58 415 442 233 V44 193 V66",
+    "3481: 250.6 250.51 250.5 250.52 250.43 250.53 358",
+    "2817: 250.01 250.03 250.93 250.9",
+    "2787: 285 836",
+    "2736: 250.13 250.11 250.12 250.1 250.22 250.2 250.23 E944 250.33",
+    "2698: 162 198 153 196 157 199 183 152",
+    "2508: 789 287 284 286 573 570",
+    "2377: 788 593 600 185 595 596 188 601 753",
+    "2330: 722 724 721 723 727 338 736 718 737",
+    "2254: V57 438 781 719 905",
+    "2229: 296 300 304 298 969 312 307 319",
+    "1939: 197 V10 174 189 154 151 156",
+    "1924: 805 808 821 823 807 852 924 873 850",
+    "1866: 820 824 812 813 E884 E880 E928",
+    "1614: 294 331 293 290 332 333 E939",
+    "1436: 571 70",
+    "1042: 250.7",
+    "807: 784 437 368",
+    "729: 536 337 378",
+    "701: 730 E932",
+    "695: 303 291",
+    "671: E849 E888 E885",
+    "663: 648",
+    "658: 618 182 620 614 616 220 627 621",
+    "536: 218 625 626 617",
+    "490: 459 451 680 457 110 892 454 882 891",
+    "466: 590",
+    "463: 576 512 155 150",
+    "458: 572 456",
+    "442: 995",
+    "436: 592",
+    "432: 357",
+    "400: 396",
+    "392: V43 V49",
+    "381: 397 398",
+    "354: 301 309 V62",
+    "347: 591",
+    "343: 342",
+    "329: E878 E879",
+    "214: 642 654",
+    "198: 731",
+    "195: 644 646 656 658 661 663 652",
+    "168: V54",
+    "130: 659 V27 664",
+    "92: 738",
+    "90: V09"
+   ],
+   "both, 60": [
+    "42633: 428 427 496 425 424 511 402 453 426",
+    "32090: 250 401 272 278 244 V10 V12 794 227",
+    "29387: 599 486 491 584 518 38 8 507 799",
+    "19751: 414 410 411 413 746",
+    "19718: 276 560 458 787 287 593 558 564 288",
+    "15292: 786 780 434 435 784 466 729 782 437",
+    "12100: 682 707 250.8 41 785 250.82 681 999 94",
+    "11408: 403 585 250.4 404 250.41 V42 581 567 583",
+    "9200: 574 280 562 578 535 569 553 531 575",
+    "6862: 493 530 250.92 710 V85 340 135 274 250.5",
+    "5398: 996 998 997 444 512 V55",
+    "4938: 250.02 250.12 250.1 250.22 250.2 461 250.33",
+    "4305: 250.6 250.42 250.81 250.51 42 282 250.83 250.52 250.43",
+    "4211: 285 733 E878 726 716 E879 840 844 905",
+    "4113: V45 433 412 443 441 447 442 550 V64",
+    "4103: 577 789 571 70 573 570",
+    "3653: 305 295 300 311 346 969 307 319 E950",
+    "2472: 440 250.7 711",
+    "2314: 715 736 718",
+    "2260: 722 724 721 723 727 738 737 756",
+    "2252: 250.01 250.9",
+    "2191: 162 198 196 157 183",
+    "2107: 197 153 174 154 151 155 150 199 156",
+    "1532: 805 808 807 852 924 873 850 802 959",
+    "1517: 250.13 250.11",
+    "1511: 294 331 293 290 332",
+    "1351: 788 595 596 608 601 604 753 521 598",
+    "1324: 202 284 204 203 238 205 283 200",
+    "1321: 296 298 312",
+    "1202: 820 821",
+    "1161: 536 357 337 378",
+    "1148: 438 781 719",
+    "1081: V57",
+    "1025: 303 304 291",
+    "979: 824 812 823 813 822 E884 E880",
+    "908: 590 995",
+    "897: 600 185 189 188 607 594",
+    "864: V58 338",
+    "781: 396 397 398",
+    "746: V15 277 250.93 V65 462 382 791 34",
+    "740: 618 218 625 626 617",
+    "671: E849 E888 E885",
+    "663: 648",
+    "600: 730",
+    "576: 431 344 432 191 225 851 430",
+    "544: 459 451 680 457 709 110 892 454 882",
+    "538: 250.03 V18",
+    "458: 572 456",
+    "454: 182 620 614 616 220 627 621",
+    "436: 592",
+    "392: V43 V49",
+    "354: 301 309 V62",
+    "347: 591",
+    "343: 342",
+    "325: 659 V27 664 644 646 656 658 661 663",
+    "214: 642 654",
+    "198: 731",
+    "188: 478 241 193",
+    "168: V54",
+    "90: V09"
+   ]
+  },
+  "share of pairs of codes in one group that are also in one ICD-9 range (rows as weights)": {
+   "ICD-9 order, 60": 1.0,
+   "average patient, 60": 0.38545395895489043,
+   "companion illnesses, 60": 0.2189378114339782,
+   "both, 60": 0.28495256336681074
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

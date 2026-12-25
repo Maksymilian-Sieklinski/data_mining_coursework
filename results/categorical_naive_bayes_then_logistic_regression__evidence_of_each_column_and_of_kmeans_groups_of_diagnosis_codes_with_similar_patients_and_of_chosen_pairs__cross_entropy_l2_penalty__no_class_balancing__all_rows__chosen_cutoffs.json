@@ -1,0 +1,2014 @@
+{
+ "name": "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "`diagnosis_codes_that_share_patients_or_companions__by_whether_they_change_other_columns_alike`: codes with similar patients and companion illnesses agree, in other patients, on how the discharge destination changes when\npatients return (6.3 thousandths of the variation with 20 groups; at most 2.5 in 40 random deals), and also alone. `diagnosis_codes__by_which_codes_carry_information_beyond_other_columns_and_which_codes_are_alike` had found nothing for <30,\nbut looked at first diagnoses alone. Naive Bayes learns one weight for each pair of columns, so it can trust the pair of group and destination and ignore the rest; the finished experiment with ranges in ICD-9 order gives\nthe same design with another source of groups. Shrinking codes towards their group is the alternative, but it only makes sense if groups help at all.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher than that of the same naive Bayes without the groups on every fold, and higher than with ranges in ICD-9 order.\nWhy: a pair of a single code and a destination holds few patients, so its evidence is mostly pulled to zero. A group holds many, and its codes change the meaning of the destination in a similar way.\nWrong if: ROC-AUC of <30 is equal or lower on any fold. The reason is wrong if codes dealt at random to groups of the same sizes gain half as much or more, or if the groups gain as much without their pairs with the destination.",
+ "compare_to": [
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_ranges_of_diagnosis_codes_in_icd9_order_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  8
+ ],
+ "machine": "pc",
+ "seconds": 1130.7,
+ "peak_memory_gb": 2.43,
+ "scores": [
+  {
+   "precision NO": 0.7106903163950143,
+   "recall NO": 0.6006888168557536,
+   "F1 NO": 0.6510759771629336,
+   "F2 NO": 0.6198779060043486,
+   "ROC-AUC NO": 0.7202221320636311,
+   "precision >30": 0.485190891970553,
+   "recall >30": 0.4428125,
+   "F1 >30": 0.46303406584429374,
+   "F2 >30": 0.45068541076937757,
+   "ROC-AUC >30": 0.6815328157756813,
+   "precision <30": 0.22270531400966184,
+   "recall <30": 0.44909887968826107,
+   "F1 <30": 0.29775553043759084,
+   "F2 <30": 0.37321891191709844,
+   "ROC-AUC <30": 0.6995412947021913,
+   "macro-F1": 0.4706218578149393,
+   "accuracy": 0.5285675306957708,
+   "urgency": 0.4957763183081086
+  },
+  {
+   "precision NO": 0.7043303360151444,
+   "recall NO": 0.6033853638759376,
+   "F1 NO": 0.6499617862212032,
+   "F2 NO": 0.6211912513565406,
+   "ROC-AUC NO": 0.7178019343105113,
+   "precision >30": 0.48225272124940843,
+   "recall >30": 0.47661365762394764,
+   "F1 >30": 0.4794166078569748,
+   "F2 >30": 0.47773089545241443,
+   "ROC-AUC >30": 0.6777832178603269,
+   "precision <30": 0.22162771050408336,
+   "recall <30": 0.3816682832201746,
+   "F1 <30": 0.28042045252093356,
+   "F2 <30": 0.33350283922366303,
+   "ROC-AUC <30": 0.6932357661867847,
+   "macro-F1": 0.46993294886637055,
+   "accuracy": 0.5341293206847672,
+   "urgency": 0.48762707776728026
+  },
+  {
+   "precision NO": 0.6960431654676259,
+   "recall NO": 0.5879076362163257,
+   "F1 NO": 0.6374217634786428,
+   "F2 NO": 0.606760598712267,
+   "ROC-AUC NO": 0.7073695775214734,
+   "precision >30": 0.463073538654934,
+   "recall >30": 0.4613337507827176,
+   "F1 >30": 0.4622020075282309,
+   "F2 >30": 0.4616806617370598,
+   "ROC-AUC >30": 0.6722390728944929,
+   "precision <30": 0.21200333425951653,
+   "recall <30": 0.37383635472807447,
+   "F1 <30": 0.2705673758865248,
+   "F2 <30": 0.3243220266938706,
+   "ROC-AUC <30": 0.6759490643505349,
+   "macro-F1": 0.4567303822977995,
+   "accuracy": 0.5198601322187619,
+   "urgency": 0.47464859923358144
+  },
+  {
+   "precision NO": 0.7012487992315082,
+   "recall NO": 0.5916919959473151,
+   "F1 NO": 0.6418287723925706,
+   "F2 NO": 0.6107764390896921,
+   "ROC-AUC NO": 0.7109260735658138,
+   "precision >30": 0.47250943705892007,
+   "recall >30": 0.45026587425711606,
+   "F1 >30": 0.4611195643469208,
+   "F2 >30": 0.45454545454545453,
+   "ROC-AUC >30": 0.6757201314156978,
+   "precision <30": 0.20844055584148224,
+   "recall <30": 0.3964757709251101,
+   "F1 <30": 0.2732332602462473,
+   "F2 <30": 0.3358765964504893,
+   "ROC-AUC <30": 0.6850882068483819,
+   "macro-F1": 0.4587271989952462,
+   "accuracy": 0.5205112798383132,
+   "urgency": 0.4796083110633269
+  },
+  {
+   "precision NO": 0.695837657096737,
+   "recall NO": 0.6112630406158209,
+   "F1 NO": 0.6508141917394586,
+   "F2 NO": 0.6264922661683795,
+   "ROC-AUC NO": 0.7139562237789281,
+   "precision >30": 0.47975938871728174,
+   "recall >30": 0.461598623494447,
+   "F1 >30": 0.47050382653061223,
+   "F2 >30": 0.4651199445197491,
+   "ROC-AUC >30": 0.6777568153312665,
+   "precision <30": 0.21588302752293578,
+   "recall <30": 0.3680351906158358,
+   "F1 <30": 0.27213588724250093,
+   "F2 <30": 0.32256682659355723,
+   "ROC-AUC <30": 0.6878918166325504,
+   "macro-F1": 0.4644846351708572,
+   "accuracy": 0.5318370467453036,
+   "urgency": 0.48129494828787606
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7421062020574418,
+   "recall NO": 0.6321708076893853,
+   "F1 NO": 0.6827413597385013,
+   "F2 NO": 0.6514725995218358,
+   "ROC-AUC NO": 0.7611128903089543,
+   "precision >30": 0.5630213546880214,
+   "recall >30": 0.5275313611317363,
+   "F1 >30": 0.5446988802582468,
+   "F2 >30": 0.534266852420606,
+   "ROC-AUC >30": 0.7431330136755185,
+   "precision <30": 0.28733869937396195,
+   "recall <30": 0.549072265625,
+   "F1 <30": 0.37725404680030195,
+   "F2 <30": 0.4644583040766594,
+   "ROC-AUC <30": 0.7674255952631075,
+   "macro-F1": 0.5348980955990167,
+   "accuracy": 0.5863316226250272,
+   "urgency": 0.5639661813578024
+  },
+  {
+   "precision NO": 0.7386759581881533,
+   "recall NO": 0.6334928714325508,
+   "F1 NO": 0.6820530297866539,
+   "F2 NO": 0.6520628499337928,
+   "ROC-AUC NO": 0.7569654908251899,
+   "precision >30": 0.5486426657345916,
+   "recall >30": 0.552375366568915,
+   "F1 >30": 0.5505026888005612,
+   "F2 >30": 0.5516247686432537,
+   "ROC-AUC >30": 0.7375758810162044,
+   "precision <30": 0.3031836854460094,
+   "recall <30": 0.5050714896737138,
+   "F1 <30": 0.37891359156543664,
+   "F2 <30": 0.44571219049262356,
+   "ROC-AUC <30": 0.7640722843339887,
+   "macro-F1": 0.5371564367175506,
+   "accuracy": 0.5908228323344301,
+   "urgency": 0.5594226363599463
+  },
+  {
+   "precision NO": 0.7288125555226532,
+   "recall NO": 0.6233884653377574,
+   "F1 NO": 0.671990826063808,
+   "F2 NO": 0.6419606247456885,
+   "ROC-AUC NO": 0.7470249127002057,
+   "precision >30": 0.5273911178695364,
+   "recall >30": 0.528338736768095,
+   "F1 >30": 0.5278645020293475,
+   "F2 >30": 0.5281489406564572,
+   "ROC-AUC >30": 0.7230997279423832,
+   "precision <30": 0.28235633427067564,
+   "recall <30": 0.47732813261823503,
+   "F1 <30": 0.3548226339872242,
+   "F2 <30": 0.41940666166863017,
+   "ROC-AUC <30": 0.7473552670103415,
+   "macro-F1": 0.5182259873601266,
+   "accuracy": 0.5738340201402724,
+   "urgency": 0.5397539965872619
+  },
+  {
+   "precision NO": 0.7295868064891996,
+   "recall NO": 0.6184627073572243,
+   "F1 NO": 0.6694445967432425,
+   "F2 NO": 0.6378943738865582,
+   "ROC-AUC NO": 0.7458009459446078,
+   "precision >30": 0.5290957555874513,
+   "recall >30": 0.5040828286774761,
+   "F1 >30": 0.5162865146058423,
+   "F2 >30": 0.50889441091784,
+   "ROC-AUC >30": 0.7208852105962354,
+   "precision <30": 0.2657202126280306,
+   "recall <30": 0.49975615703486953,
+   "F1 <30": 0.3469612324360928,
+   "F2 <30": 0.424907741427209,
+   "ROC-AUC <30": 0.7435195912535462,
+   "macro-F1": 0.5108974479283925,
+   "accuracy": 0.5652274774160094,
+   "urgency": 0.5368796175920979
+  },
+  {
+   "precision NO": 0.7331281349749202,
+   "recall NO": 0.6515374094524087,
+   "F1 NO": 0.6899289258414912,
+   "F2 NO": 0.666369627388403,
+   "ROC-AUC NO": 0.7566580852757816,
+   "precision >30": 0.5544550436371016,
+   "recall >30": 0.5336380684481951,
+   "F1 >30": 0.543847424896976,
+   "F2 >30": 0.537675465875184,
+   "ROC-AUC >30": 0.7358231607228457,
+   "precision <30": 0.3024937287885495,
+   "recall <30": 0.500060983046713,
+   "F1 <30": 0.37695949983910265,
+   "F2 <30": 0.44228694714131606,
+   "ROC-AUC <30": 0.7620836785381594,
+   "macro-F1": 0.5369119501925234,
+   "accuracy": 0.5934058435798408,
+   "urgency": 0.5586877659599278
+  }
+ ],
+ "confusion": [
+  [
+   29563,
+   12568,
+   7224
+  ],
+  [
+   9916,
+   14668,
+   7405
+  ],
+  [
+   2658,
+   3552,
+   4035
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  109.0,
+  111.2,
+  89.3,
+  92.8,
+  97.5
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.481689070338064
+   ],
+   "inner urgency [caution][pairs][penalty]": [
+    [
+     [
+      0.47211046810126556,
+      0.4731188548985602,
+      0.47165155122002445
+     ],
+     [
+      0.47389860588305993,
+      0.4740916661772866,
+      0.473053777092451
+     ],
+     [
+      0.4756362499473483,
+      0.47596383837403133,
+      0.47615837905685676
+     ],
+     [
+      0.47595844764087225,
+      0.47689219626152624,
+      0.47606012678424325
+     ]
+    ],
+    [
+     [
+      0.4713091988128563,
+      0.4707300475308522,
+      0.4696354457509002
+     ],
+     [
+      0.4733475180164275,
+      0.4736307895300136,
+      0.47294716192996256
+     ],
+     [
+      0.47342321514849195,
+      0.47388373319461996,
+      0.47319497880459593
+     ],
+     [
+      0.474724067276753,
+      0.47505458930636035,
+      0.4735551525651174
+     ]
+    ]
+   ],
+   "weights of single columns": {
+    "diag_1": 0.4245792659670891,
+    "diag_2": 0.3022682519031844,
+    "diag_3": 0.27248682534962715,
+    "number_diagnoses": 0.14487851182422667,
+    "diag_1 group": -0.07180485047767561,
+    "diag_2 group": 0.06095377566636457,
+    "diag_3 group": 0.043152303467088544
+   },
+   "pairs chosen with a group": 63,
+   "first pairs with a group, best first": [
+    [
+     "discharge_disposition_id",
+     "diag_1 group",
+     0.236
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_2 group",
+     0.167
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_3 group",
+     0.035
+    ],
+    [
+     "diag_1",
+     "diag_2 group",
+     0.085
+    ],
+    [
+     "admission_source_id",
+     "diag_1 group",
+     0.056
+    ],
+    [
+     "number_inpatient",
+     "diag_2 group",
+     0.159
+    ],
+    [
+     "age",
+     "diag_3 group",
+     0.121
+    ],
+    [
+     "diag_1 group",
+     "diag_2 group",
+     0.012
+    ],
+    [
+     "time_in_hospital",
+     "diag_1 group",
+     0.104
+    ],
+    [
+     "admission_type_id",
+     "diag_1 group",
+     0.045
+    ],
+    [
+     "num_procedures",
+     "diag_1 group",
+     0.194
+    ],
+    [
+     "diag_2",
+     "diag_1 group",
+     0.006
+    ]
+   ],
+   "contents: rows, most frequent codes": [
+    "10265: 403 250.6 250.4 536 250.41 V42 357 250.42 250.81 581 250.51 250.5",
+    "5158: 434 438 294 784 331 342 781 729 437 293 290 436",
+    "405: 642 654 659 646 V27 664 656 644 658 661",
+    "17349: 682 707 996 250.8 998 440 250.7 41 997 785 250.82 730",
+    "77434: 428 276 427 599 496 486 410 491 584 585 518 425",
+    "3494: 197 162 198 153 196 157 174 154 512 151 155 199",
+    "262: 301 309 V62",
+    "43274: 250 414 401 411 272 V45 413 278 433 426 788 244",
+    "924: 218 618 625 626 182 620 614 220 616 617 621",
+    "13434: 285 560 574 562 280 578 571 535 733 569 202 553",
+    "1532: 592 591 600 185 189 596 188 601 607 594",
+    "152: 731",
+    "2321: 820 824 812 E849 E885 E888 821 823 813 822 E880 E884",
+    "521: 648",
+    "1316: V57 V43 V54 V49",
+    "1691: 250.13 250.11 250.03 250.93",
+    "3556: 715 722 724 721 727 738 736 737 756 718",
+    "28945: 786 780 250.02 493 250.01 305 577 530 789 435 V58 787",
+    "366: 572 456",
+    "3160: 296 295 303 300 304 291 298 969 312 307"
+   ],
+   "same settings": {
+    "without groups": {
+     "log loss": 0.8531281810941365,
+     "log loss of whether": 0.6105635624890984,
+     "log loss of when, among returning": 0.5258484131003572,
+     "ROC-AUC NO": 0.7195018513082445,
+     "ROC-AUC >30": 0.6806390788784067,
+     "ROC-AUC <30": 0.6983713398049045,
+     "ROC-AUC <30 against >30": 0.645645358925962
+    },
+    "groups by patients and companions": {
+     "log loss": 0.8525275623965096,
+     "log loss of whether": 0.6103270711874236,
+     "log loss of when, among returning": 0.525059032462617,
+     "ROC-AUC NO": 0.7202221320636311,
+     "ROC-AUC >30": 0.6815328157756813,
+     "ROC-AUC <30": 0.6995412947021913,
+     "ROC-AUC <30 against >30": 0.6472701153799317
+    },
+    "groups by patients": {
+     "log loss": 0.852775007378644,
+     "log loss of whether": 0.6105392216495049,
+     "log loss of when, among returning": 0.5251355463724681,
+     "ROC-AUC NO": 0.7197658360146033,
+     "ROC-AUC >30": 0.6811459578092244,
+     "ROC-AUC <30": 0.6989997819580525,
+     "ROC-AUC <30 against >30": 0.6471980409766196
+    },
+    "groups by companions": {
+     "log loss": 0.8526319576700397,
+     "log loss of whether": 0.6104025517923751,
+     "log loss of when, among returning": 0.5251217156877089,
+     "ROC-AUC NO": 0.7200822246031588,
+     "ROC-AUC >30": 0.6812016574947588,
+     "ROC-AUC <30": 0.6993918323953099,
+     "ROC-AUC <30 against >30": 0.6473721002800779
+    },
+    "ICD-9 order": {
+     "log loss": 0.8525693790482093,
+     "log loss of whether": 0.6102213383084435,
+     "log loss of when, among returning": 0.5253789005744952,
+     "ROC-AUC NO": 0.7200401025711625,
+     "ROC-AUC >30": 0.681151015461216,
+     "ROC-AUC <30": 0.6988579828497616,
+     "ROC-AUC <30 against >30": 0.645885480090112
+    },
+    "60 groups by patients and companions": {
+     "log loss": 0.8525738877158382,
+     "log loss of whether": 0.6104396377413569,
+     "log loss of when, among returning": 0.5249154301173984,
+     "ROC-AUC NO": 0.7201255929200283,
+     "ROC-AUC >30": 0.682027627096436,
+     "ROC-AUC <30": 0.6989662554642199,
+     "ROC-AUC <30 against >30": 0.6477268402946906
+    },
+    "60 in ICD-9 order": {
+     "log loss": 0.852173896393238,
+     "log loss of whether": 0.6098102382686086,
+     "log loss of when, among returning": 0.5254127570251783,
+     "ROC-AUC NO": 0.7205087775843586,
+     "ROC-AUC >30": 0.6815026664046122,
+     "ROC-AUC <30": 0.6983467636875503,
+     "ROC-AUC <30 against >30": 0.6463942629688262
+    },
+    "dealt at random 0": {
+     "log loss": 0.8533861332592639,
+     "log loss of whether": 0.6107067692560387,
+     "log loss of when, among returning": 0.5260971661373597,
+     "ROC-AUC NO": 0.7193377012102959,
+     "ROC-AUC >30": 0.6804073833857442,
+     "ROC-AUC <30": 0.6979107097271373,
+     "ROC-AUC <30 against >30": 0.6448993469922065
+    },
+    "dealt at random 1": {
+     "log loss": 0.8530073105387306,
+     "log loss of whether": 0.6104776193529534,
+     "log loss of when, among returning": 0.5257726950170789,
+     "ROC-AUC NO": 0.719849912309479,
+     "ROC-AUC >30": 0.6812909263626834,
+     "ROC-AUC <30": 0.6977281699419656,
+     "ROC-AUC <30 against >30": 0.6454668092425718
+    },
+    "dealt at random 2": {
+     "log loss": 0.8531851756575594,
+     "log loss of whether": 0.610595493720155,
+     "log loss of when, among returning": 0.5259027471315434,
+     "ROC-AUC NO": 0.7193998956188484,
+     "ROC-AUC >30": 0.6807194640985326,
+     "ROC-AUC <30": 0.6978994244698383,
+     "ROC-AUC <30 against >30": 0.6462198992328301
+    },
+    "groups without their pairs": {
+     "log loss": 0.8528784675973051,
+     "log loss of whether": 0.6104129332644113,
+     "log loss of when, among returning": 0.5256336113392027,
+     "ROC-AUC NO": 0.7196843481575403,
+     "ROC-AUC >30": 0.6807952895702306,
+     "ROC-AUC <30": 0.6988226004250202,
+     "ROC-AUC <30 against >30": 0.6460219419751583
+    },
+    "groups without pairs with the destination": {
+     "log loss": 0.8527700186875781,
+     "log loss of whether": 0.6103187836870867,
+     "log loss of when, among returning": 0.5256026122541111,
+     "ROC-AUC NO": 0.7201315487236988,
+     "ROC-AUC >30": 0.6812674986897276,
+     "ROC-AUC <30": 0.6989467382553101,
+     "ROC-AUC <30 against >30": 0.6462437971870432
+    }
+   }
+  },
+  "fold 2": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.263114515168816
+   ],
+   "inner urgency [caution][pairs][penalty]": [
+    [
+     [
+      0.47515387270773174,
+      0.47562019205904205,
+      0.47330669245785695
+     ],
+     [
+      0.47715716541959896,
+      0.4776255344498115,
+      0.47571747736355585
+     ],
+     [
+      0.47781276664362293,
+      0.4778284737784645,
+      0.4769631786427783
+     ],
+     [
+      0.47797586074703957,
+      0.47932807074618533,
+      0.47652973492735684
+     ]
+    ],
+    [
+     [
+      0.4741071188612306,
+      0.4744859137366897,
+      0.47229980365306257
+     ],
+     [
+      0.47496649451199346,
+      0.47510844125794593,
+      0.47437181598112554
+     ],
+     [
+      0.4756529910265833,
+      0.47670816108966896,
+      0.476140133929725
+     ],
+     [
+      0.47604148241281885,
+      0.47850804465830254,
+      0.47624879622020727
+     ]
+    ]
+   ],
+   "weights of single columns": {
+    "diag_1": 0.35991220277810043,
+    "diag_2": 0.2946391310458705,
+    "diag_3": 0.2295155711104208,
+    "number_diagnoses": 0.1245186148014257,
+    "diag_1 group": -0.012193230756641412,
+    "diag_2 group": 0.06723138564882696,
+    "diag_3 group": 0.08531601472854006
+   },
+   "pairs chosen with a group": 59,
+   "first pairs with a group, best first": [
+    [
+     "discharge_disposition_id",
+     "diag_1 group",
+     0.266
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_3 group",
+     0.187
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_2 group",
+     0.192
+    ],
+    [
+     "admission_type_id",
+     "diag_1 group",
+     0.039
+    ],
+    [
+     "admission_source_id",
+     "diag_1 group",
+     0.033
+    ],
+    [
+     "time_in_hospital",
+     "diag_1 group",
+     0.12
+    ],
+    [
+     "admission_source_id",
+     "diag_2 group",
+     0.085
+    ],
+    [
+     "diag_3",
+     "diag_1 group",
+     0.094
+    ],
+    [
+     "diag_1",
+     "diag_3 group",
+     0.059
+    ],
+    [
+     "admission_source_id",
+     "diag_3 group",
+     0.076
+    ],
+    [
+     "admission_type_id",
+     "diag_2 group",
+     0.041
+    ],
+    [
+     "diag_1 group",
+     "diag_3 group",
+     -0.02
+    ]
+   ],
+   "contents: rows, most frequent codes": [
+    "38281: 414 427 496 410 411 425 424 V45 413 402 433 426",
+    "179: 642 654",
+    "524: 648",
+    "14009: 780 434 435 458 787 438 294 784 466 331 342 729",
+    "289: 301 309 V62",
+    "16996: 285 996 998 560 574 280 562 578 997 535 733 569",
+    "1686: 250.13 250.11 250.03 250.93 V18",
+    "3975: 715 722 724 721 716 723 726 727 738 225 736 737",
+    "3521: 197 162 198 153 196 157 174 154 512 155 151 150",
+    "12191: 682 707 250.8 440 250.7 785 250.82 730 250.81 459 731 681",
+    "68995: 428 276 599 403 486 491 250.02 584 585 518 250.6 38",
+    "945: 218 618 625 626 182 620 614 616 617 220 621",
+    "2623: 296 295 300 304 298 969 319 312 307 297",
+    "2273: 788 592 591 600 185 595 596 189 188 601 607 594",
+    "2235: 820 824 812 E849 E885 E888 823 821 813 E884 E880",
+    "2903: 789 571 70 303 572 291 456",
+    "41263: 250 401 786 493 250.01 272 305 530 278 V58 244 593",
+    "225: 659 664 644 V27 646 656 661 658",
+    "1319: V57 V43 V54 V49",
+    "1105: 536 357 250.51 337 250.53 378"
+   ],
+   "same settings": {
+    "without groups": {
+     "log loss": 0.8553891906493556,
+     "log loss of whether": 0.6101371304219951,
+     "log loss of when, among returning": 0.5307236064995571,
+     "ROC-AUC NO": 0.7186036159669347,
+     "ROC-AUC >30": 0.6780959245756213,
+     "ROC-AUC <30": 0.692540280779854,
+     "ROC-AUC <30 against >30": 0.6327114063350145
+    },
+    "groups by patients and companions": {
+     "log loss": 0.8553296020817102,
+     "log loss of whether": 0.6103775954968267,
+     "log loss of when, among returning": 0.5300742926828617,
+     "ROC-AUC NO": 0.7178019343105113,
+     "ROC-AUC >30": 0.6777832178603269,
+     "ROC-AUC <30": 0.6932357661867847,
+     "ROC-AUC <30 against >30": 0.6342517444109439
+    },
+    "groups by patients": {
+     "log loss": 0.8551308092408542,
+     "log loss of whether": 0.6100147524709653,
+     "log loss of when, among returning": 0.5304292960445143,
+     "ROC-AUC NO": 0.7183779038358936,
+     "ROC-AUC >30": 0.678235207419551,
+     "ROC-AUC <30": 0.6924994399654925,
+     "ROC-AUC <30 against >30": 0.6327528409151054
+    },
+    "groups by companions": {
+     "log loss": 0.8554725102055144,
+     "log loss of whether": 0.6104171409433059,
+     "log loss of when, among returning": 0.5302979687361292,
+     "ROC-AUC NO": 0.717924231421195,
+     "ROC-AUC >30": 0.677602042982351,
+     "ROC-AUC <30": 0.6931635872712498,
+     "ROC-AUC <30 against >30": 0.6334597995352673
+    },
+    "ICD-9 order": {
+     "log loss": 0.8552934333794608,
+     "log loss of whether": 0.609683540737879,
+     "log loss of when, among returning": 0.5314979531420355,
+     "ROC-AUC NO": 0.7187606159440705,
+     "ROC-AUC >30": 0.6775291469218597,
+     "ROC-AUC <30": 0.6923503158832935,
+     "ROC-AUC <30 against >30": 0.6308188743283137
+    },
+    "60 groups by patients and companions": {
+     "log loss": 0.8554632987978739,
+     "log loss of whether": 0.6101876199214946,
+     "log loss of when, among returning": 0.5307747170776955,
+     "ROC-AUC NO": 0.7183805346527853,
+     "ROC-AUC >30": 0.6781555014527452,
+     "ROC-AUC <30": 0.6916630522595605,
+     "ROC-AUC <30 against >30": 0.6315931263358494
+    },
+    "60 in ICD-9 order": {
+     "log loss": 0.8549835078165446,
+     "log loss of whether": 0.6098307603670283,
+     "log loss of when, among returning": 0.5305086943981862,
+     "ROC-AUC NO": 0.7186320646641398,
+     "ROC-AUC >30": 0.677920161024352,
+     "ROC-AUC <30": 0.6935168558471176,
+     "ROC-AUC <30 against >30": 0.6340461593319899
+    },
+    "dealt at random 0": {
+     "log loss": 0.8556475299492846,
+     "log loss of whether": 0.6102807273530862,
+     "log loss of when, among returning": 0.5309719081193335,
+     "ROC-AUC NO": 0.7181871815695109,
+     "ROC-AUC >30": 0.6773327314474101,
+     "ROC-AUC <30": 0.6927004268177885,
+     "ROC-AUC <30 against >30": 0.6327638800550565
+    },
+    "dealt at random 1": {
+     "log loss": 0.8555611378330669,
+     "log loss of whether": 0.6100976725060198,
+     "log loss of when, among returning": 0.5311810855390157,
+     "ROC-AUC NO": 0.7182146138147352,
+     "ROC-AUC >30": 0.6777013159928283,
+     "ROC-AUC <30": 0.6913591739610168,
+     "ROC-AUC <30 against >30": 0.6312978671474289
+    },
+    "dealt at random 2": {
+     "log loss": 0.8552382614496705,
+     "log loss of whether": 0.6099494825530035,
+     "log loss of when, among returning": 0.5308030654226835,
+     "ROC-AUC NO": 0.7188001140722204,
+     "ROC-AUC >30": 0.6780000107703701,
+     "ROC-AUC <30": 0.6926689695603372,
+     "ROC-AUC <30 against >30": 0.6326358713979512
+    },
+    "groups without their pairs": {
+     "log loss": 0.8554397983481277,
+     "log loss of whether": 0.6102667117223842,
+     "log loss of when, among returning": 0.5305527082219662,
+     "ROC-AUC NO": 0.7183551233532641,
+     "ROC-AUC >30": 0.6779708105194937,
+     "ROC-AUC <30": 0.6928470486181446,
+     "ROC-AUC <30 against >30": 0.6334666800950999
+    },
+    "groups without pairs with the destination": {
+     "log loss": 0.8553110010293141,
+     "log loss of whether": 0.6101822914003395,
+     "log loss of when, among returning": 0.5304566767360374,
+     "ROC-AUC NO": 0.718285873077722,
+     "ROC-AUC >30": 0.6777767870082986,
+     "ROC-AUC <30": 0.6928541384166991,
+     "ROC-AUC <30 against >30": 0.6329269720062531
+    }
+   }
+  },
+  "fold 3": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 100,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.263114515168816
+   ],
+   "inner urgency [caution][pairs][penalty]": [
+    [
+     [
+      0.47743299111518256,
+      0.47751881063046486,
+      0.4759196800570635
+     ],
+     [
+      0.48072799381761233,
+      0.48011694219927903,
+      0.4793155745189783
+     ],
+     [
+      0.4824896975046361,
+      0.4832106977505303,
+      0.48116818567681763
+     ],
+     [
+      0.4823791685201695,
+      0.48238328977388656,
+      0.4813761053832438
+     ]
+    ],
+    [
+     [
+      0.47782052072452474,
+      0.4772779927947334,
+      0.47344103367335577
+     ],
+     [
+      0.47974805760356687,
+      0.47944539036150635,
+      0.4758123080011528
+     ],
+     [
+      0.4807949240896998,
+      0.4813213245929009,
+      0.4781765418756575
+     ],
+     [
+      0.4816784524984317,
+      0.48257193774745977,
+      0.4786996337016641
+     ]
+    ]
+   ],
+   "weights of single columns": {
+    "diag_1": 0.4125577289787898,
+    "diag_2": 0.25936253200605214,
+    "diag_3": 0.26432404143665045,
+    "number_diagnoses": 0.14867670800667734,
+    "diag_1 group": -0.02168315010987147,
+    "diag_2 group": 0.0949427607654482,
+    "diag_3 group": 0.0656857780629707
+   },
+   "pairs chosen with a group": 28,
+   "first pairs with a group, best first": [
+    [
+     "discharge_disposition_id",
+     "diag_1 group",
+     0.296
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_2 group",
+     0.124
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_3 group",
+     0.042
+    ],
+    [
+     "admission_type_id",
+     "diag_1 group",
+     0.074
+    ],
+    [
+     "admission_source_id",
+     "diag_1 group",
+     0.057
+    ],
+    [
+     "admission_source_id",
+     "diag_2 group",
+     0.109
+    ],
+    [
+     "diag_1",
+     "diag_3 group",
+     0.113
+    ],
+    [
+     "number_inpatient",
+     "diag_1 group",
+     0.123
+    ],
+    [
+     "age",
+     "diag_3 group",
+     0.05
+    ],
+    [
+     "diag_2",
+     "diag_1 group",
+     0.02
+    ],
+    [
+     "admission_type_id",
+     "diag_2 group",
+     -0.0
+    ],
+    [
+     "num_procedures",
+     "diag_3 group",
+     0.206
+    ]
+   ],
+   "contents: rows, most frequent codes": [
+    "1836: 788 592 600 185 596 189 188 601 607 594 598",
+    "26953: 414 410 411 996 424 V45 998 413 433 997 426 412",
+    "13883: 780 434 435 787 458 438 294 784 593 331 466 342",
+    "390: 642 654 659 V27 664 644 658 661 656 646",
+    "34068: 250 401 786 272 530 278 733 244 V10 710 V85 782",
+    "17541: 250.02 250.6 493 250.01 305 577 V58 558 250.12 250.41 590 V42",
+    "12049: 682 707 250.8 440 250.7 785 250.82 730 250.81 459 731 681",
+    "76983: 428 276 427 599 496 403 486 491 584 585 518 425",
+    "3313: 197 162 198 153 196 157 174 154 151 199 183 156",
+    "2865: 296 295 300 304 301 309 298 V62 312 307",
+    "277: 591",
+    "529: 648",
+    "1333: V57 V43 V54 V49",
+    "2993: 789 571 70 303 572 291 456 155",
+    "2250: 820 824 812 E849 E888 E885 821 823 813 822 E884 E880",
+    "11215: 285 560 574 562 280 578 535 569 564 531 553 575",
+    "3663: 715 722 724 721 723 727 738 225 736 756 718 737",
+    "1717: 250.13 250.11 250.03 277",
+    "1028: 536 357 250.51 337 378",
+    "908: 618 218 625 626 182 620 614 616 617 220 621"
+   ],
+   "same settings": {
+    "without groups": {
+     "log loss": 0.8632890249000361,
+     "log loss of whether": 0.6168780208942326,
+     "log loss of when, among returning": 0.5350647296616707,
+     "ROC-AUC NO": 0.7078510504152056,
+     "ROC-AUC >30": 0.672507384413337,
+     "ROC-AUC <30": 0.675234708522033,
+     "ROC-AUC <30 against >30": 0.6182902962653211
+    },
+    "groups by patients and companions": {
+     "log loss": 0.8634379081509742,
+     "log loss of whether": 0.6170884551486109,
+     "log loss of when, among returning": 0.534931075845564,
+     "ROC-AUC NO": 0.7073695775214734,
+     "ROC-AUC >30": 0.6722390728944929,
+     "ROC-AUC <30": 0.6759490643505349,
+     "ROC-AUC <30 against >30": 0.6200533858652784
+    },
+    "groups by patients": {
+     "log loss": 0.8632903991326993,
+     "log loss of whether": 0.6168792805124054,
+     "log loss of when, among returning": 0.5350649785392385,
+     "ROC-AUC NO": 0.7077337941272754,
+     "ROC-AUC >30": 0.6723224226288749,
+     "ROC-AUC <30": 0.6755908017964769,
+     "ROC-AUC <30 against >30": 0.6194457730488665
+    },
+    "groups by companions": {
+     "log loss": 0.8627269180623812,
+     "log loss of whether": 0.6165534077513241,
+     "log loss of when, among returning": 0.5345490282623419,
+     "ROC-AUC NO": 0.7080876536349943,
+     "ROC-AUC >30": 0.6724191472102934,
+     "ROC-AUC <30": 0.676979713198337,
+     "ROC-AUC <30 against >30": 0.6203297338806195
+    },
+    "ICD-9 order": {
+     "log loss": 0.8636039331314088,
+     "log loss of whether": 0.6172422460945562,
+     "log loss of when, among returning": 0.5349576412190667,
+     "ROC-AUC NO": 0.7072839692571531,
+     "ROC-AUC >30": 0.672285622091989,
+     "ROC-AUC <30": 0.6751875266904247,
+     "ROC-AUC <30 against >30": 0.6179067224588485
+    },
+    "60 groups by patients and companions": {
+     "log loss": 0.8636609025537618,
+     "log loss of whether": 0.6172029979042991,
+     "log loss of when, among returning": 0.5351665712183076,
+     "ROC-AUC NO": 0.7070454195757756,
+     "ROC-AUC >30": 0.6711494564267717,
+     "ROC-AUC <30": 0.6756802845805616,
+     "ROC-AUC <30 against >30": 0.618883873087615
+    },
+    "60 in ICD-9 order": {
+     "log loss": 0.8633161405168815,
+     "log loss of whether": 0.616997105077382,
+     "log loss of when, among returning": 0.534865026177383,
+     "ROC-AUC NO": 0.707462466993959,
+     "ROC-AUC >30": 0.6724202771089625,
+     "ROC-AUC <30": 0.6759740110660979,
+     "ROC-AUC <30 against >30": 0.619278184813085
+    },
+    "dealt at random 0": {
+     "log loss": 0.8630816955287689,
+     "log loss of whether": 0.6166710311760492,
+     "log loss of when, among returning": 0.5350639921281088,
+     "ROC-AUC NO": 0.7080742446773828,
+     "ROC-AUC >30": 0.6734249935162211,
+     "ROC-AUC <30": 0.674398963421788,
+     "ROC-AUC <30 against >30": 0.6179377090250981
+    },
+    "dealt at random 1": {
+     "log loss": 0.8633588676962121,
+     "log loss of whether": 0.6168839935259144,
+     "log loss of when, among returning": 0.535203419378213,
+     "ROC-AUC NO": 0.7078318020728277,
+     "ROC-AUC >30": 0.6729247768647203,
+     "ROC-AUC <30": 0.6743142108724174,
+     "ROC-AUC <30 against >30": 0.618174173341306
+    },
+    "dealt at random 2": {
+     "log loss": 0.8632467321376538,
+     "log loss of whether": 0.6167620397849487,
+     "log loss of when, among returning": 0.5352247388932925,
+     "ROC-AUC NO": 0.7081249608154453,
+     "ROC-AUC >30": 0.6728120891800116,
+     "ROC-AUC <30": 0.674777804003297,
+     "ROC-AUC <30 against >30": 0.6179996054581762
+    },
+    "groups without their pairs": {
+     "log loss": 0.8632569081869573,
+     "log loss of whether": 0.6168557065315506,
+     "log loss of when, among returning": 0.5350434445247254,
+     "ROC-AUC NO": 0.7078901839052955,
+     "ROC-AUC >30": 0.6724972021869583,
+     "ROC-AUC <30": 0.6755505496080805,
+     "ROC-AUC <30 against >30": 0.6185670277777692
+    },
+    "groups without pairs with the destination": {
+     "log loss": 0.8635925159924053,
+     "log loss of whether": 0.6172062872614763,
+     "log loss of when, among returning": 0.5350109318379636,
+     "ROC-AUC NO": 0.7071369393160322,
+     "ROC-AUC >30": 0.6717643315164737,
+     "ROC-AUC <30": 0.6760435485292857,
+     "ROC-AUC <30 against >30": 0.6194762227191662
+    }
+   }
+  },
+  "fold 4": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 100,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.481689070338064
+   ],
+   "inner urgency [caution][pairs][penalty]": [
+    [
+     [
+      0.47740384752570364,
+      0.4775184874737588,
+      0.47634708553508665
+     ],
+     [
+      0.47964265330109485,
+      0.48019551156232376,
+      0.47888880617704177
+     ],
+     [
+      0.48066914087552226,
+      0.481315892810535,
+      0.47905393985384337
+     ],
+     [
+      0.47825859800917925,
+      0.480958698227652,
+      0.47969929895440755
+     ]
+    ],
+    [
+     [
+      0.4772875897204889,
+      0.4775230872491818,
+      0.4760260830327836
+     ],
+     [
+      0.47835820735922086,
+      0.4786742102397581,
+      0.4770847852416493
+     ],
+     [
+      0.47901141886117116,
+      0.47888056110169297,
+      0.47803231831425824
+     ],
+     [
+      0.4786742435128327,
+      0.48082361947710883,
+      0.47833824980740414
+     ]
+    ]
+   ],
+   "weights of single columns": {
+    "diag_1": 0.3828602494974483,
+    "diag_2": 0.32373898984454913,
+    "diag_3": 0.22573223533852504,
+    "number_diagnoses": 0.1956980402307648,
+    "diag_1 group": -0.010182544263739664,
+    "diag_2 group": 0.008484790324150837,
+    "diag_3 group": 0.04318646748451072
+   },
+   "pairs chosen with a group": 27,
+   "first pairs with a group, best first": [
+    [
+     "discharge_disposition_id",
+     "diag_3 group",
+     0.19
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_1 group",
+     0.143
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_2 group",
+     0.185
+    ],
+    [
+     "admission_type_id",
+     "diag_1 group",
+     0.176
+    ],
+    [
+     "admission_source_id",
+     "diag_1 group",
+     0.035
+    ],
+    [
+     "number_inpatient",
+     "diag_1 group",
+     0.15
+    ],
+    [
+     "admission_source_id",
+     "diag_2 group",
+     0.039
+    ],
+    [
+     "age",
+     "diag_3 group",
+     0.066
+    ],
+    [
+     "payer_code",
+     "diag_3 group",
+     0.087
+    ],
+    [
+     "number_inpatient",
+     "diag_2 group",
+     0.141
+    ],
+    [
+     "diag_1 group",
+     "diag_2 group",
+     0.017
+    ],
+    [
+     "diag_1 group",
+     "diag_3 group",
+     0.02
+    ]
+   ],
+   "contents: rows, most frequent codes": [
+    "12161: 682 707 250.8 440 250.7 785 250.82 730 250.81 459 681 731",
+    "2226: 788 592 591 600 185 595 189 596 188 601 607 594",
+    "533: 648",
+    "394: 642 654 659 V27 644 664 656 646 658 661",
+    "936: 218 618 625 626 182 620 616 614 617 220 621",
+    "27502: 414 410 411 996 424 V45 998 413 433 997 426 412",
+    "50230: 428 599 403 486 491 584 585 518 425 38 511 8",
+    "6680: 285 715 820 733 824 812 821 726 823 813 738 727",
+    "6402: 434 435 438 294 784 331 342 781 729 437 808 436",
+    "3439: 197 162 198 153 196 157 174 154 155 151 199 183",
+    "2111: 571 70 303 572 291 456",
+    "619: V43 719 V54 V49",
+    "57577: 276 427 496 780 250.02 250.6 493 577 560 574 530 280",
+    "1140: 536 357 250.51 337 250.53 378",
+    "863: V57",
+    "36674: 250 401 786 250.01 272 305 278 722 V58 724 244 553",
+    "301: 301 309 V62",
+    "2604: 296 295 300 304 298 969 307 312 319 E950",
+    "2713: 250.13 250.11 250.12 250.03 V15 250.1 277 250.93",
+    "562: E849 E888 E885 E884"
+   ],
+   "same settings": {
+    "without groups": {
+     "log loss": 0.8600401959245436,
+     "log loss of whether": 0.615375803259413,
+     "log loss of when, among returning": 0.5308843233993774,
+     "ROC-AUC NO": 0.7111751092998839,
+     "ROC-AUC >30": 0.675796038850218,
+     "ROC-AUC <30": 0.68495542467543,
+     "ROC-AUC <30 against >30": 0.6286634358477593
+    },
+    "groups by patients and companions": {
+     "log loss": 0.8600854562283892,
+     "log loss of whether": 0.6155827151192081,
+     "log loss of when, among returning": 0.5305335642391579,
+     "ROC-AUC NO": 0.7109260735658138,
+     "ROC-AUC >30": 0.6757201314156978,
+     "ROC-AUC <30": 0.6850882068483819,
+     "ROC-AUC <30 against >30": 0.6285093357989341
+    },
+    "groups by patients": {
+     "log loss": 0.8602318349985479,
+     "log loss of whether": 0.615608276261001,
+     "log loss of when, among returning": 0.5307957200199441,
+     "ROC-AUC NO": 0.7107829302564246,
+     "ROC-AUC >30": 0.6755420863401251,
+     "ROC-AUC <30": 0.684618653933061,
+     "ROC-AUC <30 against >30": 0.6287624181443966
+    },
+    "groups by companions": {
+     "log loss": 0.8600324501149794,
+     "log loss of whether": 0.615339154911838,
+     "log loss of when, among returning": 0.5309470374877221,
+     "ROC-AUC NO": 0.7112132608346096,
+     "ROC-AUC >30": 0.6758439700234163,
+     "ROC-AUC <30": 0.6847047576948053,
+     "ROC-AUC <30 against >30": 0.6281891169692095
+    },
+    "ICD-9 order": {
+     "log loss": 0.8602272551901939,
+     "log loss of whether": 0.6156348524540358,
+     "log loss of when, among returning": 0.5307281162606197,
+     "ROC-AUC NO": 0.71116684733706,
+     "ROC-AUC >30": 0.67569885055244,
+     "ROC-AUC <30": 0.6850544996784578,
+     "ROC-AUC <30 against >30": 0.6294115062288418
+    },
+    "60 groups by patients and companions": {
+     "log loss": 0.8596933924474408,
+     "log loss of whether": 0.615213145578684,
+     "log loss of when, among returning": 0.5304847551767607,
+     "ROC-AUC NO": 0.7112552671514084,
+     "ROC-AUC >30": 0.6756678022849477,
+     "ROC-AUC <30": 0.6863309781652176,
+     "ROC-AUC <30 against >30": 0.6296821956340309
+    },
+    "60 in ICD-9 order": {
+     "log loss": 0.8598074678001243,
+     "log loss of whether": 0.6151579812537499,
+     "log loss of when, among returning": 0.5308519794007912,
+     "ROC-AUC NO": 0.7116204026770201,
+     "ROC-AUC >30": 0.676012917234561,
+     "ROC-AUC <30": 0.6860441963596738,
+     "ROC-AUC <30 against >30": 0.6292447750284736
+    },
+    "dealt at random 0": {
+     "log loss": 0.8602885065355556,
+     "log loss of whether": 0.615562322536792,
+     "log loss of when, among returning": 0.5310184011455927,
+     "ROC-AUC NO": 0.7109112548708654,
+     "ROC-AUC >30": 0.6752691897919808,
+     "ROC-AUC <30": 0.6852733555174664,
+     "ROC-AUC <30 against >30": 0.6282456126652021
+    },
+    "dealt at random 1": {
+     "log loss": 0.860102744563776,
+     "log loss of whether": 0.6155038086919383,
+     "log loss of when, among returning": 0.5307422921661409,
+     "ROC-AUC NO": 0.7109617513151593,
+     "ROC-AUC >30": 0.6756353624249166,
+     "ROC-AUC <30": 0.685413059698528,
+     "ROC-AUC <30 against >30": 0.6293027252207044
+    },
+    "dealt at random 2": {
+     "log loss": 0.8601448092189833,
+     "log loss of whether": 0.6154155620367245,
+     "log loss of when, among returning": 0.5310250477854229,
+     "ROC-AUC NO": 0.7110341515678695,
+     "ROC-AUC >30": 0.6753471058459201,
+     "ROC-AUC <30": 0.6849542509436202,
+     "ROC-AUC <30 against >30": 0.6282355077439677
+    },
+    "groups without their pairs": {
+     "log loss": 0.8600750991004316,
+     "log loss of whether": 0.6154383445761501,
+     "log loss of when, among returning": 0.5308243528595497,
+     "ROC-AUC NO": 0.7111079448259398,
+     "ROC-AUC >30": 0.6757281002522169,
+     "ROC-AUC <30": 0.6850457418334148,
+     "ROC-AUC <30 against >30": 0.6287444283225019
+    },
+    "groups without pairs with the destination": {
+     "log loss": 0.8600853584403894,
+     "log loss of whether": 0.6155371055301437,
+     "log loss of when, among returning": 0.5306323178888074,
+     "ROC-AUC NO": 0.7110036375452892,
+     "ROC-AUC >30": 0.6758205492584242,
+     "ROC-AUC <30": 0.6850833012513307,
+     "ROC-AUC <30 against >30": 0.6285788454086376
+    }
+   }
+  },
+  "fold 5": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.157857842756006
+   ],
+   "inner urgency [caution][pairs][penalty]": [
+    [
+     [
+      0.47241965704629824,
+      0.47228869884131197,
+      0.4717463213598585
+     ],
+     [
+      0.47578367925992904,
+      0.47566775516236237,
+      0.4742460797219068
+     ],
+     [
+      0.4766081482668929,
+      0.47696756885514613,
+      0.4755414522441267
+     ],
+     [
+      0.47641110150186494,
+      0.47804694614872567,
+      0.47632352742915895
+     ]
+    ],
+    [
+     [
+      0.47304391979424254,
+      0.4723452649347908,
+      0.47052722780784173
+     ],
+     [
+      0.4744659165850458,
+      0.47454574506013236,
+      0.472294374853396
+     ],
+     [
+      0.476377400527232,
+      0.4771732759967092,
+      0.4743915625357883
+     ],
+     [
+      0.47609607299059997,
+      0.47726137109258265,
+      0.4752884304613231
+     ]
+    ]
+   ],
+   "weights of single columns": {
+    "diag_1": 0.3996500783295671,
+    "diag_2": 0.31450751799190285,
+    "diag_3": 0.2276772276825159,
+    "number_diagnoses": 0.11772170138879437,
+    "diag_1 group": -0.030755855770537792,
+    "diag_2 group": 0.03233168887925726,
+    "diag_3 group": 0.07754243096781316
+   },
+   "pairs chosen with a group": 64,
+   "first pairs with a group, best first": [
+    [
+     "discharge_disposition_id",
+     "diag_1 group",
+     0.258
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_3 group",
+     0.135
+    ],
+    [
+     "discharge_disposition_id",
+     "diag_2 group",
+     0.088
+    ],
+    [
+     "admission_type_id",
+     "diag_1 group",
+     0.102
+    ],
+    [
+     "diag_2",
+     "diag_1 group",
+     0.098
+    ],
+    [
+     "admission_source_id",
+     "diag_1 group",
+     0.054
+    ],
+    [
+     "num_medications",
+     "diag_2 group",
+     0.211
+    ],
+    [
+     "admission_source_id",
+     "diag_2 group",
+     0.069
+    ],
+    [
+     "number_inpatient",
+     "diag_1 group",
+     0.146
+    ],
+    [
+     "age",
+     "diag_3 group",
+     0.027
+    ],
+    [
+     "diag_1",
+     "diag_3 group",
+     0.069
+    ],
+    [
+     "num_medications",
+     "diag_1 group",
+     0.127
+    ]
+   ],
+   "contents: rows, most frequent codes": [
+    "2181: 820 824 812 E849 E888 E885 821 813 E884 E880",
+    "74123: 428 276 427 599 496 486 491 584 585 518 425 38",
+    "899: 618 218 625 626 182 620 616 617 614 220 621",
+    "399: 642 654 659 664 V27 644 656 658 661 646",
+    "22378: 780 250.02 493 305 577 402 435 V58 787 784 593 250.12",
+    "3151: 296 295 303 300 304 291 298 969 312 307 E950",
+    "3679: 715 722 724 721 723 727 738 225 736 718 737 905",
+    "10560: 285 996 998 440 997 788 733 443 552 444 E878 V85",
+    "17984: 403 560 574 280 562 578 789 571 535 250.4 287 70",
+    "14499: 682 707 250.6 250.8 250.7 41 785 250.82 730 250.42 250.81 459",
+    "545: 648",
+    "273: 301 309 V62",
+    "3453: 197 162 198 153 196 157 174 154 512 151 155 199",
+    "939: 536 357 337 378",
+    "148: 731",
+    "22102: 414 410 411 424 V45 413 433 426 396 412 492 397",
+    "1468: V57 V43 719 V54 V49",
+    "33507: 250 401 786 250.01 272 530 278 244 V15 553 V10 V12",
+    "1793: 250.13 250.11 250.03 277 250.93",
+    "1505: 592 591 600 185 189 596 188 601 607 594"
+   ],
+   "same settings": {
+    "without groups": {
+     "log loss": 0.8574514927652481,
+     "log loss of whether": 0.6133304891241415,
+     "log loss of when, among returning": 0.5297243534395005,
+     "ROC-AUC NO": 0.7133301904443572,
+     "ROC-AUC >30": 0.6774368207571189,
+     "ROC-AUC <30": 0.6864493088330262,
+     "ROC-AUC <30 against >30": 0.6322673305159189
+    },
+    "groups by patients and companions": {
+     "log loss": 0.8567873347270566,
+     "log loss of whether": 0.6128839484791908,
+     "log loss of when, among returning": 0.5292521399420452,
+     "ROC-AUC NO": 0.7139562237789281,
+     "ROC-AUC >30": 0.6777568153312665,
+     "ROC-AUC <30": 0.6878918166325504,
+     "ROC-AUC <30 against >30": 0.633235902721681
+    },
+    "groups by patients": {
+     "log loss": 0.8567232569393759,
+     "log loss of whether": 0.6129699667986586,
+     "log loss of when, among returning": 0.5289264425947169,
+     "ROC-AUC NO": 0.7137739227758836,
+     "ROC-AUC >30": 0.6775206023000526,
+     "ROC-AUC <30": 0.6887475797948068,
+     "ROC-AUC <30 against >30": 0.635157297991648
+    },
+    "groups by companions": {
+     "log loss": 0.8572191832423053,
+     "log loss of whether": 0.6131855181159824,
+     "log loss of when, among returning": 0.5295348353825363,
+     "ROC-AUC NO": 0.7133286781705813,
+     "ROC-AUC >30": 0.6773557033202648,
+     "ROC-AUC <30": 0.6870975013518533,
+     "ROC-AUC <30 against >30": 0.6327875873523079
+    },
+    "ICD-9 order": {
+     "log loss": 0.8572267352365245,
+     "log loss of whether": 0.613296525812257,
+     "log loss of when, among returning": 0.5293103442323954,
+     "ROC-AUC NO": 0.7132536525882499,
+     "ROC-AUC >30": 0.6770975606276723,
+     "ROC-AUC <30": 0.6878479467513392,
+     "ROC-AUC <30 against >30": 0.6337732848382097
+    },
+    "60 groups by patients and companions": {
+     "log loss": 0.8567325730995949,
+     "log loss of whether": 0.6128195200413836,
+     "log loss of when, among returning": 0.5292731161988343,
+     "ROC-AUC NO": 0.7141835809387589,
+     "ROC-AUC >30": 0.6778788261402666,
+     "ROC-AUC <30": 0.6880773020960549,
+     "ROC-AUC <30 against >30": 0.6335339896291139
+    },
+    "60 in ICD-9 order": {
+     "log loss": 0.8571787616541666,
+     "log loss of whether": 0.613241566901603,
+     "log loss of when, among returning": 0.5293255018733197,
+     "ROC-AUC NO": 0.7131780148951045,
+     "ROC-AUC >30": 0.6768298376521314,
+     "ROC-AUC <30": 0.6883006478680019,
+     "ROC-AUC <30 against >30": 0.6337082240641072
+    },
+    "dealt at random 0": {
+     "log loss": 0.8573146396782313,
+     "log loss of whether": 0.6132476531974317,
+     "log loss of when, among returning": 0.5296071402341986,
+     "ROC-AUC NO": 0.71363720602523,
+     "ROC-AUC >30": 0.6778725267761362,
+     "ROC-AUC <30": 0.6864350060498369,
+     "ROC-AUC <30 against >30": 0.6323021926933463
+    },
+    "dealt at random 1": {
+     "log loss": 0.8575830019419659,
+     "log loss of whether": 0.6135221612013954,
+     "log loss of when, among returning": 0.529593804436702,
+     "ROC-AUC NO": 0.7130448387854345,
+     "ROC-AUC >30": 0.6770555254957774,
+     "ROC-AUC <30": 0.6864810393772448,
+     "ROC-AUC <30 against >30": 0.6325192403286892
+    },
+    "dealt at random 2": {
+     "log loss": 0.8576001552802961,
+     "log loss of whether": 0.6133882913192327,
+     "log loss of when, among returning": 0.5299215135507755,
+     "ROC-AUC NO": 0.7131684851698812,
+     "ROC-AUC >30": 0.6771989278954702,
+     "ROC-AUC <30": 0.6860744316837176,
+     "ROC-AUC <30 against >30": 0.6320762001572161
+    },
+    "groups without their pairs": {
+     "log loss": 0.8574661817750268,
+     "log loss of whether": 0.613339858229032,
+     "log loss of when, among returning": 0.5297358972359589,
+     "ROC-AUC NO": 0.713367601217054,
+     "ROC-AUC >30": 0.677353196698288,
+     "ROC-AUC <30": 0.6865969640359522,
+     "ROC-AUC <30 against >30": 0.6322645017866102
+    },
+    "groups without pairs with the destination": {
+     "log loss": 0.8572194990678671,
+     "log loss of whether": 0.6130049011218068,
+     "log loss of when, among returning": 0.5299274460941172,
+     "ROC-AUC NO": 0.713849428445128,
+     "ROC-AUC >30": 0.6772225898819849,
+     "ROC-AUC <30": 0.687240979901705,
+     "ROC-AUC <30 against >30": 0.6315955455311505
+    }
+   }
+  },
+  "joined with the best model": {
+   "best + without groups minus best": {
+    "log loss": [
+     -2.7118413286286725e-06,
+     [
+      0.00024287583328630458,
+      -6.13888197850132e-05,
+      -8.690647551956587e-05,
+      -2.536142690678922e-05,
+      -8.277831771807964e-05
+     ]
+    ],
+    "log loss of whether": [
+     -7.476741433931622e-06,
+     [
+      0.00022379763498792116,
+      -0.00010061016998708094,
+      -7.839842168844147e-05,
+      -1.3293696359162332e-05,
+      -6.887905412289452e-05
+     ]
+    ],
+    "log loss of when, among returning": [
+     1.0282718670451274e-05,
+     [
+      4.1359042212363306e-05,
+      8.487470568685485e-05,
+      -1.8474660015699307e-05,
+      -2.6185130156952674e-05,
+      -3.01603643743098e-05
+     ]
+    ],
+    "ROC-AUC NO": [
+     2.3052204785378727e-05,
+     [
+      -0.00023636271951610333,
+      0.0001192417756119557,
+      0.0001292714829221886,
+      -3.362426729269785e-07,
+      0.00010344672758177964
+     ]
+    ],
+    "ROC-AUC >30": [
+     7.478051349523174e-05,
+     [
+      -8.66090146749432e-05,
+      0.00013346632126187696,
+      0.00016323094261661009,
+      -2.4549792900896428e-05,
+      0.00018836411117351126
+     ]
+    ],
+    "ROC-AUC <30": [
+     -7.49129354007616e-05,
+     [
+      -0.00021669490076414721,
+      -0.0001101897682886932,
+      -2.2867822599415e-05,
+      2.3534827572224692e-05,
+      -4.83470129237773e-05
+     ]
+    ],
+    "ROC-AUC <30 against >30": [
+     -8.910791260603456e-05,
+     [
+      -3.1813200194963365e-05,
+      -0.00045199985361810135,
+      2.9836074928568657e-05,
+      2.1128471672016147e-05,
+      -1.269105581769292e-05
+     ]
+    ]
+   },
+   "best + with groups minus best": {
+    "log loss": [
+     -3.96949907465638e-05,
+     [
+      0.00012171773066516067,
+      -3.152015543139708e-05,
+      -6.024306648932942e-05,
+      -0.00012860149671978238,
+      -9.982796575747077e-05
+     ]
+    ],
+    "log loss of whether": [
+     2.7640801403649994e-05,
+     [
+      0.00016657968183064753,
+      -1.1152712511397489e-05,
+      -1.2021746248813692e-05,
+      -4.2278629213132746e-06,
+      -9.733531308731003e-07
+     ]
+    ],
+    "log loss of when, among returning": [
+     -0.00014608361161101425,
+     [
+      -9.725485095313235e-05,
+      -4.40749926898798e-05,
+      -0.00010470931597583721,
+      -0.0002698717688690566,
+      -0.00021450712956716522
+     ]
+    ],
+    "ROC-AUC NO": [
+     -3.304671062971387e-05,
+     [
+      -0.00023207262351199187,
+      1.4965760635643477e-05,
+      2.9845744360712523e-05,
+      6.61677545932271e-06,
+      1.5410789907743805e-05
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.00012518904230669482,
+     [
+      -2.463312368972126e-06,
+      0.00011208243118410177,
+      9.108822642966974e-05,
+      0.00016433920188907436,
+      0.0002608986643996003
+     ]
+    ],
+    "ROC-AUC <30": [
+     8.518155203667277e-05,
+     [
+      -5.837202051250934e-05,
+      -2.246095844538054e-05,
+      0.0001930357567780927,
+      0.00034369275047863024,
+      -2.9987768115469216e-05
+     ]
+    ],
+    "ROC-AUC <30 against >30": [
+     0.00012196576692646843,
+     [
+      0.0003213285435947899,
+      -0.0004823196832099974,
+      0.0004124127889229001,
+      0.00011635969906331756,
+      0.000242047486261332
+     ]
+    ]
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.0027841068981367956,
+    -0.002242718094527585,
+    0.0007516594505678764,
+    0.0065645647926168005,
+    0.0025931718026193096
+   ],
+   "recall NO": [
+    -0.007901134521880127,
+    0.011757551185890946,
+    -0.014786307474174643,
+    -0.027963525835866254,
+    0.00010128633647321639
+   ],
+   "F1 NO": [
+    -0.003425902024385974,
+    0.0059500909599905505,
+    -0.008268031996863101,
+    -0.013199609314615834,
+    0.0011936932736137384
+   ],
+   "F2 NO": [
+    -0.006281552046719763,
+    0.009666893053764336,
+    -0.012425750262865742,
+    -0.0225596556829033,
+    0.0005067072008303475
+   ],
+   "ROC-AUC NO": [
+    0.0009145813604484188,
+    7.911583888575713e-05,
+    -0.0013208544158953561,
+    -0.0014203851203491435,
+    0.0013276923601142077
+   ],
+   "precision >30": [
+    -0.00040444524843119556,
+    0.002620255705763741,
+    -0.007882815645451124,
+    -0.006811877893359908,
+    0.0012474131779577902
+   ],
+   "recall >30": [
+    -0.012812500000000004,
+    -0.011693171188026152,
+    0.0018785222291797243,
+    0.02611823584610573,
+    0.020960425465352706
+   ],
+   "F1 >30": [
+    -0.00709894503841485,
+    -0.004514170882209345,
+    -0.0029326992863491497,
+    0.011069780078749536,
+    0.011709038256996596
+   ],
+   "F2 >30": [
+    -0.010634000716146896,
+    -0.008816050424674982,
+    -2.963275073281091e-05,
+    0.02040317369766048,
+    0.01739433340687202
+   ],
+   "ROC-AUC >30": [
+    0.0011446409853248518,
+    0.00042144301208968393,
+    -0.0012928537062384393,
+    -0.0010907984986869845,
+    0.0013259505310674324
+   ],
+   "precision <30": [
+    -0.005314513801452175,
+    0.00028161081385524867,
+    -0.001550196492191902,
+    -0.00040209695435650117,
+    0.007068192801086809
+   ],
+   "recall <30": [
+    0.023380418899171918,
+    0.0004849660523763566,
+    0.006369426751592355,
+    0.0034263338228095463,
+    -0.011730205278592365
+   ],
+   "F1 <30": [
+    0.0007796554800645339,
+    0.00035631569570643284,
+    0.00044311872823199483,
+    0.00047510807233425156,
+    0.002671694421276738
+   ],
+   "F2 <30": [
+    0.010412768289036978,
+    0.0004237647258242272,
+    0.0031503925725961945,
+    0.0017665856324814433,
+    -0.0037666467369761314
+   ],
+   "ROC-AUC <30": [
+    0.0016381284361661752,
+    0.0004415931671024609,
+    -0.00012798749723630376,
+    -0.00031251361829864877,
+    0.003919353216125132
+   ],
+   "macro-F1": [
+    -0.0032483971942455225,
+    0.0005974119244959719,
+    -0.0035858708516601223,
+    -0.0005515737211773675,
+    0.00519147531729558
+   ],
+   "accuracy": [
+    -0.006111869031377948,
+    0.0022898266274123946,
+    -0.006610938097579622,
+    -0.005571639263669548,
+    0.006061598951507263
+   ],
+   "urgency": [
+    -3.735959125461541e-05,
+    0.0006198949345351257,
+    -0.0026834462368720002,
+    -0.00012108120112830356,
+    0.003045361597878049
+   ]
+  },
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_ranges_of_diagnosis_codes_in_icd9_order_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.0050343397186295435,
+    0.002656937284619243,
+    0.0022011151371145177,
+    -0.00023126761022018716,
+    0.009656507870462683
+   ],
+   "recall NO": [
+    -0.012256888168557634,
+    -0.012872491384553042,
+    -0.01802714198906219,
+    -0.0037487335359674967,
+    -0.030993618960802216
+   ],
+   "F1 NO": [
+    -0.004965655622885201,
+    -0.00623593651367349,
+    -0.009493952583421339,
+    -0.0022966112111119097,
+    -0.012678536104006821
+   ],
+   "F2 NO": [
+    -0.009608393227909073,
+    -0.01044456073180522,
+    -0.014927300038746205,
+    -0.0032274891981594056,
+    -0.024093579152039912
+   ],
+   "ROC-AUC NO": [
+    0.0009632224210098794,
+    -0.0012216078653579654,
+    -0.0007643706598261524,
+    -0.0009503418807421671,
+    0.0015608465694195717
+   ],
+   "precision >30": [
+    -0.00034015761493111363,
+    -0.007030483248131991,
+    -0.008710109930340326,
+    0.001976228452746087,
+    -0.004406691507911786
+   ],
+   "recall >30": [
+    -0.04218749999999999,
+    0.04240723417524167,
+    -0.011114589855979962,
+    -0.021739130434782594,
+    0.03112779602690441
+   ],
+   "F1 >30": [
+    -0.022231313660122765,
+    0.019314179309147306,
+    -0.00991375312878906,
+    -0.010148393179625126,
+    0.014761506418001502
+   ],
+   "F2 >30": [
+    -0.03442070619370813,
+    0.03352392850077479,
+    -0.010634590696506185,
+    -0.01716445480121631,
+    0.02488446973090852
+   ],
+   "ROC-AUC >30": [
+    0.0007788390985323801,
+    1.0456669964353793e-06,
+    -0.0008552281856639699,
+    -0.0001462222424222226,
+    0.0015758121845635964
+   ],
+   "precision <30": [
+    -0.015900584113662547,
+    0.005065602599440944,
+    -0.003348478107221192,
+    -0.010620610588105234,
+    -0.0008279261233588853
+   ],
+   "recall <30": [
+    0.05893813930832925,
+    -0.036857419980601325,
+    0.027437530622244022,
+    0.01957905041605479,
+    0.009286412512218956
+   ],
+   "F1 <30": [
+    0.0016372309921194872,
+    -0.005010339607394554,
+    0.0049775937678170346,
+    -0.0038448253960701173,
+    0.0019352614372368238
+   ],
+   "F2 <30": [
+    0.02703514495366166,
+    -0.01923156770840595,
+    0.015507490134073265,
+    0.006450738659781685,
+    0.005394585646361638
+   ],
+   "ROC-AUC <30": [
+    0.001380124105501035,
+    -0.00048454900540251256,
+    -0.0008496646444361433,
+    -0.0005301355341227332,
+    0.0037811931381738217
+   ],
+   "macro-F1": [
+    -0.008519912763629622,
+    0.0026893010626931058,
+    -0.004810037314797733,
+    -0.005429943262269088,
+    0.0013394105837437609
+   ],
+   "accuracy": [
+    -0.014733969986357454,
+    0.0037618580307490213,
+    -0.010544719444899764,
+    -0.007428852351559434,
+    -0.004805591961555278
+   ],
+   "urgency": [
+    -5.394144311543503e-05,
+    -0.0020511083043108225,
+    -0.0013000718593789706,
+    -0.00199808857698508,
+    0.002492518653452125
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.701630054841206,
+   "recall NO": 0.5989873707022306,
+   "F1 NO": 0.6462204981989618,
+   "F2 NO": 0.6170196922662455,
+   "ROC-AUC NO": 0.7140551882480716,
+   "precision >30": 0.4765571955302194,
+   "recall >30": 0.4585248812316457,
+   "F1 >30": 0.4672552144214065,
+   "F2 >30": 0.46195247340481105,
+   "ROC-AUC >30": 0.677006410655493,
+   "precision <30": 0.21613198842753595,
+   "recall <30": 0.3938228958354912,
+   "F1 <30": 0.27882250126675945,
+   "F2 <30": 0.3378974401757357,
+   "ROC-AUC <30": 0.6883412297440886,
+   "macro-F1": 0.4640994046290426,
+   "accuracy": 0.5269810620365833,
+   "urgency": 0.48379105093203467
+  },
+  "training urgency": 0.5517420395714072,
+  "urgency differences": {
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0001646739006316511,
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_ranges_of_diagnosis_codes_in_icd9_order_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": -0.0005821383060676366
+  }
+ },
+ "number_of_models": 94,
+ "margin": 0.014350978482208803
+}

@@ -7464,3 +7464,389 @@ Not needed
 
 ### Ideas this raises
 - Put this part into the best join (tested with saved predictions: no gain).
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 4, 5, 7, 8 (penalties, logistic regression, naive Bayes, model selection, k-means, PCA)
+**Compared with:**
+- categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+- categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_ranges_of_diagnosis_codes_in_icd9_order_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Direction:** Diagnosis codes grouped by what their patients have in common
+**Researcher was in:** FOCUS
+**Motivated by:** `diagnosis_codes_that_share_patients_or_companions__by_whether_they_change_other_columns_alike`: relatives agree on when at a destination. Naive Bayes has one weight per pair of columns, so it can trust that pair and ignore the rest. Shrinking codes towards their group was the alternative, but only makes sense if groups help.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher than without groups on every fold, and higher than with ICD-9 ranges.
+- Why we expect it: a pair of one code and a destination has few patients; a group has many, and its codes change the destination alike.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if random groups gain half as much, or if groups gain as much without their pairs with the destination.
+
+### Setup
+- Input features: every column as categories; plus, for each diagnosis position, the group of the code (20 groups, the same for all positions). Codes under 20 rows share one extra group. `?` is its own category.
+- Model: PCA (15 + 15 components of the two profiles), k-means, counted evidence of columns and pairs, logistic regression with one weight each, cut-offs.
+- Training choices: as in the compared model. Groups use training folds only and no labels. Evidence of training rows is counted without their own part.
+- Rows used: all.
+
+### Model selection
+- What was being chosen: caution of pairs, number of pairs, penalty, cut-offs.
+- Values tried: caution 10, 50; pairs 10, 30, 100, 300; penalty 1e-4, 1e-3, 1e-2.
+- How the winner was picked: urgency on 3 inner splits. The groups were made once on the training folds, without labels, so inner splits shared them.
+- Winner in each of the 5 folds: caution 10 and penalty 0.001 in all; pairs 300, 300, 100, 100, 300.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.496 | 0.488 | 0.475 | 0.480 | 0.481 |
+| Urgency score, training | 0.552 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.000 | +0.001 | -0.003 | -0.000 | +0.003 |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_ranges_of_diagnosis_codes_in_icd9_order_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.000 | -0.002 | -0.001 | -0.002 | +0.002 |
+| ROC-AUC <30, validation | 0.688 | 0.700 | 0.693 | 0.676 | 0.685 | 0.688 |
+| ROC-AUC <30, training | 0.757 | - | - | - | - | - |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.002 | +0.000 | -0.000 | -0.000 | +0.004 |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_ranges_of_diagnosis_codes_in_icd9_order_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | -0.000 | -0.001 | -0.001 | +0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.702 | 0.599 | 0.646 | - | 0.714 |
+| >30 | 0.477 | 0.459 | 0.467 | - | 0.677 |
+| <30 | 0.216 | 0.394 | 0.279 | 0.338 | 0.688 |
+
+Macro-F1: 0.464. Accuracy: 0.527.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,563 | 12,568 | 7,224 |
+| >30 | 9,916 | 14,668 | 7,405 |
+| <30 | 2,658 | 3,552 | 4,035 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` is higher on 3 folds and lower on 2 (average +0.0011).
+- **Reason: Partly confirmed.** Learned groups beat random ones, but pairs with the destination carry only part of the gain in `<30`.
+
+### Explanation
+All checks use equal settings, so that chance differences in the inner choice do not hide the effect. Gains in ROC-AUC of `<30`, times 10,000.
+- Reason: similar codes behave alike.
+  Test: codes dealt at random to groups of the same sizes.
+  Result: learned groups +8.3 on all folds (11.7, 7.0, 7.1, 1.3, 14.4); three deals -1.7, -4.5, -2.4. Confirmed.
+- Reason: the gain comes through pairs with the destination.
+  Test: leave those pairs out.
+  Result: +5.2 remains for `<30`, but only 2.5 of 11.5 for `<30` against `>30`. Without any group pairs +2.6. Partly confirmed: true for when, not for all of `<30`.
+- **Learned groups are better than ICD-9 here:** not shown. ICD-9 +3.5 with 20 groups, +9.3 with 60; learned +8.3 and +6.3.
+- Neither the profile (patients +5.8, companions +7.6) nor the number of groups matters clearly, so the borders look arbitrary.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Smooth places instead of groups.
+
+## pca_then_logistic_regression__all_columns_one_hot_and_scaled_plus_components_of_diagnosis_codes_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/pca_then_logistic_regression__all_columns_one_hot_and_scaled_plus_components_of_diagnosis_codes_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5, 8
+**Compared with:**
+- logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+- logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Direction:** Diagnosis codes grouped by what their patients have in common
+**Researcher was in:** FOCUS
+**Motivated by:** `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`: group borders look arbitrary and each position was counted apart.
+**Note:** its saved motivation says the naive Bayes gain came "mainly from pairs with the destination". That holds for `<30` against `>30`, not for `<30` overall.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher than with chapter by destination on every fold.
+- Why we expect it: (1) how an illness changes the destination varies smoothly between codes. (2) Rare codes borrow from similar ones.
+- What result would prove it wrong: equal or lower on any fold. (1) is wrong if swapped codes gain half as much, or if groups or chapters in the same place gain as much. (2) is wrong if first diagnoses under 200 rows save less log loss per patient than the others.
+
+### Setup
+- Input features: all columns as in the additive model. Plus 30 scales per code (15 components of each profile) for the first diagnosis, and the sum of those of the second and third. Each scale has its own weight for each of the kinds of destination. Codes under 20 rows and missing: zero.
+- Model: PCA of code profiles, products with the destination, multinomial logistic regression, cut-offs.
+- Training choices: the new columns are multiplied by a chosen factor, which acts as their own penalty.
+- Rows used: all.
+- Compared with the chapter model, the description of the codes, the positions used, the grouping of destinations and the penalty differ. Only the checks at equal settings separate them.
+
+### Model selection
+- What was being chosen: factor of the new columns, C, cut-offs.
+- Values tried: factor 0.3, 1, 3; C 0.003, 0.01, 0.03, 0.1, 0.3.
+- How the winner was picked: urgency on 3 inner splits.
+- Winner in each of the 5 folds: factor 1 and C 0.01 in all.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.478 | 0.487 | 0.478 | 0.473 | 0.474 | 0.476 |
+| Urgency score, training | 0.494 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | -0.002 | +0.007 | -0.000 | +0.004 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.004 | -0.000 | +0.007 | +0.001 | +0.006 |
+| ROC-AUC <30, validation | 0.683 | 0.691 | 0.690 | 0.669 | 0.681 | 0.684 |
+| ROC-AUC <30, training | 0.701 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | -0.000 | +0.002 | +0.005 | +0.005 | +0.004 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.006 | +0.004 | +0.004 | +0.008 | +0.008 | +0.007 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.687 | 0.616 | 0.650 | - | 0.703 |
+| >30 | 0.474 | 0.430 | 0.451 | - | 0.665 |
+| <30 | 0.216 | 0.384 | 0.276 | 0.332 | 0.683 |
+
+Macro-F1: 0.459. Accuracy: 0.525.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,423 | 11,951 | 6,981 |
+| >30 | 10,888 | 13,766 | 7,335 |
+| <30 | 2,954 | 3,352 | 3,939 |
+
+### Status
+- **Prediction: Inconclusive.** Higher than chapters on 4 folds and tied on fold 1 (-0.00003), average +0.0031; +0.0061 over the additive model on all folds.
+- **Reason: Partly confirmed.** Smooth similarity passed every control; rare codes gain most on average, but not on fold 1.
+
+### Explanation
+Gains over the additive model at equal settings, ROC-AUC of `<30`, times 10,000.
+- Reason: similarity varies smoothly.
+  Test: other descriptions of the codes in the same place.
+  Result: scales +62.8 (all folds), k-means groups +45.9, chapters +36.0, swapped codes -4.1, +3.7, +11.9. Confirmed.
+- Reason: the destination is needed.
+  Test: scales without it.
+  Result: +9.4, folds disagree. Confirmed.
+- Reason: rare codes borrow.
+  Test: log loss saved per patient, in thousandths, by rows of the first diagnosis.
+  Result: 5.10 under 200 rows, 3.87 for 200 to 1,000, 2.57 above. Under 200 minus all others: -0.06, 3.52, 0.29, 3.68, 2.68. Partly confirmed (4 of 5 folds).
+- Both positions matter: first diagnosis only +50.5, second and third only +31.6.
+- **What the scales say** (log odds of `<30` against `>30`, compared with home): sent to another hospital, earlier for V57 (+1.62), 296 (+1.27), 295 (+0.85), and later for 396 (-0.31), 410 (-0.27), 411 (-0.24). At home, cancers return earlier (198 +0.27, 197 +0.25, 162 +0.24). This is plausible medically: psychiatric and rehabilitation patients are handed on and come back, while heart patients go elsewhere for a procedure.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the scales to the two questions model.
+
+## pca_then_logistic_regressions_for_returning_and_for_early_return__corrections_by_destination_administrative_products_and_components_of_diagnosis_codes_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/pca_then_logistic_regressions_for_returning_and_for_early_return__corrections_by_destination_administrative_products_and_components_of_diagnosis_codes_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5, 8
+**Compared with:**
+- logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+- `pca_then_logistic_regression__all_columns_one_hot_and_scaled_plus_components_of_diagnosis_codes_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Direction:** Diagnosis codes grouped by what their patients have in common
+**Researcher was in:** FOCUS
+**Motivated by:** `pca_then_logistic_regression__all_columns_one_hot_and_scaled_plus_components_of_diagnosis_codes_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. That model had no other combinations, so the scales could be a compact form of what the project already has.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher than the two questions model without scales on every fold.
+- Why we expect it: (1) separate corrections learn each code at each destination from its own rows only. (2) This concerns when, not whether.
+- What result would prove it wrong: equal or lower on any fold. (1) is wrong if swapped codes gain half as much, or if rare codes do not gain more than common ones. (2) is wrong if the scales in whether alone save as much log loss as in when alone.
+
+### Setup
+- Input features: those of the compared model plus the scales by destination, with one factor per question.
+- Model: two logistic regressions, whether and when, then cut-offs.
+- Training choices: every setting of the compared model kept.
+- Rows used: all.
+
+### Model selection
+- What was being chosen: factor of the scales for each question, cut-offs.
+- Values tried: 0, 0.3, 1, 3.
+- How the winner was picked: log loss of that question on 3 inner splits.
+- Winner in each of the 5 folds: whether 0.3, when 1.0 in all.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.482 | 0.494 | 0.483 | 0.476 | 0.477 | 0.481 |
+| Urgency score, training | 0.507 | - | - | - | - | - |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.000 | +0.001 | +0.005 | -0.000 | +0.000 |
+| Urgency score minus `pca_then_logistic_regression__all_columns_one_hot_and_scaled_plus_components_of_diagnosis_codes_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.007 | +0.005 | +0.003 | +0.003 | +0.005 |
+| ROC-AUC <30, validation | 0.689 | 0.700 | 0.692 | 0.675 | 0.685 | 0.691 |
+| ROC-AUC <30, training | 0.718 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | +0.001 | +0.004 | +0.003 | +0.004 |
+| ROC-AUC <30 minus `pca_then_logistic_regression__all_columns_one_hot_and_scaled_plus_components_of_diagnosis_codes_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.006 | +0.009 | +0.002 | +0.006 | +0.004 | +0.007 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.689 | 0.615 | 0.650 | - | 0.706 |
+| >30 | 0.476 | 0.443 | 0.459 | - | 0.667 |
+| <30 | 0.224 | 0.388 | 0.283 | 0.338 | 0.689 |
+
+Macro-F1: 0.464. Accuracy: 0.530.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,365 | 12,163 | 6,827 |
+| >30 | 10,866 | 14,180 | 6,943 |
+| <30 | 2,835 | 3,437 | 3,973 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds, by 0.0008 to 0.0037 (average +0.0024, to 0.6888).
+- **Reason: Partly confirmed.** Similar codes learning together is what helps; that it concerns only when failed.
+
+### Explanation
+- **Wrong premise, found after the first run:** on 4 of 5 folds the question when of the compared model corrects only administrative columns, not codes. Any pairing of codes and destinations could have helped. I added separate codes in the same place to `explain` and ran it again. Results replaced, model unchanged.
+
+Gains in ROC-AUC of `<30`, times 10,000:
+- Reason: similar codes learn together.
+  Test: separate codes with four strengths; swapped codes.
+  Result: scales +24.4. Separate codes at best +1.7, then -4.1, -76.1, -293.3 with more freedom. Swapped -9.5, -11.5, -6.0. Confirmed.
+- Other descriptions: k-means groups +15.3, **ICD-9 chapters +2.0**, scales without destination +8.4.
+- The average patient alone gives +23.8 and companion illnesses alone +15.0, so companions are not needed.
+- Reason: rare codes gain more than common ones.
+  Test: log loss saved per patient by rows of the first diagnosis, in thousandths.
+  Result: 2.06 under 200 rows, 0.87 over 1,000; larger on 4 of 5 folds. Partly confirmed.
+- **Only when:** rejected. Log loss falls by 0.00077 with the scales in when and by 0.00053 in whether; on fold 2 whether saves more. For ROC-AUC of `<30`, when gives +21.6 and whether +7.8.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Put this model into the best joined model.
+
+## naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 4, 5, 7, 8, 9
+**Compared with:**
+- naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs
+- `pca_then_logistic_regressions_for_returning_and_for_early_return__corrections_by_destination_administrative_products_and_components_of_diagnosis_codes_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Direction:** Diagnosis codes grouped by what their patients have in common
+**Researcher was in:** FOCUS
+**Motivated by:** `pca_then_logistic_regressions_for_returning_and_for_early_return__corrections_by_destination_administrative_products_and_components_of_diagnosis_codes_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. Exchanging parts in the saved predictions raised ROC-AUC of `<30` by 0.0020 and urgency by 0.0021 on all folds. Those joining weights came from models that had seen the scored patients, so a fully nested run was needed.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher than the best model on every fold; urgency higher on average.
+- Why we expect it: no part of the best model can relate one code to another, and the knowledge is about when.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if swapped codes gain half as much, or if the log loss of whether falls as much as that of when.
+
+### Setup
+- Input features: naive Bayes also gets the 20 learned groups; the two questions model also gets the scales by destination. The networks are unchanged.
+- Model: three parts joined by log odds with weights for each question, as in the best model.
+- Training choices: fixed settings of the best model; factors of the scales 0.3 and 1.0, chosen in all 5 folds of `pca_then_logistic_regressions_for_returning_and_for_early_return__corrections_by_destination_administrative_products_and_components_of_diagnosis_codes_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. Everything is learned inside the training folds.
+- Rows used: all.
+
+### Model selection
+- What was being chosen: penalty of the joining weights, cut-offs.
+- Values tried: C from 1e-5 to 1, in steps of ten.
+- How the winner was picked: log loss on inner splits of held-out predictions.
+- Winner in each of the 5 folds: field `C` in `results/naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.json`.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.490 | 0.501 | 0.497 | 0.482 | 0.483 | 0.488 |
+| Urgency score, training | 0.542 | - | - | - | - | - |
+| Urgency score minus `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.002 | +0.002 | +0.002 | +0.001 | +0.003 |
+| Urgency score minus `pca_then_logistic_regressions_for_returning_and_for_early_return__corrections_by_destination_administrative_products_and_components_of_diagnosis_codes_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.008 | +0.008 | +0.014 | +0.006 | +0.006 | +0.007 |
+| ROC-AUC <30, validation | 0.694 | 0.705 | 0.700 | 0.680 | 0.690 | 0.694 |
+| ROC-AUC <30, training | 0.745 | - | - | - | - | - |
+| ROC-AUC <30 minus `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | +0.001 | +0.002 | +0.002 | +0.003 |
+| ROC-AUC <30 minus `pca_then_logistic_regressions_for_returning_and_for_early_return__corrections_by_destination_administrative_products_and_components_of_diagnosis_codes_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.005 | +0.007 | +0.005 | +0.005 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.706 | 0.610 | 0.654 | - | 0.720 |
+| >30 | 0.482 | 0.472 | 0.477 | - | 0.682 |
+| <30 | 0.226 | 0.390 | 0.286 | 0.340 | 0.694 |
+
+Macro-F1: 0.472. Accuracy: 0.537.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,087 | 12,600 | 6,668 |
+| >30 | 9,903 | 15,095 | 6,991 |
+| <30 | 2,661 | 3,591 | 3,993 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds, by 0.0012 to 0.0027; urgency rises on average only (+0.0011).
+- **Reason: Confirmed.** Swapped codes give nothing, and only the question when improves.
+
+### Explanation
+- Reason: the parts lacked the relation between codes.
+  Test: codes that swap places in both parts.
+  Result: true similarity +18.2 (times 10,000, all folds), swapped -0.4. Confirmed.
+- Reason: it is about when.
+  Test: log loss of each question.
+  Result: when -0.00115 on all folds, whether -0.00003. Confirmed.
+- Which part brings it: only the two questions model +15.5, only naive Bayes +5.3, both on all folds. The two questions model's weight for when rises from 0.40 to 0.48.
+- Urgency: +0.0011, folds -0.0015, +0.0020, +0.0016, +0.0009, +0.0025. Swapped codes give +0.0002, but between -0.0026 and +0.0018 per fold, so urgency is too noisy here.
+- Who gains, thousandths of log loss per patient: another hospital 15.98, rehabilitation 0.99, home with care 0.77, home 0.09.
+- **Luck:** the margin is 0.0144 for 103 models. Accuracy is slightly lower (0.5369 against 0.5378), so error rate gives no support for a better final classification.
+
+### Verified
+Not verified. **Needs a verifier if it becomes a candidate for the final model.**
+
+### Ideas this raises
+- Add the kernels as a fourth part.
+
+## pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 4, 5, 6, 8
+**Compared with:** naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Diagnosis codes grouped by what their patients have in common
+**Researcher was in:** FOCUS
+**Motivated by:** `similar_diagnosis_codes_after_a_transfer__by_codes_whose_outcomes_there_were_hidden_and_by_who_gains_in_the_best_model`. With one-hot codes, two different illnesses are always equally far apart for a kernel. The networks were the alternative, but have little weight for when.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher than the same kernels without graded distance on every fold.
+- Why we expect it: patients with similar illnesses at the same destination become near; the kernel makes the product with the destination itself.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if swapped codes gain half as much, or if the gain in `<30` against `>30` is not larger at another hospital than at home.
+
+### Setup
+- Input features: those of the compared model. The kernel for when also gets the 60 places of the diagnoses, without the destination.
+- Model: two RBF kernel ridge regressions, whether (unchanged) and when.
+- Training choices: the places make up a chosen share of the typical squared distance. Width kept.
+- Rows used: all.
+
+### Model selection
+- What was being chosen: share of the distance, penalty of the kernel for when, cut-offs.
+- Values tried: share 0, 0.05, 0.1, 0.2, 0.4; penalty 1, 3, 10, 30.
+- How the winner was picked: squared error of when on 3 inner splits.
+- Winner in each of the 5 folds: share 0.2, 0.2, 0.1, 0.2, 0.2; penalty 3 in all.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.487 | 0.497 | 0.493 | 0.480 | 0.480 | 0.487 |
+| Urgency score, training | 0.537 | - | - | - | - | - |
+| Urgency score minus `naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.002 | -0.000 | +0.002 | -0.000 | +0.001 |
+| ROC-AUC <30, validation | 0.691 | 0.700 | 0.697 | 0.677 | 0.689 | 0.690 |
+| ROC-AUC <30, training | 0.738 | - | - | - | - | - |
+| ROC-AUC <30 minus `naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.000 | +0.000 | +0.001 | +0.003 | +0.002 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.699 | 0.620 | 0.657 | - | 0.717 |
+| >30 | 0.482 | 0.451 | 0.466 | - | 0.680 |
+| <30 | 0.224 | 0.389 | 0.284 | 0.339 | 0.691 |
+
+Macro-F1: 0.469. Accuracy: 0.535.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,618 | 12,072 | 6,665 |
+| >30 | 10,401 | 14,434 | 7,154 |
+| <30 | 2,797 | 3,460 | 3,988 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds, by 0.0001 to 0.0029 (average +0.0013, to 0.6907).
+- **Reason: Partly confirmed.** Swapped codes give nothing, but the larger gain at another hospital holds on only 4 of 5 folds.
+
+### Explanation
+- Reason: graded distance between illnesses.
+  Test: swapped codes, equal settings.
+  Result: true places +13.1 (times 10,000, share 0.2, all folds), swapped -3.5 and -3.1. Shares of 0.05 to 0.4 give +11.4 to +13.1, so the choice hardly matters. Confirmed.
+- Reason: the kernel uses it with the destination.
+  Test: gain in `<30` against `>30` inside destinations.
+  Result: another hospital +0.0068, home +0.0037, home with care +0.0077, nursing facility -0.0021. Another hospital beats home on 4 of 5 folds. Partly confirmed: the gain is less tied to that transfer than in the linear models.
+- Only when changes: ROC-AUC of NO is unchanged, as designed.
+- **Joins from saved predictions (leads only; weights learned on the other folds):**
+  - Naive Bayes with graded kernels against naive Bayes with kernels: `<30` +0.0008 (4 of 5 folds), urgency -0.0014 (4 folds lower).
+  - Learned groups in naive Bayes as well: `<30` +0.0013 on all folds, urgency +0.0009 (4 of 5).
+  - The new joined model plus graded kernels: `<30` +0.0006 and urgency +0.0015, both on all folds. With the old kernels: +0.0004 (4 of 5) and +0.0017 (all). So this urgency gain comes from adding a kernel, not from the similarity.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- A nested join of four parts.

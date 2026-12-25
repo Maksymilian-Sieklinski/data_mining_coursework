@@ -1751,3 +1751,97 @@ Fixed before running: under a quarter of a plant worth 0.005 means the small rea
 
 **What this does not show:** The joining weights come from saved predictions of other folds, whose models had seen the scored patients, so small differences are not reliable. The join was not trained again.
 **Ideas this raises:** none worth a test.
+
+## diagnosis_codes_that_share_patients_or_companions__by_whether_they_change_other_columns_alike
+
+**Script:** explorations/diagnosis_codes_that_share_patients_or_companions__by_whether_they_change_other_columns_alike.py
+**Researcher was in:** BROAD
+**Motivated by:** `diagnosis_codes__by_which_codes_carry_information_beyond_other_columns_and_which_codes_are_alike` grouped first diagnoses by their average patient, but only for codes alone, one kind of profile and one position. Whether relatives agree in combination decides if any grouping can help a model.
+**Question:** does the deviation of a code's relatives, in other patients, tell its own deviation, alone or at a value of another column? Is that more so for learned groups than for ICD-9 neighbours or random deals?
+**What was done:**
+- All rows. Codes with 20 or more rows, all three positions as one list.
+- Two profiles without labels: the average patient (all non-diagnosis columns), and companion illnesses (codes recorded in the same visit). PCA to 15 components each, then k-means with 20, 60 or 150 groups.
+- Controls: ranges in ICD-9 order, and 40 random deals with the same group sizes.
+- What a linear regression left unexplained was compared between relatives in two separate halves of the patients (40 splits).
+- Rule fixed before running: a grouping knows something if it is above all 40 deals.
+
+**What we saw** (thousandths of variation held by relatives; largest random deal in brackets):
+
+| | ICD-9, 20 | Both profiles, 20 | ICD-9, 60 | Both profiles, 60 |
+|---|---|---|---|---|
+| When, codes alone | 1.13 (1.35) | 2.57 (1.72) | 2.45 (2.02) | 4.65 (3.19) |
+| When, at a destination | 3.97 (1.87) | 6.27 (2.51) | 3.88 (6.75) | 7.32 (4.24) |
+| Whether, codes alone | 1.21 (3.12) | 4.78 (1.41) | 2.40 (3.79) | 5.70 (6.40) |
+| Whether, at a destination | 0.52 (0.73) | 1.27 (0.65) | 0.98 (1.65) | 1.99 (2.62) |
+
+- For *when*, the destination is the only one of 18 partner columns with consistent agreement. One other cell of the table passed (`num_medications`, average patient, 20 groups).
+- For *whether*, learned groups also agree with several other columns, such as earlier inpatient visits and admission source, but less strongly.
+- The earlier finding "nothing for `<30`" concerned first diagnoses alone and `<30` against the rest. With three positions and the question when, codes alone do agree.
+- **Many groups make medical sense:** kidney disease (403, 585, 250.4, 404), psychosis (296, 298, 312), dementia (290, 293, 294, 331), addiction (291, 303, 304), fractures and spine injuries (805, 807, 808), joint disease (715, 736), childbirth (642, 648, 654, 659), cancers (162, 196, 197, 198).
+- They cross ICD-9 chapters, for example diabetic kidney disease with kidney failure. Some large groups are mixed, such as 428, 427, 496, 511.
+
+**What this does not show:** whether a model gains. Many cells were tested, so single passes may be luck. The unexplained part was calculated on the same rows, so several values for a cell itself are negative. Each deal used one split, so deals spread more than the averages they are compared with.
+**Ideas this raises:** give the groups to naive Bayes; use smooth places instead of groups.
+
+## similarity_of_diagnosis_codes__by_the_patients_own_values_and_by_which_facts_of_the_average_patient_carry_it
+
+**Script:** explorations/similarity_of_diagnosis_codes__by_the_patients_own_values_and_by_which_facts_of_the_average_patient_carry_it.py
+**Researcher was in:** FOCUS
+**Motivated by:** the two questions model with scales, `pca_then_logistic_regressions_for_returning_and_for_early_return__corrections_by_destination_administrative_products_and_components_of_diagnosis_codes_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. A code's average patient resembles the patient himself, so the scales might only replace missing corrections of the patient's own columns.
+**Question:** is this knowledge about illnesses, or a detour to the patient's own values? Which facts carry it?
+**What was done:** two questions model with fixed typical settings, 5 folds. The patient's own place on the same PCA axes was added by destination, with and without the diagnoses. Profiles were then made from one family of columns, or from all but that family. Rule fixed before: it is about illnesses if the diagnoses still gain on all folds, and at least half as much, once the patient's own place is there.
+**What we saw** (gain in ROC-AUC of `<30`, times 10,000):
+
+| Added by destination | Average | Folds |
+|---|---|---|
+| Diagnoses | 25.0 | 5.9, 17.6, 31.3, 26.6, 43.4 |
+| Patient's own place | 8.9 | 0.8, 8.9, 13.5, 12.5, 8.6 |
+| Both | 29.5 | 6.0, 23.1, 42.6, 29.6, 46.3 |
+| Diagnoses, once the patient's place is there | 20.6 | 5.2, 14.2, 29.0, 17.1, 37.7 |
+| The same, patient's place with a weaker penalty | 18.0 | 5.0, 9.8, 28.0, 12.4, 34.6 |
+
+- The rule is met: it is knowledge about illnesses.
+
+| Profile from one family only | Gain | All but that family |
+|---|---|---|
+| Care during the stay | 20.1 | 20.9 |
+| Where discharged to | 18.9 | 23.3 |
+| Medical specialty | 17.4 | 23.0 |
+| Earlier visits and number of diagnoses | 12.8 | 25.2 |
+| Payer and weight recorded | 8.0 | 26.5 |
+| Age, sex and race | 6.8 | 25.2 |
+| How admitted | 4.3 | 26.1 |
+
+- No family is indispensable.
+- Axis 1 runs from obstetrics, young and planned stays (648, 715, 722) to serious illness of old age (507, 482, 38, 434). Axis 2 runs from diabetic crises and psychiatry without procedures (250.13, 250.11, 296, 295) to planned operations (715, 722, 440, 153).
+
+**What this does not show:** settings came from earlier outer folds. The axes are those of the first fold. "All but" profiles still contain related columns.
+**Ideas this raises:** the patient's own place by destination also helps whether (ROC-AUC of NO +0.0009, or +0.0016 with a weaker penalty).
+
+## similar_diagnosis_codes_after_a_transfer__by_codes_whose_outcomes_there_were_hidden_and_by_who_gains_in_the_best_model
+
+**Script:** explorations/similar_diagnosis_codes_after_a_transfer__by_codes_whose_outcomes_there_were_hidden_and_by_who_gains_in_the_best_model.py
+**Researcher was in:** FOCUS
+**Motivated by:** the joined model `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, where patients sent to another hospital, 2% of all, gained far more than others. One known strong code there (V57, 81 patients) could have explained everything.
+**Question:** do codes really borrow from each other, and is the gain general?
+**What was done:**
+- First diagnoses were split into 5 parts. All training patients with those codes at a destination were removed, and exactly those codes predicted there. The scales use no outcomes, so hidden patients still count in the profiles.
+- Second part: saved predictions of the best model and of the new one.
+- Rule fixed before: codes borrow if the scales save log loss of when on average and on at least 4 of 5 folds, and more than swapped codes do.
+
+**What we saw** (`<30` against `>30` among returning patients):
+
+| | ROC-AUC without scales | Gain by scales | Gain by swapped codes |
+|---|---|---|---|
+| Another hospital, outcomes seen | 0.724 | +0.058 | +0.019 |
+| Another hospital, **outcomes hidden** | 0.680 | **+0.078** (all folds, 0.061 to 0.087) | -0.004 |
+| All destinations but home, seen | 0.641 | +0.0062 | -0.0013 |
+| All destinations but home, **hidden** | 0.631 | **+0.0045** (all folds) | -0.0050 |
+
+- The rule is met in both cases; log loss is saved on all 5 folds.
+- 59% of the log loss saved in the best model comes from patients sent to another hospital, 19% from V57 there.
+- The gain in ROC-AUC of `<30` holds on every fold without V57 (+0.0016) and without all patients sent to another hospital (+0.0011).
+- **Early returns after such a transfer:** V57 rehabilitation (observed 0.65; the model said 0.31, now 0.39) and 296 mood disorders (0.67; 0.28, now 0.36). **Rarer:** heart disease 414 (0.083; 0.118, now 0.101) and 410 (0.064; 0.110, now 0.097).
+
+**What this does not show:** about 180 returning patients per fold at another hospital. Second and third diagnoses were not hidden. We cannot see whether these returns were planned.
+**Ideas this raises:** predictions for V57 and 296 after a transfer are still far too low.
