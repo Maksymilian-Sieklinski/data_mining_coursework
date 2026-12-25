@@ -1,0 +1,384 @@
+{
+ "name": "planted_combinations_of_three_columns__by_how_much_boosting_not_taught_recovers_of_what_the_best_model_misses",
+ "kind": "exploration",
+ "script": "explorations/planted_combinations_of_three_columns__by_how_much_boosting_not_taught_recovers_of_what_the_best_model_misses.py",
+ "motivated_by": "`boosting_not_taught_and_for_comparison_only__against_the_best_model_and_joined_with_it`: boosting adds only 0.0011 of log loss to the best model. This supports \"the data is the limit\" only as far as boosting would have\nfound missing combinations if they existed. Another real model cannot tell this, because nobody knows what is really there; planted combinations of known size can.",
+ "mode": "FOCUS",
+ "question": "Boosting is not taught and is used only as a measuring stick. If combinations of three columns that the best model does not know existed, what share of them would joined boosting recover, for a few strong and for many weak ones, small and\nlarge? Fixed before running: if it recovers less than a quarter of plants worth 0.005 of log loss, the small gain on real data says little about hidden combinations; if it recovers more than half, structure of that size can be ruled out. In the\nsimulation without a plant the gain must be about zero, otherwise the method is wrong.",
+ "machine": "pc",
+ "seconds": 444.3,
+ "peak_memory_gb": 0.77,
+ "findings": {
+  "nothing": {
+   "planted log loss, exact": 0.0,
+   "size of the plant on the log odds": 0.0,
+   "log loss": {
+    "recovered by joining boosting": [
+     -1.8882551678944816e-05,
+     [
+      -1.2485352597790822e-05,
+      -2.2633563521945455e-05,
+      3.7865485913446406e-06,
+      2.626924318549495e-05,
+      -8.934963405182739e-05
+     ]
+    ],
+    "possible with the truth": [
+     -1.687538997430238e-14,
+     [
+      1.7763568394002505e-15,
+      -7.993605777301127e-15,
+      -6.961098364399732e-14,
+      -9.2148511043888e-15,
+      6.661338147750939e-16
+     ]
+    ],
+    "share recovered": 0.0
+   },
+   "log loss of whether": {
+    "recovered by joining boosting": [
+     -2.870522294400324e-05,
+     [
+      -3.511847999271289e-05,
+      -4.819282767920541e-05,
+      -1.1354779835826001e-05,
+      2.853457284901495e-07,
+      -4.9145372940762044e-05
+     ]
+    ],
+    "possible with the truth": [
+     -1.680877659282487e-14,
+     [
+      1.887379141862766e-15,
+      -7.993605777301127e-15,
+      -6.94999613415348e-14,
+      -9.325873406851315e-15,
+      8.881784197001252e-16
+     ]
+    ],
+    "share recovered": 0.0
+   },
+   "log loss of when, among returning": {
+    "recovered by joining boosting": [
+     2.1056318599721457e-05,
+     [
+      4.803150660204203e-05,
+      5.4754499318909744e-05,
+      3.280053665521976e-05,
+      5.5923725693074466e-05,
+      -8.622867527063871e-05
+     ]
+    ],
+    "possible with the truth": [
+     0.0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "share recovered": 0.0
+   }
+  },
+  "3 strong, small": {
+   "planted log loss, exact": 0.004999999999976311,
+   "size of the plant on the log odds": 0.18510635416259902,
+   "log loss": {
+    "recovered by joining boosting": [
+     0.00021858155157028492,
+     [
+      0.00035531378284225923,
+      0.00011138944856570188,
+      8.658201804312426e-05,
+      0.00021428866655415213,
+      0.0003253338418461871
+     ]
+    ],
+    "possible with the truth": [
+     0.0049483126314478374,
+     [
+      0.004469719462785404,
+      0.00542258817971486,
+      0.00487205038024463,
+      0.004682362857957312,
+      0.005294842276536982
+     ]
+    ],
+    "share recovered": 0.04417294699230224
+   },
+   "log loss of whether": {
+    "recovered by joining boosting": [
+     0.00018038887994848986,
+     [
+      0.00031809192559395516,
+      0.0001228004351087053,
+      1.0965963084252905e-05,
+      0.00013681005867027807,
+      0.0003132760172852578
+     ]
+    ],
+    "possible with the truth": [
+     0.0035193493839653866,
+     [
+      0.0032855838735702525,
+      0.003943916205580655,
+      0.003383609873068072,
+      0.0033295945708267105,
+      0.003654042396781243
+     ]
+    ],
+    "share recovered": 0.05125631480931249
+   },
+   "log loss of when, among returning": {
+    "recovered by joining boosting": [
+     8.200375407674265e-05,
+     [
+      7.925755682935964e-05,
+      -2.4798615541166136e-05,
+      0.0001643706239801146,
+      0.0001652185060608824,
+      2.597069905452276e-05
+     ]
+    ],
+    "possible with the truth": [
+     0.0030778254361636614,
+     [
+      0.0025214135106165214,
+      0.003213483572223619,
+      0.0032355019718349753,
+      0.002884697615899934,
+      0.003534030510243258
+     ]
+    ],
+    "share recovered": 0.026643406449637957
+   }
+  },
+  "3 strong, large": {
+   "planted log loss, exact": 0.020000000000065597,
+   "size of the plant on the log odds": 0.3732101345385672,
+   "log loss": {
+    "recovered by joining boosting": [
+     0.0011547942115823773,
+     [
+      0.0010057324914102272,
+      0.001245949554037673,
+      0.0019338030186952793,
+      0.0009645834950321452,
+      0.0006239024987365616
+     ]
+    ],
+    "possible with the truth": [
+     0.019440672350435582,
+     [
+      0.020426747481017693,
+      0.018391989253370933,
+      0.019074420285401184,
+      0.01845559786433637,
+      0.02085460686805174
+     ]
+    ],
+    "share recovered": 0.059400939986342764
+   },
+   "log loss of whether": {
+    "recovered by joining boosting": [
+     0.0004389105698626494,
+     [
+      0.00044654360043383523,
+      0.00023521931361702997,
+      0.0006685050158034,
+      0.0004366409706222374,
+      0.0004076439488367445
+     ]
+    ],
+    "possible with the truth": [
+     0.01384812085795939,
+     [
+      0.014307689343143082,
+      0.013548421715436798,
+      0.01271675301258457,
+      0.013369733770639658,
+      0.01529800644799284
+     ]
+    ],
+    "share recovered": 0.031694594116022594
+   },
+   "log loss of when, among returning": {
+    "recovered by joining boosting": [
+     0.0015355956732202136,
+     [
+      0.0011854623353936278,
+      0.0021634746259535653,
+      0.0027213571500503964,
+      0.0011361283407043121,
+      0.0004715559139991665
+     ]
+    ],
+    "possible with the truth": [
+     0.012014949681342734,
+     [
+      0.012972205041248963,
+      0.010367687685936433,
+      0.013673840669137904,
+      0.010944741267580271,
+      0.012116273742810102
+     ]
+    ],
+    "share recovered": 0.12780708317112174
+   }
+  },
+  "100 weak, small": {
+   "planted log loss, exact": 0.005000000000096977,
+   "size of the plant on the log odds": 0.1841143199826547,
+   "log loss": {
+    "recovered by joining boosting": [
+     1.3250489836025281e-05,
+     [
+      1.4024353205521756e-05,
+      3.298503165549693e-05,
+      5.788194332323471e-05,
+      -1.4364628043717076e-05,
+      -2.4274250960409915e-05
+     ]
+    ],
+    "possible with the truth": [
+     0.004860716644502517,
+     [
+      0.005349799207795658,
+      0.005971116495010587,
+      0.004239998960068325,
+      0.0036406089351107562,
+      0.005102059624527255
+     ]
+    ],
+    "share recovered": 0.002726036262782695
+   },
+   "log loss of whether": {
+    "recovered by joining boosting": [
+     1.718662084544409e-05,
+     [
+      2.7450941757933833e-05,
+      3.552607276247066e-05,
+      5.745564745807119e-05,
+      -1.4759487368731783e-05,
+      -1.9740070382523456e-05
+     ]
+    ],
+    "possible with the truth": [
+     0.0033642862379185566,
+     [
+      0.003381013627980378,
+      0.004298083075121473,
+      0.0031319136309955198,
+      0.0023449089559250957,
+      0.0036655118995703173
+     ]
+    ],
+    "share recovered": 0.005108548925396207
+   },
+   "log loss of when, among returning": {
+    "recovered by joining boosting": [
+     -8.36859231136966e-06,
+     [
+      -2.8316519187554512e-05,
+      -5.502689018443974e-06,
+      9.085343759540621e-07,
+      8.474431021365803e-07,
+      -9.779730828940458e-06
+     ]
+    ],
+    "possible with the truth": [
+     0.0032032041667301226,
+     [
+      0.004152145902878934,
+      0.003622996338560225,
+      0.002361584277831952,
+      0.0027808182319989383,
+      0.0030984760823805635
+     ]
+    ],
+    "share recovered": -0.002612569126342153
+   }
+  },
+  "100 weak, large": {
+   "planted log loss, exact": 0.019999999999956462,
+   "size of the plant on the log odds": 0.37634257550143957,
+   "log loss": {
+    "recovered by joining boosting": [
+     0.0035166249203543607,
+     [
+      0.0033847109111297957,
+      0.0037828656628763335,
+      0.0028298015474557126,
+      0.004520971968448917,
+      0.003064774511861046
+     ]
+    ],
+    "possible with the truth": [
+     0.019668041208213437,
+     [
+      0.018264123647550146,
+      0.0223946702250587,
+      0.021266300810202865,
+      0.01787169483474127,
+      0.01854341652351421
+     ]
+    ],
+    "share recovered": 0.17879894002285326
+   },
+   "log loss of whether": {
+    "recovered by joining boosting": [
+     0.002316545854997587,
+     [
+      0.0018200281404541219,
+      0.002952067513543599,
+      0.0018105570657751535,
+      0.0032387159969744506,
+      0.00176136055824061
+     ]
+    ],
+    "possible with the truth": [
+     0.014010376342286879,
+     [
+      0.012407996360622509,
+      0.01624049859636212,
+      0.016037517419368985,
+      0.012463789697527261,
+      0.01290207963755352
+     ]
+    ],
+    "share recovered": 0.16534501275355912
+   },
+   "log loss of when, among returning": {
+    "recovered by joining boosting": [
+     0.002580683673673545,
+     [
+      0.0032862821515908802,
+      0.0017881365471795752,
+      0.0022187478292339247,
+      0.0027442436368694256,
+      0.0028660082034939194
+     ]
+    ],
+    "possible with the truth": [
+     0.01218116228551267,
+     [
+      0.012299545275982648,
+      0.013245695378262479,
+      0.011382305233400558,
+      0.011573827372805212,
+      0.012404438167112453
+     ]
+    ],
+    "share recovered": 0.21185857418079143
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

@@ -1501,3 +1501,162 @@ Models:
 **What this does not show:** the new folds contain the same patients on whom the settings were chosen. This rules out luck with the partition, not settings fitted to these patients. How sensitive each model is to its fixed settings was not tested. The three partitions are not independent, so the 10 folds are not 10 separate confirmations.
 **Ideas this raises:**
 - Cut-offs averaged over several inner partitions might steady the recall of `<30` in either model.
+
+## boosting_not_taught_and_for_comparison_only__against_the_best_model_and_joined_with_it
+
+**Names used here:** "best model": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "join": the log odds of whether and of when, weighted by one logistic regression per question, learned on the saved validation predictions of the 4 other folds and scored on the fifth. The models behind those predictions were partly trained on patients of the fifth fold, a slight dependence that is the same for all candidates.
+**Script:** explorations/boosting_not_taught_and_for_comparison_only__against_the_best_model_and_joined_with_it.py
+**Question:** Gradient boosted trees are not taught and are a comparison only, never a candidate or a part of one. Do they do better than the best model on the same folds, and do they know something it does not?
+Fixed before running:
+- Better or worse: urgency above or below on all 5 folds. The same rule applies to log loss and ROC-AUC.
+- Adds something: the join lowers log loss on all 5 folds, and by more than any taught model joined the same way.
+- Large enough to matter: at least 5% more log loss explained.
+
+**What was done:**
+- `HistGradientBoostingClassifier`, all rows, same 5 folds. Numbers and age as numbers, the rest as real categories. Each diagnosis both as a category (common codes) and as a number (place in ICD-9; V and E codes missing there).
+- Tuned per fold by log loss on 3 inner splits: leaves, rows per leaf, L2 penalty, share of columns per split, codes kept as categories. 40 to 44 settings tried per fold, ranges widened at the edge.
+- Final model: rate 0.025, 277 to 1,084 rounds, average of 5 seeds. Cut-offs chosen on inner predictions as in the best models.
+
+**What we saw:**
+
+| | Best model | Boosting | Difference | Folds where boosting is worse |
+|---|---|---|---|---|
+| Urgency | 0.4894 | 0.4846 | -0.0048 | 5 |
+| Accuracy | 0.5378 | 0.5363 | -0.0015 | 3 |
+| Log loss | 0.8530 | 0.8557 | +0.0027 | 5 |
+| Log loss of whether | 0.6092 | 0.6114 | +0.0022 | 5 |
+| Log loss of when | 0.5286 | 0.5297 | +0.0011 | 5 |
+| ROC-AUC NO | 0.7196 | 0.7161 | -0.0035 | 5 |
+| ROC-AUC `>30` | 0.6823 | 0.6784 | -0.0039 | 5 |
+| ROC-AUC `<30` | 0.6920 | 0.6887 | -0.0033 | 5 |
+| ROC-AUC `<30` against `>30` | 0.6367 | 0.6346 | -0.0021 | 3 |
+
+Joined with the best model, minus best alone:
+
+| Added | Log loss | Urgency | ROC-AUC `<30` | `<30` against `>30` |
+|---|---|---|---|---|
+| Boosting | -0.0011 (5 folds) | +0.0032 (5) | +0.0014 (5) | +0.0026 (5) |
+| Any one of 5 taught models | 0.0000 to -0.0001 | -0.0002 to +0.0005 | -0.0001 to +0.0001 | -0.0001 to +0.0002 |
+| All 5 taught models | 0.0000 | +0.0007 | +0.0001 | +0.0004 |
+
+- Log loss explained: 9.79% by the best model, 9.51% by boosting, 9.91% by the join. That is 1.2% more in relative terms (3.5% more for when). **Below the 5% limit fixed beforehand.**
+- By the fixed rules: worse, adds something, not large enough to matter.
+- The gain is spread out. Log loss saved, whether + when: home without earlier visit 19.7 + 14.5; elsewhere without earlier visit 23.2 + 14.3; home with visits 12.1 + 2.1; elsewhere with visits 5.1 + 6.2.
+- Boosting alone beats the best model in log loss of both questions only for rehabilitation (destination 22; 1,791 patients; 3 and 4 of 5 folds). There ROC-AUC of `<30` is 0.657 for the best model, 0.670 for boosting and 0.669 joined.
+- For patients sent home without an earlier visit, `<30` against `>30` rises only from 0.564 to 0.573.
+
+**What this does not show:**
+- One tuned model of one kind is not a proof about all methods.
+- The 5 taught controls are relatives of the best model's parts, so they do not measure noise reduction by an independent model (tested below).
+- About 11 groups were looked at, so rehabilitation may stand out by chance.
+
+**Ideas this raises:**
+- Split the gain into less noise and knowledge (done).
+- Take abilities away from boosting (done).
+
+## what_boosting_adds_to_the_best_model__split_into_less_noise_and_different_knowledge
+
+**Names used here:** "best model": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "join": the log odds of whether and of when, weighted by one logistic regression per question, learned on the saved validation predictions of the 4 other folds and scored on the fifth. The models behind those predictions were partly trained on patients of the fifth fold, a slight dependence that is the same for all candidates.
+**Script:** explorations/what_boosting_adds_to_the_best_model__split_into_less_noise_and_different_knowledge.py
+**Question:** Boosting is not taught and is used only to understand the best model. Would a second copy of the best model, trained on other patients, add as much?
+Fixed before running: "best + boosting" from different halves must beat both same-kind joins on all 5 folds in log loss. Whether and when are judged separately.
+**What was done:** training patients split into two halves per fold. Each half trains the three parts of the best model (fixed settings, equal weights) and boosting (5 seeds, fixed settings). Pairs of models from different halves are joined.
+
+**What we saw:**
+
+| Joined, different halves | Log loss | Whether | When | ROC-AUC `<30` |
+|---|---|---|---|---|
+| Best + best | 0.8563 | 0.6120 | 0.5297 | 0.6902 |
+| Boosting + boosting | 0.8571 | 0.6125 | 0.5305 | 0.6875 |
+| Best + boosting | 0.8555 | 0.6113 | 0.5296 | 0.6901 |
+
+- Best + boosting minus best + best: log loss -0.0008 on 5 folds, but only -0.0001 on two of them. Whether: -0.0007 on 5 folds, practically zero on two.
+- **When: -0.0002, better on 3 folds only, so undecided.** ROC-AUC of `<30` -0.0001 (2 folds up).
+- By the fixed rule, boosting has a little different knowledge about **whether**. What it adds about **when** and to the ranking of `<30` can be had just as well by steadying the best model.
+- 50% (NO), 44% (`>30`) and 40% (`<30`) of the squared disagreement between the two is lasting; the rest is training noise.
+
+**What this does not show:** half the patients means more noise than in the full models. The fixed settings of the parts were chosen earlier on all rows.
+**Ideas this raises:** none new.
+
+## what_boosting_adds_to_the_best_model__by_taking_combinations_and_columns_away_from_it
+
+**Names used here:** "best model": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "join": the log odds of whether and of when, weighted by one logistic regression per question, learned on the saved validation predictions of the 4 other folds and scored on the fifth. The models behind those predictions were partly trained on patients of the fifth fold, a slight dependence that is the same for all candidates.
+**Script:** explorations/what_boosting_adds_to_the_best_model__by_taking_combinations_and_columns_away_from_it.py
+**Question:** Boosting is not taught and is used only to understand the best model. Which ability or which columns carry what it adds?
+Fixed before running: an ability is the blind spot if boosting without it adds less than half. A version loses something only if its join is worse on all 5 folds.
+**What was done:** fixed settings (32 leaves, 100 rows per leaf, L2 30, 20% of columns, 7 codes as categories, rate 0.05, 2 seeds), rounds chosen per version on one inner split, each version joined with the best model.
+
+**What we saw:**
+
+| Version | Log loss alone | Log loss saved in the join | Share of full | Folds worse than full |
+|---|---|---|---|---|
+| Full | 0.8560 | 0.00099 | 100% | - |
+| Without drugs | 0.8562 | 0.00119 | 120% | 1 |
+| Without numbers of the stay | 0.8583 | 0.00073 | 74% | 3 or 4 |
+| Without earlier visits | 0.8789 | 0.00064 | 64% | 4 |
+| Without diagnoses | 0.8600 | 0.00048 | 48% | 5 |
+| At most two columns combined | 0.8576 | 0.00034 | 34% | 5 |
+| Without administrative columns | 0.8653 | 0.00031 | 31% | 5 |
+| Codes only as categories, no order | 0.8633 | 0.00015 | 15% | 5 |
+| Each column alone | 0.8672 | 0.0000 | 0% | 5 |
+
+- Clearest result: boosting limited to pairs is among the best versions alone but adds a third. What it adds lies in **combinations, mostly of three or more columns**, and leans on administrative columns and diagnoses.
+- Drugs can be left out without loss.
+
+**What this does not show:**
+- **The "no order" version is confounded.** It is worse alone than having no diagnoses, so 200 categories probably made it overfit. Its 15% does not prove that the order is the blind spot.
+- A weaker version may add less only because it is weaker.
+- The shares are ratios of very small numbers.
+
+**Ideas this raises:** give taught models the order of the codes (done twice); give naive Bayes triples (done).
+
+## levels_of_diagnosis_codes_in_networks__by_the_weaker_penalty_of_networks_that_see_codes_only
+
+**Names used here:** "best model": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "join": the log odds of whether and of when, weighted by one logistic regression per question, learned on the saved validation predictions of the 4 other folds and scored on the fifth. The models behind those predictions were partly trained on patients of the fifth fold, a slight dependence that is the same for all candidates.
+**Script:** explorations/levels_of_diagnosis_codes_in_networks__by_the_weaker_penalty_of_networks_that_see_codes_only.py
+**Question:** The networks with levels of diagnosis codes chose a stronger penalty and ended worse. Is that the levels, or the penalty?
+Fixed before running: the levels help if ROC-AUC of `<30` is higher on all 5 folds. The penalty explains the loss if codes only are better at 0.001 than at 0.003 on all folds.
+**What was done:** 256 units, rate 0.2, 21 epochs, 16 starts averaged, three inputs, penalties 0.001 and 0.003, 5 folds.
+
+**What we saw:**
+
+| ROC-AUC `<30` (log loss) | Penalty 0.001 | Penalty 0.003 |
+|---|---|---|
+| Codes only | 0.6853 (0.8565) | 0.6805 (0.8617) |
+| Levels in ICD-9 order | 0.6845 (0.8574) | 0.6808 (0.8619) |
+| Levels in random order | 0.6841 (0.8583) | 0.6801 (0.8628) |
+
+- The stronger penalty costs 0.0048 ROC-AUC of `<30` on all 5 folds, enough to explain the earlier loss of 0.0019.
+- With the good penalty the levels still do not help: ROC-AUC of `<30` -0.0008 (higher on 1 fold), log loss worse on all 5 folds.
+- The real order harms less than a random one on average, so it holds something, but less than the extra columns cost.
+
+**What this does not show:** one network size only, and only 20 levels per diagnosis.
+**Ideas this raises:** none.
+
+## planted_combinations_of_three_columns__by_how_much_boosting_not_taught_recovers_of_what_the_best_model_misses
+
+**Names used here:** "best model": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "join": the log odds of whether and of when, weighted by one logistic regression per question, learned on the saved validation predictions of the 4 other folds and scored on the fifth. The models behind those predictions were partly trained on patients of the fifth fold, a slight dependence that is the same for all candidates.
+**Script:** explorations/planted_combinations_of_three_columns__by_how_much_boosting_not_taught_recovers_of_what_the_best_model_misses.py
+**Question:** Boosting is not taught and is used only as a measuring stick. If combinations of three columns existed that the best model does not know, how much would joined boosting recover?
+Fixed before running: under a quarter of a plant worth 0.005 means the small real gain says little about hidden combinations; over half means such structure can be ruled out. Without a plant the gain must be about zero.
+**What was done:** classes were simulated from the best model's probabilities, plus random effects for every combination of values of 3 or 100 random triples of columns, scaled to be worth exactly 0.005 or 0.02 of log loss. Boosting (fixed settings, 2 seeds) was trained on the simulated classes and joined as in the real data.
+
+**What we saw:**
+
+| Plant | Log loss possible | Recovered | Share |
+|---|---|---|---|
+| Nothing | 0 | -0.00002 | - |
+| 3 strong triples, 0.005 | 0.0050 | 0.0002 | 4% |
+| 3 strong triples, 0.02 | 0.0194 | 0.0012 | 6% |
+| 100 weak triples, 0.005 | 0.0049 | 0.00001 | 0.3% |
+| 100 weak triples, 0.02 | 0.0197 | 0.0035 | 18% |
+
+- The control passes. **By the fixed rule, the small real gain says little about hidden combinations.**
+- The real gain (0.0011) is as large as what a plant of 3 triples worth 0.02 gives. The best model saves about 0.093 of log loss in total, so a hidden part of that size cannot be excluded by boosting.
+- Such structure would be present in the columns but not learnable from about 73,000 training rows, at least not by boosting.
+
+**What this does not show:** the plants are hard, with an unrelated random effect for each combination. Real effects are probably smoother and easier to find, so recovery may be higher in reality. One random draw per plant.
+**Ideas this raises:** repeat with smooth plants (for example "both numbers high and sent to a facility") to get a fairer detection limit.
+
+
+(Results tables left empty for `python -m common.table <name> --score "ROC-AUC <30"`)

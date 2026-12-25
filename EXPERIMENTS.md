@@ -6938,3 +6938,206 @@ Macro-F1: 0.471. Accuracy: 0.539.
 
 ### Ideas this raises
 - Does it lose less than the best joined model on ways of recording it never saw?
+
+## multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_levels_of_diagnosis_codes_in_icd9_order__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Names used here:** "best model": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "join": the log odds of whether and of when, weighted by one logistic regression per question, learned on the saved validation predictions of the 4 other folds and scored on the fifth. The models behind those predictions were partly trained on patients of the fifth fold, a slight dependence that is the same for all candidates.
+**Script:** experiments/multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_levels_of_diagnosis_codes_in_icd9_order__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties, feature maps), 3 (cut-offs), 5 (validation), 9 (networks)
+**Compared with:** `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+**Direction:** Is the data the limit, or our methods?
+**Researcher was in:** FOCUS
+**Motivated by:** `what_boosting_adds_to_the_best_model__by_taking_combinations_and_columns_away_from_it`: what boosting (not taught, comparison only) adds falls to 15% without the order of the codes, to 48% without diagnoses, and to 34% with pairs only. Networks can combine any number of columns, so they lack only the order. Triples for naive Bayes would change the second gap without the first.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher than for the same networks without the levels on every fold.
+- Why we expect it: a single code has too few patients to learn how its meaning changes with other columns. Neighbours in ICD-9 are related illnesses and can share this. Sharing did not help codes alone, so the gain must come through combinations.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if levels in random order gain half as much or more, or if networks without a hidden layer gain as much.
+
+### Setup
+- Input features: all columns one-hot (values under 50 rows merged; "?" is a value like any other) and numbers standardised, as in the compared model. New: for each diagnosis up to 19 columns of 0/1, "is the code at or above this limit". Limits hold equal shares of the training rows. V codes follow the numbers, then E codes; a missing diagnosis gets 0 everywhere.
+- Model: 16 networks from different random starts, probabilities averaged.
+- Training choices: identical to the compared model.
+- Rows used: all
+
+### Model selection
+- What was being chosen: hidden layers, learning rate, penalty, epochs; then the cut-offs.
+- Values tried: 4 layouts x rates 0.05 to 0.2 x penalties 0.0001 to 0.003, widened at the edge.
+- How the winner was picked: held-out cross-entropy on 3 inner splits; cut-offs by inner urgency.
+- Winner in each of the 5 folds (rate 0.2 in all): [64], penalty 0.001, 25 epochs; [2048], 0.003, 23; [1024, 256], 0.003, 21; [1024, 256], 0.003, 23; [512, 128], 0.003, 23.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.482 | 0.494 | 0.486 | 0.477 | 0.479 | 0.475 |
+| Urgency score, training | 0.506 | - | - | - | - | - |
+| Urgency score minus `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | +0.002 | -0.007 | +0.002 | +0.003 | -0.005 |
+| ROC-AUC <30, validation | 0.683 | 0.691 | 0.691 | 0.667 | 0.681 | 0.683 |
+| ROC-AUC <30, training | 0.705 | - | - | - | - | - |
+| ROC-AUC <30 minus `multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.002 | -0.001 | -0.004 | -0.003 | -0.001 | +0.000 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.704 | 0.598 | 0.646 | - | 0.716 |
+| >30 | 0.477 | 0.457 | 0.466 | - | 0.677 |
+| <30 | 0.212 | 0.391 | 0.275 | 0.334 | 0.683 |
+
+Macro-F1: 0.462. Accuracy: 0.526.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,512 | 12,566 | 7,277 |
+| >30 | 9,710 | 14,624 | 7,655 |
+| <30 | 2,714 | 3,526 | 4,005 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` fell on 4 folds and rose by 0.0002 on the fifth (average -0.0019); urgency shows no clear difference.
+- **Reason: Rejected.** With equal settings the levels gain nothing; a stronger chosen penalty explains the loss.
+
+### Explanation
+- **Neighbouring codes share their meaning in combinations:** rejected. Test: same settings, 8 starts, three inputs. ROC-AUC of `<30`: codes only 0.6825, ICD-9 order 0.6826, random order 0.6820. Log loss with the order is slightly worse (0.8595 against 0.8591). Without a hidden layer: 0.6746, 0.6746, 0.6744.
+- **The stronger penalty causes the loss:** confirmed by `levels_of_diagnosis_codes_in_networks__by_the_weaker_penalty_of_networks_that_see_codes_only`. Penalty 0.003 instead of 0.001 costs 0.0048 on all folds. Also with 0.001 the levels do not help (-0.0008, higher on 1 fold).
+- **It closes the gap to boosting:** rejected. Joined with the best model it changes log loss by -0.00005. Boosting still adds 0.00097 afterwards, against 0.00099 before.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- None for networks.
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_ranges_of_diagnosis_codes_in_icd9_order_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Names used here:** "best model": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "join": the log odds of whether and of when, weighted by one logistic regression per question, learned on the saved validation predictions of the 4 other folds and scored on the fifth. The models behind those predictions were partly trained on patients of the fifth fold, a slight dependence that is the same for all candidates.
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_ranges_of_diagnosis_codes_in_icd9_order_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 4 (naive Bayes, smoothing), 5
+**Compared with:** `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+**Direction:** Is the data the limit, or our methods?
+**Researcher was in:** FOCUS
+**Motivated by:** `what_boosting_adds_to_the_best_model__by_taking_combinations_and_columns_away_from_it`: what boosting (not taught, comparison only) adds falls to 15% without the order of the codes. Naive Bayes holds half of the weight in the best model, and its pairs with diagnoses are what the other parts lack, but it counts every code by itself. Here the pairs can be read, so it can be seen whether ranges are used.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher than without the ranges on every fold.
+- Why we expect it: a pair of a single code and another value holds few patients, so its evidence is mostly pulled to zero. A range holds about 5% of patients, so its pairs can be counted well.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if ranges in random order gain half as much or more, or if the ranges gain as much without their pairs.
+
+### Setup
+- Input features: as in the compared model, plus one column per diagnosis with its range (20 ranges of equal size in ICD-9 order, limits from the training rows, "?" kept as its own value). The ranges take part in the search for pairs.
+- Model: evidence of columns and of chosen pairs, one weight each, by a logistic regression.
+- Training choices: identical to the compared model, including smoothing in proportion to class sizes.
+- Rows used: all
+
+### Model selection
+- What was being chosen: caution, number of pairs, penalty on pairs; then the cut-offs.
+- Values tried: 10, 50; 10, 30, 100, 300; 0.0001, 0.001, 0.01.
+- How the winner was picked: urgency on 3 inner splits, as in the compared model.
+- Winner in each of the 5 folds: caution 10, 10, 10, 10, 50; pairs 100, 300, 300, 300, 300; penalty 0.001 in all.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.496 | 0.490 | 0.476 | 0.482 | 0.479 |
+| Urgency score, training | 0.555 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.000 | +0.003 | -0.001 | +0.002 | +0.001 |
+| ROC-AUC <30, validation | 0.688 | 0.698 | 0.694 | 0.677 | 0.686 | 0.684 |
+| ROC-AUC <30, training | 0.759 | - | - | - | - | - |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.000 | +0.001 | +0.001 | +0.000 | +0.000 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.698 | 0.615 | 0.653 | - | 0.714 |
+| >30 | 0.480 | 0.459 | 0.469 | - | 0.677 |
+| <30 | 0.221 | 0.378 | 0.279 | 0.331 | 0.688 |
+
+Macro-F1: 0.467. Accuracy: 0.534.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,332 | 12,335 | 6,688 |
+| >30 | 10,348 | 14,677 | 6,964 |
+| <30 | 2,802 | 3,568 | 3,875 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rose on all 5 folds, but only by 0.0005; urgency shows no clear difference (+0.0007).
+- **Reason: Confirmed.** Random order gains nothing, and neither do ranges without their pairs.
+
+### Explanation
+- Reason: related codes can be counted together in pairs.
+  Test: same settings, ROC-AUC of `<30`.
+  Result: codes only 0.6872; ranges in ICD-9 order 0.6877 (higher on all folds); ranges in random order 0.6869; ranges without their pairs 0.6872. Confirmed, but tiny. 15 to 65 of the chosen pairs contain a range, first of all range of `diag_1` with discharge destination, in every fold.
+- **It closes the gap to boosting:** rejected. Joined with the best model it changes log loss by 0.00001. Boosting still adds 0.0010 on all folds.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- The order is real information, but naive Bayes already gets most of it from the codes.
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_and_of_chosen_triples__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Names used here:** "best model": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "join": the log odds of whether and of when, weighted by one logistic regression per question, learned on the saved validation predictions of the 4 other folds and scored on the fifth. The models behind those predictions were partly trained on patients of the fifth fold, a slight dependence that is the same for all candidates.
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_and_of_chosen_triples__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 4, 5
+**Compared with:** `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+**Direction:** Is the data the limit, or our methods?
+**Researcher was in:** FOCUS
+**Motivated by:** boosting limited to pairs is nearly as good alone but adds only a third as much to the best model, and the order of the codes did not close the gap. Counting triples is the direct way to give a taught model the other candidate.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher than with pairs only on every fold.
+- Why we expect it: what three columns say only together is real information that pairs cannot express, and it is what boosting adds to the best model.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if chosen triples agree with the errors of the pairs model on validation patients in no more than half of the cases, or if boosting still adds at least two thirds of what it added before.
+
+### Setup
+- Input features: columns and pairs as in the compared model. New: evidence of a triple = log of (seen + 30) / (expected from its three pairs + 30) within each class, centred over the classes. For triples only, numbers and diagnoses (place in ICD-9, missing as -1) are cut into at most 10 ranges, and values under 1.5% of rows are merged.
+- Model: a logistic regression gives one weight to each column, pair and triple.
+- Training choices: all 4,495 triples of the usable columns are screened by how well their evidence, counted on other patients, agrees with the errors of the pairs model. Pairs are fixed at caution 10, 300 pairs, penalty 0.001, which the compared model chose in most folds.
+- Rows used: all
+
+### Model selection
+- What was being chosen: number of triples and their penalty; then the cut-offs.
+- Values tried: 30, 100, 300; 0.001, 0.01.
+- How the winner was picked: log loss on 3 inner splits. (The compared model used urgency.)
+- Winner in each of the 5 folds: 300 and 0.01 in all, **both at the edge of the range**, which was not widened. The inner gain is small: log loss 0.85946 against 0.85977 without triples.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.485 | 0.496 | 0.489 | 0.477 | 0.481 | 0.483 |
+| Urgency score, training | 0.575 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | -0.000 | +0.002 | -0.000 | +0.001 | +0.005 |
+| ROC-AUC <30, validation | 0.688 | 0.698 | 0.693 | 0.676 | 0.686 | 0.687 |
+| ROC-AUC <30, training | 0.776 | - | - | - | - | - |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | -0.000 | +0.000 | +0.000 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.698 | 0.615 | 0.654 | - | 0.715 |
+| >30 | 0.482 | 0.449 | 0.465 | - | 0.678 |
+| <30 | 0.218 | 0.390 | 0.280 | 0.337 | 0.688 |
+
+Macro-F1: 0.466. Accuracy: 0.532.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,333 | 12,013 | 7,009 |
+| >30 | 10,309 | 14,361 | 7,319 |
+| <30 | 2,795 | 3,450 | 4,000 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` rose on 4 folds and fell by 0.00004 on fold 2 (average +0.0008).
+- **Reason: Partly confirmed.** Triples hold a little real information, but it is not what boosting adds to the best model.
+
+### Explanation
+- Reason, first part: triples hold information that pairs cannot express.
+  Test: agreement of the 300 chosen triples with the errors of the pairs model on validation patients.
+  Result: 53%, 59%, 56%, 54% and 61% agree (chance: 50%), mean z 0.17 to 0.27. Weakly confirmed; the triples overlap, so they are not 300 independent checks. With the same settings, triples lower log loss on all 5 folds (0.8576 to 0.8572) and raise ROC-AUC of `<30` by 0.0002. So part of the +0.0008 against the compared model comes from fixing the settings of the pairs, mainly in fold 5.
+- Reason, second part: triples are what boosting adds.
+  Test: join with the best model, then add boosting.
+  Result: rejected. The triples change the best model's log loss by 0.00001. Boosting still adds 0.00101, against 0.00099 before.
+- Among the best triples of every fold are administrative ones: admission source with payer and admission type or discharge destination.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- More triples with a stronger penalty, since both settings ended at the edge; the size of the gain suggests little.

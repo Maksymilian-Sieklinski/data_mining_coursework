@@ -1,0 +1,2868 @@
+{
+ "name": "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_levels_of_diagnosis_codes_in_icd9_order__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_levels_of_diagnosis_codes_in_icd9_order__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "`what_boosting_adds_to_the_best_model__by_taking_combinations_and_columns_away_from_it`: the little that boosting (not taught, comparison only) adds to the best model falls to 15% when it cannot use the order\nof the diagnosis codes, to 48% without any diagnoses and to 34% when it may combine only two columns. All our models see codes as unrelated names. Networks can combine any number of columns, so they lack only the order.\nTriples for naive Bayes would change the second gap without the first.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher than that of the same networks without the levels on every fold.\nWhy: a single code has too few patients to learn how its meaning changes with other columns. Codes that are neighbours in ICD-9 are related illnesses, so levels of the order let them share this. For the codes alone sharing did not help\n(logistic regression with sections and chapters), so the gain must come through combinations.\nWrong if: ROC-AUC of <30 is equal or lower on any fold. The reason is wrong if levels of codes in a random order gain half as much or more, or if networks without a hidden layer gain as much from the levels.",
+ "compare_to": [
+  "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  5,
+  9
+ ],
+ "machine": "pc",
+ "seconds": 3176.6,
+ "peak_memory_gb": 2.18,
+ "scores": [
+  {
+   "precision NO": 0.6990637539010254,
+   "recall NO": 0.6353322528363047,
+   "F1 NO": 0.6656760772659732,
+   "F2 NO": 0.6471316549731737,
+   "ROC-AUC NO": 0.7195242724524451,
+   "precision >30": 0.4941586748038361,
+   "recall >30": 0.4428125,
+   "F1 >30": 0.46707869798104656,
+   "F2 >30": 0.4522099888303814,
+   "ROC-AUC >30": 0.680152502620545,
+   "precision <30": 0.22802653399668324,
+   "recall <30": 0.4018509498295178,
+   "F1 <30": 0.2909539763710104,
+   "F2 <30": 0.34868977176669486,
+   "ROC-AUC <30": 0.6912042584873517,
+   "macro-F1": 0.47456958387267667,
+   "accuracy": 0.5419372442019099,
+   "urgency": 0.4938148490045715
+  },
+  {
+   "precision NO": 0.6974818130945719,
+   "recall NO": 0.6316643016420028,
+   "F1 NO": 0.6629434604542311,
+   "F2 NO": 0.6438149548544392,
+   "ROC-AUC NO": 0.7192463843248468,
+   "precision >30": 0.48597972972972975,
+   "recall >30": 0.44855004677268473,
+   "F1 >30": 0.46651532349602726,
+   "F2 >30": 0.45556751963516595,
+   "ROC-AUC >30": 0.6787448785844681,
+   "precision <30": 0.22196730714080873,
+   "recall <30": 0.37536372453928224,
+   "F1 <30": 0.2789691836366913,
+   "F2 <30": 0.3297827013208351,
+   "ROC-AUC <30": 0.6907813404842987,
+   "macro-F1": 0.4694759891956499,
+   "accuracy": 0.5388180133028023,
+   "urgency": 0.48641382842369785
+  },
+  {
+   "precision NO": 0.7071616047994,
+   "recall NO": 0.5730200526635608,
+   "F1 NO": 0.633062937062937,
+   "F2 NO": 0.5956165652567531,
+   "ROC-AUC NO": 0.7103149343611098,
+   "precision >30": 0.4697454656302393,
+   "recall >30": 0.48246712586098933,
+   "F1 >30": 0.47602131438721135,
+   "F2 >30": 0.4798679662442002,
+   "ROC-AUC >30": 0.6748180271916684,
+   "precision <30": 0.20475808607324245,
+   "recall <30": 0.3753062224399804,
+   "F1 <30": 0.2649602213766863,
+   "F2 <30": 0.3217135657286854,
+   "ROC-AUC <30": 0.6674077970296656,
+   "macro-F1": 0.4580148242756115,
+   "accuracy": 0.5193684095503469,
+   "urgency": 0.47693260572627794
+  },
+  {
+   "precision NO": 0.7023483132673739,
+   "recall NO": 0.5969604863221885,
+   "F1 NO": 0.6453803603702284,
+   "F2 NO": 0.6154296099772295,
+   "ROC-AUC NO": 0.7138067245892705,
+   "precision >30": 0.474369677742528,
+   "recall >30": 0.44432280262746326,
+   "F1 >30": 0.45885488169264316,
+   "F2 >30": 0.4500237604942183,
+   "ROC-AUC >30": 0.6747935802212794,
+   "precision <30": 0.20514125731738356,
+   "recall <30": 0.3945178658835046,
+   "F1 <30": 0.26992632283991963,
+   "F2 <30": 0.3330303280720602,
+   "ROC-AUC <30": 0.680777240389183,
+   "macro-F1": 0.45805385496759704,
+   "accuracy": 0.5210575189818102,
+   "urgency": 0.4790885233783106
+  },
+  {
+   "precision NO": 0.7144914255792643,
+   "recall NO": 0.5528208244707788,
+   "F1 NO": 0.6233439926907264,
+   "F2 NO": 0.5790244212938406,
+   "ROC-AUC NO": 0.7153405303882593,
+   "precision >30": 0.4592228536323145,
+   "recall >30": 0.46769904583137806,
+   "F1 >30": 0.4634221946683199,
+   "F2 >30": 0.46597886731290716,
+   "ROC-AUC >30": 0.6775854070085439,
+   "precision <30": 0.2003844305622297,
+   "recall <30": 0.40762463343108507,
+   "F1 <30": 0.26868556701030927,
+   "F2 <30": 0.3377612182083266,
+   "ROC-AUC <30": 0.6830000544467294,
+   "macro-F1": 0.45181725145645185,
+   "accuracy": 0.5068807339449541,
+   "urgency": 0.47484246852245765
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7179537546301493,
+   "recall NO": 0.6480004052376972,
+   "F1 NO": 0.6811858517818394,
+   "F2 NO": 0.6608788642750868,
+   "ROC-AUC NO": 0.743546957462112,
+   "precision >30": 0.5175853689730144,
+   "recall >30": 0.4744616827543085,
+   "F1 >30": 0.4950862455653876,
+   "F2 >30": 0.4825018082392122,
+   "ROC-AUC >30": 0.710009963682489,
+   "precision <30": 0.23823301107896408,
+   "recall <30": 0.412109375,
+   "F1 <30": 0.30192729061396056,
+   "F2 <30": 0.3596156714033107,
+   "ROC-AUC <30": 0.7129017942685122,
+   "macro-F1": 0.49273312932039587,
+   "accuracy": 0.5610122297444857,
+   "urgency": 0.5119625895835126
+  },
+  {
+   "precision NO": 0.7118365961299083,
+   "recall NO": 0.637190103573147,
+   "F1 NO": 0.672448120582065,
+   "F2 NO": 0.6508401274676158,
+   "ROC-AUC NO": 0.7339555500288626,
+   "precision >30": 0.5048866708255354,
+   "recall >30": 0.47468230694037145,
+   "F1 >30": 0.4893188230552197,
+   "F2 >30": 0.48043056709802523,
+   "ROC-AUC >30": 0.700097902627879,
+   "precision <30": 0.23256821134690342,
+   "recall <30": 0.3937431259929121,
+   "F1 <30": 0.2924172981803331,
+   "F2 <30": 0.3458120465375864,
+   "ROC-AUC <30": 0.6994347120166581,
+   "macro-F1": 0.48472808060587264,
+   "accuracy": 0.553251327699428,
+   "urgency": 0.5025263300582904
+  },
+  {
+   "precision NO": 0.7341163241082027,
+   "recall NO": 0.5952736759453915,
+   "F1 NO": 0.6574445765438143,
+   "F2 NO": 0.6186755678168666,
+   "ROC-AUC NO": 0.7423972852973664,
+   "precision >30": 0.4963332693415243,
+   "recall >30": 0.5049412132338581,
+   "F1 >30": 0.5006002400960384,
+   "F2 >30": 0.503195820909466,
+   "ROC-AUC >30": 0.7048439359672471,
+   "precision <30": 0.2254547842647928,
+   "recall <30": 0.4184544124817162,
+   "F1 <30": 0.29303060048653495,
+   "F2 <30": 0.3572840996607206,
+   "ROC-AUC <30": 0.7069357649490254,
+   "macro-F1": 0.48369180570879583,
+   "accuracy": 0.5439238053652812,
+   "urgency": 0.5051096387668578
+  },
+  {
+   "precision NO": 0.7295423436291139,
+   "recall NO": 0.6209193364568824,
+   "F1 NO": 0.6708623496736944,
+   "F2 NO": 0.6399768201894062,
+   "ROC-AUC NO": 0.7444194924677263,
+   "precision >30": 0.5090217620959222,
+   "recall >30": 0.47063879663996877,
+   "F1 >30": 0.48907835972391395,
+   "F2 >30": 0.47784521401086916,
+   "ROC-AUC >30": 0.7066681526649204,
+   "precision <30": 0.22259696458684655,
+   "recall <30": 0.43452816386247256,
+   "F1 <30": 0.2943873126006691,
+   "F2 <30": 0.3650218152768389,
+   "ROC-AUC <30": 0.7043021207219011,
+   "macro-F1": 0.48477600733275916,
+   "accuracy": 0.5475696624000437,
+   "urgency": 0.5083208415581492
+  },
+  {
+   "precision NO": 0.7357630979498861,
+   "recall NO": 0.5808469682386911,
+   "F1 NO": 0.6491910942520276,
+   "F2 NO": 0.606381909813482,
+   "ROC-AUC NO": 0.7406293064200482,
+   "precision >30": 0.4933493155981749,
+   "recall >30": 0.4984763244256915,
+   "F1 >30": 0.49589956858020134,
+   "F2 >30": 0.4974424153579839,
+   "ROC-AUC >30": 0.7024379000922613,
+   "precision <30": 0.2183922196232919,
+   "recall <30": 0.4327356994755458,
+   "F1 <30": 0.2902843117201882,
+   "F2 <30": 0.3617307613881979,
+   "ROC-AUC <30": 0.6997533092481503,
+   "macro-F1": 0.47845832485080564,
+   "accuracy": 0.5355022722000082,
+   "urgency": 0.5022738080734755
+  }
+ ],
+ "confusion": [
+  [
+   29512,
+   12566,
+   7277
+  ],
+  [
+   9710,
+   14624,
+   7655
+  ],
+  [
+   2714,
+   3526,
+   4005
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  296.9,
+  617.9,
+  654.6,
+  543.8,
+  413.6
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen": {
+    "hidden": [
+     64
+    ],
+    "rate": 0.2,
+    "penalty": 0.001,
+    "epochs": 25,
+    "cross-entropy": 0.8646924495697021
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.157857842756006
+   ],
+   "inner urgency": 0.4780888029143205,
+   "inner cross-entropy and epochs": {
+    "[64] rate 0.05 penalty 0.0001": [
+     0.87064,
+     24
+    ],
+    "[64] rate 0.05 penalty 0.0003": [
+     0.8705,
+     24
+    ],
+    "[64] rate 0.05 penalty 0.001": [
+     0.87035,
+     24
+    ],
+    "[64] rate 0.05 penalty 0.003": [
+     0.87127,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.86786,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.0003": [
+     0.86747,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.8664,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.86728,
+     24
+    ],
+    "[64] rate 0.2 penalty 0.0001": [
+     0.86821,
+     19
+    ],
+    "[64] rate 0.2 penalty 0.0003": [
+     0.86724,
+     19
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.86469,
+     25
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.86624,
+     22
+    ],
+    "[256] rate 0.05 penalty 0.0001": [
+     0.8698,
+     24
+    ],
+    "[256] rate 0.05 penalty 0.0003": [
+     0.86961,
+     24
+    ],
+    "[256] rate 0.05 penalty 0.001": [
+     0.86931,
+     24
+    ],
+    "[256] rate 0.05 penalty 0.003": [
+     0.8701,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.86875,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.0003": [
+     0.86798,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.8661,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.86615,
+     24
+    ],
+    "[256] rate 0.2 penalty 0.0001": [
+     0.87085,
+     11
+    ],
+    "[256] rate 0.2 penalty 0.0003": [
+     0.86988,
+     11
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.86537,
+     22
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.86529,
+     22
+    ],
+    "[64, 32] rate 0.05 penalty 0.0001": [
+     0.87048,
+     24
+    ],
+    "[64, 32] rate 0.05 penalty 0.0003": [
+     0.87023,
+     24
+    ],
+    "[64, 32] rate 0.05 penalty 0.001": [
+     0.86961,
+     24
+    ],
+    "[64, 32] rate 0.05 penalty 0.003": [
+     0.87026,
+     24
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.86914,
+     20
+    ],
+    "[64, 32] rate 0.1 penalty 0.0003": [
+     0.86847,
+     24
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.86689,
+     25
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.86715,
+     24
+    ],
+    "[64, 32] rate 0.2 penalty 0.0001": [
+     0.8706,
+     13
+    ],
+    "[64, 32] rate 0.2 penalty 0.0003": [
+     0.8694,
+     16
+    ],
+    "[64, 32] rate 0.2 penalty 0.001": [
+     0.86659,
+     22
+    ],
+    "[64, 32] rate 0.2 penalty 0.003": [
+     0.86603,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.0001": [
+     0.87045,
+     24
+    ],
+    "[256, 64] rate 0.05 penalty 0.0003": [
+     0.86988,
+     24
+    ],
+    "[256, 64] rate 0.05 penalty 0.001": [
+     0.8687,
+     24
+    ],
+    "[256, 64] rate 0.05 penalty 0.003": [
+     0.86824,
+     24
+    ],
+    "[256, 64] rate 0.1 penalty 0.0001": [
+     0.87157,
+     11
+    ],
+    "[256, 64] rate 0.1 penalty 0.0003": [
+     0.87052,
+     12
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.86739,
+     22
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.86564,
+     22
+    ],
+    "[256, 64] rate 0.2 penalty 0.0001": [
+     0.87354,
+     10
+    ],
+    "[256, 64] rate 0.2 penalty 0.0003": [
+     0.87226,
+     11
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.86829,
+     19
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.86477,
+     22
+    ],
+    "[64] rate 0.4 penalty 0.001": [
+     0.86576,
+     22
+    ]
+   },
+   "training": {
+    "log loss": 0.8316210981799048,
+    "log loss of whether": 0.5924871085549672,
+    "log loss of when, among returning": 0.5186321487191449,
+    "ROC-AUC NO": 0.7435469582118635,
+    "ROC-AUC >30": 0.71000996409234,
+    "ROC-AUC <30": 0.7129017942685122,
+    "ROC-AUC <30 against >30": 0.6723851727136781
+   },
+   "same settings, hidden layer": {
+    "codes only": {
+     "log loss": 0.8551739325419915,
+     "log loss of whether": 0.6107115098260687,
+     "log loss of when, among returning": 0.5299626045509622,
+     "ROC-AUC NO": 0.7195486229414968,
+     "ROC-AUC >30": 0.6800950602725367,
+     "ROC-AUC <30": 0.6916678820020682,
+     "ROC-AUC <30 against >30": 0.6378143265952266
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8551563762134851,
+     "log loss of whether": 0.6106997725149619,
+     "log loss of when, among returning": 0.5299499896812301,
+     "ROC-AUC NO": 0.7194734024593226,
+     "ROC-AUC >30": 0.6803882075471698,
+     "ROC-AUC <30": 0.6912226381902207,
+     "ROC-AUC <30 against >30": 0.639018661714564
+    },
+    "levels in random order": {
+     "log loss": 0.856872136164805,
+     "log loss of whether": 0.612242529511418,
+     "log loss of when, among returning": 0.5303250374924067,
+     "ROC-AUC NO": 0.7174498073147719,
+     "ROC-AUC >30": 0.6784890330188678,
+     "ROC-AUC <30": 0.690490144168713,
+     "ROC-AUC <30 against >30": 0.6371452599853873
+    }
+   },
+   "same settings, no hidden layer": {
+    "codes only": {
+     "log loss": 0.8687475573444758,
+     "log loss of whether": 0.6236904270649568,
+     "log loss of when, among returning": 0.5312518528773436,
+     "ROC-AUC NO": 0.7043257685119799,
+     "ROC-AUC >30": 0.6656694182389937,
+     "ROC-AUC <30": 0.6869301094735814,
+     "ROC-AUC <30 against >30": 0.6333291981246956
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8683448311768522,
+     "log loss of whether": 0.6231507356616364,
+     "log loss of when, among returning": 0.5315487756200561,
+     "ROC-AUC NO": 0.7047497450388756,
+     "ROC-AUC >30": 0.6658764675052412,
+     "ROC-AUC <30": 0.6863797361560725,
+     "ROC-AUC <30 against >30": 0.632979176814418
+    },
+    "levels in random order": {
+     "log loss": 0.8690411707016634,
+     "log loss of whether": 0.6238194598663751,
+     "log loss of when, among returning": 0.5316086420272873,
+     "ROC-AUC NO": 0.703773256874076,
+     "ROC-AUC >30": 0.665130214884696,
+     "ROC-AUC <30": 0.6861590150826118,
+     "ROC-AUC <30 against >30": 0.6325813595957137
+    }
+   }
+  },
+  "fold 2": {
+   "chosen": {
+    "hidden": [
+     2048
+    ],
+    "rate": 0.2,
+    "penalty": 0.003,
+    "epochs": 23,
+    "cross-entropy": 0.8654250502586365
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.263114515168816
+   ],
+   "inner urgency": 0.47905401954953525,
+   "inner cross-entropy and epochs": {
+    "[64] rate 0.05 penalty 0.0001": [
+     0.87168,
+     25
+    ],
+    "[64] rate 0.05 penalty 0.0003": [
+     0.87159,
+     25
+    ],
+    "[64] rate 0.05 penalty 0.001": [
+     0.87137,
+     25
+    ],
+    "[64] rate 0.05 penalty 0.003": [
+     0.87205,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.86921,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.0003": [
+     0.8687,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.86781,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.86852,
+     25
+    ],
+    "[64] rate 0.2 penalty 0.0001": [
+     0.86927,
+     12
+    ],
+    "[64] rate 0.2 penalty 0.0003": [
+     0.86885,
+     12
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.86719,
+     22
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.86767,
+     23
+    ],
+    "[256] rate 0.05 penalty 0.0001": [
+     0.87076,
+     22
+    ],
+    "[256] rate 0.05 penalty 0.0003": [
+     0.8706,
+     22
+    ],
+    "[256] rate 0.05 penalty 0.001": [
+     0.87019,
+     23
+    ],
+    "[256] rate 0.05 penalty 0.003": [
+     0.87072,
+     25
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.87034,
+     23
+    ],
+    "[256] rate 0.1 penalty 0.0003": [
+     0.86947,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.8675,
+     23
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.86735,
+     25
+    ],
+    "[256] rate 0.2 penalty 0.0001": [
+     0.87095,
+     12
+    ],
+    "[256] rate 0.2 penalty 0.0003": [
+     0.86972,
+     12
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.86696,
+     23
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.8663,
+     23
+    ],
+    "[64, 32] rate 0.05 penalty 0.0001": [
+     0.87233,
+     23
+    ],
+    "[64, 32] rate 0.05 penalty 0.0003": [
+     0.87207,
+     23
+    ],
+    "[64, 32] rate 0.05 penalty 0.001": [
+     0.8711,
+     23
+    ],
+    "[64, 32] rate 0.05 penalty 0.003": [
+     0.87106,
+     25
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.87139,
+     12
+    ],
+    "[64, 32] rate 0.1 penalty 0.0003": [
+     0.87093,
+     22
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.86918,
+     23
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.86837,
+     23
+    ],
+    "[64, 32] rate 0.2 penalty 0.0001": [
+     0.87044,
+     12
+    ],
+    "[64, 32] rate 0.2 penalty 0.0003": [
+     0.86952,
+     12
+    ],
+    "[64, 32] rate 0.2 penalty 0.001": [
+     0.86775,
+     18
+    ],
+    "[64, 32] rate 0.2 penalty 0.003": [
+     0.86802,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.0001": [
+     0.87131,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.0003": [
+     0.87089,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.001": [
+     0.8696,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.003": [
+     0.86915,
+     25
+    ],
+    "[256, 64] rate 0.1 penalty 0.0001": [
+     0.87135,
+     12
+    ],
+    "[256, 64] rate 0.1 penalty 0.0003": [
+     0.8707,
+     12
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.86837,
+     18
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.86682,
+     22
+    ],
+    "[256, 64] rate 0.2 penalty 0.0001": [
+     0.87323,
+     12
+    ],
+    "[256, 64] rate 0.2 penalty 0.0003": [
+     0.87159,
+     12
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.86775,
+     12
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.8665,
+     22
+    ],
+    "[256] rate 0.4 penalty 0.003": [
+     0.86788,
+     22
+    ],
+    "[256] rate 0.2 penalty 0.009": [
+     0.87794,
+     25
+    ],
+    "[512] rate 0.2 penalty 0.003": [
+     0.86595,
+     23
+    ],
+    "[512] rate 0.2 penalty 0.009": [
+     0.87782,
+     25
+    ],
+    "[512] rate 0.1 penalty 0.003": [
+     0.86682,
+     23
+    ],
+    "[512] rate 0.4 penalty 0.003": [
+     0.86704,
+     22
+    ],
+    "[512] rate 0.2 penalty 0.001": [
+     0.86792,
+     12
+    ],
+    "[1024] rate 0.2 penalty 0.003": [
+     0.8655,
+     23
+    ],
+    "[1024] rate 0.2 penalty 0.009": [
+     0.87769,
+     25
+    ],
+    "[1024] rate 0.1 penalty 0.003": [
+     0.86655,
+     25
+    ],
+    "[1024] rate 0.4 penalty 0.003": [
+     0.86685,
+     22
+    ],
+    "[1024] rate 0.2 penalty 0.001": [
+     0.86903,
+     12
+    ],
+    "[2048] rate 0.2 penalty 0.003": [
+     0.86543,
+     23
+    ],
+    "[2048] rate 0.2 penalty 0.009": [
+     0.87763,
+     25
+    ],
+    "[2048] rate 0.1 penalty 0.003": [
+     0.86617,
+     25
+    ],
+    "[2048] rate 0.4 penalty 0.003": [
+     0.86663,
+     22
+    ],
+    "[2048] rate 0.2 penalty 0.001": [
+     0.87129,
+     12
+    ]
+   },
+   "training": {
+    "log loss": 0.8441539385895824,
+    "log loss of whether": 0.6020625067097934,
+    "log loss of when, among returning": 0.5252820401356393,
+    "ROC-AUC NO": 0.7339555515291594,
+    "ROC-AUC >30": 0.7000979026278789,
+    "ROC-AUC <30": 0.6994347129557685,
+    "ROC-AUC <30 against >30": 0.6564682401311448
+   },
+   "same settings, hidden layer": {
+    "codes only": {
+     "log loss": 0.8573422733359457,
+     "log loss of whether": 0.6107904998564551,
+     "log loss of when, among returning": 0.533536176163381,
+     "ROC-AUC NO": 0.7199043396711784,
+     "ROC-AUC >30": 0.6795151691774177,
+     "ROC-AUC <30": 0.6899872830462064,
+     "ROC-AUC <30 against >30": 0.6310854771191896
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8574433821062514,
+     "log loss of whether": 0.6110676217439102,
+     "log loss of when, among returning": 0.5331552851068975,
+     "ROC-AUC NO": 0.7193423254335802,
+     "ROC-AUC >30": 0.6788641499762529,
+     "ROC-AUC <30": 0.6907333651877785,
+     "ROC-AUC <30 against >30": 0.6321169562096977
+    },
+    "levels in random order": {
+     "log loss": 0.8587392681895917,
+     "log loss of whether": 0.6119296755354207,
+     "log loss of when, among returning": 0.5340940949106658,
+     "ROC-AUC NO": 0.718426585906647,
+     "ROC-AUC >30": 0.6774804841940114,
+     "ROC-AUC <30": 0.6889306498545102,
+     "ROC-AUC <30 against >30": 0.6292040598629877
+    }
+   },
+   "same settings, no hidden layer": {
+    "codes only": {
+     "log loss": 0.8731822778322299,
+     "log loss of whether": 0.6256421681222745,
+     "log loss of when, among returning": 0.5356749283034453,
+     "ROC-AUC NO": 0.7015349955567893,
+     "ROC-AUC >30": 0.660408650322055,
+     "ROC-AUC <30": 0.683518035494272,
+     "ROC-AUC <30 against >30": 0.6247657207182276
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8727632683915568,
+     "log loss of whether": 0.6253374813455364,
+     "log loss of when, among returning": 0.5354275349219098,
+     "ROC-AUC NO": 0.7016575198743866,
+     "ROC-AUC >30": 0.6607356042501762,
+     "ROC-AUC <30": 0.6833211893226443,
+     "ROC-AUC <30 against >30": 0.6258512613502774
+    },
+    "levels in random order": {
+     "log loss": 0.8734321027401203,
+     "log loss of whether": 0.6257959588806417,
+     "log loss of when, among returning": 0.5358827454778853,
+     "ROC-AUC NO": 0.7009584639932528,
+     "ROC-AUC >30": 0.6599482300726717,
+     "ROC-AUC <30": 0.6821512236158211,
+     "ROC-AUC <30 against >30": 0.6239420194125544
+    }
+   }
+  },
+  "fold 3": {
+   "chosen": {
+    "hidden": [
+     1024,
+     256
+    ],
+    "rate": 0.2,
+    "penalty": 0.003,
+    "epochs": 21,
+    "cross-entropy": 0.8623335361480713
+   },
+   "factors": [
+    1.0,
+    1.5295904196633787,
+    4.4816890703380645
+   ],
+   "inner urgency": 0.4820189739985706,
+   "inner cross-entropy and epochs": {
+    "[64] rate 0.05 penalty 0.0001": [
+     0.8696,
+     25
+    ],
+    "[64] rate 0.05 penalty 0.0003": [
+     0.86948,
+     25
+    ],
+    "[64] rate 0.05 penalty 0.001": [
+     0.86922,
+     25
+    ],
+    "[64] rate 0.05 penalty 0.003": [
+     0.87005,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.86729,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.0003": [
+     0.86677,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.8656,
+     24
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.86613,
+     24
+    ],
+    "[64] rate 0.2 penalty 0.0001": [
+     0.86737,
+     21
+    ],
+    "[64] rate 0.2 penalty 0.0003": [
+     0.86595,
+     21
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.86361,
+     21
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.86463,
+     24
+    ],
+    "[256] rate 0.05 penalty 0.0001": [
+     0.86869,
+     24
+    ],
+    "[256] rate 0.05 penalty 0.0003": [
+     0.86855,
+     24
+    ],
+    "[256] rate 0.05 penalty 0.001": [
+     0.86823,
+     24
+    ],
+    "[256] rate 0.05 penalty 0.003": [
+     0.86898,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.86688,
+     21
+    ],
+    "[256] rate 0.1 penalty 0.0003": [
+     0.866,
+     21
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.86434,
+     24
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.86476,
+     24
+    ],
+    "[256] rate 0.2 penalty 0.0001": [
+     0.8684,
+     11
+    ],
+    "[256] rate 0.2 penalty 0.0003": [
+     0.86736,
+     11
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.86281,
+     21
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.86317,
+     24
+    ],
+    "[64, 32] rate 0.05 penalty 0.0001": [
+     0.86989,
+     24
+    ],
+    "[64, 32] rate 0.05 penalty 0.0003": [
+     0.86965,
+     24
+    ],
+    "[64, 32] rate 0.05 penalty 0.001": [
+     0.86894,
+     24
+    ],
+    "[64, 32] rate 0.05 penalty 0.003": [
+     0.86877,
+     24
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.86998,
+     21
+    ],
+    "[64, 32] rate 0.1 penalty 0.0003": [
+     0.86862,
+     21
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.86651,
+     21
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.86525,
+     24
+    ],
+    "[64, 32] rate 0.2 penalty 0.0001": [
+     0.8694,
+     14
+    ],
+    "[64, 32] rate 0.2 penalty 0.0003": [
+     0.86928,
+     11
+    ],
+    "[64, 32] rate 0.2 penalty 0.001": [
+     0.86519,
+     21
+    ],
+    "[64, 32] rate 0.2 penalty 0.003": [
+     0.8641,
+     24
+    ],
+    "[256, 64] rate 0.05 penalty 0.0001": [
+     0.86911,
+     24
+    ],
+    "[256, 64] rate 0.05 penalty 0.0003": [
+     0.86858,
+     21
+    ],
+    "[256, 64] rate 0.05 penalty 0.001": [
+     0.86722,
+     24
+    ],
+    "[256, 64] rate 0.05 penalty 0.003": [
+     0.86696,
+     24
+    ],
+    "[256, 64] rate 0.1 penalty 0.0001": [
+     0.86997,
+     14
+    ],
+    "[256, 64] rate 0.1 penalty 0.0003": [
+     0.86913,
+     21
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.86511,
+     21
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.86359,
+     24
+    ],
+    "[256, 64] rate 0.2 penalty 0.0001": [
+     0.87133,
+     8
+    ],
+    "[256, 64] rate 0.2 penalty 0.0003": [
+     0.86912,
+     11
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.8659,
+     21
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.8628,
+     21
+    ],
+    "[256, 64] rate 0.4 penalty 0.003": [
+     0.86443,
+     24
+    ],
+    "[256, 64] rate 0.2 penalty 0.009": [
+     0.87823,
+     24
+    ],
+    "[512, 128] rate 0.2 penalty 0.003": [
+     0.86244,
+     21
+    ],
+    "[512, 128] rate 0.2 penalty 0.009": [
+     0.8775,
+     24
+    ],
+    "[512, 128] rate 0.1 penalty 0.003": [
+     0.86296,
+     24
+    ],
+    "[512, 128] rate 0.4 penalty 0.003": [
+     0.86411,
+     24
+    ],
+    "[512, 128] rate 0.2 penalty 0.001": [
+     0.86697,
+     11
+    ],
+    "[1024, 256] rate 0.2 penalty 0.003": [
+     0.86233,
+     21
+    ],
+    "[1024, 256] rate 0.2 penalty 0.009": [
+     0.87722,
+     24
+    ],
+    "[1024, 256] rate 0.1 penalty 0.003": [
+     0.86273,
+     21
+    ],
+    "[1024, 256] rate 0.4 penalty 0.003": [
+     0.8634,
+     24
+    ],
+    "[1024, 256] rate 0.2 penalty 0.001": [
+     0.86656,
+     11
+    ],
+    "[2048, 512] rate 0.2 penalty 0.003": [
+     0.86285,
+     21
+    ],
+    "[2048, 512] rate 0.2 penalty 0.009": [
+     0.87687,
+     24
+    ]
+   },
+   "training": {
+    "log loss": 0.8385940504209811,
+    "log loss of whether": 0.5960769538035783,
+    "log loss of when, among returning": 0.5257538217039782,
+    "ROC-AUC NO": 0.7423972852973665,
+    "ROC-AUC >30": 0.7048439363768201,
+    "ROC-AUC <30": 0.7069357621396829,
+    "ROC-AUC <30 against >30": 0.6565660021622373
+   },
+   "same settings, hidden layer": {
+    "codes only": {
+     "log loss": 0.8631688591574791,
+     "log loss of whether": 0.6154378574951205,
+     "log loss of when, among returning": 0.5379310147616739,
+     "ROC-AUC NO": 0.7113561711591441,
+     "ROC-AUC >30": 0.6756408430515568,
+     "ROC-AUC <30": 0.6680063675587609,
+     "ROC-AUC <30 against >30": 0.6110612223985628
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8643268606882339,
+     "log loss of whether": 0.6166273842776705,
+     "log loss of when, among returning": 0.5378625598223448,
+     "ROC-AUC NO": 0.7101485479408562,
+     "ROC-AUC >30": 0.6746075638570116,
+     "ROC-AUC <30": 0.6672846904115611,
+     "ROC-AUC <30 against >30": 0.6114739419851712
+    },
+    "levels in random order": {
+     "log loss": 0.8643369500017932,
+     "log loss of whether": 0.6165047646672964,
+     "log loss of when, among returning": 0.5381507282212945,
+     "ROC-AUC NO": 0.7110277478192241,
+     "ROC-AUC >30": 0.6752446821844673,
+     "ROC-AUC <30": 0.667637318864399,
+     "ROC-AUC <30 against >30": 0.6111991279582583
+    }
+   },
+   "same settings, no hidden layer": {
+    "codes only": {
+     "log loss": 0.8785495098157684,
+     "log loss of whether": 0.6306679352068545,
+     "log loss of when, among returning": 0.538257973670299,
+     "ROC-AUC NO": 0.6931303699360789,
+     "ROC-AUC >30": 0.6612773872328284,
+     "ROC-AUC <30": 0.6577960504769673,
+     "ROC-AUC <30 against >30": 0.6102185258555284
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8781944160741608,
+     "log loss of whether": 0.6302927196181192,
+     "log loss of when, among returning": 0.5383016668922681,
+     "ROC-AUC NO": 0.6934355198432988,
+     "ROC-AUC >30": 0.6617706274169649,
+     "ROC-AUC <30": 0.6572661135445541,
+     "ROC-AUC <30 against >30": 0.6097752031997771
+    },
+    "levels in random order": {
+     "log loss": 0.8786526490712134,
+     "log loss of whether": 0.6306713707134642,
+     "log loss of when, among returning": 0.5384744735771603,
+     "ROC-AUC NO": 0.6929429569245886,
+     "ROC-AUC >30": 0.6607006265156736,
+     "ROC-AUC <30": 0.6576142527937459,
+     "ROC-AUC <30 against >30": 0.6102251987051911
+    }
+   }
+  },
+  "fold 4": {
+   "chosen": {
+    "hidden": [
+     1024,
+     256
+    ],
+    "rate": 0.2,
+    "penalty": 0.003,
+    "epochs": 23,
+    "cross-entropy": 0.8616461753845215
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.4816890703380645
+   ],
+   "inner urgency": 0.48215293334596526,
+   "inner cross-entropy and epochs": {
+    "[64] rate 0.05 penalty 0.0001": [
+     0.8696,
+     25
+    ],
+    "[64] rate 0.05 penalty 0.0003": [
+     0.86957,
+     25
+    ],
+    "[64] rate 0.05 penalty 0.001": [
+     0.86932,
+     25
+    ],
+    "[64] rate 0.05 penalty 0.003": [
+     0.87016,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.86669,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.0003": [
+     0.86618,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.86506,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.86606,
+     25
+    ],
+    "[64] rate 0.2 penalty 0.0001": [
+     0.86737,
+     22
+    ],
+    "[64] rate 0.2 penalty 0.0003": [
+     0.86609,
+     20
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.86374,
+     22
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.86488,
+     25
+    ],
+    "[256] rate 0.05 penalty 0.0001": [
+     0.86821,
+     25
+    ],
+    "[256] rate 0.05 penalty 0.0003": [
+     0.86804,
+     25
+    ],
+    "[256] rate 0.05 penalty 0.001": [
+     0.86773,
+     25
+    ],
+    "[256] rate 0.05 penalty 0.003": [
+     0.8686,
+     25
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.86686,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.0003": [
+     0.86605,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.86443,
+     25
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.8647,
+     25
+    ],
+    "[256] rate 0.2 penalty 0.0001": [
+     0.86877,
+     14
+    ],
+    "[256] rate 0.2 penalty 0.0003": [
+     0.86738,
+     14
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.86347,
+     23
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.86335,
+     25
+    ],
+    "[64, 32] rate 0.05 penalty 0.0001": [
+     0.86928,
+     25
+    ],
+    "[64, 32] rate 0.05 penalty 0.0003": [
+     0.86891,
+     22
+    ],
+    "[64, 32] rate 0.05 penalty 0.001": [
+     0.86839,
+     25
+    ],
+    "[64, 32] rate 0.05 penalty 0.003": [
+     0.86856,
+     25
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.86839,
+     20
+    ],
+    "[64, 32] rate 0.1 penalty 0.0003": [
+     0.86738,
+     20
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.86559,
+     23
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.86534,
+     23
+    ],
+    "[64, 32] rate 0.2 penalty 0.0001": [
+     0.86899,
+     16
+    ],
+    "[64, 32] rate 0.2 penalty 0.0003": [
+     0.86801,
+     16
+    ],
+    "[64, 32] rate 0.2 penalty 0.001": [
+     0.86461,
+     23
+    ],
+    "[64, 32] rate 0.2 penalty 0.003": [
+     0.86399,
+     23
+    ],
+    "[256, 64] rate 0.05 penalty 0.0001": [
+     0.86877,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.0003": [
+     0.86849,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.001": [
+     0.86722,
+     23
+    ],
+    "[256, 64] rate 0.05 penalty 0.003": [
+     0.86697,
+     25
+    ],
+    "[256, 64] rate 0.1 penalty 0.0001": [
+     0.86931,
+     14
+    ],
+    "[256, 64] rate 0.1 penalty 0.0003": [
+     0.86841,
+     16
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.86527,
+     23
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.86353,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.0001": [
+     0.86974,
+     9
+    ],
+    "[256, 64] rate 0.2 penalty 0.0003": [
+     0.86908,
+     9
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.86506,
+     16
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.86217,
+     23
+    ],
+    "[256, 64] rate 0.4 penalty 0.003": [
+     0.86365,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.009": [
+     0.87752,
+     25
+    ],
+    "[512, 128] rate 0.2 penalty 0.003": [
+     0.86166,
+     23
+    ],
+    "[512, 128] rate 0.2 penalty 0.009": [
+     0.8772,
+     25
+    ],
+    "[512, 128] rate 0.1 penalty 0.003": [
+     0.86285,
+     23
+    ],
+    "[512, 128] rate 0.4 penalty 0.003": [
+     0.86305,
+     23
+    ],
+    "[512, 128] rate 0.2 penalty 0.001": [
+     0.86649,
+     16
+    ],
+    "[1024, 256] rate 0.2 penalty 0.003": [
+     0.86165,
+     23
+    ],
+    "[1024, 256] rate 0.2 penalty 0.009": [
+     0.87689,
+     25
+    ],
+    "[1024, 256] rate 0.1 penalty 0.003": [
+     0.86245,
+     23
+    ],
+    "[1024, 256] rate 0.4 penalty 0.003": [
+     0.86284,
+     23
+    ],
+    "[1024, 256] rate 0.2 penalty 0.001": [
+     0.86694,
+     9
+    ],
+    "[2048, 512] rate 0.2 penalty 0.003": [
+     0.86178,
+     23
+    ],
+    "[2048, 512] rate 0.2 penalty 0.009": [
+     0.87659,
+     25
+    ]
+   },
+   "training": {
+    "log loss": 0.8372327848187533,
+    "log loss of whether": 0.5941804262812233,
+    "log loss of when, among returning": 0.5270101765939958,
+    "ROC-AUC NO": 0.7444194958398401,
+    "ROC-AUC >30": 0.7066681551228311,
+    "ROC-AUC <30": 0.7043021235320152,
+    "ROC-AUC <30 against >30": 0.65288534250362
+   },
+   "same settings, hidden layer": {
+    "codes only": {
+     "log loss": 0.8605598293061024,
+     "log loss of whether": 0.6135890320541226,
+     "log loss of when, among returning": 0.535888868708308,
+     "ROC-AUC NO": 0.713914034036645,
+     "ROC-AUC >30": 0.6752319056145271,
+     "ROC-AUC <30": 0.6804450742869911,
+     "ROC-AUC <30 against >30": 0.6214933818124584
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8607978121031885,
+     "log loss of whether": 0.6139317620704275,
+     "log loss of when, among returning": 0.5356615832582382,
+     "ROC-AUC NO": 0.7135829430816809,
+     "ROC-AUC >30": 0.6746512439353807,
+     "ROC-AUC <30": 0.6805693092847122,
+     "ROC-AUC <30 against >30": 0.6213286409753638
+    },
+    "levels in random order": {
+     "log loss": 0.8618128941541155,
+     "log loss of whether": 0.6148248757240907,
+     "log loss of when, among returning": 0.5359262360315828,
+     "ROC-AUC NO": 0.712867418673405,
+     "ROC-AUC >30": 0.6742989215866749,
+     "ROC-AUC <30": 0.6799699837651825,
+     "ROC-AUC <30 against >30": 0.6220084265856802
+    }
+   },
+   "same settings, no hidden layer": {
+    "codes only": {
+     "log loss": 0.8765279475370874,
+     "log loss of whether": 0.6289090186461884,
+     "log loss of when, among returning": 0.5372952152667642,
+     "ROC-AUC NO": 0.6983522187633259,
+     "ROC-AUC >30": 0.6620318758186928,
+     "ROC-AUC <30": 0.6710863086531842,
+     "ROC-AUC <30 against >30": 0.6145186895876901
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8758365153476302,
+     "log loss of whether": 0.6283661989670721,
+     "log loss of when, among returning": 0.5369727488418722,
+     "ROC-AUC NO": 0.6989499381493612,
+     "ROC-AUC >30": 0.6625367219609398,
+     "ROC-AUC <30": 0.6711526997396603,
+     "ROC-AUC <30 against >30": 0.6145239717056081
+    },
+    "levels in random order": {
+     "log loss": 0.8762760933444206,
+     "log loss of whether": 0.6288265924450418,
+     "log loss of when, among returning": 0.5369275824303577,
+     "ROC-AUC NO": 0.6981647994990945,
+     "ROC-AUC >30": 0.6616735538681927,
+     "ROC-AUC <30": 0.6717396258359678,
+     "ROC-AUC <30 against >30": 0.6157617480043929
+    }
+   }
+  },
+  "fold 5": {
+   "chosen": {
+    "hidden": [
+     512,
+     128
+    ],
+    "rate": 0.2,
+    "penalty": 0.003,
+    "epochs": 23,
+    "cross-entropy": 0.8641268014907837
+   },
+   "factors": [
+    1.0,
+    1.608014197485783,
+    4.711470182590742
+   ],
+   "inner urgency": 0.48055834759282035,
+   "inner cross-entropy and epochs": {
+    "[64] rate 0.05 penalty 0.0001": [
+     0.87047,
+     22
+    ],
+    "[64] rate 0.05 penalty 0.0003": [
+     0.87038,
+     22
+    ],
+    "[64] rate 0.05 penalty 0.001": [
+     0.87015,
+     22
+    ],
+    "[64] rate 0.05 penalty 0.003": [
+     0.87091,
+     25
+    ],
+    "[64] rate 0.1 penalty 0.0001": [
+     0.86849,
+     23
+    ],
+    "[64] rate 0.1 penalty 0.0003": [
+     0.86807,
+     22
+    ],
+    "[64] rate 0.1 penalty 0.001": [
+     0.86691,
+     23
+    ],
+    "[64] rate 0.1 penalty 0.003": [
+     0.86756,
+     23
+    ],
+    "[64] rate 0.2 penalty 0.0001": [
+     0.86929,
+     22
+    ],
+    "[64] rate 0.2 penalty 0.0003": [
+     0.86837,
+     23
+    ],
+    "[64] rate 0.2 penalty 0.001": [
+     0.86576,
+     23
+    ],
+    "[64] rate 0.2 penalty 0.003": [
+     0.86621,
+     23
+    ],
+    "[256] rate 0.05 penalty 0.0001": [
+     0.87018,
+     22
+    ],
+    "[256] rate 0.05 penalty 0.0003": [
+     0.86998,
+     22
+    ],
+    "[256] rate 0.05 penalty 0.001": [
+     0.86965,
+     22
+    ],
+    "[256] rate 0.05 penalty 0.003": [
+     0.87031,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.0001": [
+     0.86917,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.0003": [
+     0.86841,
+     22
+    ],
+    "[256] rate 0.1 penalty 0.001": [
+     0.86666,
+     23
+    ],
+    "[256] rate 0.1 penalty 0.003": [
+     0.86653,
+     23
+    ],
+    "[256] rate 0.2 penalty 0.0001": [
+     0.87103,
+     11
+    ],
+    "[256] rate 0.2 penalty 0.0003": [
+     0.86994,
+     11
+    ],
+    "[256] rate 0.2 penalty 0.001": [
+     0.86566,
+     23
+    ],
+    "[256] rate 0.2 penalty 0.003": [
+     0.86501,
+     23
+    ],
+    "[64, 32] rate 0.05 penalty 0.0001": [
+     0.87115,
+     23
+    ],
+    "[64, 32] rate 0.05 penalty 0.0003": [
+     0.87077,
+     22
+    ],
+    "[64, 32] rate 0.05 penalty 0.001": [
+     0.87037,
+     23
+    ],
+    "[64, 32] rate 0.05 penalty 0.003": [
+     0.87051,
+     23
+    ],
+    "[64, 32] rate 0.1 penalty 0.0001": [
+     0.87007,
+     22
+    ],
+    "[64, 32] rate 0.1 penalty 0.0003": [
+     0.86887,
+     23
+    ],
+    "[64, 32] rate 0.1 penalty 0.001": [
+     0.86741,
+     23
+    ],
+    "[64, 32] rate 0.1 penalty 0.003": [
+     0.86674,
+     23
+    ],
+    "[64, 32] rate 0.2 penalty 0.0001": [
+     0.87122,
+     11
+    ],
+    "[64, 32] rate 0.2 penalty 0.0003": [
+     0.86999,
+     17
+    ],
+    "[64, 32] rate 0.2 penalty 0.001": [
+     0.86657,
+     22
+    ],
+    "[64, 32] rate 0.2 penalty 0.003": [
+     0.86601,
+     23
+    ],
+    "[256, 64] rate 0.05 penalty 0.0001": [
+     0.87075,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.0003": [
+     0.87035,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.001": [
+     0.86898,
+     22
+    ],
+    "[256, 64] rate 0.05 penalty 0.003": [
+     0.86849,
+     23
+    ],
+    "[256, 64] rate 0.1 penalty 0.0001": [
+     0.8727,
+     17
+    ],
+    "[256, 64] rate 0.1 penalty 0.0003": [
+     0.87148,
+     17
+    ],
+    "[256, 64] rate 0.1 penalty 0.001": [
+     0.86797,
+     22
+    ],
+    "[256, 64] rate 0.1 penalty 0.003": [
+     0.86543,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.0001": [
+     0.87326,
+     8
+    ],
+    "[256, 64] rate 0.2 penalty 0.0003": [
+     0.87224,
+     11
+    ],
+    "[256, 64] rate 0.2 penalty 0.001": [
+     0.8687,
+     15
+    ],
+    "[256, 64] rate 0.2 penalty 0.003": [
+     0.86461,
+     23
+    ],
+    "[256, 64] rate 0.4 penalty 0.003": [
+     0.86572,
+     23
+    ],
+    "[256, 64] rate 0.2 penalty 0.009": [
+     0.87857,
+     23
+    ],
+    "[512, 128] rate 0.2 penalty 0.003": [
+     0.86413,
+     23
+    ],
+    "[512, 128] rate 0.2 penalty 0.009": [
+     0.87808,
+     23
+    ],
+    "[512, 128] rate 0.1 penalty 0.003": [
+     0.86502,
+     23
+    ],
+    "[512, 128] rate 0.4 penalty 0.003": [
+     0.86496,
+     23
+    ],
+    "[512, 128] rate 0.2 penalty 0.001": [
+     0.86887,
+     11
+    ],
+    "[1024, 256] rate 0.2 penalty 0.003": [
+     0.86425,
+     23
+    ],
+    "[1024, 256] rate 0.2 penalty 0.009": [
+     0.8778,
+     23
+    ]
+   },
+   "training": {
+    "log loss": 0.8402495608488276,
+    "log loss of whether": 0.5962882954948353,
+    "log loss of when, among returning": 0.5289761692955909,
+    "ROC-AUC NO": 0.7406293060453183,
+    "ROC-AUC >30": 0.7024378984535119,
+    "ROC-AUC <30": 0.6997533008144643,
+    "ROC-AUC <30 against >30": 0.6471360811670913
+   },
+   "same settings, hidden layer": {
+    "codes only": {
+     "log loss": 0.859379306943019,
+     "log loss of whether": 0.6130253785730077,
+     "log loss of when, among returning": 0.5345696334058121,
+     "ROC-AUC NO": 0.7158278786158331,
+     "ROC-AUC >30": 0.6779911516769164,
+     "ROC-AUC <30": 0.6822466643565869,
+     "ROC-AUC <30 against >30": 0.6238536192215367
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8598542541608221,
+     "log loss of whether": 0.613557859189024,
+     "log loss of when, among returning": 0.534444790226753,
+     "ROC-AUC NO": 0.7150942578040558,
+     "ROC-AUC >30": 0.6772641263142196,
+     "ROC-AUC <30": 0.6829700967264775,
+     "ROC-AUC <30 against >30": 0.625545581608917
+    },
+    "levels in random order": {
+     "log loss": 0.8609972512665182,
+     "log loss of whether": 0.6147118903352031,
+     "log loss of when, among returning": 0.5344208471826332,
+     "ROC-AUC NO": 0.7135195727293686,
+     "ROC-AUC >30": 0.6757498379193295,
+     "ROC-AUC <30": 0.6827882170066344,
+     "ROC-AUC <30 against >30": 0.6253043750962342
+    }
+   },
+   "same settings, no hidden layer": {
+    "codes only": {
+     "log loss": 0.8756275212136089,
+     "log loss of whether": 0.6285866361189562,
+     "log loss of when, among returning": 0.5360602782146323,
+     "ROC-AUC NO": 0.6992734256638884,
+     "ROC-AUC >30": 0.662590348137902,
+     "ROC-AUC <30": 0.6736146642710106,
+     "ROC-AUC <30 against >30": 0.6179875991565187
+    },
+    "levels in ICD-9 order": {
+     "log loss": 0.8749984872021349,
+     "log loss of whether": 0.6281000317956807,
+     "log loss of when, among returning": 0.5357512164241008,
+     "ROC-AUC NO": 0.6991950154688203,
+     "ROC-AUC >30": 0.662631989559539,
+     "ROC-AUC <30": 0.6749077139957782,
+     "ROC-AUC <30 against >30": 0.6194498993048818
+    },
+    "levels in random order": {
+     "log loss": 0.8753332631367227,
+     "log loss of whether": 0.6285550314540864,
+     "log loss of when, among returning": 0.5354903399185252,
+     "ROC-AUC NO": 0.6991302037355634,
+     "ROC-AUC >30": 0.6628118167199482,
+     "ROC-AUC <30": 0.6743504162650771,
+     "ROC-AUC <30 against >30": 0.620080323680027
+    }
+   }
+  },
+  "with the best model and boosting": {
+   "best + old minus best": {
+    "urgency": [
+     0.000444052671674422,
+     [
+      0.0011086119213937207,
+      0.00030972826072489523,
+      0.0004437177803239267,
+      -9.297585891915316e-05,
+      0.0004511812548487204
+     ]
+    ],
+    "accuracy": [
+     -0.0005025764916334108,
+     [
+      0.002401091405184186,
+      -0.0006542361792607476,
+      -0.0006009943725072686,
+      0.0002184956573988428,
+      -0.0038772389689820663
+     ]
+    ],
+    "macro-F1": [
+     -0.001510602199738431,
+     [
+      0.001359926143422563,
+      -0.0044184093685668,
+      -0.0011174750575110859,
+      1.7983402848142926e-05,
+      -0.0033950361188849754
+     ]
+    ],
+    "recall <30": [
+     0.014515565288989285,
+     [
+      0.0,
+      0.03491755577109601,
+      0.010289073983341501,
+      0.0004894762604014113,
+      0.026881720430107503
+     ]
+    ],
+    "precision <30": [
+     -0.0025708149314380923,
+     [
+      0.0022752132759509824,
+      -0.006468655495776354,
+      -0.003363838666183089,
+      0.0014438019291967419,
+      -0.006740595700378743
+     ]
+    ],
+    "F2 <30": [
+     0.00839125948011995,
+     [
+      0.0012857322080589983,
+      0.019939198748439357,
+      0.00550297650681586,
+      0.0008308574676162972,
+      0.014397532469669239
+     ]
+    ],
+    "F1 >30": [
+     -0.012643594562635651,
+     [
+      -0.0013314839085357688,
+      -0.034989717311871726,
+      -0.008119065273162807,
+      -0.001968574098972109,
+      -0.016809132220635847
+     ]
+    ],
+    "F1 NO": [
+     0.005584493097538878,
+     [
+      0.0033715874646575994,
+      0.01597970334560672,
+      0.003947242107318671,
+      0.0008587890545984633,
+      0.0037651435155129365
+     ]
+    ],
+    "log loss": [
+     -1.9044980488303052e-05,
+     [
+      2.6880478776414307e-05,
+      -3.935454752601597e-05,
+      -5.369331197280225e-05,
+      -5.7649446112972846e-05,
+      2.859192439386149e-05
+     ]
+    ],
+    "log loss of whether": [
+     -1.9824835815129837e-05,
+     [
+      5.9442438443690904e-05,
+      -0.0001309450127705558,
+      -4.220808026667022e-05,
+      -2.384727786952645e-05,
+      3.8433753387412395e-05
+     ]
+    ],
+    "log loss of when, among returning": [
+     1.594005838301271e-06,
+     [
+      -7.059007581955434e-05,
+      0.00019820107521417718,
+      -2.493939920711341e-05,
+      -7.334553680626854e-05,
+      -2.135603418973453e-05
+     ]
+    ],
+    "ROC-AUC NO": [
+     1.8963516437264794e-05,
+     [
+      -0.00017422822850565733,
+      0.0001854785699874073,
+      0.00010494071306266228,
+      -1.7760818337708706e-05,
+      -3.61265402037958e-06
+     ]
+    ],
+    "ROC-AUC >30": [
+     3.63963251150734e-05,
+     [
+      -0.00019399895178195958,
+      0.00015943807528662202,
+      0.00012174001241838095,
+      2.934159739753639e-05,
+      6.546089225478724e-05
+     ]
+    ],
+    "ROC-AUC <30": [
+     -7.211651631700011e-05,
+     [
+      0.00015586826195301828,
+      -0.0003387910880635614,
+      3.4828989360913276e-05,
+      -0.00010732122138401579,
+      -0.00010516752345135494
+     ]
+    ],
+    "ROC-AUC <30 against >30": [
+     -0.000234201396258249,
+     [
+      6.17998051631874e-05,
+      -0.0010743502710034436,
+      -9.641117271275146e-05,
+      2.5798170121382746e-05,
+      -8.784351285962e-05
+     ]
+    ]
+   },
+   "best + new minus best": {
+    "urgency": [
+     0.00025019532529895193,
+     [
+      0.0012316665303005458,
+      -9.854881386556213e-05,
+      0.0004567063291830986,
+      0.00017166478014712938,
+      -0.000510512199270452
+     ]
+    ],
+    "accuracy": [
+     -0.00019541175306496682,
+     [
+      0.009276944065484405,
+      -0.0077963144695235576,
+      0.0,
+      -0.0010378543726443645,
+      -0.001419833988641317
+     ]
+    ],
+    "macro-F1": [
+     -0.0009525781815909018,
+     [
+      0.0046306802615054266,
+      -0.007612237664991861,
+      0.0003441090811043268,
+      -0.001502762738431973,
+      -0.0006226798471404282
+     ]
+    ],
+    "recall <30": [
+     0.008927691050852804,
+     [
+      -0.020944958597174823,
+      0.05334626576139673,
+      0.0009799118079372726,
+      0.010768477728830161,
+      0.0004887585532746819
+     ]
+    ],
+    "precision <30": [
+     -0.0014836086451340824,
+     [
+      0.00944066523055151,
+      -0.012451054318273341,
+      -1.0939085483718802e-05,
+      -0.003910002934512158,
+      -0.0004867121179527034
+     ]
+    ],
+    "F2 <30": [
+     0.005652007091076117,
+     [
+      -0.006773197727141467,
+      0.028442216208162452,
+      0.0006482894841213782,
+      0.005806381436521124,
+      0.00013634605371709574
+     ]
+    ],
+    "F1 >30": [
+     -0.00890091828974715,
+     [
+      0.0013389783461498772,
+      -0.03815112890451605,
+      0.0009554673964279892,
+      -0.009364668122974318,
+      0.0007167598361767502
+     ]
+    ],
+    "F1 NO": [
+     0.003999497174567846,
+     [
+      0.009129218971892894,
+      0.009413266254756691,
+      -0.00023363789300012705,
+      0.004073281026894748,
+      -0.00238464248770498
+     ]
+    ],
+    "log loss": [
+     -5.214434128197887e-05,
+     [
+      -0.00014301591733811847,
+      7.083030473453711e-05,
+      -3.5991348619646146e-05,
+      -7.262974262933763e-05,
+      -7.99150025573292e-05
+     ]
+    ],
+    "log loss of whether": [
+     -6.021690501916144e-05,
+     [
+      -0.0001428904827357469,
+      4.573346373870635e-05,
+      -3.71294089898111e-05,
+      -8.697365140863944e-05,
+      -7.98244457003161e-05
+     ]
+    ],
+    "log loss of when, among returning": [
+     1.748725130372719e-05,
+     [
+      -2.71925835404474e-07,
+      5.430937441497363e-05,
+      2.4712206617705235e-06,
+      3.112408889693885e-05,
+      -1.9650161964257506e-07
+     ]
+    ],
+    "ROC-AUC NO": [
+     6.780408369038149e-05,
+     [
+      7.701800843307183e-05,
+      -6.690047772761609e-05,
+      8.312111895680818e-05,
+      0.00011332578948886063,
+      0.0001324559793007829
+     ]
+    ],
+    "ROC-AUC >30": [
+     5.051719667652499e-05,
+     [
+      4.579402515736408e-05,
+      -5.032272420513184e-05,
+      7.034276133044415e-05,
+      2.5639436115110215e-05,
+      0.00016113248498483834
+     ]
+    ],
+    "ROC-AUC <30": [
+     2.2413959668865503e-05,
+     [
+      4.1518970487430806e-05,
+      -3.890452484056617e-05,
+      1.6721530359364856e-05,
+      0.00013621308131916976,
+      -4.3479258981071744e-05
+     ]
+    ],
+    "ROC-AUC <30 against >30": [
+     -7.676877884303935e-05,
+     [
+      -2.1538602045789723e-05,
+      -0.0003710209571267109,
+      -3.9500202026254705e-05,
+      9.72981430983344e-05,
+      -4.908227611477578e-05
+     ]
+    ]
+   },
+   "best + boosting minus best": {
+    "urgency": [
+     0.002797286260858245,
+     [
+      0.002735619743467199,
+      0.002492878021451539,
+      0.0014201157542623188,
+      0.0029534923749336417,
+      0.004384325410176526
+     ]
+    ],
+    "accuracy": [
+     -0.002753361832666723,
+     [
+      0.011077762619372544,
+      -0.004743212299640143,
+      -0.005791400316887962,
+      -0.008794450210302118,
+      -0.005515508955875936
+     ]
+    ],
+    "macro-F1": [
+     -0.00024642462344193206,
+     [
+      0.006458683591505254,
+      -0.00300759117086985,
+      -0.002286694302767789,
+      -0.0033790367096265816,
+      0.0009825154745493059
+     ]
+    ],
+    "recall <30": [
+     0.024121758752328037,
+     [
+      -0.021919142717973683,
+      0.04073714839961201,
+      0.02547770700636942,
+      0.04552129221732748,
+      0.030791788856304958
+     ]
+    ],
+    "precision <30": [
+     -0.002409237781662926,
+     [
+      0.011317785199294689,
+      -0.007415964778809653,
+      -0.006928869743810295,
+      -0.009931461714715983,
+      0.0009123221297266115
+     ]
+    ],
+    "F2 <30": [
+     0.015226738095030978,
+     [
+      -0.006399827845922135,
+      0.02312719595279983,
+      0.013759922588797657,
+      0.02550763233383757,
+      0.02013876744564197
+     ]
+    ],
+    "F1 >30": [
+     -0.0076038354617843475,
+     [
+      0.004871756028047347,
+      -0.02089703158531947,
+      -0.006905396901014438,
+      -0.015324510445559603,
+      0.00023600559492442663
+     ]
+    ],
+    "F1 NO": [
+     0.0007689561493279928,
+     [
+      0.009734931048275941,
+      0.005248469696874092,
+      -0.0025941784249963185,
+      -0.0013226447634769878,
+      -0.0072217968100367624
+     ]
+    ],
+    "log loss": [
+     -0.0009941001363163115,
+     [
+      -0.001201896191997176,
+      -0.000698481693202635,
+      -0.0005124521448884867,
+      -0.0010666884707578594,
+      -0.0014909821807354007
+     ]
+    ],
+    "log loss of whether": [
+     -0.0005817272285106201,
+     [
+      -0.0006752124109123958,
+      -0.00019456316754651315,
+      -0.0002475963469339426,
+      -0.0008015821338487328,
+      -0.000989682083311516
+     ]
+    ],
+    "log loss of when, among returning": [
+     -0.0008940795767934162,
+     [
+      -0.0011417816501099187,
+      -0.0010904758845665663,
+      -0.0005751163447573759,
+      -0.0005752402168773818,
+      -0.0010877837876558383
+     ]
+    ],
+    "ROC-AUC NO": [
+     0.0005813678489381635,
+     [
+      0.0005652141567993318,
+      9.75734110321147e-05,
+      0.00011440868671686033,
+      0.0008904426502697182,
+      0.0012392003398727924
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0007120539328276055,
+     [
+      0.0008219601677148525,
+      0.00020348679751303056,
+      0.0003835349063801008,
+      0.0011792959072133291,
+      0.0009719918853167142
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.001358217473493495,
+     [
+      0.001432299711528362,
+      0.0016294025265897183,
+      0.0012218768715684947,
+      0.00012227877803794307,
+      0.0023852294797429563
+     ]
+    ],
+    "ROC-AUC <30 against >30": [
+     0.0024502005947871774,
+     [
+      0.002460195445689206,
+      0.003398996557300471,
+      0.0024912739068261303,
+      0.0004276984464909317,
+      0.003472838617629148
+     ]
+    ]
+   },
+   "best + new + boosting minus best": {
+    "urgency": [
+     0.0025505247655504435,
+     [
+      0.0018701133782892954,
+      0.0018166085303414348,
+      0.0020237592690491857,
+      0.003370764078233668,
+      0.003671378571838635
+     ]
+    ],
+    "accuracy": [
+     -0.0029283346609011,
+     [
+      0.00840381991814465,
+      -0.003598298985934001,
+      -0.008359285363055302,
+      -0.008357458895504433,
+      -0.002730449978156413
+     ]
+    ],
+    "macro-F1": [
+     -0.0001827272133301361,
+     [
+      0.005653473655151897,
+      -0.0027561925880750238,
+      -0.0021985601871945537,
+      -0.002844721708630149,
+      0.001232364762097149
+     ]
+    ],
+    "recall <30": [
+     0.022081561330873058,
+     [
+      -0.022406234778373113,
+      0.03443258971871971,
+      0.03037726604605584,
+      0.04552129221732748,
+      0.022482893450635366
+     ]
+    ],
+    "precision <30": [
+     -0.001735724182162207,
+     [
+      0.011364679812862127,
+      -0.0056075333740693845,
+      -0.006562994119007293,
+      -0.008922893871087828,
+      0.0010501206404913421
+     ]
+    ],
+    "F2 <30": [
+     0.014246560321069334,
+     [
+      -0.006661742532597104,
+      0.020008131931314566,
+      0.016983574218730035,
+      0.025955631058900475,
+      0.014947206928998702
+     ]
+    ],
+    "F1 >30": [
+     -0.005979955520503644,
+     [
+      0.00812851935185921,
+      -0.020855712310148045,
+      -0.002382018556188248,
+      -0.014272239270102571,
+      -0.0005183268179385636
+     ]
+    ],
+    "F1 NO": [
+     -0.0006150305039143821,
+     [
+      0.004143563315605614,
+      0.006297405969857617,
+      -0.008530277855394175,
+      -0.0015710995540967332,
+      -0.0034147443955442336
+     ]
+    ],
+    "log loss": [
+     -0.0010241992439446346,
+     [
+      -0.0012747622393914915,
+      -0.0006559872782189169,
+      -0.0004975383445144921,
+      -0.0011701885767989584,
+      -0.001522519780799314
+     ]
+    ],
+    "log loss of whether": [
+     -0.0005819418841253477,
+     [
+      -0.0006836264609867415,
+      -0.00016725989300436783,
+      -0.0002528397927258341,
+      -0.00081828360444125,
+      -0.0009876996694685447
+     ]
+    ],
+    "log loss of when, among returning": [
+     -0.0009589106980073981,
+     [
+      -0.001281505162577301,
+      -0.0010576023713554372,
+      -0.0005313462561853388,
+      -0.0007635799844677438,
+      -0.0011605197154511693
+     ]
+    ],
+    "ROC-AUC NO": [
+     0.0005811440941661638,
+     [
+      0.0005578802496635227,
+      6.192584215081176e-05,
+      0.00012668821599892688,
+      0.0009085997546151026,
+      0.0012506264084024554
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0006920921494044441,
+     [
+      0.0007417321802934973,
+      0.00021068882895114438,
+      0.0003119965545973491,
+      0.001303278925478324,
+      0.0008927642577019057
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.0014432777242937346,
+     [
+      0.002126088593281006,
+      0.0013322267686962652,
+      0.0013996674132804587,
+      0.00010027883052499131,
+      0.002258127015685951
+     ]
+    ],
+    "ROC-AUC <30 against >30": [
+     0.0024375811419004912,
+     [
+      0.003019361909400886,
+      0.0028533152351926105,
+      0.0025778675535983453,
+      0.0004069527369868764,
+      0.0033304082743237373
+     ]
+    ]
+   },
+   "best + new + boosting minus best + new": {
+    "urgency": [
+     0.0023003294402514918,
+     [
+      0.0006384468479887495,
+      0.001915157344206997,
+      0.001567052939866087,
+      0.0031990992980865385,
+      0.004181890771109087
+     ]
+    ],
+    "accuracy": [
+     -0.0027329229078361327,
+     [
+      -0.0008731241473397544,
+      0.004198015483589557,
+      -0.008359285363055302,
+      -0.007319604522860068,
+      -0.001310615989515096
+     ]
+    ],
+    "macro-F1": [
+     0.0007698509682607657,
+     [
+      0.0010227933936464706,
+      0.004856045076916837,
+      -0.0025426692682988805,
+      -0.001341958970198176,
+      0.0018550446092375772
+     ]
+    ],
+    "recall <30": [
+     0.013153870280020252,
+     [
+      -0.00146127618119829,
+      -0.01891367604267702,
+      0.029397354238118567,
+      0.03475281448849732,
+      0.021994134897360684
+     ]
+    ],
+    "precision <30": [
+     -0.00025211553702812474,
+     [
+      0.001924014582310618,
+      0.006843520944203957,
+      -0.006552055033523574,
+      -0.00501289093657567,
+      0.0015368327584440455
+     ]
+    ],
+    "F2 <30": [
+     0.008594553229993218,
+     [
+      0.00011145519454436315,
+      -0.008434084276847886,
+      0.016335284734608657,
+      0.02014924962237935,
+      0.014810860875281606
+     ]
+    ],
+    "F1 >30": [
+     0.002920962769243507,
+     [
+      0.006789541005709332,
+      0.017295416594368007,
+      -0.003337485952616237,
+      -0.0049075711471282535,
+      -0.0012350866541153138
+     ]
+    ],
+    "F1 NO": [
+     -0.004614527678482227,
+     [
+      -0.00498565565628728,
+      -0.0031158602848990746,
+      -0.008296639962394048,
+      -0.0056443805809914815,
+      -0.0010301019078392537
+     ]
+    ],
+    "log loss": [
+     -0.0009720549026626557,
+     [
+      -0.001131746322053373,
+      -0.000726817582953454,
+      -0.00046154699589484594,
+      -0.0010975588341696207,
+      -0.0014426047782419849
+     ]
+    ],
+    "log loss of whether": [
+     -0.0005217249791061862,
+     [
+      -0.0005407359782509946,
+      -0.00021299335674307418,
+      -0.00021571038373602303,
+      -0.0007313099530326106,
+      -0.0009078752237682286
+     ]
+    ],
+    "log loss of when, among returning": [
+     -0.0009763979493111252,
+     [
+      -0.0012812332367418966,
+      -0.0011119117457704109,
+      -0.0005338174768471093,
+      -0.0007947040733646826,
+      -0.0011603232138315267
+     ]
+    ],
+    "ROC-AUC NO": [
+     0.0005133400104757824,
+     [
+      0.00048086224123045085,
+      0.00012882631987842785,
+      4.3567097042118696e-05,
+      0.0007952739651262419,
+      0.0011181704291016725
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0006415749527279191,
+     [
+      0.0006959381551361332,
+      0.0002610115531562762,
+      0.00024165379326690495,
+      0.0012776394893632137,
+      0.0007316317727170674
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.001420863764624869,
+     [
+      0.002084569622793575,
+      0.0013711312935368314,
+      0.0013829458829210939,
+      -3.5934250794178446e-05,
+      0.002301606274667023
+     ]
+    ],
+    "ROC-AUC <30 against >30": [
+     0.0025143499207435304,
+     [
+      0.003040900511446676,
+      0.0032243361923193214,
+      0.0026173677556246,
+      0.000309654593888542,
+      0.003379490550438513
+     ]
+    ]
+   },
+   "new minus old, alone": {
+    "log loss": [
+     0.002176563383144714,
+     [
+      0.00045020830743491835,
+      0.005164093179049978,
+      0.0028577224284627167,
+      0.0016754034329267142,
+      0.0007353895678492428
+     ]
+    ],
+    "log loss of whether": [
+     0.001816120354068995,
+     [
+      0.0002304279321702074,
+      0.004537708847339839,
+      0.00257166222987959,
+      0.001040762289271746,
+      0.000700040471683594
+     ]
+    ],
+    "log loss of when, among returning": [
+     0.00078137710351458,
+     [
+      0.0004764551492635327,
+      0.001355490964160544,
+      0.0006211602579978548,
+      0.001377074246401655,
+      7.67048997493136e-05
+     ]
+    ],
+    "ROC-AUC NO": [
+     -0.0018647461325380864,
+     [
+      -0.00040011736168776846,
+      -0.0049256844452807425,
+      -0.002503137587944515,
+      -0.0006189507091058921,
+      -0.0008758405586715146
+     ]
+    ],
+    "ROC-AUC >30": [
+     -0.0016962397510502214,
+     [
+      -0.0005609145702306639,
+      -0.003633169979235129,
+      -0.0018942094269810417,
+      -0.0014920760226478924,
+      -0.0009008287561563799
+     ]
+    ],
+    "ROC-AUC <30": [
+     -0.0018747291935717891,
+     [
+      -0.0011852513600980608,
+      -0.004391742946543986,
+      -0.0031294268745183373,
+      -0.0009151797591333555,
+      0.00024795497243479403
+     ]
+    ],
+    "ROC-AUC <30 against >30": [
+     -0.0013960654496920854,
+     [
+      -0.0001847144422797431,
+      -0.0026356324686209742,
+      -0.003201127051978059,
+      -0.002385373830795512,
+      0.0014265205452138607
+     ]
+    ]
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.005730420567692018,
+    0.003362912604480295,
+    0.007245527590432288,
+    0.005890986375264418,
+    0.015375365425435716
+   ],
+   "recall NO": [
+    -0.012560777957860592,
+    -0.02868437056557882,
+    -0.01822969414624276,
+    -0.016514690982776137,
+    -0.06401296465106865
+   ],
+   "F1 NO": [
+    -0.00416735363940457,
+    -0.013869338216036864,
+    -0.007947219401515326,
+    -0.0069574978499827855,
+    -0.03205850408068989
+   ],
+   "F2 NO": [
+    -0.0093666103769382,
+    -0.02302230205446565,
+    -0.014580562489552085,
+    -0.013021421699608626,
+    -0.052678999655063063
+   ],
+   "ROC-AUC NO": [
+    -0.00040011736168776846,
+    -0.004925666507892834,
+    -0.002503113557554504,
+    -0.0006189507091057811,
+    -0.0008758465597579201
+   ],
+   "precision >30": [
+    -0.007414270536313328,
+    -0.013055188677008278,
+    0.0012064846603190849,
+    -0.004452636307058777,
+    -0.016485984039713353
+   ],
+   "recall >30": [
+    0.04421874999999997,
+    0.005144995322731494,
+    0.0045397620538509265,
+    0.009383797309978126,
+    0.0189269513530424
+   ],
+   "F1 >30": [
+    0.022885767456930273,
+    -0.0030628156932734907,
+    0.0028347055837395496,
+    0.0030279680719252355,
+    0.0015741586090797233
+   ],
+   "F2 >30": [
+    0.03654812348462111,
+    0.0020513340188368367,
+    0.003848258123955728,
+    0.006963602451903694,
+    0.012066264079036937
+   ],
+   "ROC-AUC >30": [
+    -0.0005609276729560131,
+    -0.003633196120909954,
+    -0.0018942094269810417,
+    -0.0014920760226480034,
+    -0.0009008221943187511
+   ],
+   "precision <30": [
+    0.00854472034446599,
+    -0.01291141561018913,
+    -0.004179812940106359,
+    0.0038271968706030113,
+    -0.012500723499394933
+   ],
+   "recall <30": [
+    -0.027277155382367246,
+    0.004364694471386987,
+    0.022537971582557603,
+    0.01957905041605479,
+    0.036168132942326514
+   ],
+   "F1 <30": [
+    0.0005303732722795607,
+    -0.008678870508824765,
+    0.002521730398009403,
+    0.00795641859915358,
+    -0.001969703644961407
+   ],
+   "F2 <30": [
+    -0.01160795439067469,
+    -0.0026814447026329846,
+    0.011636046348840468,
+    0.0132507505484733,
+    0.014467020488401483
+   ],
+   "ROC-AUC <30": [
+    -0.0011852513600980608,
+    -0.0043917727356136416,
+    -0.0031294268745183373,
+    -0.0009151797591333555,
+    0.00024795497243479403
+   ],
+   "macro-F1": [
+    0.006416262363268366,
+    -0.008537008139378355,
+    -0.0008635944732555134,
+    0.00134229627369864,
+    -0.010818016372190487
+   ],
+   "accuracy": [
+    0.0056207366984992735,
+    -0.013139243266819256,
+    -0.005736764464841837,
+    -0.0034413066040313023,
+    -0.023864132809086946
+   ],
+   "urgency": [
+    0.002370153142283671,
+    -0.0065378662039810576,
+    0.0021745108436881933,
+    0.003107073590138565,
+    -0.005339108327736208
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.7041093821283271,
+   "recall NO": 0.5979595835869671,
+   "F1 NO": 0.6460813655688192,
+   "F2 NO": 0.6162034412710872,
+   "ROC-AUC NO": 0.7156465692231863,
+   "precision >30": 0.4766952803077295,
+   "recall >30": 0.4571703042185031,
+   "F1 >30": 0.4663784824450497,
+   "F2 >30": 0.4607296205033746,
+   "ROC-AUC >30": 0.677218879125301,
+   "precision <30": 0.21205552301806954,
+   "recall <30": 0.390932679224674,
+   "F1 <30": 0.27469905424692337,
+   "F2 <30": 0.33419551701932043,
+   "ROC-AUC <30": 0.6826341381674457,
+   "macro-F1": 0.4623863007535974,
+   "accuracy": 0.5256123839963647,
+   "urgency": 0.4822184550110631
+  },
+  "training urgency": 0.5060386416080571,
+  "urgency differences": {
+   "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": -0.0008450473911213674
+  }
+ },
+ "number_of_models": 95,
+ "margin": 0.0143610467820657
+}
