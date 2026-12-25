@@ -1,0 +1,189 @@
+{
+ "name": "naive_bayes_joined_with_kernels_has_no_leak__by_random_classes_given_to_whole_patients",
+ "kind": "verification",
+ "script": "verifications/naive_bayes_joined_with_kernels_has_no_leak__by_random_classes_given_to_whole_patients.py",
+ "conclusion": "B has no leak. Written before running:\n(1) RANDOM CLASSES. Every patient gets one random class (usual shares) for all visits, so nothing can be learned for new patients, but any answer or any visit of a scored patient that reaches training\nhelps a lot. B's own fit and predict run unchanged. The held-out inputs of the joining regression and the validation scores must then have ROC-AUC 0.5. Chance alone gives about +-0.02 here. A leak\nis shown by ROC-AUC above 0.53 in any class, or by inner urgency more than 0.01 above validation urgency.\n(2) POSITIVE CONTROL. The same parts, but trained on two thirds of the VISITS instead of patients, scored on the other visits of patients seen in training. ROC-AUC must be clearly above 0.53, otherwise (1)\ncannot see leaks and proves nothing.\n(3) VALIDATION ROWS TOGETHER. With real classes, 300 validation patients scored alone and in another order must get the same scores as inside the whole fold (difference below 0.001). A larger difference means\nthat something is learned from the validation rows. The saved run must be reproduced too.\n(4) REAL CLASSES: inner urgency of the join against validation urgency; more than 0.005 higher means that the cut-offs saw their own answers.",
+ "machine": "pc",
+ "seconds": 486.6,
+ "peak_memory_gb": 2.73,
+ "findings": {
+  "fold 1": {
+   "random classes": {
+    "held-out inputs of the joining regression, ROC-AUC": {
+     "naive Bayes with pairs": {
+      "NO": 0.49783652331361733,
+      ">30": 0.49909114567112656,
+      "<30": 0.5095705904218151
+     },
+     "kernels by question": {
+      "NO": 0.4965464585491963,
+      ">30": 0.497275213662786,
+      "<30": 0.5061914693583279
+     },
+     "general kernel": {
+      "NO": 0.49777393034992756,
+      ">30": 0.500015843835488,
+      "<30": 0.5132659983508481
+     }
+    },
+    "validation, ROC-AUC": {
+     "NO": 0.49900411759348406,
+     ">30": 0.4935248565139846,
+     "<30": 0.5136845832075163
+    },
+    "inner urgency": 0.33412966358560153,
+    "validation urgency": 0.33059977830052034,
+    "C": {
+     "whether": 1e-05,
+     "when": 1e-05
+    },
+    "factors": [
+     1.0,
+     1.5295904196633785,
+     4.830741618110278
+    ]
+   },
+   "control, visits of the same patients on both sides, ROC-AUC": {
+    "naive Bayes with pairs": {
+     "NO": 0.5449691388002957,
+     ">30": 0.5446660012949038,
+     "<30": 0.550842609555207
+    },
+    "kernels by question": {
+     "NO": 0.5732982552236341,
+     ">30": 0.5575471973746643,
+     "<30": 0.5596610404002911
+    }
+   },
+   "real classes": {
+    "held-out inputs of the joining regression, ROC-AUC": {
+     "naive Bayes with pairs": {
+      "NO": 0.7112712394418201,
+      ">30": 0.6751689167042004,
+      "<30": 0.6819988201020359
+     },
+     "kernels by question": {
+      "NO": 0.7142939470393807,
+      ">30": 0.6762926551649228,
+      "<30": 0.6840662603329053
+     },
+     "general kernel": {
+      "NO": 0.7132455627420213,
+      ">30": 0.6747163813731496,
+      "<30": 0.6779847071215946
+     }
+    },
+    "validation, ROC-AUC": {
+     "NO": 0.7233126668943214,
+     ">30": 0.6845883385744235,
+     "<30": 0.703320912964743
+    },
+    "inner urgency": 0.4844451508928315,
+    "validation urgency": 0.5006166333296972,
+    "C": {
+     "whether": 1e-05,
+     "when": 1e-05
+    },
+    "factors": [
+     1.0,
+     1.4190675485932571,
+     4.0551999668446745
+    ]
+   },
+   "largest difference of a score when 300 patients are scored alone": 5.3084199396313814e-05,
+   "inner splits share a patient": false
+  },
+  "fold 2": {
+   "random classes": {
+    "held-out inputs of the joining regression, ROC-AUC": {
+     "naive Bayes with pairs": {
+      "NO": 0.5049357121060188,
+      ">30": 0.5024677044901026,
+      "<30": 0.5041180542187212
+     },
+     "kernels by question": {
+      "NO": 0.49595546143174757,
+      ">30": 0.49840588222745813,
+      "<30": 0.49572415418758514
+     },
+     "general kernel": {
+      "NO": 0.49523038974779926,
+      ">30": 0.49955066404866577,
+      "<30": 0.49747763042541837
+     }
+    },
+    "validation, ROC-AUC": {
+     "NO": 0.5114552714942476,
+     ">30": 0.5143861310209911,
+     "<30": 0.4953763093874576
+    },
+    "inner urgency": 0.3113870278940322,
+    "validation urgency": 0.3137357940974948,
+    "C": {
+     "whether": 0.1,
+     "when": 1e-05
+    },
+    "factors": [
+     1.0,
+     1.5683121854901685,
+     4.830741618110278
+    ]
+   },
+   "control, visits of the same patients on both sides, ROC-AUC": {
+    "naive Bayes with pairs": {
+     "NO": 0.5215694150637096,
+     ">30": 0.5113925279541361,
+     "<30": 0.525774462707297
+    },
+    "kernels by question": {
+     "NO": 0.5580333547908652,
+     ">30": 0.5524320830560228,
+     "<30": 0.5490815477899004
+    }
+   },
+   "real classes": {
+    "held-out inputs of the joining regression, ROC-AUC": {
+     "naive Bayes with pairs": {
+      "NO": 0.7098417959495953,
+      ">30": 0.6747467006131996,
+      "<30": 0.6830032872698883
+     },
+     "kernels by question": {
+      "NO": 0.711400768491872,
+      ">30": 0.6753948109409083,
+      "<30": 0.6856308217056053
+     },
+     "general kernel": {
+      "NO": 0.711166074830379,
+      ">30": 0.6739344149013042,
+      "<30": 0.6806158711792234
+     }
+    },
+    "validation, ROC-AUC": {
+     "NO": 0.7243194244117038,
+     ">30": 0.6840133018252955,
+     "<30": 0.698495085995086
+    },
+    "inner urgency": 0.48674674480578717,
+    "validation urgency": 0.49313476289716274,
+    "C": {
+     "whether": 1e-05,
+     "when": 0.01
+    },
+    "factors": [
+     1.0,
+     1.4918246976412701,
+     4.263114515168816
+    ]
+   },
+   "largest difference of a score when 300 patients are scored alone": 3.4713868098723566e-05,
+   "inner splits share a patient": false
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

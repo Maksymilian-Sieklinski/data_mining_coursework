@@ -1,0 +1,241 @@
+{
+ "name": "no_simpler_model_does_as_well_as_naive_bayes_joined_with_kernels__by_new_folds",
+ "kind": "verification",
+ "script": "verifications/no_simpler_model_does_as_well_as_naive_bayes_joined_with_kernels__by_new_folds.py",
+ "conclusion": "No simpler model does as well as B. SEEN BEFORE: on the usual folds B beats every simpler saved model on all 5 folds except its own kernel part (fold 2: -0.0006, average +0.0029).\nWritten before running: patients are dealt into 5 new folds, twice (seeds 101 and 102, as in an earlier exploration of B). Candidates: naive Bayes alone, the kernels alone, and the plain average of both without the joining\nregression; each gets cut-offs from its own inner predictions.\nThe conclusion is wrong for a candidate if B has higher urgency on fewer than 8 of the 10 new folds and the interval of B minus candidate, with patients drawn again, contains 0 in both partitions.\nIf the conclusion holds, B wins at least 8 of 10 against each part and the interval excludes 0. I expect that for both parts, and expect the plain average to tie.",
+ "machine": "laptop",
+ "seconds": 1016.1,
+ "peak_memory_gb": 2.87,
+ "findings": {
+  "seed 101": {
+   "average": {
+    "B": {
+     "urgency": 0.48916079784290795,
+     "ROC-AUC <30": 0.692423517361379,
+     "ROC-AUC NO": 0.7195134129415127
+    },
+    "naive Bayes with pairs": {
+     "urgency": 0.485358522128512,
+     "ROC-AUC <30": 0.6877886435956645,
+     "ROC-AUC NO": 0.7148103344862335
+    },
+    "kernels by question": {
+     "urgency": 0.4862709660149481,
+     "ROC-AUC <30": 0.6894088196936449,
+     "ROC-AUC NO": 0.7171675760826515
+    },
+    "plain average": {
+     "urgency": 0.48907321358105393,
+     "ROC-AUC <30": 0.6925012727850393,
+     "ROC-AUC NO": 0.7194791440552919
+    }
+   },
+   "B minus candidate by fold": {
+    "naive Bayes with pairs": {
+     "urgency": [
+      0.009394047610684908,
+      -0.0007286173840596599,
+      0.005125956935536136,
+      -0.000392131978310839,
+      0.005612123388128887
+     ],
+     "ROC-AUC <30": [
+      0.004510585631215314,
+      0.005768593741435679,
+      0.002384249198164934,
+      0.003244315105218276,
+      0.007266625152538175
+     ],
+     "ROC-AUC NO": [
+      0.006179332052663744,
+      0.004320291624617445,
+      0.003436778314822142,
+      0.0038324459528931154,
+      0.005746544331399539
+     ]
+    },
+    "kernels by question": {
+     "urgency": [
+      0.0033959244022289115,
+      -0.0012201996957205696,
+      0.0030493386061884453,
+      0.004644730656033158,
+      0.004579365171068717
+     ],
+     "ROC-AUC <30": [
+      0.002753932059039288,
+      0.0029971378661971526,
+      0.004581307642956611,
+      0.0039385323272226325,
+      0.0008025784432540428
+     ],
+     "ROC-AUC NO": [
+      0.0007770406428836418,
+      0.002492077175348384,
+      0.0031563256409090634,
+      0.003470913027350142,
+      0.0018328278078150184
+     ]
+    },
+    "plain average": {
+     "urgency": [
+      0.0017873085810268252,
+      -0.00039233027381174734,
+      0.0008802327156552381,
+      -0.0011703034855572447,
+      -0.000666986228043398
+     ],
+     "ROC-AUC <30": [
+      -2.1792220991301292e-05,
+      -0.00012043720821597326,
+      1.786642793344395e-05,
+      -0.00012790667158779634,
+      -0.0001365074454398041
+     ],
+     "ROC-AUC NO": [
+      2.0407914790965265e-05,
+      5.474490786261388e-05,
+      1.6881348964159493e-05,
+      2.2011886418815685e-05,
+      5.7298373068337405e-05
+     ]
+    }
+   },
+   "B minus candidate, patients drawn again: average, 2.5%, 97.5%": {
+    "naive Bayes with pairs": [
+     0.0037668801157679337,
+     0.0015676149017745985,
+     0.00603106436494315
+    ],
+    "kernels by question": [
+     0.002862505487835187,
+     0.0008762631165034715,
+     0.004898379639466404
+    ],
+    "plain average": [
+     0.0001333480477329626,
+     -0.0007979002106891785,
+     0.0010134247396634472
+    ]
+   }
+  },
+  "seed 102": {
+   "average": {
+    "B": {
+     "urgency": 0.4887381502953687,
+     "ROC-AUC <30": 0.6928763933860346,
+     "ROC-AUC NO": 0.7191120235394084
+    },
+    "naive Bayes with pairs": {
+     "urgency": 0.4841759883192854,
+     "ROC-AUC <30": 0.6885365243282735,
+     "ROC-AUC NO": 0.7142993473442014
+    },
+    "kernels by question": {
+     "urgency": 0.48576089691738583,
+     "ROC-AUC <30": 0.6895955267115603,
+     "ROC-AUC NO": 0.7171287101652494
+    },
+    "plain average": {
+     "urgency": 0.4885430402153982,
+     "ROC-AUC <30": 0.6929613120223518,
+     "ROC-AUC NO": 0.7191213638675888
+    }
+   },
+   "B minus candidate by fold": {
+    "naive Bayes with pairs": {
+     "urgency": [
+      6.243438020686609e-05,
+      0.004860007616382778,
+      0.003021425155565749,
+      0.004799484720218072,
+      0.01006745800804304
+     ],
+     "ROC-AUC <30": [
+      0.0054923880490501675,
+      0.0031624820967693923,
+      0.004913900388246795,
+      0.0034877591208591907,
+      0.004642815633879582
+     ],
+     "ROC-AUC NO": [
+      0.004760161104369498,
+      0.004767231539725358,
+      0.004688341101197091,
+      0.004632007012100869,
+      0.005215640218642514
+     ]
+    },
+    "kernels by question": {
+     "urgency": [
+      0.002011796698884072,
+      -0.0017683663317938358,
+      0.005689301805288094,
+      0.0036437706893304167,
+      0.005309764028205433
+     ],
+     "ROC-AUC <30": [
+      0.0027385457931194956,
+      0.003698164040065288,
+      0.002478010283711085,
+      0.004029511590330714,
+      0.0034601016651445438
+     ],
+     "ROC-AUC NO": [
+      0.0020454470721029683,
+      0.002063953580144773,
+      0.0020318055187857897,
+      0.0021735867210083137,
+      0.0016017739787539398
+     ]
+    },
+    "plain average": {
+     "urgency": [
+      -0.0008825653948623668,
+      0.0004555706775019597,
+      0.00029484759478975997,
+      0.0005193392661522189,
+      0.000588358256271071
+     ],
+     "ROC-AUC <30": [
+      -2.8377782279931374e-05,
+      -0.00034013159619350475,
+      8.07454078599612e-06,
+      -2.2782435386337063e-05,
+      -4.137590851216455e-05
+     ],
+     "ROC-AUC NO": [
+      1.3062024146748286e-06,
+      -3.161763573356069e-05,
+      1.0092763793601023e-05,
+      3.2963790627116296e-05,
+      -5.944676200408949e-05
+     ]
+    }
+   },
+   "B minus candidate, patients drawn again: average, 2.5%, 97.5%": {
+    "naive Bayes with pairs": [
+     0.004275500756588686,
+     0.0021194542753774775,
+     0.006488141148781998
+    ],
+    "kernels by question": [
+     0.002887153909756437,
+     0.0009084398216491959,
+     0.004845594709047565
+    ],
+    "plain average": [
+     0.00019090506808635955,
+     -0.0005130416112044276,
+     0.0008878725957486463
+    ]
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

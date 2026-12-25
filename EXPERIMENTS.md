@@ -6934,7 +6934,12 @@ Macro-F1: 0.471. Accuracy: 0.539.
 - By group, against the best joined model: patients sent to rehabilitation are ranked better on every fold (0.6804 against 0.6569), but there are only about 360 per fold and this was not predicted. Other groups are about the same.
 
 ### Verified
-"Not needed" for now. Case 2 of the verifier rule applies if this becomes the final model.
+**Holds, with one correction** (25 December 2026; the conclusion was that this is a sound choice as the final model).
+- **Settings fitted to these folds:** holds. Chosen again inside the training folds, urgency is 0.4891 instead of 0.4892 (-0.0010, 0.0000, +0.0006, -0.0007, +0.0006). None of 27 one-step moves costs more than 0.0016 on average. Slight optimism of about 0.0005, almost all from fold 4. (`verifications/settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_fold_1.py`, `verifications/settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_folds_2_and_3.py`, `verifications/settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_folds_4_and_5.py`)
+- **Leak or mistake:** none found. With a random class for every patient, ROC-AUC on validation is 0.494 to 0.514 (folds 1 and 2). The check is weak for naive Bayes, where the reading of the code counts more. (`verifications/naive_bayes_joined_with_kernels_has_no_leak__by_random_classes_given_to_whole_patients.py`)
+- **Simpler models:** it beats every simpler saved model on all folds except its own kernel part, `naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` (+0.0057, -0.0006, +0.0035, +0.0042, +0.0020), so by our rule that is "no clear difference"; patients drawn again give +0.0009 to +0.0050, and it wins 8 of 10 new folds. (`verifications/no_simpler_model_does_as_well_as_naive_bayes_joined_with_kernels__by_saved_predictions_of_all_models_and_luck_of_the_winner.py`, `verifications/no_simpler_model_does_as_well_as_naive_bayes_joined_with_kernels__by_new_folds.py`)
+- **Correction:** the joining regression is not needed. A plain average of the two parts ties (0.4889; on 10 new folds the join is ahead by 0.0001 to 0.0002, winning 6).
+- **Not shown:** design choices were made while looking at these patients; only the test file can measure that.
 
 ### Ideas this raises
 - Does it lose less than the best joined model on ways of recording it never saw?
@@ -7850,3 +7855,362 @@ Not needed
 
 ### Ideas this raises
 - A nested join of four parts.
+
+## ridge_regression_then_pca_then_ridge_regression__components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/ridge_regression_then_pca_then_ridge_regression__components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share.py
+**Lectures:** 2 (ridge), 5 (model selection), 8 (PCA)
+**Compared with:** ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+**Direction:** Kernel PCA
+**Researcher was in:** FOCUS
+**Motivated by:** `directions_of_weighted_rbf_kernel__by_curvedness_and_signal_along_the_spectrum` showed that kernel directions 1 to 50 are mostly copies of the columns. To say what bending is worth, kernel PCA needs a partner that differs only in the kernel, and none existed on 20,000 rows.
+
+### Hypothesis
+- What we expect: urgency within 0.01 of ridge on all columns of the same rows, on every fold.
+- Why we expect it: components are sums of columns, so they can say nothing new; and because columns were weighted first, rare facts such as died stay in the leading components, so little is lost.
+- What result would prove it wrong: a difference above 0.01 on any fold. The reason is wrong if unweighted PCA with 50 components ranks `<30` as well on every fold.
+
+### Setup
+- Input features: numbers standardised, the rest one-hot (categories under 50 rows merged, `?` is its own category), each column multiplied by the square root of the size of its ridge weights (ridge penalty 100).
+- Model: PCA, then ridge on three 0/1 targets.
+- Training choices: the final class is the largest score divided by the class share, as in the compared experiment.
+- Rows used: the same 20,000 random training rows per fold as all earlier 20,000-row kernel experiments.
+
+### Model selection
+- What was being chosen: number of components and penalty.
+- Values tried: 10, 20, 50, 100, 200, 300, 400 components; penalties 0, 1, 10, 100, 1,000, 10,000.
+- How the winner was picked: highest urgency on 5 inner splits.
+- Winner in each of the 5 folds: (300, 10), (200, 100), (300, 100), (300, 10), (200, 10).
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.458 | 0.466 | 0.463 | 0.452 | 0.453 | 0.455 |
+| Urgency score, training | 0.484 | - | - | - | - | - |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.000 | +0.002 | +0.000 | -0.002 | +0.001 | -0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.691 | 0.548 | 0.611 | - | 0.692 |
+| >30 | 0.442 | 0.353 | 0.393 | - | 0.648 |
+| <30 | 0.187 | 0.490 | 0.271 | 0.370 | 0.666 |
+
+Macro-F1: 0.425. Accuracy: 0.474.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 27,048 | 11,596 | 10,711 |
+| >30 | 9,561 | 11,304 | 11,124 |
+| <30 | 2,558 | 2,664 | 5,023 |
+
+### Status
+- **Prediction: Supported.** Urgency differs from ridge by at most 0.0016 on every fold (average +0.0001).
+- **Reason: Confirmed.** Ordinary components add nothing to the columns, and weighting keeps what matters when few components are used.
+
+### Explanation
+- Reason: weighting keeps the facts that matter in the leading components.
+  Test: the same model without weights, 50 components each (penalty 10 with weights, 100 without).
+  Result: ROC-AUC of `<30` 0.663 with weights against 0.647 without, higher on every fold (+0.011 to +0.020); urgency 0.455 against 0.443. Confirmed.
+- With 200 or more components the weights hardly matter: with chosen settings, urgency is 0.4579 with and 0.4574 without them.
+- **Compression helps by removing noise:** rejected. Inner urgency rises steadily with the number of components (0.428 with 10, 0.456 with 50, 0.461 with 300) and never falls.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Use it as the straight partner of kernel PCA.
+
+## ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+
+**Script:** experiments/ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share.py
+**Lectures:** 2, 5, 6 (kernels), 8 (PCA, kernel PCA)
+**Compared with:** ridge_regression_then_pca_then_ridge_regression__components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share; ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share; ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share
+**Direction:** Kernel PCA
+**Researcher was in:** FOCUS
+**Motivated by:** the spectrum exploration: curved signal is spread over directions 3 to 1000 and more, so kernel PCA should beat ordinary PCA, but only with hundreds of components. That was read off with fixed settings; here everything is chosen on training rows. It came before trying other classifiers, because first it must be clear what the components hold.
+
+### Hypothesis
+- What we expect: urgency higher than ordinary PCA on every fold, but not higher than kernel ridge on every fold.
+- Why we expect it: (a) the components are curved, so they hold combinations of columns that no sum expresses; (b) kernel ridge uses the same directions and only shrinks the small ones, so cutting them off can at best tie.
+- What result would prove it wrong: lower than ordinary PCA on any fold, or higher than kernel ridge on every fold. (a) is wrong if the gain in ROC-AUC of NO and `>30` survives when each component is replaced by its best approximation from single columns, each with any curve. (b) is wrong if a cut without a penalty does as well as shrinking.
+
+### Setup
+- Input features: as in the ordinary PCA partner.
+- Model: kernel PCA with an RBF kernel; the centred kernel's leading eigenvectors; new patients are placed by their kernel values with the training rows; then ridge.
+- Training choices: as in the partner. Only the kernel differs.
+- Rows used: the same 20,000 rows.
+
+### Model selection
+- What was being chosen: width, number of components, penalty.
+- Values tried: widths 0.125, 0.5, 2, 8 (times the median squared distance); 10 to 2,000 components; penalties 0, 0.1, 1, 3, 10, 30, 100.
+- How the winner was picked: highest urgency on 5 inner splits.
+- Winner in each of the 5 folds (width, components, penalty): (0.5, 1000, 10), (2, 2000, 10), (0.5, 500, 10), (2, 500, 3), (2, 2000, 3). 2,000 is the largest number tried, but the inner score is flat from 500 on (0.4683, 0.4681, 0.4684).
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.469 | 0.479 | 0.468 | 0.465 | 0.462 | 0.469 |
+| Urgency score, training | 0.505 | - | - | - | - | - |
+| Urgency score minus `ridge_regression_then_pca_then_ridge_regression__components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.011 | +0.012 | +0.005 | +0.013 | +0.009 | +0.014 |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | -0.001 | -0.003 | +0.000 | +0.001 | -0.005 | -0.000 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__random_20000_rows__largest_score_divided_by_class_share` | +0.011 | +0.014 | +0.005 | +0.012 | +0.009 | +0.013 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.696 | 0.565 | 0.623 | - | 0.701 |
+| >30 | 0.465 | 0.381 | 0.419 | - | 0.662 |
+| <30 | 0.190 | 0.470 | 0.271 | 0.363 | 0.670 |
+
+Macro-F1: 0.438. Accuracy: 0.490.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 27,876 | 11,149 | 10,330 |
+| >30 | 9,630 | 12,202 | 10,157 |
+| <30 | 2,557 | 2,873 | 4,815 |
+
+### Status
+- **Prediction: Supported.** Urgency beats ordinary PCA on all 5 folds (+0.0106) and shows no clear difference from kernel ridge (-0.0014).
+- **Reason: Partly confirmed.** Shrinking does beat cutting, but over half of the gain is curves of single columns, not combinations.
+
+### Explanation
+- Reason (a): the gain comes from combinations of columns.
+  Test: replace every component by what single columns, each with any curve, can say about it.
+  Result: ROC-AUC of NO is 0.6915 with ordinary PCA, 0.6970 straightened and 0.7013 for this model; of `>30` 0.6484, 0.6572 and 0.6617. So 56% and 66% of the gains survive. Partly rejected: curves of single numbers give more than half, combinations the rest.
+- Reason (b): shrinking beats cutting.
+  Test: same width, no penalty, with its own best number of components from the inner splits (50 or 200).
+  Result: urgency 0.4599 against 0.4685, lower on every fold (-0.0065 to -0.0106). Confirmed. There is no natural place to cut.
+- **Ignoring the label is the main weakness:** mostly rejected. Choosing components by their link with the classes helps when few are kept (20 components: ROC-AUC of `<30` 0.655 against 0.646), but not with 200 (0.6659 against 0.6666).
+- ROC-AUC of `<30` rises least (0.6697 against 0.6659) and not on fold 3 (-0.0001).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the model the curves of single numbers directly, so that components only have to add combinations.
+- Use all rows.
+
+## ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 5, 6, 8
+**Compared with:** ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs (the model without components); ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Kernel PCA
+**Researcher was in:** FOCUS
+**Motivated by:** on 20,000 rows, more than half of kernel PCA's gain survived as curves of single columns, which an additive model with number levels does more cheaply. The model gets those levels and all rows, so what the components still add is combinations. More useful than another classifier, which would inherit the same waste.
+
+### Hypothesis
+- What we expect: ROC-AUC of `>30` higher than the additive model on every fold, and lower than kernel ridge on every fold.
+- Why we expect it: (a) components after about the 50th hold combinations; (b) most components repeat single columns, and combinations are spread over more directions than the 1,000 kept.
+- What result would prove it wrong: either comparison failing on any fold. (a) is wrong if the first 50 components give more than half of the gain of 1,000. (b) is wrong if going from 500 to 1,000 adds less than a tenth of the gain.
+
+### Setup
+- Input features: all columns one-hot and scaled, one column per value of each number, plus kernel PCA components of the weighted columns.
+- Model: ridge on both parts together. Single columns have penalty 300 (chosen by the additive model in 3 of 5 folds); components have their own penalty.
+- Training choices: factors for the final class chosen on inner splits.
+- Rows used: all.
+- **Numerics:** kernel PCA on all rows was calculated without storing the kernel matrix, by multiplying a block of vectors with it repeatedly (power iteration). This gives the ordinary kernel PCA solution (largest relative error of a direction about 0.01), not a sample.
+
+### Model selection
+- What was being chosen: width, number of components (20 to 1,000), penalty (0.3 to 100), factors.
+- Values tried: widths 0.125, 0.25, 0.5 and 1 in the final run.
+- How the winner was picked: lowest squared error on 3 inner splits.
+- Winner in each of the 5 folds: width 0.25, 1,000 components, penalty 10 in all. Factors for `>30` 1.38, 1.38, 1.42, 1.45, 1.45; for `<30` 3.86, 3.76, 3.96, 3.86, 4.26.
+- 1,000 is the largest number tried, limited by the memory of the graphics card.
+- Run three times, only to widen the range of widths, because the smallest had won in every fold twice. Width 2, tried in the first two runs, was the worst in every fold. The prediction held every time.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.483 | 0.495 | 0.486 | 0.477 | 0.479 | 0.480 |
+| Urgency score, training | 0.511 | - | - | - | - | - |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.010 | +0.004 | +0.009 | +0.007 | +0.005 |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.001 | -0.004 | -0.000 | -0.001 | -0.001 |
+| ROC-AUC >30, validation | 0.676 | 0.678 | 0.676 | 0.674 | 0.675 | 0.677 |
+| ROC-AUC >30, training | 0.699 | - | - | - | - | - |
+| ROC-AUC >30 minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.012 | +0.012 | +0.015 | +0.010 | +0.011 | +0.011 |
+| ROC-AUC >30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.001 | -0.002 | -0.002 | -0.001 | -0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.691 | 0.621 | 0.654 | - | 0.714 |
+| >30 | 0.482 | 0.440 | 0.460 | - | 0.676 |
+| <30 | 0.222 | 0.388 | 0.282 | 0.337 | 0.683 |
+
+Macro-F1: 0.465. Accuracy: 0.532.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,670 | 11,759 | 6,926 |
+| >30 | 10,845 | 14,076 | 7,068 |
+| <30 | 2,890 | 3,383 | 3,972 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `>30` beats the additive model (+0.010 to +0.015) and stays below kernel ridge (-0.0005 to -0.0019) on every fold.
+- **Reason: Confirmed.** Most of the gain comes after component 50 and still grows at 1,000 on average, though not on fold 1.
+
+### Explanation
+- Reason (a): the useful part comes late.
+  Test: gain in ROC-AUC of `>30` over the additive model by number of components, penalty 3.
+  Result: 0.0024 with 50, 0.0042 with 100, 0.0068 with 200, 0.0097 with 500, 0.0111 with 1,000. The first 50 give 22% (11% to 37% by fold). Confirmed.
+- Reason (b): the signal is spread over more than 1,000 directions.
+  Test: what components 501 to 1,000 add.
+  Result: 13% of the gain on average, above the limit of a tenth, but only 3% on fold 1. Confirmed on average.
+- Many components repeat what the additive part already has: single columns explain 90% of components 1-20, 53% of 51-100 and 19% of 501-1,000 on validation patients.
+- Urgency: +0.0071 over the additive model on all folds; -0.0013 against kernel ridge, lower on all folds, so kernel ridge is better by our rule, though by very little.
+- It loses to kernel ridge most among patients sent to rehabilitation (ROC-AUC of `<30` 0.624 against 0.650) or another hospital (0.689 against 0.706): small groups, whose own directions come late.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Take single columns out of the kernel before looking for directions.
+- Give the components to a classifier that kernel ridge cannot be.
+
+## ridge_then_kernel_pca_rbf_kernel_after_removing_number_levels_then_ridge_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/ridge_then_kernel_pca_rbf_kernel_after_removing_number_levels_then_ridge_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 5, 6, 8
+**Compared with:** ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs (the same model without the new part); ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Kernel PCA
+**Researcher was in:** FOCUS
+**Motivated by:** ordinary kernel PCA spends its first places on what the additive part already says: single columns explained 96% of components 1-20 and 59% of 101-200, and the first 50 components gave 17% of the gain for `>30` (numbers of the first run of the compared experiment, at width 0.5). This attacks that waste. **Novel under our rules:** ordinary kernel PCA removes only the average before looking for directions; this removes a whole regression, because of our own finding.
+
+### Hypothesis
+- What we expect: ROC-AUC of `>30` higher on every fold than with ordinary kernel PCA components.
+- Why we expect it: if no component is spent on single columns, the same 1,000 places hold more combinations.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if single columns still explain over 5% of the new components, or if with 100 components (penalty 3) the gain over the additive model is less than twice that of ordinary kernel PCA. If the second check fails, combinations are not hidden behind single columns but really spread thinly.
+
+### Setup
+- Input features, model, training choices, rows: as in the compared kernel PCA experiment (all rows). The one change: everything a sum of single columns with any curve can express is projected out of the feature space first, also for new patients, with quantities learned on training rows.
+- **Numerics:** kernel PCA on all rows was calculated without storing the kernel matrix, by multiplying a block of vectors with it repeatedly (power iteration). This gives the ordinary kernel PCA solution (largest relative error of a direction about 0.01), not a sample.
+
+### Model selection
+- What was being chosen, values tried, how the winner was picked: as in the compared experiment.
+- Winner in each of the 5 folds: width 0.25, 1,000 components, penalty 10 in all. Factors for `>30` 1.49, 1.49, 1.57, 1.45, 1.53; for `<30` 4.06, 3.96, 4.26, 4.06, 4.16.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.483 | 0.493 | 0.489 | 0.475 | 0.480 | 0.481 |
+| Urgency score, training | 0.512 | - | - | - | - | - |
+| Urgency score minus `ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.002 | +0.003 | -0.002 | +0.001 | +0.001 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.008 | +0.007 | +0.007 | +0.008 | +0.006 |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.003 | -0.002 | -0.002 | +0.000 | -0.000 |
+| ROC-AUC >30, validation | 0.675 | 0.678 | 0.675 | 0.672 | 0.674 | 0.676 |
+| ROC-AUC >30, training | 0.699 | - | - | - | - | - |
+| ROC-AUC >30 minus `ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.000 | -0.001 | -0.002 | -0.001 | -0.001 |
+| ROC-AUC >30 minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.011 | +0.012 | +0.014 | +0.008 | +0.010 | +0.010 |
+| ROC-AUC >30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.002 | -0.001 | -0.003 | -0.003 | -0.002 | -0.002 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.698 | 0.603 | 0.647 | - | 0.713 |
+| >30 | 0.477 | 0.467 | 0.472 | - | 0.675 |
+| <30 | 0.221 | 0.379 | 0.279 | 0.331 | 0.681 |
+
+Macro-F1: 0.466. Accuracy: 0.531.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,781 | 12,745 | 6,829 |
+| >30 | 10,137 | 14,937 | 6,915 |
+| <30 | 2,739 | 3,623 | 3,883 |
+
+### Status
+- **Prediction: Refuted.** ROC-AUC of `>30` is lower than with ordinary kernel PCA on all 5 folds (-0.0005 to -0.0017).
+- **Reason: Rejected.** Combinations are spread thinly; repeated single columns were useful because they loosen the additive part's common penalty.
+
+### Explanation
+- **Single columns hid the combinations:** rejected.
+  Test: explained share of the new components, and the gain with 100 components.
+  Result: the removal works exactly (0% explained by single columns). But with 100 components the gain for `>30` is 0.0051 against 0.0042, 1.2 times and not twice, and with 1,000 it is smaller (0.0094 against 0.0111, penalty 3).
+- Reason (added after the surprise): the repeats let important columns escape the common penalty of the additive part.
+  Test: add only the single-column part of the ordinary components to the additive model, and to this model (penalty 10).
+  Result: alone it gains 0.0017 for NO, 0.0010 for `>30` and 0.0007 for `<30`, positive on all folds. Added to this model, the gain for `>30` rises from 0.0108 to 0.0117, against 0.0118 with ordinary components, and for NO from 0.0110 to 0.0124, against 0.0119. Confirmed for NO and `>30`. For `<30` it closes only half of the gap (0.0055 to 0.0065, against 0.0074).
+- **The new directions rest on a few unusual patients:** rejected. The most extreme 1% of patients hold 11-12% of the length of new components 51 to 1,000, against 13-16% for ordinary ones.
+- Overfitting contributes for `<30`: at penalty 3 the new components gain more than the ordinary ones on training rows (0.0302 against 0.0286) but almost nothing on validation patients (0.0003 against 0.0042).
+- What the first combinations are about: discharge destination with number of inpatient visits (58-67% of the clearest direction), and discharge destination or number of inpatient visits with admission source. This agrees with our earlier finding that the destination changes what other columns mean.
+- Urgency: no clear difference from ordinary kernel PCA (average -0.0000, folds disagree); +0.0071 over the additive model on all folds.
+- One line on what was wrong: the first run was lost because its name was too long for a file. The second had a rounding error that created a false direction on fold 3; it was repaired with an orthonormal basis and checked against an exact 64-bit solution on artificial data. A third run was valid; the last run added the checks above and gave the same scores.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give columns that matter a weaker penalty in the additive model itself.
+
+## ridge_regression_then_kernel_pca_rbf_kernel_then_logistic_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/ridge_regression_then_kernel_pca_rbf_kernel_then_logistic_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 3 (logistic regression), 5, 6, 8
+**Compared with:** ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs (same components, ridge); ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Kernel PCA
+**Researcher was in:** FOCUS
+**Motivated by:** for ridge, cutting off directions is pointless, because kernel ridge shrinks them all. The one thing kernel PCA offers beyond it is that its components are ordinary columns that any taught classifier can use. Logistic regression comes first because it changes only the loss.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher on every fold than ridge on the same components.
+- Why we expect it: (a) cross-entropy weighs evidence for a rare class better than squared error on 0/1 targets; (b) this matters more with components, because combinations are fitted from few patients each.
+- What result would prove it wrong: equal or lower on any fold. (a) is wrong if `>30`, which is not rare, gains as much. (b) is wrong if the same change of loss gains as much without components.
+
+### Setup
+- Input features and rows: the same number levels and the same 1,000 kernel PCA components (width 0.25, chosen by the compared experiment in all folds), all rows.
+- Model: logistic regression with three classes; separate L2 penalties for single columns and components.
+- Training choices: the penalties are chosen anew, because their scale depends on the loss.
+- **Numerics:** kernel PCA on all rows was calculated without storing the kernel matrix, by multiplying a block of vectors with it repeatedly (power iteration). This gives the ordinary kernel PCA solution (largest relative error of a direction about 0.01), not a sample.
+
+### Model selection
+- What was being chosen: the two penalties, and the factors.
+- Values tried: single columns 30, 100, 300, 1,000; components 1, 3, 10.
+- How the winner was picked: lowest cross-entropy on 3 inner splits.
+- Winner in each of the 5 folds: single columns 1,000, 300, 300, 300, 300; components 3 in all. Factors for `>30` 1.45, 1.45, 1.45, 1.53, 1.53; for `<30` 4.26, 4.16, 4.06, 4.26, 4.26. On fold 1 the penalty is at the edge, but the average inner score is flat there (0.8611 for both 300 and 1,000).
+- Run twice, to widen the penalty range of the single columns. In the first run (30 and 100) the prediction held too.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.495 | 0.489 | 0.476 | 0.478 | 0.484 |
+| Urgency score, training | 0.508 | - | - | - | - | - |
+| Urgency score minus `ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.001 | +0.003 | -0.001 | -0.002 | +0.004 |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.001 | -0.001 | -0.001 | -0.002 | +0.003 |
+| ROC-AUC <30, validation | 0.685 | 0.696 | 0.692 | 0.669 | 0.684 | 0.687 |
+| ROC-AUC <30, training | 0.715 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.001 | +0.004 | +0.002 | +0.004 | +0.002 |
+| ROC-AUC <30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | +0.000 | +0.001 | +0.002 | -0.000 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.696 | 0.614 | 0.652 | - | 0.715 |
+| >30 | 0.480 | 0.459 | 0.469 | - | 0.677 |
+| <30 | 0.223 | 0.378 | 0.280 | 0.332 | 0.685 |
+
+Macro-F1: 0.467. Accuracy: 0.534.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,295 | 12,443 | 6,617 |
+| >30 | 10,400 | 14,695 | 6,894 |
+| <30 | 2,835 | 3,536 | 3,874 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` is higher than with ridge on the same components on all 5 folds (+0.0015 to +0.0043).
+- **Reason: Confirmed.** The rare class gains most, and the same change of loss gains less without components.
+
+### Explanation
+- Reason (a): the rare class profits most.
+  Test: gain of `>30` against that of `<30`.
+  Result: 0.0010 against 0.0028, smaller on every fold. Confirmed.
+- Reason (b): it matters more with components.
+  Test: the same change of loss in additive models with separately chosen penalties: `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` against `ridge_regression__all_columns_one_hot_and_scaled__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` (`common.compare`).
+  Result: `<30` gains 0.0007 there against 0.0028 here, less on every fold. Confirmed, with the limit that those two models have no number levels.
+- Do not use "without components, logistic" in the latest results file for this: it takes the strong penalty chosen for the model with components (300 or 1,000), which is unfair to the additive model.
+- Asking the two questions (whether, then when) on the same components, inside `explain`: ROC-AUC of `<30` 0.6858 against 0.6854. Almost nothing. `<30` against `>30` stays at 0.627.
+- Against kernel ridge: urgency -0.0006 and ROC-AUC of `<30` +0.0008, and the folds disagree on both. No clear difference.
+- Against `ridge_regression_then_pca_then_ridge_regression__number_levels_plus_products_of_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` (`common.compare`): urgency -0.0007, no clear difference; ROC-AUC of `<30` +0.0029, higher on all folds (+0.0013 to +0.0074).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the components to a neural network or join this model with naive Bayes.

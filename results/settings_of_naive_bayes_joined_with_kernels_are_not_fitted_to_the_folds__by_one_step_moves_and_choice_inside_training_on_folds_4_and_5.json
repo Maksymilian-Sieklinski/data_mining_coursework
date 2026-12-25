@@ -1,0 +1,969 @@
+{
+ "name": "settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_folds_4_and_5",
+ "kind": "verification",
+ "script": "verifications/settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_folds_4_and_5.py",
+ "conclusion": "As in settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_fold_1, where the expectations for all 5 folds were written before any fold was run.",
+ "machine": "pc",
+ "seconds": 1200.6,
+ "peak_memory_gb": 3.91,
+ "findings": {
+  "fold 4": {
+   "fixed settings": {
+    "urgency": 0.48398588004847526,
+    "ROC-AUC <30": 0.6890473547214957,
+    "ROC-AUC NO": 0.7165077619819776,
+    "log loss": 0.8551278448467654,
+    "inner urgency": 0.4890009373864152
+   },
+   "saved run of B: urgency": 0.48398588004847526,
+   "same class as the saved run": 1.0,
+   "chosen inside training": {
+    "urgency": 0.4832746421716439,
+    "ROC-AUC <30": 0.689278700270789,
+    "ROC-AUC NO": 0.71628776320446,
+    "log loss": 0.8552291072214033,
+    "inner urgency": 0.489096319971086
+   },
+   "choice": {
+    "naive Bayes": "bins of 4%",
+    "whether": "fixed",
+    "when": "penalty of column weights 30.0"
+   },
+   "inner loss of every setting": {
+    "naive Bayes": {
+     "fixed": 0.8594411866833339,
+     "rows of caution 3": 0.8594102944608997,
+     "rows of caution 30": 0.8601638395647235,
+     "100 pairs": 0.8596280676064352,
+     "600 pairs": 0.8595444185176213,
+     "penalty of pairs 0.0003": 0.8599269460417158,
+     "penalty of pairs 0.003": 0.85994967352274,
+     "penalty of columns 1e-06": 0.8595002759329574,
+     "penalty of columns 0.0001": 0.859448870389704,
+     "smoothing 0.3": 0.859579218806028,
+     "smoothing 3": 0.8593481967483866,
+     "merge below 25": 0.8594193199923184,
+     "merge below 100": 0.8600176563963342,
+     "bins of 1%": 0.8593076918028882,
+     "bins of 4%": 0.8587439862042973
+    },
+    "whether": {
+     "width 0.25, penalty 1.0": 0.8763930511324067,
+     "width 0.25, penalty 3.0": 0.8613835679948356,
+     "width 0.25, penalty 10.0": 0.8615527708108625,
+     "width 0.5, penalty 1.0": 0.8645929327424562,
+     "fixed": 0.8580527282906332,
+     "width 0.5, penalty 10.0": 0.8610582017760431,
+     "width 1.0, penalty 1.0": 0.8592127868814816,
+     "width 1.0, penalty 3.0": 0.8595948865649973,
+     "width 1.0, penalty 10.0": 0.8652913108413656,
+     "penalty of column weights 30.0": 0.8584801974367718,
+     "penalty of column weights 300.0": 0.8580620733260801
+    },
+    "when": {
+     "width 1.0, penalty 1.0": 0.954563032448208,
+     "width 1.0, penalty 3.0": 0.9487800819305017,
+     "width 1.0, penalty 10.0": 0.9499829314704984,
+     "width 2.0, penalty 1.0": 0.9496250872881448,
+     "fixed": 0.9481928197319528,
+     "width 2.0, penalty 10.0": 0.9507286112053156,
+     "width 4.0, penalty 1.0": 0.9484258331485476,
+     "width 4.0, penalty 3.0": 0.9491730024107534,
+     "width 4.0, penalty 10.0": 0.9527241140800061,
+     "penalty of column weights 30.0": 0.9480720105377178,
+     "penalty of column weights 300.0": 0.9486937005169465,
+     "evidence with 50 rows of caution": 0.9489942743155303
+    }
+   },
+   "naive Bayes alone": {
+    "urgency": 0.4797293922644552,
+    "ROC-AUC <30": 0.6854007204666805,
+    "ROC-AUC NO": 0.712346458686163,
+    "log loss": 0.8594094585048861,
+    "inner urgency": 0.48456863713921344
+   },
+   "kernels alone": {
+    "urgency": 0.47991225134166443,
+    "ROC-AUC <30": 0.6858700928078771,
+    "ROC-AUC NO": 0.7141957333446695,
+    "log loss": 0.8582110567070064,
+    "inner urgency": 0.48770095175109923
+   },
+   "plain average of both": {
+    "urgency": 0.48284740725390707,
+    "ROC-AUC <30": 0.6895161251489434,
+    "ROC-AUC NO": 0.7165203110388829,
+    "log loss": 0.8550283489223536,
+    "inner urgency": 0.489397877956612
+   },
+   "one step": {
+    "naive Bayes: rows of caution 3": {
+     "urgency": 0.47982163122546906,
+     "ROC-AUC <30": 0.6890097050165178,
+     "ROC-AUC NO": 0.7164633058971321,
+     "log loss": 0.8550557433970494,
+     "inner urgency": 0.48909564024866176
+    },
+    "naive Bayes: rows of caution 30": {
+     "urgency": 0.4810125968149461,
+     "ROC-AUC <30": 0.6889511087130867,
+     "ROC-AUC NO": 0.716300456365368,
+     "log loss": 0.8553369460325073,
+     "inner urgency": 0.4895060042526808
+    },
+    "naive Bayes: 100 pairs": {
+     "urgency": 0.4824199445266218,
+     "ROC-AUC <30": 0.6887925947273801,
+     "ROC-AUC NO": 0.716173200522281,
+     "log loss": 0.8553576064731124,
+     "inner urgency": 0.4888235901418058
+    },
+    "naive Bayes: 600 pairs": {
+     "urgency": 0.48100383260249613,
+     "ROC-AUC <30": 0.689007839083897,
+     "ROC-AUC NO": 0.7165677692904523,
+     "log loss": 0.8550686177605956,
+     "inner urgency": 0.4890959896615277
+    },
+    "naive Bayes: penalty of pairs 0.0003": {
+     "urgency": 0.4819885452365691,
+     "ROC-AUC <30": 0.6889690457427965,
+     "ROC-AUC NO": 0.7167123656485359,
+     "log loss": 0.8550969832118375,
+     "inner urgency": 0.4893598223883064
+    },
+    "naive Bayes: penalty of pairs 0.003": {
+     "urgency": 0.4825125273041914,
+     "ROC-AUC <30": 0.6889432537386668,
+     "ROC-AUC NO": 0.7161008483042381,
+     "log loss": 0.8553626460991289,
+     "inner urgency": 0.48918614135131705
+    },
+    "naive Bayes: penalty of columns 1e-06": {
+     "urgency": 0.4834741412479164,
+     "ROC-AUC <30": 0.6890439238131284,
+     "ROC-AUC NO": 0.7164914542123342,
+     "log loss": 0.8551391228739215,
+     "inner urgency": 0.48895300798561486
+    },
+    "naive Bayes: penalty of columns 0.0001": {
+     "urgency": 0.48137563247614307,
+     "ROC-AUC <30": 0.6890713710800668,
+     "ROC-AUC NO": 0.7165353939245032,
+     "log loss": 0.8551132664765976,
+     "inner urgency": 0.48924504769995086
+    },
+    "naive Bayes: smoothing 0.3": {
+     "urgency": 0.4836017452188964,
+     "ROC-AUC <30": 0.6888483018448176,
+     "ROC-AUC NO": 0.7164745820353466,
+     "log loss": 0.8551890442863257,
+     "inner urgency": 0.48894182242847345
+    },
+    "naive Bayes: smoothing 3": {
+     "urgency": 0.4841687885052417,
+     "ROC-AUC <30": 0.6893253184906218,
+     "ROC-AUC NO": 0.7165558807102261,
+     "log loss": 0.8550690336769101,
+     "inner urgency": 0.4892211830198538
+    },
+    "naive Bayes: merge below 25": {
+     "urgency": 0.48289790791569787,
+     "ROC-AUC <30": 0.6893338355701653,
+     "ROC-AUC NO": 0.716613462267988,
+     "log loss": 0.8549953375833264,
+     "inner urgency": 0.4902526960456139
+    },
+    "naive Bayes: merge below 100": {
+     "urgency": 0.48198756385231034,
+     "ROC-AUC <30": 0.6891822736882554,
+     "ROC-AUC NO": 0.7165050480232593,
+     "log loss": 0.8550883574384507,
+     "inner urgency": 0.48916232150122424
+    },
+    "naive Bayes: bins of 1%": {
+     "urgency": 0.48378702771504173,
+     "ROC-AUC <30": 0.6889762386120928,
+     "ROC-AUC NO": 0.7162375669768385,
+     "log loss": 0.8554149739145556,
+     "inner urgency": 0.4895716273295565
+    },
+    "naive Bayes: bins of 4%": {
+     "urgency": 0.48262568326896504,
+     "ROC-AUC <30": 0.6893118356226521,
+     "ROC-AUC NO": 0.71628776320446,
+     "log loss": 0.8552328677443415,
+     "inner urgency": 0.4888833393491589
+    },
+    "whether: width 0.25, penalty 3.0": {
+     "urgency": 0.4833930750216629,
+     "ROC-AUC <30": 0.6890085613803953,
+     "ROC-AUC NO": 0.7168801507423939,
+     "log loss": 0.854686946034414,
+     "inner urgency": 0.4891866836408321
+    },
+    "whether: width 0.5, penalty 1.0": {
+     "urgency": 0.48139254800909326,
+     "ROC-AUC <30": 0.6885904720905835,
+     "ROC-AUC NO": 0.7161666317814893,
+     "log loss": 0.8554443154512369,
+     "inner urgency": 0.48875594233626596
+    },
+    "whether: width 0.5, penalty 10.0": {
+     "urgency": 0.48239378868873567,
+     "ROC-AUC <30": 0.68928712706327,
+     "ROC-AUC NO": 0.715320681242066,
+     "log loss": 0.8558752312634565,
+     "inner urgency": 0.4889376008104287
+    },
+    "whether: width 1.0, penalty 3.0": {
+     "urgency": 0.4831137471853606,
+     "ROC-AUC <30": 0.6891345720236749,
+     "ROC-AUC NO": 0.7153620631081865,
+     "log loss": 0.856013272017207,
+     "inner urgency": 0.48912345852493755
+    },
+    "whether: penalty of column weights 30.0": {
+     "urgency": 0.4845808716454303,
+     "ROC-AUC <30": 0.689114528295845,
+     "ROC-AUC NO": 0.716173308600283,
+     "log loss": 0.8553388450688977,
+     "inner urgency": 0.48886068729426285
+    },
+    "whether: penalty of column weights 300.0": {
+     "urgency": 0.4840546131304704,
+     "ROC-AUC <30": 0.6889003372883882,
+     "ROC-AUC NO": 0.7168255113080212,
+     "log loss": 0.8549206359038527,
+     "inner urgency": 0.4891987980191768
+    },
+    "when: width 1.0, penalty 3.0": {
+     "urgency": 0.4804457755468108,
+     "ROC-AUC <30": 0.6895022209413498,
+     "ROC-AUC NO": 0.7165077499733107,
+     "log loss": 0.8549627309254215,
+     "inner urgency": 0.48894882872458645
+    },
+    "when: width 2.0, penalty 1.0": {
+     "urgency": 0.48348059385104086,
+     "ROC-AUC <30": 0.6892934170619435,
+     "ROC-AUC NO": 0.71650771394731,
+     "log loss": 0.8550305257868733,
+     "inner urgency": 0.4889459065537496
+    },
+    "when: width 2.0, penalty 10.0": {
+     "urgency": 0.482195160714255,
+     "ROC-AUC <30": 0.6884279553784484,
+     "ROC-AUC NO": 0.7165077739906445,
+     "log loss": 0.8554360382967244,
+     "inner urgency": 0.4888097336734678
+    },
+    "when: width 4.0, penalty 3.0": {
+     "urgency": 0.4821799657023547,
+     "ROC-AUC <30": 0.6884433342747265,
+     "ROC-AUC NO": 0.7165077739906445,
+     "log loss": 0.8553706068012993,
+     "inner urgency": 0.4886501462105204
+    },
+    "when: penalty of column weights 30.0": {
+     "urgency": 0.4819583428661023,
+     "ROC-AUC <30": 0.6890085011890204,
+     "ROC-AUC NO": 0.7165077619819776,
+     "log loss": 0.8551216812444287,
+     "inner urgency": 0.4890551845381526
+    },
+    "when: penalty of column weights 300.0": {
+     "urgency": 0.4810574082999713,
+     "ROC-AUC <30": 0.6890102467388914,
+     "ROC-AUC NO": 0.7165077619819776,
+     "log loss": 0.8551605361258333,
+     "inner urgency": 0.4888413914364043
+    },
+    "when: evidence with 50 rows of caution": {
+     "urgency": 0.48254066174726024,
+     "ROC-AUC <30": 0.6884266612638889,
+     "ROC-AUC NO": 0.7165077619819776,
+     "log loss": 0.8551726637131652,
+     "inner urgency": 0.48921855097696626
+    }
+   },
+   "one step minus fixed": {
+    "naive Bayes: rows of caution 3": {
+     "urgency": -0.0041642488230062,
+     "ROC-AUC <30": -3.764970497788234e-05,
+     "ROC-AUC NO": -4.445608484549002e-05,
+     "log loss": -7.210144971603327e-05,
+     "inner urgency": 9.4702862246554e-05
+    },
+    "naive Bayes: rows of caution 30": {
+     "urgency": -0.0029732832335291337,
+     "ROC-AUC <30": -9.624600840896225e-05,
+     "ROC-AUC NO": -0.0002073056166096432,
+     "log loss": 0.00020910118574191117,
+     "inner urgency": 0.0005050668662656133
+    },
+    "naive Bayes: 100 pairs": {
+     "urgency": -0.0015659355218534676,
+     "ROC-AUC <30": -0.00025475999411561645,
+     "ROC-AUC NO": -0.0003345614596966806,
+     "log loss": 0.0002297616263470248,
+     "inner urgency": -0.00017734724460938267
+    },
+    "naive Bayes: 600 pairs": {
+     "urgency": -0.00298204744597913,
+     "ROC-AUC <30": -3.951563759874155e-05,
+     "ROC-AUC NO": 6.000730847466329e-05,
+     "log loss": -5.9227086169788556e-05,
+     "inner urgency": 9.505227511247272e-05
+    },
+    "naive Bayes: penalty of pairs 0.0003": {
+     "urgency": -0.0019973348119061707,
+     "ROC-AUC <30": -7.830897869920417e-05,
+     "ROC-AUC NO": 0.00020460366655827844,
+     "log loss": -3.08616349279367e-05,
+     "inner urgency": 0.0003588850018911849
+    },
+    "naive Bayes: penalty of pairs 0.003": {
+     "urgency": -0.0014733527442838401,
+     "ROC-AUC <30": -0.0001041009828288697,
+     "ROC-AUC NO": -0.0004069136777394844,
+     "log loss": 0.00023480125236352567,
+     "inner urgency": 0.00018520396490184776
+    },
+    "naive Bayes: penalty of columns 1e-06": {
+     "urgency": -0.0005117388005588808,
+     "ROC-AUC <30": -3.430908367296759e-06,
+     "ROC-AUC NO": -1.6307769643453263e-05,
+     "log loss": 1.1278027156058634e-05,
+     "inner urgency": -4.792940080033947e-05
+    },
+    "naive Bayes: penalty of columns 0.0001": {
+     "urgency": -0.0026102475723321916,
+     "ROC-AUC <30": 2.4016358571077312e-05,
+     "ROC-AUC NO": 2.763194252553003e-05,
+     "log loss": -1.4578370167828147e-05,
+     "inner urgency": 0.00024411031353566148
+    },
+    "naive Bayes: smoothing 0.3": {
+     "urgency": -0.000384134829578886,
+     "ROC-AUC <30": -0.00019905287667809635,
+     "ROC-AUC NO": -3.317994663099011e-05,
+     "log loss": 6.119943956028884e-05,
+     "inner urgency": -5.91149579417527e-05
+    },
+    "naive Bayes: smoothing 3": {
+     "urgency": 0.00018290845676643963,
+     "ROC-AUC <30": 0.00027796376912614384,
+     "ROC-AUC NO": 4.811872824850294e-05,
+     "log loss": -5.881116985528845e-05,
+     "inner urgency": 0.00022024563343858716
+    },
+    "naive Bayes: merge below 25": {
+     "urgency": -0.0010879721327773928,
+     "ROC-AUC <30": 0.0002864808486695569,
+     "ROC-AUC NO": 0.00010570028601042392,
+     "log loss": -0.00013250726343905228,
+     "inner urgency": 0.0012517586591986873
+    },
+    "naive Bayes: merge below 100": {
+     "urgency": -0.0019983161961649176,
+     "ROC-AUC <30": 0.0001349189667596562,
+     "ROC-AUC NO": -2.7139587183144798e-06,
+     "log loss": -3.9487408314720085e-05,
+     "inner urgency": 0.0001613841148090378
+    },
+    "naive Bayes: bins of 1%": {
+     "urgency": -0.00019885233343353015,
+     "ROC-AUC <30": -7.111610940291335e-05,
+     "ROC-AUC NO": -0.00027019500513913997,
+     "log loss": 0.00028712906779015945,
+     "inner urgency": 0.0005706899431413004
+    },
+    "naive Bayes: bins of 4%": {
+     "urgency": -0.0013601967795102143,
+     "ROC-AUC <30": 0.0002644809011563831,
+     "ROC-AUC NO": -0.0002199987775176604,
+     "log loss": 0.00010502289757607919,
+     "inner urgency": -0.00011759803725630569
+    },
+    "whether: width 0.25, penalty 3.0": {
+     "urgency": -0.0005928050268123597,
+     "ROC-AUC <30": -3.87933411003516e-05,
+     "ROC-AUC NO": 0.00037238876041623126,
+     "log loss": -0.00044089881235143125,
+     "inner urgency": 0.0001857462544169186
+    },
+    "whether: width 0.5, penalty 1.0": {
+     "urgency": -0.0025933320393820014,
+     "ROC-AUC <30": -0.00045688263091214765,
+     "ROC-AUC NO": -0.00034113020048831544,
+     "log loss": 0.000316470604471486,
+     "inner urgency": -0.0002449950501492437
+    },
+    "whether: width 0.5, penalty 10.0": {
+     "urgency": -0.0015920913597395892,
+     "ROC-AUC <30": 0.0002397723417743025,
+     "ROC-AUC NO": -0.0011870807399115835,
+     "log loss": 0.0007473864166911426,
+     "inner urgency": -6.333657598650566e-05
+    },
+    "whether: width 1.0, penalty 3.0": {
+     "urgency": -0.0008721328631146608,
+     "ROC-AUC <30": 8.721730217919887e-05,
+     "ROC-AUC NO": -0.0011456988737911233,
+     "log loss": 0.0008854271704415995,
+     "inner urgency": 0.0001225211385223468
+    },
+    "whether: penalty of column weights 30.0": {
+     "urgency": 0.0005949915969550301,
+     "ROC-AUC <30": 6.71735743492663e-05,
+     "ROC-AUC NO": -0.00033445338169457717,
+     "log loss": 0.00021100022213227376,
+     "inner urgency": -0.00014025009215234974
+    },
+    "whether: penalty of column weights 300.0": {
+     "urgency": 6.87330819951204e-05,
+     "ROC-AUC <30": -0.00014701743310752136,
+     "ROC-AUC NO": 0.0003177493260435593,
+     "log loss": -0.00020720894291270664,
+     "inner urgency": 0.00019786063276161503
+    },
+    "when: width 1.0, penalty 3.0": {
+     "urgency": -0.003540104501664476,
+     "ROC-AUC <30": 0.0004548662198541331,
+     "ROC-AUC NO": -1.2008666949725466e-08,
+     "log loss": -0.00016511392134388458,
+     "inner urgency": -5.210866182875362e-05
+    },
+    "when: width 2.0, penalty 1.0": {
+     "urgency": -0.0005052861974343958,
+     "ROC-AUC <30": 0.0002460623404477724,
+     "ROC-AUC NO": -4.803466757685726e-08,
+     "log loss": -9.73190598920759e-05,
+     "inner urgency": -5.503083266561459e-05
+    },
+    "when: width 2.0, penalty 10.0": {
+     "urgency": -0.0017907193342202588,
+     "ROC-AUC <30": -0.0006193993430473332,
+     "ROC-AUC NO": 1.2008666838703164e-08,
+     "log loss": 0.00030819344995902664,
+     "inner urgency": -0.00019120371294739646
+    },
+    "when: width 4.0, penalty 3.0": {
+     "urgency": -0.0018059143461205407,
+     "ROC-AUC <30": -0.0006040204467692156,
+     "ROC-AUC NO": 1.2008666838703164e-08,
+     "log loss": 0.0002427619545338766,
+     "inner urgency": -0.0003507911758948157
+    },
+    "when: penalty of column weights 30.0": {
+     "urgency": -0.0020275371823729738,
+     "ROC-AUC <30": -3.885353247534695e-05,
+     "ROC-AUC NO": 0.0,
+     "log loss": -6.163602336739515e-06,
+     "inner urgency": 5.4247151737407684e-05
+    },
+    "when: penalty of column weights 300.0": {
+     "urgency": -0.002928471748503969,
+     "ROC-AUC <30": -3.7107982604256406e-05,
+     "ROC-AUC NO": 0.0,
+     "log loss": 3.269127906790903e-05,
+     "inner urgency": -0.00015954595001088645
+    },
+    "when: evidence with 50 rows of caution": {
+     "urgency": -0.0014452183012150233,
+     "ROC-AUC <30": -0.0006206934576068468,
+     "ROC-AUC NO": 0.0,
+     "log loss": 4.481886639984278e-05,
+     "inner urgency": 0.0002176135905510579
+    }
+   },
+   "minutes: training, all": [
+    8.23499429696667,
+    10.126826814883316
+   ]
+  },
+  "fold 5": {
+   "fixed settings": {
+    "urgency": 0.48748264240649314,
+    "ROC-AUC <30": 0.6911254775957718,
+    "ROC-AUC NO": 0.7181773759594341,
+    "log loss": 0.8533498030189112,
+    "inner urgency": 0.48651525407662377
+   },
+   "saved run of B: urgency": 0.4872328553024881,
+   "same class as the saved run": 0.9900065530799476,
+   "chosen inside training": {
+    "urgency": 0.4880778641973123,
+    "ROC-AUC <30": 0.6913792618537922,
+    "ROC-AUC NO": 0.7184602911772736,
+    "log loss": 0.8531050909255692,
+    "inner urgency": 0.48705437041946736
+   },
+   "choice": {
+    "naive Bayes": "bins of 4%",
+    "whether": "fixed",
+    "when": "penalty of column weights 30.0"
+   },
+   "inner loss of every setting": {
+    "naive Bayes": {
+     "fixed": 0.8601782247524673,
+     "rows of caution 3": 0.8604292234133626,
+     "rows of caution 30": 0.860680055019122,
+     "100 pairs": 0.8604881818634965,
+     "600 pairs": 0.8603325113172807,
+     "penalty of pairs 0.0003": 0.8607418352717945,
+     "penalty of pairs 0.003": 0.860583677682525,
+     "penalty of columns 1e-06": 0.8602590524480579,
+     "penalty of columns 0.0001": 0.8601280673786822,
+     "smoothing 0.3": 0.8602327500659342,
+     "smoothing 3": 0.8601320048997677,
+     "merge below 25": 0.8600966145441462,
+     "merge below 100": 0.8605843117981072,
+     "bins of 1%": 0.8605705025612485,
+     "bins of 4%": 0.8600362219529437
+    },
+    "whether": {
+     "width 0.25, penalty 1.0": 0.877769645134114,
+     "width 0.25, penalty 3.0": 0.862594994542659,
+     "width 0.25, penalty 10.0": 0.8624156978636263,
+     "width 0.5, penalty 1.0": 0.8668245283102748,
+     "fixed": 0.8598252496335771,
+     "width 0.5, penalty 10.0": 0.8620390755454924,
+     "width 1.0, penalty 1.0": 0.8615595260311325,
+     "width 1.0, penalty 3.0": 0.8611499052285675,
+     "width 1.0, penalty 10.0": 0.8659638895257487,
+     "penalty of column weights 30.0": 0.8601114311053304,
+     "penalty of column weights 300.0": 0.859876764718033
+    },
+    "when": {
+     "width 1.0, penalty 1.0": 0.9566010296955391,
+     "width 1.0, penalty 3.0": 0.9502236187334876,
+     "width 1.0, penalty 10.0": 0.9510651010942724,
+     "width 2.0, penalty 1.0": 0.9514488989039196,
+     "fixed": 0.9496847283403577,
+     "width 2.0, penalty 10.0": 0.9518819207329847,
+     "width 4.0, penalty 1.0": 0.9502886682386277,
+     "width 4.0, penalty 3.0": 0.9506039979510132,
+     "width 4.0, penalty 10.0": 0.9538956769470615,
+     "penalty of column weights 30.0": 0.9495290628234323,
+     "penalty of column weights 300.0": 0.9501414886886177,
+     "evidence with 50 rows of caution": 0.9497360519129037
+    }
+   },
+   "naive Bayes alone": {
+    "urgency": 0.48192113792292285,
+    "ROC-AUC <30": 0.6864493088330262,
+    "ROC-AUC NO": 0.7133301904443572,
+    "log loss": 0.8574514927652481,
+    "inner urgency": 0.4813955297393813
+   },
+   "kernels alone": {
+    "urgency": 0.4853358710123991,
+    "ROC-AUC <30": 0.687899178359192,
+    "ROC-AUC NO": 0.7158865872442084,
+    "log loss": 0.8569636846070707,
+    "inner urgency": 0.4851945933408936
+   },
+   "plain average of both": {
+    "urgency": 0.4884918276417782,
+    "ROC-AUC <30": 0.6913684746706724,
+    "ROC-AUC NO": 0.71814226960392,
+    "log loss": 0.8535623345439316,
+    "inner urgency": 0.4864842936801846
+   },
+   "one step": {
+    "naive Bayes: rows of caution 3": {
+     "urgency": 0.4874511736768654,
+     "ROC-AUC <30": 0.6914967189535555,
+     "ROC-AUC NO": 0.7180113619049139,
+     "log loss": 0.8533322130324105,
+     "inner urgency": 0.4862837241803808
+    },
+    "naive Bayes: rows of caution 30": {
+     "urgency": 0.4851381084956372,
+     "ROC-AUC <30": 0.6907721147169749,
+     "ROC-AUC NO": 0.7180834589570757,
+     "log loss": 0.8536555915423579,
+     "inner urgency": 0.4862922213661823
+    },
+    "naive Bayes: 100 pairs": {
+     "urgency": 0.48460247405296336,
+     "ROC-AUC <30": 0.6910508086541213,
+     "ROC-AUC NO": 0.7181270628509503,
+     "log loss": 0.8534920424416317,
+     "inner urgency": 0.48700159741033894
+    },
+    "naive Bayes: 600 pairs": {
+     "urgency": 0.48583112888251057,
+     "ROC-AUC <30": 0.6912247256900462,
+     "ROC-AUC NO": 0.7182469285509572,
+     "log loss": 0.8533310985002839,
+     "inner urgency": 0.48726152700400577
+    },
+    "naive Bayes: penalty of pairs 0.0003": {
+     "urgency": 0.4874488057358259,
+     "ROC-AUC <30": 0.6910274013681874,
+     "ROC-AUC NO": 0.7182721331138904,
+     "log loss": 0.8533282568614251,
+     "inner urgency": 0.48653632863188356
+    },
+    "naive Bayes: penalty of pairs 0.003": {
+     "urgency": 0.48644133087987645,
+     "ROC-AUC <30": 0.690972293585899,
+     "ROC-AUC NO": 0.7177947346875888,
+     "log loss": 0.8536570494825323,
+     "inner urgency": 0.4870463238944822
+    },
+    "naive Bayes: penalty of columns 1e-06": {
+     "urgency": 0.48760876585390367,
+     "ROC-AUC <30": 0.6910631883740248,
+     "ROC-AUC NO": 0.71818164873296,
+     "log loss": 0.8533621668681917,
+     "inner urgency": 0.4864027087909024
+    },
+    "naive Bayes: penalty of columns 0.0001": {
+     "urgency": 0.4857318404144435,
+     "ROC-AUC <30": 0.6912943766384348,
+     "ROC-AUC NO": 0.7181578724285931,
+     "log loss": 0.8533498619950098,
+     "inner urgency": 0.48697931249415055
+    },
+    "naive Bayes: smoothing 0.3": {
+     "urgency": 0.4880138505360148,
+     "ROC-AUC <30": 0.6910695284732956,
+     "ROC-AUC NO": 0.7182031686288359,
+     "log loss": 0.8533314717877609,
+     "inner urgency": 0.48635814636804037
+    },
+    "naive Bayes: smoothing 3": {
+     "urgency": 0.4877736197553637,
+     "ROC-AUC <30": 0.6911862043285991,
+     "ROC-AUC NO": 0.7181347202372129,
+     "log loss": 0.8533998560289006,
+     "inner urgency": 0.48666837450108374
+    },
+    "naive Bayes: merge below 25": {
+     "urgency": 0.4876167024494003,
+     "ROC-AUC <30": 0.691032870079407,
+     "ROC-AUC NO": 0.7187271234835269,
+     "log loss": 0.8531045645967692,
+     "inner urgency": 0.48707030647174826
+    },
+    "naive Bayes: merge below 100": {
+     "urgency": 0.4861834370401847,
+     "ROC-AUC <30": 0.69040532044304,
+     "ROC-AUC NO": 0.7178956489567045,
+     "log loss": 0.8536516478516465,
+     "inner urgency": 0.48793141568464726
+    },
+    "naive Bayes: bins of 1%": {
+     "urgency": 0.4870750640150551,
+     "ROC-AUC <30": 0.691239719574104,
+     "ROC-AUC NO": 0.7182884080602416,
+     "log loss": 0.8531824051277979,
+     "inner urgency": 0.487036921183629
+    },
+    "naive Bayes: bins of 4%": {
+     "urgency": 0.48796848785378993,
+     "ROC-AUC <30": 0.6914119839775176,
+     "ROC-AUC NO": 0.7184602911772736,
+     "log loss": 0.853070784427564,
+     "inner urgency": 0.4873483333329138
+    },
+    "whether: width 0.25, penalty 3.0": {
+     "urgency": 0.48720328058596657,
+     "ROC-AUC <30": 0.6910689575638826,
+     "ROC-AUC NO": 0.7182638756189865,
+     "log loss": 0.8534467276673176,
+     "inner urgency": 0.48647073653701756
+    },
+    "whether: width 0.5, penalty 1.0": {
+     "urgency": 0.48617076605483445,
+     "ROC-AUC <30": 0.6909569391274749,
+     "ROC-AUC NO": 0.7175961947447119,
+     "log loss": 0.8537376310986963,
+     "inner urgency": 0.4860830111485757
+    },
+    "whether: width 0.5, penalty 10.0": {
+     "urgency": 0.4865900823695446,
+     "ROC-AUC <30": 0.6910545345892379,
+     "ROC-AUC NO": 0.7171147995948595,
+     "log loss": 0.8543709441024109,
+     "inner urgency": 0.48583012757973015
+    },
+    "whether: width 1.0, penalty 3.0": {
+     "urgency": 0.48484969539305256,
+     "ROC-AUC <30": 0.690949457209378,
+     "ROC-AUC NO": 0.7171255415395381,
+     "log loss": 0.8541559132154918,
+     "inner urgency": 0.486244728907828
+    },
+    "whether: penalty of column weights 30.0": {
+     "urgency": 0.48623110303728473,
+     "ROC-AUC <30": 0.6911310064027191,
+     "ROC-AUC NO": 0.7180112298810127,
+     "log loss": 0.8534339310361987,
+     "inner urgency": 0.4865573638820673
+    },
+    "whether: penalty of column weights 300.0": {
+     "urgency": 0.4872472656147419,
+     "ROC-AUC <30": 0.6911085306005642,
+     "ROC-AUC NO": 0.7183891783032834,
+     "log loss": 0.8532683869501518,
+     "inner urgency": 0.48678722690267534
+    },
+    "when: width 1.0, penalty 3.0": {
+     "urgency": 0.4876746175961914,
+     "ROC-AUC <30": 0.691967689171435,
+     "ROC-AUC NO": 0.7181773879616069,
+     "log loss": 0.8532574436649236,
+     "inner urgency": 0.48636605163105323
+    },
+    "when: width 2.0, penalty 1.0": {
+     "urgency": 0.4866870409482312,
+     "ROC-AUC <30": 0.6915731006234451,
+     "ROC-AUC NO": 0.7181773879616069,
+     "log loss": 0.8533895159617488,
+     "inner urgency": 0.48604299469363377
+    },
+    "when: width 2.0, penalty 10.0": {
+     "urgency": 0.4887972938709441,
+     "ROC-AUC <30": 0.6906045077324572,
+     "ROC-AUC NO": 0.7181773399529157,
+     "log loss": 0.8534343034420255,
+     "inner urgency": 0.4869554241025637
+    },
+    "when: width 4.0, penalty 3.0": {
+     "urgency": 0.48876899490006925,
+     "ROC-AUC <30": 0.6905446223398175,
+     "ROC-AUC NO": 0.7181773399529157,
+     "log loss": 0.8534340547950391,
+     "inner urgency": 0.4866321642782085
+    },
+    "when: penalty of column weights 30.0": {
+     "urgency": 0.48784095179786496,
+     "ROC-AUC <30": 0.6910785728803124,
+     "ROC-AUC NO": 0.7181773759594341,
+     "log loss": 0.8533839009569391,
+     "inner urgency": 0.486201219831444
+    },
+    "when: penalty of column weights 300.0": {
+     "urgency": 0.48778174521045825,
+     "ROC-AUC <30": 0.6911157420878866,
+     "ROC-AUC NO": 0.7181773519550885,
+     "log loss": 0.8533352879382878,
+     "inner urgency": 0.48652587368577976
+    },
+    "when: evidence with 50 rows of caution": {
+     "urgency": 0.48763579123147355,
+     "ROC-AUC <30": 0.6907647529903334,
+     "ROC-AUC NO": 0.7181773399529157,
+     "log loss": 0.8534380863344739,
+     "inner urgency": 0.487012605531198
+    }
+   },
+   "one step minus fixed": {
+    "naive Bayes: rows of caution 3": {
+     "urgency": -3.1468729627726066e-05,
+     "ROC-AUC <30": 0.0003712413577836582,
+     "ROC-AUC NO": -0.00016601405452021378,
+     "log loss": -1.7589986500698984e-05,
+     "inner urgency": -0.00023152989624297682
+    },
+    "naive Bayes: rows of caution 30": {
+     "urgency": -0.002344533910855928,
+     "ROC-AUC <30": -0.00035336287879694783,
+     "ROC-AUC NO": -9.391700235839018e-05,
+     "log loss": 0.00030578852344675944,
+     "inner urgency": -0.0002230327104414953
+    },
+    "naive Bayes: 100 pairs": {
+     "urgency": -0.0028801683535297773,
+     "ROC-AUC <30": -7.466894165053528e-05,
+     "ROC-AUC NO": -5.031310848380155e-05,
+     "log loss": 0.0001422394227205137,
+     "inner urgency": 0.0004863433337151668
+    },
+    "naive Bayes: 600 pairs": {
+     "urgency": -0.001651513523982573,
+     "ROC-AUC <30": 9.924809427441783e-05,
+     "ROC-AUC NO": 6.955259152308102e-05,
+     "log loss": -1.870451862728828e-05,
+     "inner urgency": 0.0007462729273819968
+    },
+    "naive Bayes: penalty of pairs 0.0003": {
+     "urgency": -3.3836670667253266e-05,
+     "ROC-AUC <30": -9.807622758439827e-05,
+     "ROC-AUC NO": 9.475715445628197e-05,
+     "log loss": -2.1546157486063144e-05,
+     "inner urgency": 2.1074555259792405e-05
+    },
+    "naive Bayes: penalty of pairs 0.003": {
+     "urgency": -0.001041311526616684,
+     "ROC-AUC <30": -0.0001531840098728532,
+     "ROC-AUC NO": -0.0003826412718452854,
+     "log loss": 0.00030724646362112473,
+     "inner urgency": 0.0005310698178584428
+    },
+    "naive Bayes: penalty of columns 1e-06": {
+     "urgency": 0.00012612344741053105,
+     "ROC-AUC <30": -6.22892217470028e-05,
+     "ROC-AUC NO": 4.2727735258818456e-06,
+     "log loss": 1.2363849280494499e-05,
+     "inner urgency": -0.00011254528572135492
+    },
+    "naive Bayes: penalty of columns 0.0001": {
+     "urgency": -0.0017508019920496332,
+     "ROC-AUC <30": 0.0001688990426630399,
+     "ROC-AUC NO": -1.9503530841014083e-05,
+     "log loss": 5.897609867133724e-08,
+     "inner urgency": 0.00046405841752678034
+    },
+    "naive Bayes: smoothing 0.3": {
+     "urgency": 0.0005312081295216764,
+     "ROC-AUC <30": -5.5949122476195434e-05,
+     "ROC-AUC NO": 2.579266940183622e-05,
+     "log loss": -1.833123115024815e-05,
+     "inner urgency": -0.00015710770858340384
+    },
+    "naive Bayes: smoothing 3": {
+     "urgency": 0.00029097734887056914,
+     "ROC-AUC <30": 6.072673282730978e-05,
+     "ROC-AUC NO": -4.265572222117431e-05,
+     "log loss": 5.005300998939255e-05,
+     "inner urgency": 0.00015312042445997376
+    },
+    "naive Bayes: merge below 25": {
+     "urgency": 0.00013406004290716922,
+     "ROC-AUC <30": -9.260751636486209e-05,
+     "ROC-AUC NO": 0.0005497475240927585,
+     "log loss": -0.000245238422141969,
+     "inner urgency": 0.000555052395124489
+    },
+    "naive Bayes: merge below 100": {
+     "urgency": -0.0012992053663084535,
+     "ROC-AUC <30": -0.0007201571527317707,
+     "ROC-AUC NO": -0.0002817270027295482,
+     "log loss": 0.0003018448327353207,
+     "inner urgency": 0.0014161616080234918
+    },
+    "naive Bayes: bins of 1%": {
+     "urgency": -0.00040757839143801267,
+     "ROC-AUC <30": 0.00011424197833220795,
+     "ROC-AUC NO": 0.00011103210080753989,
+     "log loss": -0.00016739789111330783,
+     "inner urgency": 0.0005216671070052414
+    },
+    "naive Bayes: bins of 4%": {
+     "urgency": 0.00048584544729679546,
+     "ROC-AUC <30": 0.0002865063817457658,
+     "ROC-AUC NO": 0.0002829152178395189,
+     "log loss": -0.0002790185913471577,
+     "inner urgency": 0.0008330792562900036
+    },
+    "whether: width 0.25, penalty 3.0": {
+     "urgency": -0.0002793618205265691,
+     "ROC-AUC <30": -5.6520031889162325e-05,
+     "ROC-AUC NO": 8.649965955243033e-05,
+     "log loss": 9.692464840638237e-05,
+     "inner urgency": -4.451753960621474e-05
+    },
+    "whether: width 0.5, penalty 1.0": {
+     "urgency": -0.0013118763516586918,
+     "ROC-AUC <30": -0.00016853846829689711,
+     "ROC-AUC NO": -0.0005811812147221707,
+     "log loss": 0.0003878280797851019,
+     "inner urgency": -0.0004322429280480544
+    },
+    "whether: width 0.5, penalty 10.0": {
+     "urgency": -0.000892560036948542,
+     "ROC-AUC <30": -7.094300653387453e-05,
+     "ROC-AUC NO": -0.00106257636457463,
+     "log loss": 0.0010211410834997103,
+     "inner urgency": -0.0006851264968936177
+    },
+    "whether: width 1.0, penalty 3.0": {
+     "urgency": -0.0026329470134405786,
+     "ROC-AUC <30": -0.0001760203863938603,
+     "ROC-AUC NO": -0.0010518344198959806,
+     "log loss": 0.0008061101965806117,
+     "inner urgency": -0.0002705251687957766
+    },
+    "whether: penalty of column weights 30.0": {
+     "urgency": -0.0012515393692084098,
+     "ROC-AUC <30": 5.528806947263654e-06,
+     "ROC-AUC NO": -0.00016614607842135865,
+     "log loss": 8.41280172875214e-05,
+     "inner urgency": 4.210980544350207e-05
+    },
+    "whether: penalty of column weights 300.0": {
+     "urgency": -0.0002353767917512295,
+     "ROC-AUC <30": -1.694699520760068e-05,
+     "ROC-AUC NO": 0.00021180234384932106,
+     "log loss": -8.141606875933238e-05,
+     "inner urgency": 0.0002719728260515697
+    },
+    "when: width 1.0, penalty 3.0": {
+     "urgency": 0.000191975189698268,
+     "ROC-AUC <30": 0.0008422115756632209,
+     "ROC-AUC NO": 1.2002172811165224e-08,
+     "log loss": -9.23593539875478e-05,
+     "inner urgency": -0.00014920244557053985
+    },
+    "when: width 2.0, penalty 1.0": {
+     "urgency": -0.000795601458261963,
+     "ROC-AUC <30": 0.0004476230276733162,
+     "ROC-AUC NO": 1.2002172811165224e-08,
+     "log loss": 3.9712942837666354e-05,
+     "inner urgency": -0.0004722593829900035
+    },
+    "when: width 2.0, penalty 10.0": {
+     "urgency": 0.0013146514644509777,
+     "ROC-AUC <30": -0.0005209698633146242,
+     "ROC-AUC NO": -3.600651843349567e-08,
+     "log loss": 8.450042311436423e-05,
+     "inner urgency": 0.00044017002593993437
+    },
+    "when: width 4.0, penalty 3.0": {
+     "urgency": 0.001286352493576115,
+     "ROC-AUC <30": -0.0005808552559543045,
+     "ROC-AUC NO": -3.600651843349567e-08,
+     "log loss": 8.425177612791934e-05,
+     "inner urgency": 0.00011691020158471899
+    },
+    "when: penalty of column weights 30.0": {
+     "urgency": 0.00035830939137182494,
+     "ROC-AUC <30": -4.6904715459428203e-05,
+     "ROC-AUC NO": 0.0,
+     "log loss": 3.40979380278883e-05,
+     "inner urgency": -0.00031403424517978396
+    },
+    "when: penalty of column weights 300.0": {
+     "urgency": 0.00029910280396511224,
+     "ROC-AUC <30": -9.735507885189065e-06,
+     "ROC-AUC NO": -2.4004345622330447e-08,
+     "log loss": -1.4515080623334065e-05,
+     "inner urgency": 1.0619609155992915e-05
+    },
+    "when: evidence with 50 rows of caution": {
+     "urgency": 0.00015314882498040916,
+     "ROC-AUC <30": -0.0003607246054384561,
+     "ROC-AUC NO": -3.600651843349567e-08,
+     "log loss": 8.828331556276492e-05,
+     "inner urgency": 0.0004973514545742463
+    }
+   },
+   "minutes: training, all": [
+    8.065674323366663,
+    9.820253616149996
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

@@ -1845,3 +1845,23 @@ Fixed before running: under a quarter of a plant worth 0.005 means the small rea
 
 **What this does not show:** about 180 returning patients per fold at another hospital. Second and third diagnoses were not hidden. We cannot see whether these returns were planned.
 **Ideas this raises:** predictions for V57 and 296 after a transfer are still far too low.
+
+## directions_of_weighted_rbf_kernel__by_curvedness_and_signal_along_the_spectrum
+
+**Script:** explorations/directions_of_weighted_rbf_kernel__by_curvedness_and_signal_along_the_spectrum.py
+**Question:** Is the signal about each class, above all the part a linear model misses, in a few leading kernel directions or spread over many small ones? Are the leading directions curved? How does this depend on the width, and how does ordinary PCA compare?
+**What was done:** The same 20,000 random training rows per fold as the earlier kernel experiments, measured on validation patients, average of 5 folds. RBF kernel on columns multiplied by the square root of their ridge weights, with widths 0.125, 0.5, 2 and 8 times the median squared distance. The first 2,000 directions were calculated one by one, and everything after them as one block, from the complete kernel ridge solution. "Curved" means not explained by a regression on the columns. (Researcher was in BROAD. Lectures 6 and 8.)
+**What we saw:**
+- The leading directions are mostly copies of the columns. At width 0.5 the columns explain 90% of directions 1-2, 84% of 21-50, 54% of 101-200, 32% of 201-500 and 3% of 1001-2000. With one column per number value, they explain 96-97% of the first 20.
+- The first directions have a meaning: number of inpatient visits; emergency against referral admission; sent home against more diagnoses and longer stays.
+- The part ridge misses is spread out. At width 0.5 its squared correlation with `>30` is 0.0009 in directions 1-2, 0.0028 in 11-20, 0.0018 in 101-200, 0.0024 in 201-500 and 0.0009 in 501-1000. For `<30` it is at most 0.0002 in the first 20 and 0.0007 in both 21-50 and 501-1000.
+- For ordinary PCA of the same columns this leftover is almost zero in every part (at most 0.0005).
+- Cutting is worse than shrinking. At width 0.5 the best cut without a penalty reaches urgency 0.460 (100 directions), and all directions with penalty 10 reach 0.470. Without a penalty, ROC-AUC of `<30` falls from 0.663 with 100 directions to 0.630 with 2,000.
+- A wide kernel becomes ordinary PCA: at width 8 the first three directions correlate at least 0.99 with ordinary components.
+
+**What this does not show:** Settings were fixed, not chosen. At width 8 the last directions are imprecise (relative error about 0.2), but their eigenvalues are tiny. The signal of separate parts does not add up exactly on validation patients.
+**Ideas this raises:**
+- Train kernel PCA against ordinary PCA on the same rows, with everything chosen inside training.
+- Take the single columns out before looking for directions.
+
+(Note: the first version asked for all 20,000 directions, did not fit on the graphics card and was cancelled. The question and motivation did not change.)

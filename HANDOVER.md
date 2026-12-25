@@ -7,6 +7,7 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 - The limit is **7 subagents at once**, set and tested with the user. The user's other session rules: keep each run under about 30 minutes, 10 tests are a maximum, end the turn while researchers run, and report a closed direction in at most 5 plain sentences.
 - `BLOCK_0.md` is answered: no. Do not use the order of `encounter_id` as a stand-in for time.
 - The inventor was used once. All 4 of its ideas were taken up.
+- **The user asked on 25 December 2026 to use the inventor again once most work is done,** for novel directions and interesting combinations. Launch it when these three have reported and are logged: kernel PCA, the verifier of naive Bayes joined with kernels, and "What goes into the final model". Tell it what is new since its first round: the kernel opened into pairs, illnesses that are alike learned from the visits, different shapes of the visit counts for whether and when, the hidden route of early returns, what boosting adds, and the user's interest in kernel methods, PCA and kernel PCA. Choose the final model only after its ideas worth testing have been tested.
 
 - Scripts with long training can set `KEEP_MODELS = True` (see `common/README.md`), so that a new check in `explain` needs no new training. The user asked that kept models are deleted when they are no longer needed: when a direction closes, run `python -m common.models` and delete what is left.
 
@@ -14,7 +15,7 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 
 - Candidate: `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, urgency 0.489: naive Bayes and a kernel for each question.
 - It ties on every check with `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, which has three kinds of model. The candidate is preferred only because it is simpler, not because it scores better.
-- **Its verifier was launched on 25 December 2026** while kernel PCA and diagnosis codes grouped by similarity were still running, and before the repaired inputs of the kernels were tested (waiting in `STATE.md`). If one of them changes the candidate, the changed part must be verified again. Look in `verifications/` and `results/` for what it did.
+- **It has been verified and holds** (see "Verified" in its entry). A plain average of its two parts does as well as the learned join. If the final model gets another part or other inputs, verify what changed.
 - A third model now ties on urgency (0.490) and ranks `<30` better on all folds: `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`. It is not verified and not checked on new ways of recording. The active direction "What goes into the final model" decides between them.
 - The test file has never been used.
 

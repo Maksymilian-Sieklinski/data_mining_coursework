@@ -1,0 +1,254 @@
+{
+ "name": "no_simpler_model_does_as_well_as_naive_bayes_joined_with_kernels__by_saved_predictions_of_all_models_and_luck_of_the_winner",
+ "kind": "verification",
+ "script": "verifications/no_simpler_model_does_as_well_as_naive_bayes_joined_with_kernels__by_saved_predictions_of_all_models_and_luck_of_the_winner.py",
+ "conclusion": "No saved simpler model does as well as B, and 0.489 is not the luck of the best of about 100 models. Written before running:\n(1) Every saved model against B. A model ties if B is not higher on all 5 folds. For the 12 best, patients are drawn again: an interval of B minus model that contains 0 supports a tie.\n(2) LUCK. Patients are drawn again; the best model on the drawn patients is scored on the patients left out. Luck = its lead over the average of the 10 best models on drawn patients minus the same lead on left-out patients.\nIf this is 0.003 or more (what B leads its better part by), B's lead over simpler models may be luck. Below 0.0015 it is not.\n(3) The best model on 4 folds is scored on the fifth, and its lead over B's better part reported. B's lead should stay when B is never chosen on the scored fold.",
+ "machine": "pc",
+ "seconds": 33.9,
+ "peak_memory_gb": 0.27,
+ "findings": {
+  "models": 101,
+  "not beaten by B on all 5 folds": {
+   "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+    "B minus it": [
+     -0.002161059356600159,
+     -0.0010405692332767225,
+     -0.0013542126807770671,
+     0.0017604772864687201,
+     0.002489436095622022
+    ],
+    "average": -6.118557771264132e-05
+   },
+   "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+    "B minus it": [
+     -0.0020572539050149885,
+     -0.002000230967527772,
+     0.00012624338719485761,
+     0.0014920040551607006,
+     0.0014651037353261565
+    ],
+    "average": -0.00019482673897220916
+   },
+   "naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+    "B minus it": [
+     0.005667346095280579,
+     -0.000632373915151252,
+     0.003501108574769596,
+     0.0041818845631219626,
+     0.001995230015140348
+    ],
+    "average": 0.0029426390666322465
+   }
+  },
+  "B minus each of the 12 best: average, folds, 2.5% and 97.5% with patients drawn again": {
+   "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": [
+    -0.00019482673897220916,
+    [
+     -0.0020572539050149885,
+     -0.002000230967527772,
+     0.00012624338719485761,
+     0.0014920040551607006,
+     0.0014651037353261565
+    ],
+    [
+     -0.002021180423505463,
+     0.0016039628847376555
+    ]
+   ],
+   "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": [
+    -6.118557771264132e-05,
+    [
+     -0.002161059356600159,
+     -0.0010405692332767225,
+     -0.0013542126807770671,
+     0.0017604772864687201,
+     0.002489436095622022
+    ],
+    [
+     -0.001947449293456284,
+     0.001688454257391918
+    ]
+   ],
+   "naive_bayes_with_pairs_and_perceptrons_and_logistic_regressions_by_question_averaged__evidence_of_columns_and_pairs_and_columns_one_hot_with_corrections_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": [
+    0.0008472263163138317,
+    [
+     0.0012882216909527178,
+     0.0015585873255805627,
+     0.00017319169532037382,
+     0.0010356375561856868,
+     0.000180493313529817
+    ],
+    [
+     -0.0011302378787196115,
+     0.0025088233930259823
+    ]
+   ],
+   "naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": [
+    0.0029426390666322465,
+    [
+     0.005667346095280579,
+     -0.000632373915151252,
+     0.003501108574769596,
+     0.0041818845631219626,
+     0.001995230015140348
+    ],
+    [
+     0.000938921370138779,
+     0.004959356317566433
+    ]
+   ],
+   "ridge_then_kernel_ridge_regression_rbf_kernel_plus_rbf_kernel_within_each_destination__all_columns_one_hot_and_scaled_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": [
+    0.0032042222410918917,
+    [
+     0.0017933828628146076,
+     0.005837917045670882,
+     0.0028334150547416614,
+     0.0032597223622673477,
+     0.002296673879964961
+    ],
+    [
+     0.0007792404701528491,
+     0.005777332813935842
+    ]
+   ],
+   "naive_bayes_then_multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_evidence_of_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": [
+    0.003584788811265782,
+    [
+     0.004028303987884285,
+     0.004251078370037187,
+     0.0027334772223974735,
+     0.00471009551445789,
+     0.002200988961552075
+    ],
+    [
+     0.0008949388615408895,
+     0.005675581396864071
+    ]
+   ],
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_and_of_chosen_triples__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": [
+    0.0039861815869926985,
+    [
+     0.004817955673334151,
+     0.0038463446894628217,
+     0.0038550303875081737,
+     0.0031838827395263003,
+     0.004227694445132046
+    ],
+    [
+     0.0017715936623740299,
+     0.006115533292568335
+    ]
+   ],
+   "ridge_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__all_columns_one_hot_and_scaled_times_root_of_ridge_weights_of_each_question__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": [
+    0.004230789213608277,
+    [
+     0.0066319240306686456,
+     0.0021600311427407703,
+     0.004340938260650906,
+     0.004335469377226064,
+     0.0036855832567549984
+    ],
+    [
+     0.001965095427861356,
+     0.006723885634635332
+    ]
+   ],
+   "ridge_regression_then_pca_then_ridge_regression__number_levels_plus_products_of_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": [
+    0.004285319801228538,
+    [
+     0.005624489182220749,
+     0.003602822404189354,
+     0.0059384806092150355,
+     0.00010014587684342713,
+     0.0061606609336741225
+    ],
+    [
+     0.0016551068128858927,
+     0.006831870507915845
+    ]
+   ],
+   "ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": [
+    0.004378266952861354,
+    [
+     0.004873303128655693,
+     0.0027522584148380047,
+     0.00363907672689856,
+     0.004159336029903649,
+     0.006467360464010863
+    ],
+    [
+     0.0017466748929944181,
+     0.0066519572557292425
+    ]
+   ],
+   "ridge_then_kernel_ridge_regression_rbf_kernel_cut_after_combinations_of_two_columns__all_columns_one_hot_and_scaled_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": [
+    0.004511453898452244,
+    [
+     0.007609205265116548,
+     0.002222893972576301,
+     0.0042073247981829764,
+     0.002423073807305387,
+     0.006094771649080011
+    ],
+    [
+     0.0021335864779216825,
+     0.006700180874748113
+    ]
+   ]
+  },
+  "luck of the winner: lead over the ten best, drawn patients and left-out patients": [
+   0.002598435875861965,
+   0.002429439618934422,
+   0.00016899625692754294
+  ],
+  "how often each model wins on drawn patients": {
+   "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": 0.312,
+   "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": 0.224,
+   "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": 0.414,
+   "naive_bayes_with_pairs_and_perceptrons_and_logistic_regressions_by_question_averaged__evidence_of_columns_and_pairs_and_columns_one_hot_with_corrections_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.05
+  },
+  "B minus its better part on left-out patients: average, 2.5%, 97.5%": [
+   0.0029594408983028954,
+   0.000302189068667727,
+   0.0055708887703660006
+  ],
+  "chosen without the scored fold": {
+   "fold 1": {
+    "winner on the other folds": "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+    "its urgency here": 0.5006166333296972,
+    "B": 0.5006166333296972,
+    "winner minus better part of B": 0.005667346095280579
+   },
+   "fold 2": {
+    "winner on the other folds": "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+    "its urgency here": 0.49313476289716274,
+    "B": 0.49313476289716274,
+    "winner minus better part of B": -0.000632373915151252
+   },
+   "fold 3": {
+    "winner on the other folds": "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+    "its urgency here": 0.480738516119094,
+    "B": 0.4808647595062889,
+    "winner minus better part of B": 0.003374865187574738
+   },
+   "fold 4": {
+    "winner on the other folds": "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+    "its urgency here": 0.48249387599331456,
+    "B": 0.48398588004847526,
+    "winner minus better part of B": 0.002689880507961262
+   },
+   "fold 5": {
+    "winner on the other folds": "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+    "its urgency here": 0.4847434192068662,
+    "B": 0.4872328553024882,
+    "winner minus better part of B": -0.0004942060804816739
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

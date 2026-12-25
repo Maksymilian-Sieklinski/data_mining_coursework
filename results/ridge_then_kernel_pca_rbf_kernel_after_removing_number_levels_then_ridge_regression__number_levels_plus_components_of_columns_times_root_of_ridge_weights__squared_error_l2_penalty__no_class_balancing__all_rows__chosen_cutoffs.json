@@ -1,0 +1,3789 @@
+{
+ "name": "ridge_then_kernel_pca_rbf_kernel_after_removing_number_levels_then_ridge_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/ridge_then_kernel_pca_rbf_kernel_after_removing_number_levels_then_ridge_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "In `ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`\nsingle columns explained 96% of components 1 to 20 and still 59% of components 101 to 200, so ordinary kernel PCA spends its best places on what the additive part\nalready says, and only 17% of its gain for >30 came from the first 50 components. This attacks that waste directly. More useful than keeping more\ncomponents, which only moves towards kernel ridge, and than another classifier, which would get the same components.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of >30 is higher on every fold than with components of ordinary kernel PCA.\nWhy: when everything that single columns can say is taken out before the directions are looked for, no component is spent on it, so the same 1,000\nplaces hold more combinations of columns.\nWrong if: ROC-AUC of >30 is equal or lower on any fold. The reason is wrong if single columns still explain more than 5% of the new components on validation\npatients, or if with 100 components (penalty 3) the gain in ROC-AUC of >30 over the additive model is less than twice that of ordinary kernel PCA. If the\nsecond check fails, the combinations are not hidden behind the single columns but really spread thinly.",
+ "compare_to": [
+  "ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  1,
+  2,
+  5,
+  6,
+  8
+ ],
+ "machine": "laptop",
+ "seconds": 2622.1,
+ "peak_memory_gb": 5.89,
+ "scores": [
+  {
+   "precision NO": 0.6988213754434146,
+   "recall NO": 0.6186183144246353,
+   "F1 NO": 0.656278544946537,
+   "F2 NO": 0.6331515541086943,
+   "ROC-AUC NO": 0.7174732830077111,
+   "precision >30": 0.4886513157894737,
+   "recall >30": 0.46421875,
+   "F1 >30": 0.47612179487179485,
+   "F2 >30": 0.4689078282828283,
+   "ROC-AUC >30": 0.677931354821803,
+   "precision <30": 0.23131774101540217,
+   "recall <30": 0.39503166098392595,
+   "F1 <30": 0.29177909695988485,
+   "F2 <30": 0.34604881379074925,
+   "ROC-AUC <30": 0.6931055699001054,
+   "macro-F1": 0.47472647892607217,
+   "accuracy": 0.5396452933151432,
+   "urgency": 0.4928163845363604
+  },
+  {
+   "precision NO": 0.6958950969213227,
+   "recall NO": 0.6185890938576931,
+   "F1 NO": 0.654968877441511,
+   "F2 NO": 0.632645022183522,
+   "ROC-AUC NO": 0.7174348157715463,
+   "precision >30": 0.4825878594249201,
+   "recall >30": 0.47100093545369504,
+   "F1 >30": 0.4767240018936405,
+   "F2 >30": 0.47327359318210305,
+   "ROC-AUC >30": 0.6751328572202365,
+   "precision <30": 0.23369565217391305,
+   "recall <30": 0.37536372453928224,
+   "F1 <30": 0.2880535913658355,
+   "F2 <30": 0.33477508650519033,
+   "ROC-AUC <30": 0.6868842897213412,
+   "macro-F1": 0.47324882356699566,
+   "accuracy": 0.5396358085268782,
+   "urgency": 0.488822655280114
+  },
+  {
+   "precision NO": 0.7018132141082961,
+   "recall NO": 0.5723111201134292,
+   "F1 NO": 0.6304808657815464,
+   "F2 NO": 0.594241608479852,
+   "ROC-AUC NO": 0.7078129021711048,
+   "precision >30": 0.4627450980392157,
+   "recall >30": 0.480275516593613,
+   "F1 >30": 0.4713473651866646,
+   "F2 >30": 0.4766639736498664,
+   "ROC-AUC >30": 0.6719276018741603,
+   "precision <30": 0.2104391052195526,
+   "recall <30": 0.3733463988241058,
+   "F1 <30": 0.2691628399858707,
+   "F2 <30": 0.32329232074671194,
+   "ROC-AUC <30": 0.6654508959154936,
+   "macro-F1": 0.4569970236513606,
+   "accuracy": 0.5180025132491941,
+   "urgency": 0.47504018390497427
+  },
+  {
+   "precision NO": 0.6912264792564045,
+   "recall NO": 0.6178318135764944,
+   "F1 NO": 0.6524716456237962,
+   "F2 NO": 0.6312368017887459,
+   "ROC-AUC NO": 0.7109079164614686,
+   "precision >30": 0.48253164556962025,
+   "recall >30": 0.4471379418204567,
+   "F1 >30": 0.46416105203344427,
+   "F2 >30": 0.4537951176153138,
+   "ROC-AUC >30": 0.6743760499467244,
+   "precision <30": 0.21320224719101125,
+   "recall <30": 0.37151248164464024,
+   "F1 <30": 0.2709262894877744,
+   "F2 <30": 0.3234742584384589,
+   "ROC-AUC <30": 0.6770855829859689,
+   "macro-F1": 0.46251966238167164,
+   "accuracy": 0.5307259518217076,
+   "urgency": 0.4800356520318998
+  },
+  {
+   "precision NO": 0.7036499879139473,
+   "recall NO": 0.5896890509470273,
+   "F1 NO": 0.6416487573703642,
+   "F2 NO": 0.6094293011765691,
+   "ROC-AUC NO": 0.7131993787627336,
+   "precision >30": 0.47082683307332296,
+   "recall >30": 0.47207883622712343,
+   "F1 >30": 0.4714520034366945,
+   "F2 >30": 0.4718279031955475,
+   "ROC-AUC >30": 0.6761911739950385,
+   "precision <30": 0.214167585446527,
+   "recall <30": 0.37976539589442815,
+   "F1 <30": 0.2738808600634473,
+   "F2 <30": 0.32890281070098204,
+   "ROC-AUC <30": 0.6810634095263026,
+   "macro-F1": 0.4623272069568353,
+   "accuracy": 0.525174748798602,
+   "urgency": 0.48066785716934696
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7086326767091541,
+   "recall NO": 0.6195577843628903,
+   "F1 NO": 0.6611083334459413,
+   "F2 NO": 0.6355350944651134,
+   "ROC-AUC NO": 0.7298685177329913,
+   "precision >30": 0.5078478964401294,
+   "recall >30": 0.4906014303020829,
+   "F1 >30": 0.4990757120992268,
+   "F2 >30": 0.49395637256444963,
+   "ROC-AUC >30": 0.6985857710433432,
+   "precision <30": 0.24864517969195665,
+   "recall <30": 0.4256591796875,
+   "F1 <30": 0.3139178970111631,
+   "F2 <30": 0.3726064284493076,
+   "ROC-AUC <30": 0.7220656763343632,
+   "macro-F1": 0.49136731418544377,
+   "accuracy": 0.5528363179733566,
+   "urgency": 0.5109301579981586
+  },
+  {
+   "precision NO": 0.7092623116740406,
+   "recall NO": 0.621109676112335,
+   "F1 NO": 0.6622654245983529,
+   "F2 NO": 0.6369425097513725,
+   "ROC-AUC NO": 0.729289367024842,
+   "precision >30": 0.5029331863459191,
+   "recall >30": 0.4994721407624633,
+   "F1 >30": 0.5011966885078668,
+   "F2 >30": 0.5001605337551586,
+   "ROC-AUC >30": 0.6982802367169467,
+   "precision <30": 0.254465968191754,
+   "recall <30": 0.4125626298423561,
+   "F1 <30": 0.31477855477855476,
+   "F2 <30": 0.3669644992282441,
+   "ROC-AUC <30": 0.7234399774439182,
+   "macro-F1": 0.4927468892949249,
+   "accuracy": 0.5553401504498477,
+   "urgency": 0.5101422041114879
+  },
+  {
+   "precision NO": 0.7220346333756699,
+   "recall NO": 0.5903599199615005,
+   "F1 NO": 0.6495917059167805,
+   "F2 NO": 0.6127073420782839,
+   "ROC-AUC NO": 0.7321586049634444,
+   "precision >30": 0.49975426259876754,
+   "recall >30": 0.5163470176946213,
+   "F1 >30": 0.5079151617613156,
+   "F2 >30": 0.5129409025648985,
+   "ROC-AUC >30": 0.7001309015691835,
+   "precision <30": 0.2528514497732582,
+   "recall <30": 0.4485616772306192,
+   "F1 <30": 0.32340275946919766,
+   "F2 <30": 0.38843149672788685,
+   "ROC-AUC <30": 0.7288011140609458,
+   "macro-F1": 0.4936365423824313,
+   "accuracy": 0.5486313893513086,
+   "urgency": 0.5153127881353275
+  },
+  {
+   "precision NO": 0.7051513782196114,
+   "recall NO": 0.6323413954666329,
+   "F1 NO": 0.6667645841400398,
+   "F2 NO": 0.6456751556778452,
+   "ROC-AUC NO": 0.7312025026299772,
+   "precision >30": 0.5078701531373971,
+   "recall >30": 0.46516897831607734,
+   "F1 >30": 0.48558260940495124,
+   "F2 >30": 0.4731249453597514,
+   "ROC-AUC >30": 0.6985462199046181,
+   "precision <30": 0.25098745755664886,
+   "recall <30": 0.4415996098512558,
+   "F1 <30": 0.3200636239119869,
+   "F2 <30": 0.383369673363111,
+   "ROC-AUC <30": 0.7263779675366631,
+   "macro-F1": 0.4908036058189926,
+   "accuracy": 0.5526050053219072,
+   "urgency": 0.5119056223027006
+  },
+  {
+   "precision NO": 0.7159615327358799,
+   "recall NO": 0.6090623575300137,
+   "F1 NO": 0.6581997837660294,
+   "F2 NO": 0.6278098321280318,
+   "ROC-AUC NO": 0.7311184866959513,
+   "precision >30": 0.5051619512963984,
+   "recall >30": 0.5008595092983279,
+   "F1 >30": 0.5030015301918626,
+   "F2 >30": 0.5017141247006152,
+   "ROC-AUC >30": 0.6985748475129778,
+   "precision <30": 0.25,
+   "recall <30": 0.4363946822783266,
+   "F1 <30": 0.31788903202878593,
+   "F2 <30": 0.3797656449010784,
+   "ROC-AUC <30": 0.7250353156854817,
+   "macro-F1": 0.49303011532889257,
+   "accuracy": 0.5519467227097179,
+   "urgency": 0.5136556529529901
+  }
+ ],
+ "confusion": [
+  [
+   29781,
+   12745,
+   6829
+  ],
+  [
+   10137,
+   14937,
+   6915
+  ],
+  [
+   2739,
+   3623,
+   3883
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  422.5,
+  422.4,
+  423.0,
+  422.8,
+  418.9
+ ],
+ "kept_models": {
+  "1": "trained and kept, 807 MB",
+  "2": "trained and kept, 806 MB",
+  "3": "trained and kept, 806 MB",
+  "4": "trained and kept, 802 MB",
+  "5": "trained and kept, 805 MB"
+ },
+ "explain": {
+  "fold 1": {
+   "order of the numbers": "ROC-AUC NO, >30, <30",
+   "width, components, penalty": [
+    0.25,
+    1000,
+    10.0
+   ],
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.0551999668446745
+   ],
+   "steps and largest relative error of a direction": [
+    10,
+    0.014292125590145588
+   ],
+   "inner: setting, squared error, ROC-AUC NO, >30, <30, by number of components": {
+    "20": [
+     "(0.25, 20, 30.0)",
+     0.9204413680238895,
+     0.7008338735649162,
+     0.6624967077182298,
+     0.6710609227807275
+    ],
+    "50": [
+     "(0.25, 50, 10.0)",
+     0.9188545696446967,
+     0.7031344876017389,
+     0.6643984433613495,
+     0.671315184031126
+    ],
+    "100": [
+     "(0.25, 100, 10.0)",
+     0.917693538576172,
+     0.7044818728050402,
+     0.6656501987787548,
+     0.6723850982793579
+    ],
+    "200": [
+     "(0.25, 200, 10.0)",
+     0.9160061634497069,
+     0.7065956765040311,
+     0.6682371274052336,
+     0.6723254531849095
+    ],
+    "500": [
+     "(0.25, 500, 10.0)",
+     0.9146462879003149,
+     0.7085760506738699,
+     0.6700310722380198,
+     0.6731656939560697
+    ],
+    "1000": [
+     "(0.25, 1000, 10.0)",
+     0.9138397338540067,
+     0.7096169382057864,
+     0.6710277970572821,
+     0.6722762626308406
+    ]
+   },
+   "inner squared error, best for each width": {
+    "0.125": 0.9143924678803748,
+    "0.25": 0.9138397338540067,
+    "0.5": 0.9143778805086139,
+    "1.0": 0.9146001793651254
+   },
+   "training ROC-AUC": [
+    0.729868370031942,
+    0.6985847496946764,
+    0.7220626335809996
+   ],
+   "ranking": {
+    "NO": 0.7174732830077111,
+    ">30": 0.677931354821803,
+    "<30": 0.6931055699001054,
+    "<30 against NO": 0.7529494924216528,
+    "<30 against >30": 0.6411420025572333,
+    ">30 against NO": 0.7130973808498785,
+    "urgency, score divided by share": 0.4912141008398352
+   },
+   "by number of components, penalty 3": {
+    "0": [
+     0.7063427367763901,
+     0.6669921252620545,
+     0.6854954150124934
+    ],
+    "20": [
+     0.7061782990742405,
+     0.6670901467505241,
+     0.6873999892715219
+    ],
+    "50": [
+     0.7091427793801592,
+     0.6699157101677149,
+     0.6886490307730109
+    ],
+    "100": [
+     0.7105968223378731,
+     0.6717636006289308,
+     0.6878554407033668
+    ],
+    "200": [
+     0.7138704891438041,
+     0.6750431079664571,
+     0.6893279123387556
+    ],
+    "500": [
+     0.7158076352588179,
+     0.6758996462264151,
+     0.690883870930662
+    ],
+    "1000": [
+     0.7172863043262767,
+     0.6765141640461216,
+     0.6895359562067359
+    ]
+   },
+   "eigenvalue number": {
+    "1": 303.7784118652344,
+    "2": 234.28794860839844,
+    "5": 151.08609008789062,
+    "10": 119.9477767944336,
+    "20": 80.82876586914062,
+    "50": 44.77518844604492,
+    "100": 27.4400577545166,
+    "200": 16.38336753845215,
+    "500": 7.736059188842773,
+    "1000": 4.29405403137207
+   },
+   "share of components explained by single columns, on validation patients": {
+    "1-20": 8.940697071579962e-09,
+    "21-50": -1.9868215961338365e-09,
+    "51-100": 4.76837147544984e-09,
+    "101-200": -9.53674295089968e-09,
+    "201-500": -1.152356521316733e-08,
+    "501-1000": -1.513958025611828e-08
+   },
+   "this model: ranking": {
+    "NO": 0.7174732830077111,
+    ">30": 0.677931354821803,
+    "<30": 0.6931055699001054,
+    "<30 against NO": 0.7529494924216528,
+    "<30 against >30": 0.6411420025572333,
+    ">30 against NO": 0.7130973808498785,
+    "urgency, score divided by share": 0.4912141008398352
+   },
+   "this model: within groups": {
+    "home": {
+     "rows": 10766,
+     "<30": 0.6715624825022586,
+     "NO": 0.7083558360757822,
+     "<30 against >30": 0.6122377588790553
+    },
+    "home with care": {
+     "rows": 2310,
+     "<30": 0.6587671648256443,
+     "NO": 0.6924415004962998,
+     "<30 against >30": 0.5828875467356917
+    },
+    "nursing facility": {
+     "rows": 2728,
+     "<30": 0.6238606770833333,
+     "NO": 0.6905034423407916,
+     "<30 against >30": 0.5959224211258892
+    },
+    "rehabilitation": {
+     "rows": 375,
+     "<30": 0.6480137124420247,
+     "NO": 0.6579202832343536,
+     "<30 against >30": 0.615376676986584
+    },
+    "other hospital": {
+     "rows": 743,
+     "<30": 0.7465731974657319,
+     "NO": 0.6825012680240563,
+     "<30 against >30": 0.721947296795744
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1403,
+     "<30": 0.72412908452606,
+     "NO": 0.8175202023923562,
+     "<30 against >30": 0.584141488577745
+    },
+    "no earlier inpatient visit": {
+     "rows": 12194,
+     "<30": 0.653265533979935,
+     "NO": 0.6774220656596015,
+     "<30 against >30": 0.6314781792076171
+    },
+    "1 to 3": {
+     "rows": 5493,
+     "<30": 0.6360959937861715,
+     "NO": 0.6696518321963654,
+     "<30 against >30": 0.618732499533321
+    },
+    "4 or more": {
+     "rows": 638,
+     "<30": 0.6154774559305519,
+     "NO": 0.6978134582492257,
+     "<30 against >30": 0.5968322079888937
+    },
+    "fewer than 4": {
+     "rows": 17687,
+     "<30": 0.6756399506027699,
+     "NO": 0.7070697136073372,
+     "<30 against >30": 0.6298430520601915
+    }
+   },
+   "ordinary kernel PCA: ranking": {
+    "NO": 0.7178206669407214,
+    ">30": 0.6784209578092243,
+    "<30": 0.6940683490261271,
+    "<30 against NO": 0.7532127254182321,
+    "<30 against >30": 0.643667879322942,
+    ">30 against NO": 0.7132984704213938,
+    "urgency, score divided by share": 0.4902656883699792
+   },
+   "ordinary kernel PCA: within groups": {
+    "home": {
+     "rows": 10766,
+     "<30": 0.6716047904742086,
+     "NO": 0.7098988039804024,
+     "<30 against >30": 0.6157313720216369
+    },
+    "home with care": {
+     "rows": 2310,
+     "<30": 0.6622516785791639,
+     "NO": 0.690771544063339,
+     "<30 against >30": 0.5832254817371296
+    },
+    "nursing facility": {
+     "rows": 2728,
+     "<30": 0.6214131289308176,
+     "NO": 0.6888121234939759,
+     "<30 against >30": 0.5951757268790597
+    },
+    "rehabilitation": {
+     "rows": 375,
+     "<30": 0.6447872554950596,
+     "NO": 0.6525525354042941,
+     "<30 against >30": 0.6141382868937049
+    },
+    "other hospital": {
+     "rows": 743,
+     "<30": 0.7458625424586255,
+     "NO": 0.6837837837837839,
+     "<30 against >30": 0.721823580353829
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1403,
+     "<30": 0.7220226843100189,
+     "NO": 0.8151401272320881,
+     "<30 against >30": 0.5808990420044216
+    },
+    "no earlier inpatient visit": {
+     "rows": 12194,
+     "<30": 0.6540964851317637,
+     "NO": 0.6780326672791321,
+     "<30 against >30": 0.6324232628456191
+    },
+    "1 to 3": {
+     "rows": 5493,
+     "<30": 0.6384557177393089,
+     "NO": 0.670810309401469,
+     "<30 against >30": 0.6226241120815854
+    },
+    "4 or more": {
+     "rows": 638,
+     "<30": 0.6160753831163079,
+     "NO": 0.6948549239564232,
+     "<30 against >30": 0.598046948949328
+    },
+    "fewer than 4": {
+     "rows": 17687,
+     "<30": 0.676729676037894,
+     "NO": 0.7076953048131533,
+     "<30 against >30": 0.6320591427608104
+    }
+   },
+   "additive: ranking": {
+    "NO": 0.7067784271827385,
+    ">30": 0.6661273846960167,
+    "<30": 0.6833879904985917,
+    "<30 against NO": 0.7423477403112495,
+    "<30 against >30": 0.6305641896005845,
+    ">30 against NO": 0.7013782826428282,
+    "urgency, score divided by share": 0.47705390991964486
+   },
+   "additive: within groups": {
+    "home": {
+     "rows": 10766,
+     "<30": 0.6653926743903265,
+     "NO": 0.6990598240178495,
+     "<30 against >30": 0.6065764138820225
+    },
+    "home with care": {
+     "rows": 2310,
+     "<30": 0.6567277452891488,
+     "NO": 0.675401745856671,
+     "<30 against >30": 0.5805112165660051
+    },
+    "nursing facility": {
+     "rows": 2728,
+     "<30": 0.5905449505372118,
+     "NO": 0.674792921686747,
+     "<30 against >30": 0.5508960330961954
+    },
+    "rehabilitation": {
+     "rows": 375,
+     "<30": 0.6254957316663305,
+     "NO": 0.6277409776153493,
+     "<30 against >30": 0.5494324045407637
+    },
+    "other hospital": {
+     "rows": 743,
+     "<30": 0.7003083520030835,
+     "NO": 0.669480472429534,
+     "<30 against >30": 0.664914017072869
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1403,
+     "<30": 0.6988387793680799,
+     "NO": 0.8080146390587774,
+     "<30 against >30": 0.5394841562269712
+    },
+    "no earlier inpatient visit": {
+     "rows": 12194,
+     "<30": 0.6436412983789606,
+     "NO": 0.6620298906090687,
+     "<30 against >30": 0.6237199165112788
+    },
+    "1 to 3": {
+     "rows": 5493,
+     "<30": 0.6174524536300243,
+     "NO": 0.6575249698617065,
+     "<30 against >30": 0.5993869310199149
+    },
+    "4 or more": {
+     "rows": 638,
+     "<30": 0.6133182744264327,
+     "NO": 0.6576421098047676,
+     "<30 against >30": 0.6005553101533414
+    },
+    "fewer than 4": {
+     "rows": 17687,
+     "<30": 0.6652223091305965,
+     "NO": 0.6959327559387396,
+     "<30 against >30": 0.6178770882076392
+    }
+   },
+   "kernel ridge: ranking": {
+    "NO": 0.7187613483824468,
+    ">30": 0.678955522798742,
+    "<30": 0.6949448572992685,
+    "<30 against NO": 0.7550750433606668,
+    "<30 against >30": 0.6408950316609838,
+    ">30 against NO": 0.7138287264485412,
+    "urgency, score divided by share": 0.4901091622787012
+   },
+   "kernel ridge: within groups": {
+    "home": {
+     "rows": 10766,
+     "<30": 0.6707283364380072,
+     "NO": 0.7105618960387261,
+     "<30 against >30": 0.6077240523244147
+    },
+    "home with care": {
+     "rows": 2310,
+     "<30": 0.6618202295863114,
+     "NO": 0.6912648200128668,
+     "<30 against >30": 0.5853645383951682
+    },
+    "nursing facility": {
+     "rows": 2728,
+     "<30": 0.6196831597222223,
+     "NO": 0.6875658885542167,
+     "<30 against >30": 0.5935711800185586
+    },
+    "rehabilitation": {
+     "rows": 375,
+     "<30": 0.668044632654433,
+     "NO": 0.652880881681133,
+     "<30 against >30": 0.6264189886480909
+    },
+    "other hospital": {
+     "rows": 743,
+     "<30": 0.7682060176820601,
+     "NO": 0.6850554307658866,
+     "<30 against >30": 0.747154521835952
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1403,
+     "<30": 0.7237037537132055,
+     "NO": 0.8209552231473978,
+     "<30 against >30": 0.5794252026529109
+    },
+    "no earlier inpatient visit": {
+     "rows": 12194,
+     "<30": 0.6542031108200173,
+     "NO": 0.6792891437783903,
+     "<30 against >30": 0.628950175472881
+    },
+    "1 to 3": {
+     "rows": 5493,
+     "<30": 0.6384921911039922,
+     "NO": 0.6698154223860173,
+     "<30 against >30": 0.6212221097825766
+    },
+    "4 or more": {
+     "rows": 638,
+     "<30": 0.6326180352555586,
+     "NO": 0.6871041804705919,
+     "<30 against >30": 0.6101154792705243
+    },
+    "fewer than 4": {
+     "rows": 17687,
+     "<30": 0.6772729790666453,
+     "NO": 0.7085140873177639,
+     "<30 against >30": 0.6289721429270329
+    }
+   },
+   "pairs of columns behind the first 10 components": [
+    [
+     "discharge_disposition_id with admission_source_id: 0.35",
+     "admission_source_id with number_inpatient: 0.30",
+     "admission_type_id with discharge_disposition_id: 0.28",
+     "admission_type_id with number_inpatient: 0.23"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.67",
+     "age with number_inpatient: 0.09",
+     "number_inpatient with number_diagnoses: 0.09",
+     "time_in_hospital with number_inpatient: 0.08"
+    ],
+    [
+     "discharge_disposition_id with admission_source_id: 0.26",
+     "admission_type_id with discharge_disposition_id: 0.19",
+     "admission_source_id with number_inpatient: 0.17",
+     "admission_source_id with number_diagnoses: 0.14"
+    ],
+    [
+     "admission_source_id with number_inpatient: 0.18",
+     "admission_source_id with number_diagnoses: 0.17",
+     "admission_type_id with number_inpatient: 0.15",
+     "admission_type_id with number_diagnoses: 0.13"
+    ],
+    [
+     "admission_source_id with number_diagnoses: 0.23",
+     "race with number_inpatient: 0.17",
+     "admission_type_id with number_diagnoses: 0.16",
+     "payer_code with number_inpatient: 0.12"
+    ],
+    [
+     "discharge_disposition_id with diabetesMed: 0.22",
+     "number_inpatient with diabetesMed: 0.20",
+     "discharge_disposition_id with insulin: 0.13",
+     "number_inpatient with insulin: 0.12"
+    ],
+    [
+     "admission_source_id with diabetesMed: 0.31",
+     "admission_type_id with diabetesMed: 0.25",
+     "discharge_disposition_id with number_diagnoses: 0.13",
+     "admission_source_id with insulin: 0.13"
+    ],
+    [
+     "admission_source_id with diabetesMed: 0.22",
+     "discharge_disposition_id with diabetesMed: 0.22",
+     "admission_type_id with diabetesMed: 0.17",
+     "race with admission_source_id: 0.12"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.22",
+     "discharge_disposition_id with payer_code: 0.14",
+     "payer_code with number_inpatient: 0.11",
+     "admission_source_id with payer_code: 0.05"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.17",
+     "race with admission_source_id: 0.14",
+     "race with admission_type_id: 0.12",
+     "discharge_disposition_id with admission_source_id: 0.10"
+    ]
+   ],
+   "new components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.021964086972696695,
+     0.02588357694910326,
+     0.027944706920795315
+    ],
+    [
+     0.010943567549886568,
+     0.0095220387840671,
+     0.004040541194242464
+    ]
+   ],
+   "new components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.018932086579928842,
+     0.022302741638768442,
+     0.024657387096816752
+    ],
+    [
+     0.011130546231320926,
+     0.010939229559748465,
+     0.007610154887611964
+    ]
+   ],
+   "ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.021996797131985546,
+     0.025163967958423572,
+     0.027489194361149938
+    ],
+    [
+     0.011549154146456964,
+     0.01050235849056591,
+     0.00674062132256259
+    ]
+   ],
+   "ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.01922287020921809,
+     0.021982823431910825,
+     0.024018859112910462
+    ],
+    [
+     0.011474568790227568,
+     0.011427410901467594,
+     0.008571976113809887
+    ]
+   ],
+   "single-column part of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.0037467437644850277,
+     0.0036169981025745424,
+     0.00358189099070072
+    ],
+    [
+     0.0014680516790237519,
+     -0.00015593553459125609,
+     -0.0001348543345685016
+    ]
+   ],
+   "single-column part of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.0028516529130335755,
+     0.002627576008249477,
+     0.002599745732371539
+    ],
+    [
+     0.0015996306011637484,
+     0.0005568920335429217,
+     0.0007540168331735542
+    ]
+   ],
+   "rest of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.020471232730344235,
+     0.024011850595461293,
+     0.02663607535210999
+    ],
+    [
+     0.01059905366713576,
+     0.009610089098532337,
+     0.004999758130294407
+    ]
+   ],
+   "rest of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.017506835932578957,
+     0.02053043283973688,
+     0.022740407455515643
+    ],
+    [
+     0.010634177330231642,
+     0.010627083333333287,
+     0.007748870755845183
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.025009139789665902,
+     0.02878074556116539,
+     0.03138858597255734
+    ],
+    [
+     0.01207777066862803,
+     0.009763312368972654,
+     0.005348134322460618
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.021116003292257712,
+     0.02429195833626996,
+     0.026700402759995745
+    ],
+    [
+     0.012194549957904366,
+     0.01137583857442348,
+     0.008526206462854291
+    ]
+   ],
+   "new components: share of their length held by 1% of patients": {
+    "1-20": 0.12801823019981384,
+    "21-50": 0.13289670646190643,
+    "51-100": 0.12014205008745193,
+    "101-200": 0.11904874444007874,
+    "201-500": 0.11565571278333664,
+    "501-1000": 0.1110617145895958
+   },
+   "ordinary components: share of their length held by 1% of patients": {
+    "1-20": 0.09401144832372665,
+    "21-50": 0.12761810421943665,
+    "51-100": 0.13552679121494293,
+    "101-200": 0.1552322953939438,
+    "201-500": 0.14545705914497375,
+    "501-1000": 0.13688723742961884
+   }
+  },
+  "fold 2": {
+   "order of the numbers": "ROC-AUC NO, >30, <30",
+   "width, components, penalty": [
+    0.25,
+    1000,
+    10.0
+   ],
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    3.9550767229205763
+   ],
+   "steps and largest relative error of a direction": [
+    10,
+    0.01290375180542469
+   ],
+   "inner: setting, squared error, ROC-AUC NO, >30, <30, by number of components": {
+    "20": [
+     "(0.25, 20, 10.0)",
+     0.9194064777360912,
+     0.7011660662936907,
+     0.6643521681309739,
+     0.6725976471690949
+    ],
+    "50": [
+     "(0.25, 50, 10.0)",
+     0.917673596990781,
+     0.7032870882332029,
+     0.6662452696882591,
+     0.6736067664729259
+    ],
+    "100": [
+     "(0.25, 100, 10.0)",
+     0.9165541990275486,
+     0.7045391975922111,
+     0.6672696096837677,
+     0.6746307988514122
+    ],
+    "200": [
+     "(0.25, 200, 10.0)",
+     0.9152150151184438,
+     0.7059641058728108,
+     0.668996235599503,
+     0.6763445271247341
+    ],
+    "500": [
+     "(0.25, 500, 10.0)",
+     0.9136871685863945,
+     0.7076114338876913,
+     0.6705861264092511,
+     0.6771180198490093
+    ],
+    "1000": [
+     "(0.25, 1000, 10.0)",
+     0.9130542722562277,
+     0.708309935268784,
+     0.6714467072732424,
+     0.6767695816821704
+    ]
+   },
+   "inner squared error, best for each width": {
+    "0.125": 0.9139388559356244,
+    "0.25": 0.9130542722562277,
+    "0.5": 0.9133217027819079,
+    "1.0": 0.913565892226659
+   },
+   "training ROC-AUC": [
+    0.7292880205085637,
+    0.6982789243932594,
+    0.7234413748403343
+   ],
+   "ranking": {
+    "NO": 0.7174348157715463,
+    ">30": 0.6751328572202365,
+    "<30": 0.6868842897213412,
+    "<30 against NO": 0.7508984603188055,
+    "<30 against >30": 0.6271336162377583,
+    ">30 against NO": 0.7128554750905665,
+    "urgency, score divided by share": 0.48328190384617215
+   },
+   "by number of components, penalty 3": {
+    "0": [
+     0.7038343056035348,
+     0.6615348467480906,
+     0.6851418376757853
+    ],
+    "20": [
+     0.7066571601699679,
+     0.6635915299509352,
+     0.6865558354404137
+    ],
+    "50": [
+     0.7096260131156267,
+     0.6668187458604659,
+     0.6858305311748571
+    ],
+    "100": [
+     0.7117092733042784,
+     0.6693793490597466,
+     0.6851578344061369
+    ],
+    "200": [
+     0.7130747509788313,
+     0.671107300700576,
+     0.6825769987869891
+    ],
+    "500": [
+     0.7159363981361572,
+     0.6729949387626037,
+     0.6832243748465865
+    ],
+    "1000": [
+     0.7173915388336795,
+     0.6746461776584045,
+     0.6819150260833092
+    ]
+   },
+   "eigenvalue number": {
+    "1": 296.7392883300781,
+    "2": 241.48072814941406,
+    "5": 152.96316528320312,
+    "10": 117.49169158935547,
+    "20": 85.92498016357422,
+    "50": 45.442100524902344,
+    "100": 28.124530792236328,
+    "200": 16.493234634399414,
+    "500": 7.806407928466797,
+    "1000": 4.302447319030762
+   },
+   "share of components explained by single columns, on validation patients": {
+    "1-20": -4.7683716530855236e-08,
+    "21-50": -1.1920930020892229e-08,
+    "51-100": 0.0,
+    "101-200": -1.847744002247964e-08,
+    "201-500": -7.549921576810448e-09,
+    "501-1000": -1.1086464191123468e-08
+   },
+   "this model: ranking": {
+    "NO": 0.7174348157715463,
+    ">30": 0.6751328572202365,
+    "<30": 0.6868842897213412,
+    "<30 against NO": 0.7508984603188055,
+    "<30 against >30": 0.6271336162377583,
+    ">30 against NO": 0.7128554750905665,
+    "urgency, score divided by share": 0.48328190384617215
+   },
+   "this model: within groups": {
+    "home": {
+     "rows": 10892,
+     "<30": 0.6712220649162612,
+     "NO": 0.7256828495502862,
+     "<30 against >30": 0.5912692849933514
+    },
+    "home with care": {
+     "rows": 2306,
+     "<30": 0.6582314976677907,
+     "NO": 0.692009804478692,
+     "<30 against >30": 0.609858366847351
+    },
+    "nursing facility": {
+     "rows": 2680,
+     "<30": 0.6306098177791751,
+     "NO": 0.6274842320705066,
+     "<30 against >30": 0.6100808446553908
+    },
+    "rehabilitation": {
+     "rows": 354,
+     "<30": 0.609863339275104,
+     "NO": 0.6362175282078194,
+     "<30 against >30": 0.6012461059190032
+    },
+    "other hospital": {
+     "rows": 683,
+     "<30": 0.646358543417367,
+     "NO": 0.6508720481555795,
+     "<30 against >30": 0.6451369785582393
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7800921658986176,
+     "NO": 0.8117343649258542,
+     "<30 against >30": 0.6782984126984128
+    },
+    "no earlier inpatient visit": {
+     "rows": 12149,
+     "<30": 0.6466005919813437,
+     "NO": 0.6744642461034713,
+     "<30 against >30": 0.6201502449646161
+    },
+    "1 to 3": {
+     "rows": 5495,
+     "<30": 0.6185074187223234,
+     "NO": 0.6844430287456842,
+     "<30 against >30": 0.5884072643230653
+    },
+    "4 or more": {
+     "rows": 698,
+     "<30": 0.6218357913273167,
+     "NO": 0.7266769073220687,
+     "<30 against >30": 0.5863906727023898
+    },
+    "fewer than 4": {
+     "rows": 17644,
+     "<30": 0.6662420437736648,
+     "NO": 0.7060151744565427,
+     "<30 against >30": 0.6104232185711749
+    }
+   },
+   "ordinary kernel PCA: ranking": {
+    "NO": 0.7189645999192387,
+    ">30": 0.6762745818011697,
+    "<30": 0.6877128726910492,
+    "<30 against NO": 0.751860036024926,
+    "<30 against >30": 0.6272176195561541,
+    ">30 against NO": 0.7140816817509286,
+    "urgency, score divided by share": 0.48398094154025545
+   },
+   "ordinary kernel PCA: within groups": {
+    "home": {
+     "rows": 10892,
+     "<30": 0.6717656061964098,
+     "NO": 0.7272668813028074,
+     "<30 against >30": 0.5917842023262148
+    },
+    "home with care": {
+     "rows": 2306,
+     "<30": 0.66233088375407,
+     "NO": 0.6933554578138438,
+     "<30 against >30": 0.6116453925511454
+    },
+    "nursing facility": {
+     "rows": 2680,
+     "<30": 0.6276753288769201,
+     "NO": 0.6270787909165588,
+     "<30 against >30": 0.606854126230747
+    },
+    "rehabilitation": {
+     "rows": 354,
+     "<30": 0.6133887898593782,
+     "NO": 0.6403175019679874,
+     "<30 against >30": 0.6164448220522987
+    },
+    "other hospital": {
+     "rows": 683,
+     "<30": 0.6507986173192681,
+     "NO": 0.6550650820599888,
+     "<30 against >30": 0.6545577872404568
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7771551459293394,
+     "NO": 0.8116434097817076,
+     "<30 against >30": 0.6757333333333333
+    },
+    "no earlier inpatient visit": {
+     "rows": 12149,
+     "<30": 0.6479421472777828,
+     "NO": 0.6774705014432648,
+     "<30 against >30": 0.6192852476864452
+    },
+    "1 to 3": {
+     "rows": 5495,
+     "<30": 0.6193713935145881,
+     "NO": 0.6848341413954395,
+     "<30 against >30": 0.5894319139945166
+    },
+    "4 or more": {
+     "rows": 698,
+     "<30": 0.6181212854941668,
+     "NO": 0.7184587813620072,
+     "<30 against >30": 0.5876539635751131
+    },
+    "fewer than 4": {
+     "rows": 17644,
+     "<30": 0.6671856219923314,
+     "NO": 0.7079793360040352,
+     "<30 against >30": 0.6105251154441679
+    }
+   },
+   "additive: ranking": {
+    "NO": 0.7038342876661469,
+    ">30": 0.6615348598189281,
+    "<30": 0.6851418376757852,
+    "<30 against NO": 0.7442122108415719,
+    "<30 against >30": 0.6243895582438633,
+    ">30 against NO": 0.6982414526150257,
+    "urgency, score divided by share": 0.47717764646252014
+   },
+   "additive: within groups": {
+    "home": {
+     "rows": 10892,
+     "<30": 0.6739055918743418,
+     "NO": 0.7158153447805942,
+     "<30 against >30": 0.5900812452939009
+    },
+    "home with care": {
+     "rows": 2306,
+     "<30": 0.6683440899412598,
+     "NO": 0.6817241941044321,
+     "<30 against >30": 0.6217730372442735
+    },
+    "nursing facility": {
+     "rows": 2680,
+     "<30": 0.6101959819374005,
+     "NO": 0.6065555601965944,
+     "<30 against >30": 0.5842589421147918
+    },
+    "rehabilitation": {
+     "rows": 354,
+     "<30": 0.5562289562289563,
+     "NO": 0.6328391498294411,
+     "<30 against >30": 0.5415840649485509
+    },
+    "other hospital": {
+     "rows": 683,
+     "<30": 0.619762798736516,
+     "NO": 0.6346229699370616,
+     "<30 against >30": 0.6327015110977127
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7551090629800306,
+     "NO": 0.7865478493138066,
+     "<30 against >30": 0.6644825396825398
+    },
+    "no earlier inpatient visit": {
+     "rows": 12149,
+     "<30": 0.6447301103237959,
+     "NO": 0.6572733387428927,
+     "<30 against >30": 0.6172621121393577
+    },
+    "1 to 3": {
+     "rows": 5495,
+     "<30": 0.6136941041758609,
+     "NO": 0.6638609994407199,
+     "<30 against >30": 0.5822944141697559
+    },
+    "4 or more": {
+     "rows": 698,
+     "<30": 0.6211570914960747,
+     "NO": 0.6859447004608294,
+     "<30 against >30": 0.5886935466891252
+    },
+    "fewer than 4": {
+     "rows": 17644,
+     "<30": 0.6643081134986042,
+     "NO": 0.6919369779703195,
+     "<30 against >30": 0.6071117275165246
+    }
+   },
+   "kernel ridge: ranking": {
+    "NO": 0.721028523603737,
+    ">30": 0.6781940408169838,
+    "<30": 0.6915775129463296,
+    "<30 against NO": 0.75485157757992,
+    "<30 against >30": 0.6299891997893793,
+    ">30 against NO": 0.715991123904094,
+    "urgency, score divided by share": 0.48505663257067044
+   },
+   "kernel ridge: within groups": {
+    "home": {
+     "rows": 10892,
+     "<30": 0.6779114911090358,
+     "NO": 0.7285038157536112,
+     "<30 against >30": 0.5975524279466189
+    },
+    "home with care": {
+     "rows": 2306,
+     "<30": 0.664666407072021,
+     "NO": 0.6942279351873951,
+     "<30 against >30": 0.6097254764819025
+    },
+    "nursing facility": {
+     "rows": 2680,
+     "<30": 0.6200349495805594,
+     "NO": 0.629951408323239,
+     "<30 against >30": 0.6035241093224163
+    },
+    "rehabilitation": {
+     "rows": 354,
+     "<30": 0.6158447217270747,
+     "NO": 0.6361683285226974,
+     "<30 against >30": 0.6217313320117059
+    },
+    "other hospital": {
+     "rows": 683,
+     "<30": 0.6742356517074914,
+     "NO": 0.6590437481778739,
+     "<30 against >30": 0.6757357651580811
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7909615975422427,
+     "NO": 0.8207987934051764,
+     "<30 against >30": 0.6939174603174603
+    },
+    "no earlier inpatient visit": {
+     "rows": 12149,
+     "<30": 0.6508428558615122,
+     "NO": 0.6795824621509725,
+     "<30 against >30": 0.6200650517147523
+    },
+    "1 to 3": {
+     "rows": 5495,
+     "<30": 0.6289404588608497,
+     "NO": 0.6869556810207931,
+     "<30 against >30": 0.5972243084052816
+    },
+    "4 or more": {
+     "rows": 698,
+     "<30": 0.6232298774671656,
+     "NO": 0.7102918586789555,
+     "<30 against >30": 0.5892462364459417
+    },
+    "fewer than 4": {
+     "rows": 17644,
+     "<30": 0.6717735261324842,
+     "NO": 0.7099344208634079,
+     "<30 against >30": 0.6141803230351119
+    }
+   },
+   "pairs of columns behind the first 10 components": [
+    [
+     "discharge_disposition_id with admission_source_id: 0.29",
+     "admission_type_id with discharge_disposition_id: 0.26",
+     "admission_source_id with number_inpatient: 0.24",
+     "admission_type_id with number_inpatient: 0.19"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.58",
+     "discharge_disposition_id with admission_source_id: 0.14",
+     "admission_type_id with discharge_disposition_id: 0.10",
+     "number_inpatient with number_diagnoses: 0.09"
+    ],
+    [
+     "discharge_disposition_id with admission_source_id: 0.20",
+     "admission_source_id with number_diagnoses: 0.18",
+     "admission_type_id with discharge_disposition_id: 0.15",
+     "admission_type_id with number_diagnoses: 0.15"
+    ],
+    [
+     "admission_source_id with number_inpatient: 0.30",
+     "admission_type_id with number_inpatient: 0.25",
+     "discharge_disposition_id with number_diagnoses: 0.13",
+     "discharge_disposition_id with payer_code: 0.13"
+    ],
+    [
+     "admission_source_id with number_diagnoses: 0.28",
+     "admission_type_id with number_diagnoses: 0.22",
+     "payer_code with number_inpatient: 0.16",
+     "discharge_disposition_id with payer_code: 0.09"
+    ],
+    [
+     "discharge_disposition_id with number_diagnoses: 0.22",
+     "discharge_disposition_id with num_medications: 0.12",
+     "number_inpatient with number_diagnoses: 0.10",
+     "discharge_disposition_id with num_procedures: 0.10"
+    ],
+    [
+     "discharge_disposition_id with diabetesMed: 0.31",
+     "number_inpatient with diabetesMed: 0.25",
+     "discharge_disposition_id with insulin: 0.16",
+     "number_inpatient with insulin: 0.15"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.40",
+     "discharge_disposition_id with payer_code: 0.09",
+     "race with number_inpatient: 0.07",
+     "discharge_disposition_id with number_outpatient: 0.05"
+    ],
+    [
+     "admission_source_id with diabetesMed: 0.43",
+     "admission_type_id with diabetesMed: 0.36",
+     "admission_source_id with insulin: 0.19",
+     "admission_type_id with insulin: 0.16"
+    ],
+    [
+     "race with discharge_disposition_id: 0.13",
+     "admission_source_id with payer_code: 0.13",
+     "discharge_disposition_id with number_inpatient: 0.11",
+     "admission_type_id with payer_code: 0.11"
+    ]
+   ],
+   "new components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.02096858761159015,
+     0.024239474794937155,
+     0.03145752698488924
+    ],
+    [
+     0.013557233230144683,
+     0.013111330910313912,
+     -0.0032268115924760643
+    ]
+   ],
+   "new components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.01801265581573186,
+     0.0209479734195398,
+     0.027493954795488107
+    ],
+    [
+     0.01360051016801156,
+     0.013598010472145927,
+     0.0017424520455558978
+    ]
+   ],
+   "ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.021006529364704818,
+     0.024264084144882347,
+     0.029976401355330307
+    ],
+    [
+     0.015567571957864512,
+     0.014738754740270088,
+     -0.0013847151092544197
+    ]
+   ],
+   "ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.018259258832341474,
+     0.021101746587999348,
+     0.026030358602422754
+    ],
+    [
+     0.015127543916226394,
+     0.014732781367552517,
+     0.0025319815450756122
+    ]
+   ],
+   "single-column part of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.003639872047436876,
+     0.003579989491568014,
+     0.003347329761017037
+    ],
+    [
+     0.0027538195395457876,
+     0.0013997690539871988,
+     -0.0001166539963823876
+    ]
+   ],
+   "single-column part of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.0027563780834132245,
+     0.0025831467783190565,
+     0.0024113164527544972
+    ],
+    [
+     0.002513900997290097,
+     0.001435021102605738,
+     0.0008118117235478284
+    ]
+   ],
+   "rest of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.019453336715422154,
+     0.02290288296188825,
+     0.02905338157987203
+    ],
+    [
+     0.01372076241647524,
+     0.013030056443013138,
+     -0.002687808167924577
+    ]
+   ],
+   "rest of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.01657359223587207,
+     0.01948551170043178,
+     0.024888441561760843
+    ],
+    [
+     0.013347102710057124,
+     0.013314412511865714,
+     0.001466605261464693
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.023944528864388692,
+     0.02716764377367198,
+     0.0346712006620834
+    ],
+    [
+     0.01586747312524872,
+     0.014372614441455989,
+     -0.0014276113694154935
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.020138512461324032,
+     0.022938000743759512,
+     0.029367908466748194
+    ],
+    [
+     0.015568600368103924,
+     0.014659806882036386,
+     0.0030105727365669077
+    ]
+   ],
+   "new components: share of their length held by 1% of patients": {
+    "1-20": 0.12637721002101898,
+    "21-50": 0.1258774697780609,
+    "51-100": 0.1182067021727562,
+    "101-200": 0.11946002393960953,
+    "201-500": 0.11494418233633041,
+    "501-1000": 0.11094339191913605
+   },
+   "ordinary components: share of their length held by 1% of patients": {
+    "1-20": 0.08954914659261703,
+    "21-50": 0.12339355051517487,
+    "51-100": 0.13617664575576782,
+    "101-200": 0.15051262080669403,
+    "201-500": 0.14047230780124664,
+    "501-1000": 0.1387370377779007
+   }
+  },
+  "fold 3": {
+   "order of the numbers": "ROC-AUC NO, >30, <30",
+   "width, components, penalty": [
+    0.25,
+    1000,
+    10.0
+   ],
+   "factors": [
+    1.0,
+    1.5683121854901685,
+    4.263114515168816
+   ],
+   "steps and largest relative error of a direction": [
+    10,
+    0.013445746153593063
+   ],
+   "inner: setting, squared error, ROC-AUC NO, >30, <30, by number of components": {
+    "20": [
+     "(0.5, 20, 10.0)",
+     0.9183660947541185,
+     0.7023121795715022,
+     0.6631147237194607,
+     0.6779233506734953
+    ],
+    "50": [
+     "(0.25, 50, 10.0)",
+     0.9161419292104483,
+     0.7052944419454011,
+     0.6659024919717862,
+     0.6785067275366569
+    ],
+    "100": [
+     "(0.25, 100, 10.0)",
+     0.9150456063933919,
+     0.7065714062082424,
+     0.6672779952821863,
+     0.6775966409760894
+    ],
+    "200": [
+     "(0.25, 200, 10.0)",
+     0.9132837902312178,
+     0.7087334095400316,
+     0.6697959884678505,
+     0.6778170900960392
+    ],
+    "500": [
+     "(0.25, 500, 10.0)",
+     0.9117160937378165,
+     0.7104759292494573,
+     0.6716020545441677,
+     0.6789656935957671
+    ],
+    "1000": [
+     "(0.25, 1000, 10.0)",
+     0.9105434480261029,
+     0.7118955805518326,
+     0.6730726000814796,
+     0.6795507841579622
+    ]
+   },
+   "inner squared error, best for each width": {
+    "0.125": 0.911625211839906,
+    "0.25": 0.9105434480261029,
+    "0.5": 0.9110401347843288,
+    "1.0": 0.9110631592295676
+   },
+   "training ROC-AUC": [
+    0.7321595999769843,
+    0.7001304854430456,
+    0.7288020074319176
+   ],
+   "ranking": {
+    "NO": 0.7078129021711048,
+    ">30": 0.6719276018741603,
+    "<30": 0.6654508959154936,
+    "<30 against NO": 0.727528842841657,
+    "<30 against >30": 0.613518518461704,
+    ">30 against NO": 0.7061245646301826,
+    "urgency, score divided by share": 0.4702239042896504
+   },
+   "by number of components, penalty 3": {
+    "0": [
+     0.6980224406835656,
+     0.6634394614745284,
+     0.6585001624850688
+    ],
+    "20": [
+     0.6997695701873984,
+     0.6644346131581693,
+     0.6597651537889693
+    ],
+    "50": [
+     0.7018317381039296,
+     0.6670831613303478,
+     0.6605655878377169
+    ],
+    "100": [
+     0.7026875203672575,
+     0.6682175139023521,
+     0.661622659716375
+    ],
+    "200": [
+     0.7049543551152878,
+     0.6697572241910779,
+     0.6638070941589677
+    ],
+    "500": [
+     0.7062681686269177,
+     0.6700489745381276,
+     0.6633803185237618
+    ],
+    "1000": [
+     0.7067846177532724,
+     0.6692976444765955,
+     0.6610204435923728
+    ]
+   },
+   "eigenvalue number": {
+    "1": 309.05621337890625,
+    "2": 239.81301879882812,
+    "5": 159.29901123046875,
+    "10": 123.1256103515625,
+    "20": 82.72434997558594,
+    "50": 44.690914154052734,
+    "100": 27.86203956604004,
+    "200": 16.56977653503418,
+    "500": 7.773858547210693,
+    "1000": 4.28075647354126
+   },
+   "share of components explained by single columns, on validation patients": {
+    "1-20": 0.0,
+    "21-50": 7.947286384535346e-09,
+    "51-100": -1.3113021779531664e-08,
+    "101-200": -4.291534239087014e-08,
+    "201-500": -6.1591469702193535e-09,
+    "501-1000": 8.344650526126429e-10
+   },
+   "this model: ranking": {
+    "NO": 0.7078129021711048,
+    ">30": 0.6719276018741603,
+    "<30": 0.6654508959154936,
+    "<30 against NO": 0.727528842841657,
+    "<30 against >30": 0.613518518461704,
+    ">30 against NO": 0.7061245646301826,
+    "urgency, score divided by share": 0.4702239042896504
+   },
+   "this model: within groups": {
+    "home": {
+     "rows": 10802,
+     "<30": 0.6532170670543561,
+     "NO": 0.7119258417573657,
+     "<30 against >30": 0.587071915943236
+    },
+    "home with care": {
+     "rows": 2416,
+     "<30": 0.6201313829527586,
+     "NO": 0.6995094484376797,
+     "<30 against >30": 0.5702467205004628
+    },
+    "nursing facility": {
+     "rows": 2704,
+     "<30": 0.5875826614729596,
+     "NO": 0.6400410895629882,
+     "<30 against >30": 0.5690775564704573
+    },
+    "rehabilitation": {
+     "rows": 349,
+     "<30": 0.5906332095298487,
+     "NO": 0.6161705762533675,
+     "<30 against >30": 0.5491511500547644
+    },
+    "other hospital": {
+     "rows": 697,
+     "<30": 0.7115951523092042,
+     "NO": 0.6796436276205062,
+     "<30 against >30": 0.6626299432000857
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1335,
+     "<30": 0.7043827399380804,
+     "NO": 0.7787678663591072,
+     "<30 against >30": 0.6083803384367445
+    },
+    "no earlier inpatient visit": {
+     "rows": 12247,
+     "<30": 0.629849249407787,
+     "NO": 0.6626493357040124,
+     "<30 against >30": 0.608102385325394
+    },
+    "1 to 3": {
+     "rows": 5442,
+     "<30": 0.6095057752815682,
+     "NO": 0.6783268388950696,
+     "<30 against >30": 0.5911085567017114
+    },
+    "4 or more": {
+     "rows": 614,
+     "<30": 0.6289489098600717,
+     "NO": 0.72247246060721,
+     "<30 against >30": 0.6088497217068646
+    },
+    "fewer than 4": {
+     "rows": 17689,
+     "<30": 0.65170679337925,
+     "NO": 0.6978430615212676,
+     "<30 against >30": 0.6054530165848705
+    }
+   },
+   "ordinary kernel PCA: ranking": {
+    "NO": 0.7087995959914715,
+    ">30": 0.6736686049246239,
+    "<30": 0.66664160445705,
+    "<30 against NO": 0.7280075348211572,
+    "<30 against >30": 0.6154923013722754,
+    ">30 against NO": 0.7074890489294731,
+    "urgency, score divided by share": 0.4715703053398513
+   },
+   "ordinary kernel PCA: within groups": {
+    "home": {
+     "rows": 10802,
+     "<30": 0.6538770211378948,
+     "NO": 0.7135015763920414,
+     "<30 against >30": 0.5874404330973507
+    },
+    "home with care": {
+     "rows": 2416,
+     "<30": 0.6237480382048965,
+     "NO": 0.7000080576348156,
+     "<30 against >30": 0.5765822986818168
+    },
+    "nursing facility": {
+     "rows": 2704,
+     "<30": 0.5859701965757768,
+     "NO": 0.6399102903414352,
+     "<30 against >30": 0.5694308445532437
+    },
+    "rehabilitation": {
+     "rows": 349,
+     "<30": 0.5786303107165505,
+     "NO": 0.6155792101977791,
+     "<30 against >30": 0.5468236582694415
+    },
+    "other hospital": {
+     "rows": 697,
+     "<30": 0.7100120100447647,
+     "NO": 0.6801459084696079,
+     "<30 against >30": 0.6713106848140606
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1335,
+     "<30": 0.7108165634674922,
+     "NO": 0.7799501795852162,
+     "<30 against >30": 0.6134453781512604
+    },
+    "no earlier inpatient visit": {
+     "rows": 12247,
+     "<30": 0.6305658849368149,
+     "NO": 0.6640053357722091,
+     "<30 against >30": 0.6092067243013067
+    },
+    "1 to 3": {
+     "rows": 5442,
+     "<30": 0.613926492965836,
+     "NO": 0.6809881143393843,
+     "<30 against >30": 0.5954333387998146
+    },
+    "4 or more": {
+     "rows": 614,
+     "<30": 0.6278034493979825,
+     "NO": 0.7205601125282506,
+     "<30 against >30": 0.6106864564007422
+    },
+    "fewer than 4": {
+     "rows": 17689,
+     "<30": 0.6531442690064303,
+     "NO": 0.6991419540070577,
+     "<30 against >30": 0.607527535680036
+    }
+   },
+   "additive: ranking": {
+    "NO": 0.6980224286683706,
+    ">30": 0.6634394943204198,
+    "<30": 0.6585001474206271,
+    "<30 against NO": 0.7177992435207872,
+    "<30 against >30": 0.6093926264857829,
+    ">30 against NO": 0.696619373422595,
+    "urgency, score divided by share": 0.46585930016465765
+   },
+   "additive: within groups": {
+    "home": {
+     "rows": 10802,
+     "<30": 0.6507739341708602,
+     "NO": 0.7048095181416567,
+     "<30 against >30": 0.585212416311625
+    },
+    "home with care": {
+     "rows": 2416,
+     "<30": 0.6175338996714688,
+     "NO": 0.6920106829086545,
+     "<30 against >30": 0.5695860330024577
+    },
+    "nursing facility": {
+     "rows": 2704,
+     "<30": 0.5675083793821905,
+     "NO": 0.6289724106679626,
+     "<30 against >30": 0.5356069878713697
+    },
+    "rehabilitation": {
+     "rows": 349,
+     "<30": 0.5505480568892109,
+     "NO": 0.5802286615414942,
+     "<30 against >30": 0.5294359255202629
+    },
+    "other hospital": {
+     "rows": 697,
+     "<30": 0.66621628998799,
+     "NO": 0.6777991864697066,
+     "<30 against >30": 0.6135105204872647
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1335,
+     "<30": 0.6875691065900045,
+     "NO": 0.7535864378930072,
+     "<30 against >30": 0.6014878554161391
+    },
+    "no earlier inpatient visit": {
+     "rows": 12247,
+     "<30": 0.6192686029237773,
+     "NO": 0.6518414682365186,
+     "<30 against >30": 0.6010471462794201
+    },
+    "1 to 3": {
+     "rows": 5442,
+     "<30": 0.6005850007947091,
+     "NO": 0.6590927959255553,
+     "<30 against >30": 0.5919178667116171
+    },
+    "4 or more": {
+     "rows": 614,
+     "<30": 0.6461698665798894,
+     "NO": 0.6981650941159736,
+     "<30 against >30": 0.6341187384044527
+    },
+    "fewer than 4": {
+     "rows": 17689,
+     "<30": 0.6442398623464466,
+     "NO": 0.687880349807573,
+     "<30 against >30": 0.6009907644412478
+    }
+   },
+   "kernel ridge: ranking": {
+    "NO": 0.7106943441809798,
+    ">30": 0.6752422121734232,
+    "<30": 0.6678385195486138,
+    "<30 against NO": 0.7303019515766368,
+    "<30 against >30": 0.6148643632091897,
+    ">30 against NO": 0.7091233226823284,
+    "urgency, score divided by share": 0.47112996579639027
+   },
+   "kernel ridge: within groups": {
+    "home": {
+     "rows": 10802,
+     "<30": 0.651930412584091,
+     "NO": 0.7146157942303222,
+     "<30 against >30": 0.583835986802063
+    },
+    "home with care": {
+     "rows": 2416,
+     "<30": 0.6239388555985675,
+     "NO": 0.6999746563281013,
+     "<30 against >30": 0.5758130924643324
+    },
+    "nursing facility": {
+     "rows": 2704,
+     "<30": 0.5887195398133889,
+     "NO": 0.6427003088831826,
+     "<30 against >30": 0.5669133192389006
+    },
+    "rehabilitation": {
+     "rows": 349,
+     "<30": 0.6234260349669354,
+     "NO": 0.6194230895591037,
+     "<30 against >30": 0.5998083242059145
+    },
+    "other hospital": {
+     "rows": 697,
+     "<30": 0.7255431815700404,
+     "NO": 0.6859344894026975,
+     "<30 against >30": 0.7063908834351444
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1335,
+     "<30": 0.7298312417072093,
+     "NO": 0.7881368428813684,
+     "<30 against >30": 0.6410728675031657
+    },
+    "no earlier inpatient visit": {
+     "rows": 12247,
+     "<30": 0.634105495515582,
+     "NO": 0.6666310209534336,
+     "<30 against >30": 0.6121284911916748
+    },
+    "1 to 3": {
+     "rows": 5442,
+     "<30": 0.6089426256925369,
+     "NO": 0.6832082897730767,
+     "<30 against >30": 0.5884153415526872
+    },
+    "4 or more": {
+     "rows": 614,
+     "<30": 0.6453888708102831,
+     "NO": 0.7016262860935943,
+     "<30 against >30": 0.6264378478664193
+    },
+    "fewer than 4": {
+     "rows": 17689,
+     "<30": 0.6543130974833533,
+     "NO": 0.7011052666672162,
+     "<30 against >30": 0.6063337793337846
+    }
+   },
+   "pairs of columns behind the first 10 components": [
+    [
+     "discharge_disposition_id with admission_source_id: 0.34",
+     "admission_type_id with discharge_disposition_id: 0.29",
+     "admission_source_id with number_inpatient: 0.29",
+     "admission_type_id with number_inpatient: 0.23"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.62",
+     "discharge_disposition_id with admission_source_id: 0.08",
+     "number_inpatient with number_diagnoses: 0.08",
+     "time_in_hospital with number_inpatient: 0.07"
+    ],
+    [
+     "discharge_disposition_id with admission_source_id: 0.23",
+     "admission_source_id with number_diagnoses: 0.20",
+     "admission_type_id with discharge_disposition_id: 0.18",
+     "admission_type_id with number_diagnoses: 0.16"
+    ],
+    [
+     "admission_source_id with number_inpatient: 0.22",
+     "admission_type_id with number_inpatient: 0.19",
+     "discharge_disposition_id with number_diagnoses: 0.14",
+     "admission_source_id with number_diagnoses: 0.13"
+    ],
+    [
+     "admission_source_id with number_diagnoses: 0.22",
+     "admission_type_id with number_diagnoses: 0.17",
+     "payer_code with number_inpatient: 0.13",
+     "race with number_inpatient: 0.12"
+    ],
+    [
+     "discharge_disposition_id with number_diagnoses: 0.14",
+     "race with number_inpatient: 0.13",
+     "race with admission_source_id: 0.09",
+     "race with admission_type_id: 0.08"
+    ],
+    [
+     "admission_source_id with diabetesMed: 0.20",
+     "admission_type_id with diabetesMed: 0.17",
+     "number_inpatient with diabetesMed: 0.11",
+     "discharge_disposition_id with diabetesMed: 0.10"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.25",
+     "discharge_disposition_id with payer_code: 0.11",
+     "admission_source_id with diabetesMed: 0.08",
+     "admission_type_id with diabetesMed: 0.06"
+    ],
+    [
+     "admission_source_id with diabetesMed: 0.28",
+     "admission_type_id with diabetesMed: 0.23",
+     "admission_source_id with insulin: 0.13",
+     "discharge_disposition_id with number_inpatient: 0.11"
+    ],
+    [
+     "race with admission_source_id: 0.25",
+     "race with admission_type_id: 0.21",
+     "payer_code with number_inpatient: 0.10",
+     "race with medical_specialty: 0.09"
+    ]
+   ],
+   "new components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.022410099543274997,
+     0.027028341224923813,
+     0.029938151684157477
+    ],
+    [
+     0.008762177069706834,
+     0.0058581830020670855,
+     0.0025202811073039566
+    ]
+   ],
+   "new components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.019177352251063207,
+     0.02316354842176649,
+     0.026103563743333558
+    ],
+    [
+     0.00979046148753926,
+     0.008488140399631972,
+     0.006950733430424738
+    ]
+   ],
+   "ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.021939020572732892,
+     0.02556432346161308,
+     0.027815378644479583
+    ],
+    [
+     0.010323960175588232,
+     0.009136570852135262,
+     0.005483758091337609
+    ]
+   ],
+   "ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.019147568528757097,
+     0.02231751729218101,
+     0.024331067040340604
+    ],
+    [
+     0.010764809695051225,
+     0.010224295396503602,
+     0.008146880235458509
+    ]
+   ],
+   "single-column part of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.0037171090941049423,
+     0.0033984661254709003,
+     0.0033101080104607217
+    ],
+    [
+     0.0018260453045423342,
+     0.001548815169861717,
+     0.0003201193875088659
+    ]
+   ],
+   "single-column part of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.0028393610468105956,
+     0.0024475269752642914,
+     0.002461679030096753
+    ],
+    [
+     0.0017616919201635106,
+     0.0014567678433990983,
+     0.0009531874882460212
+    ]
+   ],
+   "rest of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.02039839345623351,
+     0.024461689132092235,
+     0.02701791301319134
+    ],
+    [
+     0.009035138269542387,
+     0.007188796345224402,
+     0.003917297178833823
+    ]
+   ],
+   "rest of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.017429231844190096,
+     0.020814230491620567,
+     0.02311185539463667
+    ],
+    [
+     0.00962766761058842,
+     0.008881345136482532,
+     0.007335931206358781
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.025375788348272366,
+     0.02981018213722264,
+     0.03311908799117469
+    ],
+    [
+     0.010729773386453645,
+     0.007824719082227705,
+     0.0035293275456149686
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.021331791082326745,
+     0.02503025751036303,
+     0.028015707252168842
+    ],
+    [
+     0.011350189995076976,
+     0.009853228790553725,
+     0.007774035301771787
+    ]
+   ],
+   "new components: share of their length held by 1% of patients": {
+    "1-20": 0.1282798796892166,
+    "21-50": 0.12280438095331192,
+    "51-100": 0.12304706126451492,
+    "101-200": 0.12209243327379227,
+    "201-500": 0.11520355194807053,
+    "501-1000": 0.11210714280605316
+   },
+   "ordinary components: share of their length held by 1% of patients": {
+    "1-20": 0.09343009442090988,
+    "21-50": 0.13227494060993195,
+    "51-100": 0.13174574077129364,
+    "101-200": 0.15475024282932281,
+    "201-500": 0.1421307474374771,
+    "501-1000": 0.1380535513162613
+   }
+  },
+  "fold 4": {
+   "order of the numbers": "ROC-AUC NO, >30, <30",
+   "width, components, penalty": [
+    0.25,
+    1000,
+    10.0
+   ],
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.0551999668446745
+   ],
+   "steps and largest relative error of a direction": [
+    10,
+    0.01320627611130476
+   ],
+   "inner: setting, squared error, ROC-AUC NO, >30, <30, by number of components": {
+    "20": [
+     "(0.25, 20, 10.0)",
+     0.9183183025654142,
+     0.7023518698889831,
+     0.6634906406218025,
+     0.6759424092224497
+    ],
+    "50": [
+     "(0.25, 50, 10.0)",
+     0.9165561834574768,
+     0.7047365275895915,
+     0.6661068294145543,
+     0.676955412257223
+    ],
+    "100": [
+     "(0.25, 100, 10.0)",
+     0.9157241299062573,
+     0.7058203804104783,
+     0.667249517064564,
+     0.6767136862446939
+    ],
+    "200": [
+     "(0.25, 200, 10.0)",
+     0.9138661480530798,
+     0.7081554508032973,
+     0.6697960945460463,
+     0.6773317858222476
+    ],
+    "500": [
+     "(0.25, 500, 10.0)",
+     0.9123633917255551,
+     0.7099297469177278,
+     0.671098776622825,
+     0.6781870552807139
+    ],
+    "1000": [
+     "(0.25, 1000, 10.0)",
+     0.9112216065892986,
+     0.7111842301945146,
+     0.6724441755508228,
+     0.6783038417481637
+    ]
+   },
+   "inner squared error, best for each width": {
+    "0.125": 0.912160426934118,
+    "0.25": 0.9112216065892986,
+    "0.5": 0.9116436050968934,
+    "1.0": 0.9116380779705363
+   },
+   "training ROC-AUC": [
+    0.7312041669554663,
+    0.6985468261892838,
+    0.7263780930550916
+   ],
+   "ranking": {
+    "NO": 0.7109079164614686,
+    ">30": 0.6743760499467244,
+    "<30": 0.6770855829859689,
+    "<30 against NO": 0.7387647345000423,
+    "<30 against >30": 0.6182416640906774,
+    ">30 against NO": 0.7088942933138622,
+    "urgency, score divided by share": 0.47532761207567914
+   },
+   "by number of components, penalty 3": {
+    "0": [
+     0.7010751719731165,
+     0.6636232669126214,
+     0.6701013068992075
+    ],
+    "20": [
+     0.702124921598416,
+     0.6646656878782391,
+     0.6722992852394617
+    ],
+    "50": [
+     0.7052840536071693,
+     0.6670689681926845,
+     0.6733809543414714
+    ],
+    "100": [
+     0.7060561628538549,
+     0.6680445927164413,
+     0.6737086060905486
+    ],
+    "200": [
+     0.7080720217395298,
+     0.670470374819674,
+     0.6762687258376774
+    ],
+    "500": [
+     0.7089641936378323,
+     0.6734176759191555,
+     0.6745976326973031
+    ],
+    "1000": [
+     0.7100342138928507,
+     0.6731423637764157,
+     0.6718934147987476
+    ]
+   },
+   "eigenvalue number": {
+    "1": 298.3520202636719,
+    "2": 235.65110778808594,
+    "5": 156.293212890625,
+    "10": 119.84493255615234,
+    "20": 84.50041961669922,
+    "50": 44.53459167480469,
+    "100": 27.993228912353516,
+    "200": 16.467876434326172,
+    "500": 7.798426628112793,
+    "1000": 4.303438186645508
+   },
+   "share of components explained by single columns, on validation patients": {
+    "1-20": -2.9802322831784522e-09,
+    "21-50": 1.7881394143159923e-08,
+    "51-100": -1.192092824453539e-08,
+    "101-200": -1.4901161193847656e-08,
+    "201-500": -1.3113021779531664e-08,
+    "501-1000": -1.0848046017031265e-08
+   },
+   "this model: ranking": {
+    "NO": 0.7109079164614686,
+    ">30": 0.6743760499467244,
+    "<30": 0.6770855829859689,
+    "<30 against NO": 0.7387647345000423,
+    "<30 against >30": 0.6182416640906774,
+    ">30 against NO": 0.7088942933138622,
+    "urgency, score divided by share": 0.47532761207567914
+   },
+   "this model: within groups": {
+    "home": {
+     "rows": 10903,
+     "<30": 0.6721120375049128,
+     "NO": 0.7180053769380916,
+     "<30 against >30": 0.5825578742245409
+    },
+    "home with care": {
+     "rows": 2355,
+     "<30": 0.621237536410938,
+     "NO": 0.6700643165707174,
+     "<30 against >30": 0.5955722617934776
+    },
+    "nursing facility": {
+     "rows": 2631,
+     "<30": 0.5958829787234043,
+     "NO": 0.6380301695941714,
+     "<30 against >30": 0.5909167559842801
+    },
+    "rehabilitation": {
+     "rows": 341,
+     "<30": 0.6821994009413779,
+     "NO": 0.5928536871933099,
+     "<30 against >30": 0.6907441016333938
+    },
+    "other hospital": {
+     "rows": 694,
+     "<30": 0.6661412358133668,
+     "NO": 0.6775991800614953,
+     "<30 against >30": 0.6590963614554178
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1383,
+     "<30": 0.7116524480076747,
+     "NO": 0.7966163969069688,
+     "<30 against >30": 0.5552815743741487
+    },
+    "no earlier inpatient visit": {
+     "rows": 12185,
+     "<30": 0.6441433444806426,
+     "NO": 0.6719972568422528,
+     "<30 against >30": 0.6194428146696377
+    },
+    "1 to 3": {
+     "rows": 5475,
+     "<30": 0.6268363039709948,
+     "NO": 0.6789358961520303,
+     "<30 against >30": 0.595260719556152
+    },
+    "4 or more": {
+     "rows": 647,
+     "<30": 0.6032409032409033,
+     "NO": 0.6987842031832808,
+     "<30 against >30": 0.582032032032032
+    },
+    "fewer than 4": {
+     "rows": 17660,
+     "<30": 0.6643347049446262,
+     "NO": 0.7011039527344954,
+     "<30 against >30": 0.6125395679753433
+    }
+   },
+   "ordinary kernel PCA: ranking": {
+    "NO": 0.7120547021196139,
+    ">30": 0.6753610939765808,
+    "<30": 0.6800752434319774,
+    "<30 against NO": 0.7410720174803032,
+    "<30 against >30": 0.6217272494970888,
+    ">30 against NO": 0.7098411346250078,
+    "urgency, score divided by share": 0.47495104947130823
+   },
+   "ordinary kernel PCA: within groups": {
+    "home": {
+     "rows": 10903,
+     "<30": 0.6760585352550991,
+     "NO": 0.7187916041997382,
+     "<30 against >30": 0.5874071915738582
+    },
+    "home with care": {
+     "rows": 2355,
+     "<30": 0.6226552646264714,
+     "NO": 0.6718328762241909,
+     "<30 against >30": 0.5963358919331693
+    },
+    "nursing facility": {
+     "rows": 2631,
+     "<30": 0.5987517730496454,
+     "NO": 0.6380163006419014,
+     "<30 against >30": 0.5953383351196856
+    },
+    "rehabilitation": {
+     "rows": 341,
+     "<30": 0.685451433461703,
+     "NO": 0.5954108784297464,
+     "<30 against >30": 0.6943738656987296
+    },
+    "other hospital": {
+     "rows": 694,
+     "<30": 0.677676831365356,
+     "NO": 0.676890899849178,
+     "<30 against >30": 0.6790083966413434
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1383,
+     "<30": 0.7187046744555224,
+     "NO": 0.8040223812496998,
+     "<30 against >30": 0.5588511577661923
+    },
+    "no earlier inpatient visit": {
+     "rows": 12185,
+     "<30": 0.6476429147186293,
+     "NO": 0.6731964799510914,
+     "<30 against >30": 0.6229048724718551
+    },
+    "1 to 3": {
+     "rows": 5475,
+     "<30": 0.6309277122781946,
+     "NO": 0.6804812135404688,
+     "<30 against >30": 0.5993058447868943
+    },
+    "4 or more": {
+     "rows": 647,
+     "<30": 0.6043875043875044,
+     "NO": 0.7056604310811195,
+     "<30 against >30": 0.5830997664330998
+    },
+    "fewer than 4": {
+     "rows": 17660,
+     "<30": 0.6676499677317351,
+     "NO": 0.7023693940594822,
+     "<30 against >30": 0.6161500293490192
+    }
+   },
+   "additive: ranking": {
+    "NO": 0.7016627740572927,
+    ">30": 0.663975070696183,
+    "<30": 0.6676407286382615,
+    "<30 against NO": 0.7273243303424201,
+    "<30 against >30": 0.6122273986977819,
+    ">30 against NO": 0.6985525944250546,
+    "urgency, score divided by share": 0.46752306773953006
+   },
+   "additive: within groups": {
+    "home": {
+     "rows": 10903,
+     "<30": 0.6646293021166696,
+     "NO": 0.7099916213817599,
+     "<30 against >30": 0.5840928618706397
+    },
+    "home with care": {
+     "rows": 2355,
+     "<30": 0.6110682799843872,
+     "NO": 0.6604299746764456,
+     "<30 against >30": 0.5855561992284702
+    },
+    "nursing facility": {
+     "rows": 2631,
+     "<30": 0.5634728132387707,
+     "NO": 0.6214544601394754,
+     "<30 against >30": 0.5580164344408717
+    },
+    "rehabilitation": {
+     "rows": 341,
+     "<30": 0.6387676508344031,
+     "NO": 0.572603497131799,
+     "<30 against >30": 0.6545674531155474
+    },
+    "other hospital": {
+     "rows": 694,
+     "<30": 0.6522985211509802,
+     "NO": 0.685881892191419,
+     "<30 against >30": 0.6225509796081568
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1383,
+     "<30": 0.7081291899361588,
+     "NO": 0.7873084866240815,
+     "<30 against >30": 0.5546005354375089
+    },
+    "no earlier inpatient visit": {
+     "rows": 12185,
+     "<30": 0.6289271474563504,
+     "NO": 0.6602185010649352,
+     "<30 against >30": 0.6066643832481342
+    },
+    "1 to 3": {
+     "rows": 5475,
+     "<30": 0.621699019491088,
+     "NO": 0.6646749303685543,
+     "<30 against >30": 0.5944986913888761
+    },
+    "4 or more": {
+     "rows": 647,
+     "<30": 0.6158067158067158,
+     "NO": 0.6652003075083283,
+     "<30 against >30": 0.5954954954954955
+    },
+    "fewer than 4": {
+     "rows": 17660,
+     "<30": 0.6535606501009738,
+     "NO": 0.6916673419281548,
+     "<30 against >30": 0.6048295983529082
+    }
+   },
+   "kernel ridge: ranking": {
+    "NO": 0.7133131984015504,
+    ">30": 0.6765730135390664,
+    "<30": 0.6816409113792756,
+    "<30 against NO": 0.7424475102420551,
+    "<30 against >30": 0.6222703124610062,
+    ">30 against NO": 0.7112476900995393,
+    "urgency, score divided by share": 0.4798924719337799
+   },
+   "kernel ridge: within groups": {
+    "home": {
+     "rows": 10903,
+     "<30": 0.6771689044490965,
+     "NO": 0.7192248818276498,
+     "<30 against >30": 0.5894542700098255
+    },
+    "home with care": {
+     "rows": 2355,
+     "<30": 0.6183754673341871,
+     "NO": 0.6721245936401953,
+     "<30 against >30": 0.5857734388371756
+    },
+    "nursing facility": {
+     "rows": 2631,
+     "<30": 0.6085998817966903,
+     "NO": 0.6419611507531996,
+     "<30 against >30": 0.6072254376563059
+    },
+    "rehabilitation": {
+     "rows": 341,
+     "<30": 0.6961061189559263,
+     "NO": 0.6081795562927639,
+     "<30 against >30": 0.7107078039927404
+    },
+    "other hospital": {
+     "rows": 694,
+     "<30": 0.6906310902212541,
+     "NO": 0.675878475780983,
+     "<30 against >30": 0.6958416633346661
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1383,
+     "<30": 0.7195383789586688,
+     "NO": 0.806656740790548,
+     "<30 against >30": 0.5538020759945517
+    },
+    "no earlier inpatient visit": {
+     "rows": 12185,
+     "<30": 0.652417591249031,
+     "NO": 0.673342208077338,
+     "<30 against >30": 0.6245287523484362
+    },
+    "1 to 3": {
+     "rows": 5475,
+     "<30": 0.6277539597475289,
+     "NO": 0.6836626360578091,
+     "<30 against >30": 0.5984939402820841
+    },
+    "4 or more": {
+     "rows": 647,
+     "<30": 0.6015210015210015,
+     "NO": 0.7147077247231002,
+     "<30 against >30": 0.5732899566232899
+    },
+    "fewer than 4": {
+     "rows": 17660,
+     "<30": 0.6692269710378528,
+     "NO": 0.7035600317054063,
+     "<30 against >30": 0.6165097543371821
+    }
+   },
+   "pairs of columns behind the first 10 components": [
+    [
+     "admission_source_id with number_inpatient: 0.33",
+     "discharge_disposition_id with admission_source_id: 0.32",
+     "admission_type_id with discharge_disposition_id: 0.25",
+     "admission_type_id with number_inpatient: 0.25"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.64",
+     "number_inpatient with number_diagnoses: 0.09",
+     "age with number_inpatient: 0.08",
+     "admission_source_id with number_inpatient: 0.07"
+    ],
+    [
+     "discharge_disposition_id with admission_source_id: 0.26",
+     "admission_source_id with number_diagnoses: 0.20",
+     "admission_type_id with discharge_disposition_id: 0.18",
+     "admission_type_id with number_diagnoses: 0.14"
+    ],
+    [
+     "admission_source_id with number_inpatient: 0.19",
+     "admission_type_id with number_inpatient: 0.16",
+     "admission_source_id with number_diagnoses: 0.15",
+     "discharge_disposition_id with number_diagnoses: 0.13"
+    ],
+    [
+     "admission_source_id with number_diagnoses: 0.22",
+     "race with number_inpatient: 0.17",
+     "admission_type_id with number_diagnoses: 0.16",
+     "payer_code with number_inpatient: 0.13"
+    ],
+    [
+     "number_inpatient with diabetesMed: 0.24",
+     "discharge_disposition_id with diabetesMed: 0.21",
+     "number_inpatient with insulin: 0.16",
+     "admission_source_id with diabetesMed: 0.15"
+    ],
+    [
+     "admission_source_id with diabetesMed: 0.25",
+     "admission_type_id with diabetesMed: 0.20",
+     "discharge_disposition_id with number_diagnoses: 0.13",
+     "admission_source_id with insulin: 0.11"
+    ],
+    [
+     "admission_source_id with diabetesMed: 0.21",
+     "discharge_disposition_id with diabetesMed: 0.19",
+     "admission_type_id with diabetesMed: 0.16",
+     "number_diagnoses with diabetesMed: 0.11"
+    ],
+    [
+     "payer_code with number_inpatient: 0.13",
+     "discharge_disposition_id with payer_code: 0.13",
+     "medical_specialty with number_inpatient: 0.09",
+     "discharge_disposition_id with number_inpatient: 0.09"
+    ],
+    [
+     "race with admission_source_id: 0.20",
+     "race with admission_type_id: 0.15",
+     "discharge_disposition_id with number_inpatient: 0.12",
+     "race with number_diagnoses: 0.10"
+    ]
+   ],
+   "new components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.02231779100739617,
+     0.025470817628495235,
+     0.030856281474214264
+    ],
+    [
+     0.008959041919734179,
+     0.009519096863794263,
+     0.0017921078995400963
+    ]
+   ],
+   "new components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.019109798006675338,
+     0.021891983152348637,
+     0.026941322345262697
+    ],
+    [
+     0.00983274448835203,
+     0.010752783034102986,
+     0.006984276086761332
+    ]
+   ],
+   "ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.021735991974279334,
+     0.02428301584492598,
+     0.028752832407644258
+    ],
+    [
+     0.010571337545733472,
+     0.01121199544366358,
+     0.00704606253306006
+    ]
+   ],
+   "ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.01895647473740325,
+     0.021230810061079408,
+     0.025165854805976884
+    ],
+    [
+     0.010984711886262488,
+     0.011739999786272381,
+     0.009967210146628713
+    ]
+   ],
+   "single-column part of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.0037860984452124935,
+     0.003532602812473473,
+     0.003506885603778098
+    ],
+    [
+     0.0013413440748456518,
+     0.0005463313537799053,
+     -0.000693073585881776
+    ]
+   ],
+   "single-column part of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.00289152836557105,
+     0.0025659327097840023,
+     0.0025751904095826506
+    ],
+    [
+     0.00146301588782638,
+     0.0009353733659849262,
+     0.00031404849835769966
+    ]
+   ],
+   "rest of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.020311224445274112,
+     0.02288573123909554,
+     0.027992505463236395
+    ],
+    [
+     0.008948594379535546,
+     0.010251323975582483,
+     0.005332895621655398
+    ]
+   ],
+   "rest of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.017289890681279396,
+     0.019539251264573676,
+     0.02407275040626744
+    ],
+    [
+     0.009411420410338489,
+     0.010764322749589383,
+     0.00853552819977954
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.025332217183655636,
+     0.028333160453445694,
+     0.034090799581615205
+    ],
+    [
+     0.010561250265541666,
+     0.010426704020161326,
+     0.0028003435242146546
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.021296987721860283,
+     0.023833571287092403,
+     0.02891643912236297
+    ],
+    [
+     0.011152484971453491,
+     0.01160581613213374,
+     0.007730889900585458
+    ]
+   ],
+   "new components: share of their length held by 1% of patients": {
+    "1-20": 0.12852977216243744,
+    "21-50": 0.13356851041316986,
+    "51-100": 0.12074635922908783,
+    "101-200": 0.12174638360738754,
+    "201-500": 0.11609233170747757,
+    "501-1000": 0.11158246546983719
+   },
+   "ordinary components: share of their length held by 1% of patients": {
+    "1-20": 0.0950111672282219,
+    "21-50": 0.1231866255402565,
+    "51-100": 0.1403655856847763,
+    "101-200": 0.15511488914489746,
+    "201-500": 0.142569437623024,
+    "501-1000": 0.13770776987075806
+   }
+  },
+  "fold 5": {
+   "order of the numbers": "ROC-AUC NO, >30, <30",
+   "width, components, penalty": [
+    0.25,
+    1000,
+    10.0
+   ],
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.157857842756006
+   ],
+   "steps and largest relative error of a direction": [
+    10,
+    0.013127519749104977
+   ],
+   "inner: setting, squared error, ROC-AUC NO, >30, <30, by number of components": {
+    "20": [
+     "(0.25, 20, 30.0)",
+     0.9194331567529144,
+     0.7016765125837803,
+     0.6624886292506819,
+     0.6729742785582256
+    ],
+    "50": [
+     "(0.25, 50, 10.0)",
+     0.9174351938594114,
+     0.7041097533370807,
+     0.6647702722958088,
+     0.6745348478239371
+    ],
+    "100": [
+     "(0.25, 100, 10.0)",
+     0.9164730609147118,
+     0.7054628957051817,
+     0.6662485840099246,
+     0.6739899567393511
+    ],
+    "200": [
+     "(0.25, 200, 10.0)",
+     0.914590623217124,
+     0.7077684052570146,
+     0.6689670987927501,
+     0.6746595820405382
+    ],
+    "500": [
+     "(0.25, 500, 10.0)",
+     0.9133877424120955,
+     0.7091933766120947,
+     0.669941803978378,
+     0.6752453165295624
+    ],
+    "1000": [
+     "(0.25, 1000, 10.0)",
+     0.9123261980963888,
+     0.7103419651403863,
+     0.6709802442240648,
+     0.6759040061511783
+    ]
+   },
+   "inner squared error, best for each width": {
+    "0.125": 0.9132499903637964,
+    "0.25": 0.9123261980963888,
+    "0.5": 0.9126783316325701,
+    "1.0": 0.9127279794103013
+   },
+   "training ROC-AUC": [
+    0.7311170537286085,
+    0.6985735733853389,
+    0.7250369986743858
+   ],
+   "ranking": {
+    "NO": 0.7131993787627336,
+    ">30": 0.6761911739950385,
+    "<30": 0.6810634095263026,
+    "<30 against NO": 0.7428643379918117,
+    "<30 against >30": 0.6239926092183855,
+    ">30 against NO": 0.7108080220869806,
+    "urgency, score divided by share": 0.4766607070854414
+   },
+   "by number of components, penalty 3": {
+    "0": [
+     0.702542781534998,
+     0.6658683272525441,
+     0.6769883482797417
+    ],
+    "20": [
+     0.7038096588854059,
+     0.6666511938535215,
+     0.6791180807732252
+    ],
+    "50": [
+     0.706101017703841,
+     0.6686819251177,
+     0.6803781980392206
+    ],
+    "100": [
+     0.7071393616814814,
+     0.6697522133308009,
+     0.6810410839634671
+    ],
+    "200": [
+     0.7095749146042403,
+     0.6718405181583961,
+     0.6823861164926834
+    ],
+    "500": [
+     0.7125365467662803,
+     0.6747033166821454,
+     0.6786236732215482
+    ],
+    "1000": [
+     0.7125400273963997,
+     0.6749225870485834,
+     0.673573558793273
+    ]
+   },
+   "eigenvalue number": {
+    "1": 294.5434875488281,
+    "2": 236.93678283691406,
+    "5": 154.6734619140625,
+    "10": 120.72441864013672,
+    "20": 84.38206481933594,
+    "50": 44.113182067871094,
+    "100": 27.70949363708496,
+    "200": 16.2221622467041,
+    "500": 7.7889838218688965,
+    "1000": 4.310332298278809
+   },
+   "share of components explained by single columns, on validation patients": {
+    "1-20": -5.9604645663569045e-09,
+    "21-50": 0.0,
+    "51-100": -5.960464122267695e-09,
+    "101-200": -1.19209286886246e-09,
+    "201-500": -2.781550101360608e-09,
+    "501-1000": -1.0251999249533128e-08
+   },
+   "this model: ranking": {
+    "NO": 0.7131993787627336,
+    ">30": 0.6761911739950385,
+    "<30": 0.6810634095263026,
+    "<30 against NO": 0.7428643379918117,
+    "<30 against >30": 0.6239926092183855,
+    ">30 against NO": 0.7108080220869806,
+    "urgency, score divided by share": 0.4766607070854414
+   },
+   "this model: within groups": {
+    "home": {
+     "rows": 10824,
+     "<30": 0.6704056257555355,
+     "NO": 0.7166081407572775,
+     "<30 against >30": 0.587957772510597
+    },
+    "home with care": {
+     "rows": 2300,
+     "<30": 0.6317105541231668,
+     "NO": 0.6832807460277258,
+     "<30 against >30": 0.5824207543516905
+    },
+    "nursing facility": {
+     "rows": 2644,
+     "<30": 0.6095784551015048,
+     "NO": 0.6612180374502984,
+     "<30 against >30": 0.5966491152661365
+    },
+    "rehabilitation": {
+     "rows": 372,
+     "<30": 0.6011503928170594,
+     "NO": 0.6034517766497463,
+     "<30 against >30": 0.6036204744069912
+    },
+    "other hospital": {
+     "rows": 745,
+     "<30": 0.6502825268038249,
+     "NO": 0.6681083574816544,
+     "<30 against >30": 0.6292335115864528
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7293866360622291,
+     "NO": 0.8103539246453413,
+     "<30 against >30": 0.6051341589267285
+    },
+    "no earlier inpatient visit": {
+     "rows": 12152,
+     "<30": 0.6524721169191554,
+     "NO": 0.6738490561456363,
+     "<30 against >30": 0.6247927854920732
+    },
+    "1 to 3": {
+     "rows": 5482,
+     "<30": 0.614559455028576,
+     "NO": 0.6691137217434757,
+     "<30 against >30": 0.5893644238336576
+    },
+    "4 or more": {
+     "rows": 678,
+     "<30": 0.6197729132569558,
+     "NO": 0.656331335673576,
+     "<30 against >30": 0.6308389495700674
+    },
+    "fewer than 4": {
+     "rows": 17634,
+     "<30": 0.6647796676394433,
+     "NO": 0.7028213127417144,
+     "<30 against >30": 0.6122212293783964
+    }
+   },
+   "ordinary kernel PCA: ranking": {
+    "NO": 0.7138920961695221,
+    ">30": 0.676805270132023,
+    "<30": 0.6845621226964856,
+    "<30 against NO": 0.7452044682026745,
+    "<30 against >30": 0.6273414424592881,
+    ">30 against NO": 0.71134667907959,
+    "urgency, score divided by share": 0.47830729310317216
+   },
+   "ordinary kernel PCA: within groups": {
+    "home": {
+     "rows": 10824,
+     "<30": 0.6749205191482301,
+     "NO": 0.7174586225546042,
+     "<30 against >30": 0.5915075341672811
+    },
+    "home with care": {
+     "rows": 2300,
+     "<30": 0.6328906547191344,
+     "NO": 0.6837674583243061,
+     "<30 against >30": 0.5866659626520232
+    },
+    "nursing facility": {
+     "rows": 2644,
+     "<30": 0.6075356955232841,
+     "NO": 0.657569186872621,
+     "<30 against >30": 0.5966043412851924
+    },
+    "rehabilitation": {
+     "rows": 372,
+     "<30": 0.5999228395061729,
+     "NO": 0.6085859318346627,
+     "<30 against >30": 0.5959217644610904
+    },
+    "other hospital": {
+     "rows": 745,
+     "<30": 0.6583840432724815,
+     "NO": 0.669009414241022,
+     "<30 against >30": 0.636236312706901
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7309551134914563,
+     "NO": 0.8147424250766209,
+     "<30 against >30": 0.6129256965944272
+    },
+    "no earlier inpatient visit": {
+     "rows": 12152,
+     "<30": 0.6574770382921425,
+     "NO": 0.6749525083472606,
+     "<30 against >30": 0.6297279138912885
+    },
+    "1 to 3": {
+     "rows": 5482,
+     "<30": 0.6198255171849117,
+     "NO": 0.6692221413814093,
+     "<30 against >30": 0.5929231171507895
+    },
+    "4 or more": {
+     "rows": 678,
+     "<30": 0.6168269230769232,
+     "NO": 0.6588006033021448,
+     "<30 against >30": 0.6232570299790845
+    },
+    "fewer than 4": {
+     "rows": 17634,
+     "<30": 0.6688610854774876,
+     "NO": 0.7036462302304594,
+     "<30 against >30": 0.616521192508748
+    }
+   },
+   "additive: ranking": {
+    "NO": 0.7025427995382572,
+    ">30": 0.6658683403762193,
+    "<30": 0.6769883332558098,
+    "<30 against NO": 0.7360493417922771,
+    "<30 against >30": 0.6234812972827837,
+    ">30 against NO": 0.6996451841246334,
+    "urgency, score divided by share": 0.47117133262143823
+   },
+   "additive: within groups": {
+    "home": {
+     "rows": 10824,
+     "<30": 0.6698074971300612,
+     "NO": 0.7079856016515951,
+     "<30 against >30": 0.592705978588707
+    },
+    "home with care": {
+     "rows": 2300,
+     "<30": 0.6154613466334165,
+     "NO": 0.6731002200122669,
+     "<30 against >30": 0.5601668514705106
+    },
+    "nursing facility": {
+     "rows": 2644,
+     "<30": 0.593082761079215,
+     "NO": 0.6431847140329428,
+     "<30 against >30": 0.5721995367385438
+    },
+    "rehabilitation": {
+     "rows": 372,
+     "<30": 0.5444900392817059,
+     "NO": 0.582102973168963,
+     "<30 against >30": 0.5984186433624636
+    },
+    "other hospital": {
+     "rows": 745,
+     "<30": 0.6417101323287935,
+     "NO": 0.6634949468736935,
+     "<30 against >30": 0.6341036414565826
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7279584289722009,
+     "NO": 0.7941327607407,
+     "<30 against >30": 0.6166666666666667
+    },
+    "no earlier inpatient visit": {
+     "rows": 12152,
+     "<30": 0.646786402001344,
+     "NO": 0.6619661498420343,
+     "<30 against >30": 0.6191421937525773
+    },
+    "1 to 3": {
+     "rows": 5482,
+     "<30": 0.6111404485047397,
+     "NO": 0.6492949421413374,
+     "<30 against >30": 0.5957276197361101
+    },
+    "4 or more": {
+     "rows": 678,
+     "<30": 0.6011968085106383,
+     "NO": 0.6116042231150145,
+     "<30 against >30": 0.6089937253079247
+    },
+    "fewer than 4": {
+     "rows": 17634,
+     "<30": 0.6604679777335125,
+     "NO": 0.6917133927015576,
+     "<30 against >30": 0.6124357787806737
+    }
+   },
+   "kernel ridge: ranking": {
+    "NO": 0.71512101664837,
+    ">30": 0.6776986118314369,
+    "<30": 0.6870028956525428,
+    "<30 against NO": 0.748005188870305,
+    "<30 against >30": 0.6275772973219274,
+    ">30 against NO": 0.7123106499628022,
+    "urgency, score divided by share": 0.4794706813316436
+   },
+   "kernel ridge: within groups": {
+    "home": {
+     "rows": 10824,
+     "<30": 0.6738005147292955,
+     "NO": 0.7178531330025959,
+     "<30 against >30": 0.5911251896489742
+    },
+    "home with care": {
+     "rows": 2300,
+     "<30": 0.6372399509700325,
+     "NO": 0.6843274063269547,
+     "<30 against >30": 0.5803791118855273
+    },
+    "nursing facility": {
+     "rows": 2644,
+     "<30": 0.6131568023190364,
+     "NO": 0.6597309273617366,
+     "<30 against >30": 0.5991773527234521
+    },
+    "rehabilitation": {
+     "rows": 372,
+     "<30": 0.6467627665544332,
+     "NO": 0.6260188542422045,
+     "<30 against >30": 0.644923012900541
+    },
+    "other hospital": {
+     "rows": 745,
+     "<30": 0.6729571138800349,
+     "NO": 0.6679605841731182,
+     "<30 against >30": 0.6470269926152279
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7441979086967611,
+     "NO": 0.8217610435133696,
+     "<30 against >30": 0.6241228070175439
+    },
+    "no earlier inpatient visit": {
+     "rows": 12152,
+     "<30": 0.6630080628964048,
+     "NO": 0.6763657901813858,
+     "<30 against >30": 0.6357831638262161
+    },
+    "1 to 3": {
+     "rows": 5482,
+     "<30": 0.619362253069158,
+     "NO": 0.6723227641614209,
+     "<30 against >30": 0.5883020967117591
+    },
+    "4 or more": {
+     "rows": 678,
+     "<30": 0.5970335515548282,
+     "NO": 0.6489902697508041,
+     "<30 against >30": 0.6013972809667674
+    },
+    "fewer than 4": {
+     "rows": 17634,
+     "<30": 0.6723476295013875,
+     "NO": 0.7048187743339931,
+     "<30 against >30": 0.618829135566502
+    }
+   },
+   "pairs of columns behind the first 10 components": [
+    [
+     "admission_source_id with number_inpatient: 0.30",
+     "discharge_disposition_id with admission_source_id: 0.29",
+     "admission_type_id with discharge_disposition_id: 0.24",
+     "admission_type_id with number_inpatient: 0.24"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.60",
+     "number_inpatient with number_diagnoses: 0.10",
+     "admission_source_id with number_inpatient: 0.10",
+     "discharge_disposition_id with admission_source_id: 0.08"
+    ],
+    [
+     "discharge_disposition_id with admission_source_id: 0.24",
+     "admission_source_id with number_diagnoses: 0.19",
+     "admission_type_id with discharge_disposition_id: 0.17",
+     "admission_type_id with number_diagnoses: 0.15"
+    ],
+    [
+     "admission_source_id with number_inpatient: 0.24",
+     "admission_type_id with number_inpatient: 0.20",
+     "discharge_disposition_id with number_diagnoses: 0.14",
+     "discharge_disposition_id with payer_code: 0.12"
+    ],
+    [
+     "admission_source_id with number_diagnoses: 0.24",
+     "admission_type_id with number_diagnoses: 0.18",
+     "payer_code with number_inpatient: 0.16",
+     "race with number_inpatient: 0.11"
+    ],
+    [
+     "number_inpatient with diabetesMed: 0.26",
+     "discharge_disposition_id with diabetesMed: 0.25",
+     "number_inpatient with insulin: 0.17",
+     "discharge_disposition_id with insulin: 0.14"
+    ],
+    [
+     "discharge_disposition_id with number_diagnoses: 0.16",
+     "admission_source_id with diabetesMed: 0.14",
+     "admission_type_id with diabetesMed: 0.11",
+     "number_inpatient with number_diagnoses: 0.09"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.19",
+     "discharge_disposition_id with payer_code: 0.12",
+     "race with number_inpatient: 0.10",
+     "payer_code with number_inpatient: 0.08"
+    ],
+    [
+     "admission_source_id with diabetesMed: 0.28",
+     "admission_type_id with diabetesMed: 0.22",
+     "admission_source_id with insulin: 0.13",
+     "discharge_disposition_id with number_inpatient: 0.12"
+    ],
+    [
+     "discharge_disposition_id with number_inpatient: 0.15",
+     "race with discharge_disposition_id: 0.13",
+     "race with admission_source_id: 0.12",
+     "race with admission_type_id: 0.10"
+    ]
+   ],
+   "new components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.02232136827336395,
+     0.02573520204644142,
+     0.0306740676797157
+    ],
+    [
+     0.009997245861401605,
+     0.009054259796039354,
+     -0.0034147894864687833
+    ]
+   ],
+   "new components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.019158098110282573,
+     0.02223109375583754,
+     0.026506458642341246
+    ],
+    [
+     0.010656597227735598,
+     0.010322846742494396,
+     0.004075061246560874
+    ]
+   ],
+   "ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.022429450884440927,
+     0.02559850003172126,
+     0.029002196248043566
+    ],
+    [
+     0.010944013260384522,
+     0.010070662198475189,
+     0.0033170137375226894
+    ]
+   ],
+   "ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.019458973286843095,
+     0.022310634553615927,
+     0.024983231864283084
+    ],
+    [
+     0.011351931108199986,
+     0.010939948201116101,
+     0.007557638713860171
+    ]
+   ],
+   "single-column part of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.0037267126224989067,
+     0.0034954434032847814,
+     0.0036965445662713314
+    ],
+    [
+     0.0007965241995548933,
+     0.000252801356756871,
+     -0.00014984869698630998
+    ]
+   ],
+   "single-column part of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.002846154939788681,
+     0.002543423425251823,
+     0.0027412946827320983
+    ],
+    [
+     0.0012101550816352447,
+     0.0008104000716970816,
+     0.0008127045733690164
+    ]
+   ],
+   "rest of ordinary components, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.020854495364324377,
+     0.024379161520051373,
+     0.028471784865320093
+    ],
+    [
+     0.009899620187640235,
+     0.008582135578143246,
+     -0.0005999356494947872
+    ]
+   ],
+   "rest of ordinary components, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.0177064197514043,
+     0.020696397591983606,
+     0.023911853872213173
+    ],
+    [
+     0.01042998420262009,
+     0.009856785662573642,
+     0.005276495034470363
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 3: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.02534705708341567,
+     0.028533137998340896,
+     0.0343979636269065
+    ],
+    [
+     0.010958655911231352,
+     0.009704485411046737,
+     -0.0015254098558675766
+    ]
+   ],
+   "new components and single-column part of ordinary ones, penalty 10: gain in ROC-AUC over the additive model, training then validation": [
+    [
+     0.021355892286393008,
+     0.024156364529428376,
+     0.028825381208887668
+    ],
+    [
+     0.011629385337403875,
+     0.011028296783044511,
+     0.005482833715482083
+    ]
+   ],
+   "new components: share of their length held by 1% of patients": {
+    "1-20": 0.13287852704524994,
+    "21-50": 0.1337827444076538,
+    "51-100": 0.12583781778812408,
+    "101-200": 0.11965575814247131,
+    "201-500": 0.11650864034891129,
+    "501-1000": 0.1124308779835701
+   },
+   "ordinary components: share of their length held by 1% of patients": {
+    "1-20": 0.09789707511663437,
+    "21-50": 0.12261979281902313,
+    "51-100": 0.12554749846458435,
+    "101-200": 0.1623222380876541,
+    "201-500": 0.14793597161769867,
+    "501-1000": 0.13508151471614838
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.009304373060915139,
+    0.009605734298229973,
+    0.013457049724734493,
+    0.0005036562626651309,
+    0.0044251817123969195
+   ],
+   "recall NO": [
+    -0.02633711507293357,
+    -0.02422460977093044,
+    -0.038383633785699756,
+    0.003039513677811523,
+    -0.004152739795401539
+   ],
+   "F1 NO": [
+    -0.010213656456163678,
+    -0.008871599870468927,
+    -0.016723169852241315,
+    0.0019221950743456562,
+    -0.0005902611420687265
+   ],
+   "F2 NO": [
+    -0.02024937360363277,
+    -0.018417497065015054,
+    -0.03055116340343711,
+    0.0026239353223623807,
+    -0.0028688795782818577
+   ],
+   "ROC-AUC NO": [
+    -0.00034737794125616617,
+    -0.001529808064209548,
+    -0.000986699827963955,
+    -0.001146767645144764,
+    -0.0006927054046156345
+   ],
+   "precision >30": [
+    -0.008907013022246335,
+    -0.003261197178853481,
+    -0.013187105350614792,
+    0.004524393480703326,
+    -0.0017352081709972045
+   ],
+   "recall >30": [
+    0.03437499999999999,
+    0.03741814780168379,
+    0.0407013149655604,
+    -0.027056615577103538,
+    0.04911622086657286
+   ],
+   "F1 >30": [
+    0.014892856989323577,
+    0.018493650929725547,
+    0.01431611518666459,
+    -0.011932219537569344,
+    0.02506322918989301
+   ],
+   "F2 >30": [
+    0.027036904064253964,
+    0.03015695838286786,
+    0.030269467736093014,
+    -0.021157105198684134,
+    0.03979620382825666
+   ],
+   "ROC-AUC >30": [
+    -0.0004896095387839638,
+    -0.0011417115100957886,
+    -0.001741003050463652,
+    -0.0009850374657408567,
+    -0.0006140961369845988
+   ],
+   "precision <30": [
+    -0.005347054043553456,
+    0.0021291730504306716,
+    -0.0014741530840433337,
+    -0.008565604334625748,
+    0.007271033722389075
+   ],
+   "recall <30": [
+    -0.015586945932781315,
+    -0.003879728419010686,
+    -0.004899559039686474,
+    0.026431718061673992,
+    -0.04545454545454547
+   ],
+   "F1 <30": [
+    -0.008488044625155233,
+    0.0005007323844051226,
+    -0.0024768503730314695,
+    0.0009147996371424716,
+    -0.0044746030624525646
+   ],
+   "F2 <30": [
+    -0.011943372382174133,
+    -0.0015689995163150616,
+    -0.0036323849363574245,
+    0.01292893203549883,
+    -0.022215116492496023
+   ],
+   "ROC-AUC <30": [
+    -0.0009627791260218288,
+    -0.0008285829697081137,
+    -0.0011907236059982562,
+    -0.0029896754938522063,
+    -0.003498713170183132
+   ],
+   "macro-F1": [
+    -0.0012696146973318334,
+    0.003374261147887192,
+    -0.0016279683462027683,
+    -0.0030317416086937388,
+    0.006666121661790592
+   ],
+   "accuracy": [
+    -0.003929058663028728,
+    -0.0003816377712354546,
+    -0.007048024913948514,
+    -0.004861528377123503,
+    0.009829619921363109
+   ],
+   "urgency": [
+    -0.002421390616338004,
+    0.0026843505143138713,
+    -0.002013146533978105,
+    0.0009729691907583438,
+    0.0007526171851094943
+   ]
+  },
+  "ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.0009881030038347838,
+    0.007616080340419273,
+    0.011305907466975018,
+    0.003478983332807939,
+    0.012413772011451663
+   ],
+   "recall NO": [
+    0.02329821717990277,
+    0.008514088789783103,
+    -0.016305448653028187,
+    0.01955420466058766,
+    -0.013471082750936891
+   ],
+   "F1 NO": [
+    0.012928791251955785,
+    0.008147105371229979,
+    -0.005022933901357773,
+    0.012571342199435565,
+    -0.002552886939458432
+   ],
+   "F2 NO": [
+    0.019506647455392656,
+    0.008383992085407521,
+    -0.012274368394900148,
+    0.016977242016765648,
+    -0.00950349446647658
+   ],
+   "ROC-AUC NO": [
+    0.010694849833218445,
+    0.01360051016801156,
+    0.00979046148753926,
+    0.009245124391175641,
+    0.010656597227735598
+   ],
+   "precision >30": [
+    0.012501112812477733,
+    0.00817156533649488,
+    -0.0013970967057611028,
+    0.011401642027289383,
+    0.0007684510883354534
+   ],
+   "recall >30": [
+    0.024375000000000036,
+    0.02432179607109447,
+    0.0101753287413901,
+    0.03112292774476072,
+    0.03128421711246676
+   ],
+   "F1 >30": [
+    0.018844341980306878,
+    0.01659391275849237,
+    0.004245171999543718,
+    0.022300586917165188,
+    0.016495594008215375
+   ],
+   "F2 >30": [
+    0.022252585835506655,
+    0.021309561000370902,
+    0.007767589913685036,
+    0.027813438030405757,
+    0.025475699945317842
+   ],
+   "ROC-AUC >30": [
+    0.011803970125786267,
+    0.013598010472145927,
+    0.008488140399631972,
+    0.0104009595581942,
+    0.010322846742494396
+   ],
+   "precision <30": [
+    0.015377516855999918,
+    0.008288119852384118,
+    0.00581381247950577,
+    0.012956848418005124,
+    0.004821286148850079
+   ],
+   "recall <30": [
+    -0.027277155382367302,
+    -0.013579049466537374,
+    0.030867221950024448,
+    -0.027900146842878115,
+    0.0009775171065493637
+   ],
+   "F1 <30": [
+    0.006017725832660081,
+    0.0026443386967963667,
+    0.012978123108465522,
+    0.004172448363223891,
+    0.0042218482332455065
+   ],
+   "F2 <30": [
+    -0.008494410221682236,
+    -0.004882714612885197,
+    0.021478849244121245,
+    -0.009668552045741297,
+    0.002889012955735515
+   ],
+   "ROC-AUC <30": [
+    0.009717564434329029,
+    0.0017424520455558978,
+    0.006950733430424738,
+    0.009444869395551003,
+    0.004075061246560874
+   ],
+   "macro-F1": [
+    0.012596953021640878,
+    0.009128452275506238,
+    0.004066787068883859,
+    0.013014792493274918,
+    0.006054851767334113
+   ],
+   "accuracy": [
+    0.018008185538881283,
+    0.011558172500272579,
+    -0.0018029831175216948,
+    0.01829901130715028,
+    0.0037680209698558453
+   ],
+   "urgency": [
+    0.007759574336860142,
+    0.006619434505612476,
+    0.006900362447435693,
+    0.008401125690286504,
+    0.0056105733414975045
+   ]
+  },
+  "ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.002712598083255413,
+    0.0018397313097642254,
+    0.011271747350242611,
+    -0.01176037856916301,
+    0.010010331961027408
+   ],
+   "recall NO": [
+    -0.01924635332252833,
+    -0.019258057976890286,
+    -0.03990277496455341,
+    0.021681864235055692,
+    -0.03109490529727532
+   ],
+   "F1 NO": [
+    -0.009436646934211423,
+    -0.009796347298361208,
+    -0.018542110383366617,
+    0.007296207027305046,
+    -0.013543930640753432
+   ],
+   "F2 NO": [
+    -0.015568930500033606,
+    -0.015703456108703606,
+    -0.03218326198646926,
+    0.016398766261055187,
+    -0.024675151728579037
+   ],
+   "ROC-AUC NO": [
+    -0.0012880653747356918,
+    -0.0035937078321907068,
+    -0.002881442009874946,
+    -0.002405281940081827,
+    -0.0019216378856363736
+   ],
+   "precision >30": [
+    -0.004331140350877172,
+    -0.007432438274673936,
+    -0.015632314398239644,
+    0.005576545956179846,
+    -0.00683760589959298
+   ],
+   "recall >30": [
+    0.02515624999999999,
+    0.019332709697536643,
+    0.061208515967438926,
+    -0.05458242101970595,
+    0.04723916783982485
+   ],
+   "F1 >30": [
+    0.011658984954439455,
+    0.0066607210239341685,
+    0.02458501538693164,
+    -0.024863338210458164,
+    0.02174590193822612
+   ],
+   "F2 >30": [
+    0.020026039145448093,
+    0.01442285826066364,
+    0.04694135903576596,
+    -0.04276856265216189,
+    0.037379122083512184
+   ],
+   "ROC-AUC >30": [
+    -0.00102416797693905,
+    -0.00306118359674723,
+    -0.0033146168684411448,
+    -0.002196963592342005,
+    -0.0015074378363983953
+   ],
+   "precision <30": [
+    -0.003943505142742554,
+    0.0014625269880670921,
+    0.004519550451022397,
+    -0.0032412283617760385,
+    0.0009749733093238344
+   ],
+   "recall <30": [
+    -0.015099853872381885,
+    -0.0033947623666343296,
+    -0.025477707006369477,
+    0.03132648066568772,
+    -0.015151515151515138
+   ],
+   "F1 <30": [
+    -0.007226584858296969,
+    0.00012732408472954093,
+    -0.0024420982857342177,
+    0.0063659545049042365,
+    -0.003021127599335427
+   ],
+   "F2 <30": [
+    -0.011003175014271505,
+    -0.001543921332205267,
+    -0.01259940162681289,
+    0.018194455223137784,
+    -0.008494884304863948
+   ],
+   "ROC-AUC <30": [
+    -0.0018392873991630587,
+    -0.004693223224988441,
+    -0.002387623633120284,
+    -0.004555328393306746,
+    -0.005939486126240179
+   ],
+   "macro-F1": [
+    -0.0016680822793563865,
+    -0.0010027673965659067,
+    0.0012002689059436022,
+    -0.003733725559416312,
+    0.00172694789937905
+   ],
+   "accuracy": [
+    -0.0032742155525239403,
+    -0.0039799367571693445,
+    -0.003004971862536232,
+    -0.003878297918828877,
+    -0.001965923984272533
+   ],
+   "urgency": [
+    -0.002926945664681102,
+    -0.0015598492022106947,
+    -0.0021854988744160475,
+    0.0002091080133281853,
+    -9.76376691304015e-05
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.698281230728677,
+   "recall NO": 0.6034078785838559,
+   "F1 NO": 0.647169738232751,
+   "F2 NO": 0.6201408575474766,
+   "ROC-AUC NO": 0.7133656592349129,
+   "precision >30": 0.4774685503793106,
+   "recall >30": 0.4669423960189777,
+   "F1 >30": 0.47196124348444773,
+   "F2 >30": 0.46889368318513186,
+   "ROC-AUC >30": 0.6751118075715926,
+   "precision <30": 0.22056446620928122,
+   "recall <30": 0.3790039323772765,
+   "F1 <30": 0.27876053557256253,
+   "F2 <30": 0.33129865803641845,
+   "ROC-AUC <30": 0.6807179496098423,
+   "macro-F1": 0.46596383909658706,
+   "accuracy": 0.530636863142305,
+   "urgency": 0.4834765465845391
+  },
+  "training urgency": 0.5123892851001329,
+  "urgency differences": {
+   "ridge_regression_then_kernel_pca_rbf_kernel_then_ridge_regression__number_levels_plus_components_of_columns_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": -4.920052026879951e-06,
+   "ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0070582140643384635,
+   "ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": -0.0013121646794220121
+  }
+ },
+ "number_of_models": 103,
+ "margin": 0.014437741383997782
+}

@@ -1,0 +1,12 @@
+"""The same test as settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_fold_1, on two more folds. It was split to keep each run short."""
+from verifications.settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_fold_1 import verify as verify_folds
+
+NAME = "settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_folds_4_and_5"
+CONCLUSION = "As in settings_of_naive_bayes_joined_with_kernels_are_not_fitted_to_the_folds__by_one_step_moves_and_choice_inside_training_on_fold_1, where the expectations for all 5 folds were written before any fold was run."
+USES = ["naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs"]
+MEMORY_GB = 6
+GPU = True
+
+
+def verify(X, y):
+    return verify_folds(X, y, [4, 5])
