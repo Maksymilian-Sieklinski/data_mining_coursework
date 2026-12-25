@@ -111,8 +111,19 @@ def explain(folds):
         L4, V4 = without_own_patient(X, y, 5), new_numbers(X, y, f.X_valid)
         few = {n: corrected(X, y, L4, V4, kinds[some], describe, r) for n, describe, r in (
             ("plain", none, 0), ("chances and risk", main_description, 0), ("corrections, freedom 0.1", none, 0.1), ("corrections, freedom 0.03", none, 0.03))}
+        # Added after the first run: few patients did not favour the 99 numbers. Were the first models too poor? Here only the final model has few patients.
+        few["chances and risk from first models of all patients"] = corrected(X, y, L[some], V, kinds[some], main_description, 0)
+        # Added after the first run: how much does the usual risk count in each destination? 1 is as much as the plain model says.
+        a, b, t = L[:, K], L[:, K + 1], f.y_train.to_numpy()
+        slopes = {}
+        for i, k in enumerate(KINDS):
+            g = d == i
+            r = g & (t != "NO")
+            if min((t[g] == c).sum() for c in ("NO", ">30", "<30")) >= 20:
+                slopes[k] = [float(LogisticRegression(C=1e6, max_iter=3000).fit(v[q][:, None], u[q]).coef_[0, 0])
+                             for v, u, q in ((np.logaddexp(a, b), t != "NO", g), (b - a, t == "<30", r))]
         w = first.weights((m["extra"], m["classifier"]), 0, K * (K + 2))
         names = [*(f"chance of {k}" for k in KINDS), "log-odds of >30", "log-odds of <30"]
-        out[f"fold {f.number}"] = {**first.basics(f, V), "other descriptions": found, "a quarter of the training patients": {"rows": int(some.sum()), **few},
+        out[f"fold {f.number}"] = {**first.basics(f, V), "other descriptions": found, "slope of the usual risk for returning, and for <30 against >30 among those who return": slopes, "a quarter of the training patients": {"rows": int(some.sum()), **few},
             "weights: real destination, then new number": {c: {a: dict(zip(names, v[i * (K + 2):(i + 1) * (K + 2)])) for i, a in enumerate(KINDS)} for c, v in w.items()}}
     return out

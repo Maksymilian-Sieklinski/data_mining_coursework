@@ -14,13 +14,6 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 - **It has not been verified.** A verifier must check its fixed settings and how much it depends on the way of recording.
 - The test file has never been used.
 
-## Direction: Discharge destination that does not fit the patient (5 tests left)
-1. **First:** a finished script that was never run: `experiments/logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`. Its hypothesis is fixed inside. It passed the quick check and may take more than 30 minutes. The combination already gained 0.0075 in an `explain` on the same folds, so its checks teach more than its score.
-2. Four simple columns (age, number of diagnoses, days in hospital, earlier inpatient visits) with a weight per destination: 0.0037 inside `explain`, more than the chance of dying.
-3. The 81 numbers inside a stronger model, such as products or a network.
-- Do not rename or delete the first exploration on surprise or the experiment with chances and surprise: later scripts import them.
-- Compare the chance of dying here with the hidden "within reach" part of the direction on two routes. Both say that signs of grave illness mean something else after a transfer.
-
 ## Direction: A model that carries over to new ways of recording (10 tests left)
 **READ in code or results (not re-run)**
 - The best model (`naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_...`) took about 80 s per fold for `fit` on the laptop. That is 4 rounds (3 inner splits and all rows) of its 3 parts. The 42 minutes came mostly from the six-kinds check in its `explain`.

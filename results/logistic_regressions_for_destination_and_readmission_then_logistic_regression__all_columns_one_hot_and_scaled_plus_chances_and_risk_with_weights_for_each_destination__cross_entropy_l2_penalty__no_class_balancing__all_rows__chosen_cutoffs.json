@@ -1,0 +1,6225 @@
+{
+ "name": "logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs:\nthe chances reached 0.0055 of the 0.0066 of the full corrections. In its explanation the log-odds of the plain model with a weight for each destination gained\n0.0029, and both together more than either. This asks whether they are two separate parts of what a destination changes, which matters more than refining the surprise.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher on every fold than that of the same model with the chances alone.\nWhy: (1) a destination changes the meaning of the columns in two separate ways: it makes the usual signs of risk count more or less as a whole, and it changes\nwhat it means to look like a patient of another destination. (2) These two are nearly all a destination changes; the thousands of separate corrections\nmostly add noise, so 99 numbers do as well, and with fewer patients they do better.\nWrong if: ROC-AUC of <30 is equal or lower on any fold. Reason 1 is wrong if either part, added to the other, gives less than 0.001 on average, or if the\nrisk helps as much when it belongs to another patient with the same destination. Reason 2 is wrong if the full corrections, added to the 99 numbers, raise ROC-AUC of\n<30 by 0.002 or more, or if with a quarter of the training patients the lead of the 99 numbers over the corrections is not larger than with all.",
+ "compare_to": [
+  "logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  5
+ ],
+ "machine": "pc",
+ "seconds": 2499.7,
+ "peak_memory_gb": 1.11,
+ "scores": [
+  {
+   "precision NO": 0.6940298507462687,
+   "recall NO": 0.6029173419773096,
+   "F1 NO": 0.645273200346921,
+   "F2 NO": 0.6191744340878829,
+   "ROC-AUC NO": 0.7070123991923307,
+   "precision >30": 0.48079470198675495,
+   "recall >30": 0.45375,
+   "F1 >30": 0.46688102893890676,
+   "F2 >30": 0.4589127686472819,
+   "ROC-AUC >30": 0.668352463312369,
+   "precision <30": 0.2326772715017525,
+   "recall <30": 0.4203604481246956,
+   "F1 <30": 0.29954876778896217,
+   "F2 <30": 0.36196627799681236,
+   "ROC-AUC <30": 0.6941499201829973,
+   "macro-F1": 0.47056766569159664,
+   "accuracy": 0.5303683492496589,
+   "urgency": 0.49137350242754674
+  },
+  {
+   "precision NO": 0.6903971614970814,
+   "recall NO": 0.6113926616663288,
+   "F1 NO": 0.6484975541579315,
+   "F2 NO": 0.6257131594780191,
+   "ROC-AUC NO": 0.7090868869849852,
+   "precision >30": 0.472251492799438,
+   "recall >30": 0.41923916432803243,
+   "F1 >30": 0.44416914436736044,
+   "F2 >30": 0.42886762360446573,
+   "ROC-AUC >30": 0.6654972841936768,
+   "precision <30": 0.219892610585528,
+   "recall <30": 0.41707080504364696,
+   "F1 <30": 0.2879624979072493,
+   "F2 <30": 0.35364750390657124,
+   "ROC-AUC <30": 0.688419558788133,
+   "macro-F1": 0.46020973214418043,
+   "accuracy": 0.5223530694580744,
+   "urgency": 0.48210473414395444
+  },
+  {
+   "precision NO": 0.6878995699174707,
+   "recall NO": 0.5993518330970224,
+   "F1 NO": 0.6405801807652758,
+   "F2 NO": 0.6151895049793135,
+   "ROC-AUC NO": 0.6997555484548423,
+   "precision >30": 0.4684253915910965,
+   "recall >30": 0.4447401377582968,
+   "F1 >30": 0.4562755962418694,
+   "F2 >30": 0.44928361324603855,
+   "ROC-AUC >30": 0.6659365243949064,
+   "precision <30": 0.21155433287482805,
+   "recall <30": 0.37677609015188634,
+   "F1 <30": 0.27096546863988724,
+   "F2 <30": 0.325875074158827,
+   "ROC-AUC <30": 0.6709460427248055,
+   "macro-F1": 0.45594041521567746,
+   "accuracy": 0.5205703982953614,
+   "urgency": 0.4742436170553241
+  },
+  {
+   "precision NO": 0.6941385435168739,
+   "recall NO": 0.5939209726443769,
+   "F1 NO": 0.6401310401310402,
+   "F2 NO": 0.6115805946791862,
+   "ROC-AUC NO": 0.7048744139620446,
+   "precision >30": 0.47106886776721696,
+   "recall >30": 0.44182045667813574,
+   "F1 >30": 0.45597611169397145,
+   "F2 >30": 0.44737592246539765,
+   "ROC-AUC >30": 0.6657038552968515,
+   "precision <30": 0.2072445019404916,
+   "recall <30": 0.3920704845814978,
+   "F1 <30": 0.2711577522004062,
+   "F2 <30": 0.33272410068954056,
+   "ROC-AUC <30": 0.6794197443118548,
+   "macro-F1": 0.45575496800847265,
+   "accuracy": 0.5182716993499754,
+   "urgency": 0.4762770841715174
+  },
+  {
+   "precision NO": 0.694533002715787,
+   "recall NO": 0.5957662311354198,
+   "F1 NO": 0.6413695344019191,
+   "F2 NO": 0.6132065636663122,
+   "ROC-AUC NO": 0.7055409003024272,
+   "precision >30": 0.4678495848933746,
+   "recall >30": 0.44955419990614737,
+   "F1 >30": 0.45851946394384174,
+   "F2 >30": 0.45309790320037835,
+   "ROC-AUC >30": 0.6685115010706228,
+   "precision <30": 0.22027027027027027,
+   "recall <30": 0.39833822091886606,
+   "F1 <30": 0.28367560041768186,
+   "F2 <30": 0.3428980141366543,
+   "ROC-AUC <30": 0.6874434724561449,
+   "macro-F1": 0.46118819958781426,
+   "accuracy": 0.5226627348186981,
+   "urgency": 0.48092900416080503
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7011906511833015,
+   "recall NO": 0.6040827697996606,
+   "F1 NO": 0.6490244632507007,
+   "F2 NO": 0.6212912939509344,
+   "ROC-AUC NO": 0.7156351089301949,
+   "precision >30": 0.483829599647337,
+   "recall >30": 0.47180429090624876,
+   "F1 >30": 0.4777412844762772,
+   "F2 >30": 0.4741612926030367,
+   "ROC-AUC >30": 0.6796533472130738,
+   "precision <30": 0.23153329602686065,
+   "recall <30": 0.404052734375,
+   "F1 <30": 0.2943792244752757,
+   "F2 <30": 0.35164881862995073,
+   "ROC-AUC <30": 0.7022516678790657,
+   "macro-F1": 0.4737149907340845,
+   "accuracy": 0.5355153963747543,
+   "urgency": 0.4928048554523095
+  },
+  {
+   "precision NO": 0.698457465177852,
+   "recall NO": 0.6146015346045735,
+   "F1 NO": 0.6538518528496572,
+   "F2 NO": 0.6297222683493856,
+   "ROC-AUC NO": 0.7147820734067534,
+   "precision >30": 0.48663518606766887,
+   "recall >30": 0.4392179863147605,
+   "F1 >30": 0.46171235973529534,
+   "F2 >30": 0.4479474888940287,
+   "ROC-AUC >30": 0.6796893319731099,
+   "precision <30": 0.22580435910742086,
+   "recall <30": 0.42539410973970426,
+   "F1 <30": 0.2950125005296835,
+   "F2 <30": 0.36148957381407326,
+   "ROC-AUC <30": 0.6992775941353465,
+   "macro-F1": 0.47019223770487867,
+   "accuracy": 0.5322265758324572,
+   "urgency": 0.49235126213300856
+  },
+  {
+   "precision NO": 0.6988662523020258,
+   "recall NO": 0.6151566576327854,
+   "F1 NO": 0.6543451025824094,
+   "F2 NO": 0.6302549357470573,
+   "ROC-AUC NO": 0.717115548206325,
+   "precision >30": 0.4854773513355836,
+   "recall >30": 0.4550603492051092,
+   "F1 >30": 0.4697770071373846,
+   "F2 >30": 0.46083496174872035,
+   "ROC-AUC >30": 0.6796108386720453,
+   "precision <30": 0.23677512554172112,
+   "recall <30": 0.41955143832276937,
+   "F1 <30": 0.30271316125060466,
+   "F2 <30": 0.3634405423098853,
+   "ROC-AUC <30": 0.7043462018308793,
+   "macro-F1": 0.47561175699013286,
+   "accuracy": 0.537333187784843,
+   "urgency": 0.4958542173432264
+  },
+  {
+   "precision NO": 0.7022498660794,
+   "recall NO": 0.597619349119919,
+   "F1 NO": 0.6457235896944737,
+   "F2 NO": 0.6159745643253177,
+   "ROC-AUC NO": 0.7162491863042618,
+   "precision >30": 0.4813733261023737,
+   "recall >30": 0.4508302402813049,
+   "F1 >30": 0.465601420328451,
+   "F2 >30": 0.45662479917056453,
+   "ROC-AUC >30": 0.6796872618194816,
+   "precision <30": 0.22751289069959896,
+   "recall <30": 0.43574737868812485,
+   "F1 <30": 0.29894190958136424,
+   "F2 <30": 0.36832450481274603,
+   "ROC-AUC <30": 0.7024457003531153,
+   "macro-F1": 0.47008897320142956,
+   "accuracy": 0.5282333997434567,
+   "urgency": 0.49321650494522357
+  },
+  {
+   "precision NO": 0.7019290237078486,
+   "recall NO": 0.6036674940479205,
+   "F1 NO": 0.6491005896210357,
+   "F2 NO": 0.6210555390524434,
+   "ROC-AUC NO": 0.7158338447085646,
+   "precision >30": 0.4845553568525443,
+   "recall >30": 0.46577590248476325,
+   "F1 >30": 0.4749800796812749,
+   "F2 >30": 0.4694144328597978,
+   "ROC-AUC >30": 0.6788823404136124,
+   "precision <30": 0.23304796847397743,
+   "recall <30": 0.41834370045127456,
+   "F1 <30": 0.2993411004930837,
+   "F2 <30": 0.3609462474218125,
+   "ROC-AUC <30": 0.7001323800089541,
+   "macro-F1": 0.47447392326513144,
+   "accuracy": 0.5347653424676229,
+   "urgency": 0.4950089722413744
+  }
+ ],
+ "confusion": [
+  [
+   29646,
+   12423,
+   7286
+  ],
+  [
+   10430,
+   14133,
+   7426
+  ],
+  [
+   2754,
+   3383,
+   4108
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  334.4,
+  327.3,
+  318.7,
+  308.1,
+  338.8
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen C, C of the destination model": [
+    0.1,
+    0.3
+   ],
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.4816890703380645
+   ],
+   "tried": {
+    "0.01": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.481689070338064
+     ],
+     "urgency": 0.47405493493379575,
+     "log loss": 0.8675014450931476,
+     "ROC-AUC <30": 0.6793957108328083
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.371035772929758
+     ],
+     "urgency": 0.4744838853737802,
+     "log loss": 0.8676330195358177,
+     "ROC-AUC <30": 0.6792303422525001
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.4816890703380645
+     ],
+     "urgency": 0.47534436659880314,
+     "log loss": 0.8681468043161953,
+     "ROC-AUC <30": 0.6782163418801963
+    }
+   },
+   "destination losses": {},
+   "average surprise in training and validation": [
+    1.0040983032739286,
+    1.0157531451263675
+   ],
+   "ranking": {
+    "ROC-AUC <30": 0.6941499201829973,
+    "ROC-AUC NO": 0.7070123991923307,
+    "log loss": 0.8640412006370449,
+    "<30 against NO": 0.7486519115402924,
+    "<30 against >30": 0.6436095804919629,
+    ">30 against NO": 0.7015935062550649,
+    "within": {
+     "home": [
+      0.6686466797539327,
+      0.6082758580205011
+     ],
+     "home with care": [
+      0.662599956681828,
+      0.6018011216566006
+     ],
+     "nursing facility": [
+      0.6228800199816562,
+      0.5893592445097432
+     ],
+     "rehabilitation": [
+      0.6184042481683135,
+      0.6079463364293086
+     ],
+     "other hospital": [
+      0.7477295174772952,
+      0.7283496226648523
+     ],
+     "hospice": [
+      0.5812431842966194,
+      0.5714285714285714
+     ],
+     "left against advice": [
+      0.6732522796352584,
+      0.44076655052264807
+     ],
+     "unknown or outpatient": [
+      0.6542693538426992,
+      0.5969937117753467
+     ],
+     "home, no earlier inpatient visit": [
+      0.6023158527284073,
+      0.575705789687948
+     ],
+     "home, earlier inpatient visit": [
+      0.6481894393490768,
+      0.6171994177427326
+     ]
+    }
+   },
+   "training": {
+    "urgency": 0.5150649582515756,
+    "F1 NO": 0.6528645761638631,
+    "F1 >30": 0.49462754313028456,
+    "F2 <30": 0.39770275546057904,
+    "recall <30": 0.4725341796875,
+    "precision <30": 0.2434744323542361,
+    "ROC-AUC <30": 0.7250432918896569,
+    "ROC-AUC NO": 0.7274454842680789,
+    "log loss": 0.839266424252722,
+    "<30 against NO": 0.7737035918247251,
+    "<30 against >30": 0.6981914015940687,
+    ">30 against NO": 0.7282389014952094,
+    "within": {
+     "home": [
+      0.7186261827569169,
+      0.685241298611196
+     ],
+     "home with care": [
+      0.6964400978623637,
+      0.6801762841875981
+     ],
+     "nursing facility": [
+      0.6618339721827693,
+      0.6653248416394463
+     ],
+     "rehabilitation": [
+      0.6753246753246754,
+      0.6886057338887528
+     ],
+     "other hospital": [
+      0.7169145353039786,
+      0.7169558900499937
+     ],
+     "hospice": [
+      0.7879497430039977,
+      0.7784313725490196
+     ],
+     "left against advice": [
+      0.7166296570441648,
+      0.6955886649138183
+     ],
+     "unknown or outpatient": [
+      0.7086508858648918,
+      0.7077624601332353
+     ],
+     "home, no earlier inpatient visit": [
+      0.6714622930184393,
+      0.6666203657316794
+     ],
+     "home, earlier inpatient visit": [
+      0.6973691420151908,
+      0.6922007509246461
+     ]
+    }
+   },
+   "other descriptions": {
+    "no new columns": {
+     "ROC-AUC <30": 0.6842050341467341,
+     "ROC-AUC NO": 0.7025550613450174,
+     "log loss": 0.868104758917148,
+     "<30 against NO": 0.742131923792592,
+     "<30 against >30": 0.6272010472479298,
+     ">30 against NO": 0.6962280154730551,
+     "within": {
+      "home": [
+       0.6620882128527649,
+       0.5955459034030509
+      ],
+      "home with care": [
+       0.659498375568551,
+       0.5859469370146678
+      ],
+      "nursing facility": [
+       0.5944624606918238,
+       0.5499656858954531
+      ],
+      "rehabilitation": [
+       0.6262015191234792,
+       0.5747162022703818
+      ],
+      "other hospital": [
+       0.6930090819300907,
+       0.6953173326735124
+      ],
+      "hospice": [
+       0.46782988004362047,
+       0.5714285714285714
+      ],
+      "left against advice": [
+       0.7659574468085107,
+       0.6149825783972125
+      ],
+      "unknown or outpatient": [
+       0.6301577499578959,
+       0.5270910500473771
+      ],
+      "home, no earlier inpatient visit": [
+       0.5949285829847227,
+       0.5681239711843107
+      ],
+      "home, earlier inpatient visit": [
+       0.6400837425675838,
+       0.6000956105107105
+      ]
+     }
+    },
+    "chances": {
+     "ROC-AUC <30": 0.6898722987823657,
+     "ROC-AUC NO": 0.705141653697315,
+     "log loss": 0.8651201411800239,
+     "<30 against NO": 0.746250792412732,
+     "<30 against >30": 0.6364832714320506,
+     ">30 against NO": 0.6991876329517829,
+     "within": {
+      "home": [
+       0.665083617266834,
+       0.6024456092489893
+      ],
+      "home with care": [
+       0.6597912064110895,
+       0.5970197008915732
+      ],
+      "nursing facility": [
+       0.614532150812369,
+       0.5801548484379834
+      ],
+      "rehabilitation": [
+       0.6090945755192578,
+       0.6029927760577916
+      ],
+      "other hospital": [
+       0.7304569873045699,
+       0.7285970555486824
+      ],
+      "hospice": [
+       0.5310796074154852,
+       0.673469387755102
+      ],
+      "left against advice": [
+       0.6922492401215805,
+       0.5209059233449477
+      ],
+      "unknown or outpatient": [
+       0.6556587885252344,
+       0.5823929709707986
+      ],
+      "home, no earlier inpatient visit": [
+       0.6005546952642892,
+       0.5776076605837479
+      ],
+      "home, earlier inpatient visit": [
+       0.6424962687465396,
+       0.6046048815074233
+      ]
+     }
+    },
+    "risk": {
+     "ROC-AUC <30": 0.6883782145322024,
+     "ROC-AUC NO": 0.7044407502749975,
+     "log loss": 0.8669059059021841,
+     "<30 against NO": 0.744303312304956,
+     "<30 against >30": 0.6334851436921578,
+     ">30 against NO": 0.6987629786264181,
+     "within": {
+      "home": [
+       0.6652759357269825,
+       0.6004860052683035
+      ],
+      "home with care": [
+       0.663766081871345,
+       0.5885209951107276
+      ],
+      "nursing facility": [
+       0.6002819133254716,
+       0.5547889924218992
+      ],
+      "rehabilitation": [
+       0.6183370303152518,
+       0.5939112487100103
+      ],
+      "other hospital": [
+       0.7068728770687287,
+       0.6925955709513794
+      ],
+      "hospice": [
+       0.5997818974918212,
+       0.5102040816326531
+      ],
+      "left against advice": [
+       0.7492401215805472,
+       0.6445993031358885
+      ],
+      "unknown or outpatient": [
+       0.6085443215629035,
+       0.5355327762942546
+      ],
+      "home, no earlier inpatient visit": [
+       0.5962170938590612,
+       0.5652601023063172
+      ],
+      "home, earlier inpatient visit": [
+       0.6447523230061868,
+       0.6118092409170015
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.6941499201829973,
+     "ROC-AUC NO": 0.7070123991923307,
+     "log loss": 0.8640412006370449,
+     "<30 against NO": 0.7486519115402924,
+     "<30 against >30": 0.6436095804919629,
+     ">30 against NO": 0.7015935062550649,
+     "within": {
+      "home": [
+       0.6686466797539327,
+       0.6082758580205011
+      ],
+      "home with care": [
+       0.662599956681828,
+       0.6018011216566006
+      ],
+      "nursing facility": [
+       0.6228800199816562,
+       0.5893592445097432
+      ],
+      "rehabilitation": [
+       0.6184042481683135,
+       0.6079463364293086
+      ],
+      "other hospital": [
+       0.7477295174772952,
+       0.7283496226648523
+      ],
+      "hospice": [
+       0.5812431842966194,
+       0.5714285714285714
+      ],
+      "left against advice": [
+       0.6732522796352584,
+       0.44076655052264807
+      ],
+      "unknown or outpatient": [
+       0.6542693538426992,
+       0.5969937117753467
+      ],
+      "home, no earlier inpatient visit": [
+       0.6023158527284073,
+       0.575705789687948
+      ],
+      "home, earlier inpatient visit": [
+       0.6481894393490768,
+       0.6171994177427326
+      ]
+     }
+    },
+    "chances and shuffled risk": {
+     "ROC-AUC <30": 0.688501484265777,
+     "ROC-AUC NO": 0.7047438851032719,
+     "log loss": 0.8654345013443137,
+     "<30 against NO": 0.7451290300552381,
+     "<30 against >30": 0.6348183298830978,
+     ">30 against NO": 0.698695189044773,
+     "within": {
+      "home": [
+       0.6646886383978379,
+       0.6017630565552808
+      ],
+      "home with care": [
+       0.6581780376868096,
+       0.5967824273799253
+      ],
+      "nursing facility": [
+       0.6082561500917191,
+       0.5768418458088462
+      ],
+      "rehabilitation": [
+       0.611111111111111,
+       0.6062951496388029
+      ],
+      "other hospital": [
+       0.7296499722964996,
+       0.7259062229370283
+      ],
+      "hospice": [
+       0.5245365321701199,
+       0.6938775510204082
+      ],
+      "left against advice": [
+       0.7006079027355623,
+       0.5400696864111498
+      ],
+      "unknown or outpatient": [
+       0.6574411946331331,
+       0.5785597381342062
+      ],
+      "home, no earlier inpatient visit": [
+       0.6001692976171216,
+       0.5776979308635857
+      ],
+      "home, earlier inpatient visit": [
+       0.6417372294841241,
+       0.6031854951335324
+      ]
+     }
+    },
+    "chances, risk and surprise": {
+     "ROC-AUC <30": 0.6933830914396802,
+     "ROC-AUC NO": 0.7070092954636573,
+     "log loss": 0.8631820631028099,
+     "<30 against NO": 0.7482558531966107,
+     "<30 against >30": 0.6425442188261081,
+     ">30 against NO": 0.7017832790974473,
+     "within": {
+      "home": [
+       0.6683414355711221,
+       0.6080808048464976
+      ],
+      "home with care": [
+       0.6623071258392895,
+       0.6019772792637331
+      ],
+      "nursing facility": [
+       0.6227203305162474,
+       0.5895428974636561
+      ],
+      "rehabilitation": [
+       0.5915171069436042,
+       0.5986584107327141
+      ],
+      "other hospital": [
+       0.7458625424586254,
+       0.7268959544723492
+      ],
+      "hospice": [
+       0.5343511450381679,
+       0.6734693877551021
+      ],
+      "left against advice": [
+       0.6679331306990881,
+       0.3902439024390244
+      ],
+      "unknown or outpatient": [
+       0.6508308538707687,
+       0.592040658110087
+      ],
+      "home, no earlier inpatient visit": [
+       0.6016528185453116,
+       0.5752314282174275
+      ],
+      "home, earlier inpatient visit": [
+       0.6481894393490768,
+       0.6174223298884902
+      ]
+     }
+    },
+    "corrections": {
+     "ROC-AUC <30": 0.6932113878962651,
+     "ROC-AUC NO": 0.7083473140931236,
+     "log loss": 0.8631626431402359,
+     "<30 against NO": 0.7499614155195267,
+     "<30 against >30": 0.6380598514369216,
+     ">30 against NO": 0.7020092654730551,
+     "within": {
+      "home": [
+       0.6687653510036495,
+       0.6032992003620358
+      ],
+      "home with care": [
+       0.6708529348061512,
+       0.5954270923209664
+      ],
+      "nursing facility": [
+       0.6140643425707547,
+       0.5760250734611815
+      ],
+      "rehabilitation": [
+       0.6595415742421187,
+       0.6241486068111456
+      ],
+      "other hospital": [
+       0.7487051624870517,
+       0.7535259185945813
+      ],
+      "hospice": [
+       0.48091603053435117,
+       0.5510204081632653
+      ],
+      "left against advice": [
+       0.771276595744681,
+       0.6515679442508712
+      ],
+      "unknown or outpatient": [
+       0.6191966541290069,
+       0.5604703247480404
+      ],
+      "home, no earlier inpatient visit": [
+       0.6010305197956872,
+       0.5707780944120927
+      ],
+      "home, earlier inpatient visit": [
+       0.6492546520305241,
+       0.6135200244934792
+      ]
+     }
+    },
+    "corrections, chances and risk": {
+     "ROC-AUC <30": 0.6955816810758748,
+     "ROC-AUC NO": 0.7099029532349818,
+     "log loss": 0.8611309125786898,
+     "<30 against NO": 0.7511697215838622,
+     "<30 against >30": 0.6434771523380418,
+     ">30 against NO": 0.7044084278768235,
+     "within": {
+      "home": [
+       0.669619136324016,
+       0.60881512267804
+      ],
+      "home with care": [
+       0.6651938488195798,
+       0.6025488927236122
+      ],
+      "nursing facility": [
+       0.6254115074685535,
+       0.5866745283018868
+      ],
+      "rehabilitation": [
+       0.629528802850037,
+       0.6215686274509804
+      ],
+      "other hospital": [
+       0.7609669726096697,
+       0.7448966967710008
+      ],
+      "hospice": [
+       0.5507088331515813,
+       0.653061224489796
+      ],
+      "left against advice": [
+       0.6747720364741642,
+       0.45818815331010454
+      ],
+      "unknown or outpatient": [
+       0.6494554538819963,
+       0.6033680764923767
+      ],
+      "home, no earlier inpatient visit": [
+       0.6020647953405598,
+       0.5726711152804573
+      ],
+      "home, earlier inpatient visit": [
+       0.6524555559567656,
+       0.623638355928926
+      ]
+     }
+    },
+    "corrections and surprise": {
+     "ROC-AUC <30": 0.6935107315912009,
+     "ROC-AUC NO": 0.7087873844717889,
+     "log loss": 0.8621416010252696,
+     "<30 against NO": 0.7500518078062621,
+     "<30 against >30": 0.63953056502679,
+     ">30 against NO": 0.7027649222548623,
+     "within": {
+      "home": [
+       0.6691493611391771,
+       0.6052716122118764
+      ],
+      "home with care": [
+       0.6710764565735325,
+       0.5963689962611447
+      ],
+      "nursing facility": [
+       0.6135371626048218,
+       0.5770206657902877
+      ],
+      "rehabilitation": [
+       0.6595415742421187,
+       0.6239422084623323
+      ],
+      "other hospital": [
+       0.7466936474669364,
+       0.756556971421502
+      ],
+      "hospice": [
+       0.4743729552889859,
+       0.5510204081632653
+      ],
+      "left against advice": [
+       0.7424012158054711,
+       0.6341463414634145
+      ],
+      "unknown or outpatient": [
+       0.6361926682759781,
+       0.5770522870186924
+      ],
+      "home, no earlier inpatient visit": [
+       0.602196246562045,
+       0.573665858364161
+      ],
+      "home, earlier inpatient visit": [
+       0.6491064550684866,
+       0.6143297595771653
+      ]
+     }
+    }
+   },
+   "slope of the usual risk for returning, and for <30 against >30 among those who return": {
+    "home": [
+     1.1296570304848281,
+     0.9251536901596508
+    ],
+    "home with care": [
+     0.8940026707874601,
+     0.8546412209205824
+    ],
+    "nursing facility": [
+     0.6819011955784255,
+     0.6081005979702985
+    ],
+    "rehabilitation": [
+     0.49215910633824833,
+     0.5411737014318839
+    ],
+    "other hospital": [
+     0.8556316694594787,
+     0.9955690520971946
+    ],
+    "hospice": [
+     0.5086526387910796,
+     1.9316695829112926
+    ],
+    "left against advice": [
+     1.1152772665472912,
+     0.5720352449847123
+    ],
+    "unknown or outpatient": [
+     0.9439580993531501,
+     1.1080625636912267
+    ]
+   },
+   "a quarter of the training patients": {
+    "rows": 18417,
+    "plain": {
+     "ROC-AUC <30": 0.6748251294002924,
+     "ROC-AUC NO": 0.6937241743410653,
+     "log loss": 0.8773674969632083,
+     "<30 against NO": 0.7296278877177802,
+     "<30 against >30": 0.6203980455431076,
+     ">30 against NO": 0.6890134819438817,
+     "within": {
+      "home": [
+       0.6557928910907141,
+       0.5949940977069644
+      ],
+      "home with care": [
+       0.6499181286549707,
+       0.5550510497555364
+      ],
+      "nursing facility": [
+       0.5799327666404612,
+       0.5203443976183112
+      ],
+      "rehabilitation": [
+       0.5634872622168448,
+       0.5211558307533539
+      ],
+      "other hospital": [
+       0.6724362217243622,
+       0.6758319930718791
+      ],
+      "hospice": [
+       0.4994547437295529,
+       0.6122448979591837
+      ],
+      "left against advice": [
+       0.7211246200607903,
+       0.6045296167247387
+      ],
+      "unknown or outpatient": [
+       0.6487958232751361,
+       0.5528469291067275
+      ],
+      "home, no earlier inpatient visit": [
+       0.5738302285806736,
+       0.5584951413349382
+      ],
+      "home, earlier inpatient visit": [
+       0.6452021797741989,
+       0.6147849837784415
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.6797243379834581,
+     "ROC-AUC NO": 0.6967717722611884,
+     "log loss": 0.875042763474438,
+     "<30 against NO": 0.7346851684020145,
+     "<30 against >30": 0.6248856094739406,
+     ">30 against NO": 0.6914223624898703,
+     "within": {
+      "home": [
+       0.6568140279445722,
+       0.5948054484675385
+      ],
+      "home with care": [
+       0.6245492744206195,
+       0.5560001438021283
+      ],
+      "nursing facility": [
+       0.6027151303721174,
+       0.5767427698731828
+      ],
+      "rehabilitation": [
+       0.5803253344088188,
+       0.5499484004127967
+      ],
+      "other hospital": [
+       0.7268555322685553,
+       0.7113386119015217
+      ],
+      "hospice": [
+       0.6063249727371864,
+       0.5510204081632653
+      ],
+      "left against advice": [
+       0.5516717325227964,
+       0.3048780487804878
+      ],
+      "unknown or outpatient": [
+       0.6707039802391511,
+       0.5746834352657422
+      ],
+      "home, no earlier inpatient visit": [
+       0.5744467492546281,
+       0.5503734711577606
+      ],
+      "home, earlier inpatient visit": [
+       0.6437653462843936,
+       0.6169738199084718
+      ]
+     }
+    },
+    "corrections, freedom 0.1": {
+     "ROC-AUC <30": 0.6807026829816165,
+     "ROC-AUC NO": 0.6976529675672577,
+     "log loss": 0.8736321925720285,
+     "<30 against NO": 0.7362099954922275,
+     "<30 against >30": 0.6254163114953727,
+     ">30 against NO": 0.6916773291886142,
+     "within": {
+      "home": [
+       0.6572605076288063,
+       0.5936020424282012
+      ],
+      "home with care": [
+       0.6487138834741173,
+       0.5657714984181766
+      ],
+      "nursing facility": [
+       0.5864012136399371,
+       0.5448789823693164
+      ],
+      "rehabilitation": [
+       0.5792498487598307,
+       0.5701754385964911
+      ],
+      "other hospital": [
+       0.7111849871118499,
+       0.7066064579982678
+      ],
+      "hospice": [
+       0.569247546346783,
+       0.6326530612244898
+      ],
+      "left against advice": [
+       0.6998480243161095,
+       0.5609756097560975
+      ],
+      "unknown or outpatient": [
+       0.6228035704260932,
+       0.5540098199672667
+      ],
+      "home, no earlier inpatient visit": [
+       0.5748621928952782,
+       0.5527408534966459
+      ],
+      "home, earlier inpatient visit": [
+       0.6462576129606895,
+       0.6154684915024815
+      ]
+     }
+    },
+    "corrections, freedom 0.03": {
+     "ROC-AUC <30": 0.679237934413557,
+     "ROC-AUC NO": 0.6968764841575144,
+     "log loss": 0.8745455578823967,
+     "<30 against NO": 0.73450793636383,
+     "<30 against >30": 0.6234410770823187,
+     ">30 against NO": 0.691297023779376,
+     "within": {
+      "home": [
+       0.6572803558131779,
+       0.5949882274336019
+      ],
+      "home with care": [
+       0.6491557288282435,
+       0.5586353178027035
+      ],
+      "nursing facility": [
+       0.5840949292452831,
+       0.5343793496752243
+      ],
+      "rehabilitation": [
+       0.5704779189352692,
+       0.5349845201238391
+      ],
+      "other hospital": [
+       0.6877815518778155,
+       0.6858839539774837
+      ],
+      "hospice": [
+       0.5343511450381679,
+       0.6122448979591837
+      ],
+      "left against advice": [
+       0.7120060790273557,
+       0.5801393728222997
+      ],
+      "unknown or outpatient": [
+       0.6315612193341942,
+       0.5543543802222415
+      ],
+      "home, no earlier inpatient visit": [
+       0.5749185291330575,
+       0.5551790360550118
+      ],
+      "home, earlier inpatient visit": [
+       0.6471332538937434,
+       0.6166501944438476
+      ]
+     }
+    },
+    "chances and risk from first models of all patients": {
+     "ROC-AUC <30": 0.6782024447040353,
+     "ROC-AUC NO": 0.697988781422916,
+     "log loss": 0.873294568967421,
+     "<30 against NO": 0.7348934357831881,
+     "<30 against >30": 0.6219418229420361,
+     ">30 against NO": 0.6923517429345624,
+     "within": {
+      "home": [
+       0.6612851970987388,
+       0.59683095960825
+      ],
+      "home with care": [
+       0.6293991769547326,
+       0.5677164222030485
+      ],
+      "nursing facility": [
+       0.5935984997379455,
+       0.5691163393133312
+      ],
+      "rehabilitation": [
+       0.5374067352288767,
+       0.5380804953560372
+      ],
+      "other hospital": [
+       0.7216641372166414,
+       0.7110911790176915
+      ],
+      "hospice": [
+       0.5605234460196292,
+       0.5510204081632653
+      ],
+      "left against advice": [
+       0.5896656534954408,
+       0.4912891986062718
+      ],
+      "unknown or outpatient": [
+       0.6511396171335542,
+       0.5672323197519167
+      ],
+      "home, no earlier inpatient visit": [
+       0.5879709131670788,
+       0.5579942297821123
+      ],
+      "home, earlier inpatient visit": [
+       0.6455655256252859,
+       0.6152160367831897
+      ]
+     }
+    }
+   },
+   "weights: real destination, then new number": {
+    "<30 against NO": {
+     "home": {
+      "chance of home": 0.027297975723648872,
+      "chance of home with care": 0.0462740544503928,
+      "chance of nursing facility": -0.13220291997107966,
+      "chance of rehabilitation": -0.04188655391173593,
+      "chance of other hospital": 0.09888684028761094,
+      "chance of hospice": 0.1616936122001706,
+      "chance of died": 0.023205585640665605,
+      "chance of left against advice": -0.012502675327918015,
+      "chance of unknown or outpatient": 0.09415610314783993,
+      "log-odds of >30": 0.3497784765282426,
+      "log-odds of <30": -1.5392715867828437
+     },
+     "home with care": {
+      "chance of home": 0.08464049127700067,
+      "chance of home with care": -0.021649697293336594,
+      "chance of nursing facility": -0.043070385437165674,
+      "chance of rehabilitation": -0.10551744393030484,
+      "chance of other hospital": 0.012308562064999747,
+      "chance of hospice": 0.19252615988923433,
+      "chance of died": 0.08277963949485781,
+      "chance of left against advice": 0.09216955633150756,
+      "chance of unknown or outpatient": 0.09891123039813687,
+      "log-odds of >30": 0.4418418598457166,
+      "log-odds of <30": -1.8753067983514873
+     },
+     "nursing facility": {
+      "chance of home": 0.11337875704877047,
+      "chance of home with care": 0.033616815223556,
+      "chance of nursing facility": -0.17167315278407305,
+      "chance of rehabilitation": 0.0012151829260739315,
+      "chance of other hospital": 0.014500466384440974,
+      "chance of hospice": -0.11853958165472228,
+      "chance of died": 0.04561374740404973,
+      "chance of left against advice": -0.0303810251185292,
+      "chance of unknown or outpatient": 0.22304227929964743,
+      "log-odds of >30": 0.4169998793324791,
+      "log-odds of <30": -2.0588414415302565
+     },
+     "rehabilitation": {
+      "chance of home": -0.026575453473777867,
+      "chance of home with care": 0.015462004241200103,
+      "chance of nursing facility": -0.1602951042127491,
+      "chance of rehabilitation": 0.3111476460991576,
+      "chance of other hospital": -0.11095940536080703,
+      "chance of hospice": 0.09738909604776849,
+      "chance of died": -0.289260100257517,
+      "chance of left against advice": 0.14517874596419056,
+      "chance of unknown or outpatient": 0.39730410873410277,
+      "log-odds of >30": -0.37663529680952923,
+      "log-odds of <30": -1.487412248172133
+     },
+     "other hospital": {
+      "chance of home": 0.11850528997131282,
+      "chance of home with care": 0.11111030696520374,
+      "chance of nursing facility": 0.21355527399917437,
+      "chance of rehabilitation": -0.04562431587979882,
+      "chance of other hospital": -0.07387114777577668,
+      "chance of hospice": 0.03338501335576863,
+      "chance of died": -0.34870507663128125,
+      "chance of left against advice": -0.0037564382394762313,
+      "chance of unknown or outpatient": 0.42397899537724115,
+      "log-odds of >30": -0.43857808613230126,
+      "log-odds of <30": -1.1503896182106284
+     },
+     "hospice": {
+      "chance of home": -0.06677981935528413,
+      "chance of home with care": -0.26212685883682885,
+      "chance of nursing facility": -0.7702464758740614,
+      "chance of rehabilitation": 0.5695705400396516,
+      "chance of other hospital": -0.22639845357831,
+      "chance of hospice": -0.6050202627657526,
+      "chance of died": 0.031933646612908866,
+      "chance of left against advice": 0.37763003953688545,
+      "chance of unknown or outpatient": 0.8048489816487896,
+      "log-odds of >30": 1.8340288378770842,
+      "log-odds of <30": -3.164664284152244
+     },
+     "died": {
+      "chance of home": 1.644938680320705,
+      "chance of home with care": -3.304709743038226,
+      "chance of nursing facility": -1.151718187071689,
+      "chance of rehabilitation": 0.8345825821491607,
+      "chance of other hospital": -0.7289285184147334,
+      "chance of hospice": -2.444865712180295,
+      "chance of died": -3.7525651089492094,
+      "chance of left against advice": -1.2691652856856206,
+      "chance of unknown or outpatient": -0.9380264061428807,
+      "log-odds of >30": 2.8445725670082607,
+      "log-odds of <30": 0.43618360381945454
+     },
+     "left against advice": {
+      "chance of home": 0.5174168398467632,
+      "chance of home with care": 0.21953959637022472,
+      "chance of nursing facility": -0.37302750648468497,
+      "chance of rehabilitation": -0.030625219264866516,
+      "chance of other hospital": 0.3619970650810591,
+      "chance of hospice": -0.09557012686661133,
+      "chance of died": 0.04940796578207874,
+      "chance of left against advice": -0.15261471735525728,
+      "chance of unknown or outpatient": 0.11076514842696558,
+      "log-odds of >30": 0.5831456897264151,
+      "log-odds of <30": -1.6875223380923248
+     },
+     "unknown or outpatient": {
+      "chance of home": 0.00497439121988074,
+      "chance of home with care": 0.02763309553331557,
+      "chance of nursing facility": -0.10436748535246326,
+      "chance of rehabilitation": 0.3681735125923908,
+      "chance of other hospital": -0.1399319214206462,
+      "chance of hospice": -0.006554291277430867,
+      "chance of died": 0.03933926761474402,
+      "chance of left against advice": 0.20241218248477472,
+      "chance of unknown or outpatient": -0.1318193498973373,
+      "log-odds of >30": 0.09126610536209745,
+      "log-odds of <30": -1.4975127980882794
+     }
+    },
+    ">30 against NO": {
+     "home": {
+      "chance of home": 0.236142047501879,
+      "chance of home with care": 0.1771645213893108,
+      "chance of nursing facility": 0.09467168121013633,
+      "chance of rehabilitation": -0.12940375387414665,
+      "chance of other hospital": 0.062414941449452255,
+      "chance of hospice": -0.05291316813401217,
+      "chance of died": -0.16744361380796613,
+      "chance of left against advice": 0.004705467135833091,
+      "chance of unknown or outpatient": 0.12659813917486581,
+      "log-odds of >30": -1.774488925098778,
+      "log-odds of <30": 0.382055840832087
+     },
+     "home with care": {
+      "chance of home": 0.1678230765631523,
+      "chance of home with care": 0.15929081010183083,
+      "chance of nursing facility": 0.19894543459969813,
+      "chance of rehabilitation": -0.1598641153338219,
+      "chance of other hospital": 0.011395217685951274,
+      "chance of hospice": 0.003909332357033148,
+      "chance of died": -0.22740344083470174,
+      "chance of left against advice": 0.07209630607427098,
+      "chance of unknown or outpatient": 0.09729019182389204,
+      "log-odds of >30": -1.7831543231459313,
+      "log-odds of <30": 0.14845971563696547
+     },
+     "nursing facility": {
+      "chance of home": 0.12296502265544683,
+      "chance of home with care": 0.23011408856030452,
+      "chance of nursing facility": 0.12830085216335022,
+      "chance of rehabilitation": -0.08702590284481199,
+      "chance of other hospital": 0.0554582563393845,
+      "chance of hospice": -0.2664803239308825,
+      "chance of died": -0.1769080581201929,
+      "chance of left against advice": 0.03190413365424528,
+      "chance of unknown or outpatient": 0.016550166084708565,
+      "log-odds of >30": -1.8542488565698925,
+      "log-odds of <30": 0.0991269180297738
+     },
+     "rehabilitation": {
+      "chance of home": -0.014314329710971225,
+      "chance of home with care": 0.31287696137100385,
+      "chance of nursing facility": 0.21155089628712237,
+      "chance of rehabilitation": -0.13876141393558925,
+      "chance of other hospital": -0.050922652488655365,
+      "chance of hospice": -0.19232820404379547,
+      "chance of died": -0.3039707732052715,
+      "chance of left against advice": 0.10644064573375553,
+      "chance of unknown or outpatient": 0.10139993444562811,
+      "log-odds of >30": -1.962581605324311,
+      "log-odds of <30": 0.15347412590569004
+     },
+     "other hospital": {
+      "chance of home": 0.09553092534890967,
+      "chance of home with care": 0.1144088288283147,
+      "chance of nursing facility": 0.18600204994784264,
+      "chance of rehabilitation": -0.20155916695613674,
+      "chance of other hospital": 0.11143663239414413,
+      "chance of hospice": -0.22900737558616036,
+      "chance of died": -0.29831730138134527,
+      "chance of left against advice": -0.0720333242685549,
+      "chance of unknown or outpatient": 0.23202313291527926,
+      "log-odds of >30": -1.8342780240451804,
+      "log-odds of <30": 0.31527913646469286
+     },
+     "hospice": {
+      "chance of home": -0.20315614094371764,
+      "chance of home with care": 0.014667938626380536,
+      "chance of nursing facility": -0.8906272019192485,
+      "chance of rehabilitation": 1.148045063275503,
+      "chance of other hospital": -0.6448040621919093,
+      "chance of hospice": -0.8204165476230179,
+      "chance of died": -0.155198873834001,
+      "chance of left against advice": 1.084325683494141,
+      "chance of unknown or outpatient": 0.2767714550464097,
+      "log-odds of >30": 1.9186057082164476,
+      "log-odds of <30": -2.960656018580978
+     },
+     "died": {
+      "chance of home": 1.3704325278601157,
+      "chance of home with care": -3.069218675045537,
+      "chance of nursing facility": -1.2532086295666185,
+      "chance of rehabilitation": 0.9199598465212828,
+      "chance of other hospital": -0.1555853354189611,
+      "chance of hospice": -2.2699185956842345,
+      "chance of died": -3.32366454538824,
+      "chance of left against advice": -0.7506138261046246,
+      "chance of unknown or outpatient": -0.8541537267913157,
+      "log-odds of >30": 2.715973387400532,
+      "log-odds of <30": 0.8293645781611516
+     },
+     "left against advice": {
+      "chance of home": 0.021327821082668674,
+      "chance of home with care": 0.39944618704357954,
+      "chance of nursing facility": -0.1814854543615892,
+      "chance of rehabilitation": -0.13009272902501418,
+      "chance of other hospital": 0.13923335048647262,
+      "chance of hospice": -0.5181309571244499,
+      "chance of died": -0.07432253363501592,
+      "chance of left against advice": 0.02577651308489943,
+      "chance of unknown or outpatient": -0.059145373224788064,
+      "log-odds of >30": -2.189141858529184,
+      "log-odds of <30": 0.8438947682969428
+     },
+     "unknown or outpatient": {
+      "chance of home": 0.11655660444305552,
+      "chance of home with care": 0.19628225264052213,
+      "chance of nursing facility": 0.1311286620068043,
+      "chance of rehabilitation": -0.06974803591821595,
+      "chance of other hospital": 0.0038070514667627037,
+      "chance of hospice": -0.1390491353534582,
+      "chance of died": -0.2796849680939474,
+      "chance of left against advice": 0.20356100715846276,
+      "chance of unknown or outpatient": 0.26180537600416703,
+      "log-odds of >30": -1.824284969092124,
+      "log-odds of <30": 0.31229755935971576
+     }
+    }
+   }
+  },
+  "fold 2": {
+   "chosen C, C of the destination model": [
+    0.03,
+    0.3
+   ],
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.481689070338064
+   ],
+   "tried": {
+    "0.01": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.263114515168817
+     ],
+     "urgency": 0.47808635382225706,
+     "log loss": 0.8673746600410172,
+     "ROC-AUC <30": 0.6813345151550572
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.481689070338064
+     ],
+     "urgency": 0.47861031289686506,
+     "log loss": 0.8675775890782869,
+     "ROC-AUC <30": 0.6814144372145959
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.4816890703380645
+     ],
+     "urgency": 0.4784047244137534,
+     "log loss": 0.8681733905838749,
+     "ROC-AUC <30": 0.6807401220714422
+    }
+   },
+   "destination losses": {},
+   "average surprise in training and validation": [
+    1.010390167330751,
+    0.9928423680825161
+   ],
+   "ranking": {
+    "ROC-AUC <30": 0.688419558788133,
+    "ROC-AUC NO": 0.7090868869849852,
+    "log loss": 0.8637810375204329,
+    "<30 against NO": 0.7488785713035766,
+    "<30 against >30": 0.6248134309737701,
+    ">30 against NO": 0.7030776009376913,
+    "within": {
+     "home": [
+      0.6830044729040265,
+      0.6021866839423894
+     ],
+     "home with care": [
+      0.663426152227405,
+      0.6029515649589089
+     ],
+     "nursing facility": [
+      0.6027538173417357,
+      0.5724448576383792
+     ],
+     "rehabilitation": [
+      0.541334917805506,
+      0.565467761729444
+     ],
+     "other hospital": [
+      0.6453900709219859,
+      0.6502618984813655
+     ],
+     "hospice": [
+      0.5523809523809524,
+      0.6296296296296297
+     ],
+     "left against advice": [
+      0.7356532356532357,
+      0.5203703703703704
+     ],
+     "unknown or outpatient": [
+      0.6975721323011964,
+      0.6773192793600957
+     ],
+     "home, no earlier inpatient visit": [
+      0.6097100510994473,
+      0.5644853415240179
+     ],
+     "home, earlier inpatient visit": [
+      0.6464650263100951,
+      0.6057363190234649
+     ]
+    }
+   },
+   "training": {
+    "urgency": 0.5056131533548659,
+    "F1 NO": 0.6538045242991666,
+    "F1 >30": 0.4741471875774345,
+    "F2 <30": 0.38888774818799665,
+    "recall <30": 0.4629109128681413,
+    "precision <30": 0.23717988854799324,
+    "ROC-AUC <30": 0.7116316302572024,
+    "ROC-AUC NO": 0.7188453756890013,
+    "log loss": 0.8484392154727778,
+    "<30 against NO": 0.7612278261363524,
+    "<30 against >30": 0.6819086514265742,
+    ">30 against NO": 0.7189241692633164,
+    "within": {
+     "home": [
+      0.6989521511549457,
+      0.6606699527838947
+     ],
+     "home with care": [
+      0.679934490990735,
+      0.6635695245968531
+     ],
+     "nursing facility": [
+      0.6523933763182155,
+      0.6547974860215312
+     ],
+     "rehabilitation": [
+      0.6658968177434909,
+      0.6762249283667621
+     ],
+     "other hospital": [
+      0.7196731009221893,
+      0.7165955400613092
+     ],
+     "hospice": [
+      0.8110795454545455,
+      0.79125
+     ],
+     "left against advice": [
+      0.6797525162302296,
+      0.6426066627703098
+     ],
+     "unknown or outpatient": [
+      0.6862981684326908,
+      0.6721311074838975
+     ],
+     "home, no earlier inpatient visit": [
+      0.6429651824529649,
+      0.6380926383857384
+     ],
+     "home, earlier inpatient visit": [
+      0.6829852420469442,
+      0.6732411240449319
+     ]
+    }
+   },
+   "other descriptions": {
+    "no new columns": {
+     "ROC-AUC <30": 0.6865827647592925,
+     "ROC-AUC NO": 0.7046823255120263,
+     "log loss": 0.8678652100446304,
+     "<30 against NO": 0.7452102597699571,
+     "<30 against >30": 0.6256987548757462,
+     ">30 against NO": 0.6991082437939358,
+     "within": {
+      "home": [
+       0.67868033269819,
+       0.5973176236402378
+      ],
+      "home with care": [
+       0.6711874798054698,
+       0.6095681063122924
+      ],
+      "nursing facility": [
+       0.5998808433465932,
+       0.5775989082981303
+      ],
+      "rehabilitation": [
+       0.5316300257476728,
+       0.5094873973378646
+      ],
+      "other hospital": [
+       0.6032689671613326,
+       0.634887138711987
+      ],
+      "hospice": [
+       0.5753968253968254,
+       0.7037037037037037
+      ],
+      "left against advice": [
+       0.7228327228327228,
+       0.6240740740740741
+      ],
+      "unknown or outpatient": [
+       0.7029177718832892,
+       0.6825147641474172
+      ],
+      "home, no earlier inpatient visit": [
+       0.5973548521353095,
+       0.5559617293162276
+      ],
+      "home, earlier inpatient visit": [
+       0.6504062626998326,
+       0.605680188415559
+      ]
+     }
+    },
+    "chances": {
+     "ROC-AUC <30": 0.6866912267615468,
+     "ROC-AUC NO": 0.7069080324770997,
+     "log loss": 0.8655894321300983,
+     "<30 against NO": 0.7468363657884715,
+     "<30 against >30": 0.6252962799308135,
+     ">30 against NO": 0.7010216603136852,
+     "within": {
+      "home": [
+       0.6818284650315901,
+       0.6023859421810667
+      ],
+      "home with care": [
+       0.6652289541925915,
+       0.6023220842804686
+      ],
+      "nursing facility": [
+       0.6041960001640397,
+       0.5804695187921689
+      ],
+      "rehabilitation": [
+       0.5498514557338087,
+       0.5744359482677239
+      ],
+      "other hospital": [
+       0.6087669110197269,
+       0.6368466669178883
+      ],
+      "hospice": [
+       0.5619047619047619,
+       0.7037037037037037
+      ],
+      "left against advice": [
+       0.6941391941391941,
+       0.5
+      ],
+      "unknown or outpatient": [
+       0.6978157310669626,
+       0.6774687897136876
+      ],
+      "home, no earlier inpatient visit": [
+       0.6095990658743555,
+       0.5670705867012452
+      ],
+      "home, earlier inpatient visit": [
+       0.6465098880567476,
+       0.605771830224385
+      ]
+     }
+    },
+    "risk": {
+     "ROC-AUC <30": 0.688810689271407,
+     "ROC-AUC NO": 0.7076468974011069,
+     "log loss": 0.8649594727634501,
+     "<30 against NO": 0.7482547415680496,
+     "<30 against >30": 0.6262645486035185,
+     ">30 against NO": 0.7017650960033137,
+     "within": {
+      "home": [
+       0.6804475763739157,
+       0.5979937498998702
+      ],
+      "home with care": [
+       0.6708958500758072,
+       0.6182759223640496
+      ],
+      "nursing facility": [
+       0.6008160977676924,
+       0.5710013972479109
+      ],
+      "rehabilitation": [
+       0.5206971677559913,
+       0.5418672708392335
+      ],
+      "other hospital": [
+       0.6367930150783717,
+       0.6439687982816444
+      ],
+      "hospice": [
+       0.4666666666666667,
+       0.6851851851851852
+      ],
+      "left against advice": [
+       0.7582417582417582,
+       0.6537037037037036
+      ],
+      "unknown or outpatient": [
+       0.7006577166675688,
+       0.684720041862899
+      ],
+      "home, no earlier inpatient visit": [
+       0.600368505630188,
+       0.5530722311163913
+      ],
+      "home, earlier inpatient visit": [
+       0.6489917982171415,
+       0.6057202817069204
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.688419558788133,
+     "ROC-AUC NO": 0.7090868869849852,
+     "log loss": 0.8637810375204329,
+     "<30 against NO": 0.7488785713035766,
+     "<30 against >30": 0.6248134309737701,
+     ">30 against NO": 0.7030776009376913,
+     "within": {
+      "home": [
+       0.6830044729040265,
+       0.6021866839423894
+      ],
+      "home with care": [
+       0.663426152227405,
+       0.6029515649589089
+      ],
+      "nursing facility": [
+       0.6027538173417357,
+       0.5724448576383792
+      ],
+      "rehabilitation": [
+       0.541334917805506,
+       0.565467761729444
+      ],
+      "other hospital": [
+       0.6453900709219859,
+       0.6502618984813655
+      ],
+      "hospice": [
+       0.5523809523809524,
+       0.6296296296296297
+      ],
+      "left against advice": [
+       0.7356532356532357,
+       0.5203703703703704
+      ],
+      "unknown or outpatient": [
+       0.6975721323011964,
+       0.6773192793600957
+      ],
+      "home, no earlier inpatient visit": [
+       0.6097100510994473,
+       0.5644853415240179
+      ],
+      "home, earlier inpatient visit": [
+       0.6464650263100951,
+       0.6057363190234649
+      ]
+     }
+    },
+    "chances and shuffled risk": {
+     "ROC-AUC <30": 0.6866761237032817,
+     "ROC-AUC NO": 0.7073741653972577,
+     "log loss": 0.8652993406091853,
+     "<30 against NO": 0.7469928270640354,
+     "<30 against >30": 0.6247003932050919,
+     ">30 against NO": 0.7013074986547203,
+     "within": {
+      "home": [
+       0.6817148600072708,
+       0.6020344866947565
+      ],
+      "home with care": [
+       0.6669455928285598,
+       0.6014827767092149
+      ],
+      "nursing facility": [
+       0.601547441663363,
+       0.5780392860443748
+      ],
+      "rehabilitation": [
+       0.5361457714398892,
+       0.5556499575191164
+      ],
+      "other hospital": [
+       0.6086030156743548,
+       0.634359573425783
+      ],
+      "hospice": [
+       0.5555555555555556,
+       0.6666666666666666
+      ],
+      "left against advice": [
+       0.6959706959706959,
+       0.49444444444444446
+      ],
+      "unknown or outpatient": [
+       0.6956368754398312,
+       0.6766464827689318
+      ],
+      "home, no earlier inpatient visit": [
+       0.609612939027492,
+       0.5670669646414523
+      ],
+      "home, earlier inpatient visit": [
+       0.6461971752933167,
+       0.6054487928482732
+      ]
+     }
+    },
+    "chances, risk and surprise": {
+     "ROC-AUC <30": 0.6888975839873026,
+     "ROC-AUC NO": 0.7091571417542498,
+     "log loss": 0.8635485049900957,
+     "<30 against NO": 0.7494740384390404,
+     "<30 against >30": 0.6238156741874966,
+     ">30 against NO": 0.7030025541507843,
+     "within": {
+      "home": [
+       0.6828492453492454,
+       0.6014682528557009
+      ],
+      "home with care": [
+       0.6632803373625736,
+       0.601297429620563
+      ],
+      "nursing facility": [
+       0.6021170241366268,
+       0.5735077446678953
+      ],
+      "rehabilitation": [
+       0.5529807882749058,
+       0.5848201642594166
+      ],
+      "other hospital": [
+       0.6451814768460576,
+       0.6508271470022987
+      ],
+      "hospice": [
+       0.557936507936508,
+       0.5092592592592592
+      ],
+      "left against advice": [
+       0.742979242979243,
+       0.5407407407407407
+      ],
+      "unknown or outpatient": [
+       0.6926595571915769,
+       0.6673394632578307
+      ],
+      "home, no earlier inpatient visit": [
+       0.6094747855441744,
+       0.563721992422651
+      ],
+      "home, earlier inpatient visit": [
+       0.6462552316713376,
+       0.6050031845528566
+      ]
+     }
+    },
+    "corrections": {
+     "ROC-AUC <30": 0.69055400519998,
+     "ROC-AUC NO": 0.708577345586116,
+     "log loss": 0.8639740642362366,
+     "<30 against NO": 0.7503819857280576,
+     "<30 against >30": 0.6279437832554091,
+     ">30 against NO": 0.7022904551169645,
+     "within": {
+      "home": [
+       0.6837623946998947,
+       0.6017799067591598
+      ],
+      "home with care": [
+       0.6670798087836887,
+       0.5990452876376989
+      ],
+      "nursing facility": [
+       0.6074824910347718,
+       0.5805048577471144
+      ],
+      "rehabilitation": [
+       0.5869677163794811,
+       0.5926555272349665
+      ],
+      "other hospital": [
+       0.6550449967220932,
+       0.6785620077627463
+      ],
+      "hospice": [
+       0.5412698412698412,
+       0.7407407407407407
+      ],
+      "left against advice": [
+       0.7264957264957265,
+       0.6037037037037037
+      ],
+      "unknown or outpatient": [
+       0.6909408325664483,
+       0.6773192793600957
+      ],
+      "home, no earlier inpatient visit": [
+       0.6096259451085574,
+       0.5643123881689038
+      ],
+      "home, earlier inpatient visit": [
+       0.6489634297596993,
+       0.6054591025517662
+      ]
+     }
+    },
+    "corrections, chances and risk": {
+     "ROC-AUC <30": 0.6902232571606965,
+     "ROC-AUC NO": 0.7107895277607147,
+     "log loss": 0.862388080801259,
+     "<30 against NO": 0.7511724027280791,
+     "<30 against >30": 0.6263486275324619,
+     ">30 against NO": 0.7045687074272647,
+     "within": {
+      "home": [
+       0.6854575579463972,
+       0.6047352368669796
+      ],
+      "home with care": [
+       0.6625065243867075,
+       0.5980695925861165
+      ],
+      "nursing facility": [
+       0.6036890717628349,
+       0.5751713939314859
+      ],
+      "rehabilitation": [
+       0.5852644087938206,
+       0.6053053903521193
+      ],
+      "other hospital": [
+       0.662688479647178,
+       0.6678222858650187
+      ],
+      "hospice": [
+       0.5468253968253968,
+       0.6481481481481481
+      ],
+      "left against advice": [
+       0.7344322344322345,
+       0.48333333333333334
+      ],
+      "unknown or outpatient": [
+       0.6917122286580415,
+       0.6671525753158406
+      ],
+      "home, no earlier inpatient visit": [
+       0.6161044185992739,
+       0.5719884383851408
+      ],
+      "home, earlier inpatient visit": [
+       0.6465019712779263,
+       0.604289523966624
+      ]
+     }
+    },
+    "corrections and surprise": {
+     "ROC-AUC <30": 0.6905308888820043,
+     "ROC-AUC NO": 0.7092088851392042,
+     "log loss": 0.8632974900649625,
+     "<30 against NO": 0.7503776109075972,
+     "<30 against >30": 0.6284168028412629,
+     ">30 against NO": 0.7032220055573496,
+     "within": {
+      "home": [
+       0.6835246076317505,
+       0.603535431919768
+      ],
+      "home with care": [
+       0.6683590028251629,
+       0.6014757824794545
+      ],
+      "nursing facility": [
+       0.6069402485202248,
+       0.5821222945311608
+      ],
+      "rehabilitation": [
+       0.5877995642701526,
+       0.5992636646842254
+      ],
+      "other hospital": [
+       0.6577120209786042,
+       0.683536194746957
+      ],
+      "hospice": [
+       0.5404761904761904,
+       0.45370370370370366
+      ],
+      "left against advice": [
+       0.7075702075702075,
+       0.5722222222222222
+      ],
+      "unknown or outpatient": [
+       0.6913468305093922,
+       0.674740225760634
+      ],
+      "home, no earlier inpatient visit": [
+       0.6103626673449097,
+       0.5675939743413284
+      ],
+      "home, earlier inpatient visit": [
+       0.6474137203054822,
+       0.6060330093795392
+      ]
+     }
+    }
+   },
+   "slope of the usual risk for returning, and for <30 against >30 among those who return": {
+    "home": [
+     1.100631354903576,
+     0.8876266627678101
+    ],
+    "home with care": [
+     0.881641154186379,
+     0.7005261168834603
+    ],
+    "nursing facility": [
+     0.7471032885983582,
+     0.4572381727592189
+    ],
+    "rehabilitation": [
+     0.5037010125361604,
+     0.8375788720250306
+    ],
+    "other hospital": [
+     0.8794755783586982,
+     1.2144095285078604
+    ],
+    "hospice": [
+     0.3630325509973809,
+     1.407988988820164
+    ],
+    "left against advice": [
+     1.220652164108556,
+     0.12326510035429146
+    ],
+    "unknown or outpatient": [
+     0.966199593479118,
+     0.886249082797159
+    ]
+   },
+   "a quarter of the training patients": {
+    "rows": 18641,
+    "plain": {
+     "ROC-AUC <30": 0.6725692715023461,
+     "ROC-AUC NO": 0.6955666645652019,
+     "log loss": 0.8773312685445341,
+     "<30 against NO": 0.7322340015765083,
+     "<30 against >30": 0.6121645424639421,
+     ">30 against NO": 0.6904277530950913,
+     "within": {
+      "home": [
+       0.6677036389647997,
+       0.5756966027972252
+      ],
+      "home with care": [
+       0.6585546101523599,
+       0.607672670047211
+      ],
+      "nursing facility": [
+       0.5919146628755257,
+       0.5734044461842084
+      ],
+      "rehabilitation": [
+       0.4989106753812636,
+       0.49051260266213537
+      ],
+      "other hospital": [
+       0.5824542582990643,
+       0.6216980065568829
+      ],
+      "hospice": [
+       0.5738095238095238,
+       0.7222222222222222
+      ],
+      "left against advice": [
+       0.7106227106227107,
+       0.6037037037037036
+      ],
+      "unknown or outpatient": [
+       0.658054999188004,
+       0.6517530088958661
+      ],
+      "home, no earlier inpatient visit": [
+       0.5816510208328516,
+       0.5430617633635896
+      ],
+      "home, earlier inpatient visit": [
+       0.6333568197771691,
+       0.574369618907538
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.6741467218916297,
+     "ROC-AUC NO": 0.6996945478089742,
+     "log loss": 0.8732270716180777,
+     "<30 against NO": 0.7354948157885993,
+     "<30 against >30": 0.6132146217491623,
+     ">30 against NO": 0.6944132763502401,
+     "within": {
+      "home": [
+       0.6740440724815725,
+       0.5907721406943398
+      ],
+      "home with care": [
+       0.6426425630276469,
+       0.5780975695051582
+      ],
+      "nursing facility": [
+       0.5963266487134271,
+       0.563852054824311
+      ],
+      "rehabilitation": [
+       0.5497722321251733,
+       0.5817993014254697
+      ],
+      "other hospital": [
+       0.6077835389474939,
+       0.6232053359460376
+      ],
+      "hospice": [
+       0.5666666666666667,
+       0.7685185185185185
+      ],
+      "left against advice": [
+       0.6373626373626373,
+       0.6222222222222222
+      ],
+      "unknown or outpatient": [
+       0.6916851621285118,
+       0.651902519249458
+      ],
+      "home, no earlier inpatient visit": [
+       0.5989421720733428,
+       0.5674970842418666
+      ],
+      "home, earlier inpatient visit": [
+       0.6303312908043975,
+       0.5807822544801389
+      ]
+     }
+    },
+    "corrections, freedom 0.1": {
+     "ROC-AUC <30": 0.6774725225622413,
+     "ROC-AUC NO": 0.6996689212607985,
+     "log loss": 0.8738270347820472,
+     "<30 against NO": 0.7382272106754271,
+     "<30 against >30": 0.6133882991770245,
+     ">30 against NO": 0.6935292128744067,
+     "within": {
+      "home": [
+       0.6709093572932858,
+       0.5801671466220222
+      ],
+      "home with care": [
+       0.6508396782131051,
+       0.5991222241650638
+      ],
+      "nursing facility": [
+       0.595246720344119,
+       0.5532503683406458
+      ],
+      "rehabilitation": [
+       0.5402653990889286,
+       0.5627301047861795
+      ],
+      "other hospital": [
+       0.6195840038142917,
+       0.647548705580887
+      ],
+      "hospice": [
+       0.4968253968253967,
+       0.5648148148148148
+      ],
+      "left against advice": [
+       0.6996336996336997,
+       0.5888888888888889
+      ],
+      "unknown or outpatient": [
+       0.6530341579602664,
+       0.6492860880615983
+      ],
+      "home, no earlier inpatient visit": [
+       0.5881066614256977,
+       0.5447306274131973
+      ],
+      "home, earlier inpatient visit": [
+       0.6341966580637671,
+       0.578975765323656
+      ]
+     }
+    },
+    "corrections, freedom 0.03": {
+     "ROC-AUC <30": 0.6771653674660465,
+     "ROC-AUC NO": 0.6988809557269869,
+     "log loss": 0.8743038157358102,
+     "<30 against NO": 0.7374638290827447,
+     "<30 against >30": 0.6140773380974027,
+     ">30 against NO": 0.6930498394735164,
+     "within": {
+      "home": [
+       0.6704050880948202,
+       0.5781720609910443
+      ],
+      "home with care": [
+       0.6566258771675463,
+       0.6064346913796118
+      ],
+      "nursing facility": [
+       0.5951407780040919,
+       0.5650481425301604
+      ],
+      "rehabilitation": [
+       0.5174886116062587,
+       0.5149627112243935
+      ],
+      "other hospital": [
+       0.6038649502354134,
+       0.6382409466028565
+      ],
+      "hospice": [
+       0.5444444444444444,
+       0.6203703703703703
+      ],
+      "left against advice": [
+       0.7039072039072038,
+       0.5888888888888889
+      ],
+      "unknown or outpatient": [
+       0.656620473122936,
+       0.6563878298572176
+      ],
+      "home, no earlier inpatient visit": [
+       0.5861606626742815,
+       0.5430210151909187
+      ],
+      "home, earlier inpatient visit": [
+       0.6347020124451763,
+       0.5772460261820648
+      ]
+     }
+    },
+    "chances and risk from first models of all patients": {
+     "ROC-AUC <30": 0.6761715445275096,
+     "ROC-AUC NO": 0.7032012593098631,
+     "log loss": 0.8709812897487504,
+     "<30 against NO": 0.7392443810100938,
+     "<30 against >30": 0.611854992882023,
+     ">30 against NO": 0.6973944937624094,
+     "within": {
+      "home": [
+       0.6753483756831972,
+       0.5871930021307614
+      ],
+      "home with care": [
+       0.6323427312118376,
+       0.5733624759573352
+      ],
+      "nursing facility": [
+       0.5954517700344939,
+       0.568157970565369
+      ],
+      "rehabilitation": [
+       0.5387205387205387,
+       0.5900122722552629
+      ],
+      "other hospital": [
+       0.6336790035163001,
+       0.629686852319403
+      ],
+      "hospice": [
+       0.4920634920634921,
+       0.6296296296296297
+      ],
+      "left against advice": [
+       0.6031746031746031,
+       0.5555555555555556
+      ],
+      "unknown or outpatient": [
+       0.6938369512261138,
+       0.6754130223517979
+      ],
+      "home, no earlier inpatient visit": [
+       0.6029269462877754,
+       0.5596888288431865
+      ],
+      "home, earlier inpatient visit": [
+       0.6345872191522715,
+       0.5809013888316128
+      ]
+     }
+    }
+   },
+   "weights: real destination, then new number": {
+    "<30 against NO": {
+     "home": {
+      "chance of home": -0.02664427586624797,
+      "chance of home with care": 0.007592345541967867,
+      "chance of nursing facility": -0.0675648757404537,
+      "chance of rehabilitation": 0.012436295152621657,
+      "chance of other hospital": -0.002854575507083453,
+      "chance of hospice": 0.13603961280087562,
+      "chance of died": 0.07867652737366153,
+      "chance of left against advice": 0.04198671436987722,
+      "chance of unknown or outpatient": 0.03191874889920752,
+      "log-odds of >30": 0.3237322275846799,
+      "log-odds of <30": -0.4419341917414991
+     },
+     "home with care": {
+      "chance of home": 0.03169508054846694,
+      "chance of home with care": 0.017014014179731807,
+      "chance of nursing facility": 0.052620079516438316,
+      "chance of rehabilitation": -0.14572950135320012,
+      "chance of other hospital": -0.0649845468020146,
+      "chance of hospice": 0.17529598456015483,
+      "chance of died": 0.10752530976353099,
+      "chance of left against advice": 0.1068133142628418,
+      "chance of unknown or outpatient": 0.014569015410918856,
+      "log-odds of >30": 0.4594175167497535,
+      "log-odds of <30": -0.8283731010632092
+     },
+     "nursing facility": {
+      "chance of home": 0.1313527998395168,
+      "chance of home with care": 0.005679166149069097,
+      "chance of nursing facility": -0.04781871737599891,
+      "chance of rehabilitation": 0.03739658962083613,
+      "chance of other hospital": -0.02392556332195077,
+      "chance of hospice": -0.1363651200323085,
+      "chance of died": 0.04615489458214123,
+      "chance of left against advice": -0.01953377959295632,
+      "chance of unknown or outpatient": 0.20116167233189886,
+      "log-odds of >30": 0.4318285265442073,
+      "log-odds of <30": -0.9492604623246554
+     },
+     "rehabilitation": {
+      "chance of home": 0.10675850615595638,
+      "chance of home with care": 0.11050091779022832,
+      "chance of nursing facility": 0.0838115357224592,
+      "chance of rehabilitation": 0.40576694627418053,
+      "chance of other hospital": -0.19887545119060704,
+      "chance of hospice": 0.07551720416698333,
+      "chance of died": -0.25107284442943656,
+      "chance of left against advice": 0.11826478063385397,
+      "chance of unknown or outpatient": 0.3725385261220673,
+      "log-odds of >30": -0.5705557534552368,
+      "log-odds of <30": -0.15692502537074482
+     },
+     "other hospital": {
+      "chance of home": 0.09767911582726588,
+      "chance of home with care": 0.20171896134651424,
+      "chance of nursing facility": 0.20800246967670902,
+      "chance of rehabilitation": -0.015290276241574093,
+      "chance of other hospital": -0.09121073488088825,
+      "chance of hospice": 0.014801099782469844,
+      "chance of died": -0.270759910736995,
+      "chance of left against advice": -0.0025011490549203194,
+      "chance of unknown or outpatient": 0.4420678561683716,
+      "log-odds of >30": -0.5416120671822149,
+      "log-odds of <30": 0.022294223584450053
+     },
+     "hospice": {
+      "chance of home": 0.18988125820584273,
+      "chance of home with care": -0.7287602715408253,
+      "chance of nursing facility": -0.3109642148468069,
+      "chance of rehabilitation": 0.4142649403385726,
+      "chance of other hospital": -0.34283415421476027,
+      "chance of hospice": -0.5537735155441652,
+      "chance of died": 0.1343642033521123,
+      "chance of left against advice": -0.027295607810503636,
+      "chance of unknown or outpatient": 0.7168628200760709,
+      "log-odds of >30": 0.9888799138642161,
+      "log-odds of <30": -1.4371915637383428
+     },
+     "died": {
+      "chance of home": 1.1140503539078588,
+      "chance of home with care": -2.2502688766837755,
+      "chance of nursing facility": -1.9413135694963364,
+      "chance of rehabilitation": 1.1606775444688733,
+      "chance of other hospital": -0.20306060887072455,
+      "chance of hospice": -1.0772483006135913,
+      "chance of died": -1.9734826683512248,
+      "chance of left against advice": -1.7572972490764711,
+      "chance of unknown or outpatient": -0.5533706082538299,
+      "log-odds of >30": 1.5551365784439168,
+      "log-odds of <30": 0.031405163491174684
+     },
+     "left against advice": {
+      "chance of home": 0.2941895411700827,
+      "chance of home with care": 0.17164552697169272,
+      "chance of nursing facility": -0.3011458429146686,
+      "chance of rehabilitation": -0.07535695336465381,
+      "chance of other hospital": 0.1276369212943663,
+      "chance of hospice": 0.031989153787003274,
+      "chance of died": -0.055857285913379545,
+      "chance of left against advice": -0.16661130518327721,
+      "chance of unknown or outpatient": 0.06314729175086457,
+      "log-odds of >30": 0.6246543698152832,
+      "log-odds of <30": -0.6336170873182974
+     },
+     "unknown or outpatient": {
+      "chance of home": 0.025223628369347852,
+      "chance of home with care": -0.023432049061219793,
+      "chance of nursing facility": 0.05331760972739429,
+      "chance of rehabilitation": 0.3781729554683765,
+      "chance of other hospital": -0.13685552645579213,
+      "chance of hospice": -0.022659995557393627,
+      "chance of died": 0.0620982447202547,
+      "chance of left against advice": 0.23825706274535113,
+      "chance of unknown or outpatient": -0.17151024327574033,
+      "log-odds of >30": 0.07907191898538674,
+      "log-odds of <30": -0.371177991334115
+     }
+    },
+    ">30 against NO": {
+     "home": {
+      "chance of home": 0.2385968373975959,
+      "chance of home with care": 0.09221695247204742,
+      "chance of nursing facility": 0.0992530171949566,
+      "chance of rehabilitation": -0.04436849179934018,
+      "chance of other hospital": 0.037521773780159806,
+      "chance of hospice": -0.007177735041290906,
+      "chance of died": -0.11331677859487495,
+      "chance of left against advice": -0.0067883607821928,
+      "chance of unknown or outpatient": 0.07765701345837267,
+      "log-odds of >30": -0.699803289160728,
+      "log-odds of <30": 0.40409594750848526
+     },
+     "home with care": {
+      "chance of home": 0.19740197103494556,
+      "chance of home with care": 0.10818775318391313,
+      "chance of nursing facility": 0.24384437850363877,
+      "chance of rehabilitation": -0.06388692974694066,
+      "chance of other hospital": -0.028445786935106077,
+      "chance of hospice": 0.022043572048537005,
+      "chance of died": -0.19842082573657716,
+      "chance of left against advice": 0.0785751216330427,
+      "chance of unknown or outpatient": 0.05321276796171707,
+      "log-odds of >30": -0.7388065628550088,
+      "log-odds of <30": 0.20639087696811043
+     },
+     "nursing facility": {
+      "chance of home": 0.09455030448512956,
+      "chance of home with care": 0.17511083068457103,
+      "chance of nursing facility": -0.00036633663202440686,
+      "chance of rehabilitation": 0.028846374839105227,
+      "chance of other hospital": 0.020844419251122695,
+      "chance of hospice": -0.22620083773778277,
+      "chance of died": -0.08675809899144145,
+      "chance of left against advice": 0.03464872058915673,
+      "chance of unknown or outpatient": -0.0374774990434676,
+      "log-odds of >30": -0.7612296080208211,
+      "log-odds of <30": 0.192763125408505
+     },
+     "rehabilitation": {
+      "chance of home": -0.03132660578963327,
+      "chance of home with care": 0.29419180616345525,
+      "chance of nursing facility": 0.20910089466185672,
+      "chance of rehabilitation": -0.07456694318142977,
+      "chance of other hospital": -0.08886779940153952,
+      "chance of hospice": -0.3171814819439782,
+      "chance of died": -0.11961597175650333,
+      "chance of left against advice": 0.1439344401599858,
+      "chance of unknown or outpatient": 0.037392058322143845,
+      "log-odds of >30": -0.7221293388101266,
+      "log-odds of <30": 0.01949786567976758
+     },
+     "other hospital": {
+      "chance of home": 0.11103029327500175,
+      "chance of home with care": 0.0689588817364874,
+      "chance of nursing facility": 0.028362500805737913,
+      "chance of rehabilitation": -0.08673001990829918,
+      "chance of other hospital": 0.10668670705048056,
+      "chance of hospice": -0.16112056037690645,
+      "chance of died": -0.12032973421100633,
+      "chance of left against advice": -0.15994511739944356,
+      "chance of unknown or outpatient": 0.23705213569707625,
+      "log-odds of >30": -0.4713337001987179,
+      "log-odds of <30": 0.09337154621058288
+     },
+     "hospice": {
+      "chance of home": 0.1479139070484861,
+      "chance of home with care": 0.23033962538765038,
+      "chance of nursing facility": -0.9771061529416365,
+      "chance of rehabilitation": 0.6416618361539848,
+      "chance of other hospital": -0.6676521285733208,
+      "chance of hospice": -0.6669649581509919,
+      "chance of died": 0.1758565372427104,
+      "chance of left against advice": 0.42271355765892593,
+      "chance of unknown or outpatient": 0.06671520209826798,
+      "log-odds of >30": 1.9320200834511225,
+      "log-odds of <30": -2.4382191286231096
+     },
+     "died": {
+      "chance of home": 1.1754883724768859,
+      "chance of home with care": -2.15040908356185,
+      "chance of nursing facility": -2.0133104912562594,
+      "chance of rehabilitation": 1.182662523709945,
+      "chance of other hospital": -0.22385596278450787,
+      "chance of hospice": -1.0843885578985604,
+      "chance of died": -2.016188040663497,
+      "chance of left against advice": -1.6844440534340062,
+      "chance of unknown or outpatient": -0.6613804113582701,
+      "log-odds of >30": 1.65898616133332,
+      "log-odds of <30": 0.14699660784999502
+     },
+     "left against advice": {
+      "chance of home": 0.29633744064850515,
+      "chance of home with care": 0.3917677593193948,
+      "chance of nursing facility": -0.027932240457259908,
+      "chance of rehabilitation": -0.2045468481318844,
+      "chance of other hospital": 0.18466249621520534,
+      "chance of hospice": -0.32578695737025437,
+      "chance of died": -0.2113941038465625,
+      "chance of left against advice": 0.18785768987324183,
+      "chance of unknown or outpatient": 0.012065008708065933,
+      "log-odds of >30": -1.137576063884916,
+      "log-odds of <30": 0.9543242704306937
+     },
+     "unknown or outpatient": {
+      "chance of home": 0.132208369841317,
+      "chance of home with care": 0.11325370910038207,
+      "chance of nursing facility": 0.25569520743169244,
+      "chance of rehabilitation": -0.09830713645682333,
+      "chance of other hospital": -0.029980535768887453,
+      "chance of hospice": -0.16517412648782576,
+      "chance of died": -0.1610174627629912,
+      "chance of left against advice": 0.20091355141652964,
+      "chance of unknown or outpatient": 0.08576534826949778,
+      "log-odds of >30": -0.8977344142255397,
+      "log-odds of <30": 0.5004493491231226
+     }
+    }
+   }
+  },
+  "fold 3": {
+   "chosen C, C of the destination model": [
+    0.01,
+    0.3
+   ],
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.371035772929757
+   ],
+   "tried": {
+    "0.01": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.371035772929757
+     ],
+     "urgency": 0.480151683683332,
+     "log loss": 0.8656414460539836,
+     "ROC-AUC <30": 0.6852040974719946
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.157857842756006
+     ],
+     "urgency": 0.4801095121545105,
+     "log loss": 0.8658414191044983,
+     "ROC-AUC <30": 0.6847148148595978
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.4190675485932571,
+      4.263114515168816
+     ],
+     "urgency": 0.47905694436308766,
+     "log loss": 0.8664405984735664,
+     "ROC-AUC <30": 0.6833280633810482
+    }
+   },
+   "destination losses": {},
+   "average surprise in training and validation": [
+    1.009543449317652,
+    0.996594590851138
+   ],
+   "ranking": {
+    "ROC-AUC <30": 0.6709460427248055,
+    "ROC-AUC NO": 0.6997555484548423,
+    "log loss": 0.8700674338349187,
+    "<30 against NO": 0.7277340249019071,
+    "<30 against >30": 0.6169903944712603,
+    ">30 against NO": 0.6979010833940335,
+    "within": {
+     "home": [
+      0.6545715469001319,
+      0.5850517346317711
+     ],
+     "home with care": [
+      0.6341853058773237,
+      0.5868277424914622
+     ],
+     "nursing facility": [
+      0.5929024368149289,
+      0.551296316902192
+     ],
+     "rehabilitation": [
+      0.5922184980523598,
+      0.5781763417305588
+     ],
+     "other hospital": [
+      0.712768861229392,
+      0.6833494087807667
+     ],
+     "hospice": [
+      0.707147814018043,
+      0.6298701298701299
+     ],
+     "left against advice": [
+      0.4644970414201184,
+      0.35897435897435903
+     ],
+     "unknown or outpatient": [
+      0.6616904993636294,
+      0.6613272311212814
+     ],
+     "home, no earlier inpatient visit": [
+      0.5828600617118106,
+      0.5461114543845293
+     ],
+     "home, earlier inpatient visit": [
+      0.6284676982977784,
+      0.6021097960442965
+     ]
+    }
+   },
+   "training": {
+    "urgency": 0.494105439818799,
+    "F1 NO": 0.6525355297157622,
+    "F1 >30": 0.46679124182475523,
+    "F2 <30": 0.3629895479158796,
+    "recall <30": 0.42162359824475865,
+    "precision <30": 0.23324342548887392,
+    "ROC-AUC <30": 0.7021577707070245,
+    "ROC-AUC NO": 0.7140416741565849,
+    "log loss": 0.8551647846888425,
+    "<30 against NO": 0.7564590499567085,
+    "<30 against >30": 0.6580157718348512,
+    ">30 against NO": 0.711100842046308,
+    "within": {
+     "home": [
+      0.6900880490073584,
+      0.6334160302785286
+     ],
+     "home with care": [
+      0.6645920654708602,
+      0.6294358352223465
+     ],
+     "nursing facility": [
+      0.6299145158391244,
+      0.6195346604901766
+     ],
+     "rehabilitation": [
+      0.63194210151447,
+      0.644590039715719
+     ],
+     "other hospital": [
+      0.7021625039100837,
+      0.6983175010325414
+     ],
+     "hospice": [
+      0.7289320388349515,
+      0.7855072463768116
+     ],
+     "left against advice": [
+      0.7124750664893615,
+      0.641426282051282
+     ],
+     "unknown or outpatient": [
+      0.6832364909287987,
+      0.6576297371751917
+     ],
+     "home, no earlier inpatient visit": [
+      0.6271210248567575,
+      0.6033556155767388
+     ],
+     "home, earlier inpatient visit": [
+      0.666907127753056,
+      0.6416804156290055
+     ]
+    }
+   },
+   "other descriptions": {
+    "no new columns": {
+     "ROC-AUC <30": 0.6605933967972153,
+     "ROC-AUC NO": 0.6952841296840366,
+     "log loss": 0.8757436232012683,
+     "<30 against NO": 0.718087639683828,
+     "<30 against >30": 0.6113394878994391,
+     ">30 against NO": 0.6939006148732642,
+     "within": {
+      "home": [
+       0.6539302980210502,
+       0.5844284844796105
+      ],
+      "home with care": [
+       0.620020442607601,
+       0.5686923494302767
+      ],
+      "nursing facility": [
+       0.5739627683666999,
+       0.5249972182040725
+      ],
+      "rehabilitation": [
+       0.5493704139867741,
+       0.5406626506024096
+      ],
+      "other hospital": [
+       0.6677311933617207,
+       0.6455899689208017
+      ],
+      "hospice": [
+       0.678001387925052,
+       0.7337662337662336
+      ],
+      "left against advice": [
+       0.49556213017751477,
+       0.4198717948717949
+      ],
+      "unknown or outpatient": [
+       0.6414913528486936,
+       0.6619221967963387
+      ],
+      "home, no earlier inpatient visit": [
+       0.5792179814580031,
+       0.5458868422371036
+      ],
+      "home, earlier inpatient visit": [
+       0.6272003276874756,
+       0.6023894392038704
+      ]
+     }
+    },
+    "chances": {
+     "ROC-AUC <30": 0.6693071218474115,
+     "ROC-AUC NO": 0.6984285422591109,
+     "log loss": 0.87207592695116,
+     "<30 against NO": 0.7261226386323631,
+     "<30 against >30": 0.6155557317937816,
+     ">30 against NO": 0.6967600469738365,
+     "within": {
+      "home": [
+       0.6547672165185712,
+       0.5867231316269981
+      ],
+      "home with care": [
+       0.6339589875732021,
+       0.5864989946059813
+      ],
+      "nursing facility": [
+       0.5893502581755594,
+       0.5491126070991431
+      ],
+      "rehabilitation": [
+       0.5949814294773078,
+       0.5766703176341731
+      ],
+      "other hospital": [
+       0.6866606616442844,
+       0.6480191476440539
+      ],
+      "hospice": [
+       0.7647467036780013,
+       0.5909090909090909
+      ],
+      "left against advice": [
+       0.4193786982248521,
+       0.3878205128205129
+      ],
+      "unknown or outpatient": [
+       0.6662573931271991,
+       0.665766590389016
+      ],
+      "home, no earlier inpatient visit": [
+       0.5816723911602948,
+       0.549721113541858
+      ],
+      "home, earlier inpatient visit": [
+       0.6289725304788651,
+       0.6025404202524667
+      ]
+     }
+    },
+    "risk": {
+     "ROC-AUC <30": 0.6642386602866548,
+     "ROC-AUC NO": 0.6975337827032282,
+     "log loss": 0.8721919169245187,
+     "<30 against NO": 0.7213510516684651,
+     "<30 against >30": 0.6123944884409369,
+     ">30 against NO": 0.6962149032727837,
+     "within": {
+      "home": [
+       0.6527345843009095,
+       0.5800044847358811
+      ],
+      "home with care": [
+       0.62578490294199,
+       0.5694072962880214
+      ],
+      "nursing facility": [
+       0.5822006069390343,
+       0.5319767441860466
+      ],
+      "rehabilitation": [
+       0.5429839659389437,
+       0.5770810514786417
+      ],
+      "other hospital": [
+       0.6801506714706846,
+       0.6647018897581538
+      ],
+      "hospice": [
+       0.6224843858431646,
+       0.7012987012987013
+      ],
+      "left against advice": [
+       0.5029585798816568,
+       0.3830128205128205
+      ],
+      "unknown or outpatient": [
+       0.642883881111028,
+       0.662608695652174
+      ],
+      "home, no earlier inpatient visit": [
+       0.5798253596253298,
+       0.5375068886625141
+      ],
+      "home, earlier inpatient visit": [
+       0.6249625910284973,
+       0.5991518803704944
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.6709460427248055,
+     "ROC-AUC NO": 0.6997555484548423,
+     "log loss": 0.8700674338349187,
+     "<30 against NO": 0.7277340249019071,
+     "<30 against >30": 0.6169903944712603,
+     ">30 against NO": 0.6979010833940335,
+     "within": {
+      "home": [
+       0.6545715469001319,
+       0.5850517346317711
+      ],
+      "home with care": [
+       0.6341853058773237,
+       0.5868277424914622
+      ],
+      "nursing facility": [
+       0.5929024368149289,
+       0.551296316902192
+      ],
+      "rehabilitation": [
+       0.5922184980523598,
+       0.5781763417305588
+      ],
+      "other hospital": [
+       0.712768861229392,
+       0.6833494087807667
+      ],
+      "hospice": [
+       0.707147814018043,
+       0.6298701298701299
+      ],
+      "left against advice": [
+       0.4644970414201184,
+       0.35897435897435903
+      ],
+      "unknown or outpatient": [
+       0.6616904993636294,
+       0.6613272311212814
+      ],
+      "home, no earlier inpatient visit": [
+       0.5828600617118106,
+       0.5461114543845293
+      ],
+      "home, earlier inpatient visit": [
+       0.6284676982977784,
+       0.6021097960442965
+      ]
+     }
+    },
+    "chances and shuffled risk": {
+     "ROC-AUC <30": 0.6698361549133188,
+     "ROC-AUC NO": 0.6990152922913657,
+     "log loss": 0.8715931490371329,
+     "<30 against NO": 0.7268962767221722,
+     "<30 against >30": 0.6152121183858638,
+     ">30 against NO": 0.6968792699091838,
+     "within": {
+      "home": [
+       0.6549179733696691,
+       0.5863740910401384
+      ],
+      "home with care": [
+       0.6352429371678261,
+       0.58866617726852
+      ],
+      "nursing facility": [
+       0.5907962677778784,
+       0.5509040836764215
+      ],
+      "rehabilitation": [
+       0.5798985415345593,
+       0.5417579408543265
+      ],
+      "other hospital": [
+       0.6865105360847253,
+       0.6409459507734077
+      ],
+      "hospice": [
+       0.7404580152671756,
+       0.564935064935065
+      ],
+      "left against advice": [
+       0.46375739644970415,
+       0.41025641025641024
+      ],
+      "unknown or outpatient": [
+       0.6653589877966609,
+       0.6623798627002287
+      ],
+      "home, no earlier inpatient visit": [
+       0.5819090497705369,
+       0.5487976152702861
+      ],
+      "home, earlier inpatient visit": [
+       0.6292634891461081,
+       0.60301043082114
+      ]
+     }
+    },
+    "chances, risk and surprise": {
+     "ROC-AUC <30": 0.6713318129495267,
+     "ROC-AUC NO": 0.699840507898633,
+     "log loss": 0.869859073937571,
+     "<30 against NO": 0.7280854891178085,
+     "<30 against >30": 0.6171654992503398,
+     ">30 against NO": 0.6978923160691335,
+     "within": {
+      "home": [
+       0.6546084503929361,
+       0.5848784956914501
+      ],
+      "home with care": [
+       0.6347621956721431,
+       0.5874948134435544
+      ],
+      "nursing facility": [
+       0.5946326660023553,
+       0.5522866362523645
+      ],
+      "rehabilitation": [
+       0.6057613914303832,
+       0.579408543263965
+      ],
+      "other hospital": [
+       0.7117043345343377,
+       0.6809916764905513
+      ],
+      "hospice": [
+       0.714087439278279,
+       0.7272727272727272
+      ],
+      "left against advice": [
+       0.46375739644970415,
+       0.36217948717948717
+      ],
+      "unknown or outpatient": [
+       0.6662873399715505,
+       0.6678260869565218
+      ],
+      "home, no earlier inpatient visit": [
+       0.5827440579537266,
+       0.5457340391777025
+      ],
+      "home, earlier inpatient visit": [
+       0.6285425162407838,
+       0.6021019187721959
+      ]
+     }
+    },
+    "corrections": {
+     "ROC-AUC <30": 0.6688807077588081,
+     "ROC-AUC NO": 0.701363481924689,
+     "log loss": 0.8701125414225777,
+     "<30 against NO": 0.7274643854060425,
+     "<30 against >30": 0.6146519825113047,
+     ">30 against NO": 0.6985258940166448,
+     "within": {
+      "home": [
+       0.6537771079726246,
+       0.5812379152384919
+      ],
+      "home with care": [
+       0.6353834616050257,
+       0.5827199897864734
+      ],
+      "nursing facility": [
+       0.5931515535827521,
+       0.555733281406476
+      ],
+      "rehabilitation": [
+       0.6137784219585107,
+       0.5888554216867471
+      ],
+      "other hospital": [
+       0.7046484332350694,
+       0.6862072661022398
+      ],
+      "hospice": [
+       0.6675919500346981,
+       0.7402597402597403
+      ],
+      "left against advice": [
+       0.5451183431952663,
+       0.5208333333333334
+      ],
+      "unknown or outpatient": [
+       0.6371340869955828,
+       0.6596796338672768
+      ],
+      "home, no earlier inpatient visit": [
+       0.5792989652136467,
+       0.5402874033499774
+      ],
+      "home, earlier inpatient visit": [
+       0.6284616524033942,
+       0.5987790228243959
+      ]
+     }
+    },
+    "corrections, chances and risk": {
+     "ROC-AUC <30": 0.6716401519435752,
+     "ROC-AUC NO": 0.7013905161134217,
+     "log loss": 0.869140907841989,
+     "<30 against NO": 0.7289822364437677,
+     "<30 against >30": 0.6169735972979714,
+     ">30 against NO": 0.699514049218018,
+     "within": {
+      "home": [
+       0.654242659727999,
+       0.5836335330108595
+      ],
+      "home with care": [
+       0.6373907422500773,
+       0.5878139861479046
+      ],
+      "nursing facility": [
+       0.5972495244134433,
+       0.564601646823189
+      ],
+      "rehabilitation": [
+       0.6261889663918834,
+       0.6021358159912377
+      ],
+      "other hospital": [
+       0.7108035811769844,
+       0.6897081413210446
+      ],
+      "hospice": [
+       0.7272727272727273,
+       0.6558441558441559
+      ],
+      "left against advice": [
+       0.4918639053254438,
+       0.4711538461538462
+      ],
+      "unknown or outpatient": [
+       0.6581567717301788,
+       0.6635697940503432
+      ],
+      "home, no earlier inpatient visit": [
+       0.5817703377296205,
+       0.5458317329369917
+      ],
+      "home, earlier inpatient visit": [
+       0.6276945795533898,
+       0.6001234105962439
+      ]
+     }
+    },
+    "corrections and surprise": {
+     "ROC-AUC <30": 0.6699704092183296,
+     "ROC-AUC NO": 0.7009426617352781,
+     "log loss": 0.8701210201487237,
+     "<30 against NO": 0.7280027216023315,
+     "<30 against >30": 0.6154689080487452,
+     ">30 against NO": 0.6984191482688132,
+     "within": {
+      "home": [
+       0.6539708513098459,
+       0.5830566678412403
+      ],
+      "home with care": [
+       0.6344175409998535,
+       0.5814879831476814
+      ],
+      "nursing facility": [
+       0.5950346498777064,
+       0.5572521419828641
+      ],
+      "rehabilitation": [
+       0.6091131443065494,
+       0.5861171960569551
+      ],
+      "other hospital": [
+       0.7119636423190304,
+       0.6940306505197728
+      ],
+      "hospice": [
+       0.6342817487855655,
+       0.7727272727272727
+      ],
+      "left against advice": [
+       0.5443786982248521,
+       0.5352564102564104
+      ],
+      "unknown or outpatient": [
+       0.6471363330089092,
+       0.6653546910755149
+      ],
+      "home, no earlier inpatient visit": [
+       0.5800283662019767,
+       0.5451553915265276
+      ],
+      "home, earlier inpatient visit": [
+       0.6279417054863469,
+       0.5984967539074552
+      ]
+     }
+    }
+   },
+   "slope of the usual risk for returning, and for <30 against >30 among those who return": {
+    "home": [
+     1.1167833887790712,
+     0.9490092265235317
+    ],
+    "home with care": [
+     0.8657255802994905,
+     0.8303959182296725
+    ],
+    "nursing facility": [
+     0.7113440913785247,
+     0.5638657292718188
+    ],
+    "rehabilitation": [
+     0.5760155783514483,
+     0.6764217227929032
+    ],
+    "other hospital": [
+     0.8543065042598897,
+     1.2556222769307284
+    ],
+    "hospice": [
+     0.4422237621109614,
+     0.8615558977143007
+    ],
+    "left against advice": [
+     1.338579336453496,
+     0.7580527709612253
+    ],
+    "unknown or outpatient": [
+     1.0367790828682608,
+     0.9073222951339743
+    ]
+   },
+   "a quarter of the training patients": {
+    "rows": 18272,
+    "plain": {
+     "ROC-AUC <30": 0.6509435974646183,
+     "ROC-AUC NO": 0.6870764778936153,
+     "log loss": 0.8820534924282764,
+     "<30 against NO": 0.7085316139655593,
+     "<30 against >30": 0.6018309072283683,
+     ">30 against NO": 0.6842458242483977,
+     "within": {
+      "home": [
+       0.64128547842489,
+       0.5756945254188424
+      ],
+      "home with care": [
+       0.6075566646302951,
+       0.5510708244230953
+      ],
+      "nursing facility": [
+       0.5683259353202283,
+       0.5355430065650384
+      ],
+      "rehabilitation": [
+       0.5051635111876076,
+       0.49602957283680177
+      ],
+      "other hospital": [
+       0.6627634021181352,
+       0.6051870110384739
+      ],
+      "hospice": [
+       0.6571825121443442,
+       0.7207792207792207
+      ],
+      "left against advice": [
+       0.4696745562130178,
+       0.38782051282051283
+      ],
+      "unknown or outpatient": [
+       0.6399490903646029,
+       0.6472768878718536
+      ],
+      "home, no earlier inpatient visit": [
+       0.5647560884189399,
+       0.5329470115729531
+      ],
+      "home, earlier inpatient visit": [
+       0.6234405371172571,
+       0.5988932432698557
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.6581724204900271,
+     "ROC-AUC NO": 0.6888270797888008,
+     "log loss": 0.8812735338429184,
+     "<30 against NO": 0.7159635215573154,
+     "<30 against >30": 0.6007078743000793,
+     ">30 against NO": 0.6856227857352042,
+     "within": {
+      "home": [
+       0.644592497742956,
+       0.5757921645257391
+      ],
+      "home with care": [
+       0.6315671137316042,
+       0.5862149308991095
+      ],
+      "nursing facility": [
+       0.571251924993206,
+       0.5350617558695894
+      ],
+      "rehabilitation": [
+       0.5983784763112601,
+       0.5967962760131436
+      ],
+      "other hospital": [
+       0.6613986243039633,
+       0.6247633336905655
+      ],
+      "hospice": [
+       0.6981263011797363,
+       0.7662337662337662
+      ],
+      "left against advice": [
+       0.514792899408284,
+       0.34134615384615385
+      ],
+      "unknown or outpatient": [
+       0.5877517406603279,
+       0.5410983981693364
+      ],
+      "home, no earlier inpatient visit": [
+       0.5718429878190583,
+       0.5363771480102203
+      ],
+      "home, earlier inpatient visit": [
+       0.6191706242083658,
+       0.5966731654161497
+      ]
+     }
+    },
+    "corrections, freedom 0.1": {
+     "ROC-AUC <30": 0.658642852877468,
+     "ROC-AUC NO": 0.691411788535548,
+     "log loss": 0.878603472820003,
+     "<30 against NO": 0.7168356073393947,
+     "<30 against >30": 0.6046771460574809,
+     ">30 against NO": 0.6879591747692815,
+     "within": {
+      "home": [
+       0.6448517346415824,
+       0.5743291155460166
+      ],
+      "home with care": [
+       0.615905295404555,
+       0.5538412434968562
+      ],
+      "nursing facility": [
+       0.5794614548419241,
+       0.5476688550127963
+      ],
+      "rehabilitation": [
+       0.5442521967569526,
+       0.517250821467689
+      ],
+      "other hospital": [
+       0.6957500818866688,
+       0.6505197728003429
+      ],
+      "hospice": [
+       0.7126995142262318,
+       0.7532467532467533
+      ],
+      "left against advice": [
+       0.47928994082840237,
+       0.375
+      ],
+      "unknown or outpatient": [
+       0.6216515684659729,
+       0.6298398169336384
+      ],
+      "home, no earlier inpatient visit": [
+       0.5669880663869808,
+       0.5296012090646449
+      ],
+      "home, earlier inpatient visit": [
+       0.6248983534006645,
+       0.5978718236541353
+      ]
+     }
+    },
+    "corrections, freedom 0.03": {
+     "ROC-AUC <30": 0.6565732094811259,
+     "ROC-AUC NO": 0.6905028270191842,
+     "log loss": 0.8791664233512578,
+     "<30 against NO": 0.714789344267908,
+     "<30 against >30": 0.6036109474004572,
+     ">30 against NO": 0.68721568025119,
+     "within": {
+      "home": [
+       0.6439502350316544,
+       0.575161482525547
+      ],
+      "home with care": [
+       0.6124720615230779,
+       0.5512814784079666
+      ],
+      "nursing facility": [
+       0.5750407645620074,
+       0.5421608990764437
+      ],
+      "rehabilitation": [
+       0.5199293414258539,
+       0.5046549835706462
+      ],
+      "other hospital": [
+       0.6793318047821816,
+       0.6254777980209337
+      ],
+      "hospice": [
+       0.676613462873005,
+       0.7467532467532467
+      ],
+      "left against advice": [
+       0.47485207100591714,
+       0.391025641025641
+      ],
+      "unknown or outpatient": [
+       0.6346634723366026,
+       0.64
+      ],
+      "home, no earlier inpatient visit": [
+       0.5664425204114631,
+       0.5314390207244367
+      ],
+      "home, earlier inpatient visit": [
+       0.6242710918582963,
+       0.5981645956005435
+      ]
+     }
+    },
+    "chances and risk from first models of all patients": {
+     "ROC-AUC <30": 0.660241310664281,
+     "ROC-AUC NO": 0.6914106831376087,
+     "log loss": 0.8819239116403754,
+     "<30 against NO": 0.7182621064610566,
+     "<30 against >30": 0.6025832518529813,
+     ">30 against NO": 0.6878333882308446,
+     "within": {
+      "home": [
+       0.645485582545459,
+       0.5766294006470833
+      ],
+      "home with care": [
+       0.6203207211418277,
+       0.5724394369793495
+      ],
+      "nursing facility": [
+       0.5774311531841652,
+       0.5431289640591965
+      ],
+      "rehabilitation": [
+       0.5917655584744995,
+       0.5654435925520263
+      ],
+      "other hospital": [
+       0.7028878698547877,
+       0.6781695423855965
+      ],
+      "hospice": [
+       0.5607217210270645,
+       0.6233766233766234
+      ],
+      "left against advice": [
+       0.5465976331360947,
+       0.4134615384615385
+      ],
+      "unknown or outpatient": [
+       0.6058396346484989,
+       0.5663157894736842
+      ],
+      "home, no earlier inpatient visit": [
+       0.5744128540918958,
+       0.5332225580735125
+      ],
+      "home, earlier inpatient visit": [
+       0.6274708814611717,
+       0.6008297393279374
+      ]
+     }
+    }
+   },
+   "weights: real destination, then new number": {
+    "<30 against NO": {
+     "home": {
+      "chance of home": 0.030181464100587016,
+      "chance of home with care": 0.047899118168645,
+      "chance of nursing facility": -0.07492543946578506,
+      "chance of rehabilitation": -0.01114456120220076,
+      "chance of other hospital": 0.023599935058368313,
+      "chance of hospice": 0.11907265031861142,
+      "chance of died": 0.0842464632626193,
+      "chance of left against advice": 0.05440449621040051,
+      "chance of unknown or outpatient": 0.02419422777605557,
+      "log-odds of >30": 0.24123904460696866,
+      "log-odds of <30": 0.3490273674460581
+     },
+     "home with care": {
+      "chance of home": 0.022596823293386643,
+      "chance of home with care": -0.1004691578003681,
+      "chance of nursing facility": -0.021861067441654572,
+      "chance of rehabilitation": -0.1180985908236693,
+      "chance of other hospital": -0.01290393856915403,
+      "chance of hospice": 0.2237697085958773,
+      "chance of died": 0.08364771560190302,
+      "chance of left against advice": 0.07354673419406907,
+      "chance of unknown or outpatient": -0.005571368508207192,
+      "log-odds of >30": 0.3261482947337739,
+      "log-odds of <30": 0.013777301826544429
+     },
+     "nursing facility": {
+      "chance of home": 0.13332979705147802,
+      "chance of home with care": 0.004843933191616447,
+      "chance of nursing facility": -0.008646142665017495,
+      "chance of rehabilitation": -0.007796899953915427,
+      "chance of other hospital": 0.008727689124804653,
+      "chance of hospice": -0.14009731825609312,
+      "chance of died": 0.10329786946190864,
+      "chance of left against advice": 0.004810833607303198,
+      "chance of unknown or outpatient": 0.1872706874482082,
+      "log-odds of >30": 0.3545936714227008,
+      "log-odds of <30": -0.19186033614873343
+     },
+     "rehabilitation": {
+      "chance of home": 0.031202003692554027,
+      "chance of home with care": 0.07346180396378718,
+      "chance of nursing facility": -0.023356823370662534,
+      "chance of rehabilitation": 0.3302833708697096,
+      "chance of other hospital": -0.15352294458588556,
+      "chance of hospice": 0.17839428220795853,
+      "chance of died": -0.19580155430742718,
+      "chance of left against advice": 0.12468926210606464,
+      "chance of unknown or outpatient": 0.335563919931017,
+      "log-odds of >30": -0.41616420703736046,
+      "log-odds of <30": 0.3931191382235294
+     },
+     "other hospital": {
+      "chance of home": 0.07089090164020129,
+      "chance of home with care": 0.1034152129198029,
+      "chance of nursing facility": 0.2222451363538414,
+      "chance of rehabilitation": -0.029393227037751903,
+      "chance of other hospital": -0.09294985142627088,
+      "chance of hospice": 0.028107055277231105,
+      "chance of died": -0.33882976554293764,
+      "chance of left against advice": 0.09844545354188686,
+      "chance of unknown or outpatient": 0.3376216637094357,
+      "log-odds of >30": -0.6431709986501787,
+      "log-odds of <30": 0.806570086643652
+     },
+     "hospice": {
+      "chance of home": -0.10223841848438263,
+      "chance of home with care": -0.2738697348226862,
+      "chance of nursing facility": -0.10789450670577289,
+      "chance of rehabilitation": 0.37829723153511274,
+      "chance of other hospital": -0.42548913222606954,
+      "chance of hospice": -0.5419905917073674,
+      "chance of died": 0.0701735724767089,
+      "chance of left against advice": 0.5794886179213514,
+      "chance of unknown or outpatient": 0.6796995593867783,
+      "log-odds of >30": 0.6910827379077935,
+      "log-odds of <30": -0.6709125886876979
+     },
+     "died": {
+      "chance of home": 0.2291793056231059,
+      "chance of home with care": -1.1728095924339637,
+      "chance of nursing facility": -0.5357533379227242,
+      "chance of rehabilitation": 0.46418589670780186,
+      "chance of other hospital": -0.1262784284476935,
+      "chance of hospice": -0.8595594515853431,
+      "chance of died": -1.3111615271534958,
+      "chance of left against advice": -0.2154678043740091,
+      "chance of unknown or outpatient": -0.08476432967094182,
+      "log-odds of >30": 0.8974742108476763,
+      "log-odds of <30": 0.15317910303621254
+     },
+     "left against advice": {
+      "chance of home": 0.03440879185011004,
+      "chance of home with care": 0.4207091867844211,
+      "chance of nursing facility": -0.3368829340509575,
+      "chance of rehabilitation": -0.15015019955061476,
+      "chance of other hospital": 0.2702158219127673,
+      "chance of hospice": -0.34166068940724764,
+      "chance of died": 0.10162889476998595,
+      "chance of left against advice": -0.10631173016600493,
+      "chance of unknown or outpatient": -0.05041685211592893,
+      "log-odds of >30": 0.22455775406134953,
+      "log-odds of <30": 0.6705512617916343
+     },
+     "unknown or outpatient": {
+      "chance of home": -0.003870944700849581,
+      "chance of home with care": 0.04060987598154667,
+      "chance of nursing facility": 0.0205975771913982,
+      "chance of rehabilitation": 0.3378362993132865,
+      "chance of other hospital": -0.10267936400549829,
+      "chance of hospice": -0.0691852688059034,
+      "chance of died": 0.07542282406354471,
+      "chance of left against advice": 0.23141601667958672,
+      "chance of unknown or outpatient": -0.008853591670487299,
+      "log-odds of >30": 0.15122025530460761,
+      "log-odds of <30": 0.340310969557488
+     }
+    },
+    ">30 against NO": {
+     "home": {
+      "chance of home": 0.24913098186775112,
+      "chance of home with care": 0.11971255799742421,
+      "chance of nursing facility": 0.07732005458730393,
+      "chance of rehabilitation": -0.08035071247876951,
+      "chance of other hospital": 0.034940593456844325,
+      "chance of hospice": 0.007361172032630481,
+      "chance of died": -0.043427978332883546,
+      "chance of left against advice": -0.012448947355396638,
+      "chance of unknown or outpatient": 0.11629707798226928,
+      "log-odds of >30": 0.11110564410480483,
+      "log-odds of <30": 0.31934063261105056
+     },
+     "home with care": {
+      "chance of home": 0.1765489256044006,
+      "chance of home with care": 0.06397012623627497,
+      "chance of nursing facility": 0.18690328950483975,
+      "chance of rehabilitation": -0.07778353449074318,
+      "chance of other hospital": 0.0019580058581369734,
+      "chance of hospice": 0.09310671576581936,
+      "chance of died": -0.12135444268862734,
+      "chance of left against advice": 0.028952688351195435,
+      "chance of unknown or outpatient": 0.06952648225646235,
+      "log-odds of >30": 0.0361511081857952,
+      "log-odds of <30": 0.11943933875069718
+     },
+     "nursing facility": {
+      "chance of home": 0.0982470718408166,
+      "chance of home with care": 0.14251060309149238,
+      "chance of nursing facility": 0.0787613838430423,
+      "chance of rehabilitation": -0.002645971880592406,
+      "chance of other hospital": 0.025443796801754633,
+      "chance of hospice": -0.24590322454274177,
+      "chance of died": -0.010058201590610005,
+      "chance of left against advice": 0.03268902947536627,
+      "chance of unknown or outpatient": -0.008450040603797206,
+      "log-odds of >30": 0.09243684870525523,
+      "log-odds of <30": 0.014312247879083854
+     },
+     "rehabilitation": {
+      "chance of home": -0.060865193466124776,
+      "chance of home with care": 0.4204194387210842,
+      "chance of nursing facility": 0.2036429193356637,
+      "chance of rehabilitation": -0.14378780620258413,
+      "chance of other hospital": 0.03323715103108177,
+      "chance of hospice": -0.11397568984592989,
+      "chance of died": -0.05552409703527893,
+      "chance of left against advice": 0.09540951337981651,
+      "chance of unknown or outpatient": 0.08251185680682724,
+      "log-odds of >30": 0.08088178946583009,
+      "log-odds of <30": -0.06917875626063368
+     },
+     "other hospital": {
+      "chance of home": 0.10040451407771547,
+      "chance of home with care": 0.04308506948662249,
+      "chance of nursing facility": 0.20359067404453648,
+      "chance of rehabilitation": -0.11954845313700166,
+      "chance of other hospital": 0.08789182411842103,
+      "chance of hospice": -0.2085716743317927,
+      "chance of died": -0.11173915452112719,
+      "chance of left against advice": -0.06334861236989427,
+      "chance of unknown or outpatient": 0.20288081093071303,
+      "log-odds of >30": 0.2221633883192348,
+      "log-odds of <30": 0.100665673629914
+     },
+     "hospice": {
+      "chance of home": 0.3063713771611279,
+      "chance of home with care": -0.015294074626242743,
+      "chance of nursing facility": -0.5696700034465294,
+      "chance of rehabilitation": 0.6640092217589284,
+      "chance of other hospital": -0.7353497544652929,
+      "chance of hospice": -0.5553055169117411,
+      "chance of died": -0.17934430716398936,
+      "chance of left against advice": 0.18388690627053472,
+      "chance of unknown or outpatient": 0.15495718036025083,
+      "log-odds of >30": 1.305670353188048,
+      "log-odds of <30": -1.03705928875411
+     },
+     "died": {
+      "chance of home": 0.2363230766921989,
+      "chance of home with care": -1.2295408911475771,
+      "chance of nursing facility": -0.5964991948534767,
+      "chance of rehabilitation": 0.48987846290732806,
+      "chance of other hospital": -0.08636957829187203,
+      "chance of hospice": -0.9867311385149238,
+      "chance of died": -1.4715467906918502,
+      "chance of left against advice": -0.21162179383815266,
+      "chance of unknown or outpatient": -0.11501253834760769,
+      "log-odds of >30": 1.030866993115717,
+      "log-odds of <30": 0.19449005493594107
+     },
+     "left against advice": {
+      "chance of home": 0.10412831015454027,
+      "chance of home with care": 0.4416354258757706,
+      "chance of nursing facility": 0.011421115255031505,
+      "chance of rehabilitation": -0.29358991903656584,
+      "chance of other hospital": 0.11384710325478294,
+      "chance of hospice": -0.4680041142211847,
+      "chance of died": 0.07245128290954896,
+      "chance of left against advice": 0.0009838348270832173,
+      "chance of unknown or outpatient": -0.07216591085669188,
+      "log-odds of >30": -0.3808955727700381,
+      "log-odds of <30": 0.9736599222449449
+     },
+     "unknown or outpatient": {
+      "chance of home": 0.12286900109482794,
+      "chance of home with care": 0.15477105792202955,
+      "chance of nursing facility": 0.12727729763802545,
+      "chance of rehabilitation": -0.11531252341598762,
+      "chance of other hospital": 0.03682491042750172,
+      "chance of hospice": -0.041624789443938895,
+      "chance of died": -0.1415584381737744,
+      "chance of left against advice": 0.16342241726601414,
+      "chance of unknown or outpatient": 0.11001327782920911,
+      "log-odds of >30": -0.07885681153554698,
+      "log-odds of <30": 0.4217201833928341
+     }
+    }
+   }
+  },
+  "fold 4": {
+   "chosen C, C of the destination model": [
+    0.03,
+    0.3
+   ],
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.595143569306688
+   ],
+   "tried": {
+    "0.01": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.595143569306688
+     ],
+     "urgency": 0.48033426869033685,
+     "log loss": 0.8661765564376439,
+     "ROC-AUC <30": 0.6841645781898879
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.595143569306688
+     ],
+     "urgency": 0.48056415179143075,
+     "log loss": 0.8663790473311611,
+     "ROC-AUC <30": 0.6841133704178467
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.568312185490169,
+      4.711470182590742
+     ],
+     "urgency": 0.47911871143156476,
+     "log loss": 0.8670648945154104,
+     "ROC-AUC <30": 0.683396124395582
+    }
+   },
+   "destination losses": {},
+   "average surprise in training and validation": [
+    1.0073324174904792,
+    1.0030265837359693
+   ],
+   "ranking": {
+    "ROC-AUC <30": 0.6794197443118548,
+    "ROC-AUC NO": 0.7048744139620446,
+    "log loss": 0.8664201252088742,
+    "<30 against NO": 0.7398034457740148,
+    "<30 against >30": 0.6204767654943273,
+    ">30 against NO": 0.7005607460641768,
+    "within": {
+     "home": [
+      0.678783376244215,
+      0.598218396829508
+     ],
+     "home with care": [
+      0.6131053570449319,
+      0.5855561992284704
+     ],
+     "nursing facility": [
+      0.6039692671394798,
+      0.5895934262236513
+     ],
+     "rehabilitation": [
+      0.6353016688061618,
+      0.630248033877798
+     ],
+     "other hospital": [
+      0.6421672589705376,
+      0.6030787684926029
+     ],
+     "left against advice": [
+      0.6752941176470588,
+      0.5733333333333333
+     ],
+     "unknown or outpatient": [
+      0.6086543708392449,
+      0.5939132409720644
+     ],
+     "home, no earlier inpatient visit": [
+      0.6065906478822329,
+      0.5591493518954659
+     ],
+     "home, earlier inpatient visit": [
+      0.6546471777563004,
+      0.6083044720755503
+     ]
+    }
+   },
+   "training": {
+    "urgency": 0.5036870729988794,
+    "F1 NO": 0.6478029751521228,
+    "F1 >30": 0.47681341379450004,
+    "F2 <30": 0.3864448300500153,
+    "recall <30": 0.4615947329919532,
+    "precision <30": 0.23403597700438894,
+    "ROC-AUC <30": 0.7114416679518255,
+    "ROC-AUC NO": 0.7199465412058497,
+    "log loss": 0.848767697419988,
+    "<30 against NO": 0.7629072114989883,
+    "<30 against >30": 0.6771999587100835,
+    ">30 against NO": 0.7189000647450003,
+    "within": {
+     "home": [
+      0.698684623693222,
+      0.6574591154841737
+     ],
+     "home with care": [
+      0.685604456601355,
+      0.6568497596764349
+     ],
+     "nursing facility": [
+      0.647178600306329,
+      0.6387835632826233
+     ],
+     "rehabilitation": [
+      0.6460798326486569,
+      0.6600660066006601
+     ],
+     "other hospital": [
+      0.7097188635469627,
+      0.7043172425176754
+     ],
+     "hospice": [
+      0.7581145452531294,
+      0.8373702422145329
+     ],
+     "left against advice": [
+      0.7100040832993059,
+      0.6879425649095202
+     ],
+     "unknown or outpatient": [
+      0.7036382385852514,
+      0.6920178674483464
+     ],
+     "home, no earlier inpatient visit": [
+      0.6417473224812674,
+      0.6350843699295745
+     ],
+     "home, earlier inpatient visit": [
+      0.6790795479776354,
+      0.6674061450439774
+     ]
+    }
+   },
+   "other descriptions": {
+    "no new columns": {
+     "ROC-AUC <30": 0.6729856173913588,
+     "ROC-AUC NO": 0.7007109611148559,
+     "log loss": 0.8720738995496085,
+     "<30 against NO": 0.732290208342322,
+     "<30 against >30": 0.6146414796911752,
+     ">30 against NO": 0.6970601713422443,
+     "within": {
+      "home": [
+       0.6725534781876368,
+       0.5882941646830536
+      ],
+      "home with care": [
+       0.611997303251904,
+       0.5747205508669836
+      ],
+      "nursing facility": [
+       0.5688108747044918,
+       0.5631668453018935
+      ],
+      "rehabilitation": [
+       0.6063329054343174,
+       0.5981851179673321
+      ],
+      "other hospital": [
+       0.646380259085177,
+       0.6081167532986805
+      ],
+      "left against advice": [
+       0.6776470588235294,
+       0.4933333333333334
+      ],
+      "unknown or outpatient": [
+       0.6165884535632435,
+       0.5574770448720029
+      ],
+      "home, no earlier inpatient visit": [
+       0.5976448860988979,
+       0.5577318958147974
+      ],
+      "home, earlier inpatient visit": [
+       0.6445151347703241,
+       0.5876681996252768
+      ]
+     }
+    },
+    "chances": {
+     "ROC-AUC <30": 0.6787255270898505,
+     "ROC-AUC NO": 0.7035430130633881,
+     "log loss": 0.8684063606084471,
+     "<30 against NO": 0.7390272762753782,
+     "<30 against >30": 0.6200105611737388,
+     ">30 against NO": 0.6989442198058653,
+     "within": {
+      "home": [
+       0.6772967347626266,
+       0.5941671497227052
+      ],
+      "home with care": [
+       0.6169779002138689,
+       0.5852138822692982
+      ],
+      "nursing facility": [
+       0.5986288416075651,
+       0.591394069310468
+      ],
+      "rehabilitation": [
+       0.6421908429610612,
+       0.6465819721718088
+      ],
+      "other hospital": [
+       0.677977759944973,
+       0.621311475409836
+      ],
+      "left against advice": [
+       0.6368627450980393,
+       0.5683333333333334
+      ],
+      "unknown or outpatient": [
+       0.6108588890101495,
+       0.5976769086012783
+      ],
+      "home, no earlier inpatient visit": [
+       0.6056135862398093,
+       0.5598855567767484
+      ],
+      "home, earlier inpatient visit": [
+       0.6510835034808229,
+       0.6015607158853624
+      ]
+     }
+    },
+    "risk": {
+     "ROC-AUC <30": 0.6755591598150825,
+     "ROC-AUC NO": 0.7019914452658773,
+     "log loss": 0.8691240149501549,
+     "<30 against NO": 0.7346443064785928,
+     "<30 against >30": 0.6179113403397183,
+     ">30 against NO": 0.6984567598993358,
+     "within": {
+      "home": [
+       0.6751460774641674,
+       0.5938978716756494
+      ],
+      "home with care": [
+       0.6106263487772698,
+       0.5829855305254565
+      ],
+      "nursing facility": [
+       0.5723983451536643,
+       0.5640643086816721
+      ],
+      "rehabilitation": [
+       0.5940094137783484,
+       0.6134301270417423
+      ],
+      "other hospital": [
+       0.6147827582253811,
+       0.5890043982407036
+      ],
+      "left against advice": [
+       0.6862745098039216,
+       0.54
+      ],
+      "unknown or outpatient": [
+       0.6138273491214669,
+       0.5536160410109989
+      ],
+      "home, no earlier inpatient visit": [
+       0.6003219220440356,
+       0.5571622965405348
+      ],
+      "home, earlier inpatient visit": [
+       0.6499335411372891,
+       0.5965126768737739
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.6794197443118548,
+     "ROC-AUC NO": 0.7048744139620446,
+     "log loss": 0.8664201252088742,
+     "<30 against NO": 0.7398034457740148,
+     "<30 against >30": 0.6204767654943273,
+     ">30 against NO": 0.7005607460641768,
+     "within": {
+      "home": [
+       0.678783376244215,
+       0.598218396829508
+      ],
+      "home with care": [
+       0.6131053570449319,
+       0.5855561992284704
+      ],
+      "nursing facility": [
+       0.6039692671394798,
+       0.5895934262236513
+      ],
+      "rehabilitation": [
+       0.6353016688061618,
+       0.630248033877798
+      ],
+      "other hospital": [
+       0.6421672589705376,
+       0.6030787684926029
+      ],
+      "left against advice": [
+       0.6752941176470588,
+       0.5733333333333333
+      ],
+      "unknown or outpatient": [
+       0.6086543708392449,
+       0.5939132409720644
+      ],
+      "home, no earlier inpatient visit": [
+       0.6065906478822329,
+       0.5591493518954659
+      ],
+      "home, earlier inpatient visit": [
+       0.6546471777563004,
+       0.6083044720755503
+      ]
+     }
+    },
+    "chances and shuffled risk": {
+     "ROC-AUC <30": 0.6785695110462007,
+     "ROC-AUC NO": 0.7036976486669959,
+     "log loss": 0.8681136440121807,
+     "<30 against NO": 0.7385859541637965,
+     "<30 against >30": 0.6195699253659703,
+     ">30 against NO": 0.6991056395005577,
+     "within": {
+      "home": [
+       0.676315699768201,
+       0.5943084693084693
+      ],
+      "home with care": [
+       0.6173875736686419,
+       0.5853389596197648
+      ],
+      "nursing facility": [
+       0.5989657210401892,
+       0.5910425151839943
+      ],
+      "rehabilitation": [
+       0.6483525887890458,
+       0.6451300665456745
+      ],
+      "other hospital": [
+       0.6707411441017997,
+       0.6128348660535785
+      ],
+      "left against advice": [
+       0.6235294117647059,
+       0.5366666666666666
+      ],
+      "unknown or outpatient": [
+       0.6073229291716687,
+       0.5951137211641413
+      ],
+      "home, no earlier inpatient visit": [
+       0.6029176303148907,
+       0.5591258003175101
+      ],
+      "home, earlier inpatient visit": [
+       0.6521516812421015,
+       0.6028905417084603
+      ]
+     }
+    },
+    "chances, risk and surprise": {
+     "ROC-AUC <30": 0.679217501292309,
+     "ROC-AUC NO": 0.7051079344984862,
+     "log loss": 0.8664109402561508,
+     "<30 against NO": 0.7397862868291212,
+     "<30 against >30": 0.6199168609950194,
+     ">30 against NO": 0.7007677695559953,
+     "within": {
+      "home": [
+       0.6785323275343488,
+       0.5978828270494937
+      ],
+      "home with care": [
+       0.6111618274661857,
+       0.5823568522639001
+      ],
+      "nursing facility": [
+       0.6035981087470449,
+       0.5882872454448017
+      ],
+      "rehabilitation": [
+       0.6471972614462986,
+       0.6383545069570478
+      ],
+      "other hospital": [
+       0.6415367419465781,
+       0.5990403838464614
+      ],
+      "left against advice": [
+       0.671372549019608,
+       0.5783333333333334
+      ],
+      "unknown or outpatient": [
+       0.6083160536942049,
+       0.5908309269653808
+      ],
+      "home, no earlier inpatient visit": [
+       0.6064110492681922,
+       0.5586556410390607
+      ],
+      "home, earlier inpatient visit": [
+       0.6538079968253359,
+       0.6075890913908287
+      ]
+     }
+    },
+    "corrections": {
+     "ROC-AUC <30": 0.6779992278650433,
+     "ROC-AUC NO": 0.7042976977344089,
+     "log loss": 0.86738955476011,
+     "<30 against NO": 0.7383567880240482,
+     "<30 against >30": 0.6183466940295685,
+     ">30 against NO": 0.7005147778169694,
+     "within": {
+      "home": [
+       0.6765174210159052,
+       0.591481563703786
+      ],
+      "home with care": [
+       0.6135585784653697,
+       0.5834990059642147
+      ],
+      "nursing facility": [
+       0.5922553191489363,
+       0.5854205073240443
+      ],
+      "rehabilitation": [
+       0.6948224219084296,
+       0.6896551724137931
+      ],
+      "other hospital": [
+       0.6760862088730941,
+       0.6645341863254698
+      ],
+      "left against advice": [
+       0.6415686274509804,
+       0.4866666666666667
+      ],
+      "unknown or outpatient": [
+       0.5982429335370512,
+       0.5653937250575906
+      ],
+      "home, no earlier inpatient visit": [
+       0.6029554702744526,
+       0.5589260480452191
+      ],
+      "home, earlier inpatient visit": [
+       0.648391723969212,
+       0.5922910476478864
+      ]
+     }
+    },
+    "corrections, chances and risk": {
+     "ROC-AUC <30": 0.6798488787189543,
+     "ROC-AUC NO": 0.7060706573147972,
+     "log loss": 0.8654606597139761,
+     "<30 against NO": 0.7412718249628926,
+     "<30 against >30": 0.6197707989517216,
+     ">30 against NO": 0.7017063869718286,
+     "within": {
+      "home": [
+       0.6808248514160591,
+       0.5983723067056401
+      ],
+      "home with care": [
+       0.6098715173724125,
+       0.582238357931879
+      ],
+      "nursing facility": [
+       0.5997044917257683,
+       0.5792440157198999
+      ],
+      "rehabilitation": [
+       0.697732135216089,
+       0.6807017543859649
+      ],
+      "other hospital": [
+       0.6612833887424051,
+       0.6365453818472611
+      ],
+      "left against advice": [
+       0.6219607843137255,
+       0.5533333333333332
+      ],
+      "unknown or outpatient": [
+       0.608174178762414,
+       0.5912202718925409
+      ],
+      "home, no earlier inpatient visit": [
+       0.6098849834661968,
+       0.5621430191378378
+      ],
+      "home, earlier inpatient visit": [
+       0.6555133831579232,
+       0.605222152829034
+      ]
+     }
+    },
+    "corrections and surprise": {
+     "ROC-AUC <30": 0.6783078892353505,
+     "ROC-AUC NO": 0.7047892124704241,
+     "log loss": 0.8665313530453116,
+     "<30 against NO": 0.7385784657225279,
+     "<30 against >30": 0.6198762116527808,
+     ">30 against NO": 0.7012101485720371,
+     "within": {
+      "home": [
+       0.6774492288072379,
+       0.5959182278626723
+      ],
+      "home with care": [
+       0.6123553643029261,
+       0.5796643977196424
+      ],
+      "nursing facility": [
+       0.5936784869976359,
+       0.5866237942122186
+      ],
+      "rehabilitation": [
+       0.694351732991014,
+       0.691470054446461
+      ],
+      "other hospital": [
+       0.668333715464863,
+       0.6608156737305078
+      ],
+      "left against advice": [
+       0.6188235294117648,
+       0.5266666666666666
+      ],
+      "unknown or outpatient": [
+       0.5971188475390156,
+       0.5569903637130527
+      ],
+      "home, no earlier inpatient visit": [
+       0.6044351821259845,
+       0.5635587306571763
+      ],
+      "home, earlier inpatient visit": [
+       0.6499314076264479,
+       0.5986752209542194
+      ]
+     }
+    }
+   },
+   "slope of the usual risk for returning, and for <30 against >30 among those who return": {
+    "home": [
+     1.1006777145741116,
+     0.9239662599601041
+    ],
+    "home with care": [
+     0.9140298421552672,
+     0.8106661673833647
+    ],
+    "nursing facility": [
+     0.7336056544291664,
+     0.5887159255702245
+    ],
+    "rehabilitation": [
+     0.5722925830649614,
+     0.5209926373682543
+    ],
+    "other hospital": [
+     0.830170500563526,
+     1.1336664472450364
+    ],
+    "hospice": [
+     0.3215578068903554,
+     3.2152800350706854
+    ],
+    "left against advice": [
+     1.2459022921911256,
+     0.48697655638278453
+    ],
+    "unknown or outpatient": [
+     1.0147123628699757,
+     0.9997510834366528
+    ]
+   },
+   "a quarter of the training patients": {
+    "rows": 18340,
+    "plain": {
+     "ROC-AUC <30": 0.6647297082235142,
+     "ROC-AUC NO": 0.6927635292943622,
+     "log loss": 0.879321902206651,
+     "<30 against NO": 0.723704140116175,
+     "<30 against >30": 0.609088059948517,
+     ">30 against NO": 0.6886264637028319,
+     "within": {
+      "home": [
+       0.6714549395638331,
+       0.5883399008399008
+      ],
+      "home with care": [
+       0.602987713022132,
+       0.5722321698945401
+      ],
+      "nursing facility": [
+       0.5463345153664303,
+       0.5264080028581637
+      ],
+      "rehabilitation": [
+       0.5519469405220367,
+       0.5336963097398668
+      ],
+      "other hospital": [
+       0.6209159692766251,
+       0.5605357856857257
+      ],
+      "left against advice": [
+       0.6745098039215686,
+       0.5433333333333333
+      ],
+      "unknown or outpatient": [
+       0.5999454327185421,
+       0.547905648745985
+      ],
+      "home, no earlier inpatient visit": [
+       0.5990181377656917,
+       0.5556454004640534
+      ],
+      "home, earlier inpatient visit": [
+       0.6434370006251187,
+       0.5908754266103952
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.6708752776929079,
+     "ROC-AUC NO": 0.6959493325522896,
+     "log loss": 0.8757953119007258,
+     "<30 against NO": 0.7315487038797566,
+     "<30 against >30": 0.6086795761628583,
+     ">30 against NO": 0.6905397632468888,
+     "within": {
+      "home": [
+       0.6756661212573289,
+       0.5903867223311667
+      ],
+      "home with care": [
+       0.6069086428195856,
+       0.577225389385541
+      ],
+      "nursing facility": [
+       0.5785425531914894,
+       0.554769560557342
+      ],
+      "rehabilitation": [
+       0.5896020539152761,
+       0.5981851179673321
+      ],
+      "other hospital": [
+       0.584675570331308,
+       0.5240303878448621
+      ],
+      "left against advice": [
+       0.6462745098039215,
+       0.5233333333333333
+      ],
+      "unknown or outpatient": [
+       0.5972279821019316,
+       0.5644528081502872
+      ],
+      "home, no earlier inpatient visit": [
+       0.604394518288843,
+       0.5517567732593639
+      ],
+      "home, earlier inpatient visit": [
+       0.6470205876684495,
+       0.5957972961890523
+      ]
+     }
+    },
+    "corrections, freedom 0.1": {
+     "ROC-AUC <30": 0.6706092017203175,
+     "ROC-AUC NO": 0.6956488877152418,
+     "log loss": 0.8757846143527152,
+     "<30 against NO": 0.7295444796054037,
+     "<30 against >30": 0.6134193200888438,
+     ">30 against NO": 0.6909579617923212,
+     "within": {
+      "home": [
+       0.6724783841446297,
+       0.5911480494813828
+      ],
+      "home with care": [
+       0.6046522130430996,
+       0.5711163482680078
+      ],
+      "nursing facility": [
+       0.5639148936170213,
+       0.5450775276884602
+      ],
+      "rehabilitation": [
+       0.5955498502353445,
+       0.5754385964912281
+      ],
+      "other hospital": [
+       0.648228820359968,
+       0.6086765293882447
+      ],
+      "left against advice": [
+       0.6635294117647059,
+       0.5750000000000001
+      ],
+      "unknown or outpatient": [
+       0.5917494270435447,
+       0.5578988352097596
+      ],
+      "home, no earlier inpatient visit": [
+       0.5986154528228892,
+       0.5546117478759965
+      ],
+      "home, earlier inpatient visit": [
+       0.6457155902037717,
+       0.5948346234157851
+      ]
+     }
+    },
+    "corrections, freedom 0.03": {
+     "ROC-AUC <30": 0.6687820022492312,
+     "ROC-AUC NO": 0.6954011729345304,
+     "log loss": 0.8765025411142932,
+     "<30 against NO": 0.7278642419986502,
+     "<30 against >30": 0.6123046401032785,
+     ">30 against NO": 0.6910627649591705,
+     "within": {
+      "home": [
+       0.6724117118634552,
+       0.5905018335573892
+      ],
+      "home with care": [
+       0.6042409267007093,
+       0.5737133490448041
+      ],
+      "nursing facility": [
+       0.5549810874704492,
+       0.536540192926045
+      ],
+      "rehabilitation": [
+       0.5716730851519041,
+       0.5506352087114338
+      ],
+      "other hospital": [
+       0.6329817723260346,
+       0.587485005997601
+      ],
+      "left against advice": [
+       0.668235294117647,
+       0.5683333333333334
+      ],
+      "unknown or outpatient": [
+       0.5939866855833242,
+       0.5522857791765354
+      ],
+      "home, no earlier inpatient visit": [
+       0.5991584844813808,
+       0.5555520664328955
+      ],
+      "home, earlier inpatient visit": [
+       0.6445265134948116,
+       0.5935300314792735
+      ]
+     }
+    },
+    "chances and risk from first models of all patients": {
+     "ROC-AUC <30": 0.6742657073606106,
+     "ROC-AUC NO": 0.6975453324173123,
+     "log loss": 0.8743586423475116,
+     "<30 against NO": 0.7343871702668215,
+     "<30 against >30": 0.6126457577473742,
+     ">30 against NO": 0.6916302612726788,
+     "within": {
+      "home": [
+       0.6782417767511248,
+       0.595068254790477
+      ],
+      "home with care": [
+       0.6134763211968915,
+       0.5813693994970573
+      ],
+      "nursing facility": [
+       0.5759444444444444,
+       0.547609860664523
+      ],
+      "rehabilitation": [
+       0.6090286692340607,
+       0.6156079854809438
+      ],
+      "other hospital": [
+       0.6226928808896022,
+       0.5698520591763295
+      ],
+      "left against advice": [
+       0.6862745098039216,
+       0.5633333333333334
+      ],
+      "unknown or outpatient": [
+       0.6082178325875804,
+       0.5915122805879108
+      ],
+      "home, no earlier inpatient visit": [
+       0.6093679314814344,
+       0.5581034873780988
+      ],
+      "home, earlier inpatient visit": [
+       0.6541884729253918,
+       0.6032627415356081
+      ]
+     }
+    }
+   },
+   "weights: real destination, then new number": {
+    "<30 against NO": {
+     "home": {
+      "chance of home": -0.015475513819828313,
+      "chance of home with care": 0.06781767493930899,
+      "chance of nursing facility": -0.07812378972844236,
+      "chance of rehabilitation": -0.054362052338757766,
+      "chance of other hospital": 0.043035728687732505,
+      "chance of hospice": 0.09915691692604109,
+      "chance of died": 0.0761925039977744,
+      "chance of left against advice": 0.047535617980460104,
+      "chance of unknown or outpatient": 0.030204293751414847,
+      "log-odds of >30": 0.25322375983130396,
+      "log-odds of <30": -0.3565279610621948
+     },
+     "home with care": {
+      "chance of home": 0.027874342398613583,
+      "chance of home with care": -0.02794086037605782,
+      "chance of nursing facility": 0.04543615468291178,
+      "chance of rehabilitation": -0.15343103879841835,
+      "chance of other hospital": 0.003989964387096141,
+      "chance of hospice": 0.1476642567702495,
+      "chance of died": 0.105046424340181,
+      "chance of left against advice": 0.08613864816794724,
+      "chance of unknown or outpatient": 0.040946752216051166,
+      "log-odds of >30": 0.48730097561421415,
+      "log-odds of <30": -0.7437311312311291
+     },
+     "nursing facility": {
+      "chance of home": 0.06288869385258124,
+      "chance of home with care": 0.0906092227609801,
+      "chance of nursing facility": -0.07892421870680433,
+      "chance of rehabilitation": -0.04206072884712906,
+      "chance of other hospital": -0.005463841457139438,
+      "chance of hospice": -0.15532426086625814,
+      "chance of died": 0.05149291520622225,
+      "chance of left against advice": 0.017866107639077134,
+      "chance of unknown or outpatient": 0.18748704657948703,
+      "log-odds of >30": 0.3518657520236842,
+      "log-odds of <30": -0.8380596306273848
+     },
+     "rehabilitation": {
+      "chance of home": 0.04924712476417416,
+      "chance of home with care": 0.026281011952424535,
+      "chance of nursing facility": 0.03887731146371878,
+      "chance of rehabilitation": 0.3291625500388179,
+      "chance of other hospital": 0.009437554793137282,
+      "chance of hospice": 0.05616609603557174,
+      "chance of died": -0.2779562646939535,
+      "chance of left against advice": 0.06485391310660786,
+      "chance of unknown or outpatient": 0.3042106690464882,
+      "log-odds of >30": -0.4414117639667527,
+      "log-odds of <30": -0.1874656865851465
+     },
+     "other hospital": {
+      "chance of home": 0.017249368623620434,
+      "chance of home with care": 0.21930164036476144,
+      "chance of nursing facility": 0.20598579761569377,
+      "chance of rehabilitation": -0.06025994568202584,
+      "chance of other hospital": -0.08281405843939926,
+      "chance of hospice": -0.17554384978108015,
+      "chance of died": -0.2370751537744621,
+      "chance of left against advice": 0.00855509984575395,
+      "chance of unknown or outpatient": 0.3252014806001635,
+      "log-odds of >30": -0.6975351755907584,
+      "log-odds of <30": 0.19046051671619985
+     },
+     "hospice": {
+      "chance of home": 0.056651824825728246,
+      "chance of home with care": -0.3004875631860994,
+      "chance of nursing facility": -0.47301537529671733,
+      "chance of rehabilitation": -0.028316316422978632,
+      "chance of other hospital": -0.1442437178710865,
+      "chance of hospice": -0.10895904926562924,
+      "chance of died": -0.06274619348962708,
+      "chance of left against advice": 0.22891728099907865,
+      "chance of unknown or outpatient": 0.7003629810250559,
+      "log-odds of >30": 1.3233913465971765,
+      "log-odds of <30": -1.8277797698017386
+     },
+     "died": {
+      "chance of home": 0.7308060494817312,
+      "chance of home with care": -2.1998539869969953,
+      "chance of nursing facility": -0.7366754272516438,
+      "chance of rehabilitation": 1.2841378603714049,
+      "chance of other hospital": 0.2833085789308321,
+      "chance of hospice": -2.041024965241352,
+      "chance of died": -2.155093197759858,
+      "chance of left against advice": -0.8325588535447683,
+      "chance of unknown or outpatient": -0.2683242535856863,
+      "log-odds of >30": 1.648629385580607,
+      "log-odds of <30": -0.2041702798605265
+     },
+     "left against advice": {
+      "chance of home": 0.21435506743137708,
+      "chance of home with care": 0.09989851110823678,
+      "chance of nursing facility": -0.4150821887371211,
+      "chance of rehabilitation": -0.05067545060186349,
+      "chance of other hospital": 0.13545263838878724,
+      "chance of hospice": 0.034606132346512344,
+      "chance of died": 0.17263439761819402,
+      "chance of left against advice": -0.33889083716066437,
+      "chance of unknown or outpatient": 0.08859481480421208,
+      "log-odds of >30": 0.8820593682148034,
+      "log-odds of <30": -0.7425961383148129
+     },
+     "unknown or outpatient": {
+      "chance of home": -0.07460903858527478,
+      "chance of home with care": 0.14667626078307439,
+      "chance of nursing facility": -0.04321250190360248,
+      "chance of rehabilitation": 0.3384539110527404,
+      "chance of other hospital": -0.07199727116954607,
+      "chance of hospice": -0.16618134917068367,
+      "chance of died": 0.13546048808362393,
+      "chance of left against advice": 0.21862932196534324,
+      "chance of unknown or outpatient": -0.20460317242402765,
+      "log-odds of >30": 0.1372223023015136,
+      "log-odds of <30": -0.3069769682304015
+     }
+    },
+    ">30 against NO": {
+     "home": {
+      "chance of home": 0.21964321560583755,
+      "chance of home with care": 0.15139580353789334,
+      "chance of nursing facility": 0.0825080798365042,
+      "chance of rehabilitation": -0.07913513862692251,
+      "chance of other hospital": 0.034601015258097584,
+      "chance of hospice": -0.037718471467233505,
+      "chance of died": -0.07931565397055002,
+      "chance of left against advice": 0.009913240501935754,
+      "chance of unknown or outpatient": 0.17199719139995556,
+      "log-odds of >30": -0.5950363865936481,
+      "log-odds of <30": 0.33107286543712977
+     },
+     "home with care": {
+      "chance of home": 0.1596345526669868,
+      "chance of home with care": 0.15881615547439476,
+      "chance of nursing facility": 0.1606799792480248,
+      "chance of rehabilitation": -0.08592978612314356,
+      "chance of other hospital": -0.020519863544890143,
+      "chance of hospice": 0.017527713178434087,
+      "chance of died": -0.15643846862842775,
+      "chance of left against advice": 0.08394114714900154,
+      "chance of unknown or outpatient": 0.13819396637467185,
+      "log-odds of >30": -0.6152235238097069,
+      "log-odds of <30": 0.12961065547138598
+     },
+     "nursing facility": {
+      "chance of home": 0.11936966902649271,
+      "chance of home with care": 0.1592332368164759,
+      "chance of nursing facility": 0.18057926323763468,
+      "chance of rehabilitation": -0.03801008453604171,
+      "chance of other hospital": 0.007503773455270509,
+      "chance of hospice": -0.238561894394578,
+      "chance of died": -0.1126495277810113,
+      "chance of left against advice": 0.04134778094285021,
+      "chance of unknown or outpatient": 0.08600766189122032,
+      "log-odds of >30": -0.6599499634555294,
+      "log-odds of <30": 0.1074357084961762
+     },
+     "rehabilitation": {
+      "chance of home": 0.0021576849684070403,
+      "chance of home with care": 0.29266325658051684,
+      "chance of nursing facility": 0.37880132612418127,
+      "chance of rehabilitation": -0.1459429819860889,
+      "chance of other hospital": 0.003882161946872645,
+      "chance of hospice": -0.35573149318197617,
+      "chance of died": -0.0008281758545214818,
+      "chance of left against advice": 0.10047726523133915,
+      "chance of unknown or outpatient": 0.20592989337076065,
+      "log-odds of >30": -0.59423705878387,
+      "log-odds of <30": 0.01532537764009697
+     },
+     "other hospital": {
+      "chance of home": 0.1323543239730786,
+      "chance of home with care": 0.050006118790254676,
+      "chance of nursing facility": 0.1984300269692726,
+      "chance of rehabilitation": -0.1631620928900222,
+      "chance of other hospital": 0.08921362783100516,
+      "chance of hospice": -0.19335334066362536,
+      "chance of died": -0.16352287944943444,
+      "chance of left against advice": -0.12475550736806532,
+      "chance of unknown or outpatient": 0.24619847371703787,
+      "log-odds of >30": -0.5572626082978429,
+      "log-odds of <30": 0.18375231898254424
+     },
+     "hospice": {
+      "chance of home": 0.21001276045608686,
+      "chance of home with care": 0.3646847243161691,
+      "chance of nursing facility": -0.43068676183733345,
+      "chance of rehabilitation": 0.6275848817399465,
+      "chance of other hospital": -0.681834745875979,
+      "chance of hospice": -0.7427182841446192,
+      "chance of died": -0.009126674097887125,
+      "chance of left against advice": 0.7972811791323922,
+      "chance of unknown or outpatient": 0.27069218180158916,
+      "log-odds of >30": 2.005934811403865,
+      "log-odds of <30": -2.434456180025333
+     },
+     "died": {
+      "chance of home": 0.6985535409399353,
+      "chance of home with care": -2.2902304627036116,
+      "chance of nursing facility": -0.7794862007073091,
+      "chance of rehabilitation": 1.370582583461192,
+      "chance of other hospital": 0.37192726788090014,
+      "chance of hospice": -2.159915452099851,
+      "chance of died": -2.1949385261665024,
+      "chance of left against advice": -0.6517248480033243,
+      "chance of unknown or outpatient": -0.2766354376150806,
+      "log-odds of >30": 1.7424950739075022,
+      "log-odds of <30": -0.0865913628804759
+     },
+     "left against advice": {
+      "chance of home": 0.0782963251763117,
+      "chance of home with care": 0.31173888209399875,
+      "chance of nursing facility": 0.15216622195088675,
+      "chance of rehabilitation": -0.09197401824831833,
+      "chance of other hospital": -0.051199365870850125,
+      "chance of hospice": -0.38697748823412276,
+      "chance of died": -0.16927942302288965,
+      "chance of left against advice": 0.10969305196764961,
+      "chance of unknown or outpatient": 0.05559370410613729,
+      "log-odds of >30": -0.7466522032708413,
+      "log-odds of <30": 0.623934812565605
+     },
+     "unknown or outpatient": {
+      "chance of home": 0.12701140107168973,
+      "chance of home with care": 0.2072925646740861,
+      "chance of nursing facility": 0.18160416801137863,
+      "chance of rehabilitation": -0.1092748240922821,
+      "chance of other hospital": -0.03260743615157702,
+      "chance of hospice": -0.15372209149329757,
+      "chance of died": -0.11786667300315767,
+      "chance of left against advice": 0.20688886357728023,
+      "chance of unknown or outpatient": 0.28975130937566485,
+      "log-odds of >30": -0.808731608777309,
+      "log-odds of <30": 0.469482463120111
+     }
+    }
+   }
+  },
+  "fold 5": {
+   "chosen C, C of the destination model": [
+    0.03,
+    0.3
+   ],
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.481689070338064
+   ],
+   "tried": {
+    "0.01": {
+     "factors": [
+      1.0,
+      1.4549914146182013,
+      4.157857842756006
+     ],
+     "urgency": 0.47758117284073487,
+     "log loss": 0.8669529961570579,
+     "ROC-AUC <30": 0.6821646142991813
+    },
+    "0.03": {
+     "factors": [
+      1.0,
+      1.5295904196633785,
+      4.481689070338064
+     ],
+     "urgency": 0.4779247169476138,
+     "log loss": 0.8671958788996149,
+     "ROC-AUC <30": 0.6818424399956639
+    },
+    "0.1": {
+     "factors": [
+      1.0,
+      1.4918246976412701,
+      4.4816890703380645
+     ],
+     "urgency": 0.47755554305065084,
+     "log loss": 0.8678842890355157,
+     "ROC-AUC <30": 0.6807782587490188
+    }
+   },
+   "destination losses": {},
+   "average surprise in training and validation": [
+    1.0059163024513222,
+    1.0088637674693688
+   ],
+   "ranking": {
+    "ROC-AUC <30": 0.6874434724561449,
+    "ROC-AUC NO": 0.7055409003024272,
+    "log loss": 0.8633948920306309,
+    "<30 against NO": 0.7452345669771494,
+    "<30 against >30": 0.6300919612253078,
+    ">30 against NO": 0.7017705019554696,
+    "within": {
+     "home": [
+      0.6747310210329804,
+      0.5940468501514146
+     ],
+     "home with care": [
+      0.6511365653662453,
+      0.5951986201312988
+     ],
+     "nursing facility": [
+      0.6007249333933731,
+      0.5822169687417914
+     ],
+     "rehabilitation": [
+      0.6340137485970819,
+      0.6442987931751977
+     ],
+     "other hospital": [
+      0.643146913937989,
+      0.6380506748153807
+     ],
+     "left against advice": [
+      0.6309655937846836,
+      0.4875816993464052
+     ],
+     "unknown or outpatient": [
+      0.6792077850877193,
+      0.6465102286401925
+     ],
+     "home, no earlier inpatient visit": [
+      0.6071459098590762,
+      0.5497873318383756
+     ],
+     "home, earlier inpatient visit": [
+      0.6518402534190599,
+      0.6116497198852834
+     ]
+    }
+   },
+   "training": {
+    "urgency": 0.5040168394078501,
+    "F1 NO": 0.6496041496041496,
+    "F1 >30": 0.4822917294441431,
+    "F2 <30": 0.3801546391752577,
+    "recall <30": 0.44615196975240884,
+    "precision <30": 0.23883520501436406,
+    "ROC-AUC <30": 0.7101012218120865,
+    "ROC-AUC NO": 0.7184623669837009,
+    "log loss": 0.8496875295365259,
+    "<30 against NO": 0.760691931979063,
+    "<30 against >30": 0.6774366882281143,
+    ">30 against NO": 0.717741138784927,
+    "within": {
+     "home": [
+      0.6991220778051858,
+      0.65959917864672
+     ],
+     "home with care": [
+      0.6791666128007937,
+      0.6602510897670042
+     ],
+     "nursing facility": [
+      0.6456726534144527,
+      0.6414452059414439
+     ],
+     "rehabilitation": [
+      0.6414934270104591,
+      0.6481111103368015
+     ],
+     "other hospital": [
+      0.7237292621908007,
+      0.714084541727954
+     ],
+     "hospice": [
+      0.7321083172147003,
+      0.7990196078431373
+     ],
+     "left against advice": [
+      0.7136809269162211,
+      0.6845911949685535
+     ],
+     "unknown or outpatient": [
+      0.6857093348515979,
+      0.6844507804146914
+     ],
+     "home, no earlier inpatient visit": [
+      0.6403313185659282,
+      0.6372251976425168
+     ],
+     "home, earlier inpatient visit": [
+      0.680251412952819,
+      0.6688736879847569
+     ]
+    }
+   },
+   "other descriptions": {
+    "no new columns": {
+     "ROC-AUC <30": 0.6775017761292318,
+     "ROC-AUC NO": 0.7002683337780737,
+     "log loss": 0.8705211886658252,
+     "<30 against NO": 0.7358500364205072,
+     "<30 against >30": 0.6209431625713547,
+     ">30 against NO": 0.6963506927467338,
+     "within": {
+      "home": [
+       0.6710955803294103,
+       0.5880669412641639
+      ],
+      "home with care": [
+       0.622374572044465,
+       0.5626977841139096
+      ],
+      "nursing facility": [
+       0.5861359713310067,
+       0.559579243976407
+      ],
+      "rehabilitation": [
+       0.5635171156004489,
+       0.5959217644610902
+      ],
+      "other hospital": [
+       0.6344175601274993,
+       0.636459129106188
+      ],
+      "left against advice": [
+       0.5948945615982241,
+       0.4993464052287582
+      ],
+      "unknown or outpatient": [
+       0.6616228070175438,
+       0.6258273164861613
+      ],
+      "home, no earlier inpatient visit": [
+       0.6020595259710331,
+       0.5461752683066139
+      ],
+      "home, earlier inpatient visit": [
+       0.648842473728746,
+       0.6037530920722131
+      ]
+     }
+    },
+    "chances": {
+     "ROC-AUC <30": 0.6844636257988075,
+     "ROC-AUC NO": 0.7037418586111155,
+     "log loss": 0.8656905655614893,
+     "<30 against NO": 0.7419125137536053,
+     "<30 against >30": 0.6302863790261801,
+     ">30 against NO": 0.699901180468249,
+     "within": {
+      "home": [
+       0.6716578252692309,
+       0.5926083614125524
+      ],
+      "home with care": [
+       0.6447288558265354,
+       0.5891088934649841
+      ],
+      "nursing facility": [
+       0.6015153007617547,
+       0.5810349356448647
+      ],
+      "rehabilitation": [
+       0.6293490460157126,
+       0.6509571369121931
+      ],
+      "other hospital": [
+       0.6439196368202453,
+       0.6414884135472371
+      ],
+      "left against advice": [
+       0.6226415094339622,
+       0.5071895424836602
+      ],
+      "unknown or outpatient": [
+       0.6731633771929825,
+       0.639778880866426
+      ],
+      "home, no earlier inpatient visit": [
+       0.6025117669241191,
+       0.5500112375309878
+      ],
+      "home, earlier inpatient visit": [
+       0.6499417801531796,
+       0.6115657808555423
+      ]
+     }
+    },
+    "risk": {
+     "ROC-AUC <30": 0.6806571624071416,
+     "ROC-AUC NO": 0.7017647166772483,
+     "log loss": 0.8671823030358543,
+     "<30 against NO": 0.7390902586009475,
+     "<30 against >30": 0.6214709881699483,
+     ">30 against NO": 0.6979218429759495,
+     "within": {
+      "home": [
+       0.6740022596642274,
+       0.5893904219905475
+      ],
+      "home with care": [
+       0.628055285515026,
+       0.5640917331080486
+      ],
+      "nursing facility": [
+       0.5869591729520809,
+       0.5577673902141987
+      ],
+      "rehabilitation": [
+       0.5942410213243546,
+       0.6120474406991261
+      ],
+      "other hospital": [
+       0.6375808944267363,
+       0.6303794244970715
+      ],
+      "left against advice": [
+       0.6109877913429523,
+       0.515032679738562
+      ],
+      "unknown or outpatient": [
+       0.657702850877193,
+       0.6245111311672683
+      ],
+      "home, no earlier inpatient visit": [
+       0.6064006480537438,
+       0.5437798998592351
+      ],
+      "home, earlier inpatient visit": [
+       0.650607873059037,
+       0.6043788193848286
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.6874434724561449,
+     "ROC-AUC NO": 0.7055409003024272,
+     "log loss": 0.8633948920306309,
+     "<30 against NO": 0.7452345669771494,
+     "<30 against >30": 0.6300919612253078,
+     ">30 against NO": 0.7017705019554696,
+     "within": {
+      "home": [
+       0.6747310210329804,
+       0.5940468501514146
+      ],
+      "home with care": [
+       0.6511365653662453,
+       0.5951986201312988
+      ],
+      "nursing facility": [
+       0.6007249333933731,
+       0.5822169687417914
+      ],
+      "rehabilitation": [
+       0.6340137485970819,
+       0.6442987931751977
+      ],
+      "other hospital": [
+       0.643146913937989,
+       0.6380506748153807
+      ],
+      "left against advice": [
+       0.6309655937846836,
+       0.4875816993464052
+      ],
+      "unknown or outpatient": [
+       0.6792077850877193,
+       0.6465102286401925
+      ],
+      "home, no earlier inpatient visit": [
+       0.6071459098590762,
+       0.5497873318383756
+      ],
+      "home, earlier inpatient visit": [
+       0.6518402534190599,
+       0.6116497198852834
+      ]
+     }
+    },
+    "chances and shuffled risk": {
+     "ROC-AUC <30": 0.6842374254797952,
+     "ROC-AUC NO": 0.7041806100409194,
+     "log loss": 0.8650535744194968,
+     "<30 against NO": 0.7419935527236965,
+     "<30 against >30": 0.630102664525395,
+     ">30 against NO": 0.7002959009104347,
+     "within": {
+      "home": [
+       0.6712968716784282,
+       0.5918190459361804
+      ],
+      "home with care": [
+       0.6447575975315948,
+       0.5913511801045461
+      ],
+      "nursing facility": [
+       0.6003168505384817,
+       0.5804349643002125
+      ],
+      "rehabilitation": [
+       0.626648428731762,
+       0.656367041198502
+      ],
+      "other hospital": [
+       0.6427967738819665,
+       0.639960529666412
+      ],
+      "left against advice": [
+       0.597669256381798,
+       0.4954248366013072
+      ],
+      "unknown or outpatient": [
+       0.6741091008771931,
+       0.6411326714801444
+      ],
+      "home, no earlier inpatient visit": [
+       0.6023405354823391,
+       0.5498557709368721
+      ],
+      "home, earlier inpatient visit": [
+       0.6489957980458382,
+       0.6098030612309786
+      ]
+     }
+    },
+    "chances, risk and surprise": {
+     "ROC-AUC <30": 0.687268203266347,
+     "ROC-AUC NO": 0.7057132274998537,
+     "log loss": 0.8632578164361185,
+     "<30 against NO": 0.7450375388152904,
+     "<30 against >30": 0.6302786573596886,
+     ">30 against NO": 0.7020216660868804,
+     "within": {
+      "home": [
+       0.6744468746569757,
+       0.5939630694800724
+      ],
+      "home with care": [
+       0.6518703241895262,
+       0.5959237552141086
+      ],
+      "nursing facility": [
+       0.6012819430372622,
+       0.5816558015139575
+      ],
+      "rehabilitation": [
+       0.6355569584736251,
+       0.6496046608406159
+      ],
+      "other hospital": [
+       0.6429537332174249,
+       0.6379233511586453
+      ],
+      "left against advice": [
+       0.6293007769145395,
+       0.48496732026143796
+      ],
+      "unknown or outpatient": [
+       0.6752741228070175,
+       0.6384250902527074
+      ],
+      "home, no earlier inpatient visit": [
+       0.6064229947345633,
+       0.5494586551801639
+      ],
+      "home, earlier inpatient visit": [
+       0.6516435354273192,
+       0.6113673795125177
+      ]
+     }
+    },
+    "corrections": {
+     "ROC-AUC <30": 0.6861016550483596,
+     "ROC-AUC NO": 0.7041100252625334,
+     "log loss": 0.8655582122455348,
+     "<30 against NO": 0.7440251209916279,
+     "<30 against >30": 0.6287477796386229,
+     ">30 against NO": 0.6989437211890239,
+     "within": {
+      "home": [
+       0.6751652539481378,
+       0.5907268506388658
+      ],
+      "home with care": [
+       0.64327655437677,
+       0.5906612457539118
+      ],
+      "nursing facility": [
+       0.6080645615220084,
+       0.5900255510184588
+      ],
+      "rehabilitation": [
+       0.6299452861952863,
+       0.6450270495214316
+      ],
+      "other hospital": [
+       0.6599777842171352,
+       0.6473453017570664
+      ],
+      "left against advice": [
+       0.562708102108768,
+       0.5019607843137255
+      ],
+      "unknown or outpatient": [
+       0.6623766447368421,
+       0.6055204572803851
+      ],
+      "home, no earlier inpatient visit": [
+       0.6105250073325048,
+       0.5501253026951486
+      ],
+      "home, earlier inpatient visit": [
+       0.6497899022919094,
+       0.6055692274429756
+      ]
+     }
+    },
+    "corrections, chances and risk": {
+     "ROC-AUC <30": 0.6893172872932752,
+     "ROC-AUC NO": 0.7063971353117883,
+     "log loss": 0.86225221040865,
+     "<30 against NO": 0.7468772769005074,
+     "<30 against >30": 0.6327070067930788,
+     ">30 against NO": 0.7022791358591354,
+     "within": {
+      "home": [
+       0.674314125179431,
+       0.5923024350217424
+      ],
+      "home with care": [
+       0.6562086309649604,
+       0.6094689969551367
+      ],
+      "nursing facility": [
+       0.6080024109722691,
+       0.5889121713589799
+      ],
+      "rehabilitation": [
+       0.6560044893378227,
+       0.6632334581772783
+      ],
+      "other hospital": [
+       0.6523954409349947,
+       0.6497962821492234
+      ],
+      "left against advice": [
+       0.6148723640399556,
+       0.5189542483660131
+      ],
+      "unknown or outpatient": [
+       0.6804002192982456,
+       0.6390643802647412
+      ],
+      "home, no earlier inpatient visit": [
+       0.6074394893783432,
+       0.5477333139563375
+      ],
+      "home, earlier inpatient visit": [
+       0.6511893482993295,
+       0.609986200932232
+      ]
+     }
+    },
+    "corrections and surprise": {
+     "ROC-AUC <30": 0.6868316378525681,
+     "ROC-AUC NO": 0.7047466445135361,
+     "log loss": 0.8643262609686574,
+     "<30 against NO": 0.7445838294928189,
+     "<30 against >30": 0.6310713131833006,
+     ">30 against NO": 0.6997696017064141,
+     "within": {
+      "home": [
+       0.6751750312445097,
+       0.593028280292552
+      ],
+      "home with care": [
+       0.6446054355636334,
+       0.5936533079888061
+      ],
+      "nursing facility": [
+       0.6098446470786896,
+       0.5942820641402202
+      ],
+      "rehabilitation": [
+       0.6360479797979799,
+       0.6526217228464419
+      ],
+      "other hospital": [
+       0.6651815898773302,
+       0.6576585179526355
+      ],
+      "left against advice": [
+       0.6065482796892342,
+       0.5254901960784313
+      ],
+      "unknown or outpatient": [
+       0.6564007675438597,
+       0.5939380264741275
+      ],
+      "home, no earlier inpatient visit": [
+       0.6099090769424154,
+       0.5513572064680863
+      ],
+      "home, earlier inpatient visit": [
+       0.6500857025074313,
+       0.6092854372142417
+      ]
+     }
+    }
+   },
+   "slope of the usual risk for returning, and for <30 against >30 among those who return": {
+    "home": [
+     1.110777945516359,
+     0.9067845744174436
+    ],
+    "home with care": [
+     0.9031956708479004,
+     0.7729678829971014
+    ],
+    "nursing facility": [
+     0.7150699214278424,
+     0.5112411162950972
+    ],
+    "rehabilitation": [
+     0.571617607350189,
+     0.4792880943786191
+    ],
+    "other hospital": [
+     0.8742075710308673,
+     1.454252880725471
+    ],
+    "hospice": [
+     0.41658078213158195,
+     1.8950695075439385
+    ],
+    "left against advice": [
+     1.2733595741813202,
+     0.5046250530036679
+    ],
+    "unknown or outpatient": [
+     0.9678074325093113,
+     0.8499244706845442
+    ]
+   },
+   "a quarter of the training patients": {
+    "rows": 18346,
+    "plain": {
+     "ROC-AUC <30": 0.6645138574137516,
+     "ROC-AUC NO": 0.692761490769243,
+     "log loss": 0.8795521401656348,
+     "<30 against NO": 0.7244591849232069,
+     "<30 against >30": 0.6078597543531468,
+     ">30 against NO": 0.688251857561784,
+     "within": {
+      "home": [
+       0.6526677957932023,
+       0.5755310679039802
+      ],
+      "home with care": [
+       0.6128086563252885,
+       0.5490082193709629
+      ],
+      "nursing facility": [
+       0.5842550377124844,
+       0.5454545454545454
+      ],
+      "rehabilitation": [
+       0.5698653198653199,
+       0.5887432376196421
+      ],
+      "other hospital": [
+       0.5957210470395055,
+       0.5867710720651897
+      ],
+      "left against advice": [
+       0.6426193118756938,
+       0.5660130718954248
+      ],
+      "unknown or outpatient": [
+       0.652563048245614,
+       0.60807761732852
+      ],
+      "home, no earlier inpatient visit": [
+       0.5706345060685205,
+       0.531342572329988
+      ],
+      "home, earlier inpatient visit": [
+       0.6318343229501913,
+       0.5946724152184004
+      ]
+     }
+    },
+    "chances and risk": {
+     "ROC-AUC <30": 0.6733725686320253,
+     "ROC-AUC NO": 0.6968259305791684,
+     "log loss": 0.8737085745905946,
+     "<30 against NO": 0.7336615881915379,
+     "<30 against >30": 0.6110863406166233,
+     ">30 against NO": 0.6915322483860371,
+     "within": {
+      "home": [
+       0.6661963484721161,
+       0.5852402321892448
+      ],
+      "home with care": [
+       0.6327215858658439,
+       0.5777108963866447
+      ],
+      "nursing facility": [
+       0.589991650718601,
+       0.5590389712730138
+      ],
+      "rehabilitation": [
+       0.6314534231200898,
+       0.6409696213067
+      ],
+      "other hospital": [
+       0.6196754563894523,
+       0.6124904507257448
+      ],
+      "left against advice": [
+       0.5943396226415094,
+       0.5895424836601306
+      ],
+      "unknown or outpatient": [
+       0.6177905701754387,
+       0.5617854993983152
+      ],
+      "home, no earlier inpatient visit": [
+       0.5962728529728069,
+       0.5424153425250141
+      ],
+      "home, earlier inpatient visit": [
+       0.6356840651194411,
+       0.6026695155064639
+      ]
+     }
+    },
+    "corrections, freedom 0.1": {
+     "ROC-AUC <30": 0.672577381963277,
+     "ROC-AUC NO": 0.6957158856210693,
+     "log loss": 0.8753294469752907,
+     "<30 against NO": 0.7311962609401372,
+     "<30 against >30": 0.6142117042421307,
+     ">30 against NO": 0.6908433492021598,
+     "within": {
+      "home": [
+       0.6585212716170227,
+       0.5789625210974964
+      ],
+      "home with care": [
+       0.6236594953294728,
+       0.574190823169122
+      ],
+      "nursing facility": [
+       0.596063642162933,
+       0.5607821715977744
+      ],
+      "rehabilitation": [
+       0.6213173400673402,
+       0.6496046608406159
+      ],
+      "other hospital": [
+       0.6104872983676229,
+       0.6018270944741534
+      ],
+      "left against advice": [
+       0.5704772475027747,
+       0.48496732026143796
+      ],
+      "unknown or outpatient": [
+       0.6536595394736842,
+       0.5818667268351383
+      ],
+      "home, no earlier inpatient visit": [
+       0.5813597955278705,
+       0.5354472283854963
+      ],
+      "home, earlier inpatient visit": [
+       0.6346715460443049,
+       0.5975314294435224
+      ]
+     }
+    },
+    "corrections, freedom 0.03": {
+     "ROC-AUC <30": 0.6701441059492487,
+     "ROC-AUC NO": 0.6954023408581796,
+     "log loss": 0.8762154070821772,
+     "<30 against NO": 0.7294353836242271,
+     "<30 against >30": 0.6123891615936847,
+     ">30 against NO": 0.6907014089098926,
+     "within": {
+      "home": [
+       0.6564834612999995,
+       0.5778606783289361
+      ],
+      "home with care": [
+       0.6171824675599139,
+       0.5639790907650879
+      ],
+      "nursing facility": [
+       0.5909051465345792,
+       0.5554958569142966
+      ],
+      "rehabilitation": [
+       0.5945917508417509,
+       0.6189138576779026
+      ],
+      "other hospital": [
+       0.60207186322805,
+       0.5962566844919786
+      ],
+      "left against advice": [
+       0.6093229744728079,
+       0.518954248366013
+      ],
+      "unknown or outpatient": [
+       0.6576754385964912,
+       0.598450661853189
+      ],
+      "home, no earlier inpatient visit": [
+       0.5768295646587243,
+       0.5333053380806974
+      ],
+      "home, earlier inpatient visit": [
+       0.6341544380880746,
+       0.5974411313963766
+      ]
+     }
+    },
+    "chances and risk from first models of all patients": {
+     "ROC-AUC <30": 0.6761109206076544,
+     "ROC-AUC NO": 0.697454448363514,
+     "log loss": 0.8723353095823598,
+     "<30 against NO": 0.7355262765766486,
+     "<30 against >30": 0.6191383568201964,
+     ">30 against NO": 0.693320372864901,
+     "within": {
+      "home": [
+       0.6654869401023673,
+       0.5886077074155542
+      ],
+      "home with care": [
+       0.6388706200600194,
+       0.5836844606367813
+      ],
+      "nursing facility": [
+       0.5920895249352697,
+       0.5622209088521145
+      ],
+      "rehabilitation": [
+       0.6258417508417509,
+       0.6378485226799835
+      ],
+      "other hospital": [
+       0.6293707138027624,
+       0.6436847466259231
+      ],
+      "left against advice": [
+       0.5632630410654829,
+       0.5647058823529412
+      ],
+      "unknown or outpatient": [
+       0.6561677631578947,
+       0.6190583634175691
+      ],
+      "home, no earlier inpatient visit": [
+       0.5926459866757916,
+       0.5454046947531714
+      ],
+      "home, earlier inpatient visit": [
+       0.6421352580838801,
+       0.6080250799646439
+      ]
+     }
+    }
+   },
+   "weights: real destination, then new number": {
+    "<30 against NO": {
+     "home": {
+      "chance of home": -0.014319764493913145,
+      "chance of home with care": 0.0623089901401238,
+      "chance of nursing facility": -0.13291744405666192,
+      "chance of rehabilitation": -0.0161087707938888,
+      "chance of other hospital": 0.057349794473729974,
+      "chance of hospice": 0.21085251015370576,
+      "chance of died": 0.015048418170230678,
+      "chance of left against advice": 0.05125052082739741,
+      "chance of unknown or outpatient": 0.06923210600226518,
+      "log-odds of >30": 0.32970370997814114,
+      "log-odds of <30": -0.3234791760133115
+     },
+     "home with care": {
+      "chance of home": 0.044474388073748684,
+      "chance of home with care": -0.005538365219570782,
+      "chance of nursing facility": 0.06417174670486059,
+      "chance of rehabilitation": -0.15090745170799064,
+      "chance of other hospital": 0.006648066779068341,
+      "chance of hospice": 0.1917128841788696,
+      "chance of died": 0.028732449760249155,
+      "chance of left against advice": 0.04863591449429434,
+      "chance of unknown or outpatient": 0.10360299676576876,
+      "log-odds of >30": 0.47360366396610665,
+      "log-odds of <30": -0.6614252156877397
+     },
+     "nursing facility": {
+      "chance of home": 0.09237064526213401,
+      "chance of home with care": 0.08870910278596028,
+      "chance of nursing facility": -0.021970917863655584,
+      "chance of rehabilitation": -0.02969761254970988,
+      "chance of other hospital": -0.012563699037053393,
+      "chance of hospice": -0.09726839198355085,
+      "chance of died": 0.027707366245743298,
+      "chance of left against advice": 0.00844218437435455,
+      "chance of unknown or outpatient": 0.23107597703672395,
+      "log-odds of >30": 0.3966387738950328,
+      "log-odds of <30": -0.7945202949690586
+     },
+     "rehabilitation": {
+      "chance of home": 0.16770579866047408,
+      "chance of home with care": -0.06386565283779105,
+      "chance of nursing facility": 0.20095587898497252,
+      "chance of rehabilitation": 0.38633922221213335,
+      "chance of other hospital": -0.23424780332441628,
+      "chance of hospice": 0.044392523932305625,
+      "chance of died": -0.2333073756825186,
+      "chance of left against advice": 0.09627346364788777,
+      "chance of unknown or outpatient": 0.3689027200544961,
+      "log-odds of >30": -0.4919202272407073,
+      "log-odds of <30": -0.030740075314306933
+     },
+     "other hospital": {
+      "chance of home": 0.07552361810250051,
+      "chance of home with care": 0.17432739119989527,
+      "chance of nursing facility": 0.2653036685464805,
+      "chance of rehabilitation": -0.11248137701960445,
+      "chance of other hospital": -0.044424695392515444,
+      "chance of hospice": -0.05445321714907345,
+      "chance of died": -0.34205335178249485,
+      "chance of left against advice": -0.0430164766261881,
+      "chance of unknown or outpatient": 0.3663673110283799,
+      "log-odds of >30": -0.7857997257186036,
+      "log-odds of <30": 0.4264110024494834
+     },
+     "hospice": {
+      "chance of home": 0.15776881225021314,
+      "chance of home with care": -0.6723673374180166,
+      "chance of nursing facility": -0.06641126446521989,
+      "chance of rehabilitation": 0.03455592271800001,
+      "chance of other hospital": -0.068326062167998,
+      "chance of hospice": -0.30010987956684476,
+      "chance of died": -0.13969435237951405,
+      "chance of left against advice": 0.019319090252025384,
+      "chance of unknown or outpatient": 0.5109793655779691,
+      "log-odds of >30": 0.783283788053981,
+      "log-odds of <30": -1.1880662799076394
+     },
+     "died": {
+      "chance of home": 0.7220601820837249,
+      "chance of home with care": -2.363957671591407,
+      "chance of nursing facility": -0.47314892947250425,
+      "chance of rehabilitation": 0.7340790532403171,
+      "chance of other hospital": 0.0835895011781691,
+      "chance of hospice": -1.4335023736048282,
+      "chance of died": -2.0111164298740904,
+      "chance of left against advice": -0.7222713505448722,
+      "chance of unknown or outpatient": -0.48738135214918477,
+      "log-odds of >30": 1.5853286808144644,
+      "log-odds of <30": -0.34503520579707514
+     },
+     "left against advice": {
+      "chance of home": 0.14252166968193325,
+      "chance of home with care": 0.13932973764779955,
+      "chance of nursing facility": -0.387350163092213,
+      "chance of rehabilitation": 0.0445122875617495,
+      "chance of other hospital": 0.10016980825142717,
+      "chance of hospice": -0.19717416402749283,
+      "chance of died": 0.2714959718451945,
+      "chance of left against advice": -0.049407856961514354,
+      "chance of unknown or outpatient": 0.1494999915574579,
+      "log-odds of >30": 0.7527730459702994,
+      "log-odds of <30": -0.5350821730531037
+     },
+     "unknown or outpatient": {
+      "chance of home": -0.009124174240607942,
+      "chance of home with care": 0.0994533202887295,
+      "chance of nursing facility": -0.015540116344126338,
+      "chance of rehabilitation": 0.3134627316447434,
+      "chance of other hospital": -0.10111469342819361,
+      "chance of hospice": -0.043566702241141744,
+      "chance of died": 0.10603975685697338,
+      "chance of left against advice": 0.20994512680637423,
+      "chance of unknown or outpatient": -0.07880186855660845,
+      "log-odds of >30": 0.23095953698601696,
+      "log-odds of <30": -0.4116487835207325
+     }
+    },
+    ">30 against NO": {
+     "home": {
+      "chance of home": 0.2215444253358525,
+      "chance of home with care": 0.1352616261751471,
+      "chance of nursing facility": 0.05528859536156147,
+      "chance of rehabilitation": -0.11569262632133298,
+      "chance of other hospital": 0.04625728460909339,
+      "chance of hospice": -0.01992244745307735,
+      "chance of died": -0.11477312522897584,
+      "chance of left against advice": 0.040379068634840726,
+      "chance of unknown or outpatient": 0.15189848033543502,
+      "log-odds of >30": -0.6015595711056814,
+      "log-odds of <30": 0.45174189114379276
+     },
+     "home with care": {
+      "chance of home": 0.12985605765731745,
+      "chance of home with care": 0.15741055424954475,
+      "chance of nursing facility": 0.19129429509068105,
+      "chance of rehabilitation": -0.15904700788017617,
+      "chance of other hospital": 0.012483224881546342,
+      "chance of hospice": -0.04804595723816609,
+      "chance of died": -0.16596195899835112,
+      "chance of left against advice": 0.11423619755502715,
+      "chance of unknown or outpatient": 0.11946012115514744,
+      "log-odds of >30": -0.6422521365229538,
+      "log-odds of <30": 0.2557886648738116
+     },
+     "nursing facility": {
+      "chance of home": 0.07868467739799719,
+      "chance of home with care": 0.1785383276302741,
+      "chance of nursing facility": 0.10195312861885292,
+      "chance of rehabilitation": -0.04926176899859204,
+      "chance of other hospital": 0.03107688669848711,
+      "chance of hospice": -0.2887419971826479,
+      "chance of died": -0.07818869155173122,
+      "chance of left against advice": 0.10199216455524407,
+      "chance of unknown or outpatient": 0.04435586014132196,
+      "log-odds of >30": -0.7180033562566557,
+      "log-odds of <30": 0.2439394999175773
+     },
+     "rehabilitation": {
+      "chance of home": 0.020390225094421913,
+      "chance of home with care": 0.2655125941687516,
+      "chance of nursing facility": 0.22751757684849977,
+      "chance of rehabilitation": -0.13794958363867332,
+      "chance of other hospital": 0.001498229208305446,
+      "chance of hospice": -0.29707401288629814,
+      "chance of died": -0.10333888047579348,
+      "chance of left against advice": 0.14593361208561012,
+      "chance of unknown or outpatient": 0.10224036957881488,
+      "log-odds of >30": -0.6876293262882764,
+      "log-odds of <30": 0.19229129152122898
+     },
+     "other hospital": {
+      "chance of home": 0.16782566032495405,
+      "chance of home with care": 0.05517638369110234,
+      "chance of nursing facility": 0.18707674849520345,
+      "chance of rehabilitation": -0.13183853849374483,
+      "chance of other hospital": 0.08418622948927723,
+      "chance of hospice": -0.2392569025227652,
+      "chance of died": -0.12629782889971689,
+      "chance of left against advice": -0.06933894866738385,
+      "chance of unknown or outpatient": 0.303551894303444,
+      "log-odds of >30": -0.44576927053599136,
+      "log-odds of <30": 0.1885411916909093
+     },
+     "hospice": {
+      "chance of home": 0.11721878936928513,
+      "chance of home with care": -0.04542051956544166,
+      "chance of nursing facility": -0.5998276936277434,
+      "chance of rehabilitation": 0.8477888128989759,
+      "chance of other hospital": -0.5406176674084476,
+      "chance of hospice": -0.7011529867893767,
+      "chance of died": 0.09782566970626637,
+      "chance of left against advice": 0.5708410593820398,
+      "chance of unknown or outpatient": 0.23096175456538928,
+      "log-odds of >30": 1.6155749662363326,
+      "log-odds of <30": -2.035654259844182
+     },
+     "died": {
+      "chance of home": 0.7254872190266575,
+      "chance of home with care": -2.2617394108542497,
+      "chance of nursing facility": -0.4900668944428985,
+      "chance of rehabilitation": 0.794551847570504,
+      "chance of other hospital": 0.0733249541932232,
+      "chance of hospice": -1.5766965126815373,
+      "chance of died": -2.0653947775095802,
+      "chance of left against advice": -0.5836446287019408,
+      "chance of unknown or outpatient": -0.5552379614680029,
+      "log-odds of >30": 1.738582187602805,
+      "log-odds of <30": -0.28109621710126037
+     },
+     "left against advice": {
+      "chance of home": -0.032568907996520055,
+      "chance of home with care": 0.1706553350284084,
+      "chance of nursing facility": -0.0759434228604614,
+      "chance of rehabilitation": -0.21345458487852595,
+      "chance of other hospital": 0.04061951232419698,
+      "chance of hospice": -0.24281468824592878,
+      "chance of died": -0.09363910959706784,
+      "chance of left against advice": 0.171313432186957,
+      "chance of unknown or outpatient": -0.01169251615969643,
+      "log-odds of >30": -0.6613115829690707,
+      "log-odds of <30": 0.7280666345834834
+     },
+     "unknown or outpatient": {
+      "chance of home": 0.11559110628938651,
+      "chance of home with care": 0.20674434258884902,
+      "chance of nursing facility": 0.12187367487933502,
+      "chance of rehabilitation": -0.11798419635764724,
+      "chance of other hospital": -0.028260034412186417,
+      "chance of hospice": -0.09254806664375442,
+      "chance of died": -0.20537338238307862,
+      "chance of left against advice": 0.2118608392398133,
+      "chance of unknown or outpatient": 0.20447873941561953,
+      "log-odds of >30": -0.7712537147904348,
+      "log-odds of <30": 0.504527885981824
+     }
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.0011510141058581613,
+    0.011573632085316699,
+    0.0008050379434206834,
+    0.004455359113949453,
+    0.00425634102367356
+   ],
+   "recall NO": [
+    0.005267423014586714,
+    -0.031927832961686664,
+    -0.0013165890216730869,
+    -0.00820668693009119,
+    -0.013268510077990459
+   ],
+   "F1 NO": [
+    0.002536667856044672,
+    -0.012097783061052692,
+    -0.0004011225957962772,
+    -0.002807240823143875,
+    -0.005746264134456225
+   ],
+   "F2 NO": [
+    0.004270838465162741,
+    -0.02440770748637633,
+    -0.0009798766696227368,
+    -0.006233406194049107,
+    -0.010509802534961588
+   ],
+   "ROC-AUC NO": [
+    0.0004650440101534592,
+    0.0021788545078855748,
+    0.0012891343011156575,
+    0.0014762014040773375,
+    0.0014226415493355793
+   ],
+   "precision >30": [
+    0.003581501358153605,
+    -0.005402138485478214,
+    -0.0021727549969405846,
+    0.0018973841448662876,
+    -0.0022564903235974265
+   ],
+   "recall >30": [
+    0.026718750000000013,
+    0.019332709697536643,
+    0.007514088916718842,
+    -0.015170472317797945,
+    -0.007977475363678987
+   ],
+   "F1 >30": [
+    0.016151252407200667,
+    0.008833095487523368,
+    0.002976886512095822,
+    -0.007024997480485851,
+    -0.005214186472329463
+   ],
+   "F2 >30": [
+    0.022707578236454196,
+    0.015504637721657777,
+    0.005767241410042756,
+    -0.012000256631571282,
+    -0.006894548205547302
+   ],
+   "ROC-AUC >30": [
+    0.0007013626834381226,
+    0.001465397728853235,
+    0.001417497295469361,
+    0.0013159870535682794,
+    0.0008758478402767222
+   ],
+   "precision <30": [
+    0.011076687702190335,
+    -0.003740741153842514,
+    0.005719215101808783,
+    -0.009104429313119028,
+    -0.004352399158554815
+   ],
+   "recall <30": [
+    -0.023380418899171918,
+    0.02424830261881672,
+    0.0,
+    0.02545276554087128,
+    0.027370478983382185
+   ],
+   "F1 <30": [
+    0.0039614868025896754,
+    0.0029519419607327846,
+    0.00473732254329734,
+    -0.0009585057469144176,
+    0.0038599322149168724
+   ],
+   "F2 <30": [
+    -0.007667739693685061,
+    0.012451210730497098,
+    0.0027658304613479845,
+    0.010822776983162696,
+    0.014695990440381723
+   ],
+   "ROC-AUC <30": [
+    0.0022302901334882996,
+    0.0017283320265861768,
+    0.002047378151413426,
+    3.719826966641637e-05,
+    0.003020591560708996
+   ],
+   "macro-F1": [
+    0.007549802355278357,
+    -0.0001042485375988833,
+    0.0024376954865322764,
+    -0.003596914683514696,
+    -0.0023668394639563273
+   ],
+   "accuracy": [
+    0.009549795361528002,
+    -0.007687275106313396,
+    0.0019122548216139457,
+    -0.0068826132080624935,
+    -0.006880733944954143
+   ],
+   "urgency": [
+    0.003673393523186741,
+    0.0030621743856560357,
+    0.0017805314592158616,
+    0.00033017955984426806,
+    0.0012451799445319378
+   ]
+  },
+  "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.0015975434100039543,
+    0.007067547571618316,
+    0.0030575646905759424,
+    0.009684808232464093,
+    0.008688253857339512
+   ],
+   "recall NO": [
+    -0.0032414910858994395,
+    -0.009324954388810092,
+    0.015495240024306245,
+    -0.03637284701114485,
+    -0.012762078395624488
+   ],
+   "F1 NO": [
+    -0.0011565285069192743,
+    -0.0020229472229904566,
+    0.010249981771179972,
+    -0.01612720133739176,
+    -0.0035078337084227806
+   ],
+   "F2 NO": [
+    -0.0024752646447163684,
+    -0.006591800667357317,
+    0.013590807312660713,
+    -0.028848485598357065,
+    -0.009358304111189208
+   ],
+   "ROC-AUC NO": [
+    0.002982251848863693,
+    0.005281592116809786,
+    0.004471418770805702,
+    0.0041634528471887755,
+    0.005272566524353484
+   ],
+   "precision >30": [
+    0.006340829446585261,
+    -0.002191045794044,
+    0.004175143328931652,
+    -0.008983332083640605,
+    0.0023126776096855095
+   ],
+   "recall >30": [
+    0.04312499999999997,
+    -0.012004989086373541,
+    0.0056355666875391175,
+    0.03909915545824211,
+    0.002659158454559718
+   ],
+   "F1 >30": [
+    0.026643153069906,
+    -0.0076439885957235165,
+    0.004948162613550855,
+    0.017976451887881995,
+    0.002493925236738803
+   ],
+   "F2 >30": [
+    0.03693389970479821,
+    -0.010375214482302997,
+    0.005370211967314742,
+    0.031247932807996204,
+    0.0025948914371565768
+   ],
+   "ROC-AUC >30": [
+    0.0038690775681341494,
+    0.0034718627741922026,
+    0.0032363976623185353,
+    0.0022176077363723623,
+    0.005445826538058363
+   ],
+   "precision <30": [
+    0.016702368026849018,
+    -0.0006707696961621434,
+    0.01249110102471096,
+    0.004078959646770797,
+    0.009728542598235135
+   ],
+   "recall <30": [
+    -0.01558694593278126,
+    0.03734238603297774,
+    0.0019598236158746007,
+    0.008810572687224683,
+    0.04692082111436946
+   ],
+   "F1 <30": [
+    0.010699324509956198,
+    0.008917594129629947,
+    0.010938276253755375,
+    0.005598993509546457,
+    0.020353864471884364
+   ],
+   "F2 <30": [
+    -0.00020594602390633376,
+    0.021811599515996538,
+    0.007310903258518853,
+    0.007179447438251663,
+    0.03295750202354114
+   ],
+   "ROC-AUC <30": [
+    0.007192301023851266,
+    0.002418604346344333,
+    0.01035264592759022,
+    0.006434126920496053,
+    0.009941696326913108
+   ],
+   "macro-F1": [
+    0.012061983024314382,
+    -0.00024978056302799034,
+    0.008712140212828734,
+    0.002482748020012193,
+    0.006446652000066833
+   ],
+   "accuracy": [
+    0.011568894952250997,
+    -0.005015810707665436,
+    0.010544719444899764,
+    -0.004970776205822869,
+    -0.0007099169943207695
+   ],
+   "urgency": [
+    0.008426892846360168,
+    0.00404822123242754,
+    0.007503015881083264,
+    0.003009565996247243,
+    0.010647864517285666
+   ]
+  },
+  "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.002698405987061836,
+    0.009046365956438485,
+    0.00668027558964579,
+    -0.0007290449527769249,
+    0.015553894380658795
+   ],
+   "recall NO": [
+    -0.015093192868719574,
+    -0.026657206568011405,
+    -0.018533522382013445,
+    -0.006889564336372778,
+    -0.042844120328167756
+   ],
+   "F1 NO": [
+    -0.007344866722662324,
+    -0.010492239089909372,
+    -0.0074283163138532116,
+    -0.004294084841791834,
+    -0.016806779601943322
+   ],
+   "F2 NO": [
+    -0.012229121890839245,
+    -0.020550931029752473,
+    -0.014402668718366707,
+    -0.005947626256374239,
+    -0.03308889740220233
+   ],
+   "ROC-AUC NO": [
+    -0.0013349149007928496,
+    0.0006295425239023489,
+    -0.0016079334698466674,
+    0.0008109452754241353,
+    0.0014308750398938086
+   ],
+   "precision >30": [
+    0.0011184746420426217,
+    -0.011231990684045456,
+    -0.0050839631912081296,
+    0.0024575805129366524,
+    -0.008323435634484677
+   ],
+   "recall >30": [
+    0.027812499999999962,
+    -0.007483629560336769,
+    0.02082028804007513,
+    -0.02048795746011889,
+    0.04317221961520412
+   ],
+   "F1 >30": [
+    0.015668581698982886,
+    -0.009164188965972875,
+    0.00893108480220639,
+    -0.009462401925930897,
+    0.020001445545664687
+   ],
+   "F2 >30": [
+    0.0232128677426372,
+    -0.008115484611519175,
+    0.016294581875119785,
+    -0.01617946581712648,
+    0.03444378433999418
+   ],
+   "ROC-AUC >30": [
+    0.0003152777777777338,
+    0.0005380087405213452,
+    0.0002728311135203887,
+    -0.0005832741972146005,
+    0.0034366443486756326
+   ],
+   "precision <30": [
+    0.00658348056646299,
+    -0.006429295283153003,
+    0.002899426590373816,
+    -0.0031451084491187775,
+    0.0023430994019229268
+   ],
+   "recall <30": [
+    0.0,
+    0.03928225024248305,
+    0.005879470847623747,
+    0.035242290748898675,
+    0.01808406647116323
+   ],
+   "F1 <30": [
+    0.005511289083681092,
+    0.004895637442133061,
+    0.0038989666113107835,
+    0.0064518698474650416,
+    0.006610073352154799
+   ],
+   "F2 <30": [
+    0.003249842715409068,
+    0.02045674257209734,
+    0.004894748514322256,
+    0.019499042684900214,
+    0.011946848575994151
+   ],
+   "ROC-AUC <30": [
+    0.00093853228673213,
+    -0.0026498568933097655,
+    0.0020653349659973674,
+    0.0015412001534156339,
+    0.001341817407785273
+   ],
+   "macro-F1": [
+    0.0046116680200005145,
+    -0.004920263537916414,
+    0.0018005783665545616,
+    -0.002434872306752489,
+    0.0032682464319587212
+   ],
+   "accuracy": [
+    0.001582537517053173,
+    -0.0125395267691637,
+    -0.002076162377752211,
+    -0.006937237122412232,
+    -0.006006989951944153
+   ],
+   "urgency": [
+    0.0038578525639099137,
+    0.0002667715054050501,
+    0.0021325056675584597,
+    0.0019141853057257907,
+    0.005047171506571857
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6921996256786963,
+   "recall NO": 0.6006698081040915,
+   "F1 NO": 0.6431703019606175,
+   "F2 NO": 0.6169728513781427,
+   "ROC-AUC NO": 0.705254029779326,
+   "precision >30": 0.47207800780757625,
+   "recall >30": 0.4418207917341225,
+   "F1 >30": 0.45636426903718996,
+   "F2 >30": 0.44750756623271243,
+   "ROC-AUC >30": 0.6668003256536853,
+   "precision <30": 0.2183277974345741,
+   "recall <30": 0.40092320976411855,
+   "F1 <30": 0.28266201739083735,
+   "F2 <30": 0.3434221941776811,
+   "ROC-AUC <30": 0.6840757476927871,
+   "macro-F1": 0.4607321961295483,
+   "accuracy": 0.5228452502343537,
+   "urgency": 0.4809855883918296
+  },
+  "training urgency": 0.4938471624230285,
+  "urgency differences": {
+   "logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0020182917744869687,
+   "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.006727112094680776,
+   "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0026436973098342142
+  }
+ },
+ "number_of_models": 74,
+ "margin": 0.014121449091661976
+}

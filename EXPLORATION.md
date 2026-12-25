@@ -1208,3 +1208,59 @@ Models:
 **Ideas this raises:**
 - Move the penalty from the combination to the pair inside a joint model. (next)
 - Give the evidence to a model that keeps one weight per pair. (last test)
+
+## slope_of_the_history_of_illness_in_each_discharge_destination__by_patients_sent_home_who_look_alike
+
+**Script:** `explorations/slope_of_the_history_of_illness_in_each_discharge_destination__by_patients_sent_home_who_look_alike.py`
+**Motivated by:** In the experiment with PCA of the corrections, the main theme was made of earlier visits, number of diagnoses and age, which count for more at home and less after a facility. Before building on it, it must be clear whether the place matters or only the kind of patient sent there; in that case a curve or a product with the patient's own columns would do the same.
+**Question:** How steeply does returning rise with the history of illness in each destination? Do patients sent home who look like those sent to a facility already show the flat slope? Is it only a flattening in the most ill? Is it flattest among patients who resemble those who died?
+**What was done:** "History" is the log-odds of returning from a logistic regression of all columns except the destination, trained only on patients sent home in the other four folds. Its slope was measured in each destination. Patients sent home were then weighted by chance(destination) / chance(home), capped, so that they look like those sent there. The five folds are separate patients, so they give five separate estimates.
+**What we saw:** slope of returning, average over folds. The last column counts folds in which the look-alikes at home are steeper than the destination.
+
+| Destination | At home | At home, looking alike | Really there | Folds alike > there |
+|---|---|---|---|---|
+| Home with care | 1.01 | 0.84 | 0.77 | 4 |
+| Nursing facility | 1.01 | 0.73 | 0.58 | 4 |
+| Rehabilitation | 1.01 | 0.91 | 0.48 | 4 |
+| Other hospital | 1.01 | 0.91 | 0.70 | 5 |
+
+- For home with care and nursing facility, more than half of the flattening is the kind of patient. After rehabilitation or another hospital, most of it remains with the place.
+- For `<30` against `>30`, the slope after a nursing facility is 0.34 against 0.78 for its look-alikes (5 folds).
+- **Flattening in the most ill is not enough as an explanation.** The slope does fall in the third with the most history, also at home (0.67 against 1.11 and 1.15). But in every third it is flatter in each destination than at home, for example after a nursing facility 0.70, 0.75, 0.37.
+- **No sign that early death explains it.** With a high instead of a low chance of dying, the slope falls about as much at home (1.09 to 0.89) as after a nursing facility (0.74 to 0.56), and not at all after rehabilitation (0.52 to 0.53).
+- Rehabilitation patients have about the same history as patients sent home (-0.16 against -0.19), but 28% return early, against 9% at home and 10% of the look-alikes.
+
+**What this does not show:** Look-alikes match only on recorded columns. "The place" therefore includes everything staff knew and did not record. For the nursing facility and rehabilitation the look-alikes count for only about 660 and 160 patients per fold, and their slopes vary a lot (rehabilitation 0.32 to 1.25). Deaths after discharge are not recorded.
+**Ideas this raises:**
+- Test whether prediction needs the real or only the expected destination (done in the history experiment: the real one).
+
+## chances_of_each_discharge_destination__by_the_part_history_of_illness_explains_and_the_part_it_does_not
+
+**Script:** `explorations/slope_of_the_history_of_illness_in_each_discharge_destination__by_patients_sent_home_who_look_alike.py`
+**Motivated by:** In the history experiment, four columns weighted by the real destination gain 0.0034, while in earlier checks the nine chances gain 0.0054. The open question of the direction is what the resemblance carries beyond the history. Putting the new numbers into a stronger model would test their use but not explain them.
+**Question:** Do chances and history gain the same or different things? If each chance is split into the part that numeric columns explain and the rest, which part gains? Is what remains medical or administrative? Which chances are needed?
+**What was done:** The 5 common folds, all rows, C 0.03. Every new number has one weight per real destination. Each chance was split with a linear regression on curves of eight numeric columns (the four history columns, days in hospital, laboratory tests, procedures, medicines). 27 minutes on the PC.
+**What we saw:** (chances gain 0.0051 here instead of 0.0054, because C is fixed)
+
+| New numbers | Gain | Gain over history alone | Folds above history |
+|---|---|---|---|
+| History | 0.0034 | - | - |
+| Chances | 0.0051 | 0.0017 | 4 |
+| Chances and history | 0.0061 | 0.0028 | 4 |
+| Part of the chances explained by numeric columns | 0.0019 | -0.0015 | 1 |
+| Part not explained | 0.0020 | -0.0013 | 2 |
+| Part not explained, and history | 0.0056 | 0.0022 | 4 |
+| Same, but that part shuffled within destinations | 0.0022 | -0.0012 | 0 |
+| Medical chances and history | 0.0051 | 0.0018 | 5 |
+| Administrative chances and history | 0.0053 | 0.0019 | 4 |
+
+- **History and resemblance overlap only in part.** The part of the chances that numeric columns cannot explain still adds 0.0022 to the history, and nothing when shuffled.
+- This part speaks about *when*: next to the history it doubles the gain in `<30` against `>30`, from 0.0027 to 0.0054.
+- Medical and administrative columns contribute about equally to it.
+- **No single chance is essential.** Leaving out the home, facility, death or remaining chances changes the gain with history by +0.0004, -0.0009, -0.0009 and -0.0004.
+- The unexplained part helps most after another hospital (+0.019 within it) and a nursing facility (+0.009). The history helps most after rehabilitation (+0.053).
+- Numeric columns explain 69% of the chance of a nursing facility, but only 16% of another hospital and 10% of "unknown or outpatient".
+
+**What this does not show:** Fold 2 disagrees in most comparisons with history. Many sets were compared, so differences below about 0.001 should not be read. "Not explained" refers to curves of single columns, not their combinations.
+**Ideas this raises:**
+- Use the unexplained part only in the question *when* of a model with two questions.

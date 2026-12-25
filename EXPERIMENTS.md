@@ -5523,3 +5523,322 @@ Not needed
 ### Ideas this raises
 - Give the two questions model numbers cut into ranges, or evidence of single columns: about half of what naive Bayes still adds comes without pairs.
 - Evidence of destination pairs for when, one-hot combinations for whether: each helps the other question little.
+
+## logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+**Lectures:** 2 (ridge penalty), 3 (logistic regression, cut-offs), 5 (cross-validation)
+**Compared with:**
+- `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+- `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the plain model")
+- `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the full corrections")
+
+**Direction:** Discharge destination that does not fit the patient
+**Researcher was in:** FOCUS
+**Motivated by:** In the model with the chances alone, the chances reached 0.0055 of the 0.0066 of the full corrections. In its explanation, the log-odds of the plain model with a weight for each destination gained 0.0029, and both together gained more than either. This asks whether they are two separate parts of what a destination changes, which matters more than refining the surprise.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold than that of the same model with the chances alone.
+- Why we expect it: (1) a destination changes the meaning of the columns in two separate ways: it makes the usual signs of risk count more or less as a whole, and it changes what it means to look like a patient of another destination. (2) These two are nearly all a destination changes; the thousands of corrections mostly add noise, so 99 numbers do as well, and with fewer patients better.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if either part adds less than 0.001 to the other on average, or if the risk helps as much when it belongs to another patient with the same destination. Reason 2 is wrong if the full corrections add 0.002 or more to the 99 numbers, or if the lead of the 99 numbers over the corrections is not larger with a quarter of the training patients than with all.
+
+### Setup
+- Input features: all columns, one-hot (categories under 50 rows merged, `?` its own category) and scaled. Added: nine log-chances of destination and two log-odds of the plain model (`>30` and `<30` against NO), each copied once per real destination: 11 x 9 = 99 columns.
+- Model: two first logistic regressions, one for the destination (from all other columns) and one for readmission. A final multinomial logistic regression gets their outputs next to the ordinary columns.
+- Training choices: new numbers of training patients come from 5 inner splits (3 inside model selection), so no patient is described by a model that saw them.
+- Rows used: all
+- Time: 42 minutes on the PC; allowed beforehand for this run.
+
+### Model selection
+- What was being chosen: C of the final model, and class factors. C of the first models was fixed at the earlier winners, 0.3 for destination and 0.03 for readmission.
+- Values tried: 0.01, 0.03, 0.1; a grid of factors.
+- How the winner was picked: urgency score on 3 inner splits.
+- Winner in each of the 5 folds: C 0.1, 0.03, 0.01, 0.03, 0.03. Both edges won once, and the range was not widened. Factors for `>30`: 1.53, 1.49, 1.49, 1.53, 1.53; for `<30`: 4.48, 4.48, 4.37, 4.60, 4.48.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.481 | 0.491 | 0.482 | 0.474 | 0.476 | 0.481 |
+| Urgency score, training | 0.494 | - | - | - | - | - |
+| Urgency score minus `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.004 | +0.003 | +0.002 | +0.000 | +0.001 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.008 | +0.004 | +0.008 | +0.003 | +0.011 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.004 | +0.000 | +0.002 | +0.002 | +0.005 |
+| ROC-AUC <30, validation | 0.684 | 0.694 | 0.688 | 0.671 | 0.679 | 0.687 |
+| ROC-AUC <30, training | 0.702 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.002 | +0.002 | +0.000 | +0.003 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.007 | +0.002 | +0.010 | +0.006 | +0.010 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | -0.003 | +0.002 | +0.002 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.692 | 0.601 | 0.643 | - | 0.705 |
+| >30 | 0.472 | 0.442 | 0.456 | - | 0.667 |
+| <30 | 0.218 | 0.401 | 0.283 | 0.343 | 0.684 |
+
+Macro-F1: 0.461. Accuracy: 0.523.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,646 | 12,423 | 7,286 |
+| >30 | 10,430 | 14,133 | 7,426 |
+| <30 | 2,754 | 3,383 | 4,108 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rose on all 5 folds, by 0.0018 on average, but by only 0.00004 on fold 4.
+- **Reason: Partly confirmed.** Chances and risk are separate parts; that corrections mostly add noise and lose with few patients was rejected.
+
+### Explanation
+Other scores: urgency is higher on all 5 folds than that of the plain model (+0.0067), the full corrections (+0.0026, only +0.0003 on fold 2) and the chances alone (+0.0020, only +0.0003 on fold 4). Accuracy is 0.523 against 0.525 for the chances alone. That difference is far below the margin of 0.014, so the lead over close models may be luck.
+
+Gains are in ROC-AUC of `<30`.
+
+Refits at the chosen C. Gains are over the same model without new columns.
+
+| New numbers | Gain | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Chances | 0.0054 | 0.0057 | 0.0001 | 0.0087 | 0.0057 | 0.0070 |
+| Risk | 0.0032 | 0.0042 | 0.0022 | 0.0036 | 0.0026 | 0.0032 |
+| Chances and risk | 0.0077 | 0.0099 | 0.0018 | 0.0104 | 0.0064 | 0.0099 |
+| Chances and shuffled risk | 0.0052 | 0.0043 | 0.0001 | 0.0092 | 0.0056 | 0.0067 |
+| Chances, risk and surprise | 0.0076 | 0.0092 | 0.0023 | 0.0107 | 0.0062 | 0.0098 |
+| Full corrections (C 0.03, freedom 0.1) | 0.0070 | 0.0090 | 0.0040 | 0.0083 | 0.0050 | 0.0086 |
+| Corrections, chances and risk | 0.0089 | 0.0114 | 0.0036 | 0.0110 | 0.0069 | 0.0118 |
+
+- Reason: (1) Two separate changes.
+  Test: add each part to the other; give the risk of another patient with the same destination.
+  Result: risk adds 0.0023 to the chances (5 folds). Chances add 0.0045 to the risk (4 folds, -0.0004 on fold 2). Shuffled risk adds nothing (0.0052 against 0.0054). Confirmed.
+- Reason: (1, added after the first run) A destination makes the usual risk count more or less.
+  Test: slope of the held-out log-odds of the plain model inside each destination. 1 means it counts as much as that model says.
+  Result: confirmed for returning, less so for timing.
+
+| Destination | Slope for returning (range over folds) | Slope for `<30` against `>30` |
+|---|---|---|
+| Home | 1.11 (1.10 to 1.13) | 0.92 |
+| Home with care | 0.89 (0.87 to 0.91) | 0.79 |
+| Nursing facility | 0.72 (0.68 to 0.75) | 0.55 |
+| Rehabilitation | 0.54 (0.49 to 0.58) | 0.61 |
+| Other hospital | 0.86 (0.83 to 0.88) | 1.21 |
+
+- Reason: (2) The 99 numbers are nearly all a destination changes, and the rest is noise.
+  Test: add the full corrections to the 99 numbers; train on a quarter of the patients.
+  Result: the corrections still add 0.0013, positive on all folds but under the limit of 0.002. With a quarter of the patients the 99 numbers do not lead: 0.6713 against 0.6720 for the corrections, a lead of -0.0007 (2 of 5 folds) against +0.0007 with all. **Noise in the corrections:** rejected.
+- Reason: (unplanned) With few patients the two first models are too poor.
+  Test: train only the final model on a quarter of the patients, with new numbers from first models of all training patients.
+  Result: 0.6730, a lead of +0.0010 over the corrections, but on 3 of 5 folds. Weak support only, and the comparison favours the 99 numbers, because their first models saw more patients.
+- **The surprise** adds nothing next to the 99 numbers (-0.0001 on average).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Compress the corrections themselves, instead of inventing numbers by hand.
+- Put the 99 numbers into a stronger model.
+
+## logistic_regression_then_pca_of_its_corrections__all_columns_one_hot_and_scaled_plus_corrections_for_each_discharge_destination_compressed_to_3_components__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/logistic_regression_then_pca_of_its_corrections__all_columns_one_hot_and_scaled_plus_corrections_for_each_discharge_destination_compressed_to_3_components__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+**Lectures:** 2 (ridge penalty), 3 (logistic regression, cut-offs), 5 (cross-validation), 8 (PCA)
+**Compared with:** `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the plain model"); `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the full corrections")
+**Direction:** Discharge destination that does not fit the patient
+**Researcher was in:** FOCUS
+**Motivated by:** In the previous experiment, 11 numbers per patient carried as much as about 4,000 corrections. In the model with the chances alone, nine principal components of the patients carried just over half of what the chances did. With a quarter of the patients the corrections were not worse, so they are not mostly noise. The corrections should then follow a few themes. Finding them shows what it is about resembling another destination that matters, which more hand-made numbers would not.
+
+**What is novel:** ordinary PCA keeps what varies most between patients, and we found that variance is not importance. Here PCA is applied to *what every destination would change for a patient*, so variance does mean importance.
+
+### Hypothesis
+- What we expect: with only three themes, ROC-AUC of `<30` is higher on every fold than that of the plain model, and on average at least 75% of the gain of the full corrections remains.
+- Why we expect it: (1) a destination changes the meaning of the columns along a few shared themes, not column by column. (2) These themes are mostly how much a patient resembles those sent to other destinations, more than how high the usual risk is or what varies most between patients.
+- What result would prove it wrong: equal or lower on any fold, or less than 75% remains. Reason 1 is wrong if three random directions keep as much, if corrections for shuffled destinations have three themes as strong, or if themes of different folds agree no more than those of shuffled destinations. Reason 2 is wrong if corrections allowed only along the nine chances keep less than half of the gain, or not more than those along two log-odds, four simple columns, or nine principal components of the patients.
+
+### Setup
+- Input features: all columns, one-hot and scaled, plus corrections of every weight for each of six kinds of destination, exactly as in the full corrections.
+- Model: the fitted model with corrections is split into common weights and corrections. For every patient, the corrections of all 6 destinations for 3 classes form a profile of 18 numbers (at most 12 independent). PCA of these profiles, with each destination counted by its number of patients, gives the themes. The prediction uses the common weights, the average correction of the real destination, and the profile rebuilt from 3 themes. Nothing is refitted after the compression.
+- Training choices: the starting model is fitted by the code of the compared experiment. With all 12 themes it reproduces that model's scores exactly on all folds, so only the compression differs, plus class factors chosen again.
+- Rows used: all
+- Time: 25 minutes on the PC.
+
+### Model selection
+- What was being chosen: C and freedom of the corrections, as in the compared experiment; class factors for the compressed model. The number of themes was fixed at 3 beforehand.
+- Values tried: C 0.01, 0.03, 0.1; freedom 0, 0.03, 0.1, 0.3, 1; a grid of factors.
+- How the winner was picked: urgency score on 3 inner splits; the PCA was repeated inside each split.
+- Winner in each of the 5 folds: C 0.03, 0.01, 0.03, 0.03, 0.03; freedom 0.1, 0.3, 0.1, 0.3, 0.1. Factors for `>30`: 1.49, 1.53, 1.53, 1.57, 1.53; for `<30`: 4.37, 4.48, 4.16, 4.48, 4.26.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.477 | 0.487 | 0.478 | 0.472 | 0.473 | 0.475 |
+| Urgency score, training | 0.496 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.004 | +0.000 | +0.005 | -0.001 | +0.005 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.002 | -0.001 | -0.004 | -0.001 | -0.002 | -0.001 |
+| ROC-AUC <30, validation | 0.682 | 0.691 | 0.691 | 0.667 | 0.675 | 0.685 |
+| ROC-AUC <30, training | 0.705 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.004 | +0.005 | +0.007 | +0.002 | +0.008 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.002 | -0.000 | -0.002 | -0.003 | -0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.688 | 0.605 | 0.644 | - | 0.704 |
+| >30 | 0.471 | 0.442 | 0.456 | - | 0.664 |
+| <30 | 0.216 | 0.382 | 0.276 | 0.331 | 0.682 |
+
+Macro-F1: 0.458. Accuracy: 0.523.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,862 | 12,459 | 7,034 |
+| >30 | 10,677 | 14,143 | 7,169 |
+| <30 | 2,870 | 3,458 | 3,917 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rose on all 5 folds, by 0.0052 on average, 78% of the gain of the full corrections.
+- **Reason: Partly confirmed.** A few stable themes exist, but they are not mainly resemblance to other destinations; the strongest is the history of illness.
+
+### Explanation
+Other scores: urgency against the plain model is +0.0025 on average but -0.0006 on fold 4, so "no clear difference". It is lower than the full corrections on all 5 folds (-0.0015).
+
+Gains are in ROC-AUC of `<30`.
+
+Gains are over the plain model.
+
+| Corrections kept | Gain | Share of the full gain |
+|---|---|---|
+| None (common weights and average correction only) | -0.0062 | - |
+| 1 theme | 0.0040 | 61% |
+| 2 themes | 0.0046 | 70% |
+| 3 themes (this experiment) | 0.0052 | 78% |
+| 5 themes | 0.0065 | 98% |
+| All 12 | 0.0066 | 100% |
+| Three random directions (average of 10 draws) | -0.0028 | - |
+
+- Reason: (1) A few shared themes.
+  Test: random directions; corrections for shuffled destinations; agreement of the themes between folds on the same patients (average canonical correlation, 1 = the same).
+  Result: random directions stay below the plain model. The first theme varies 0.047 to 0.065, against 0.004 to 0.008 for shuffled destinations. The second and third themes are only about 2 to 3 times as strong as their shuffled counterparts. Agreement between folds is 0.88 (0.84 to 0.92) against 0.19 (0.12 to 0.32). Confirmed, clearly for the first theme.
+- Reason: (2) The themes are resemblance to other destinations.
+  Test: allow corrections only along other numbers.
+  Result: **rejected.** The chances do no better than four simple columns and worse than principal components of the patients. All rows of this table start from the -0.0062 of "none", because the common weights were trained to be used with corrections.
+
+| Corrections only along | Gain over the plain model | Share of theme 1 explained |
+|---|---|---|
+| Nine chances of destination | 0.0011 | 0.38 |
+| Two log-odds of the plain model | -0.0022 | 0.56 |
+| Age, number of diagnoses, days in hospital, inpatient visits | 0.0010 | 0.71 |
+| Nine principal components of the patients | 0.0024 | 0.84 |
+| Chances and log-odds together | 0.0028 | 0.73 |
+
+- Reason: (found instead) The main theme is the history of illness.
+  Test: which columns the first theme is made of, and what it does in each destination.
+  Result: inpatient visits make up 38% of it, emergency visits 16%, number of diagnoses 10%, age 6%; administrative columns 6 to 12%. One standard deviation *less* history changes the log-odds of `<30` against NO, compared with the common weights, by -0.38 to -0.42 at home, +0.17 to +0.22 after a nursing facility and +0.23 to +0.29 after rehabilitation, with the same signs on all folds. So history counts for more at home and less after a facility. The next experiment tests whether this is enough for prediction.
+- The second theme is largely recording: payer is 17 to 33% of it and administrative columns 37 to 50%. The third has no clear meaning.
+- **Overfitting removed by compression:** rejected. Three themes rank `<30` worse than the full corrections on all 5 folds (-0.0014), so what is dropped was signal, not noise.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give only the history of illness a weight for each destination.
+- Use PCA of effects instead of PCA of patients for corrections by other columns, such as the payer.
+
+## logistic_regression__all_columns_one_hot_and_scaled_plus_weights_of_earlier_visits_diagnoses_and_age_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/logistic_regression__all_columns_one_hot_and_scaled_plus_weights_of_earlier_visits_diagnoses_and_age_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+**Lectures:** 2 (ridge penalty), 3 (logistic regression, cut-offs), 5 (cross-validation)
+**Compared with:** `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the plain model"); `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the full corrections"); `logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+**Direction:** Discharge destination that does not fit the patient
+**Researcher was in:** FOCUS
+**Motivated by:** In the experiment with PCA of the corrections, one theme made mostly of inpatient visits, emergency visits, number of diagnoses and age held most of the gain (61% measured from the plain model). In `slope_of_the_history_of_illness_in_each_discharge_destination__by_patients_sent_home_who_look_alike`, patients sent home who look like those of a nursing facility already have part of its flat slope, but not all. This asks whether naming the theme is enough for prediction, and whether prediction needs the real destination or only the kind of patient. Adding more themes to a stronger model would raise the score without answering this.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the plain model on every fold, and on average by at least half of what the full corrections gain (0.0033 of 0.0066).
+- Why we expect it: (1) what a destination changes is mostly how much the history of illness counts, and these four columns are enough to say it. (2) It is the real place that does this and not only the kind of patient sent there. (3) 36 numbers need no first model and are quickly learned, so with few patients they do better than the thousands of corrections.
+- What result would prove it wrong: equal or lower on any fold, or an average gain below 0.0033. Reason 1 is wrong if four other numeric columns give three quarters of the gain or more, or if the gain falls by half or more once the four columns may follow any curve. Reason 2 is wrong if weights by the expected destination give three quarters of the gain or more, or if the real destination adds less than 0.001 to them. Reason 3 is wrong if, with a quarter of the patients, the lead over the corrections is not positive on average and larger than with all.
+
+### Setup
+- Input features: all columns as in the plain model, plus inpatient visits, emergency visits, number of diagnoses and age (lower end of its range), scaled and copied once for each of nine real destinations: 36 columns.
+- Model: one multinomial logistic regression with an L2 penalty.
+- Training choices: raw counts, as in the plain model, so that only the weights by destination are new.
+- Rows used: all
+- Time: 25 minutes on the PC, mostly for the checks.
+
+### Model selection
+- What was being chosen: C and class factors.
+- Values tried: 0.01, 0.03, 0.1; a grid of factors.
+- How the winner was picked: urgency score on 3 inner splits.
+- Winner in each of the 5 folds: C 0.03, 0.03, 0.03, 0.03, 0.01. Factors for `>30`: 1.49, 1.53, 1.53, 1.49, 1.53; for `<30`: 4.37, 4.48, 4.48, 4.37, 4.37.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.477 | 0.485 | 0.481 | 0.470 | 0.476 | 0.472 |
+| Urgency score, training | 0.492 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.002 | +0.003 | +0.003 | +0.002 | +0.002 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.002 | -0.002 | -0.001 | -0.003 | +0.001 | -0.004 |
+| Urgency score minus `logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.004 | -0.006 | -0.001 | -0.005 | -0.001 | -0.009 |
+| ROC-AUC <30, validation | 0.680 | 0.687 | 0.690 | 0.665 | 0.676 | 0.683 |
+| ROC-AUC <30, training | 0.700 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.000 | +0.004 | +0.005 | +0.003 | +0.005 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.003 | -0.006 | -0.001 | -0.003 | -0.001 | -0.003 |
+| ROC-AUC <30 minus `logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.004 | -0.007 | +0.001 | -0.006 | -0.003 | -0.005 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.688 | 0.607 | 0.645 | - | 0.703 |
+| >30 | 0.473 | 0.431 | 0.451 | - | 0.665 |
+| <30 | 0.212 | 0.391 | 0.275 | 0.335 | 0.680 |
+
+Macro-F1: 0.457. Accuracy: 0.521.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,981 | 12,000 | 7,374 |
+| >30 | 10,721 | 13,772 | 7,496 |
+| <30 | 2,884 | 3,355 | 4,006 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rose on all 5 folds, by 0.0035 on average, just above the required 0.0033.
+- **Reason: Partly confirmed.** History matters, and the real place is needed; that 36 numbers beat the corrections with few patients was rejected.
+
+### Explanation
+Other scores: urgency is higher than that of the plain model on all 5 folds (+0.0025), lower than the full corrections on average (-0.0016, higher on fold 4), and lower than the 99 numbers on all folds (-0.0042).
+
+Gains are in ROC-AUC of `<30`.
+
+Refits at the chosen C. Gains are over the same model without new columns.
+
+| New numbers, weights for each destination | Gain | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| History (this experiment) | 0.0034 | 0.0005 | 0.0030 | 0.0040 | 0.0034 | 0.0060 |
+| History, shuffled destinations | -0.0009 | -0.0004 | -0.0012 | -0.0015 | -0.0012 | -0.0001 |
+| Days in hospital, laboratory tests, procedures, medicines | -0.0005 | 0.0001 | 0.0000 | -0.0003 | -0.0004 | -0.0017 |
+| History, by expected destination | 0.0004 | -0.0016 | 0.0004 | 0.0003 | 0.0018 | 0.0012 |
+| History, by expected and real destination | 0.0026 | -0.0010 | 0.0020 | 0.0032 | 0.0031 | 0.0057 |
+| Curves of the four columns, same for all | -0.0004 | -0.0007 | -0.0001 | 0.0001 | -0.0014 | -0.0001 |
+| Curves, and history | 0.0032 | 0.0000 | 0.0032 | 0.0044 | 0.0023 | 0.0059 |
+
+- Reason: (1) The history of illness is what changes.
+  Test: four other numeric columns; free curves.
+  Result: the other columns gain nothing (-0.0005). With curves the history still adds 0.0036, so it is not a flattening in very ill patients. Confirmed. It is not everything: about half of the gain of the full corrections is missing.
+- Reason: (2) The real place is needed.
+  Test: weight by the chance of each destination instead of the real one.
+  Result: 0.0004 against 0.0034, and the real destination adds 0.0022 to the expected one. Confirmed. This shows that the real destination carries information the other columns do not; it does not show that the place causes the change.
+- Reason: (3) Few numbers win with few patients.
+  Test: train on a quarter of the patients, C 0.03 for all models.
+  Result: 0.6662 against 0.6684 for the corrections, a lead of -0.0022 (-0.0029 with all patients). **Rejected.** Together with the 99 numbers, this is the second time that the corrections kept their lead with few patients: a strong shared penalty makes thousands of small corrections safe.
+- Which column matters most: without number of diagnoses the gain falls to 0.0018, without inpatient visits to 0.0025, without age to 0.0028, without emergency visits it stays at 0.0035.
+- Total weights for `<30` against NO, per standard deviation, average over folds:
+
+| Destination | Inpatient visits | Emergency visits | Number of diagnoses |
+|---|---|---|---|
+| Home | 0.69 | 0.26 | 0.10 |
+| Home with care | 0.52 | 0.18 | 0.19 |
+| Nursing facility | 0.33 | 0.06 | -0.14 |
+| Rehabilitation | 0.25 | -0.50 | -0.26 |
+| Other hospital | 0.53 | 0.08 | -0.10 |
+
+  Number of diagnoses changes its sign between home and the three transfers on all folds.
+- Where it helps: ROC-AUC of `<30` within rehabilitation +0.056, nursing facility +0.006, home and home with care +0.003. For patients sent home without an earlier inpatient visit: +0.004, but only +0.001 for `<30` against `>30`.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Add number of diagnoses by destination to models that have no corrections yet; it is the most useful of the four.
