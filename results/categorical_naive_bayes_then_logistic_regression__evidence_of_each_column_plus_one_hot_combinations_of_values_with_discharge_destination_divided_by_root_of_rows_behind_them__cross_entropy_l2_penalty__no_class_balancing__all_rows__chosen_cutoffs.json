@@ -1,0 +1,2386 @@
+{
+ "name": "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination_divided_by_root_of_rows_behind_them__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination_divided_by_root_of_rows_behind_them__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "The experiment with the same combinations not divided: without combinations of under 100 rows, its gap to counted evidence falls from 0.0025 to 0.0008. And\nevidence_of_pairs_with_discharge_destination__by_what_it_is_compared_with_and_by_counting_or_fitting: counting and fitting give the same evidence when each combination is shrunk only a little and one weight is\nlearned per pair. Joined with the other models, such evidence keeps 82% of the gain of counting for <30, and combinations fitted together at the usual penalty 32%. So the penalty seems to be put in the wrong place, and moving it is a direct test. Letting the weight of a pair differ inside nursing homes was the alternative, but it repairs one destination only.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher than that of the same model with undivided combinations on every fold.\nWhy: a common L2 penalty shrinks a combination more the fewer rows it has, so it silences rare combinations, where much of the evidence for <30 lies. Naive Bayes shrinks all combinations of a pair by one\nfactor. Dividing each combination by the root of its rows (plus 30, the caution of the counted model over three classes) makes the penalty do nearly the same inside a jointly fitted model.\nWrong if: ROC-AUC of <30 is equal or lower on any fold. The reason is wrong if, without the combinations of under 100 rows, dividing still gains more than half as much as with them.",
+ "compare_to": [
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "machine": "laptop",
+ "seconds": 1657.1,
+ "peak_memory_gb": 1.81,
+ "scores": [
+  {
+   "precision NO": 0.6932957746478873,
+   "recall NO": 0.6232779578606159,
+   "F1 NO": 0.6564250280044808,
+   "F2 NO": 0.6361267911419887,
+   "ROC-AUC NO": 0.7105688648127955,
+   "precision >30": 0.481935809107713,
+   "recall >30": 0.448125,
+   "F1 >30": 0.4644158367743503,
+   "F2 >30": 0.4545022344775126,
+   "ROC-AUC >30": 0.6706525353773585,
+   "precision <30": 0.23835381537582168,
+   "recall <30": 0.4062347783731125,
+   "F1 <30": 0.3004322766570605,
+   "F2 <30": 0.3560754845871403,
+   "ROC-AUC <30": 0.6979350463695357,
+   "macro-F1": 0.4737577138119639,
+   "accuracy": 0.5377899045020463,
+   "urgency": 0.49230544978865715
+  },
+  {
+   "precision NO": 0.6890467206747309,
+   "recall NO": 0.6293330630448003,
+   "F1 NO": 0.6578375801239604,
+   "F2 NO": 0.6404332129963899,
+   "ROC-AUC NO": 0.7102345210626548,
+   "precision >30": 0.48311969669615457,
+   "recall >30": 0.41721234798877455,
+   "F1 >30": 0.44775370199949804,
+   "F2 >30": 0.4289148902067639,
+   "ROC-AUC >30": 0.6679626663420916,
+   "precision <30": 0.21598101265822786,
+   "recall <30": 0.3971871968962173,
+   "F1 <30": 0.27980867782712676,
+   "F2 <30": 0.34011627906976744,
+   "ROC-AUC <30": 0.6931291511068427,
+   "macro-F1": 0.461799986650195,
+   "accuracy": 0.5290589902954966,
+   "urgency": 0.481902520397742
+  },
+  {
+   "precision NO": 0.6864610799037029,
+   "recall NO": 0.606441158598339,
+   "F1 NO": 0.6439748346507501,
+   "F2 NO": 0.6209170658868911,
+   "ROC-AUC NO": 0.7011084113501973,
+   "precision >30": 0.4704920712767697,
+   "recall >30": 0.45053224796493424,
+   "F1 >30": 0.4602958816473411,
+   "F2 >30": 0.4543875714421043,
+   "ROC-AUC >30": 0.666298945962202,
+   "precision <30": 0.2087785157377996,
+   "recall <30": 0.35423811856932874,
+   "F1 <30": 0.26271802325581395,
+   "F2 <30": 0.31091425131160233,
+   "ROC-AUC <30": 0.6689699495118246,
+   "macro-F1": 0.45566291318463503,
+   "accuracy": 0.5239031852701743,
+   "urgency": 0.4717283225365645
+  },
+  {
+   "precision NO": 0.6869834710743802,
+   "recall NO": 0.6063829787234043,
+   "F1 NO": 0.6441717791411042,
+   "F2 NO": 0.6209536852589641,
+   "ROC-AUC NO": 0.7036032605452006,
+   "precision >30": 0.46844368013757526,
+   "recall >30": 0.42602439787300594,
+   "F1 >30": 0.4462281923171431,
+   "F2 >30": 0.43388232295880985,
+   "ROC-AUC >30": 0.6691289583816944,
+   "precision <30": 0.20952380952380953,
+   "recall <30": 0.3876651982378855,
+   "F1 <30": 0.27202472952086554,
+   "F2 <30": 0.3313253012048193,
+   "ROC-AUC <30": 0.6804134437194995,
+   "macro-F1": 0.4541415669930376,
+   "accuracy": 0.5189818102365216,
+   "urgency": 0.47390842422102225
+  },
+  {
+   "precision NO": 0.6955481091431307,
+   "recall NO": 0.5886761875822951,
+   "F1 NO": 0.6376652586537934,
+   "F2 NO": 0.6073399097140947,
+   "ROC-AUC NO": 0.7051210402926504,
+   "precision >30": 0.46417884175321245,
+   "recall >30": 0.4124824026278742,
+   "F1 >30": 0.4368063607752195,
+   "F2 >30": 0.4218794995680415,
+   "ROC-AUC >30": 0.668048182838834,
+   "precision <30": 0.20491228070175438,
+   "recall <30": 0.4281524926686217,
+   "F1 <30": 0.27717133364973895,
+   "F2 <30": 0.3515530941488081,
+   "ROC-AUC <30": 0.6840843015656499,
+   "macro-F1": 0.45054765102625066,
+   "accuracy": 0.5092289209261687,
+   "urgency": 0.475341571192607
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7059039755697563,
+   "recall NO": 0.6322974444697718,
+   "F1 NO": 0.6670763804459645,
+   "F2 NO": 0.6457645707663815,
+   "ROC-AUC NO": 0.7295907962746734,
+   "precision >30": 0.5087871287128712,
+   "recall >30": 0.4819649067958889,
+   "F1 >30": 0.49501294426940134,
+   "F2 >30": 0.48710069828430597,
+   "ROC-AUC >30": 0.6997716486520422,
+   "precision <30": 0.25516180992824716,
+   "recall <30": 0.4254150390625,
+   "F1 <30": 0.31899313501144166,
+   "F2 <30": 0.3753284797311851,
+   "ROC-AUC <30": 0.7187088215295413,
+   "macro-F1": 0.4936941532422692,
+   "accuracy": 0.5566581131251365,
+   "urgency": 0.5124726014821837
+  },
+  {
+   "precision NO": 0.7041601167752077,
+   "recall NO": 0.6352401934715997,
+   "F1 NO": 0.6679269900017307,
+   "F2 NO": 0.6479233391879327,
+   "ROC-AUC NO": 0.7292706943322516,
+   "precision >30": 0.510831211755773,
+   "recall >30": 0.44719452590420333,
+   "F1 >30": 0.47689934117254607,
+   "F2 >30": 0.4586210491703358,
+   "ROC-AUC >30": 0.6999863842316435,
+   "precision <30": 0.24484705264539844,
+   "recall <30": 0.45582304778198707,
+   "F1 <30": 0.31857197762309436,
+   "F2 <30": 0.3888170787641246,
+   "ROC-AUC <30": 0.7184177206378877,
+   "macro-F1": 0.4877994362657904,
+   "accuracy": 0.549537865032015,
+   "urgency": 0.5112144699794672
+  },
+  {
+   "precision NO": 0.7095713346106551,
+   "recall NO": 0.628479521795294,
+   "F1 NO": 0.6665681665547347,
+   "F2 NO": 0.6431804160856018,
+   "ROC-AUC NO": 0.7310892268988678,
+   "precision >30": 0.5060692464358452,
+   "recall >30": 0.4852935432209679,
+   "F1 >30": 0.49546369962712605,
+   "F2 >30": 0.4893110890558785,
+   "ROC-AUC >30": 0.700606202400223,
+   "precision <30": 0.25880729280162706,
+   "recall <30": 0.43430034129692835,
+   "F1 <30": 0.3243366255518638,
+   "F2 <30": 0.38243565249125216,
+   "ROC-AUC <30": 0.7236932786409003,
+   "macro-F1": 0.49545616391124153,
+   "accuracy": 0.556722975738886,
+   "urgency": 0.514822506224371
+  },
+  {
+   "precision NO": 0.7092011145902157,
+   "recall NO": 0.6252500949727745,
+   "F1 NO": 0.6645849036287284,
+   "F2 NO": 0.6404117228963793,
+   "ROC-AUC NO": 0.7302147685402272,
+   "precision >30": 0.5087863573407202,
+   "recall >30": 0.45926938855245164,
+   "F1 >30": 0.4827614530072486,
+   "F2 >30": 0.4683864078288866,
+   "ROC-AUC >30": 0.6993442302159882,
+   "precision <30": 0.24715299017374895,
+   "recall <30": 0.4630577907827359,
+   "F1 <30": 0.32228775085917943,
+   "F2 <30": 0.39418785677218476,
+   "ROC-AUC <30": 0.720003284648669,
+   "macro-F1": 0.4898780358317188,
+   "accuracy": 0.5491252967986682,
+   "urgency": 0.5138447378027206
+  },
+  {
+   "precision NO": 0.7155182708383091,
+   "recall NO": 0.6070361177245327,
+   "F1 NO": 0.6568280851763545,
+   "F2 NO": 0.6260186810431294,
+   "ROC-AUC NO": 0.7304123822947921,
+   "precision >30": 0.5089681182300575,
+   "recall >30": 0.45343022347241757,
+   "F1 >30": 0.4795966858819397,
+   "F2 >30": 0.46354653438456067,
+   "ROC-AUC >30": 0.700085560989419,
+   "precision <30": 0.23648250677347155,
+   "recall <30": 0.48969386510550067,
+   "F1 <30": 0.3189418914088255,
+   "F2 <30": 0.40332302005062887,
+   "ROC-AUC <30": 0.7203091258169183,
+   "macro-F1": 0.4851222208223733,
+   "accuracy": 0.5402513749198248,
+   "urgency": 0.5132492637029743
+  }
+ ],
+ "confusion": [
+  [
+   30147,
+   11936,
+   7272
+  ],
+  [
+   10713,
+   13783,
+   7493
+  ],
+  [
+   2817,
+   3384,
+   4044
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  29.1,
+  28.6,
+  29.5,
+  27.6,
+  28.8
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen": {
+    "penalty": 0.01,
+    "converged": true,
+    "factors": [
+     1.0,
+     1.5295904196633787,
+     4.371035772929758
+    ],
+    "inner urgency": {
+     "0.1": 0.4692709152713562,
+     "0.03": 0.47143533297003615,
+     "0.01": 0.4740767486978117,
+     "0.003": 0.4725569834936575,
+     "0.001": 0.4657968946020663
+    },
+    "inner ROC-AUC <30": {
+     "0.1": 0.6741932685351179,
+     "0.03": 0.6771964754846074,
+     "0.01": 0.680724713091244,
+     "0.003": 0.6787066341237878,
+     "0.001": 0.6658167129715451
+    }
+   },
+   "this model": {
+    "ROC-AUC <30": 0.6979350463695357,
+    "ROC-AUC NO": 0.7105688648127955,
+    "<30 against >30": 0.6450934988431564
+   },
+   "undivided": {
+    "ROC-AUC <30": 0.6979531117615252,
+    "ROC-AUC NO": 0.7117225471244277,
+    "<30 against >30": 0.644220310216756
+   },
+   "counted": {
+    "ROC-AUC <30": 0.7005324965120472,
+    "ROC-AUC NO": 0.7095034590157302,
+    "<30 against >30": 0.6486741582440332
+   },
+   "all, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6935679212041184,
+     "ROC-AUC NO": 0.7094117012919756,
+     "<30 against >30": 0.6422642550535802,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.696362085055757,
+     "ROC-AUC NO": 0.7110388100778813,
+     "<30 against >30": 0.6443430726376035,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6979795587769727,
+     "ROC-AUC NO": 0.7117388746546114,
+     "<30 against >30": 0.6442450453604481,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.69649903479619,
+     "ROC-AUC NO": 0.7105937665432334,
+     "<30 against >30": 0.6413368013273258,
+     "converged": true
+    }
+   },
+   "all, power 0.5": {
+    "0.1": {
+     "ROC-AUC <30": 0.6917405177496443,
+     "ROC-AUC NO": 0.7073538333134247,
+     "<30 against >30": 0.6401786638455917,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6951106787390782,
+     "ROC-AUC NO": 0.7100329503340138,
+     "<30 against >30": 0.6434312210789088,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.698634822125187,
+     "ROC-AUC NO": 0.7118474811911646,
+     "<30 against >30": 0.6460131895396979,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.698005960890866,
+     "ROC-AUC NO": 0.7105323630462347,
+     "<30 against >30": 0.6431557096322456,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6899803768234221,
+     "ROC-AUC NO": 0.7056071890313127,
+     "<30 against >30": 0.6338361924622504,
+     "converged": true
+    }
+   },
+   "all, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6914594340200996,
+     "ROC-AUC NO": 0.7062500922730146,
+     "<30 against >30": 0.6395261127009255,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6944354791007812,
+     "ROC-AUC NO": 0.7086430910472455,
+     "<30 against >30": 0.6423152475036532,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6979348368289493,
+     "ROC-AUC NO": 0.7105693441531312,
+     "<30 against >30": 0.6450945643570385,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6965788697596293,
+     "ROC-AUC NO": 0.7080568218662024,
+     "<30 against >30": 0.6413020960180223,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6846122463421398,
+     "ROC-AUC NO": 0.7006634046278584,
+     "<30 against >30": 0.6293726025937652,
+     "converged": true
+    }
+   },
+   "without rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6934062456744836,
+     "ROC-AUC NO": 0.709342160992779,
+     "<30 against >30": 0.642161052423283,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6960040699966138,
+     "ROC-AUC NO": 0.710918052263819,
+     "<30 against >30": 0.6441722098757916,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6973849723957217,
+     "ROC-AUC NO": 0.7114776821057076,
+     "<30 against >30": 0.6440252450681929,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6961316502793955,
+     "ROC-AUC NO": 0.7103908138451127,
+     "<30 against >30": 0.6415301920969314,
+     "converged": true
+    }
+   },
+   "without rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6908464380016103,
+     "ROC-AUC NO": 0.7060170729523396,
+     "<30 against >30": 0.6391348407817827,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6931530907116765,
+     "ROC-AUC NO": 0.7082536270245179,
+     "<30 against >30": 0.6415581998904043,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6965361234799925,
+     "ROC-AUC NO": 0.7106305798810124,
+     "<30 against >30": 0.6447825210058451,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6982789324062779,
+     "ROC-AUC NO": 0.7110150827312658,
+     "<30 against >30": 0.6451204411227471,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6942824845382995,
+     "ROC-AUC NO": 0.7089115216352178,
+     "<30 against >30": 0.6397942416585485,
+     "converged": true
+    }
+   },
+   "only rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.689100845178962,
+     "ROC-AUC NO": 0.7033079132762126,
+     "<30 against >30": 0.6375374832562104,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6895744368387197,
+     "ROC-AUC NO": 0.7035654628385652,
+     "<30 against >30": 0.6377892489649293,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6908311415387991,
+     "ROC-AUC NO": 0.7041713370393372,
+     "<30 against >30": 0.6384041265830491,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6926212767032537,
+     "ROC-AUC NO": 0.7046902229526943,
+     "<30 against >30": 0.6388865760472479,
+     "converged": true
+    }
+   },
+   "only rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6896803446379882,
+     "ROC-AUC NO": 0.703616800188515,
+     "<30 against >30": 0.6378881895396981,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6910673536484727,
+     "ROC-AUC NO": 0.7042711476807308,
+     "<30 against >30": 0.638628036714564,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6927510122606388,
+     "ROC-AUC NO": 0.7045574217126983,
+     "<30 against >30": 0.639077303032148,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6916473619917803,
+     "ROC-AUC NO": 0.701963123964505,
+     "<30 against >30": 0.6355683374939114,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6832973192933957,
+     "ROC-AUC NO": 0.6954851389157053,
+     "<30 against >30": 0.6251960165002436,
+     "converged": true
+    }
+   },
+   "second and third reason": {
+    "counted, caution 10": {
+     "ROC-AUC <30": 0.7000112343688709,
+     "ROC-AUC NO": 0.7091678249126977,
+     "<30 against >30": 0.6482127907330736
+    },
+    "divided, strength by trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.692724580212376,
+      "ROC-AUC NO": 0.706952002310037,
+      "<30 against >30": 0.6407251963589868,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6968126571853741,
+      "ROC-AUC NO": 0.7099185317958907,
+      "<30 against >30": 0.6445685049318072,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6998301613678043,
+      "ROC-AUC NO": 0.7117228167533665,
+      "<30 against >30": 0.6472969815513882,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6972571825723537,
+      "ROC-AUC NO": 0.7098845106155669,
+      "<30 against >30": 0.6427836930711154,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6868364897329902,
+      "ROC-AUC NO": 0.7037815734288997,
+      "<30 against >30": 0.6320709403921091,
+      "converged": true
+     }
+    },
+    "divided, strength by root of trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.6921258928225045,
+      "ROC-AUC NO": 0.7066110714962953,
+      "<30 against >30": 0.6402329289454457,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6960420267771317,
+      "ROC-AUC NO": 0.7096312032151849,
+      "<30 against >30": 0.643961238127131,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6996103532926131,
+      "ROC-AUC NO": 0.7115880382344859,
+      "<30 against >30": 0.6470755068801753,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6968222960523511,
+      "ROC-AUC NO": 0.7088710892779044,
+      "<30 against >30": 0.6423049729055041,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6842756044228151,
+      "ROC-AUC NO": 0.7014865757862955,
+      "<30 against >30": 0.630031166281052,
+      "converged": true
+     }
+    },
+    "divided, strength by trust dealt at random": {
+     "0.1": {
+      "ROC-AUC <30": 0.6916306586136028,
+      "ROC-AUC NO": 0.7060832818362033,
+      "<30 against >30": 0.6394953650146128,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6940110097413622,
+      "ROC-AUC NO": 0.7074345781929675,
+      "<30 against >30": 0.6416263927788602,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6971389118784848,
+      "ROC-AUC NO": 0.7086901742517162,
+      "<30 against >30": 0.6442921562956649,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6996504653477345,
+      "ROC-AUC NO": 0.7088596210603737,
+      "<30 against >30": 0.6461764414880662,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.698403878464544,
+      "ROC-AUC NO": 0.7070549286636125,
+      "<30 against >30": 0.6430814280930346,
+      "converged": true
+     }
+    },
+    "fitted together at penalty 0.001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.6979986868390791,
+     "ROC-AUC NO": 0.7107227330605439,
+     "<30 against >30": 0.6460465249025816,
+     "converged": true
+    },
+    "fitted together at penalty 0.0001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.6985636082601617,
+     "ROC-AUC NO": 0.711025424499008,
+     "<30 against >30": 0.6445575453604481,
+     "converged": true
+    }
+   },
+   "average absolute addition for <30 by rows behind": {
+    "1 to 10": 0.015003204798834848,
+    "10 to 100": 0.024886322492322848,
+    "100 to 1000": 0.01460243861400044,
+    "1000 to 1000000000": 0.004464449347358982
+   }
+  },
+  "fold 2": {
+   "chosen": {
+    "penalty": 0.01,
+    "converged": true,
+    "factors": [
+     1.0,
+     1.4918246976412701,
+     4.481689070338064
+    ],
+    "inner urgency": {
+     "0.1": 0.4714777645480349,
+     "0.03": 0.4749036957804743,
+     "0.01": 0.4762396166644437,
+     "0.003": 0.47430402392111737,
+     "0.001": 0.4664475499668713
+    },
+    "inner ROC-AUC <30": {
+     "0.1": 0.6759010631842707,
+     "0.03": 0.6787049691446607,
+     "0.01": 0.6820015982082913,
+     "0.003": 0.6799399351313558,
+     "0.001": 0.6664117948957436
+    }
+   },
+   "this model": {
+    "ROC-AUC <30": 0.6931291511068427,
+    "ROC-AUC NO": 0.7102345210626548,
+    "<30 against >30": 0.6313286406403065
+   },
+   "undivided": {
+    "ROC-AUC <30": 0.6914599205942562,
+    "ROC-AUC NO": 0.7102008944394766,
+    "<30 against >30": 0.6283489045695083
+   },
+   "counted": {
+    "ROC-AUC <30": 0.6930683218268088,
+    "ROC-AUC NO": 0.7077731287788696,
+    "<30 against >30": 0.6326717107975189
+   },
+   "all, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6893637233477194,
+     "ROC-AUC NO": 0.7086680489775832,
+     "<30 against >30": 0.627810103807233,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6914669508146716,
+     "ROC-AUC NO": 0.7101957882630552,
+     "<30 against >30": 0.628354424139484,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6927897642373878,
+     "ROC-AUC NO": 0.7108518661627872,
+     "<30 against >30": 0.6283156359285595,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6918806912017388,
+     "ROC-AUC NO": 0.7102488231399383,
+     "<30 against >30": 0.6266953018932578,
+     "converged": true
+    }
+   },
+   "all, power 0.5": {
+    "0.1": {
+     "ROC-AUC <30": 0.6874365790709147,
+     "ROC-AUC NO": 0.706389211469558,
+     "<30 against >30": 0.6278067013325905,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6901907870748801,
+     "ROC-AUC NO": 0.7090926628238883,
+     "<30 against >30": 0.6290005918793666,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6934463153304085,
+     "ROC-AUC NO": 0.7110820148077681,
+     "<30 against >30": 0.6301961458581902,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6941749261826856,
+     "ROC-AUC NO": 0.7106977959590078,
+     "<30 against >30": 0.628698527741661,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6890289239949764,
+     "ROC-AUC NO": 0.7070743479376835,
+     "<30 against >30": 0.6227424580747074,
+     "converged": true
+    }
+   },
+   "all, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6866745150935258,
+     "ROC-AUC NO": 0.7053492136775309,
+     "<30 against >30": 0.6278399699735394,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6893787370387758,
+     "ROC-AUC NO": 0.7078185103702497,
+     "<30 against >30": 0.6294406452664622,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6931312959198508,
+     "ROC-AUC NO": 0.7102354418485669,
+     "<30 against >30": 0.6313396797802575,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6940546379198174,
+     "ROC-AUC NO": 0.709147312065682,
+     "<30 against >30": 0.628781321291295,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6861005095122457,
+     "ROC-AUC NO": 0.7034410941443086,
+     "<30 against >30": 0.6187440967064953,
+     "converged": true
+    }
+   },
+   "without rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6892631554488975,
+     "ROC-AUC NO": 0.7085820093069691,
+     "<30 against >30": 0.6277478763265492,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6912175567243461,
+     "ROC-AUC NO": 0.7099761509273821,
+     "<30 against >30": 0.6281969273688104,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6921946977839316,
+     "ROC-AUC NO": 0.7103876824387807,
+     "<30 against >30": 0.627850933502943,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6908662542270689,
+     "ROC-AUC NO": 0.7096315497893577,
+     "<30 against >30": 0.6258574614151815,
+     "converged": true
+    }
+   },
+   "without rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6862492761256097,
+     "ROC-AUC NO": 0.7050002119003422,
+     "<30 against >30": 0.6274898175275532,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.688324025242066,
+     "ROC-AUC NO": 0.7070408289388327,
+     "<30 against >30": 0.6286499857700949,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6913060302609285,
+     "ROC-AUC NO": 0.7093408206063181,
+     "<30 against >30": 0.6299743801220475,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6929731159605068,
+     "ROC-AUC NO": 0.710051810829533,
+     "<30 against >30": 0.6285697629790798,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6890513551643523,
+     "ROC-AUC NO": 0.708697609792838,
+     "<30 against >30": 0.6229158330603793,
+     "converged": true
+    }
+   },
+   "only rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6842652347259526,
+     "ROC-AUC NO": 0.7024776172490513,
+     "<30 against >30": 0.6271720263959446,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.684589727060629,
+     "ROC-AUC NO": 0.7027738113562703,
+     "<30 against >30": 0.627320223069262,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6854615637593329,
+     "ROC-AUC NO": 0.703566380819642,
+     "<30 against >30": 0.6277329810486699,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6868896517538612,
+     "ROC-AUC NO": 0.7046106596682473,
+     "<30 against >30": 0.628224600829236,
+     "converged": true
+    }
+   },
+   "only rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6847331316414731,
+     "ROC-AUC NO": 0.7028701351292787,
+     "<30 against >30": 0.6274545074018189,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6858358634183076,
+     "ROC-AUC NO": 0.7037917581194423,
+     "<30 against >30": 0.6280866115798461,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6874887695207773,
+     "ROC-AUC NO": 0.7048436902535504,
+     "<30 against >30": 0.6287482038714415,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6878533281540071,
+     "ROC-AUC NO": 0.7036414069340872,
+     "<30 against >30": 0.6266422988993827,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.682427695970373,
+     "ROC-AUC NO": 0.6987196627350145,
+     "<30 against >30": 0.6181101778753254,
+     "converged": true
+    }
+   },
+   "second and third reason": {
+    "counted, caution 10": {
+     "ROC-AUC <30": 0.6930683516158783,
+     "ROC-AUC NO": 0.7077731168206108,
+     "<30 against >30": 0.6326717107975189
+    },
+    "divided, strength by trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.6874799221671191,
+      "ROC-AUC NO": 0.7061631645072761,
+      "<30 against >30": 0.6286468101270953,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6910432310893029,
+      "ROC-AUC NO": 0.7092673849402665,
+      "<30 against >30": 0.6308060961457675,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6943689126036361,
+      "ROC-AUC NO": 0.7113831955088226,
+      "<30 against >30": 0.6321667835605733,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6940209464821492,
+      "ROC-AUC NO": 0.7102769848389371,
+      "<30 against >30": 0.6290293238874589,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.688121817037918,
+      "ROC-AUC NO": 0.7061243838746423,
+      "<30 against >30": 0.6190042726008244,
+      "converged": true
+     }
+    },
+    "divided, strength by root of trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.6871636516156401,
+      "ROC-AUC NO": 0.705842396178638,
+      "<30 against >30": 0.6283829293159332,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6906803704330376,
+      "ROC-AUC NO": 0.7090041956267787,
+      "<30 against >30": 0.6304467192129728,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6945078190349772,
+      "ROC-AUC NO": 0.711452613199985,
+      "<30 against >30": 0.6321677664976921,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6944883965616264,
+      "ROC-AUC NO": 0.7101177845422193,
+      "<30 against >30": 0.628436234751999,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6870903407154619,
+      "ROC-AUC NO": 0.7049176999160148,
+      "<30 against >30": 0.6179069367233474,
+      "converged": true
+     }
+    },
+    "divided, strength by trust dealt at random": {
+     "0.1": {
+      "ROC-AUC <30": 0.6865321531301162,
+      "ROC-AUC NO": 0.7052715687044528,
+      "<30 against >30": 0.6272883910287178,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6880039416896837,
+      "ROC-AUC NO": 0.706780880313425,
+      "<30 against >30": 0.628147629291768,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6895128772189878,
+      "ROC-AUC NO": 0.7083665932365811,
+      "<30 against >30": 0.6292579701834343,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6902537909569918,
+      "ROC-AUC NO": 0.7094435300894182,
+      "<30 against >30": 0.6301438233592436,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6898100827659509,
+      "ROC-AUC NO": 0.7094015207269627,
+      "<30 against >30": 0.6295066532745264,
+      "converged": true
+     }
+    },
+    "fitted together at penalty 0.001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.6921092329433746,
+     "ROC-AUC NO": 0.7099992662412524,
+     "<30 against >30": 0.6321518882826939,
+     "converged": true
+    },
+    "fitted together at penalty 0.0001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.6932657935688974,
+     "ROC-AUC NO": 0.7105481861856857,
+     "<30 against >30": 0.6324107787977137,
+     "converged": true
+    }
+   },
+   "average absolute addition for <30 by rows behind": {
+    "1 to 10": 0.014983411878302181,
+    "10 to 100": 0.024779234058496906,
+    "100 to 1000": 0.014368667205873029,
+    "1000 to 1000000000": 0.0045880620359552565
+   }
+  },
+  "fold 3": {
+   "chosen": {
+    "penalty": 0.01,
+    "converged": true,
+    "factors": [
+     1.0,
+     1.5295904196633787,
+     4.371035772929758
+    ],
+    "inner urgency": {
+     "0.1": 0.4744239462348181,
+     "0.03": 0.4773148064129601,
+     "0.01": 0.4799172432548473,
+     "0.003": 0.4762897474253762,
+     "0.001": 0.4701849300178298
+    },
+    "inner ROC-AUC <30": {
+     "0.1": 0.6813582936987522,
+     "0.03": 0.6841278261181997,
+     "0.01": 0.6871017981501221,
+     "0.003": 0.684021494370729,
+     "0.001": 0.6700532683960141
+    }
+   },
+   "this model": {
+    "ROC-AUC <30": 0.6689699495118246,
+    "ROC-AUC NO": 0.7011084113501973,
+    "<30 against >30": 0.6127659437388269
+   },
+   "undivided": {
+    "ROC-AUC <30": 0.6681090769227154,
+    "ROC-AUC NO": 0.702638306128569,
+    "<30 against >30": 0.6133087455441472
+   },
+   "counted": {
+    "ROC-AUC <30": 0.6748210841444882,
+    "ROC-AUC NO": 0.6990516803094,
+    "<30 against >30": 0.6164969870933281
+   },
+   "all, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6646006889511539,
+     "ROC-AUC NO": 0.7006169418142314,
+     "<30 against >30": 0.610291927201818,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6681112462023296,
+     "ROC-AUC NO": 0.7026369964723147,
+     "<30 against >30": 0.6133179494747164,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6711876161129511,
+     "ROC-AUC NO": 0.7036839525031653,
+     "<30 against >30": 0.6153201111712093,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6712796899810195,
+     "ROC-AUC NO": 0.702684925085139,
+     "<30 against >30": 0.6136629434722196,
+     "converged": true
+    }
+   },
+   "all, power 0.5": {
+    "0.1": {
+     "ROC-AUC <30": 0.6624060106881612,
+     "ROC-AUC NO": 0.6978460095602983,
+     "<30 against >30": 0.6088054924148875,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6657894240508392,
+     "ROC-AUC NO": 0.7008282410333664,
+     "<30 against >30": 0.6113249150093711,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6700624228286309,
+     "ROC-AUC NO": 0.7031264354403266,
+     "<30 against >30": 0.6141739150176546,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6717161671167219,
+     "ROC-AUC NO": 0.7022389811229992,
+     "<30 against >30": 0.6132183936257258,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6660088828384735,
+     "ROC-AUC NO": 0.6976026898465091,
+     "<30 against >30": 0.6060618774116217,
+     "converged": true
+    }
+   },
+   "all, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6621997784803967,
+     "ROC-AUC NO": 0.696457966174006,
+     "<30 against >30": 0.6088341012990734,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6649300277770228,
+     "ROC-AUC NO": 0.6989458925250901,
+     "<30 against >30": 0.6106439008466695,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6689676295877929,
+     "ROC-AUC NO": 0.7011113070121904,
+     "<30 against >30": 0.6127674010278337,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6697532703547273,
+     "ROC-AUC NO": 0.699308835520223,
+     "<30 against >30": 0.6101847781101077,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6596208665657429,
+     "ROC-AUC NO": 0.6934331528498853,
+     "<30 against >30": 0.5996961322322569,
+     "converged": true
+    }
+   },
+   "without rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6644811074124224,
+     "ROC-AUC NO": 0.7005742758568136,
+     "<30 against >30": 0.6101926014510917,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6678410503748303,
+     "ROC-AUC NO": 0.7025901251966498,
+     "<30 against >30": 0.6130853201295791,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6706778354036195,
+     "ROC-AUC NO": 0.7037352333553923,
+     "<30 against >30": 0.6148826176714852,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6706333651715288,
+     "ROC-AUC NO": 0.7032805062857131,
+     "<30 against >30": 0.6131831885912986,
+     "converged": true
+    }
+   },
+   "without rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.661738113598063,
+     "ROC-AUC NO": 0.6962612293712018,
+     "<30 against >30": 0.6084843519374428,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6638594581585431,
+     "ROC-AUC NO": 0.6986702759671612,
+     "<30 against >30": 0.6098558142916793,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6673587170783948,
+     "ROC-AUC NO": 0.701571729284296,
+     "<30 against >30": 0.6118447069882683,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6699105129978715,
+     "ROC-AUC NO": 0.7030498746178357,
+     "<30 against >30": 0.6113878085349275,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6670134400731385,
+     "ROC-AUC NO": 0.7018947457864694,
+     "<30 against >30": 0.6061756226535729,
+     "converged": true
+    }
+   },
+   "only rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6601518278801962,
+     "ROC-AUC NO": 0.6934076686213066,
+     "<30 against >30": 0.607438555326514,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6604766172446521,
+     "ROC-AUC NO": 0.6936155435098686,
+     "<30 against >30": 0.6076407350013514,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6614501116003975,
+     "ROC-AUC NO": 0.6940894107851706,
+     "<30 against >30": 0.6082565546558543,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6630812592258407,
+     "ROC-AUC NO": 0.6944475957630866,
+     "<30 against >30": 0.609088666678734,
+     "converged": true
+    }
+   },
+   "only rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6605767053957395,
+     "ROC-AUC NO": 0.6937068830222003,
+     "<30 against >30": 0.6077102246771491,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6617122630159942,
+     "ROC-AUC NO": 0.6942676201572967,
+     "<30 against >30": 0.608387173770516,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6635141811532868,
+     "ROC-AUC NO": 0.6945468172433332,
+     "<30 against >30": 0.6090203274942576,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6639603899183695,
+     "ROC-AUC NO": 0.6922830343548307,
+     "<30 against >30": 0.606994312277706,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6579722140589686,
+     "ROC-AUC NO": 0.6869792269053474,
+     "<30 against >30": 0.5988733008393677,
+     "converged": true
+    }
+   },
+   "second and third reason": {
+    "counted, caution 10": {
+     "ROC-AUC <30": 0.6742313564427093,
+     "ROC-AUC NO": 0.6988820557940959,
+     "<30 against >30": 0.6165163153475236
+    },
+    "divided, strength by trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.6634624799891489,
+      "ROC-AUC NO": 0.6969242278308778,
+      "<30 against >30": 0.609730870934202,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6675372307133116,
+      "ROC-AUC NO": 0.6998051832253556,
+      "<30 against >30": 0.612315027840356,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6717189992317738,
+      "ROC-AUC NO": 0.7015174686637107,
+      "<30 against >30": 0.615065392392706,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6718072467316337,
+      "ROC-AUC NO": 0.6998044983592411,
+      "<30 against >30": 0.6142721669764812,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6645648958375201,
+      "ROC-AUC NO": 0.6950954670922673,
+      "<30 against >30": 0.6071806151723114,
+      "converged": true
+     }
+    },
+    "divided, strength by root of trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.6630021106488069,
+      "ROC-AUC NO": 0.6966911570784169,
+      "<30 against >30": 0.6094976279936934,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6668546608569341,
+      "ROC-AUC NO": 0.6996824480085091,
+      "<30 against >30": 0.6120470400619485,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6714398852547497,
+      "ROC-AUC NO": 0.7016471606784578,
+      "<30 against >30": 0.6147615859844999,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6714728763822153,
+      "ROC-AUC NO": 0.699568411792837,
+      "<30 against >30": 0.6126643937048797,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6620836617632713,
+      "ROC-AUC NO": 0.6940776839548581,
+      "<30 against >30": 0.6032608912411408,
+      "converged": true
+     }
+    },
+    "divided, strength by trust dealt at random": {
+     "0.1": {
+      "ROC-AUC <30": 0.6620322317590851,
+      "ROC-AUC NO": 0.6967586944894687,
+      "<30 against >30": 0.6079896406693467,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.664127936639681,
+      "ROC-AUC NO": 0.6984552880831638,
+      "<30 against >30": 0.6085379648330085,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6668747266933652,
+      "ROC-AUC NO": 0.6998575814907171,
+      "<30 against >30": 0.6091912905045809,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6681874722776611,
+      "ROC-AUC NO": 0.6993783554384485,
+      "<30 against >30": 0.6087075472537465,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6643261545644265,
+      "ROC-AUC NO": 0.6961141153237158,
+      "<30 against >30": 0.6031241361727664,
+      "converged": true
+     }
+    },
+    "fitted together at penalty 0.001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.6709849692423268,
+     "ROC-AUC NO": 0.7015725102719703,
+     "<30 against >30": 0.6172405879839006,
+     "converged": true
+    },
+    "fitted together at penalty 0.0001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.6712799611409711,
+     "ROC-AUC NO": 0.7010631380954662,
+     "<30 against >30": 0.6159133811958176,
+     "converged": true
+    }
+   },
+   "average absolute addition for <30 by rows behind": {
+    "1 to 10": 0.014574039938513977,
+    "10 to 100": 0.024696739021444647,
+    "100 to 1000": 0.014497237545377888,
+    "1000 to 1000000000": 0.004486766831171935
+   }
+  },
+  "fold 4": {
+   "chosen": {
+    "penalty": 0.01,
+    "converged": true,
+    "factors": [
+     1.0,
+     1.5295904196633787,
+     4.595143569306688
+    ],
+    "inner urgency": {
+     "0.1": 0.4743431250083885,
+     "0.03": 0.4773668360771274,
+     "0.01": 0.48045611033974933,
+     "0.003": 0.4770470648913284,
+     "0.001": 0.4691644129913157
+    },
+    "inner ROC-AUC <30": {
+     "0.1": 0.6785562002956389,
+     "0.03": 0.6813654394861043,
+     "0.01": 0.6843723027588425,
+     "0.003": 0.68152226820568,
+     "0.001": 0.667528063110516
+    }
+   },
+   "this model": {
+    "ROC-AUC <30": 0.6804134437194995,
+    "ROC-AUC NO": 0.7036032605452006,
+    "<30 against >30": 0.6247764094795798
+   },
+   "undivided": {
+    "ROC-AUC <30": 0.6822171685543885,
+    "ROC-AUC NO": 0.7061352759513596,
+    "<30 against >30": 0.6254690558987401
+   },
+   "counted": {
+    "ROC-AUC <30": 0.6826117531123155,
+    "ROC-AUC NO": 0.701818946770263,
+    "<30 against >30": 0.6256433657900341
+   },
+   "all, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6778389683294654,
+     "ROC-AUC NO": 0.7022336240511502,
+     "<30 against >30": 0.6231869513008632,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.680629139511328,
+     "ROC-AUC NO": 0.7044334437049906,
+     "<30 against >30": 0.6252514938824654,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6822100358764671,
+     "ROC-AUC NO": 0.7061316133079565,
+     "<30 against >30": 0.625449841237908,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6811013107514556,
+     "ROC-AUC NO": 0.7059924929019773,
+     "<30 against >30": 0.6227124027650126,
+     "converged": true
+    }
+   },
+   "all, power 0.5": {
+    "0.1": {
+     "ROC-AUC <30": 0.6758215340181185,
+     "ROC-AUC NO": 0.700221223661541,
+     "<30 against >30": 0.6213936339914853,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6786407174426659,
+     "ROC-AUC NO": 0.7028682340618873,
+     "<30 against >30": 0.6237870458278082,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6818417850450436,
+     "ROC-AUC NO": 0.7053493567377449,
+     "<30 against >30": 0.6257612565377692,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6820816777695677,
+     "ROC-AUC NO": 0.7053775771049482,
+     "<30 against >30": 0.6237721181032574,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6756704536672078,
+     "ROC-AUC NO": 0.7017642532968894,
+     "<30 against >30": 0.616499713464241,
+     "converged": true
+    }
+   },
+   "all, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6755483554632942,
+     "ROC-AUC NO": 0.6993856005756475,
+     "<30 against >30": 0.6210398086434128,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.677688128744054,
+     "ROC-AUC NO": 0.7014192923316617,
+     "<30 against >30": 0.6230183062896552,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6804134437194995,
+     "ROC-AUC NO": 0.703605398087908,
+     "<30 against >30": 0.6247862847435134,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6793731862833969,
+     "ROC-AUC NO": 0.7025506768745138,
+     "<30 against >30": 0.6210353686022644,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6684127582601225,
+     "ROC-AUC NO": 0.6969565114534462,
+     "<30 against >30": 0.6100685435179916,
+     "converged": true
+    }
+   },
+   "without rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6777113325190643,
+     "ROC-AUC NO": 0.7021575251290362,
+     "<30 against >30": 0.623073041279675,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6803630635387377,
+     "ROC-AUC NO": 0.7042580331076544,
+     "<30 against >30": 0.6249706995560418,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6816826390499009,
+     "ROC-AUC NO": 0.7057644122916391,
+     "<30 against >30": 0.6249120603919086,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6804160620443062,
+     "ROC-AUC NO": 0.7055908390203377,
+     "<30 against >30": 0.622130910479431,
+     "converged": true
+    }
+   },
+   "without rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6750840993889613,
+     "ROC-AUC NO": 0.6991252526773623,
+     "<30 against >30": 0.6206322434869572,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6766907576625426,
+     "ROC-AUC NO": 0.7008701239858831,
+     "<30 against >30": 0.6220028382580279,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6790529982648031,
+     "ROC-AUC NO": 0.7031707804156416,
+     "<30 against >30": 0.6234606262509625,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6804181988381138,
+     "ROC-AUC NO": 0.7043124443773561,
+     "<30 against >30": 0.6221504313499976,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6774519076933967,
+     "ROC-AUC NO": 0.7032354110608708,
+     "<30 against >30": 0.6174928281852586,
+     "converged": true
+    }
+   },
+   "only rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6738102392270079,
+     "ROC-AUC NO": 0.6972655785133246,
+     "<30 against >30": 0.619974275320215,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6741704846055743,
+     "ROC-AUC NO": 0.6974826111501192,
+     "<30 against >30": 0.6202295776862516,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6751852208987343,
+     "ROC-AUC NO": 0.6980196627510007,
+     "<30 against >30": 0.6209836957095882,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6765989658158736,
+     "ROC-AUC NO": 0.6986056736868131,
+     "<30 against >30": 0.6220929404723683,
+     "converged": true
+    }
+   },
+   "only rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6742775048700842,
+     "ROC-AUC NO": 0.6975278237809792,
+     "<30 against >30": 0.6203094984269241,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6754385964912281,
+     "ROC-AUC NO": 0.6980927234803903,
+     "<30 against >30": 0.6211493551758862,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6768670281038345,
+     "ROC-AUC NO": 0.69854276028095,
+     "<30 against >30": 0.622161684557736,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6759931697235458,
+     "ROC-AUC NO": 0.6967777264207123,
+     "<30 against >30": 0.6208147444886458,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6681647998913667,
+     "ROC-AUC NO": 0.6914077267845751,
+     "<30 against >30": 0.6122693494313916,
+     "converged": true
+    }
+   },
+   "second and third reason": {
+    "counted, caution 10": {
+     "ROC-AUC <30": 0.6826117531123155,
+     "ROC-AUC NO": 0.7018189407659297,
+     "<30 against >30": 0.6256433657900341
+    },
+    "divided, strength by trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.6765483749652996,
+      "ROC-AUC NO": 0.6997876747606283,
+      "<30 against >30": 0.6217893335207337,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6798058117902384,
+      "ROC-AUC NO": 0.7019703100121419,
+      "<30 against >30": 0.6242787421087838,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6826940046260683,
+      "ROC-AUC NO": 0.7034902469810512,
+      "<30 against >30": 0.625789580938199,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6811485007893497,
+      "ROC-AUC NO": 0.7020322387073198,
+      "<30 against >30": 0.6220307033438562,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6721358054653287,
+      "ROC-AUC NO": 0.6973831793882281,
+      "<30 against >30": 0.6112070313104047,
+      "converged": true
+     }
+    },
+    "divided, strength by root of trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.6761294129005525,
+      "ROC-AUC NO": 0.6996706983364034,
+      "<30 against >30": 0.6214999653217476,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6791137614577292,
+      "ROC-AUC NO": 0.7019835675803942,
+      "<30 against >30": 0.6237996769793512,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6820769226509534,
+      "ROC-AUC NO": 0.7037484693452958,
+      "<30 against >30": 0.6253953359051889,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6802101774465807,
+      "ROC-AUC NO": 0.7019284958340133,
+      "<30 against >30": 0.6210872711522413,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.669481185259662,
+      "ROC-AUC NO": 0.6964799354990484,
+      "<30 against >30": 0.609717397505095,
+      "converged": true
+     }
+    },
+    "divided, strength by trust dealt at random": {
+     "0.1": {
+      "ROC-AUC <30": 0.6759742997275257,
+      "ROC-AUC NO": 0.6993323781639684,
+      "<30 against >30": 0.6210724199801239,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6781833833764425,
+      "ROC-AUC NO": 0.700686775659729,
+      "<30 against >30": 0.6224391105770815,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.680197115918235,
+      "ROC-AUC NO": 0.7017978415381949,
+      "<30 against >30": 0.622927208893678,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6790506207054958,
+      "ROC-AUC NO": 0.7012716217548529,
+      "<30 against >30": 0.6196508412882795,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6731957153853247,
+      "ROC-AUC NO": 0.6988611100403384,
+      "<30 against >30": 0.6129832008746574,
+      "converged": true
+     }
+    },
+    "fitted together at penalty 0.001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.6818674566664235,
+     "ROC-AUC NO": 0.704268852916527,
+     "<30 against >30": 0.6264604099137852,
+     "converged": true
+    },
+    "fitted together at penalty 0.0001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.68216417004882,
+     "ROC-AUC NO": 0.7037096213078903,
+     "<30 against >30": 0.6261256461216776,
+     "converged": true
+    }
+   },
+   "average absolute addition for <30 by rows behind": {
+    "1 to 10": 0.014661692343592513,
+    "10 to 100": 0.02441461874696867,
+    "100 to 1000": 0.014516628441877805,
+    "1000 to 1000000000": 0.004645704268180552
+   }
+  },
+  "fold 5": {
+   "chosen": {
+    "penalty": 0.01,
+    "converged": true,
+    "factors": [
+     1.0,
+     1.5683121854901687,
+     4.830741618110278
+    ],
+    "inner urgency": {
+     "0.1": 0.470502137187719,
+     "0.03": 0.4737397801594285,
+     "0.01": 0.4785896601295616,
+     "0.003": 0.47448195380229646,
+     "0.001": 0.4683227869444614
+    },
+    "inner ROC-AUC <30": {
+     "0.1": 0.677414588959703,
+     "0.03": 0.680210674489439,
+     "0.01": 0.6833658438811291,
+     "0.003": 0.6805673463171842,
+     "0.001": 0.6664989234624662
+    }
+   },
+   "this model": {
+    "ROC-AUC <30": 0.6840843015656499,
+    "ROC-AUC NO": 0.7051210402926504,
+    "<30 against >30": 0.628064144571615
+   },
+   "undivided": {
+    "ROC-AUC <30": 0.6833351031525137,
+    "ROC-AUC NO": 0.707228249773426,
+    "<30 against >30": 0.6267328833971786
+   },
+   "counted": {
+    "ROC-AUC <30": 0.6858763862131266,
+    "ROC-AUC NO": 0.7044188651736756,
+    "<30 against >30": 0.6320050996637787
+   },
+   "all, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6803861306752752,
+     "ROC-AUC NO": 0.7056337251070585,
+     "<30 against >30": 0.6252672958066458,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6833355087986756,
+     "ROC-AUC NO": 0.707230722221028,
+     "<30 against >30": 0.6267263849649827,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.685716621721072,
+     "ROC-AUC NO": 0.7077337692906573,
+     "<30 against >30": 0.6271013827287574,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.68564757172996,
+     "ROC-AUC NO": 0.706218602991011,
+     "<30 against >30": 0.6247837359991278,
+     "converged": true
+    }
+   },
+   "all, power 0.5": {
+    "0.1": {
+     "ROC-AUC <30": 0.6781853349838023,
+     "ROC-AUC NO": 0.7031710352715415,
+     "<30 against >30": 0.6242274702031594,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.681413437092213,
+     "ROC-AUC NO": 0.7057087626915627,
+     "<30 against >30": 0.6261356392523042,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6850527141694547,
+     "ROC-AUC NO": 0.7071644582248593,
+     "<30 against >30": 0.6279636100029372,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6861434516269656,
+     "ROC-AUC NO": 0.7054437067068874,
+     "<30 against >30": 0.6260019244533557,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6814454981629338,
+     "ROC-AUC NO": 0.7001250878454032,
+     "<30 against >30": 0.6192862152656887,
+     "converged": true
+    }
+   },
+   "all, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6774366323604196,
+     "ROC-AUC NO": 0.701460425589607,
+     "<30 against >30": 0.6240171503564429,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6804082459030639,
+     "ROC-AUC NO": 0.7037263998125164,
+     "<30 against >30": 0.6260539883630664,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6840859842460252,
+     "ROC-AUC NO": 0.7051181717733452,
+     "<30 against >30": 0.6280613158423061,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6845964073091308,
+     "ROC-AUC NO": 0.7023550195433179,
+     "<30 against >30": 0.6251448959249326,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6759222801184462,
+     "ROC-AUC NO": 0.6951328800760774,
+     "<30 against >30": 0.6148971741605822,
+     "converged": true
+    }
+   },
+   "without rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.6802501039956568,
+     "ROC-AUC NO": 0.7056232712145275,
+     "<30 against >30": 0.6251459662549412,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6830457572476348,
+     "ROC-AUC NO": 0.7072351870293191,
+     "<30 against >30": 0.6264719522314774,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6850983568746328,
+     "ROC-AUC NO": 0.707876247084267,
+     "<30 against >30": 0.626450086918442,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6847278366655813,
+     "ROC-AUC NO": 0.7068726493969563,
+     "<30 against >30": 0.6239625635259973,
+     "converged": true
+    }
+   },
+   "without rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6769764493256598,
+     "ROC-AUC NO": 0.7013394196831818,
+     "<30 against >30": 0.6235821376600353,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6793418472152662,
+     "ROC-AUC NO": 0.7036377637662012,
+     "<30 against >30": 0.6249260134381462,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6824194696215495,
+     "ROC-AUC NO": 0.7058093769063576,
+     "<30 against >30": 0.6264758512907951,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6842901594808402,
+     "ROC-AUC NO": 0.7061677857912686,
+     "<30 against >30": 0.6253492525044576,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.681649042392608,
+     "ROC-AUC NO": 0.7042549995080909,
+     "<30 against >30": 0.6196890416096907,
+     "converged": true
+    }
+   },
+   "only rare, power 0.0": {
+    "0.03": {
+     "ROC-AUC <30": 0.674469285614441,
+     "ROC-AUC NO": 0.6979580115265748,
+     "<30 against >30": 0.6224377255242668,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6748342469686813,
+     "ROC-AUC NO": 0.6981373599951042,
+     "<30 against >30": 0.6226527089517355,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6758258565233732,
+     "ROC-AUC NO": 0.6985353040373017,
+     "<30 against >30": 0.6232999527984466,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6773716688787903,
+     "ROC-AUC NO": 0.6987326077563778,
+     "<30 against >30": 0.6242201307973851,
+     "converged": true
+    }
+   },
+   "only rare, power 1.0": {
+    "0.1": {
+     "ROC-AUC <30": 0.6749688914465631,
+     "ROC-AUC NO": 0.6982092410081552,
+     "<30 against >30": 0.6228055367865544,
+     "converged": true
+    },
+    "0.03": {
+     "ROC-AUC <30": 0.6761790391149871,
+     "ROC-AUC NO": 0.6986821746261657,
+     "<30 against >30": 0.6236778557436737,
+     "converged": true
+    },
+    "0.01": {
+     "ROC-AUC <30": 0.6778746100237991,
+     "ROC-AUC NO": 0.6987830888952813,
+     "<30 against >30": 0.6247248678486474,
+     "converged": true
+    },
+    "0.003": {
+     "ROC-AUC <30": 0.6776297499813404,
+     "ROC-AUC NO": 0.6963274803417312,
+     "<30 against >30": 0.6232344333114833,
+     "converged": true
+    },
+    "0.001": {
+     "ROC-AUC <30": 0.6707489694484139,
+     "ROC-AUC NO": 0.6902554730898263,
+     "<30 against >30": 0.6144734763814099,
+     "converged": true
+    }
+   },
+   "second and third reason": {
+    "counted, caution 10": {
+     "ROC-AUC <30": 0.6856546029300994,
+     "ROC-AUC NO": 0.7042004616347726,
+     "<30 against >30": 0.6322961529740112
+    },
+    "divided, strength by trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.6782448898499398,
+      "ROC-AUC NO": 0.7018603739946665,
+      "<30 against >30": 0.6248448977139128,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6823219042076505,
+      "ROC-AUC NO": 0.7047103139363937,
+      "<30 against >30": 0.6278258432403843,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.686395102486653,
+      "ROC-AUC NO": 0.7061571878726637,
+      "<30 against >30": 0.630303198497746,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6863411064753268,
+      "ROC-AUC NO": 0.7033428343733636,
+      "<30 against >30": 0.6276876177649706,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6782343730975946,
+      "ROC-AUC NO": 0.6968948110490131,
+      "<30 against >30": 0.6177700163561716,
+      "converged": true
+     }
+    },
+    "divided, strength by root of trust": {
+     "0.1": {
+      "ROC-AUC <30": 0.6778442015855897,
+      "ROC-AUC NO": 0.7015912012647121,
+      "<30 against >30": 0.6245773916638724,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.681755081304111,
+      "ROC-AUC NO": 0.7044003098144876,
+      "<30 against >30": 0.6273785217488764,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6858657192214622,
+      "ROC-AUC NO": 0.7058602421147915,
+      "<30 against >30": 0.6297898223542704,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6855113948110224,
+      "ROC-AUC NO": 0.7026668239911481,
+      "<30 against >30": 0.6263356380596508,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6759270877766612,
+      "ROC-AUC NO": 0.6954031089972406,
+      "<30 against >30": 0.6154428895607503,
+      "converged": true
+     }
+    },
+    "divided, strength by trust dealt at random": {
+     "0.1": {
+      "ROC-AUC <30": 0.6774587175403443,
+      "ROC-AUC NO": 0.7020514605882191,
+      "<30 against >30": 0.6241984183886365,
+      "converged": true
+     },
+     "0.03": {
+      "ROC-AUC <30": 0.6793772736467374,
+      "ROC-AUC NO": 0.7038848645003297,
+      "<30 against >30": 0.6257204276610582,
+      "converged": true
+     },
+     "0.01": {
+      "ROC-AUC <30": 0.6808157850803702,
+      "ROC-AUC NO": 0.7046209937662274,
+      "<30 against >30": 0.6263032988029582,
+      "converged": true
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6794490579934589,
+      "ROC-AUC NO": 0.7029092558800475,
+      "<30 against >30": 0.6224666244345027,
+      "converged": true
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6735817919079661,
+      "ROC-AUC NO": 0.698553559342169,
+      "<30 against >30": 0.6140979434526308,
+      "converged": true
+     }
+    },
+    "fitted together at penalty 0.001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.6845337875608815,
+     "ROC-AUC NO": 0.7064462842095082,
+     "<30 against >30": 0.6301298814884744,
+     "converged": true
+    },
+    "fitted together at penalty 0.0001, undivided, then one weight per pair": {
+     "ROC-AUC <30": 0.6858118434015912,
+     "ROC-AUC NO": 0.70554681737363,
+     "<30 against >30": 0.6306397408333497,
+     "converged": true
+    }
+   },
+   "average absolute addition for <30 by rows behind": {
+    "1 to 10": 0.0147828981349409,
+    "10 to 100": 0.024122419460645975,
+    "100 to 1000": 0.014453763602893188,
+    "1000 to 1000000000": 0.004527283960691035
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.004900340060715824,
+    -0.002758436918392282,
+    -0.0026997592571362805,
+    0.005433897863611925,
+    0.007307452807670312
+   ],
+   "recall NO": [
+    0.011649108589951385,
+    0.017534968578957977,
+    0.007595705894267724,
+    -0.024620060790273568,
+    -0.023093284715891893
+   ],
+   "F1 NO": [
+    0.004373192151349015,
+    0.008491122160429687,
+    0.003138159675135088,
+    -0.011131251161926037,
+    -0.010090653191345722
+   ],
+   "F2 NO": [
+    0.008945471547506356,
+    0.014149206272863757,
+    0.0059532585817908545,
+    -0.01954983195688187,
+    -0.01833341422723289
+   ],
+   "ROC-AUC NO": [
+    -0.001153664336369653,
+    3.3602706660973425e-05,
+    -0.0015299067935665711,
+    -0.0025320274148258326,
+    -0.002107209480775585
+   ],
+   "precision >30": [
+    -0.0052436780717741716,
+    0.005994397959384334,
+    -0.002397909421598454,
+    -0.004072359397711722,
+    -0.00530775818220891
+   ],
+   "recall >30": [
+    0.01468750000000002,
+    -0.018553164951668255,
+    0.028647463994990574,
+    -0.0001563966218329771,
+    -0.04239011418739247
+   ],
+   "F1 >30": [
+    0.005675965763931867,
+    -0.00775477257677315,
+    0.014362233926649426,
+    -0.0019257423921735795,
+    -0.025257673545905468
+   ],
+   "F2 >30": [
+    0.01128628253784364,
+    -0.014538812909311527,
+    0.023201369400569605,
+    -0.0008239910506978587,
+    -0.03584259323558503
+   ],
+   "ROC-AUC >30": [
+    -0.0014374868972747423,
+    0.00048007878891676015,
+    -0.002316423655243316,
+    -0.0011820659640595643,
+    -0.0017334406482506504
+   ],
+   "precision <30": [
+    0.009129612513657487,
+    -0.002694166910806456,
+    0.01046837657278965,
+    -0.006231628453850668,
+    -0.012921351853601687
+   ],
+   "recall <30": [
+    -0.03848027277155386,
+    -0.0014548981571289588,
+    -0.03674669279764825,
+    0.028389623103279527,
+    0.07233626588465297
+   ],
+   "F1 <30": [
+    -0.002085947332336413,
+    -0.002617022224410792,
+    -0.0004311935619931151,
+    0.0024195871884504783,
+    0.006941192595544432
+   ],
+   "F2 <30": [
+    -0.018258258750293077,
+    -0.0021840457407597547,
+    -0.016456933460304468,
+    0.014235271828631268,
+    0.03574535512399463
+   ],
+   "ROC-AUC <30": [
+    -1.8050424804627596e-05,
+    0.0016692305125864948,
+    0.0008608725891092739,
+    -0.0018037248348889978,
+    0.0007492134370681303
+   ],
+   "macro-F1": [
+    0.0026544035276482303,
+    -0.0006268908802514739,
+    0.0056897333465971145,
+    -0.003545802121883046,
+    -0.009469044713902197
+   ],
+   "accuracy": [
+    0.007094133697134963,
+    0.002780503761858011,
+    0.00999836092443862,
+    -0.01016004806904458,
+    -0.01916775884665789
+   ],
+   "urgency": [
+    -0.002736366945004065,
+    -0.00048256538570101704,
+    0.0003478200471599968,
+    0.0003927594248439581,
+    0.0001323427955811085
+   ]
+  },
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.002916370853849326,
+    -0.005820199477360344,
+    -0.00031140686878394774,
+    -0.0005165289256198191,
+    0.01214442107381275
+   ],
+   "recall NO": [
+    0.003950567260940008,
+    0.0365903101560916,
+    0.01488758355276476,
+    0.007902735562310026,
+    -0.03443735440089135
+   ],
+   "F1 NO": [
+    0.003498928047197536,
+    0.018082629899696112,
+    0.008358098158013805,
+    0.0042627768661611665,
+    -0.014202291015080748
+   ],
+   "F2 NO": [
+    0.0037835841256060876,
+    0.02973981282930549,
+    0.012492241404067794,
+    0.006562771629408437,
+    -0.026965365165271815
+   ],
+   "ROC-AUC NO": [
+    0.0010654177805735632,
+    0.0024614042420439963,
+    0.002056737048394819,
+    0.0017843197792709597,
+    0.0007021991233204794
+   ],
+   "precision >30": [
+    -0.00024561637824810356,
+    0.013190074175361222,
+    0.00866621032810172,
+    0.006594261239141697,
+    -0.006978210597571144
+   ],
+   "recall >30": [
+    0.02953125000000001,
+    -0.04084814468350484,
+    0.005479023168440789,
+    -0.002815139192993421,
+    -0.029563585171281104
+   ],
+   "F1 >30": [
+    0.016272645071439606,
+    -0.016165451640167194,
+    0.007011442871830864,
+    0.0014954050330623359,
+    -0.019331158391917957
+   ],
+   "F2 >30": [
+    0.024568995294048712,
+    -0.03147121985967716,
+    0.006077996571409172,
+    -0.0011762243073977219,
+    -0.02569731386243046
+   ],
+   "ROC-AUC >30": [
+    0.0009316692872116672,
+    0.0018195128572074948,
+    0.0032245731413627077,
+    0.003273380113423152,
+    0.0007346764653801685
+   ],
+   "precision <30": [
+    0.004262325470378275,
+    -0.005575873569317047,
+    -0.0031929285235952343,
+    0.0017419143411732119,
+    -0.02063119755911519
+   ],
+   "recall <30": [
+    -0.03994154895275209,
+    0.002424830261881672,
+    -0.02400783929446354,
+    0.003426333822809602,
+    0.06304985337243402
+   ],
+   "F1 <30": [
+    -0.006641139367076276,
+    -0.004012800555021068,
+    -0.00896946574647356,
+    0.0023116218074142325,
+    -0.0016640526884469375
+   ],
+   "F2 <30": [
+    -0.021656474175746343,
+    -0.0012693944749398445,
+    -0.016038145774625034,
+    0.002873418359631008,
+    0.026657478282419766
+   ],
+   "ROC-AUC <30": [
+    -0.002597465109696162,
+    6.079949096438053e-05,
+    -0.005851119568221819,
+    -0.002198309392815956,
+    -0.0017920846474768215
+   ],
+   "macro-F1": [
+    0.004376811250520363,
+    -0.0006985407651640685,
+    0.002133358427790333,
+    0.002689934568879171,
+    -0.011732500698481862
+   ],
+   "accuracy": [
+    0.007967257844474718,
+    0.005670046886926183,
+    0.007266568322133016,
+    0.003659802261430034,
+    -0.021843599825251192
+   ],
+   "urgency": [
+    -0.000628300352369715,
+    0.00021592792819635775,
+    -0.00022286824826012186,
+    0.002877200086284837,
+    -0.002291990374859665
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6902670310887664,
+   "recall NO": 0.610822269161891,
+   "F1 NO": 0.6480148961148178,
+   "F2 NO": 0.6251541329996657,
+   "ROC-AUC NO": 0.7061272196126998,
+   "precision >30": 0.473634019794285,
+   "recall >30": 0.43087527929091773,
+   "F1 >30": 0.4510999947027104,
+   "F2 >30": 0.43871330373064643,
+   "ROC-AUC >30": 0.6684182577804361,
+   "precision <30": 0.2155098867994826,
+   "recall <30": 0.39469555694903313,
+   "F1 <30": 0.2784310081821212,
+   "F2 <30": 0.3379968820644275,
+   "ROC-AUC <30": 0.6849063784546705,
+   "macro-F1": 0.45918196633321645,
+   "accuracy": 0.5237925622460815,
+   "urgency": 0.47903725762731864
+  },
+  "training urgency": 0.5131207158383433,
+  "urgency differences": {
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": -0.00046920201262400373,
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": -1.0006192201661435e-05
+  }
+ },
+ "number_of_models": 75,
+ "margin": 0.014134426536822788
+}

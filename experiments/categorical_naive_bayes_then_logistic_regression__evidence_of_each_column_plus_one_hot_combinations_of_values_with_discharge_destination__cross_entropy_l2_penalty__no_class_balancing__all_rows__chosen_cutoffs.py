@@ -126,6 +126,116 @@ def predict(model, X):
     return np.array(CLASSES)[(p * model["factors"]).argmax(1)], p
 
 
+# ---- Added later, only for explain: three more reasons why fitted combinations fall behind counted evidence. ----
+RARE = 100                                                  # training rows behind a combination
+PULLS = [1e-2, 3e-3, 1e-3, 3e-4, 1e-4, 3e-5]      # per row, as PENALTIES: how strongly a separately fitted combination is pulled towards 0
+
+
+def places(cells, codes):
+    """Rows x pairs: the number of the combination, or -1 if it was not seen in training."""
+    return np.column_stack([t[cells.place(codes, q)] for t, q in zip(cells.known, cells.pairs)])
+
+
+def contributions(W, at):
+    """Rows x pairs x classes: what every combination adds to the scores. Unseen combinations add nothing."""
+    return np.vstack([W, np.zeros(3)])[at].astype(np.float32)
+
+
+def fitted_alone(at, width, offset, k, pull):
+    """Each combination gets three weights fitted on its own rows, with the score of the single columns kept fixed and no other pair present.
+    Combinations of one pair share no rows, so each is a small ridge problem, solved with Newton's method. Pull is the penalty times the rows."""
+    W, hot, worst = np.zeros((width, 3)), np.eye(3)[k], 0.0
+    for col in at.T:
+        used, inside = np.unique(col[col >= 0], return_inverse=True)
+        rows, m = np.flatnonzero(col >= 0), len(used)
+        u, o, h = np.zeros((m, 3)), offset[rows], hot[rows]
+        for step in range(30):
+            p = bayes.softmax(o + u[inside])
+            g = np.column_stack([np.bincount(inside, (p - h)[:, c], m) for c in range(3)]) + pull * u
+            if np.abs(g).max() < 1e-3:
+                break
+            H = np.empty((m, 3, 3))
+            for a in range(3):
+                for b in range(3):
+                    H[:, a, b] = np.bincount(inside, p[:, a] * ((a == b) - p[:, b]), m) + pull * (a == b)
+            move = np.linalg.solve(H, g[:, :, None])[:, :, 0]
+            u -= move * np.minimum(1, 1.5 / np.maximum(np.abs(move).max(1, keepdims=True), 1e-9))
+        worst = max(worst, float(np.abs(g).max()))
+        W[used] = u
+    return W, worst
+
+
+def without_group(data, g):
+    """Evidence of the single columns for the rows outside group g, counted without group g and without each row's own group, and the weights learned on it.
+    data["E"] must not be used here: it is counted with the classes of group g, so combinations fitted on top of it would already know, with the wrong sign, what they are tested on."""
+    codes, k, groups, E = data["codes"], data["k"], data["groups"], np.zeros_like(data["E"])
+    for h in range(groups.max() + 1):
+        if h != g:
+            rows, own = (groups != g) & (groups != h), groups == h
+            E[own] = bayes.column_evidence(codes[rows], k[rows], data["encoder"].sizes, codes[own])
+    rest = groups != g
+    w, bias, _ = bayes.fit_weights(E[rest], k[rest], E.shape[1], 0)
+    return E.astype(float), w, bias
+
+
+def more_reasons(f, both, E, V, single, trust_penalty):
+    """Criteria, written before the run. Gap = ROC-AUC of <30 of counted evidence minus that of this model.
+    (a) Together or separately: rejected unless weights fitted separately beat weights fitted together by at least half of the gap, when both then get one learned weight per pair.
+        The step from this model to 'fitted together, then one weight per pair' shows what a learned trust adds without any other change.
+    (b) Classes tied by one weight per pair: rejected unless three weights per pair (one per class) lose at least half of the gap.
+    (c) The penalty silences rare combinations, which counting keeps: rejected unless the gap falls by at least half when combinations with under 100 rows are taken from both models."""
+    m, y, data = f.model, f.y_valid.to_numpy(), f.model["data"]
+    cells, k, groups, codes, size, penalty = data["combinations"], data["k"], data["groups"], data["codes"], data["E"].shape[1], m["penalty"]
+    at, new = places(cells, codes), places(cells, data["encoder"](f.X_valid))
+    A, N, D = cells(codes), cells(data["encoder"](f.X_valid)), data["E"].astype(float)
+    late = f.y_train.to_numpy()
+
+    def weigh(pairs_train, pairs_new):
+        """One weight per pair, learned on evidence of patients that were not used for it, exactly as for counted evidence."""
+        e = np.concatenate([data["E"], pairs_train], axis=1).astype(np.float32)
+        w, bias, success = bayes.fit_weights(e, k, size, trust_penalty)
+        p = bayes.scores_of(np.concatenate([single, pairs_new], axis=1).astype(np.float32), w, bias).astype(float)
+        return {**both(p), "converged": success, "training rows, evidence of other patients": counted.ranking(late, bayes.scores_of(e, w, bias).astype(float))["ROC-AUC <30"],
+                "average weight of a pair": float(w[size:size + len(cells.pairs)].mean())}
+
+    found = {}
+    # (a) Fitted together, then trusted per pair; and fitted separately, then trusted per pair.
+    unseen, ok, apart = np.zeros((*at.shape, 3), dtype=np.float32), [], [without_group(data, g) for g in range(groups.max() + 1)]
+    for g in range(groups.max() + 1):
+        rest = groups != g
+        own, w, bias = apart[g]
+        v, success = train(own[rest], A[rest], k[rest], penalty, start_of(None, w, bias, cells.width))
+        unseen[~rest] = contributions(v[size + 2:].reshape(-1, 3), at[~rest])
+        ok.append(success)
+    found["fitted together, then one weight per pair"] = {**weigh(unseen, contributions(m["weights"][size + 2:].reshape(-1, 3), new)), "fits converged": all(ok)}
+    offset, separate = np.einsum("njk,j->nk", D, data["w"]) + data["bias"], {}
+    for pull in PULLS:
+        worst = []
+        for g in range(groups.max() + 1):
+            rest = groups != g
+            own, w, bias = apart[g]
+            W, bad = fitted_alone(at[rest], cells.width, np.einsum("njk,j->nk", own[rest], w) + bias, k[rest], pull * rest.sum())
+            unseen[~rest] = contributions(W, at[~rest])
+            worst.append(bad)
+        W, bad = fitted_alone(at, cells.width, offset, k, pull * len(k))
+        separate[str(pull)] = {**weigh(unseen, contributions(W, new)), "largest gradient left": max(*worst, bad)}
+        separate[str(pull)]["without a weight per pair, simply added"] = both(bayes.softmax(np.einsum("njk,j->nk", single, data["w"]) + data["bias"] + contributions(W, new).sum(1)).astype(float))["ROC-AUC <30"]
+    found["fitted separately, then one weight per pair"] = separate
+    best = max(separate, key=lambda r: separate[r]["training rows, evidence of other patients"])
+    found["fitted separately, pull chosen on the training rows"] = {"pull": best, **separate[best]}
+    # (b) Counted evidence with one weight per pair and class.
+    split = lambda M: (M[:, size:, :, None] * np.eye(3, dtype=np.float32)).reshape(len(M), -1, 3)
+    found["counted, three weights per pair"] = weigh(split(E), split(V))
+    # (c) Without the rare combinations, and with only them.
+    rows = np.asarray(A.sum(0)).ravel()
+    many, many_new = np.append(rows, 0)[at] >= RARE, np.append(rows, 0)[new] >= RARE
+    found["share of entries with a rare combination"] = float(1 - many_new.mean())
+    for label, keep, i, j in (("without rare combinations", rows >= RARE, many, many_new), ("only rare combinations", rows < RARE, ~many, ~many_new)):
+        v, success = train(D, A[:, keep], k, penalty, start_of(None, data["w"], data["bias"], int(keep.sum())))
+        found[label] = {"counted": weigh(E[:, size:] * i[:, :, None], V[:, size:] * j[:, :, None]), "fitted": {**both(scores(single, N[:, keep], v)), "converged": success}}
+    return found
+
+
 def explain(folds):
     out, rng = {}, np.random.default_rng(SEED)
     for f in folds:
@@ -153,5 +263,6 @@ def explain(folds):
         found["counted evidence plus fitted combinations"] = {str(r): both(p) for r, (_, _, p) in path(more, cells(codes), cells(new), V).items()}
         found["pairs trusted most"] = {" & ".join(data["encoder"].columns[c] for c in cells.pairs[i]): trust[i] for i in np.argsort(-trust)[:8]}
         found["pairs with no trust"] = int((trust == 0).sum())
+        found["three more reasons"] = more_reasons(f, both, E, V, single, TRUST_PENALTY)
         out[f"fold {f.number}"] = found
     return out

@@ -16,8 +16,8 @@
   5
  ],
  "machine": "laptop",
- "seconds": 1190.0,
- "peak_memory_gb": 1.53,
+ "seconds": 1837.1,
+ "peak_memory_gb": 2.25,
  "scores": [
   {
    "precision NO": 0.6981961147086031,
@@ -247,11 +247,11 @@
   18312
  ],
  "seconds_per_fold": [
-  91.8,
-  89.1,
-  89.8,
-  89.5,
-  84.3
+  125.5,
+  121.1,
+  115.0,
+  112.2,
+  103.1
  ],
  "explain": {
   "fold 1": {
@@ -455,7 +455,145 @@
     "discharge_disposition_id & diag_1": 1.273703143576064,
     "discharge_disposition_id & admission_source_id": 1.2245280892696966
    },
-   "pairs with no trust": 11
+   "pairs with no trust": 11,
+   "three more reasons": {
+    "fitted together, then one weight per pair": {
+     "ROC-AUC <30": 0.6960840546319006,
+     "ROC-AUC NO": 0.70953460415404,
+     "<30 against >30": 0.645092737761812,
+     "ROC-AUC <30, not sent home": 0.6910417055220005,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6805560316241047,
+     "average weight of a pair": 0.20529513673032398,
+     "fits converged": true
+    },
+    "fitted separately, then one weight per pair": {
+     "0.01": {
+      "ROC-AUC <30": 0.6927312256424036,
+      "ROC-AUC NO": 0.7073047009290191,
+      "<30 against >30": 0.6423048967973697,
+      "ROC-AUC <30, not sent home": 0.683387515601911,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6772662449563079,
+      "average weight of a pair": 0.0697462362213531,
+      "largest gradient left": 0.0008399877427365254,
+      "without a weight per pair, simply added": 0.5727357433374476
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6959817090226021,
+      "ROC-AUC NO": 0.7090776010780172,
+      "<30 against >30": 0.6457245874939114,
+      "ROC-AUC <30, not sent home": 0.6907917880148631,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6800906179225031,
+      "average weight of a pair": 0.06139210433919187,
+      "largest gradient left": 0.0009903442842720267,
+      "without a weight per pair, simply added": 0.5675500927725979
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.69829063674475,
+      "ROC-AUC NO": 0.710431270169443,
+      "<30 against >30": 0.6478874284583536,
+      "ROC-AUC <30, not sent home": 0.6963413339454543,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6823399067511277,
+      "average weight of a pair": 0.05238383823389539,
+      "largest gradient left": 0.0009915063880185926,
+      "without a weight per pair, simply added": 0.5660234399284257
+     },
+     "0.0003": {
+      "ROC-AUC <30": 0.6995649428540913,
+      "ROC-AUC NO": 0.7112055965476759,
+      "<30 against >30": 0.6486851939235265,
+      "ROC-AUC <30, not sent home": 0.6994608553433855,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6838753753954755,
+      "average weight of a pair": 0.04373595940425645,
+      "largest gradient left": 5.558828675855665e-05,
+      "without a weight per pair, simply added": 0.5640742035901127
+     },
+     "0.0001": {
+      "ROC-AUC <30": 0.6999728285728106,
+      "ROC-AUC NO": 0.7113149700287662,
+      "<30 against >30": 0.6488375624086702,
+      "ROC-AUC <30, not sent home": 0.7005349841470238,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6846501838378306,
+      "average weight of a pair": 0.03754836146622694,
+      "largest gradient left": 0.0008885382760381866,
+      "without a weight per pair, simply added": 0.5624775641900646
+     },
+     "3e-05": {
+      "ROC-AUC <30": 0.7000121323999557,
+      "ROC-AUC NO": 0.7109876524805575,
+      "<30 against >30": 0.6490177103628836,
+      "ROC-AUC <30, not sent home": 0.7008893447914724,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6848408661751598,
+      "average weight of a pair": 0.032616019451732155,
+      "largest gradient left": 0.0009402577989001751,
+      "without a weight per pair, simply added": 0.5607485849424854
+     }
+    },
+    "fitted separately, pull chosen on the training rows": {
+     "pull": "3e-05",
+     "ROC-AUC <30": 0.7000121323999557,
+     "ROC-AUC NO": 0.7109876524805575,
+     "<30 against >30": 0.6490177103628836,
+     "ROC-AUC <30, not sent home": 0.7008893447914724,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6848408661751598,
+     "average weight of a pair": 0.032616019451732155,
+     "largest gradient left": 0.0009402577989001751,
+     "without a weight per pair, simply added": 0.5607485849424854
+    },
+    "counted, three weights per pair": {
+     "ROC-AUC <30": 0.699258534647955,
+     "ROC-AUC NO": 0.7084098320564026,
+     "<30 against >30": 0.6480961169629809,
+     "ROC-AUC <30, not sent home": 0.6981792749236044,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6840336342129919,
+     "average weight of a pair": 0.15780576300355276
+    },
+    "share of entries with a rare combination": 0.03898093213617182,
+    "without rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.6978920905493126,
+      "ROC-AUC NO": 0.7084907327215544,
+      "<30 against >30": 0.6469419371042378,
+      "ROC-AUC <30, not sent home": 0.6955164053197136,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6823528881649845,
+      "average weight of a pair": 0.1166810296703016
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6973639884027069,
+      "ROC-AUC NO": 0.7114684068702125,
+      "<30 against >30": 0.6439980744641988,
+      "ROC-AUC <30, not sent home": 0.6959014676556246,
+      "converged": true
+     }
+    },
+    "only rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.6918481916767127,
+      "ROC-AUC NO": 0.7040884231447756,
+      "<30 against >30": 0.6396151592182173,
+      "ROC-AUC <30, not sent home": 0.6809706899272628,
+      "converged": true,
+      "training rows, evidence of other patients": 0.676149982183197,
+      "average weight of a pair": 0.06786454803459362
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6908320395698839,
+      "ROC-AUC NO": 0.7041705820783085,
+      "<30 against >30": 0.6384022999878226,
+      "ROC-AUC <30, not sent home": 0.6789788100942571,
+      "converged": true
+     }
+    }
+   }
   },
   "fold 2": {
    "chosen": {
@@ -658,7 +796,145 @@
     "discharge_disposition_id & diag_1": 1.36860783465979,
     "discharge_disposition_id & admission_source_id": 1.2442988693970025
    },
-   "pairs with no trust": 9
+   "pairs with no trust": 9,
+   "three more reasons": {
+    "fitted together, then one weight per pair": {
+     "ROC-AUC <30": 0.6875495094336026,
+     "ROC-AUC NO": 0.7067943094378308,
+     "<30 against >30": 0.6284076539650019,
+     "ROC-AUC <30, not sent home": 0.6661113660032189,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6782121765472435,
+     "average weight of a pair": 0.1815772000291118,
+     "fits converged": true
+    },
+    "fitted separately, then one weight per pair": {
+     "0.01": {
+      "ROC-AUC <30": 0.6877919626707212,
+      "ROC-AUC NO": 0.70620825910045,
+      "<30 against >30": 0.6278334674664448,
+      "ROC-AUC <30, not sent home": 0.667003033216083,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6776889567697988,
+      "average weight of a pair": 0.07081291699548911,
+      "largest gradient left": 0.0007481324586926519,
+      "without a weight per pair, simply added": 0.5716124465881983
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6902268318490433,
+      "ROC-AUC NO": 0.7078059183239458,
+      "<30 against >30": 0.6300804617203456,
+      "ROC-AUC <30, not sent home": 0.6720363937379077,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6809403488809012,
+      "average weight of a pair": 0.06189074334357296,
+      "largest gradient left": 0.0009948044319685323,
+      "without a weight per pair, simply added": 0.5652557868246519
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6921969319641482,
+      "ROC-AUC NO": 0.7090340195237227,
+      "<30 against >30": 0.63229758980794,
+      "ROC-AUC <30, not sent home": 0.6761518392286237,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6832828172650701,
+      "average weight of a pair": 0.051706303253496094,
+      "largest gradient left": 0.000993216166555122,
+      "without a weight per pair, simply added": 0.5614082008116925
+     },
+     "0.0003": {
+      "ROC-AUC <30": 0.6935621352328433,
+      "ROC-AUC NO": 0.7098644966668508,
+      "<30 against >30": 0.6337199754295965,
+      "ROC-AUC <30, not sent home": 0.6795546488679148,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6845937760729943,
+      "average weight of a pair": 0.04242253283585446,
+      "largest gradient left": 0.000140277974695735,
+      "without a weight per pair, simply added": 0.5571037994170875
+     },
+     "0.0001": {
+      "ROC-AUC <30": 0.694203374744112,
+      "ROC-AUC NO": 0.7101795489478788,
+      "<30 against >30": 0.634177872905928,
+      "ROC-AUC <30, not sent home": 0.6819750618416803,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6849412075133827,
+      "average weight of a pair": 0.036438259811996845,
+      "largest gradient left": 0.0009315823121465172,
+      "without a weight per pair, simply added": 0.5551481172116477
+     },
+     "3e-05": {
+      "ROC-AUC <30": 0.6944723998312747,
+      "ROC-AUC NO": 0.7101301493816099,
+      "<30 against >30": 0.633889116224602,
+      "ROC-AUC <30, not sent home": 0.6834076161761814,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6845533154364417,
+      "average weight of a pair": 0.03203531733122803,
+      "largest gradient left": 0.0009795240835728247,
+      "without a weight per pair, simply added": 0.5540361210341812
+     }
+    },
+    "fitted separately, pull chosen on the training rows": {
+     "pull": "0.0001",
+     "ROC-AUC <30": 0.694203374744112,
+     "ROC-AUC NO": 0.7101795489478788,
+     "<30 against >30": 0.634177872905928,
+     "ROC-AUC <30, not sent home": 0.6819750618416803,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6849412075133827,
+     "average weight of a pair": 0.036438259811996845,
+     "largest gradient left": 0.0009315823121465172,
+     "without a weight per pair, simply added": 0.5551481172116477
+    },
+    "counted, three weights per pair": {
+     "ROC-AUC <30": 0.6929263471213035,
+     "ROC-AUC NO": 0.7074948959760652,
+     "<30 against >30": 0.6344552123945648,
+     "ROC-AUC <30, not sent home": 0.6782430165631319,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6850115525240968,
+     "average weight of a pair": 0.16255169094991892
+    },
+    "share of entries with a rare combination": 0.03665497663261086,
+    "without rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.6918943345955956,
+      "ROC-AUC NO": 0.7070374925846838,
+      "<30 against >30": 0.6319586277230004,
+      "ROC-AUC <30, not sent home": 0.675251068726195,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6834026008086659,
+      "average weight of a pair": 0.12032403211836033
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6912025728223595,
+      "ROC-AUC NO": 0.7099783392887056,
+      "<30 against >30": 0.6281864175026924,
+      "ROC-AUC <30, not sent home": 0.6728065320350828,
+      "converged": true
+     }
+    },
+    "only rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.68630364117755,
+      "ROC-AUC NO": 0.7033166445470771,
+      "<30 against >30": 0.6286465832954524,
+      "ROC-AUC <30, not sent home": 0.6649353727129501,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6764651361464546,
+      "average weight of a pair": 0.06978446904856521
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6845898760059768,
+      "ROC-AUC NO": 0.7027730938607545,
+      "<30 against >30": 0.627318862079405,
+      "ROC-AUC <30, not sent home": 0.6605586628117269,
+      "converged": true
+     }
+    }
+   }
   },
   "fold 3": {
    "chosen": {
@@ -861,7 +1137,145 @@
     "discharge_disposition_id & medical_specialty": 1.3261919509488165,
     "age & discharge_disposition_id": 1.291697400339729
    },
-   "pairs with no trust": 6
+   "pairs with no trust": 6,
+   "three more reasons": {
+    "fitted together, then one weight per pair": {
+     "ROC-AUC <30": 0.6646778490218748,
+     "ROC-AUC NO": 0.6985436718575273,
+     "<30 against >30": 0.6120758023449774,
+     "ROC-AUC <30, not sent home": 0.6361814885810687,
+     "converged": true,
+     "training rows, evidence of other patients": 0.68482728502082,
+     "average weight of a pair": 0.18836277017032182,
+     "fits converged": true
+    },
+    "fitted separately, then one weight per pair": {
+     "0.01": {
+      "ROC-AUC <30": 0.6640923845571153,
+      "ROC-AUC NO": 0.6978463459857582,
+      "<30 against >30": 0.6113795249974152,
+      "ROC-AUC <30, not sent home": 0.6358861340075295,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6847629623108624,
+      "average weight of a pair": 0.07088075208343717,
+      "largest gradient left": 0.0009704899017606294,
+      "without a weight per pair, simply added": 0.5542779670306858
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6676826327052284,
+      "ROC-AUC NO": 0.6993527510579198,
+      "<30 against >30": 0.6140169880014493,
+      "ROC-AUC <30, not sent home": 0.644061249509861,
+      "converged": true,
+      "training rows, evidence of other patients": 0.687681504138851,
+      "average weight of a pair": 0.0628448354034187,
+      "largest gradient left": 0.000987490183799622,
+      "without a weight per pair, simply added": 0.5515403060287112
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6707892520149142,
+      "ROC-AUC NO": 0.7004523696884217,
+      "<30 against >30": 0.6159027199762417,
+      "ROC-AUC <30, not sent home": 0.6518420105765351,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6898298440697945,
+      "average weight of a pair": 0.053798722599216045,
+      "largest gradient left": 0.0009969917528884764,
+      "without a weight per pair, simply added": 0.5514674242594516
+     },
+     "0.0003": {
+      "ROC-AUC <30": 0.6727042137232123,
+      "ROC-AUC NO": 0.7012393889908084,
+      "<30 against >30": 0.6165943953585192,
+      "ROC-AUC <30, not sent home": 0.6570070517212965,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6910317838767133,
+      "average weight of a pair": 0.04500893835201681,
+      "largest gradient left": 7.561044756876356e-05,
+      "without a weight per pair, simply added": 0.5488938150282991
+     },
+     "0.0001": {
+      "ROC-AUC <30": 0.6732521074702096,
+      "ROC-AUC NO": 0.7014707175399955,
+      "<30 against >30": 0.6163026307594746,
+      "ROC-AUC <30, not sent home": 0.6588340627718944,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6914741823056031,
+      "average weight of a pair": 0.038896983873713105,
+      "largest gradient left": 0.0008321242230882042,
+      "without a weight per pair, simply added": 0.5471081664881129
+     },
+     "3e-05": {
+      "ROC-AUC <30": 0.6729878169038824,
+      "ROC-AUC NO": 0.7012340061834519,
+      "<30 against >30": 0.6154268767658124,
+      "ROC-AUC <30, not sent home": 0.6588433346623044,
+      "converged": true,
+      "training rows, evidence of other patients": 0.691508821500824,
+      "average weight of a pair": 0.034170254503646726,
+      "largest gradient left": 0.0009439736198098014,
+      "without a weight per pair, simply added": 0.5456477291167519
+     }
+    },
+    "fitted separately, pull chosen on the training rows": {
+     "pull": "3e-05",
+     "ROC-AUC <30": 0.6729878169038824,
+     "ROC-AUC NO": 0.7012340061834519,
+     "<30 against >30": 0.6154268767658124,
+     "ROC-AUC <30, not sent home": 0.6588433346623044,
+     "converged": true,
+     "training rows, evidence of other patients": 0.691508821500824,
+     "average weight of a pair": 0.034170254503646726,
+     "largest gradient left": 0.0009439736198098014,
+     "without a weight per pair, simply added": 0.5456477291167519
+    },
+    "counted, three weights per pair": {
+     "ROC-AUC <30": 0.6734901557789821,
+     "ROC-AUC NO": 0.6987075591172225,
+     "<30 against >30": 0.6161722417430772,
+     "ROC-AUC <30, not sent home": 0.6590024522654667,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6910440850518531,
+     "average weight of a pair": 0.15210938084333192
+    },
+    "share of entries with a rare combination": 0.03782101815211136,
+    "without rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.6708320952872943,
+      "ROC-AUC NO": 0.6991286676713131,
+      "<30 against >30": 0.6141325740295146,
+      "ROC-AUC <30, not sent home": 0.6526634701575235,
+      "converged": true,
+      "training rows, evidence of other patients": 0.689776753111864,
+      "average weight of a pair": 0.1229939825736714
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6678407490859951,
+      "ROC-AUC NO": 0.7025841776751285,
+      "<30 against >30": 0.613101196909811,
+      "ROC-AUC <30, not sent home": 0.6449636138120061,
+      "converged": true
+     }
+    },
+    "only rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.6642557734924999,
+      "ROC-AUC NO": 0.6934997771061178,
+      "<30 against >30": 0.6107103225456109,
+      "ROC-AUC <30, not sent home": 0.6378556629865237,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6830349787061564,
+      "average weight of a pair": 0.08605214445823534
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6604770993067887,
+      "ROC-AUC NO": 0.6936167930901478,
+      "<30 against >30": 0.6076360563366454,
+      "ROC-AUC <30, not sent home": 0.6275074855560399,
+      "converged": true
+     }
+    }
+   }
   },
   "fold 4": {
    "chosen": {
@@ -1064,7 +1478,145 @@
     "discharge_disposition_id & diag_1": 1.3536236255345448,
     "discharge_disposition_id & medical_specialty": 1.046643384978661
    },
-   "pairs with no trust": 10
+   "pairs with no trust": 10,
+   "three more reasons": {
+    "fitted together, then one weight per pair": {
+     "ROC-AUC <30": 0.6801325004773177,
+     "ROC-AUC NO": 0.7032544087718988,
+     "<30 against >30": 0.6253022481459384,
+     "ROC-AUC <30, not sent home": 0.6416209857074917,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6843895643528862,
+     "average weight of a pair": 0.21481650217785653,
+     "fits converged": true
+    },
+    "fitted separately, then one weight per pair": {
+     "0.01": {
+      "ROC-AUC <30": 0.6770799851881064,
+      "ROC-AUC NO": 0.7005206597705697,
+      "<30 against >30": 0.6222599778824709,
+      "ROC-AUC <30, not sent home": 0.6359346259774283,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6810408544500293,
+      "average weight of a pair": 0.06695110536997492,
+      "largest gradient left": 0.0009894210518268665,
+      "without a weight per pair, simply added": 0.5646630823906762
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.6796305345066317,
+      "ROC-AUC NO": 0.7019902323905209,
+      "<30 against >30": 0.6241845060630293,
+      "ROC-AUC <30, not sent home": 0.6418412555380342,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6842619795537598,
+      "average weight of a pair": 0.059563289849484634,
+      "largest gradient left": 0.0009387583222988383,
+      "without a weight per pair, simply added": 0.559702861666497
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6810557759763703,
+      "ROC-AUC NO": 0.7028326523818771,
+      "<30 against >30": 0.6251900222782893,
+      "ROC-AUC <30, not sent home": 0.6458725575193248,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6868936082943777,
+      "average weight of a pair": 0.05132212450030999,
+      "largest gradient left": 0.0009805482185285541,
+      "without a weight per pair, simply added": 0.5571976665489324
+     },
+     "0.0003": {
+      "ROC-AUC <30": 0.6818186715570955,
+      "ROC-AUC NO": 0.7030268205169035,
+      "<30 against >30": 0.6260145685405324,
+      "ROC-AUC <30, not sent home": 0.6484299327281982,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6886145727345198,
+      "average weight of a pair": 0.04312363469126196,
+      "largest gradient left": 7.909945299289234e-05,
+      "without a weight per pair, simply added": 0.5560407281326541
+     },
+     "0.0001": {
+      "ROC-AUC <30": 0.682307244946874,
+      "ROC-AUC NO": 0.7028224209976826,
+      "<30 against >30": 0.6269106147757527,
+      "ROC-AUC <30, not sent home": 0.6500625387311578,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6892828328482701,
+      "average weight of a pair": 0.03738414373394953,
+      "largest gradient left": 0.000770009912647307,
+      "without a weight per pair, simply added": 0.5543461302603951
+     },
+     "3e-05": {
+      "ROC-AUC <30": 0.6822617703631634,
+      "ROC-AUC NO": 0.7023569290428288,
+      "<30 against >30": 0.6272577035096688,
+      "ROC-AUC <30, not sent home": 0.6504065965656414,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6892394072188008,
+      "average weight of a pair": 0.03296181608069447,
+      "largest gradient left": 0.000995236203785943,
+      "without a weight per pair, simply added": 0.5517054142623222
+     }
+    },
+    "fitted separately, pull chosen on the training rows": {
+     "pull": "0.0001",
+     "ROC-AUC <30": 0.682307244946874,
+     "ROC-AUC NO": 0.7028224209976826,
+     "<30 against >30": 0.6269106147757527,
+     "ROC-AUC <30, not sent home": 0.6500625387311578,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6892828328482701,
+     "average weight of a pair": 0.03738414373394953,
+     "largest gradient left": 0.000770009912647307,
+     "without a weight per pair, simply added": 0.5543461302603951
+    },
+    "counted, three weights per pair": {
+     "ROC-AUC <30": 0.6826679718564392,
+     "ROC-AUC NO": 0.7016912285935005,
+     "<30 against >30": 0.6265124655686292,
+     "ROC-AUC <30, not sent home": 0.6491829764188404,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6882897085604467,
+     "average weight of a pair": 0.15013901028993176
+    },
+    "share of entries with a rare combination": 0.03746940410511723,
+    "without rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.6801295510999492,
+      "ROC-AUC NO": 0.701153060186598,
+      "<30 against >30": 0.6231676600875975,
+      "ROC-AUC <30, not sent home": 0.6438015356690734,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6867052519683163,
+      "average weight of a pair": 0.12154638121333197
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6816947375162486,
+      "ROC-AUC NO": 0.7057619985495933,
+      "<30 against >30": 0.6249294377943345,
+      "ROC-AUC <30, not sent home": 0.6475139621794272,
+      "converged": true
+     }
+    },
+    "only rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.6770297554857818,
+      "ROC-AUC NO": 0.6980569616703767,
+      "<30 against >30": 0.6222510212477403,
+      "ROC-AUC <30, not sent home": 0.63577518824196,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6795572753328786,
+      "average weight of a pair": 0.07052512933592817
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6751863344391692,
+      "ROC-AUC NO": 0.6980193985603289,
+      "<30 against >30": 0.6209844612339241,
+      "ROC-AUC <30, not sent home": 0.631318668399092,
+      "converged": true
+     }
+    }
+   }
   },
   "fold 5": {
    "chosen": {
@@ -1267,7 +1819,145 @@
     "discharge_disposition_id & admission_source_id": 1.2651944952725143,
     "discharge_disposition_id & diag_1": 1.2263645860517196
    },
-   "pairs with no trust": 11
+   "pairs with no trust": 11,
+   "three more reasons": {
+    "fitted together, then one weight per pair": {
+     "ROC-AUC <30": 0.6786139076657991,
+     "ROC-AUC NO": 0.703551936228327,
+     "<30 against >30": 0.6262129323693635,
+     "ROC-AUC <30, not sent home": 0.652628631704087,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6810925625493041,
+     "average weight of a pair": 0.18445951558566134,
+     "fits converged": true
+    },
+    "fitted separately, then one weight per pair": {
+     "0.01": {
+      "ROC-AUC <30": 0.6787859917820294,
+      "ROC-AUC NO": 0.7041702761701168,
+      "<30 against >30": 0.6258819710402339,
+      "ROC-AUC <30, not sent home": 0.6529918676180273,
+      "converged": true,
+      "training rows, evidence of other patients": 0.680898319766475,
+      "average weight of a pair": 0.07299880200546702,
+      "largest gradient left": 0.0007641850956332519,
+      "without a weight per pair, simply added": 0.5701092083601811
+     },
+     "0.003": {
+      "ROC-AUC <30": 0.681752016421999,
+      "ROC-AUC NO": 0.7057826120609572,
+      "<30 against >30": 0.6284876894465001,
+      "ROC-AUC <30, not sent home": 0.6595862614175633,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6838632683065028,
+      "average weight of a pair": 0.06500559290818811,
+      "largest gradient left": 0.000998041104200098,
+      "without a weight per pair, simply added": 0.5646911277912814
+     },
+     "0.001": {
+      "ROC-AUC <30": 0.6842300036574258,
+      "ROC-AUC NO": 0.7066887761092717,
+      "<30 against >30": 0.6308645865873278,
+      "ROC-AUC <30, not sent home": 0.6653087991878848,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6860184911527691,
+      "average weight of a pair": 0.055486667708405636,
+      "largest gradient left": 0.0009819428021735632,
+      "without a weight per pair, simply added": 0.5616597490474526
+     },
+     "0.0003": {
+      "ROC-AUC <30": 0.6858620533820734,
+      "ROC-AUC NO": 0.7068868119608902,
+      "<30 against >30": 0.6320913376816254,
+      "ROC-AUC <30, not sent home": 0.6694452866546736,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6872474253933736,
+      "average weight of a pair": 0.04573623831271075,
+      "largest gradient left": 5.3489319937760627e-05,
+      "without a weight per pair, simply added": 0.5589862403619975
+     },
+     "0.0001": {
+      "ROC-AUC <30": 0.6865480160657514,
+      "ROC-AUC NO": 0.7067179653935829,
+      "<30 against >30": 0.632441335594482,
+      "ROC-AUC <30, not sent home": 0.6715065681168405,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6878093206631781,
+      "average weight of a pair": 0.038856043341710195,
+      "largest gradient left": 0.0007654111958541598,
+      "without a weight per pair, simply added": 0.5573391066097007
+     },
+     "3e-05": {
+      "ROC-AUC <30": 0.6866007200189325,
+      "ROC-AUC NO": 0.7063648014581968,
+      "<30 against >30": 0.632107010371039,
+      "ROC-AUC <30, not sent home": 0.6720144396007999,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6878859285189033,
+      "average weight of a pair": 0.033772328981657135,
+      "largest gradient left": 0.0009491554522556012,
+      "without a weight per pair, simply added": 0.5556077787429151
+     }
+    },
+    "fitted separately, pull chosen on the training rows": {
+     "pull": "3e-05",
+     "ROC-AUC <30": 0.6866007200189325,
+     "ROC-AUC NO": 0.7063648014581968,
+     "<30 against >30": 0.632107010371039,
+     "ROC-AUC <30, not sent home": 0.6720144396007999,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6878859285189033,
+     "average weight of a pair": 0.033772328981657135,
+     "largest gradient left": 0.0009491554522556012,
+     "without a weight per pair, simply added": 0.5556077787429151
+    },
+    "counted, three weights per pair": {
+     "ROC-AUC <30": 0.685207941434069,
+     "ROC-AUC NO": 0.703617300061534,
+     "<30 against >30": 0.6329008894289468,
+     "ROC-AUC <30, not sent home": 0.6701997572937277,
+     "converged": true,
+     "training rows, evidence of other patients": 0.6874716864760645,
+     "average weight of a pair": 0.15643805243656728
+    },
+    "share of entries with a rare combination": 0.040735713245542815,
+    "without rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.6840614952369929,
+      "ROC-AUC NO": 0.7040528349090207,
+      "<30 against >30": 0.6302820977061451,
+      "ROC-AUC <30, not sent home": 0.668484193772735,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6856411249336226,
+      "average weight of a pair": 0.1270516782904949
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6830527884477743,
+      "ROC-AUC NO": 0.7072338307837898,
+      "<30 against >30": 0.6264635424956946,
+      "ROC-AUC <30, not sent home": 0.6626101330242983,
+      "converged": true
+     }
+    },
+    "only rare combinations": {
+     "counted": {
+      "ROC-AUC <30": 0.6766757002564525,
+      "ROC-AUC NO": 0.6986752613746181,
+      "<30 against >30": 0.6245646241559111,
+      "ROC-AUC <30, not sent home": 0.6488177988592356,
+      "converged": true,
+      "training rows, evidence of other patients": 0.6799383095357016,
+      "average weight of a pair": 0.08676347883983078
+     },
+     "fitted": {
+      "ROC-AUC <30": 0.6748344573037283,
+      "ROC-AUC NO": 0.6981376840537703,
+      "<30 against >30": 0.6226499566745702,
+      "ROC-AUC <30, not sent home": 0.644092737452752,
+      "converged": true
+     }
+    }
+   }
   }
  },
  "warnings": {},
@@ -1561,6 +2251,6 @@
    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_with_one_weight_per_column__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares": 0.009980251446125476
   }
  },
- "number_of_models": 67,
- "margin": 0.014025001766846365
+ "number_of_models": 72,
+ "margin": 0.01409492253609158
 }

@@ -960,6 +960,8 @@ Models:
 - Patients who died, or went to a hospice, are not the source.
 - Combinations with under 100 rows are 4% of the entries but carry a good part of the gain, those with under 1,000 rows (17%) most of it.
 
+**Known weakness found later:** the weights per column and pair used for training patients were learned on evidence that contained their own classes. No validation patient was involved, so gains are not inflated, but they may be slightly too small; the size was not measured.
+
 **What this does not show:** parts overlap and do not add up. Small groups can hardly move the overall ROC-AUC, so "alone +0.0000" does not mean that nothing is learned there. Evidence removed for one destination also changes the weights for the others.
 
 **Ideas this raises:**
@@ -1146,3 +1148,63 @@ Models:
 
 **What this does not show:** the joining weights are learned from predictions of models that had seen the patients of the scored fold, so tiny gains are not reliable. The model was added next to the join, not put in the place of one of its parts.
 **Ideas this raises:** none for the final model.
+
+## evidence_of_pairs_with_discharge_destination__counted_against_fitted_by_what_they_add_to_networks_and_two_questions_model
+
+**Script:** explorations/evidence_of_pairs_with_discharge_destination__counted_against_fitted_by_what_they_add_to_networks_and_two_questions_model.py
+
+**Question:** Joined with the networks and the two questions model, do fitted combinations gain at least three quarters of what counted evidence of the same pairs gains for `<30`? Then the partners only lack the combinations. If they gain less than half, the way of learning matters. Which step between fitting and counting makes the difference?
+
+**What was done:** Mode FOCUS. All rows, 5 folds, 15 minutes on the PC. Each kind of evidence was given to the partners through a logistic regression per question, learned on predictions for patients the added model had not seen. Penalties 0.01 and 0.003 for combinations fitted together (the two values the one-hot experiment chose). The pull for separately fitted ones was chosen on training rows (0.00003 or 0.0001; range 0.01 to 0.00003). Motivated by the one-hot experiment: 75% of the gain *alone* does not show what the *partners* lack. Repairing the evidence in nursing homes was the alternative, but it concerns one destination. Corrected once: fitted combinations had been trained on column evidence that contained the classes they were tested on.
+
+**What we saw:** partners alone: ROC-AUC NO 0.7176, `<30` 0.6890, when 0.6323. Gain when joined (folds above 0):
+
+| Evidence added | `<30` | When | `<30` of that model alone |
+|---|---|---|---|
+| No pairs | -0.0000 (2) | +0.0005 (5) | 0.6762 |
+| Counted | +0.0022 (5) | +0.0027 (5) | 0.6871 |
+| Fitted together, penalty 0.01 | +0.0003 (3) | +0.0006 (4) | 0.6840 |
+| Fitted together, penalty 0.003 | +0.0007 (5) | +0.0007 (4) | 0.6860 |
+| Fitted together, 0.003, then one weight per pair | +0.0004 (4) | +0.0010 (5) | 0.6833 |
+| Fitted separately, then one weight per pair | +0.0018 (5) | +0.0025 (5) | 0.6873 |
+| Counted, and also fitted together, 0.01 | +0.0028 (5) | +0.0033 (5) | - |
+| Counted, and also fitted separately | +0.0021 (5) | +0.0026 (5) | - |
+
+- **An ordinary joint fit gives the partners at most a third of what counting gives (32%),** although alone it looks almost as good.
+- **Separate fitting with one weight per pair gives 82%.** Added on top of counting it brings nothing, so both hold the same knowledge.
+- For NO no evidence gains more than +0.0005.
+
+**What this does not show:** the differences are a few thousandths. Saved partner predictions for training rows come from models that saw classes of the validation fold; this feeds only a few joining weights. Joint fits with weaker penalties were not joined with the partners.
+
+**Ideas this raises:**
+- What still separates counting from separate fitting? (done next)
+- Is the penalty in the wrong place? (first experiment below)
+
+## evidence_of_pairs_with_discharge_destination__by_what_it_is_compared_with_and_by_counting_or_fitting
+
+**Script:** explorations/evidence_of_pairs_with_discharge_destination__by_what_it_is_compared_with_and_by_counting_or_fitting.py
+
+**Question:** Naive Bayes compares the patients of a combination with what its two values predict; a fitted weight compares them with what all columns predict. Naive Bayes takes the logarithm of cautious counts; a fitted weight is pulled by a penalty. Which of the two differences makes counting better?
+
+**What was done:** Mode FOCUS. All rows, 5 folds, 14 minutes on the PC. Both differences were exchanged one at a time, always with one learned weight per pair. Caution (3, 10, 30, 100) or pull (0.001 to 0.00001) was chosen on training rows with evidence of other patients. Motivated by the exploration above: a joint fit gives the partners little and separate fitting only part of the gain, so two differences were left. Giving the combinations as inputs was the alternative, but they had just been shown to add little. Corrected once, for the same leak. *Note for the log: the motivation saved in the script quotes +0.0008 and +0.0011 from the uncorrected run; the corrected values are +0.0007 and +0.0018. The question is unchanged.*
+
+**What we saw** (folds above 0):
+
+| Evidence | `<30`, gain over partners | `<30`, alone | When, gain over partners |
+|---|---|---|---|
+| Naive Bayes | +0.0025 (5) | 0.6876 | +0.0031 (5) |
+| Counted against its two values | +0.0022 (5) | 0.6872 | +0.0027 (5) |
+| Fitted against its two values | +0.0022 (5) | 0.6872 | +0.0026 (5) |
+| Counted against the whole model | +0.0018 (5) | 0.6872 | +0.0025 (5) |
+| Fitted against the whole model | +0.0018 (5) | 0.6872 | +0.0024 (5) |
+
+- **Counting or fitting makes no difference** (at most 0.0001 on average) once each combination is judged alone and each pair has one weight.
+- What it is compared with matters a little, and only when joined: +0.0004 for comparing with the two values.
+- Naive Bayes keeps a further +0.0003 over "counted against its two values". By algebra these two differ mainly in how caution acts on combinations that are more or less common than expected. This was not isolated.
+- Light shrinking is preferred: caution 3 (the edge of the range) in all folds for naive Bayes, and a pull of 0.00003 or 0.0001.
+
+**What this does not show:** the evidence is not identical. For `<30` its correlation with that of naive Bayes is about 0.93 for counting against the two values and about 0.61 for fitting against the whole model, yet they rank equally well alone. Only pairs with the destination were studied. Caution below 3 was not tried.
+
+**Ideas this raises:**
+- Move the penalty from the combination to the pair inside a joint model. (next)
+- Give the evidence to a model that keeps one weight per pair. (last test)

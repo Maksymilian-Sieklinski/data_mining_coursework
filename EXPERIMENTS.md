@@ -4870,7 +4870,7 @@ Not needed
 - Training choices: L2 penalty per row on the weights of the combinations; column weights as in the compared model. Solved with L-BFGS, with weights rescaled by their approximate curvature, which changes the speed only. Combinations never seen in training are zero.
 - Rows used: all
 - Only the treatment of the pairs differs from the compared model. It changes two things that belong together: fitted instead of counted, and three weights per combination instead of one per pair.
-- Time: 20 minutes on the laptop.
+- Time: 31 minutes on the laptop, with the added checks.
 
 ### Model selection
 - What was being chosen: penalty on the combinations, then factors.
@@ -4906,18 +4906,30 @@ Macro-F1: 0.460. Accuracy: 0.526.
 
 ### Status
 - **Prediction: Supported.** ROC-AUC of `<30` is lower than with counted evidence on every fold (average -0.0028, smallest -0.0004).
-- **Reason: Unexplained.** Strength by learned trust closes only about a third of the gap, short of the half required; two further reasons remain to be tested.
+- **Reason: Rejected.** Trust per pair closes only a third of the gap; confirmed instead: the penalty silences rare combinations, which counting keeps.
 
 ### Explanation
 ROC-AUC of `<30` minus the compared model: -0.0026, -0.0016, -0.0067, -0.0004, -0.0025. There is no clear difference in urgency (0.480 against 0.479, folds disagree). Fitted combinations still gain +0.0085 over no pairs on average, on every fold, which is 75% of what counting gains. **So a logistic regression can learn most of this evidence once it is given the combinations.**
 
-- Reason: one common penalty cannot tell informative pairs of columns from noisy ones.
+The checks below use counted evidence refitted inside this script with caution 10 and penalty 0.001. Against it the gap is 0.0025 (0.0021, 0.0016, 0.0061, 0.0004, 0.0023). The criteria for reasons 2 to 4 were written before their first run.
+
+- **Reason 1, one common penalty cannot tell informative pairs of columns from noisy ones:** rejected as the main reason.
   Test: multiply the combinations of each pair by the weight naive Bayes gives that pair, or by the same strengths dealt at random.
-  Result, at the penalties chosen for this model: learned trust +0.0009 (+0.0008, +0.0000, +0.0015, +0.0007, +0.0014), 32% of the gap. Random strengths -0.0031, lower on all folds. It fails the criterion of half of the gap, so it is rejected as the main reason. The trust does carry real information, since random strengths harm.
-- **Part of the gap comes from choosing the penalty by urgency** (seen afterwards, not planned): with 0.003 on every fold, the value inner ROC-AUC would have chosen, the gap halves to -0.0014, still lower on all folds. There, learned trust closes 0.0007, half of that smaller gap, with 4 of 5 folds up. This borderline reading was made after seeing the result and does not replace the planned one.
-- **The penalty does trade silence against noise:** ROC-AUC of `<30` is 0.6840, 0.6860, 0.6853, 0.6804, 0.6723 from the strongest to the weakest penalty. This agrees with the first half of the reason, but any penalised model shows such a curve.
-- **Do counting and fitting hold different things?** Fitted combinations on top of counted evidence, at penalty 0.01, rank `<30` better than counted evidence alone on all folds (+0.0006, +0.0015, +0.0016, +0.0019, +0.0024; average +0.0016). With weak penalties the addition harms (0.6754 against 0.6871 at 0.0001). This best penalty was read from validation folds, so it is an idea and not a result.
-- **What is still missing:** CLAUDE.md allows "Unexplained" only after 3 clearly different reasons were rejected. Only one planned reason was tested, because the session ended. This entry is therefore unfinished. Two untested reasons: (1) counting estimates each table separately, while fitting estimates 9,400 correlated combinations together; (2) one weight shared by the three classes is a stronger restriction than three weights per combination. Both can be added to `explain` and the same experiment run again, which does not count as another test.
+  Result: learned trust +0.0009 (+0.0008, +0.0000, +0.0015, +0.0007, +0.0014), 32% of the gap to the compared model, short of the required half. Random strengths -0.0031, lower on all folds, so the trust does carry real information.
+- **Reason 2, the penalty silences rare combinations, which counting keeps:** confirmed.
+  Test: remove combinations with under 100 training rows (3.8% of the entries) from both models. Rejected unless the gap falls by at least half.
+  Result: the gap falls from 0.0025 to 0.0007, by about 70% (+0.0005, +0.0007, +0.0030, -0.0016, +0.0010). Counting loses 0.0022 without them, this model only 0.0004. With only rare combinations, counting gains +0.0031 over no pairs and fitting +0.0010; counting is ahead on every fold.
+- **Reason 3, fitting all combinations together is worse than estimating them separately:** passed its test, but the result shows it is mostly about how strongly they are shrunk.
+  Test: fit each combination alone on its own rows, or all together, and then learn one weight per pair in both cases. Rejected unless separate beats together by half of the gap.
+  Result: separate, with its pull chosen on training rows, beats together by +0.0058 (all folds) and equals counting (+0.0001, folds disagree). At the *same* penalty as this model the two are equal (-0.0002, folds disagree). The advantage comes from the much weaker pull chosen for separate fitting (0.00003 to 0.0001 against 0.003 to 0.01). Without a weight per pair, simply added, separately fitted combinations fail completely (0.554).
+- **Reason 4, one weight shared by the three classes is a helpful restriction:** rejected.
+  Test: counted evidence with three weights per pair. Rejected unless it loses at least half of the gap.
+  Result: it loses 0.0004 (-0.0008, -0.0001, -0.0007, +0.0001, -0.0004), 16% of the gap.
+- **Part of the gap comes from choosing the penalty by urgency** (seen afterwards, not planned): with 0.003 on every fold, the value inner ROC-AUC would have chosen, the gap to the compared model halves to -0.0014, still lower on all folds.
+- **The penalty trades silence against noise:** ROC-AUC of `<30` is 0.6840, 0.6860, 0.6853, 0.6804, 0.6723 from the strongest to the weakest penalty.
+- **Fitting is not worse for everything:** for NO this model ranks better than the refitted counted evidence on all folds (+0.0032 on average).
+- **Do counting and fitting hold different things?** Fitted combinations on top of counted evidence, at penalty 0.01, rank `<30` better than counted evidence alone on all folds (average +0.0016). This penalty was read from validation folds, so it is an idea and not a result.
+- **Corrected:** the checks were run twice, because in the first version combinations were fitted on column evidence that contained the classes they were tested on.
 
 ### Verified
 Not needed
@@ -5352,3 +5364,162 @@ Not needed.
 
 ### Ideas this raises
 - None worth a test on its own: the part of timing that a clock explains is now measured, and it is small.
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination_divided_by_root_of_rows_behind_them__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination_divided_by_root_of_rows_behind_them__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties, feature maps), 3 (logistic regression, cut-offs), 4 (naive Bayes), 5 (model selection)
+**Compared with:** categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** What the pairs of naive Bayes know
+**Researcher was in:** FOCUS
+**Motivated by:** the experiment with undivided combinations: without combinations of under 100 rows its gap to counted evidence falls from 0.0025 to about 0.0008 (0.0007 in the final run). Counting and fitting give equally good evidence when each combination is shrunk only a little and one weight is learned per pair. Joined with the other models, such evidence keeps 82% of the gain of counting, combinations fitted together 32%. So the penalty seems to be in the wrong place, and moving it is a direct test. Letting the weight of a pair differ in nursing homes was the alternative, but it repairs one destination only.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than with undivided combinations on every fold.
+- Why we expect it: a common L2 penalty shrinks a combination more the fewer rows it has, so it silences rare combinations, where much of the evidence for `<30` lies. Naive Bayes shrinks all combinations of a pair by one factor. Dividing each combination by the root of its rows (plus 30) makes the penalty do nearly the same.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if, without combinations of under 100 rows, dividing still gains more than half as much as with them.
+
+### Setup
+- Input features: evidence of each column, plus one column per combination of a value with the destination, as in the compared model. Each combination column is divided by the root of (its training rows + 30), then all are rescaled so that the average square over all entries is 1. 30 is the caution of the counted model (10 rows) over three classes.
+- Model: multinomial logistic regression, one weight per column of evidence, three per combination.
+- Training choices: as in the compared model (L-BFGS, L2 penalty on the combinations). Only the division, and the penalty range that suits it, differ.
+- Rows used: all
+- Time: 28 minutes on the laptop, with the added checks.
+
+### Model selection
+- What was being chosen: penalty on the combinations, then factors for `>30` and `<30`.
+- Values tried: 0.1, 0.03, 0.01, 0.003, 0.001.
+- How the winner was picked: average urgency on 3 inner splits, dividing by class shares; factors by urgency of the pooled inner predictions.
+- Winner in each of the 5 folds: 0.01 in all, inside the range; inner ROC-AUC of `<30` agrees. Factors for `>30`: 1.53, 1.49, 1.53, 1.53, 1.57; for `<30`: 4.37, 4.48, 4.37, 4.60, 4.83. All fits converged.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.479 | 0.492 | 0.482 | 0.472 | 0.474 | 0.475 |
+| Urgency score, training | 0.513 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.003 | -0.000 | +0.000 | +0.000 | +0.000 |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.001 | +0.000 | -0.000 | +0.003 | -0.002 |
+| ROC-AUC <30, validation | 0.685 | 0.698 | 0.693 | 0.669 | 0.680 | 0.684 |
+| ROC-AUC <30, training | 0.720 | - | - | - | - | - |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.000 | +0.002 | +0.001 | -0.002 | +0.001 |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.002 | -0.003 | +0.000 | -0.006 | -0.002 | -0.002 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.690 | 0.611 | 0.648 | - | 0.706 |
+| >30 | 0.474 | 0.431 | 0.451 | - | 0.668 |
+| <30 | 0.216 | 0.395 | 0.278 | 0.338 | 0.685 |
+
+Macro-F1: 0.459. Accuracy: 0.524.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,147 | 11,936 | 7,272 |
+| >30 | 10,713 | 13,783 | 7,493 |
+| <30 | 2,817 | 3,384 | 4,044 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` changes by +0.0003 on average, and the folds disagree.
+- **Reason: Partly confirmed.** Dividing does act only through rare combinations, but equal shrinking is not what makes counting better; trust per pair matters more.
+
+### Explanation
+ROC-AUC of `<30` minus the undivided model: -0.0000, +0.0017, +0.0009, -0.0018, +0.0007. NO is ranked slightly worse (-0.0015 on average, lower on 4 folds). Urgency -0.0005, folds disagree. Counted evidence stays ahead by 0.0025 on average (4 of 5 folds).
+
+- Reason 1: dividing frees the rare combinations.
+  Test: divided against undivided at the same penalty (0.01), with all combinations, without the rare ones, and with only them.
+  Result: +0.0009, -0.0004 and +0.0030 (the last on all folds). Without the rare ones nothing is gained, so this part passed.
+  But the advantage disappears when the undivided model gets its best penalty (0.003): 0.6860 against 0.6849 for the best divided one. With only rare combinations the best values are 0.6793 and 0.6797. **A weaker common penalty frees the rare combinations as well as dividing does.**
+- Reason 2, added after the first run: rare combinations help only in pairs that can be trusted, so dividing alone also frees noise.
+  Test: divide, and also multiply by the trust naive Bayes has in the pair. Rejected unless this closes half of the gap to counting, beats random strengths on every fold, and beats trust without dividing.
+  Result: the gap to the best undivided model is 0.0011 (0.6871 against 0.6860). Dividing with trust gives 0.6870, so it closes about 90%, and at the same penalty it beats random strengths on all folds (0.6829). Trust without dividing already gives 0.6867, so dividing adds only +0.0003, with folds disagreeing. **Trust per pair is confirmed; that it needs the division is not.**
+- Reason 3, added after the first run: only separate fitting makes light shrinking possible.
+  Test: fit all combinations together under a weak penalty, then learn one weight per pair. Rejected unless this stays behind separate fitting by half of the gap.
+  Result: 0.6855 at penalty 0.001 and 0.6862 at 0.0001, against 0.6872 for separate fitting (from the compared experiment's `explain`), lower on all folds. Passed, but the difference is only 0.001. The same weak joint fit *without* a weight per pair gives 0.6723, so **the weight per pair is by far the larger part (+0.014).**
+- The best penalties in these comparisons were read from validation folds, for every variant alike. They explain and are not results.
+- Link to the method: an L2 penalty treats every weight as equally likely to be large. Here that is wrong between pairs of columns, more than between rare and common combinations.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Joint fit with a strength per pair learned from the data (trust), penalty chosen for ranking: 0.6867 to 0.6870 inside `explain`.
+
+## logistic_regression_for_returning_then_logistic_regression_for_early_return__corrections_by_destination_administrative_products_and_evidence_of_pairs_with_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression_for_returning_then_logistic_regression_for_early_return__corrections_by_destination_administrative_products_and_evidence_of_pairs_with_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties, feature maps), 3 (logistic regression, cut-offs), 4 (naive Bayes counts), 5 (model selection), 7 (as in the compared model's script)
+**Compared with:** logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** What the pairs of naive Bayes know
+**Researcher was in:** FOCUS
+**Motivated by:** `evidence_of_pairs_with_discharge_destination__by_what_it_is_compared_with_and_by_counting_or_fitting`: lightly shrunk evidence with one weight per pair is what helps, counted or fitted. The two questions model has corrections by destination, but gives each its own weight under one common penalty. In `naive_bayes_then_multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_evidence_of_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`, networks that received such evidence still needed naive Bayes for half of its gain, perhaps because they give it 600 x 256 weights. A model with one weight per pair tests this. Nursing homes were the alternative, but they are one destination only.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than without the evidence on every fold.
+- Why we expect it: the model lacks only the form of this knowledge: one number per pair, whose reliability is learned from all its combinations together. Its corrections must learn each combination from its own rows under one common penalty.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if one-hot combinations of the same pairs reach three quarters of the gain, or if joining the model with naive Bayes still gains a quarter or more of what it gains without the evidence.
+
+### Setup
+- Input features: everything the compared model uses (columns one-hot and scaled, corrections by kind of destination, products of administrative columns after a transfer), plus one number per pair of the destination with another varying column, separately for each question. The number is log((seen + 10) / (expected if independent + 10)) for "yes" minus the same for "no". Numbers are cut into ranges of at least 2% of rows, `?` is its own category, categories under 50 rows are merged.
+- Model: logistic regression for returning, then logistic regression for early return among returning patients, multiplied into three classes.
+- Training choices: training patients get evidence counted without their own inner split. The evidence columns are not rescaled and share the model's L2 penalty. All settings of the compared model stay as it chose them.
+- Rows used: all
+- Time: 25 minutes on the PC. The file name leaves out "columns with" because a longer name exceeds the limit of the file system.
+
+### Model selection
+- What was being chosen: only the factors are new. Corrections, C and the freedom of the products are chosen exactly as in the compared model.
+- Values tried: factors on a coarse and then a finer grid.
+- How the winner was picked: urgency of pooled predictions on 3 inner splits.
+- Winner in each of the 5 folds: factors for `>30`: 1.49, 1.53, 1.53, 1.49, 1.45; for `<30`: 4.48, 4.37, 4.37, 4.16, 4.16. The solver needed at most 189 of 3,000 steps.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.482 | 0.494 | 0.483 | 0.473 | 0.478 | 0.480 |
+| Urgency score, training | 0.512 | - | - | - | - | - |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.000 | +0.001 | +0.002 | +0.000 | -0.001 |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | +0.002 | +0.001 | +0.007 | +0.002 |
+| ROC-AUC <30, validation | 0.688 | 0.700 | 0.693 | 0.675 | 0.685 | 0.689 |
+| ROC-AUC <30, training | 0.723 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | +0.002 | +0.004 | +0.002 | +0.002 |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.001 | +0.000 | +0.000 | +0.002 | +0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.690 | 0.613 | 0.649 | - | 0.705 |
+| >30 | 0.474 | 0.447 | 0.460 | - | 0.667 |
+| <30 | 0.224 | 0.383 | 0.283 | 0.335 | 0.688 |
+
+Macro-F1: 0.464. Accuracy: 0.530.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,275 | 12,408 | 6,672 |
+| >30 | 10,778 | 14,306 | 6,905 |
+| <30 | 2,833 | 3,483 | 3,929 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on every fold (average +0.0021, smallest +0.0006).
+- **Reason: Partly confirmed.** The form of the evidence matters, since one-hot combinations reach 28%; but naive Bayes still brings 60% of its gain.
+
+### Explanation
+ROC-AUC of `<30` minus the model without evidence: +0.0006, +0.0020, +0.0035, +0.0022, +0.0021. Urgency +0.0003, folds disagree (no clear difference); against naive Bayes with the same pairs urgency is higher on all folds (+0.0025). The same script without the evidence reproduces the compared model's averages and fold values to four decimals.
+
+- **Where the gain is:** in the question when. With the evidence only in when, `<30` reaches 0.6881 of 0.6884; only in whether, 0.6867 (0.6863 without). Inside destinations, ROC-AUC of `<30` rises on all folds after rehabilitation (+0.0270) and another hospital or institution (+0.0194); at home +0.0010 on all folds. In nursing homes there is no clear change (-0.0004, folds disagree).
+- Reason, part 1: the form matters, not only having the combinations.
+  Test: the same pairs as one-hot combinations, at three penalties.
+  Result: at best +0.0006 for `<30` (0.6869, penalty 0.01), 28% of the gain, below the limit of three quarters. Confirmed. For NO it is the opposite: one-hot combinations gain +0.0018 to +0.0021 and evidence nothing (-0.0002).
+- Reason, part 2: with the evidence inside, naive Bayes is no longer needed.
+  Test: join naive Bayes with the model with and without evidence.
+  Result: it still adds +0.0022 (all folds) against +0.0037, or 60%, far above the limit of a quarter. Rejected.
+- Added after the first run: is the rest about how naive Bayes sees single columns (ranges of numbers, counted values) and not about pairs?
+  Test: join naive Bayes without any pair with the model with evidence. Rejected unless it gains half of the rest.
+  Result: +0.0011 for `<30` (4 of 5 folds), 49%, so it just misses the limit. For when it is 81% (+0.0016 of +0.0019, all folds), for NO 77%. **About half of what naive Bayes still adds is therefore not about pairs.** Of the part that does need pairs, the model took over roughly 60%: it falls from 0.0028 to 0.0011. This split is a calculation made afterwards.
+- So too many weights, suspected for the networks, cannot be the whole cause: this model has one weight per pair and question and still gains from the join.
+- The best one-model ROC-AUC here (0.6884) stays below the same model without evidence joined with naive Bayes (0.6902). One model does not replace the join.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the two questions model numbers cut into ranges, or evidence of single columns: about half of what naive Bayes still adds comes without pairs.
+- Evidence of destination pairs for when, one-hot combinations for whether: each helps the other question little.

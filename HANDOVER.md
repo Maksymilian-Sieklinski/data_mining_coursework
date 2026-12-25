@@ -14,13 +14,6 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 - **It has not been verified.** A verifier must check its fixed settings and how much it depends on the way of recording.
 - The test file has never been used.
 
-## Direction: What the pairs of naive Bayes know (5 tests left)
-1. **First:** do fitted combinations add as much to the networks and the two questions model as counted evidence does? If yes, those models only lack the combinations as inputs. If no, counting itself matters. Cheap: use held-out predictions and `joined` from the first exploration.
-2. **Unfinished explanation** of the experiment with one-hot combinations: "Unexplained" needs two more tested reasons. (a) Counting estimates each table separately, fitting estimates about 9,400 correlated combinations together. (b) One weight shared by the classes is a stronger restriction than three. Add both to `explain` and run it again; this does not count as a new test.
-3. Pair evidence makes the ranking of `<30` inside nursing homes worse on all folds (-0.0035). Let the weight of a pair differ there.
-4. Counted evidence plus strongly penalised fitted combinations, with the penalty chosen on inner splits.
-- Code: `joined`, `numbers`, `held_out`, `rows_behind`, `Cells`, `Combinations`, `train`.
-
 ## Direction: Discharge destination that does not fit the patient (5 tests left)
 1. **First:** a finished script that was never run: `experiments/logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`. Its hypothesis is fixed inside. It passed the quick check and may take more than 30 minutes. The combination already gained 0.0075 in an `explain` on the same folds, so its checks teach more than its score.
 2. Four simple columns (age, number of diagnoses, days in hospital, earlier inpatient visits) with a weight per destination: 0.0037 inside `explain`, more than the chance of dying.
