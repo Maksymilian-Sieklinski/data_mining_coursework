@@ -10,49 +10,9 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 - The inventor was used once. All 4 of its ideas were taken up.
 
 ## Before a final model is chosen
-- The best score is 0.4892, from `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
-- **It has not been verified.** A verifier must check its fixed settings and how much it depends on the way of recording.
+- Candidate: `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, urgency 0.489. It equals the earlier joined model on known ways of recording and is safer when a value was never counted.
+- It keeps its lead on new ways of recording. **It has not been verified.** Launch the verifier when the directions that could still change it have closed (hidden route of early returns, kernels).
 - The test file has never been used.
-
-## Direction: A model that carries over to new ways of recording (10 tests left)
-**READ in code or results (not re-run)**
-- The best model (`naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_...`) took about 80 s per fold for `fit` on the laptop. That is 4 rounds (3 inner splits and all rows) of its 3 parts. The 42 minutes came mostly from the six-kinds check in its `explain`.
-- Rows per way: P-TO- 26,765; PSTO- 23,233; -STO- 16,312; --TO- 12,501; payer and source empty 4,329; weight recorded 2,835; payer and type empty, source filled 2,312; payer filled, source empty 1,656; P--O- 1,610.
-- Its explain output saves weights, C and factors per fold, but not the intercepts. The joining model must therefore be fitted again.
-
-**PLAN 1, first: exploration on the GPU.** Does the best model survive on new ways? It affects the final model most.
-- Per fold: `fit_parts` and `fit_weights` once, then the 3 parts without each of the 9 ways, keeping joining weights and factors fixed. Compare known and never seen for each part, the plain average and the joined model, with and without "payer filled, source empty".
-- Also learn a shift of returning and of timing from training patients of the way (a local repair), to split the loss into level and ranking.
-- My expectation: the joined model stays above its parts but loses at least as much as naive Bayes (0.024).
-- Time, estimated from the 80 s: about 20 s per round, so 45 rounds take 15 min plus 7 min of fitting, about 22 min before overheads. If too slow, split by folds or ways. A random-rows control nearly doubles it; run it separately or for the largest ways only.
-
-**PLAN 2, processor only: naive Bayes with evidence counted inside patterns** (possibly novel).
-- Evidence of a value = log(rows seen in class k / rows expected from the class shares of each pattern), plus one level per pattern. By my algebra, not run: an empty field gets evidence of about 0, a new pattern gets the average level, and one single pattern gives back ordinary naive Bayes except for smoothing.
-- Pairs: expected counts from independence inside class and pattern.
-- Controls: levels only, stratified counts only, and the same smoothing with one pattern.
-- Fix caution 10, 300 pairs, penalty 0.001 (the settings already in `train_kind`); the full search is likely to exceed 30 min with the new-way check.
-
-**PLAN 3, later ideas**
-- Administrative columns only for whether, not for when.
-- A switch: the best model for patterns with enough training rows, a robust one otherwise. It nearly keeps the known score by construction, so only the robust half is a finding.
-- Cut-offs chosen on ways left out inside training. Clean nesting needs models without each pair of ways: 36 per fold, 180 in total. Feasible for logistic regression, too slow for the joined model.
-
-**Reusable code** (names shortened; find with `grep -n "def "`)
-- `explorations/ways_of_recording_never_seen...py`: `group_of` (the 9 ways and "other").
-- `explorations/patterns_of_empty_fields...py`: `pattern_of`, `EMPTY`, `best`, `returning`, `timing`, `late_missing`, `losses`.
-- `experiments/logistic_regression__all_columns_except_administrative...py`: `never_seen`, `inside_patterns`, `short`, `without`, `named`.
-- `experiments/logistic_regression__named_values...pattern_of_empty_fields...py`: `Columns`, `own(average=True)` (average level for new patterns), `repaired`.
-- `explorations/averages_of_different_kinds...py`: `train_kind(kind, X, y)` returns a predict function. `fit_parts` is in the plain-average experiment; `fit_weights` and `join` in the joined one.
-- `experiments/categorical_naive_bayes...chosen_pairs_with_one_weight_each...chosen_cutoffs.py`: `prepare`, `with_pairs`, `pair_tables`, `fit_weights`.
-
-**Traps**
-- `train_kind` fixes naive Bayes at caution 10 and 300 pairs, while `models_that_tie__...` used the settings of each fold. Its 0.460 is therefore not exactly comparable; score the part again in the same run.
-- Pooled ROC-AUC on new ways mixes 9 different models, so part of its fall is a difference of level. Always add `inside_patterns`.
-- The new-way scores leave out the group "other". Score known ways on the same patients.
-- Factors in those checks come from a fold's full training rows, including the left-out way. That is a small leak in "never seen", also in the existing numbers.
-- Training the joining model on left-out predictions of other ways leaks too: those models saw the way being tested. Use it only as a diagnosis, or nest it.
-- `own` stores fitted models by number of training rows, and `once` by row counts and first and last index. Two ways of equal size would collide; the current sizes differ, but check smaller subsets.
-- Dropping administrative columns from the two questions part is not just `without(X)`: its timing question uses corrections and products of exactly those columns (`WHEN = ("administrative", 3.0)`). I did not check whether it runs without them.
 
 ## Tools for writing the logs
 In `.claude/log_tools/`, run from the project folder:

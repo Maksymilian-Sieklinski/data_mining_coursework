@@ -1,0 +1,1152 @@
+{
+ "name": "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "`categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_all_codes_for_an_empty_field_merged__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`:\nmerging the codes for an empty field gave only 0.001 of the 0.005 urgency that the control with one single pattern gained on ways never seen, so the smoothing must give the rest. In\n`three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen` naive Bayes also fell to urgency 0.20 when no patient with a recorded weight was in training.\nAdding one row per class is not neutral when classes differ in size: a value without rows gets p = 1 / class size, which speaks for the smallest class, <30. This comes before any\nchange of the joined model, because half of that model is naive Bayes.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: on ways of recording left out of training, the urgency score is higher on every fold than that of the same model with one row added per class.\nWhy: with one row per class, a value without training rows gives evidence for <30 (about log of 4.8 against NO, from the class sizes alone). New ways bring such values. Sharing the same number of\nadded rows among the classes like the real rows makes such a value say nothing.\nWrong if: urgency on ways never seen is equal or lower on any fold. The reason is wrong if patients without any value that has fewer than 50 remaining training rows gain as much log loss as those with\none, or if making only the values without any row silent in the old model gives less than half of the gain. On known ways urgency should show no clear difference, because values there have many rows.",
+ "compare_to": [
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "machine": "pc",
+ "seconds": 2223.6,
+ "peak_memory_gb": 2.39,
+ "scores": [
+  {
+   "precision NO": 0.7079062094968775,
+   "recall NO": 0.6085899513776337,
+   "F1 NO": 0.6545018791873196,
+   "F2 NO": 0.6261594580510683,
+   "ROC-AUC NO": 0.7193075507031826,
+   "precision >30": 0.4855953372189842,
+   "recall >30": 0.455625,
+   "F1 >30": 0.4701330108827086,
+   "F2 >30": 0.46131941148552447,
+   "ROC-AUC >30": 0.6803881747903564,
+   "precision <30": 0.22801982781111402,
+   "recall <30": 0.42571846078908915,
+   "F1 <30": 0.2969758749575263,
+   "F2 <30": 0.36280614362806146,
+   "ROC-AUC <30": 0.6979031662660251,
+   "macro-F1": 0.47387025500918484,
+   "accuracy": 0.5346793997271487,
+   "urgency": 0.4958136778993632
+  },
+  {
+   "precision NO": 0.706573054109672,
+   "recall NO": 0.5916278126900466,
+   "F1 NO": 0.6440116952612126,
+   "F2 NO": 0.6115243583027763,
+   "ROC-AUC NO": 0.7177228184716256,
+   "precision >30": 0.4796324655436447,
+   "recall >30": 0.4883068288119738,
+   "F1 >30": 0.48393077873918416,
+   "F2 >30": 0.4865469458770894,
+   "ROC-AUC >30": 0.6773617748482372,
+   "precision <30": 0.22134609969022812,
+   "recall <30": 0.38118331716779824,
+   "F1 <30": 0.28006413682522713,
+   "F2 <30": 0.3330790744978388,
+   "ROC-AUC <30": 0.6927941730196823,
+   "macro-F1": 0.4693355369418746,
+   "accuracy": 0.5318394940573548,
+   "urgency": 0.48700718283274513
+  },
+  {
+   "precision NO": 0.695291506017058,
+   "recall NO": 0.6026939436905003,
+   "F1 NO": 0.6456897954755059,
+   "F2 NO": 0.6191863489751327,
+   "ROC-AUC NO": 0.7086904319373688,
+   "precision >30": 0.4709563543003851,
+   "recall >30": 0.4594552285535379,
+   "F1 >30": 0.46513470681458,
+   "F2 >30": 0.4617102944877926,
+   "ROC-AUC >30": 0.6735319266007314,
+   "precision <30": 0.21355353075170844,
+   "recall <30": 0.3674669279764821,
+   "F1 <30": 0.2701242571582928,
+   "F2 <30": 0.3211716341212744,
+   "ROC-AUC <30": 0.6760770518477712,
+   "macro-F1": 0.4603162531494596,
+   "accuracy": 0.5264710703163415,
+   "urgency": 0.47733204547045344
+  },
+  {
+   "precision NO": 0.6946842344388914,
+   "recall NO": 0.6196555217831814,
+   "F1 NO": 0.6550283817071865,
+   "F2 NO": 0.6333360947725954,
+   "ROC-AUC NO": 0.712346458686163,
+   "precision >30": 0.47932131495228,
+   "recall >30": 0.42414763841101033,
+   "F1 >30": 0.45004978426817127,
+   "F2 >30": 0.43414228084779405,
+   "ROC-AUC >30": 0.6768109299143847,
+   "precision <30": 0.20884265279583875,
+   "recall <30": 0.39304943710230056,
+   "F1 <30": 0.272758152173913,
+   "F2 <30": 0.33411001081800784,
+   "ROC-AUC <30": 0.6854007204666805,
+   "macro-F1": 0.4592787727164236,
+   "accuracy": 0.5260829191019828,
+   "urgency": 0.4797293922644552
+  },
+  {
+   "precision NO": 0.6932444852941176,
+   "recall NO": 0.6111617542793477,
+   "F1 NO": 0.6496204984658449,
+   "F2 NO": 0.6259855589675491,
+   "ROC-AUC NO": 0.7126285314188139,
+   "precision >30": 0.47851197553932395,
+   "recall >30": 0.4406381980290943,
+   "F1 >30": 0.45879478827361564,
+   "F2 >30": 0.44772561111287706,
+   "ROC-AUC >30": 0.6764308648001991,
+   "precision <30": 0.20881483472184897,
+   "recall <30": 0.37976539589442815,
+   "F1 <30": 0.2694641928212242,
+   "F2 <30": 0.32633347333053336,
+   "ROC-AUC <30": 0.6839724634164253,
+   "macro-F1": 0.4592931598535616,
+   "accuracy": 0.5257754477937964,
+   "urgency": 0.478249586689998
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.736521841378094,
+   "recall NO": 0.6345769065167287,
+   "F1 NO": 0.6817594318444647,
+   "F2 NO": 0.6526439176868977,
+   "ROC-AUC NO": 0.7564437609889534,
+   "precision >30": 0.5528018112719334,
+   "recall >30": 0.5343311579194185,
+   "F1 >30": 0.5434095741509847,
+   "F2 >30": 0.5379258792981352,
+   "ROC-AUC >30": 0.7369513951358434,
+   "precision <30": 0.2901047409040794,
+   "recall <30": 0.513916015625,
+   "F1 <30": 0.37085976039464413,
+   "F2 <30": 0.44521996615905246,
+   "ROC-AUC <30": 0.7586430047107675,
+   "macro-F1": 0.5320095887966979,
+   "accuracy": 0.5860722865254422,
+   "urgency": 0.5567963240515006
+  },
+  {
+   "precision NO": 0.7383757913549208,
+   "recall NO": 0.6172858264326775,
+   "F1 NO": 0.6724228297150423,
+   "F2 NO": 0.6382187684912211,
+   "ROC-AUC NO": 0.7514015587881557,
+   "precision >30": 0.535036413720237,
+   "recall >30": 0.5544086021505377,
+   "F1 >30": 0.5445502726783931,
+   "F2 >30": 0.550422745165022,
+   "ROC-AUC >30": 0.7303889091752258,
+   "precision <30": 0.2914148401660234,
+   "recall <30": 0.48906269094464133,
+   "F1 <30": 0.36521263004197846,
+   "F2 <30": 0.4306467233401485,
+   "ROC-AUC <30": 0.7518543966952085,
+   "macro-F1": 0.5273952441451379,
+   "accuracy": 0.5810067306510847,
+   "urgency": 0.5492066085778613
+  },
+  {
+   "precision NO": 0.7382710374349987,
+   "recall NO": 0.6508700387528178,
+   "F1 NO": 0.6918210208916649,
+   "F2 NO": 0.6666545599825664,
+   "ROC-AUC NO": 0.7630833590462789,
+   "precision >30": 0.5624625464424114,
+   "recall >30": 0.5499394554900199,
+   "F1 >30": 0.5561305103491863,
+   "F2 >30": 0.5523992623690509,
+   "ROC-AUC >30": 0.7447704099191005,
+   "precision <30": 0.31157049375371804,
+   "recall <30": 0.5107264748902974,
+   "F1 <30": 0.3870312211343063,
+   "F2 <30": 0.4528358983226699,
+   "ROC-AUC <30": 0.7701051554569623,
+   "macro-F1": 0.5449942507917191,
+   "accuracy": 0.5999235870425457,
+   "urgency": 0.5669291431878404
+  },
+  {
+   "precision NO": 0.7341494301392992,
+   "recall NO": 0.6607065974420666,
+   "F1 NO": 0.6954945347907224,
+   "F2 NO": 0.6741956325106603,
+   "ROC-AUC NO": 0.7620809762242411,
+   "precision >30": 0.5716096878552068,
+   "recall >30": 0.5108419613205705,
+   "F1 >30": 0.5395201056345292,
+   "F2 >30": 0.521939419100388,
+   "ROC-AUC >30": 0.7433225082981425,
+   "precision <30": 0.29469508505345254,
+   "recall <30": 0.5343818580833943,
+   "F1 <30": 0.37989165763813654,
+   "F2 <30": 0.45961703823325856,
+   "ROC-AUC <30": 0.7677519917339184,
+   "macro-F1": 0.5383020993544627,
+   "accuracy": 0.5942250484430011,
+   "urgency": 0.5648772262195034
+  },
+  {
+   "precision NO": 0.7206246971985523,
+   "recall NO": 0.6404437465174003,
+   "F1 NO": 0.678172479918467,
+   "F2 NO": 0.6550200241429511,
+   "ROC-AUC NO": 0.7424310811096314,
+   "precision >30": 0.5359218394676998,
+   "recall >30": 0.4971870604781997,
+   "F1 >30": 0.5158283004337076,
+   "F2 >30": 0.5044795052723381,
+   "ROC-AUC >30": 0.7170264227098492,
+   "precision <30": 0.26582190832294694,
+   "recall <30": 0.4682278326625198,
+   "F1 <30": 0.3391192968508458,
+   "F2 <30": 0.4063465853761802,
+   "ROC-AUC <30": 0.7324916190432346,
+   "macro-F1": 0.5110400257343402,
+   "accuracy": 0.5711341894455286,
+   "urgency": 0.5334491219094516
+  }
+ ],
+ "confusion": [
+  [
+   29946,
+   12285,
+   7124
+  ],
+  [
+   10129,
+   14512,
+   7348
+  ],
+  [
+   2740,
+   3515,
+   3990
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  214.0,
+  201.9,
+  215.4,
+  211.6,
+  204.4
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 100,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.371035772929757
+   ],
+   "values without any row: patients, weighted evidence for <30 against NO": {
+    "weight recorded: weight": [
+     581,
+     1.5803685432667738
+    ]
+   },
+   "known": {
+    "this model": {
+     "urgency": 0.4958059992185995,
+     "log loss": 0.8535362127335735,
+     "ROC-AUC NO": 0.7192314769389104,
+     "ROC-AUC >30": 0.6803681505290843,
+     "ROC-AUC <30": 0.6977997034074228,
+     "recall <30": 0.42543859649122806,
+     "inside ways, ROC-AUC >30": 0.6748412693521322,
+     "inside ways, ROC-AUC <30": 0.6974909013961644,
+     "<30 observed over expected": 0.9982766457589337
+    },
+    "one row per class": {
+     "urgency": 0.493856824140905,
+     "log loss": 0.8534730842106767,
+     "ROC-AUC NO": 0.7192556949514021,
+     "ROC-AUC >30": 0.6803756651487572,
+     "ROC-AUC <30": 0.6980715190104024,
+     "recall <30": 0.4195906432748538,
+     "inside ways, ROC-AUC >30": 0.6748527119776464,
+     "inside ways, ROC-AUC <30": 0.6976958506333092,
+     "<30 observed over expected": 0.9982138321299865
+    }
+   },
+   "never seen": {
+    "this model": {
+     "urgency": 0.47164593390469656,
+     "log loss": 0.8702721079896841,
+     "ROC-AUC NO": 0.6991370398847515,
+     "ROC-AUC >30": 0.6543297048430503,
+     "ROC-AUC <30": 0.687282478601132,
+     "recall <30": 0.4775828460038986,
+     "inside ways, ROC-AUC >30": 0.6575273216424783,
+     "inside ways, ROC-AUC <30": 0.6872828487607551,
+     "<30 observed over expected": 0.9245869485899401
+    },
+    "one row per class": {
+     "urgency": 0.46574199523764714,
+     "log loss": 0.87277270703498,
+     "ROC-AUC NO": 0.7002976092659388,
+     "ROC-AUC >30": 0.6537624100730841,
+     "ROC-AUC <30": 0.6816733359845205,
+     "recall <30": 0.49317738791423,
+     "inside ways, ROC-AUC >30": 0.6573847378171901,
+     "inside ways, ROC-AUC <30": 0.6874946153154702,
+     "<30 observed over expected": 0.8780349672680406
+    },
+    "one row per class, values without any row silent": {
+     "urgency": 0.47035246248750023,
+     "log loss": 0.8702365993175921,
+     "ROC-AUC NO": 0.6991131577337506,
+     "ROC-AUC >30": 0.6542378376339602,
+     "ROC-AUC <30": 0.6875496648141917,
+     "recall <30": 0.4722222222222222,
+     "inside ways, ROC-AUC >30": 0.6574719727568648,
+     "inside ways, ROC-AUC <30": 0.6875863543517462,
+     "<30 observed over expected": 0.9224655235507113
+    }
+   },
+   "never seen, urgency in each way": {
+    "--TO-": {
+     "this model": 0.4710805425155868,
+     "one row per class": 0.469216128212375,
+     "one row per class, values without any row silent": 0.469216128212375
+    },
+    "-STO-": {
+     "this model": 0.47286416486295924,
+     "one row per class": 0.47318653244747716,
+     "one row per class, values without any row silent": 0.47318653244747716
+    },
+    "P--O-": {
+     "this model": 0.4015805422059149,
+     "one row per class": 0.4015805422059149,
+     "one row per class, values without any row silent": 0.4015805422059149
+    },
+    "P-TO-": {
+     "this model": 0.4715238800335966,
+     "one row per class": 0.4696054351853592,
+     "one row per class, values without any row silent": 0.4696054351853592
+    },
+    "PSTO-": {
+     "this model": 0.4744609796827768,
+     "one row per class": 0.473091553095591,
+     "one row per class, values without any row silent": 0.473091553095591
+    },
+    "payer and source empty": {
+     "this model": 0.4577956483333776,
+     "one row per class": 0.4586131875457931,
+     "one row per class, values without any row silent": 0.4586131875457931
+    },
+    "payer and type empty, source filled": {
+     "this model": 0.48474862870749763,
+     "one row per class": 0.47287163585723163,
+     "one row per class, values without any row silent": 0.47287163585723163
+    },
+    "payer filled, source empty": {
+     "this model": 0.41960817684471735,
+     "one row per class": 0.41785522582624024,
+     "one row per class, values without any row silent": 0.41785522582624024
+    },
+    "weight recorded": {
+     "this model": 0.44760334547290154,
+     "one row per class": 0.20386803185438,
+     "one row per class, values without any row silent": 0.45003631643797554
+    }
+   },
+   "never seen: patients and log loss saved, times 1000, by the fewest remaining training rows behind any of their values": {
+    "none": [
+     581,
+     80.15305352604807
+    ],
+    "1 to 49": [
+     226,
+     -3.2225442974543137
+    ],
+    "50 to 499": [
+     13017,
+     0.05803937792326107
+    ],
+    "500 or more": [
+     4492,
+     -0.17701592969672061
+    ]
+   }
+  },
+  "fold 2": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 100,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.5683121854901685,
+    4.371035772929757
+   ],
+   "values without any row: patients, weighted evidence for <30 against NO": {
+    "P-TO-: glipizide-metformin": [
+     1,
+     1.5951537613964883
+    ],
+    "weight recorded: weight": [
+     568,
+     1.5802771547024805
+    ]
+   },
+   "known": {
+    "this model": {
+     "urgency": 0.48708396739191356,
+     "log loss": 0.8556309438816465,
+     "ROC-AUC NO": 0.7178163711149654,
+     "ROC-AUC >30": 0.6775031648699695,
+     "ROC-AUC <30": 0.6927567494685403,
+     "recall <30": 0.38118331716779824,
+     "inside ways, ROC-AUC >30": 0.6702137545597225,
+     "inside ways, ROC-AUC <30": 0.6914510455920718,
+     "<30 observed over expected": 0.9952964820564807
+    },
+    "one row per class": {
+     "urgency": 0.48904056651073696,
+     "log loss": 0.8552927418847335,
+     "ROC-AUC NO": 0.7186836212729051,
+     "ROC-AUC >30": 0.6782751105414897,
+     "ROC-AUC <30": 0.6926901530671122,
+     "recall <30": 0.3874878758486906,
+     "inside ways, ROC-AUC >30": 0.6708518492590487,
+     "inside ways, ROC-AUC <30": 0.6912923879258803,
+     "<30 observed over expected": 0.9949242824234434
+    }
+   },
+   "never seen": {
+    "this model": {
+     "urgency": 0.46706028835961755,
+     "log loss": 0.873462860606145,
+     "ROC-AUC NO": 0.6981733187103847,
+     "ROC-AUC >30": 0.6493027081029568,
+     "ROC-AUC <30": 0.6821559554498835,
+     "recall <30": 0.4466537342386033,
+     "inside ways, ROC-AUC >30": 0.6540254931379491,
+     "inside ways, ROC-AUC <30": 0.680851624474514,
+     "<30 observed over expected": 0.918863209725926
+    },
+    "one row per class": {
+     "urgency": 0.4638901373626802,
+     "log loss": 0.8752548389291561,
+     "ROC-AUC NO": 0.7008347872979506,
+     "ROC-AUC >30": 0.6493029174370598,
+     "ROC-AUC <30": 0.6771711052743516,
+     "recall <30": 0.46750727449078566,
+     "inside ways, ROC-AUC >30": 0.6546134998307153,
+     "inside ways, ROC-AUC <30": 0.6813876485718133,
+     "<30 observed over expected": 0.8735170746017865
+    },
+    "one row per class, values without any row silent": {
+     "urgency": 0.46810933413636713,
+     "log loss": 0.8735178058929437,
+     "ROC-AUC NO": 0.6981187770841005,
+     "ROC-AUC >30": 0.6493025118522352,
+     "ROC-AUC <30": 0.6824609070629559,
+     "recall <30": 0.44859359844810864,
+     "inside ways, ROC-AUC >30": 0.6540432250361469,
+     "inside ways, ROC-AUC <30": 0.6814246243717814,
+     "<30 observed over expected": 0.9164862823103509
+    }
+   },
+   "never seen, urgency in each way": {
+    "--TO-": {
+     "this model": 0.4620932095119485,
+     "one row per class": 0.4612003370358586,
+     "one row per class, values without any row silent": 0.4612003370358586
+    },
+    "-STO-": {
+     "this model": 0.47650210713064406,
+     "one row per class": 0.47466463968822586,
+     "one row per class, values without any row silent": 0.47466463968822586
+    },
+    "P--O-": {
+     "this model": 0.34108130247798485,
+     "one row per class": 0.3473375824393837,
+     "one row per class, values without any row silent": 0.3473375824393837
+    },
+    "P-TO-": {
+     "this model": 0.4664195031245126,
+     "one row per class": 0.4683103800272952,
+     "one row per class, values without any row silent": 0.4683103800272952
+    },
+    "PSTO-": {
+     "this model": 0.4770445311081124,
+     "one row per class": 0.4776667574074174,
+     "one row per class, values without any row silent": 0.4776667574074174
+    },
+    "payer and source empty": {
+     "this model": 0.44826797058831175,
+     "one row per class": 0.4502971160833438,
+     "one row per class, values without any row silent": 0.4502971160833438
+    },
+    "payer and type empty, source filled": {
+     "this model": 0.43661106605090066,
+     "one row per class": 0.45250128261786116,
+     "one row per class, values without any row silent": 0.45250128261786116
+    },
+    "payer filled, source empty": {
+     "this model": 0.380378637858956,
+     "one row per class": 0.380378637858956,
+     "one row per class, values without any row silent": 0.380378637858956
+    },
+    "weight recorded": {
+     "this model": 0.48115708114960604,
+     "one row per class": 0.2354558632941597,
+     "one row per class, values without any row silent": 0.48257150107598257
+    }
+   },
+   "never seen: patients and log loss saved, times 1000, by the fewest remaining training rows behind any of their values": {
+    "none": [
+     569,
+     56.676450729275864
+    ],
+    "1 to 49": [
+     221,
+     2.3565536837978214
+    ],
+    "50 to 499": [
+     12996,
+     0.022052472569669957
+    ],
+    "500 or more": [
+     4548,
+     -0.044450789029626465
+    ]
+   }
+  },
+  "fold 3": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.157857842756006
+   ],
+   "values without any row: patients, weighted evidence for <30 against NO": {
+    "--TO-: acetohexamide": [
+     1,
+     1.579020507150534
+    ],
+    "weight recorded: weight": [
+     586,
+     1.577881024102455
+    ]
+   },
+   "known": {
+    "this model": {
+     "urgency": 0.4772689667558672,
+     "log loss": 0.8626601825467626,
+     "ROC-AUC NO": 0.7086402333215388,
+     "ROC-AUC >30": 0.6734915601104242,
+     "ROC-AUC <30": 0.6758959304510501,
+     "recall <30": 0.36733692986758215,
+     "inside ways, ROC-AUC >30": 0.6645402679713606,
+     "inside ways, ROC-AUC <30": 0.6764147251421928,
+     "<30 observed over expected": 0.9944273036589969
+    },
+    "one row per class": {
+     "urgency": 0.4778174848325369,
+     "log loss": 0.8625368761703576,
+     "ROC-AUC NO": 0.7086886796660852,
+     "ROC-AUC >30": 0.6734657893849902,
+     "ROC-AUC <30": 0.6764047530288179,
+     "recall <30": 0.3668464933791074,
+     "inside ways, ROC-AUC >30": 0.6645342634718404,
+     "inside ways, ROC-AUC <30": 0.6768838024286373,
+     "<30 observed over expected": 0.9942104650994885
+    }
+   },
+   "never seen": {
+    "this model": {
+     "urgency": 0.45783366676872733,
+     "log loss": 0.8794007990784634,
+     "ROC-AUC NO": 0.6878573827143394,
+     "ROC-AUC >30": 0.6476184878934508,
+     "ROC-AUC <30": 0.6650834619856819,
+     "recall <30": 0.42275625306522807,
+     "inside ways, ROC-AUC >30": 0.6504976703978305,
+     "inside ways, ROC-AUC <30": 0.6658253305138561,
+     "<30 observed over expected": 0.9174855034104199
+    },
+    "one row per class": {
+     "urgency": 0.4534190504126842,
+     "log loss": 0.8816036630993203,
+     "ROC-AUC NO": 0.6898626850612489,
+     "ROC-AUC >30": 0.6473650921912375,
+     "ROC-AUC <30": 0.6605402728960206,
+     "recall <30": 0.44335458558116725,
+     "inside ways, ROC-AUC >30": 0.6508460643544768,
+     "inside ways, ROC-AUC <30": 0.6662879671665477,
+     "<30 observed over expected": 0.8711656692079779
+    },
+    "one row per class, values without any row silent": {
+     "urgency": 0.4572925145353965,
+     "log loss": 0.8793876885159153,
+     "ROC-AUC NO": 0.6878265319090024,
+     "ROC-AUC >30": 0.6475543141206539,
+     "ROC-AUC <30": 0.6654429484928264,
+     "recall <30": 0.42128494359980384,
+     "inside ways, ROC-AUC >30": 0.6505086248454669,
+     "inside ways, ROC-AUC <30": 0.6661713110051446,
+     "<30 observed over expected": 0.9160557548259498
+    }
+   },
+   "never seen, urgency in each way": {
+    "--TO-": {
+     "this model": 0.4476939536200996,
+     "one row per class": 0.4479423525980568,
+     "one row per class, values without any row silent": 0.4479423525980568
+    },
+    "-STO-": {
+     "this model": 0.4688787135564734,
+     "one row per class": 0.470423750070113,
+     "one row per class, values without any row silent": 0.470423750070113
+    },
+    "P--O-": {
+     "this model": 0.42601305170908743,
+     "one row per class": 0.4238713598753492,
+     "one row per class, values without any row silent": 0.4238713598753492
+    },
+    "P-TO-": {
+     "this model": 0.46548012485019497,
+     "one row per class": 0.4647170672310117,
+     "one row per class, values without any row silent": 0.4647170672310117
+    },
+    "PSTO-": {
+     "this model": 0.4553060214804317,
+     "one row per class": 0.4529048508264418,
+     "one row per class, values without any row silent": 0.4529048508264418
+    },
+    "payer and source empty": {
+     "this model": 0.43060308372318784,
+     "one row per class": 0.4346604867344293,
+     "one row per class, values without any row silent": 0.4346604867344293
+    },
+    "payer and type empty, source filled": {
+     "this model": 0.4536693866087494,
+     "one row per class": 0.44925577386851057,
+     "one row per class, values without any row silent": 0.44925577386851057
+    },
+    "payer filled, source empty": {
+     "this model": 0.3416308022596987,
+     "one row per class": 0.3370667723923746,
+     "one row per class, values without any row silent": 0.3370667723923746
+    },
+    "weight recorded": {
+     "this model": 0.4430104030966011,
+     "one row per class": 0.20368457357919145,
+     "one row per class, values without any row silent": 0.4417222599889541
+    }
+   },
+   "never seen: patients and log loss saved, times 1000, by the fewest remaining training rows behind any of their values": {
+    "none": [
+     587,
+     69.38682836925348
+    ],
+    "1 to 49": [
+     225,
+     -3.2839281972290895
+    ],
+    "50 to 499": [
+     12894,
+     0.03919739642070451
+    ],
+    "500 or more": [
+     4591,
+     -0.041557971728435554
+    ]
+   }
+  },
+  "fold 4": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.263114515168816
+   ],
+   "values without any row: patients, weighted evidence for <30 against NO": {
+    "PSTO-: metformin-pioglitazone": [
+     1,
+     1.5355482995890637
+    ],
+    "weight recorded: weight": [
+     556,
+     1.579885390166194
+    ]
+   },
+   "known": {
+    "this model": {
+     "urgency": 0.4797520512186036,
+     "log loss": 0.8595414033412712,
+     "ROC-AUC NO": 0.7123541505857298,
+     "ROC-AUC >30": 0.6768296442581787,
+     "ROC-AUC <30": 0.6853243730328273,
+     "recall <30": 0.39304943710230056,
+     "inside ways, ROC-AUC >30": 0.668169492381552,
+     "inside ways, ROC-AUC <30": 0.6840525640019988,
+     "<30 observed over expected": 0.994101921950784
+    },
+    "one row per class": {
+     "urgency": 0.4795647148007216,
+     "log loss": 0.8593028600889662,
+     "ROC-AUC NO": 0.7122941825406376,
+     "ROC-AUC >30": 0.67683844226745,
+     "ROC-AUC <30": 0.6858030834655497,
+     "recall <30": 0.3910915320606951,
+     "inside ways, ROC-AUC >30": 0.668190715025774,
+     "inside ways, ROC-AUC <30": 0.6844259780020859,
+     "<30 observed over expected": 0.9943922163592986
+    }
+   },
+   "never seen": {
+    "this model": {
+     "urgency": 0.46200371790069045,
+     "log loss": 0.8750643254850894,
+     "ROC-AUC NO": 0.6924174833809116,
+     "ROC-AUC >30": 0.6521183687715482,
+     "ROC-AUC <30": 0.6769505767502331,
+     "recall <30": 0.4713656387665198,
+     "inside ways, ROC-AUC >30": 0.6538762811486866,
+     "inside ways, ROC-AUC <30": 0.6766680082645817,
+     "<30 observed over expected": 0.9105853835684252
+    },
+    "one row per class": {
+     "urgency": 0.45637303472675644,
+     "log loss": 0.8781307587051224,
+     "ROC-AUC NO": 0.6947868132090063,
+     "ROC-AUC >30": 0.6504044324620392,
+     "ROC-AUC <30": 0.6699198438205143,
+     "recall <30": 0.4899657366617719,
+     "inside ways, ROC-AUC >30": 0.6530960337169164,
+     "inside ways, ROC-AUC <30": 0.6774861048894519,
+     "<30 observed over expected": 0.8657762995680244
+    },
+    "one row per class, values without any row silent": {
+     "urgency": 0.4624398432650776,
+     "log loss": 0.8749243568610444,
+     "ROC-AUC NO": 0.692423530073641,
+     "ROC-AUC >30": 0.6520589969927761,
+     "ROC-AUC <30": 0.6777031306906435,
+     "recall <30": 0.4733235438081253,
+     "inside ways, ROC-AUC >30": 0.6538608657054757,
+     "inside ways, ROC-AUC <30": 0.6774373792829552,
+     "<30 observed over expected": 0.9089122475401966
+    }
+   },
+   "never seen, urgency in each way": {
+    "--TO-": {
+     "this model": 0.4847718637450323,
+     "one row per class": 0.48617872433527726,
+     "one row per class, values without any row silent": 0.48617872433527726
+    },
+    "-STO-": {
+     "this model": 0.4562249211145672,
+     "one row per class": 0.45402055796287905,
+     "one row per class, values without any row silent": 0.45402055796287905
+    },
+    "P--O-": {
+     "this model": 0.36562050723727363,
+     "one row per class": 0.370393968576647,
+     "one row per class, values without any row silent": 0.370393968576647
+    },
+    "P-TO-": {
+     "this model": 0.45903787428666326,
+     "one row per class": 0.45980251697390284,
+     "one row per class, values without any row silent": 0.45980251697390284
+    },
+    "PSTO-": {
+     "this model": 0.45731846342935517,
+     "one row per class": 0.45881607152971204,
+     "one row per class, values without any row silent": 0.4589472444674321
+    },
+    "payer and source empty": {
+     "this model": 0.4417929693672735,
+     "one row per class": 0.4446416759398297,
+     "one row per class, values without any row silent": 0.4446416759398297
+    },
+    "payer and type empty, source filled": {
+     "this model": 0.5161714400587495,
+     "one row per class": 0.5134781487202421,
+     "one row per class, values without any row silent": 0.5134781487202421
+    },
+    "payer filled, source empty": {
+     "this model": 0.3928546857339427,
+     "one row per class": 0.3928688926203288,
+     "one row per class, values without any row silent": 0.3928688926203288
+    },
+    "weight recorded": {
+     "this model": 0.4449840851096936,
+     "one row per class": 0.16042021943124826,
+     "one row per class, values without any row silent": 0.443513724926812
+    }
+   },
+   "never seen: patients and log loss saved, times 1000, by the fewest remaining training rows behind any of their values": {
+    "none": [
+     557,
+     105.42932616791437
+    ],
+    "1 to 49": [
+     206,
+     -11.67794250242104
+    ],
+    "50 to 499": [
+     12837,
+     0.04960729489341444
+    ],
+    "500 or more": [
+     4697,
+     -0.1807023073525084
+    ]
+   }
+  },
+  "fold 5": {
+   "chosen": {
+    "caution": 50,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.263114515168816
+   ],
+   "values without any row: patients, weighted evidence for <30 against NO": {
+    "P-TO-: metformin-rosiglitazone": [
+     1,
+     1.5967891458603156
+    ],
+    "weight recorded: weight": [
+     544,
+     1.579484265600602
+    ]
+   },
+   "known": {
+    "this model": {
+     "urgency": 0.4782485462362081,
+     "log loss": 0.8589958485987434,
+     "ROC-AUC NO": 0.7126124685619175,
+     "ROC-AUC >30": 0.676420190107148,
+     "ROC-AUC <30": 0.6839458728528118,
+     "recall <30": 0.37976539589442815,
+     "inside ways, ROC-AUC >30": 0.6716755477208426,
+     "inside ways, ROC-AUC <30": 0.684518905465667,
+     "<30 observed over expected": 0.9909967069078103
+    },
+    "one row per class": {
+     "urgency": 0.47689226502918824,
+     "log loss": 0.8590338537857023,
+     "ROC-AUC NO": 0.7124901931767393,
+     "ROC-AUC >30": 0.6763632214494012,
+     "ROC-AUC <30": 0.6838950525420704,
+     "recall <30": 0.37390029325513197,
+     "inside ways, ROC-AUC >30": 0.6715917777522483,
+     "inside ways, ROC-AUC <30": 0.68438849411796,
+     "<30 observed over expected": 0.9908309136767324
+    }
+   },
+   "never seen": {
+    "this model": {
+     "urgency": 0.46280061527181243,
+     "log loss": 0.8734173560322328,
+     "ROC-AUC NO": 0.6952035968905255,
+     "ROC-AUC >30": 0.654771128696471,
+     "ROC-AUC <30": 0.6765159794865063,
+     "recall <30": 0.46920821114369504,
+     "inside ways, ROC-AUC >30": 0.6594502031461038,
+     "inside ways, ROC-AUC <30": 0.677279450642811,
+     "<30 observed over expected": 0.900663623215883
+    },
+    "one row per class": {
+     "urgency": 0.45894197363556577,
+     "log loss": 0.8761000848029621,
+     "ROC-AUC NO": 0.6964572182385289,
+     "ROC-AUC >30": 0.6537718436961196,
+     "ROC-AUC <30": 0.6716399645153415,
+     "recall <30": 0.48778103616813295,
+     "inside ways, ROC-AUC >30": 0.6587230220313717,
+     "inside ways, ROC-AUC <30": 0.6767819155569021,
+     "<30 observed over expected": 0.8594269410785358
+    },
+    "one row per class, values without any row silent": {
+     "urgency": 0.4623726787965418,
+     "log loss": 0.8735539554517819,
+     "ROC-AUC NO": 0.6950334234593789,
+     "ROC-AUC >30": 0.6546379720895981,
+     "ROC-AUC <30": 0.6762907592566445,
+     "recall <30": 0.4682306940371456,
+     "inside ways, ROC-AUC >30": 0.659369274253669,
+     "inside ways, ROC-AUC <30": 0.6770442469124967,
+     "<30 observed over expected": 0.8997074459015174
+    }
+   },
+   "never seen, urgency in each way": {
+    "--TO-": {
+     "this model": 0.4674035011504108,
+     "one row per class": 0.46798261909594735,
+     "one row per class, values without any row silent": 0.46798261909594735
+    },
+    "-STO-": {
+     "this model": 0.46844864447653745,
+     "one row per class": 0.46913979760600405,
+     "one row per class, values without any row silent": 0.46913979760600405
+    },
+    "P--O-": {
+     "this model": 0.3896001716615407,
+     "one row per class": 0.39654023588201576,
+     "one row per class, values without any row silent": 0.39654023588201576
+    },
+    "P-TO-": {
+     "this model": 0.45881803281816264,
+     "one row per class": 0.45744255039889187,
+     "one row per class, values without any row silent": 0.4574324612110377
+    },
+    "PSTO-": {
+     "this model": 0.4742953801155325,
+     "one row per class": 0.4717326435884626,
+     "one row per class, values without any row silent": 0.4717326435884626
+    },
+    "payer and source empty": {
+     "this model": 0.44177509372927154,
+     "one row per class": 0.4424336572235732,
+     "one row per class, values without any row silent": 0.4424336572235732
+    },
+    "payer and type empty, source filled": {
+     "this model": 0.4597151327821854,
+     "one row per class": 0.4668222650745924,
+     "one row per class, values without any row silent": 0.4668222650745924
+    },
+    "payer filled, source empty": {
+     "this model": 0.41304380560354453,
+     "one row per class": 0.41486775882452287,
+     "one row per class, values without any row silent": 0.41486775882452287
+    },
+    "weight recorded": {
+     "this model": 0.4222258815106366,
+     "one row per class": 0.20826217079732548,
+     "one row per class, values without any row silent": 0.4243361827365524
+    }
+   },
+   "never seen: patients and log loss saved, times 1000, by the fewest remaining training rows behind any of their values": {
+    "none": [
+     545,
+     85.41329975990271
+    ],
+    "1 to 49": [
+     207,
+     0.26722584235976915
+    ],
+    "50 to 499": [
+     13087,
+     0.23510957993167522
+    ],
+    "500 or more": [
+     4470,
+     -0.1262555095743022
+    ]
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.008678280661697957,
+    0.004430690598960174,
+    -0.0009969847919807373,
+    0.0014818857487378656,
+    0.000620128518817431
+   ],
+   "recall NO": [
+    -0.024412479740680726,
+    -0.026251773768497855,
+    0.0004051043143610267,
+    -0.002330293819655438,
+    -0.002329585738883866
+   ],
+   "F1 NO": [
+    -0.009967257927891215,
+    -0.013309848840577398,
+    -0.00019671009060873157,
+    -0.0006375373358552539,
+    -0.0010401525170748993
+   ],
+   "F2 NO": [
+    -0.01906511603256622,
+    -0.021550040401165926,
+    0.00018432969832526958,
+    -0.001697834389933539,
+    -0.0018519931190233985
+   ],
+   "ROC-AUC NO": [
+    -1.9688904287495923e-05,
+    -0.0008504115602111506,
+    -4.8024734384366496e-05,
+    5.967106580151427e-05,
+    0.0001216180172393111
+   ],
+   "precision >30": [
+    -0.0076553012341351034,
+    -0.010586758739660529,
+    -0.00015759399198639334,
+    0.0015795445275827436,
+    -0.00011210308475467778
+   ],
+   "recall >30": [
+    0.033125000000000016,
+    0.03507951356407857,
+    -0.0026612398246712576,
+    -0.013919299343134184,
+    -0.016424213984045033
+   ],
+   "F1 >30": [
+    0.014990778935224991,
+    0.012932723003604152,
+    -0.0014371281783076006,
+    -0.0069951696357203885,
+    -0.008800026896811641
+   ],
+   "F2 >30": [
+    0.026340967369959167,
+    0.02637471767472127,
+    -0.002178070588579273,
+    -0.011323541856490427,
+    -0.013492307250604352
+   ],
+   "ROC-AUC >30": [
+    -1.2185534591369063e-06,
+    -0.0007603698273206394,
+    2.448989673520252e-05,
+    -8.336427001043312e-06,
+    5.6471174693650816e-05
+   ],
+   "precision <30": [
+    0.002213376198210798,
+    0.0009707645695846701,
+    -0.000691320506872789,
+    -0.005204169946636167,
+    -0.004645592776706786
+   ],
+   "recall <30": [
+    -0.003896736483195329,
+    -0.017458777885548005,
+    0.0004899559039686641,
+    0.01713166911404801,
+    0.01857282502443791
+   ],
+   "F1 <30": [
+    0.0009530523362811238,
+    -0.0037756421802977447,
+    -0.00041935851806623736,
+    -1.7553739779019306e-05,
+    0.0011272284058284066
+   ],
+   "F2 <30": [
+    -0.0011152955533216269,
+    -0.010049995463757455,
+    -1.1899326409992028e-05,
+    0.007579398573109908,
+    0.009057155281417761
+   ],
+   "ROC-AUC <30": [
+    -0.00027177414063206395,
+    5.874404516503784e-05,
+    -0.0005059242122396057,
+    -0.00047921363098701875,
+    5.225323522339842e-05
+   ],
+   "macro-F1": [
+    0.0019921911145382998,
+    -0.0013842560057570896,
+    -0.0006843989289941343,
+    -0.0025500869037848872,
+    -0.002904317002685952
+   ],
+   "accuracy": [
+    -0.0020190995907229947,
+    -0.003816377712354102,
+    -0.000655630224553394,
+    -0.0042060414049270856,
+    -0.00491480996068161
+   ],
+   "urgency": [
+    0.0013027418180040495,
+    -0.0034757071002435858,
+    -0.0005485791984421451,
+    -1.7769466155170832e-05,
+    -0.0002610080441561857
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6995398978713233,
+   "recall NO": 0.606745796764142,
+   "F1 NO": 0.6497704500194139,
+   "F2 NO": 0.6232383638138244,
+   "ROC-AUC NO": 0.7141391582434308,
+   "precision >30": 0.4788034895109236,
+   "recall >30": 0.4536345787611233,
+   "F1 >30": 0.46560861379565194,
+   "F2 >30": 0.45828890876221556,
+   "ROC-AUC >30": 0.6769047341907818,
+   "precision <30": 0.21611538915414769,
+   "recall <30": 0.38943670778601963,
+   "F1 <30": 0.2778773227872367,
+   "F2 <30": 0.33550006727914317,
+   "ROC-AUC <30": 0.687229515003317,
+   "macro-F1": 0.46441879553410087,
+   "accuracy": 0.5289696661993248,
+   "urgency": 0.483626377031403
+  },
+  "training urgency": 0.5542516847892315,
+  "urgency differences": {
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": -0.0006000643981986075
+  }
+ },
+ "number_of_models": 79,
+ "margin": 0.014184549546218474
+}

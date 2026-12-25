@@ -1,0 +1,1605 @@
+{
+ "name": "ranking_lost_on_a_way_of_recording_never_seen__by_columns_whose_weights_differ_and_by_number_of_local_patients",
+ "kind": "exploration",
+ "script": "explorations/ranking_lost_on_a_way_of_recording_never_seen__by_columns_whose_weights_differ_and_by_number_of_local_patients.py",
+ "motivated_by": "`three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen`: two numbers per way repair half of the loss of the best model (0.465 to 0.477 of 0.489).\nThe rest is ranking inside a way: ROC-AUC of returning falls from 0.715 to 0.700, and leaving out random rows costs nothing. No remedy can be chosen before it is known whose effects differ between\nways: the administrative columns could simply be dropped, while different effects of illness or care could only be learned from local patients.",
+ "mode": "FOCUS",
+ "question": "Logistic regression, one model for whether patients return and one for when: (1) how much ranking inside a way is lost when the way is left out, with and without the administrative columns?\n(2) If the weights of one group of columns are taken from the model that knew the way, how much of the loss comes back? (3) How many training patients of the way bring it back? Expected: the\nadministrative columns bring back more than half, because their codes and names are habits of a place, and a model without them loses less than half as much.",
+ "machine": "pc",
+ "seconds": 139.3,
+ "peak_memory_gb": 0.65,
+ "findings": {
+  "average inside ways": {
+   "whether": {
+    "known": {
+     "ROC-AUC inside ways, folds": [
+      0.7014142930924742,
+      0.701302456495728,
+      0.6914441549444105,
+      0.6964113484070442,
+      0.6972876828824389
+     ],
+     "minus never seen, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "known, no administrative columns": {
+     "ROC-AUC inside ways, folds": [
+      0.6947623789813506,
+      0.6940788351150771,
+      0.6834331206995942,
+      0.6865379517115908,
+      0.6876870617300197
+     ],
+     "minus never seen, folds": [
+      0.006600639012730447,
+      0.004482999008543875,
+      0.0038250273596660556,
+      0.002002544169497966,
+      0.002533294236071737
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen": {
+     "ROC-AUC inside ways, folds": [
+      0.6881617399686202,
+      0.6895958361065332,
+      0.6796080933399281,
+      0.6845354075420929,
+      0.685153767493948
+     ],
+     "minus never seen, folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen, no administrative columns": {
+     "ROC-AUC inside ways, folds": [
+      0.6855073911756594,
+      0.6855191345156025,
+      0.6748184494192214,
+      0.6780463953984507,
+      0.6794687997808334
+     ],
+     "minus never seen, folds": [
+      -0.002654348792960781,
+      -0.004076701590930654,
+      -0.004789643920706688,
+      -0.00648901214364217,
+      -0.005684967713114553
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "random rows left out": {
+     "ROC-AUC inside ways, folds": [
+      0.7006736230004875,
+      0.6997514061361649,
+      0.6901426485259817,
+      0.6954879539282812,
+      0.6976969901741619
+     ],
+     "minus never seen, folds": [
+      0.012511883031867344,
+      0.010155570029631744,
+      0.010534555186053618,
+      0.010952546386188367,
+      0.012543222680213906
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen plus 300 local patients": {
+     "ROC-AUC inside ways, folds": [
+      0.6891699163302799,
+      0.6902600430370378,
+      0.6809455679271189,
+      0.6850336763439748,
+      0.6866288832212193
+     ],
+     "minus never seen, folds": [
+      0.0010081763616597295,
+      0.0006642069305046183,
+      0.0013374745871908011,
+      0.0004982688018819736,
+      0.0014751157272713256
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen plus 1000 local patients": {
+     "ROC-AUC inside ways, folds": [
+      0.6913275665097144,
+      0.6919016203642049,
+      0.6821957173006183,
+      0.6863296811376915,
+      0.6880150606687923
+     ],
+     "minus never seen, folds": [
+      0.0031658265410942077,
+      0.0023057842576716947,
+      0.002587623960690233,
+      0.0017942735955986944,
+      0.0028612931748442927
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen plus 3000 local patients": {
+     "ROC-AUC inside ways, folds": [
+      0.6922100327090064,
+      0.6960211874331333,
+      0.6847992285996638,
+      0.6898556399500455,
+      0.6896580160294433
+     ],
+     "minus never seen, folds": [
+      0.005873520511126884,
+      0.004662384609666281,
+      0.004502788138425418,
+      0.0047697486627741315,
+      0.0047456615874563735
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014137831388052358,
+      0.01227301591829466,
+      0.011776869221951758,
+      0.012868634180530969,
+      0.012753864134901205
+     ],
+     "ways": 5
+    },
+    "never seen, weights of administrative from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6948839183469998,
+      0.6957634795480441,
+      0.6852313701083428,
+      0.6905581604524759,
+      0.6918555892715293
+     ],
+     "minus never seen, folds": [
+      0.0067221783783796285,
+      0.006167643441510884,
+      0.005623276768414676,
+      0.006022752910383011,
+      0.006701821777581385
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "known, weights of administrative from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6955106006943536,
+      0.6958543759640161,
+      0.686568840605571,
+      0.6911536521081986,
+      0.6914137008319352
+     ],
+     "minus never seen, folds": [
+      0.007348860725733375,
+      0.006258539857482925,
+      0.006960747265642886,
+      0.006618244566105713,
+      0.006259933337987245
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen, weights of age, sex, race from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6891887971115798,
+      0.6902546803733138,
+      0.6801931567020676,
+      0.6854116971355435,
+      0.6857624714546073
+     ],
+     "minus never seen, folds": [
+      0.0010270571429595865,
+      0.0006588442667806449,
+      0.0005850633621394818,
+      0.000876289593450652,
+      0.0006087039606593736
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "known, weights of age, sex, race from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.7006091652540914,
+      0.7007706815230197,
+      0.6909774367934948,
+      0.6957664415537594,
+      0.6968726302652352
+     ],
+     "minus never seen, folds": [
+      0.01244742528547127,
+      0.0111748454164865,
+      0.01136934345356666,
+      0.011231034011666585,
+      0.011718862771287197
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen, weights of diagnoses from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6901880046104067,
+      0.6915856366388159,
+      0.6822974248814965,
+      0.6866441782528565,
+      0.6868540027531894
+     ],
+     "minus never seen, folds": [
+      0.002026264641786568,
+      0.001989800532282704,
+      0.0026893315415683627,
+      0.002108770710763652,
+      0.001700235259241456
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "known, weights of diagnoses from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6996893830886456,
+      0.699584174792073,
+      0.6890756044491847,
+      0.6946500501987211,
+      0.6959512272769
+     ],
+     "minus never seen, folds": [
+      0.01152764312002541,
+      0.009988338685539833,
+      0.009467511109256588,
+      0.010114642656628203,
+      0.01079745978295199
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen, weights of discharge destination from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6896786704589154,
+      0.6902928646695081,
+      0.6806663186432569,
+      0.6855105461720544,
+      0.686466910291728
+     ],
+     "minus never seen, folds": [
+      0.0015169304902952208,
+      0.0006970285629749329,
+      0.0010582253033287747,
+      0.0009751386299615694,
+      0.0013131427977800536
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "known, weights of discharge destination from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.7000902183285393,
+      0.7006976838868318,
+      0.6904925839937908,
+      0.6954939557699673,
+      0.6961177141838956
+     ],
+     "minus never seen, folds": [
+      0.01192847835991917,
+      0.011101847780298657,
+      0.010884490653862655,
+      0.010958548227874454,
+      0.010963946689947601
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen, weights of drugs and tests from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6896571510553565,
+      0.6912265438522686,
+      0.6808746397668594,
+      0.6859071964820497,
+      0.6862405765272751
+     ],
+     "minus never seen, folds": [
+      0.0014954110867363424,
+      0.0016307077457353714,
+      0.0012665464269312476,
+      0.0013717889399568195,
+      0.0010868090333271407
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "known, weights of drugs and tests from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.7001472900722477,
+      0.699960132290992,
+      0.6904228022638913,
+      0.695330201688051,
+      0.6964528990811265
+     ],
+     "minus never seen, folds": [
+      0.011985550103627562,
+      0.010364296184458777,
+      0.01081470892396319,
+      0.010794794145958186,
+      0.011299131587178546
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen, weights of earlier visits from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6881324528966473,
+      0.689660381436699,
+      0.6795863762948768,
+      0.684528241441318,
+      0.6851639746550355
+     ],
+     "minus never seen, folds": [
+      -2.928707197291658e-05,
+      6.454533016586605e-05,
+      -2.17170450512727e-05,
+      -7.166100774891326e-06,
+      1.0207161087572025e-05
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "known, weights of earlier visits from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.7014441951062552,
+      0.7012339458969427,
+      0.6914128154471932,
+      0.6964140476902384,
+      0.6972429604148858
+     ],
+     "minus never seen, folds": [
+      0.01328245513763504,
+      0.011638109790409468,
+      0.011804722107265131,
+      0.011878640148145547,
+      0.012089192920937797
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "never seen, weights of size of the stay from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6896967615007354,
+      0.690946869294828,
+      0.6810553452612372,
+      0.6859929665302896,
+      0.6868530413403322
+     ],
+     "minus never seen, folds": [
+      0.001535021532115266,
+      0.0013510331882947701,
+      0.0014472519213091228,
+      0.001457558988196772,
+      0.0016992738463842416
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    },
+    "known, weights of size of the stay from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.7001545354644795,
+      0.7001499104340991,
+      0.690237721224912,
+      0.6952578927192721,
+      0.6959370903777606
+     ],
+     "minus never seen, folds": [
+      0.011992795495859299,
+      0.010554074327565943,
+      0.010629627884983894,
+      0.01072248517717922,
+      0.010783322883812674
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013252553123853983,
+      0.011706620389194788,
+      0.011836061604482362,
+      0.011875940864951362,
+      0.012133915388490957
+     ],
+     "ways": 9
+    }
+   },
+   "when": {
+    "known": {
+     "ROC-AUC inside ways, folds": [
+      0.630677375139687,
+      0.6231988256500206,
+      0.6074754081011712,
+      0.6109993012659707,
+      0.621787498926006
+     ],
+     "minus never seen, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "known, no administrative columns": {
+     "ROC-AUC inside ways, folds": [
+      0.625786501196329,
+      0.622127533502492,
+      0.6068821913459814,
+      0.6112126993873979,
+      0.6178496981791863
+     ],
+     "minus never seen, folds": [
+      0.009615514749833909,
+      0.006399587575079413,
+      0.007592811891957818,
+      0.008174525522747,
+      0.006065905586843612
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen": {
+     "ROC-AUC inside ways, folds": [
+      0.616170986446495,
+      0.6157279459274125,
+      0.5992893794540236,
+      0.6030381738646509,
+      0.6117837925923427
+     ],
+     "minus never seen, folds": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen, no administrative columns": {
+     "ROC-AUC inside ways, folds": [
+      0.6166662178848452,
+      0.6156934466697981,
+      0.601582298566641,
+      0.6065792384576856,
+      0.6117065097032557
+     ],
+     "minus never seen, folds": [
+      0.0004952314383501744,
+      -3.449925761445094e-05,
+      0.0022929191126174198,
+      0.003541064593034715,
+      -7.728288908703806e-05
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "random rows left out": {
+     "ROC-AUC inside ways, folds": [
+      0.6310071593635546,
+      0.6234911686855785,
+      0.6046812561984524,
+      0.6081969037190932,
+      0.620302181416774
+     ],
+     "minus never seen, folds": [
+      0.01483617291705952,
+      0.0077632227581659885,
+      0.0053918767444287585,
+      0.005158729854442323,
+      0.008518388824431233
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen plus 300 local patients": {
+     "ROC-AUC inside ways, folds": [
+      0.6169303383404174,
+      0.6158833401554059,
+      0.5999133855373743,
+      0.6037930456906747,
+      0.6122991296661697
+     ],
+     "minus never seen, folds": [
+      0.0007593518939223998,
+      0.00015539422799337732,
+      0.00062400608335067,
+      0.0007548718260238507,
+      0.0005153370738270047
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen plus 1000 local patients": {
+     "ROC-AUC inside ways, folds": [
+      0.6187106330368768,
+      0.6164564244517194,
+      0.600348989349212,
+      0.605124161156548,
+      0.6140660607741059
+     ],
+     "minus never seen, folds": [
+      0.00253964659038175,
+      0.0007284785243069081,
+      0.0010596098951883848,
+      0.002085987291897129,
+      0.0022822681817631363
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen plus 3000 local patients": {
+     "ROC-AUC inside ways, folds": [
+      0.6258937002213948,
+      0.6271776100133521,
+      0.6014827118790089,
+      0.6040389851018949,
+      0.6191009395113404
+     ],
+     "minus never seen, folds": [
+      0.004483913355255775,
+      0.0029478304762866614,
+      0.0029298078225499236,
+      0.0008770511915949797,
+      0.0028496811231835117
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.013608266059570995,
+      0.007516682698410326,
+      0.007367881185445957,
+      0.007161427895142736,
+      0.009607757917801107
+     ],
+     "ways": 5
+    },
+    "never seen, weights of administrative from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6225027946293632,
+      0.6174547872982935,
+      0.6024270409953657,
+      0.6075945864071446,
+      0.6159718916953819
+     ],
+     "minus never seen, folds": [
+      0.006331808182868159,
+      0.0017268413708809716,
+      0.003137661541342096,
+      0.004556412542493726,
+      0.004188099103039189
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "known, weights of administrative from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6250496695931318,
+      0.6217055512339094,
+      0.6048677443697125,
+      0.606903747587575,
+      0.6177795690200255
+     ],
+     "minus never seen, folds": [
+      0.008878683146636757,
+      0.005977605306496825,
+      0.00557836491568886,
+      0.003865573722924176,
+      0.005995776427682786
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen, weights of age, sex, race from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6166487222687629,
+      0.6158434485021481,
+      0.5996968645292964,
+      0.6037266997067183,
+      0.6117359419128485
+     ],
+     "minus never seen, folds": [
+      0.00047773582226784406,
+      0.00011550257473558201,
+      0.0004074850752727732,
+      0.0006885258420674667,
+      -4.785067949419908e-05
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "known, weights of age, sex, race from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.630385429437064,
+      0.6234745609609712,
+      0.6075936709716828,
+      0.6103847283612402,
+      0.6220665937106973
+     ],
+     "minus never seen, folds": [
+      0.014214442990568954,
+      0.007746615033558668,
+      0.008304291517659212,
+      0.007346554496589386,
+      0.010282801118354556
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen, weights of diagnoses from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6187427152265133,
+      0.6174110145668167,
+      0.6009792985013361,
+      0.603499404947167,
+      0.6131655251148678
+     ],
+     "minus never seen, folds": [
+      0.002571728780018212,
+      0.0016830686394041505,
+      0.001689919047312527,
+      0.00046123108251616696,
+      0.0013817325225250476
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "known, weights of diagnoses from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.628481818792091,
+      0.6216739915030945,
+      0.6063033533605818,
+      0.6108599540396206,
+      0.6205458981631954
+     ],
+     "minus never seen, folds": [
+      0.012310832345595935,
+      0.005946045575682013,
+      0.007013973906558224,
+      0.007821780174969706,
+      0.008762105570852663
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen, weights of discharge destination from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6195292421990712,
+      0.6193672506940111,
+      0.6014460695816809,
+      0.604774619649665,
+      0.6144115086669472
+     ],
+     "minus never seen, folds": [
+      0.0033582557525762002,
+      0.0036393047665985723,
+      0.0021566901276572903,
+      0.0017364457850140846,
+      0.002627716074604436
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "known, weights of discharge destination from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.627566142321769,
+      0.619384108042573,
+      0.6052371480741711,
+      0.6091450806372456,
+      0.6191632925491706
+     ],
+     "minus never seen, folds": [
+      0.011395155875273955,
+      0.0036561621151605106,
+      0.005947768620147453,
+      0.0061069067725947335,
+      0.007379499956827851
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen, weights of drugs and tests from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.616967066522083,
+      0.6160105125481895,
+      0.6002513922734947,
+      0.6035565841081335,
+      0.6126997736462467
+     ],
+     "minus never seen, folds": [
+      0.0007960800755879571,
+      0.0002825666207769695,
+      0.0009620128194710587,
+      0.0005184102434826476,
+      0.0009159810539040025
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "known, weights of drugs and tests from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6300492137672747,
+      0.623327498602895,
+      0.6068479680449179,
+      0.6106450938447275,
+      0.6206781772794182
+     ],
+     "minus never seen, folds": [
+      0.013878227320779701,
+      0.007599552675482513,
+      0.007558588590894311,
+      0.007606919980076676,
+      0.008894384687075485
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen, weights of earlier visits from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6163862818351578,
+      0.615626604977465,
+      0.5993269376976235,
+      0.6032304616140796,
+      0.6117745457507513
+     ],
+     "minus never seen, folds": [
+      0.00021529538866271736,
+      -0.00010134094994751486,
+      3.75582435998556e-05,
+      0.00019228774942869897,
+      -9.24684159142597e-06
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "known, weights of earlier visits from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6305554839213943,
+      0.6232219967418586,
+      0.607507276138692,
+      0.6106827634125213,
+      0.6217152626261565
+     ],
+     "minus never seen, folds": [
+      0.014384497474899227,
+      0.007494050814446096,
+      0.008217896684668435,
+      0.007644589547870395,
+      0.009931470033813783
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "never seen, weights of size of the stay from the model that knew the way": {
+     "ROC-AUC inside ways, folds": [
+      0.6177448386346558,
+      0.6165782086625816,
+      0.6000974743953894,
+      0.6033630994924418,
+      0.6128812035109282
+     ],
+     "minus never seen, folds": [
+      0.0015738521881607515,
+      0.0008502627351690828,
+      0.0008080949413658001,
+      0.0003249256277909618,
+      0.0010974109185855063
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    },
+    "known, weights of size of the stay from the model that never saw the way": {
+     "ROC-AUC inside ways, folds": [
+      0.629397240979265,
+      0.6228428406099263,
+      0.6068935714245405,
+      0.6109352993253435,
+      0.6206869694291532
+     ],
+     "minus never seen, folds": [
+      0.013226254532769932,
+      0.007114894682513806,
+      0.0076041919705168715,
+      0.007897125460692656,
+      0.008903176836810522
+     ],
+     "known minus never seen on the same ways, folds": [
+      0.014506388693191985,
+      0.00747087972260807,
+      0.00818602864714757,
+      0.007961127401319823,
+      0.01000370633366332
+     ],
+     "ways": 9
+    }
+   }
+  },
+  "each way, average of folds": {
+   "whether": {
+    "rows": {
+     "--TO-": 2500.2,
+     "-STO-": 3262.4,
+     "P--O-": 322.0,
+     "P-TO-": 5353.0,
+     "PSTO-": 4646.6,
+     "payer and source empty": 865.8,
+     "payer and type empty, source filled": 462.4,
+     "payer filled, source empty": 331.2,
+     "weight recorded": 567.0
+    },
+    "known": {
+     "--TO-": 0.6905787169435676,
+     "-STO-": 0.6910710672345048,
+     "P--O-": 0.7104319058251545,
+     "P-TO-": 0.7037505749978368,
+     "PSTO-": 0.705360779637255,
+     "payer and source empty": 0.676433104148936,
+     "payer and type empty, source filled": 0.686941122277476,
+     "payer filled, source empty": 0.6932173511463813,
+     "weight recorded": 0.67803219940139
+    },
+    "known, no administrative columns": {
+     "--TO-": 0.679468290173358,
+     "-STO-": 0.6854901358964496,
+     "P--O-": 0.7087857126100371,
+     "P-TO-": 0.69702088443511,
+     "PSTO-": 0.693408107343046,
+     "payer and source empty": 0.6780271099818757,
+     "payer and type empty, source filled": 0.6861060082584485,
+     "payer filled, source empty": 0.6889187448653475,
+     "weight recorded": 0.6555160961989901
+    },
+    "never seen": {
+     "--TO-": 0.6823271649448113,
+     "-STO-": 0.6846049497422646,
+     "P--O-": 0.7096009934910906,
+     "P-TO-": 0.6877482835526143,
+     "PSTO-": 0.6885365142853269,
+     "payer and source empty": 0.6688653479743636,
+     "payer and type empty, source filled": 0.6762529547854532,
+     "payer filled, source empty": 0.6930203766231336,
+     "weight recorded": 0.6690249170456798
+    },
+    "never seen, no administrative columns": {
+     "--TO-": 0.6699635515071396,
+     "-STO-": 0.6788425921737051,
+     "P--O-": 0.7087297265300629,
+     "P-TO-": 0.6884116908256167,
+     "PSTO-": 0.6823184006787484,
+     "payer and source empty": 0.6719427504048606,
+     "payer and type empty, source filled": 0.6695959317582636,
+     "payer filled, source empty": 0.6875229554628466,
+     "weight recorded": 0.6528386166707605
+    },
+    "random rows left out": {
+     "--TO-": 0.6903856364167169,
+     "-STO-": 0.6905939271728576,
+     "P--O-": 0.7095536548094057,
+     "P-TO-": 0.702206952603516,
+     "PSTO-": 0.7046210303085598,
+     "payer and source empty": 0.6753359047292415,
+     "payer and type empty, source filled": 0.6871896901107071,
+     "payer filled, source empty": 0.6923614432602407,
+     "weight recorded": 0.6781945518715091
+    },
+    "never seen plus 300 local patients": {
+     "--TO-": 0.6835228390524658,
+     "-STO-": 0.6847634608167116,
+     "P--O-": 0.7097769291793863,
+     "P-TO-": 0.6888765743255946,
+     "PSTO-": 0.6896577706530307,
+     "payer and source empty": 0.6685288246880807,
+     "payer and type empty, source filled": 0.6797372071459378,
+     "payer filled, source empty": 0.6935624190363929,
+     "weight recorded": 0.6723834453269419
+    },
+    "never seen plus 1000 local patients": {
+     "--TO-": 0.6841504968125746,
+     "-STO-": 0.6853181139820853,
+     "P--O-": 0.7105107690827348,
+     "P-TO-": 0.6903629312835686,
+     "PSTO-": 0.6923091247596276,
+     "payer and source empty": 0.6693695886938528,
+     "payer and type empty, source filled": 0.6844519573593605,
+     "payer filled, source empty": 0.6932027178467857,
+     "weight recorded": 0.6751734386400527
+    },
+    "never seen plus 3000 local patients": {
+     "--TO-": 0.686323165717616,
+     "-STO-": 0.6863060829067436,
+     "P-TO-": 0.6934250320626841,
+     "PSTO-": 0.695034853044686,
+     "payer and source empty": 0.6752719749513442
+    },
+    "never seen, weights of administrative from the model that knew the way": {
+     "--TO-": 0.6837818266006002,
+     "-STO-": 0.6860806242201967,
+     "P--O-": 0.7108338743161798,
+     "P-TO-": 0.6953900397074995,
+     "PSTO-": 0.7007125698349782,
+     "payer and source empty": 0.6719954377924611,
+     "payer and type empty, source filled": 0.6784148386131647,
+     "payer filled, source empty": 0.6925836695992478,
+     "weight recorded": 0.6765636998458386
+    },
+    "known, weights of administrative from the model that never saw the way": {
+     "--TO-": 0.6895056227207131,
+     "-STO-": 0.689821979436464,
+     "P--O-": 0.7093920739327135,
+     "P-TO-": 0.6972100431509024,
+     "PSTO-": 0.6945542622403613,
+     "payer and source empty": 0.6734010612555799,
+     "payer and type empty, source filled": 0.685165546443109,
+     "payer filled, source empty": 0.6933718954603612,
+     "weight recorded": 0.6704924902445757
+    },
+    "never seen, weights of age, sex, race from the model that knew the way": {
+     "--TO-": 0.6825981633483903,
+     "-STO-": 0.685848109373639,
+     "P--O-": 0.7097580251802084,
+     "P-TO-": 0.6888133743770608,
+     "PSTO-": 0.6891841421233623,
+     "payer and source empty": 0.6690256182363613,
+     "payer and type empty, source filled": 0.6763926273471215,
+     "payer filled, source empty": 0.6930231346210578,
+     "weight recorded": 0.6691450420109026
+    },
+    "known, weights of age, sex, race from the model that never saw the way": {
+     "--TO-": 0.6903997067471324,
+     "-STO-": 0.6898907690003656,
+     "P--O-": 0.7101793321271062,
+     "P-TO-": 0.7030412597059915,
+     "PSTO-": 0.7049104684541306,
+     "payer and source empty": 0.6762833842170479,
+     "payer and type empty, source filled": 0.6869421533114569,
+     "payer filled, source empty": 0.6930429278216818,
+     "weight recorded": 0.6779820011208855
+    },
+    "never seen, weights of diagnoses from the model that knew the way": {
+     "--TO-": 0.6855007162171668,
+     "-STO-": 0.6870725928156394,
+     "P--O-": 0.70977706824853,
+     "P-TO-": 0.691653938050495,
+     "PSTO-": 0.6887977435107026,
+     "payer and source empty": 0.6693777323654461,
+     "payer and type empty, source filled": 0.6761018169452656,
+     "payer filled, source empty": 0.6923310253241417,
+     "weight recorded": 0.6694117867256237
+    },
+    "known, weights of diagnoses from the model that never saw the way": {
+     "--TO-": 0.6878731813110736,
+     "-STO-": 0.6888223309443653,
+     "P--O-": 0.7106273710123665,
+     "P-TO-": 0.700751667485402,
+     "PSTO-": 0.7049637270988127,
+     "payer and source empty": 0.6757535745101475,
+     "payer and type empty, source filled": 0.6871842727669215,
+     "payer filled, source empty": 0.6933237612616778,
+     "weight recorded": 0.6775640590853298
+    },
+    "never seen, weights of discharge destination from the model that knew the way": {
+     "--TO-": 0.6839181162656257,
+     "-STO-": 0.6854650210691908,
+     "P--O-": 0.7091665412305102,
+     "P-TO-": 0.6886193589028258,
+     "PSTO-": 0.6891760583133607,
+     "payer and source empty": 0.6704366044901551,
+     "payer and type empty, source filled": 0.6863758943823073,
+     "payer filled, source empty": 0.6932982647117928,
+     "weight recorded": 0.6691193918431116
+    },
+    "known, weights of discharge destination from the model that never saw the way": {
+     "--TO-": 0.689521673982038,
+     "-STO-": 0.6902580682025079,
+     "P--O-": 0.7109168126858506,
+     "P-TO-": 0.7027987378029303,
+     "PSTO-": 0.704837478156264,
+     "payer and source empty": 0.6747046768595999,
+     "payer and type empty, source filled": 0.6782944736342413,
+     "payer filled, source empty": 0.6929191382189345,
+     "weight recorded": 0.6779626735148584
+    },
+    "never seen, weights of drugs and tests from the model that knew the way": {
+     "--TO-": 0.684206059452185,
+     "-STO-": 0.6850790112561371,
+     "P--O-": 0.7096952432570828,
+     "P-TO-": 0.689987333463552,
+     "PSTO-": 0.6896553011587188,
+     "payer and source empty": 0.6709495430809025,
+     "payer and type empty, source filled": 0.6753085695152335,
+     "payer filled, source empty": 0.6929282599565213,
+     "weight recorded": 0.6693916961214615
+    },
+    "known, weights of drugs and tests from the model that never saw the way": {
+     "--TO-": 0.6890628410213491,
+     "-STO-": 0.6906662730365954,
+     "P--O-": 0.7106298466231176,
+     "P-TO-": 0.7019620997254357,
+     "PSTO-": 0.7044957071172651,
+     "payer and source empty": 0.6742664991901067,
+     "payer and type empty, source filled": 0.687775186887678,
+     "payer filled, source empty": 0.6933889485851573,
+     "weight recorded": 0.6777449839701732
+    },
+    "never seen, weights of earlier visits from the model that knew the way": {
+     "--TO-": 0.6823685955720364,
+     "-STO-": 0.6846630741462836,
+     "P--O-": 0.7096242850833296,
+     "P-TO-": 0.6878613979297029,
+     "PSTO-": 0.6883205505895426,
+     "payer and source empty": 0.668974732005174,
+     "payer and type empty, source filled": 0.6763450316111644,
+     "payer filled, source empty": 0.6930324262495197,
+     "weight recorded": 0.6690388361584445
+    },
+    "known, weights of earlier visits from the model that never saw the way": {
+     "--TO-": 0.6905590090205387,
+     "-STO-": 0.6910318871933488,
+     "P--O-": 0.7105244353561687,
+     "P-TO-": 0.7036225769527792,
+     "PSTO-": 0.7054875292561809,
+     "payer and source empty": 0.6763837988672604,
+     "payer and type empty, source filled": 0.6868064007217252,
+     "payer filled, source empty": 0.6933545529946971,
+     "weight recorded": 0.6778579426487743
+    },
+    "never seen, weights of size of the stay from the model that knew the way": {
+     "--TO-": 0.6833006260734962,
+     "-STO-": 0.6848057763291138,
+     "P--O-": 0.7096107093902564,
+     "P-TO-": 0.689284622316538,
+     "PSTO-": 0.6919958329447149,
+     "payer and source empty": 0.668804663912179,
+     "payer and type empty, source filled": 0.6763142048285673,
+     "payer filled, source empty": 0.6932186511723705,
+     "weight recorded": 0.6690342057404453
+    },
+    "known, weights of size of the stay from the model that never saw the way": {
+     "--TO-": 0.6899671343863353,
+     "-STO-": 0.6908792101366942,
+     "P--O-": 0.7103690221844554,
+     "P-TO-": 0.7021863320463185,
+     "PSTO-": 0.7027970139762877,
+     "payer and source empty": 0.676528518102303,
+     "payer and type empty, source filled": 0.6869227247573699,
+     "payer filled, source empty": 0.6930136038762083,
+     "weight recorded": 0.6780494940764556
+    }
+   },
+   "when": {
+    "rows": {
+     "--TO-": 1110.8,
+     "-STO-": 1435.6,
+     "P--O-": 171.8,
+     "P-TO-": 2637.4,
+     "PSTO-": 1969.6,
+     "payer and source empty": 441.0,
+     "payer and type empty, source filled": 239.4,
+     "payer filled, source empty": 105.8,
+     "weight recorded": 333.0
+    },
+    "known": {
+     "--TO-": 0.6361226143912815,
+     "-STO-": 0.6295899665820209,
+     "P--O-": 0.515847508282291,
+     "P-TO-": 0.6124299587259702,
+     "PSTO-": 0.6230988286329265,
+     "payer and source empty": 0.6112624896930015,
+     "payer and type empty, source filled": 0.6314151530953259,
+     "payer filled, source empty": 0.5313617258679612,
+     "weight recorded": 0.6203798290847237
+    },
+    "known, no administrative columns": {
+     "--TO-": 0.6311894719307539,
+     "-STO-": 0.6275167569525415,
+     "P--O-": 0.5180827920648893,
+     "P-TO-": 0.6117733745423276,
+     "PSTO-": 0.6177059474783774,
+     "payer and source empty": 0.6131673273433755,
+     "payer and type empty, source filled": 0.6420850641537497,
+     "payer filled, source empty": 0.5453199190451252,
+     "weight recorded": 0.6161858187117556
+    },
+    "never seen": {
+     "--TO-": 0.6239226847658451,
+     "-STO-": 0.6242364930771076,
+     "P--O-": 0.5183263093442122,
+     "P-TO-": 0.607319271801052,
+     "PSTO-": 0.6060351162831349,
+     "payer and source empty": 0.6101014720200262,
+     "payer and type empty, source filled": 0.5924170338479944,
+     "payer filled, source empty": 0.5327306668412325,
+     "weight recorded": 0.608821122185312
+    },
+    "never seen, no administrative columns": {
+     "--TO-": 0.6204944714425125,
+     "-STO-": 0.6229673690101543,
+     "P--O-": 0.521266328227965,
+     "P-TO-": 0.608488401399808,
+     "PSTO-": 0.6104756340792783,
+     "payer and source empty": 0.6135684630387408,
+     "payer and type empty, source filled": 0.6045653527890377,
+     "payer filled, source empty": 0.5451332134032939,
+     "weight recorded": 0.6046098465642022
+    },
+    "random rows left out": {
+     "--TO-": 0.6354637987088441,
+     "-STO-": 0.6284630757631208,
+     "P--O-": 0.51629908365714,
+     "P-TO-": 0.6094300785774271,
+     "PSTO-": 0.6235653917128741,
+     "payer and source empty": 0.6107499113063707,
+     "payer and type empty, source filled": 0.630921861816819,
+     "payer filled, source empty": 0.5303826506804709,
+     "weight recorded": 0.6174615792079317
+    },
+    "never seen plus 300 local patients": {
+     "--TO-": 0.624787042920299,
+     "-STO-": 0.6242016360128133,
+     "P--O-": 0.5173046428238244,
+     "P-TO-": 0.6074611831853235,
+     "PSTO-": 0.6057943904412796,
+     "payer and source empty": 0.6091574865825218,
+     "payer and type empty, source filled": 0.6064815206340747,
+     "payer filled, source empty": 0.5306627125002518,
+     "weight recorded": 0.613390131407473
+    },
+    "never seen plus 1000 local patients": {
+     "--TO-": 0.6257651447672565,
+     "-STO-": 0.62462693092858,
+     "P--O-": 0.5157572998493715,
+     "P-TO-": 0.608125909472852,
+     "PSTO-": 0.6076154133686889,
+     "payer and source empty": 0.6086644927136312,
+     "payer and type empty, source filled": 0.6149253360748085,
+     "payer filled, source empty": 0.5303070481767949,
+     "weight recorded": 0.617682570218738
+    },
+    "never seen plus 3000 local patients": {
+     "--TO-": 0.6288575523035498,
+     "-STO-": 0.6260811306508565,
+     "P-TO-": 0.608644451334733,
+     "PSTO-": 0.6106567649956827,
+     "payer and source empty": 0.6119589878928763
+    },
+    "never seen, weights of administrative from the model that knew the way": {
+     "--TO-": 0.6251299351696114,
+     "-STO-": 0.6260561257441012,
+     "P--O-": 0.5184137333907156,
+     "P-TO-": 0.6085353403792795,
+     "PSTO-": 0.6187926769099301,
+     "payer and source empty": 0.6105795251744773,
+     "payer and type empty, source filled": 0.5965758635984038,
+     "payer filled, source empty": 0.531411047411391,
+     "weight recorded": 0.6100428995484413
+    },
+    "known, weights of administrative from the model that never saw the way": {
+     "--TO-": 0.6352287782179996,
+     "-STO-": 0.6282701876651148,
+     "P--O-": 0.5154257450958218,
+     "P-TO-": 0.6111653509553917,
+     "PSTO-": 0.6117776080386359,
+     "payer and source empty": 0.6106152155860839,
+     "payer and type empty, source filled": 0.6268191288062288,
+     "payer filled, source empty": 0.5304875756171907,
+     "weight recorded": 0.6197672821335999
+    },
+    "never seen, weights of age, sex, race from the model that knew the way": {
+     "--TO-": 0.623677350221551,
+     "-STO-": 0.6242136394044635,
+     "P--O-": 0.5185912248776698,
+     "P-TO-": 0.6071710033849701,
+     "PSTO-": 0.6076995506456141,
+     "payer and source empty": 0.6103605464411306,
+     "payer and type empty, source filled": 0.5922825363574521,
+     "payer filled, source empty": 0.5335991793730404,
+     "weight recorded": 0.6085566065606377
+    },
+    "known, weights of age, sex, race from the model that never saw the way": {
+     "--TO-": 0.6365276162777416,
+     "-STO-": 0.6299682216182652,
+     "P--O-": 0.5160978184200691,
+     "P-TO-": 0.6125448073312381,
+     "PSTO-": 0.6221782223183882,
+     "payer and source empty": 0.6107953634096053,
+     "payer and type empty, source filled": 0.6318713137509467,
+     "payer filled, source empty": 0.5319202054001249,
+     "weight recorded": 0.6209589146913378
+    },
+    "never seen, weights of diagnoses from the model that knew the way": {
+     "--TO-": 0.6274874854276911,
+     "-STO-": 0.6253761330970844,
+     "P--O-": 0.5165564408326556,
+     "P-TO-": 0.6078029791821177,
+     "PSTO-": 0.6078315745918547,
+     "payer and source empty": 0.6101875461278705,
+     "payer and type empty, source filled": 0.5926777268427502,
+     "payer filled, source empty": 0.533074550073519,
+     "weight recorded": 0.6175842774671031
+    },
+    "known, weights of diagnoses from the model that never saw the way": {
+     "--TO-": 0.6327420102539909,
+     "-STO-": 0.6289559077685004,
+     "P--O-": 0.5169287162688697,
+     "P-TO-": 0.6117903396803869,
+     "PSTO-": 0.622286203425304,
+     "payer and source empty": 0.6113314855730768,
+     "payer and type empty, source filled": 0.6302143108963157,
+     "payer filled, source empty": 0.5299322873654669,
+     "weight recorded": 0.6128698064567513
+    },
+    "never seen, weights of discharge destination from the model that knew the way": {
+     "--TO-": 0.6285670743635313,
+     "-STO-": 0.626314575093715,
+     "P--O-": 0.5183094299462585,
+     "P-TO-": 0.6093505967003914,
+     "PSTO-": 0.6058892201812153,
+     "payer and source empty": 0.6093115835585443,
+     "payer and type empty, source filled": 0.6289590422102017,
+     "payer filled, source empty": 0.5333148641911898,
+     "weight recorded": 0.6121669692729841
+    },
+    "known, weights of discharge destination from the model that never saw the way": {
+     "--TO-": 0.6312653004305142,
+     "-STO-": 0.6279394937038931,
+     "P--O-": 0.5151339924102072,
+     "P-TO-": 0.6103356019245083,
+     "PSTO-": 0.6227082804121157,
+     "payer and source empty": 0.611650397414065,
+     "payer and type empty, source filled": 0.5975377110530458,
+     "payer filled, source empty": 0.5319289777495786,
+     "weight recorded": 0.6175208920442072
+    },
+    "never seen, weights of drugs and tests from the model that knew the way": {
+     "--TO-": 0.6263438413779799,
+     "-STO-": 0.6251976543913661,
+     "P--O-": 0.5173794711237166,
+     "P-TO-": 0.6079255242587276,
+     "PSTO-": 0.6064165464440576,
+     "payer and source empty": 0.6110289786755905,
+     "payer and type empty, source filled": 0.5911300699230759,
+     "payer filled, source empty": 0.5303630330130723,
+     "weight recorded": 0.608367595762314
+    },
+    "known, weights of drugs and tests from the model that never saw the way": {
+     "--TO-": 0.633940116919343,
+     "-STO-": 0.6289817969214998,
+     "P--O-": 0.5168792421068635,
+     "P-TO-": 0.6118688759307777,
+     "PSTO-": 0.6227344809995238,
+     "payer and source empty": 0.6109431132199556,
+     "payer and type empty, source filled": 0.6347327750352425,
+     "payer filled, source empty": 0.5323024876461149,
+     "weight recorded": 0.6205790018905644
+    },
+    "never seen, weights of earlier visits from the model that knew the way": {
+     "--TO-": 0.6239753457238051,
+     "-STO-": 0.6241041552587216,
+     "P--O-": 0.5183539993642295,
+     "P-TO-": 0.6073818804824018,
+     "PSTO-": 0.6062802249522568,
+     "payer and source empty": 0.6098502765817538,
+     "payer and type empty, source filled": 0.5928688916130598,
+     "payer filled, source empty": 0.5327848590213575,
+     "weight recorded": 0.6089139706633772
+    },
+    "known, weights of earlier visits from the model that never saw the way": {
+     "--TO-": 0.6360222492987627,
+     "-STO-": 0.6296991456626444,
+     "P--O-": 0.5174818199549657,
+     "P-TO-": 0.6120918392167155,
+     "PSTO-": 0.6229775055310375,
+     "payer and source empty": 0.6113870336879886,
+     "payer and type empty, source filled": 0.630901661248495,
+     "payer filled, source empty": 0.5313337303026031,
+     "weight recorded": 0.6206739892917377
+    },
+    "never seen, weights of size of the stay from the model that knew the way": {
+     "--TO-": 0.6248952254055491,
+     "-STO-": 0.6250948415894018,
+     "P--O-": 0.5176273279572513,
+     "P-TO-": 0.6077008718214933,
+     "PSTO-": 0.6080657970139145,
+     "payer and source empty": 0.6099382331242376,
+     "payer and type empty, source filled": 0.593947510206897,
+     "payer filled, source empty": 0.5325045995562001,
+     "weight recorded": 0.6099723483658539
+    },
+    "known, weights of size of the stay from the model that never saw the way": {
+     "--TO-": 0.6353278172845398,
+     "-STO-": 0.6291623958411655,
+     "P--O-": 0.5168386221890058,
+     "P-TO-": 0.6118725415741315,
+     "PSTO-": 0.6217566502032718,
+     "payer and source empty": 0.6112162196461782,
+     "payer and type empty, source filled": 0.630247802349665,
+     "payer filled, source empty": 0.5319095077916758,
+     "weight recorded": 0.620356689106144
+    }
+   }
+  },
+  "size of the change of the weights, on patients of the way": {
+   "whether": {
+    "administrative": 0.1538008811499751,
+    "age, sex, race": 0.019746572087456317,
+    "diagnoses": 0.041431517565104256,
+    "discharge destination": 0.04594337410930406,
+    "drugs and tests": 0.08629703093344566,
+    "earlier visits": 0.009818793095424121,
+    "size of the stay": 0.01878206203042993
+   },
+   "when": {
+    "administrative": 0.12446063115783983,
+    "age, sex, race": 0.019643782775718408,
+    "diagnoses": 0.04201126387332006,
+    "discharge destination": 0.04348383166805871,
+    "drugs and tests": 0.06660685579112824,
+    "earlier visits": 0.006287965043290352,
+    "size of the stay": 0.016289814189895814
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

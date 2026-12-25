@@ -4516,6 +4516,8 @@ Macro-F1: 0.456. Accuracy: 0.518.
 - Without these columns, naive Bayes with pairs beats logistic regression without them on all folds: urgency +0.0066 to +0.0129, ROC-AUC of `<30` +0.0051 to +0.0141. So its advantage does not rest on the way of recording.
 - The strongest remaining pairs are the discharge destination with earlier inpatient visits, number of diagnoses and first diagnosis, and age with earlier inpatient visits.
 
+- **Corrected later:** the advantage on new ways came from smoothing. One added row per class makes a value that training lacks speak for the smallest class, `<30`. With rows added in proportion to class sizes, the model that keeps these columns reaches ROC-AUC of `<30` 0.6776 and urgency 0.4643 on new ways, against 0.6774 and 0.4628 without them (`categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; two runs with slightly different settings).
+
 ### Verified
 Not needed
 
@@ -5842,3 +5844,292 @@ Not needed
 
 ### Ideas this raises
 - Add number of diagnoses by destination to models that have no corrections yet; it is the most useful of the four.
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_columns_and_chosen_pairs_counted_inside_patterns_of_empty_fields_plus_level_of_each_pattern__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_columns_and_chosen_pairs_counted_inside_patterns_of_empty_fields_plus_level_of_each_pattern__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3 (logistic regression, penalty), 4 (naive Bayes), 5 (model selection)
+**Compared with:** categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** A model that carries over to new ways of recording. Novel part: naive Bayes counts by comparing patients recorded in the same way, because we found that levels do not carry over.
+**Researcher was in:** FOCUS
+**Motivated by:** `logistic_regression__named_values_one_hot_and_scaled_plus_one_column_for_each_pattern_of_empty_fields__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`: logistic regression carries over better when it learns inside patterns and a new pattern gets the average level. Naive Bayes with pairs counts each value over all ways together, so every value also carries the level of the ways it is common in. Changing the weights of the joined model instead cannot help if all its parts have the wrong level.
+
+### Hypothesis
+- What we expect: on ways never seen, urgency is higher on every fold than that of naive Bayes with pairs counted over all patients together.
+- Why we expect it: counted over all patients, the evidence of a value mixes what it says about a patient with how often returns are seen where the value is common. Only the first carries over.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if the same model with one single pattern does as well, or if `>30` observed over expected is not nearer to 1. On known ways urgency should show no clear difference.
+
+### Setup
+- Input features: all columns as categories, as in the compared model, but every empty payer, specialty, type, source and weight becomes one value, "empty". Numbers are binned as before. Values with fewer than 50 rows are merged.
+- Model: evidence of a value for a class = log((rows seen + 1) / (rows expected from the class shares of their own patterns + 1)). For pairs, the expected count assumes independence inside class and pattern, with 10 rows added. One extra column holds the level of each pattern with at least 50 rows; other or new patterns get level 0, the average. Then one weight per column and pair, as in the compared model.
+- Training choices: 10 rows of caution for pairs was fixed (chosen in 4 of 5 folds of the compared model) to save time.
+- Rows used: all
+
+### Model selection
+- What was being chosen: number of pairs, penalty on their weights, class factors
+- Values tried: 10, 30, 100, 300 pairs; penalties 0.0001, 0.001, 0.01; the usual factor grid
+- How the winner was picked: inner urgency after dividing by class shares, 3 inner splits; then the factors by inner urgency
+- Winner in each of the 5 folds: pairs 100, 30, 100, 300, 100; penalty 0.001 in all. Factors for `>30`: 1.53, 1.42, 1.45, 1.53, 1.53. For `<30`: 4.16, 3.96, 4.16, 4.26, 4.37.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.481 | 0.493 | 0.484 | 0.475 | 0.475 | 0.480 |
+| Urgency score, training | 0.544 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.003 | -0.002 | -0.007 | -0.003 | -0.004 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.695 | 0.610 | 0.649 | - | 0.711 |
+| >30 | 0.478 | 0.449 | 0.462 | - | 0.673 |
+| <30 | 0.217 | 0.384 | 0.277 | 0.333 | 0.687 |
+
+Macro-F1: 0.463. Accuracy: 0.528.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,110 | 12,225 | 7,020 |
+| >30 | 10,434 | 14,352 | 7,203 |
+| <30 | 2,811 | 3,501 | 3,933 |
+
+### Status
+- **Prediction: Supported.** On ways never seen, urgency is higher on every fold, by 0.0005 to 0.0070 (0.4660 against 0.4608).
+- **Reason: Rejected.** One single pattern does equally well; the smoothing was confirmed instead by the later experiment with smoothing by class size.
+
+### Explanation
+"Never seen" and "new ways" mean that a patient is predicted by a model trained without any patient of the same way of recording, as in `three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen`.
+
+- Reason: counting inside patterns removes the level of the ways.
+  Test 1: the same model with all patients in one pattern (same smoothing, same merged empty fields).
+  Result: 0.4660 against 0.4660 on new ways, folds disagree. Rejected.
+  Test 2: is the level nearer to the truth? Mean distance of log(observed / expected `>30`) from 0 over the ways.
+  Result: 0.191, against 0.201 with one pattern and 0.209 for the ordinary model. Nearer than the ordinary model on every fold, but most of the error stays.
+- Why the level can hardly be repaired by design: on new ways, observed over expected `>30` is still 0.58 for payer filled and source empty, and 1.38 for weight recorded. A pattern level is a property of that one place, and nothing in the other ways predicts it.
+- **The counting itself works as intended:** an empty payer field has evidence below 0.0006 inside patterns, against 0.017 to 0.032 with one pattern. With one pattern, the evidence of the columns correlates 0.9995 with ordinary naive Bayes.
+- **Price on known ways:** ROC-AUC of `>30` is lower on every fold (-0.0024 to -0.0074). Urgency is 0.0029 lower on average, but higher on fold 5 (+0.0012), so no clear difference.
+- What really gives the gain: the control differs from the ordinary model only in smoothing and merged codes. The next two experiments separate them.
+- In the new-way check, the ordinary model used this model's number of pairs, penalty and factors.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Find out whether merging the codes or the smoothing gives the gain (done).
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_all_codes_for_an_empty_field_merged__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_all_codes_for_an_empty_field_merged__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 4, 5
+**Compared with:** categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** A model that carries over to new ways of recording
+**Researcher was in:** FOCUS
+**Motivated by:** `categorical_naive_bayes_then_logistic_regression__evidence_of_columns_and_chosen_pairs_counted_inside_patterns_of_empty_fields_plus_level_of_each_pattern__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`: its control with one pattern did equally well. That control differs from the ordinary model only in smoothing and in merged codes for empty fields, so one of the two must be the cause. Finding it is more useful than another way of counting.
+
+### Hypothesis
+- What we expect: on ways never seen, urgency is higher on every fold than with separate codes.
+- Why we expect it: type has three codes that mean "not recorded" (5, 6, 8) and source has five (9, 15, 17, 20, 21). Which one is written is a habit of a place. Without that place, few and unusual patients say what its code means.
+- What result would prove it wrong: equal or lower on any fold; then smoothing was the cause. The reason is wrong if patients with type and source recorded gain as much, or if merging changes nothing where the codes are written elsewhere too. No clear difference expected on known ways.
+
+### Setup
+- Input features: as in the compared model, but the codes for "not recorded" become one value in each column
+- Model: as in the compared model
+- Training choices: unchanged, so that only the merging differs
+- Rows used: all
+- The run took 47 minutes, above the limit of 30.
+
+### Model selection
+- What was being chosen: rows of caution, number of pairs, penalty, factors
+- Values tried: caution 10, 50; pairs 10, 30, 100, 300; penalties 0.0001, 0.001, 0.01; the usual factor grid
+- How the winner was picked: inner urgency, 3 inner splits, as in the compared model
+- Winner in each of the 5 folds: caution 10 in all; pairs 100, 300, 300, 300, 300; penalty 0.001 in all. Factors for `>30`: 1.45, 1.49, 1.49, 1.45, 1.53. For `<30`: 4.26, 4.37, 4.06, 4.06, 4.37.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.495 | 0.490 | 0.475 | 0.479 | 0.483 |
+| Urgency score, training | 0.563 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.001 | -0.001 | -0.003 | -0.001 | +0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.698 | 0.615 | 0.654 | - | 0.714 |
+| >30 | 0.482 | 0.450 | 0.465 | - | 0.677 |
+| <30 | 0.218 | 0.388 | 0.279 | 0.335 | 0.688 |
+
+Macro-F1: 0.466. Accuracy: 0.532.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,335 | 12,035 | 6,985 |
+| >30 | 10,332 | 14,382 | 7,275 |
+| <30 | 2,798 | 3,474 | 3,973 |
+
+### Status
+- **Prediction: Supported.** On ways never seen, urgency is higher on every fold, but only by 0.0001 to 0.0030 (0.4615 against 0.4605).
+- **Reason: Partly confirmed.** Only patients with empty fields gain, but not because their codes became rare.
+
+### Explanation
+"Never seen" and "new ways" mean that a patient is predicted by a model trained without any patient of the same way of recording, as in `three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen`.
+
+- Reason: the code for "not recorded" is a habit that misleads elsewhere.
+  Test 1: log loss saved on new ways, times 1000.
+  Result: type and source both empty 3.8 to 8.0 on the folds; both recorded 0.0 to 0.4. Confirmed. Almost all of it is in one way, payer and source empty (7.3 to 14.9).
+  Test 2: is it because the codes became rare?
+  Result: patients whose code has fewer than 500 remaining rows lose on 4 of 5 folds (-11 to -25; fold 4: +24). Those with 500 or more gain on all folds (2.9 to 5.0). So rarity is rejected: common codes have another meaning elsewhere.
+- **Merging the type codes alone** gives 0.4612, most of the small gain.
+- **Main cause of the 0.005 in the previous experiment:** not this. Merging gives 0.0010, so smoothing remains.
+- On known ways nothing changes clearly (urgency -0.0027 to +0.0045).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Smoothing that does not favour a class (done).
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 4 (naive Bayes, additive smoothing), 5
+**Compared with:** categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** A model that carries over to new ways of recording
+**Researcher was in:** FOCUS
+**Motivated by:** `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_all_codes_for_an_empty_field_merged__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`: merging gave only 0.001 of the 0.005, so smoothing must give the rest. In `three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen`, naive Bayes also fell to 0.20 when no patient with a recorded weight was in training. This comes before changing the joined model, because half of that model is naive Bayes.
+
+### Hypothesis
+- What we expect: on ways never seen, urgency is higher on every fold than with one row added per class.
+- Why we expect it: with one row per class, a value without training rows gets p = 1 / class size. That speaks for the smallest class, `<30`, by about log 4.8 against NO. Sharing the added rows like the class sizes makes the value say nothing.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if patients without a rare value gain as much, or if silencing only the values without any row gives less than half of the gain. No clear difference expected on known ways.
+
+### Setup
+- Input features and model: as in the compared model
+- Training choices: 3 rows are added to each value as before, but split like the class shares instead of one per class. The smoothing of pairs was already neutral and did not change.
+- Rows used: all
+- The run took 37 minutes, above the limit of 30.
+
+### Model selection
+- What was being chosen, values tried and how the winner was picked: as in the compared model
+- Winner in each of the 5 folds: caution 10, 10, 10, 10, 50; pairs 100, 100, 300, 300, 300; penalty 0.001 in all. Factors for `>30`: 1.53, 1.57, 1.49, 1.45, 1.49. For `<30`: 4.37, 4.37, 4.16, 4.26, 4.26.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.496 | 0.487 | 0.477 | 0.480 | 0.478 |
+| Urgency score, training | 0.554 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | +0.001 | -0.003 | -0.001 | -0.000 | -0.000 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.700 | 0.607 | 0.650 | - | 0.714 |
+| >30 | 0.479 | 0.454 | 0.466 | - | 0.677 |
+| <30 | 0.216 | 0.389 | 0.278 | 0.336 | 0.687 |
+
+Macro-F1: 0.464. Accuracy: 0.529.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,946 | 12,285 | 7,124 |
+| >30 | 10,129 | 14,512 | 7,348 |
+| <30 | 2,740 | 3,515 | 3,990 |
+
+### Status
+- **Prediction: Supported.** On ways never seen, urgency is higher on every fold, by 0.0032 to 0.0059 (0.4643 against 0.4597).
+- **Reason: Confirmed.** Only patients with a value that training never showed gain, and silencing such values gives almost the whole gain.
+
+### Explanation
+"Never seen" and "new ways" mean that a patient is predicted by a model trained without any patient of the same way of recording, as in `three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen`.
+
+- Reason: additive smoothing is not neutral when classes differ in size.
+  Test 1: log loss saved on new ways, times 1000, by the fewest remaining training rows behind any value of a patient.
+  Result: no rows 57 to 105; 1 to 49 rows -11.7 to +2.4; 50 rows or more between -0.2 and +0.2. Confirmed.
+  Test 2: keep the old model and silence only values without any row.
+  Result: 0.4641, which is 0.0044 of the 0.0046 gained. Confirmed.
+  Test 3: size of the false evidence.
+  Result: a recorded weight, when training had none, speaks for `<30` against NO with 1.58 in log odds, close to the predicted log 4.8 = 1.57.
+- It is one way only: urgency on weight recorded rises from 0.202 to 0.448, elsewhere it changes by at most about 0.003.
+- `<30` observed over expected on new ways moves from 0.870 to 0.914. So naive Bayes still expects somewhat too many `<30` for other reasons.
+- On known ways nothing changes clearly (urgency -0.0035 to +0.0013), because no value there lacks rows.
+- **What it means:** part of naive Bayes's measured loss on new ways was this artefact. Repaired, it loses 0.019 instead of 0.024. If training contains patients with recorded weight, as the full training file does, the error only appears for categories that training lacks completely.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- The same repair inside the best model (done).
+
+## naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.py (the name leaves out "for each question", because the full name was too long for a file)
+**Lectures:** 2, 3, 4, 5, 9
+**Compared with:** naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs; categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** A model that carries over to new ways of recording
+**Researcher was in:** FOCUS
+**Motivated by:** `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` raised urgency on new ways from 0.460 to 0.464 without a cost on known ways. Naive Bayes has half of the weight in the best model, which falls to 0.38 on the same patients. As the candidate for the final model, it is repaired before anything new is built.
+
+### Hypothesis
+- What we expect: on ways never seen, urgency is higher on every fold than that of the same joined model with one row per class in naive Bayes.
+- Why we expect it: the other two parts can only dilute the false evidence for `<30`, not remove it.
+- What result would prove it wrong: equal or lower on any fold. The reason is wrong if less than three quarters of the log loss saved comes from patients with recorded weight, or if naive Bayes gets another weight in the join (a change above 0.05). No clear difference expected on known ways.
+
+### Setup
+- Input features and model: as in the compared joined model. Two logistic regressions join naive Bayes with pairs, the networks and the two questions model, one for whether and one for when.
+- Training choices: only the smoothing of naive Bayes changed. In `explain`, both joins share the same networks and two questions models, so they differ in nothing else.
+- Rows used: all
+- The run took 37 minutes, above the limit of 30.
+
+### Model selection
+- What was being chosen: penalty of each question, then the factors
+- Values tried: C = 0.00001 to 1 in steps of 10; the usual factor grid
+- How the winner was picked: log loss on 5 splits of held-out predictions; factors by urgency
+- Winner in each of the 5 folds: C for whether 0.1 in all; for when 0.1, 0.1, 0.01, 0.01, 0.1. Factors for `>30`: 1.49, 1.45, 1.49, 1.45, 1.45. For `<30`: 4.16, 4.37, 4.26, 4.26, 4.06.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.489 | 0.503 | 0.495 | 0.481 | 0.482 | 0.486 |
+| Urgency score, training | 0.546 | - | - | - | - | - |
+| Urgency score minus `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.000 | +0.001 | -0.001 | +0.000 | +0.001 |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.006 | +0.007 | +0.008 | +0.003 | +0.003 | +0.008 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.702 | 0.617 | 0.657 | - | 0.720 |
+| >30 | 0.484 | 0.464 | 0.474 | - | 0.682 |
+| <30 | 0.226 | 0.386 | 0.284 | 0.338 | 0.692 |
+
+Macro-F1: 0.472. Accuracy: 0.538.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,446 | 12,304 | 6,605 |
+| >30 | 10,158 | 14,857 | 6,974 |
+| <30 | 2,771 | 3,522 | 3,952 |
+
+### Status
+- **Prediction: Inconclusive.** On ways never seen, urgency is 0.0010 higher on average, but not on fold 2 (0.4672 against 0.4663).
+- **Reason: Partly confirmed.** Patients with recorded weight gain urgency and the joining weights stay, but log loss is not saved.
+
+### Explanation
+"Never seen" and "new ways" mean that a patient is predicted by a model trained without any patient of the same way of recording, as in `three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen`.
+
+- Urgency on new ways, neutral minus one row per class, by fold: +0.0027, -0.0001, +0.0002, +0.0009, +0.0012.
+- Reason: the join only dilutes the false evidence.
+  Test 1: urgency on patients with recorded weight.
+  Result: 0.383 to 0.451, higher on every fold. Confirmed. They are too few (about 570 of 18,300 per fold) to move the whole score much, and the other parts had already diluted the error (0.38, where naive Bayes alone had 0.20).
+  Test 2: at least three quarters of the log loss saved comes from them.
+  Result: nothing was saved. Log loss is 0.8726 against 0.8724, and slightly worse for these patients too, on every fold. Rejected.
+  Test 3: the weight of naive Bayes.
+  Result: it changes by less than 0.025 on every fold for both questions. Confirmed.
+- Why urgency gains but log loss does not: two errors probably cancelled. These patients return more often than the join expects (`>30` observed over expected 1.30 in the first exploration), and the false evidence for `<30` raised their chance of returning.
+  Test: repair the level of returning and timing in both joins.
+  Result: the difference disappears (log loss 0.8658 and 0.8658, urgency 0.4775 and 0.4779). So the two differ only in level. This fits the explanation but does not test the cancelling directly.
+- Known ways: no clear difference (urgency +0.0001, folds -0.0015 to +0.0010).
+- Against the repaired naive Bayes alone: +0.0057 on known ways, +0.0025 on new ways, both on every fold. So the join is still worth its complexity.
+- On new ways the repaired join is above naive Bayes and the two questions model on every fold, and above the networks (fold 2: -0.0015) and the plain average (fold 4: -0.0027) on 4 of 5.
+- Overfitting: training urgency 0.546, as in the original.
+- The margin for 82 models is 0.0142. The error rate is only 0.0019 lower than that of the original join, so the two are equal by this guide.
+
+### Verified
+Not needed now. The first exploration and this one support the choice of the joined model, so a verifier is due if it becomes the final model.
+
+### Ideas this raises
+- Use the neutral smoothing in the final model. It costs nothing on known ways, and protects against values never counted.

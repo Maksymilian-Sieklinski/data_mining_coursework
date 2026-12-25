@@ -1,0 +1,1426 @@
+{
+ "name": "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_all_codes_for_an_empty_field_merged__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_all_codes_for_an_empty_field_merged__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "`categorical_naive_bayes_then_logistic_regression__evidence_of_columns_and_chosen_pairs_counted_inside_patterns_of_empty_fields_plus_level_of_each_pattern__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`:\ncounting inside patterns beat ordinary naive Bayes with pairs on ways never seen on every fold (0.466 against 0.461), but its control with one single pattern did equally well. That control differs from\nthe ordinary model only in its smoothing and in that all codes for an empty field are one value. So the planned reason is wrong, and one of these two must be the cause. Finding it is more useful now\nthan another way of counting.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: on ways of recording left out of training, the urgency score is higher on every fold than that of the same model with separate codes.\nWhy: admission type and source have several codes that all mean \"not recorded\" (5, 6, 8 and 9, 15, 17, 20, 21). Which one is written is a habit of a place. When that place is left out, few and unusual\npatients remain to say what its code means, and the evidence of the code and of its pairs misleads. As one value, \"not recorded\" is learned from many places.\nWrong if: urgency on ways never seen is equal or lower on any fold; then the smoothing was the cause. The reason is wrong if patients whose type and source are both recorded gain as much log loss on\nways never seen as those with an empty type or source, or if merging changes nothing on ways whose codes are written elsewhere too. On known ways urgency should show no clear difference.",
+ "compare_to": [
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "machine": "pc",
+ "seconds": 2826.7,
+ "peak_memory_gb": 2.31,
+ "scores": [
+  {
+   "precision NO": 0.7005042016806723,
+   "recall NO": 0.6333063209076175,
+   "F1 NO": 0.6652125339149865,
+   "F2 NO": 0.6456943382975647,
+   "ROC-AUC NO": 0.7190319659607005,
+   "precision >30": 0.49444949954504097,
+   "recall >30": 0.42453125,
+   "F1 >30": 0.4568306010928962,
+   "F2 >30": 0.43688695931821836,
+   "ROC-AUC >30": 0.6801861307651992,
+   "precision <30": 0.22586427656850191,
+   "recall <30": 0.4296151972722845,
+   "F1 <30": 0.29607250755287007,
+   "F2 <30": 0.36395147313691506,
+   "ROC-AUC <30": 0.6981035469354151,
+   "macro-F1": 0.47270521418691763,
+   "accuracy": 0.5375716234652115,
+   "urgency": 0.49533153604826596
+  },
+  {
+   "precision NO": 0.7025397193552128,
+   "recall NO": 0.6140279748631664,
+   "F1 NO": 0.655308561847585,
+   "F2 NO": 0.6298999729656664,
+   "ROC-AUC NO": 0.7184325291611703,
+   "precision >30": 0.4908113730929265,
+   "recall >30": 0.44137823511069535,
+   "F1 >30": 0.4647841076998851,
+   "F2 >30": 0.450451883910387,
+   "ROC-AUC >30": 0.6776498691766021,
+   "precision <30": 0.21589471019994938,
+   "recall <30": 0.41367604267701263,
+   "F1 <30": 0.2837186096790288,
+   "F2 <30": 0.34961882121485366,
+   "ROC-AUC <30": 0.6927366801154387,
+   "macro-F1": 0.4679370930754996,
+   "accuracy": 0.5311307381964889,
+   "urgency": 0.48990383025410794
+  },
+  {
+   "precision NO": 0.6946316523355798,
+   "recall NO": 0.6054283978124367,
+   "F1 NO": 0.646969696969697,
+   "F2 NO": 0.621387884079664,
+   "ROC-AUC NO": 0.7083956271130372,
+   "precision >30": 0.4678970223325062,
+   "recall >30": 0.47229179711959923,
+   "F1 >30": 0.4700841383608601,
+   "F2 >30": 0.47140625,
+   "ROC-AUC >30": 0.6730500379567123,
+   "precision <30": 0.21668205601723609,
+   "recall <30": 0.34492895639392457,
+   "F1 <30": 0.2661625708884688,
+   "F2 <30": 0.30842022255322876,
+   "ROC-AUC <30": 0.6762720158530955,
+   "macro-F1": 0.4610721354063419,
+   "accuracy": 0.5299131289952467,
+   "urgency": 0.4751580192945953
+  },
+  {
+   "precision NO": 0.6918937100571813,
+   "recall NO": 0.6252279635258359,
+   "F1 NO": 0.6568737026983874,
+   "F2 NO": 0.6375131717597471,
+   "ROC-AUC NO": 0.7122747789534664,
+   "precision >30": 0.4776267815710971,
+   "recall >30": 0.45073506412261494,
+   "F1 >30": 0.4637914386868362,
+   "F2 >30": 0.45586839607719076,
+   "ROC-AUC >30": 0.6766121947459713,
+   "precision <30": 0.21675611210494933,
+   "recall <30": 0.3558492413117964,
+   "F1 <30": 0.2694089308875301,
+   "F2 <30": 0.31537393718549367,
+   "ROC-AUC <30": 0.685798826220037,
+   "macro-F1": 0.46335802409091786,
+   "accuracy": 0.5342218823400885,
+   "urgency": 0.4786796928569057
+  },
+  {
+   "precision NO": 0.7001906577693041,
+   "recall NO": 0.5951585131165805,
+   "F1 NO": 0.6434163701067616,
+   "F2 NO": 0.613566118118787,
+   "ROC-AUC NO": 0.713320240643085,
+   "precision >30": 0.47754637162382035,
+   "recall >30": 0.4590958861254497,
+   "F1 >30": 0.4681394050562246,
+   "F2 >30": 0.46267103852701935,
+   "ROC-AUC >30": 0.6773566351012091,
+   "precision <30": 0.2138314785373609,
+   "recall <30": 0.3944281524926686,
+   "F1 <30": 0.277319587628866,
+   "F2 <30": 0.33743100852985447,
+   "ROC-AUC <30": 0.6866192595509238,
+   "macro-F1": 0.4629584542639507,
+   "accuracy": 0.5252293577981652,
+   "urgency": 0.48299559456428015
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7273082832797877,
+   "recall NO": 0.6593723881164045,
+   "F1 NO": 0.6916761869337655,
+   "F2 NO": 0.6719249252814528,
+   "ROC-AUC NO": 0.7561029306959919,
+   "precision >30": 0.565611059582174,
+   "recall >30": 0.5004494118566571,
+   "F1 >30": 0.5310387725482065,
+   "F2 >30": 0.5122522940550573,
+   "ROC-AUC >30": 0.7363456575047823,
+   "precision <30": 0.28844078769894793,
+   "recall <30": 0.5220947265625,
+   "F1 <30": 0.37158992180712425,
+   "F2 <30": 0.4493024623917976,
+   "ROC-AUC <30": 0.7582843181158947,
+   "macro-F1": 0.5314349604296987,
+   "accuracy": 0.5885155055689015,
+   "urgency": 0.5573391406245899
+  },
+  {
+   "precision NO": 0.7366269461598678,
+   "recall NO": 0.643394362987161,
+   "F1 NO": 0.6868613138686132,
+   "F2 NO": 0.6601038207922181,
+   "ROC-AUC NO": 0.7604533123040949,
+   "precision >30": 0.5644665346868287,
+   "recall >30": 0.5239882697947215,
+   "F1 >30": 0.5434747343661286,
+   "F2 >30": 0.5316127291912949,
+   "ROC-AUC >30": 0.7421942786132085,
+   "precision <30": 0.29343989343989346,
+   "recall <30": 0.538433337406819,
+   "F1 <30": 0.37986033278730924,
+   "F2 <30": 0.46139024441326154,
+   "ROC-AUC <30": 0.7670098783079586,
+   "macro-F1": 0.5367321270073503,
+   "accuracy": 0.5899763812852403,
+   "urgency": 0.5639087642160011
+  },
+  {
+   "precision NO": 0.7370811551975319,
+   "recall NO": 0.6535548744965933,
+   "F1 NO": 0.6928095800665879,
+   "F2 NO": 0.6687105752833915,
+   "ROC-AUC NO": 0.76247064199626,
+   "precision >30": 0.558678520128887,
+   "recall >30": 0.5621264794343971,
+   "F1 >30": 0.5603971962616823,
+   "F2 >30": 0.5614334870438427,
+   "ROC-AUC >30": 0.7438698089252396,
+   "precision <30": 0.3206070287539936,
+   "recall <30": 0.48927352510970257,
+   "F1 <30": 0.38737695425593516,
+   "F2 <30": 0.44269454737956593,
+   "ROC-AUC <30": 0.7696751874329757,
+   "macro-F1": 0.5468612435280684,
+   "accuracy": 0.6032257184182518,
+   "urgency": 0.5653004412359454
+  },
+  {
+   "precision NO": 0.7322434705376225,
+   "recall NO": 0.6681524629606179,
+   "F1 NO": 0.6987313610721191,
+   "F2 NO": 0.6800571225298888,
+   "ROC-AUC NO": 0.7616966579156442,
+   "precision >30": 0.5653019023986766,
+   "recall >30": 0.5340496190662238,
+   "F1 >30": 0.5492315419387243,
+   "F2 >30": 0.5400205436156763,
+   "ROC-AUC >30": 0.7427408625496417,
+   "precision <30": 0.3132410311328693,
+   "recall <30": 0.49926847110460865,
+   "F1 <30": 0.38495887191539363,
+   "F2 <30": 0.4462631590418692,
+   "ROC-AUC <30": 0.7675023243390199,
+   "macro-F1": 0.5443072583087456,
+   "accuracy": 0.6024125979094457,
+   "urgency": 0.5647420206842375
+  },
+  {
+   "precision NO": 0.7398440947198117,
+   "recall NO": 0.6370244668456512,
+   "F1 NO": 0.6845951794439076,
+   "F2 NO": 0.6552367355658258,
+   "ROC-AUC NO": 0.7590730744319587,
+   "precision >30": 0.5543399273314493,
+   "recall >30": 0.5364510079699953,
+   "F1 >30": 0.5452487789381726,
+   "F2 >30": 0.5399358258489705,
+   "ROC-AUC >30": 0.7389085177469625,
+   "precision <30": 0.2961686879823594,
+   "recall <30": 0.5242102695450664,
+   "F1 <30": 0.37849500242173395,
+   "F2 <30": 0.45425720808319947,
+   "ROC-AUC <30": 0.7642332939202822,
+   "macro-F1": 0.5361129869346047,
+   "accuracy": 0.5892708489703454,
+   "urgency": 0.5613670554884266
+  }
+ ],
+ "confusion": [
+  [
+   30335,
+   12035,
+   6985
+  ],
+  [
+   10332,
+   14382,
+   7275
+  ],
+  [
+   2798,
+   3474,
+   3973
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  145.1,
+  147.6,
+  129.5,
+  128.2,
+  145.6
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 100,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.263114515168816
+   ],
+   "known": {
+    "merged": {
+     "urgency": 0.49528754230806826,
+     "log loss": 0.8537980907008317,
+     "ROC-AUC NO": 0.7189494132619707,
+     "ROC-AUC >30": 0.6801477216853459,
+     "ROC-AUC <30": 0.6980268581322411,
+     "recall <30": 0.4293372319688109,
+     "inside ways, ROC-AUC >30": 0.6746051196584194,
+     "inside ways, ROC-AUC <30": 0.6976984112952108,
+     "<30 observed over expected": 0.9989427539203503,
+     ">30 observed over expected": 1.005064880776745
+    },
+    "separate codes": {
+     "urgency": 0.4944722647614834,
+     "log loss": 0.8534730842106767,
+     "ROC-AUC NO": 0.7192556949514021,
+     "ROC-AUC >30": 0.6803756651487572,
+     "ROC-AUC <30": 0.6980715190104024,
+     "recall <30": 0.4293372319688109,
+     "inside ways, ROC-AUC >30": 0.6748527119776464,
+     "inside ways, ROC-AUC <30": 0.6976958506333092,
+     "<30 observed over expected": 0.9982138321299865,
+     ">30 observed over expected": 1.004976193134028
+    }
+   },
+   "never seen": {
+    "merged": {
+     "urgency": 0.46616789073693043,
+     "log loss": 0.8721181145660042,
+     "ROC-AUC NO": 0.7005589454908796,
+     "ROC-AUC >30": 0.6553211100590935,
+     "ROC-AUC <30": 0.6821766660290394,
+     "recall <30": 0.4926900584795322,
+     "inside ways, ROC-AUC >30": 0.659252688408717,
+     "inside ways, ROC-AUC <30": 0.6878169823005784,
+     "<30 observed over expected": 0.887155446653507,
+     ">30 observed over expected": 1.0174971485736592
+    },
+    "separate codes": {
+     "urgency": 0.4656693956274351,
+     "log loss": 0.87277270703498,
+     "ROC-AUC NO": 0.7002976092659388,
+     "ROC-AUC >30": 0.6537624100730841,
+     "ROC-AUC <30": 0.6816733359845205,
+     "recall <30": 0.5024366471734892,
+     "inside ways, ROC-AUC >30": 0.6573847378171901,
+     "inside ways, ROC-AUC <30": 0.6874946153154702,
+     "<30 observed over expected": 0.8780349672680406,
+     ">30 observed over expected": 1.0154792175593634
+    },
+    "only the codes of admission type merged": {
+     "urgency": 0.46609651959187265,
+     "log loss": 0.8722513043336579,
+     "ROC-AUC NO": 0.7003570687448497,
+     "ROC-AUC >30": 0.6549097600404892,
+     "ROC-AUC <30": 0.6822393800297049,
+     "recall <30": 0.4956140350877193,
+     "inside ways, ROC-AUC >30": 0.6585122835343215,
+     "inside ways, ROC-AUC <30": 0.6878910785436418,
+     "<30 observed over expected": 0.8861916873427369,
+     ">30 observed over expected": 1.017145982670952
+    }
+   },
+   "known: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16308,
+     0.052062576561552186
+    ],
+    "only type empty": [
+     789,
+     -6.369598102436222
+    ],
+    "only source empty": [
+     201,
+     -14.303907373838863
+    ],
+    "both empty": [
+     1018,
+     1.079413470253742
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     112,
+     -45.41509297875028
+    ],
+    "code for empty in 500 or more": [
+     1896,
+     -0.9047283537054065
+    ],
+    "way --TO-": [
+     2532,
+     0.017083072335942983
+    ],
+    "way -STO-": [
+     3310,
+     0.06199296884234029
+    ],
+    "way P--O-": [
+     320,
+     -3.5927193535834725
+    ],
+    "way P-TO-": [
+     5228,
+     0.008159078006727398
+    ],
+    "way PSTO-": [
+     4749,
+     0.13132001705598087
+    ],
+    "way payer and source empty": [
+     807,
+     1.2507775999121873
+    ],
+    "way payer and type empty, source filled": [
+     454,
+     -8.37333672970508
+    ],
+    "way payer filled, source empty": [
+     335,
+     -5.618433019749218
+    ],
+    "way weight recorded": [
+     581,
+     -1.796216443374866
+    ]
+   },
+   "never seen: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16308,
+     0.3944091069531103
+    ],
+    "only type empty": [
+     789,
+     -2.27563634196765
+    ],
+    "only source empty": [
+     201,
+     2.12084482795159
+    ],
+    "both empty": [
+     1018,
+     6.80420354515007
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     112,
+     -16.158226770480407
+    ],
+    "code for empty in 500 or more": [
+     1896,
+     3.8856610463409123
+    ],
+    "way --TO-": [
+     2532,
+     0.6154734684760188
+    ],
+    "way -STO-": [
+     3310,
+     0.35807851655224243
+    ],
+    "way P--O-": [
+     320,
+     -3.905109504245457
+    ],
+    "way P-TO-": [
+     5228,
+     0.19077752456564653
+    ],
+    "way PSTO-": [
+     4749,
+     0.5134891105531949
+    ],
+    "way payer and source empty": [
+     807,
+     11.466521583263939
+    ],
+    "way payer and type empty, source filled": [
+     454,
+     -1.9433191786847752
+    ],
+    "way payer filled, source empty": [
+     335,
+     -1.6063377127994207
+    ],
+    "way weight recorded": [
+     581,
+     -1.3313348882623015
+    ]
+   }
+  },
+  "fold 2": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.371035772929757
+   ],
+   "known": {
+    "merged": {
+     "urgency": 0.48998380448079376,
+     "log loss": 0.8556222799710961,
+     "ROC-AUC NO": 0.7185471475196235,
+     "ROC-AUC >30": 0.677829961571492,
+     "ROC-AUC <30": 0.6927054870785396,
+     "recall <30": 0.41367604267701263,
+     "inside ways, ROC-AUC >30": 0.670542248646795,
+     "inside ways, ROC-AUC <30": 0.6915088442958078,
+     "<30 observed over expected": 0.9952513527112811,
+     ">30 observed over expected": 1.0034926169031135
+    },
+    "separate codes": {
+     "urgency": 0.4904853013409096,
+     "log loss": 0.8552927418847335,
+     "ROC-AUC NO": 0.7186836212729051,
+     "ROC-AUC >30": 0.6782751105414897,
+     "ROC-AUC <30": 0.6926901530671122,
+     "recall <30": 0.41416100872938894,
+     "inside ways, ROC-AUC >30": 0.6708518492590487,
+     "inside ways, ROC-AUC <30": 0.6912923879258803,
+     "<30 observed over expected": 0.9949242824234434,
+     ">30 observed over expected": 1.0035545756442612
+    }
+   },
+   "never seen": {
+    "merged": {
+     "urgency": 0.46371531701781815,
+     "log loss": 0.874196263035158,
+     "ROC-AUC NO": 0.7017207865139492,
+     "ROC-AUC >30": 0.6509597183618978,
+     "ROC-AUC <30": 0.6776413780951754,
+     "recall <30": 0.4801163918525703,
+     "inside ways, ROC-AUC >30": 0.6555815491396492,
+     "inside ways, ROC-AUC <30": 0.6812944054088071,
+     "<30 observed over expected": 0.8854994627226525,
+     ">30 observed over expected": 1.0171965456728953
+    },
+    "separate codes": {
+     "urgency": 0.46282425297580776,
+     "log loss": 0.8746686874579892,
+     "ROC-AUC NO": 0.7018929092103703,
+     "ROC-AUC >30": 0.6505930958472823,
+     "ROC-AUC <30": 0.6772811405905619,
+     "recall <30": 0.49321047526673134,
+     "inside ways, ROC-AUC >30": 0.6551809967019565,
+     "inside ways, ROC-AUC <30": 0.6814851045594501,
+     "<30 observed over expected": 0.8748765039434235,
+     ">30 observed over expected": 1.0166846687150526
+    },
+    "only the codes of admission type merged": {
+     "urgency": 0.4637521337099457,
+     "log loss": 0.8741666976137968,
+     "ROC-AUC NO": 0.7016780819884759,
+     "ROC-AUC >30": 0.6509652526322455,
+     "ROC-AUC <30": 0.6778739662879448,
+     "recall <30": 0.4830261881668283,
+     "inside ways, ROC-AUC >30": 0.6555150019443978,
+     "inside ways, ROC-AUC <30": 0.681696332365786,
+     "<30 observed over expected": 0.8839564400879377,
+     ">30 observed over expected": 1.0177036167658562
+    }
+   },
+   "known: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16356,
+     -0.05175170929031667
+    ],
+    "only type empty": [
+     770,
+     -3.4849889478649603
+    ],
+    "only source empty": [
+     219,
+     -9.901167022921443
+    ],
+    "both empty": [
+     989,
+     -0.3473238122816275
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     122,
+     -29.720084376506506
+    ],
+    "code for empty in 500 or more": [
+     1856,
+     -0.8456088492934005
+    ],
+    "way --TO-": [
+     2617,
+     -0.20004244611745467
+    ],
+    "way -STO-": [
+     3205,
+     -0.09287309580040841
+    ],
+    "way P--O-": [
+     289,
+     -8.097592905801815
+    ],
+    "way P-TO-": [
+     5382,
+     0.055070641274397286
+    ],
+    "way PSTO-": [
+     4676,
+     -0.09522335318518152
+    ],
+    "way payer and source empty": [
+     804,
+     -0.18453552694018693
+    ],
+    "way payer and type empty, source filled": [
+     464,
+     -0.23996186423287347
+    ],
+    "way payer filled, source empty": [
+     329,
+     -6.6963018837991015
+    ],
+    "way weight recorded": [
+     568,
+     -0.4730830554214469
+    ]
+   },
+   "never seen: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16356,
+     0.06082513318247727
+    ],
+    "only type empty": [
+     770,
+     0.20509226514332704
+    ],
+    "only source empty": [
+     219,
+     -1.9567405261812851
+    ],
+    "both empty": [
+     989,
+     8.025458666254462
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     122,
+     -13.069418495222875
+    ],
+    "code for empty in 500 or more": [
+     1856,
+     4.989785854671076
+    ],
+    "way --TO-": [
+     2617,
+     0.2706746921922898
+    ],
+    "way -STO-": [
+     3205,
+     -0.32040569841999644
+    ],
+    "way P--O-": [
+     289,
+     -9.079386559353603
+    ],
+    "way P-TO-": [
+     5382,
+     0.33080658336038565
+    ],
+    "way PSTO-": [
+     4676,
+     -0.17929798093935287
+    ],
+    "way payer and source empty": [
+     804,
+     14.86492445959724
+    ],
+    "way payer and type empty, source filled": [
+     464,
+     6.1709337562401965
+    ],
+    "way payer filled, source empty": [
+     329,
+     -10.685306483469896
+    ],
+    "way weight recorded": [
+     568,
+     -1.1220663561905635
+    ]
+   }
+  },
+  "fold 3": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.0551999668446745
+   ],
+   "known": {
+    "merged": {
+     "urgency": 0.47509034115783405,
+     "log loss": 0.8628509621799522,
+     "ROC-AUC NO": 0.7083454554395223,
+     "ROC-AUC >30": 0.6729914069188738,
+     "ROC-AUC <30": 0.676071948221394,
+     "recall <30": 0.344776851397744,
+     "inside ways, ROC-AUC >30": 0.664217386934826,
+     "inside ways, ROC-AUC <30": 0.6764183308051817,
+     "<30 observed over expected": 0.9938015801822057,
+     ">30 observed over expected": 0.9989593220994866
+    },
+    "separate codes": {
+     "urgency": 0.477500186476302,
+     "log loss": 0.8625368761703576,
+     "ROC-AUC NO": 0.7086886796660852,
+     "ROC-AUC >30": 0.6734657893849902,
+     "ROC-AUC <30": 0.6764047530288179,
+     "recall <30": 0.3491907797940167,
+     "inside ways, ROC-AUC >30": 0.6645342634718404,
+     "inside ways, ROC-AUC <30": 0.6768838024286373,
+     "<30 observed over expected": 0.9942104650994885,
+     ">30 observed over expected": 0.9988005543707746
+    }
+   },
+   "never seen": {
+    "merged": {
+     "urgency": 0.45509775621634957,
+     "log loss": 0.8813522313447711,
+     "ROC-AUC NO": 0.6894813782446997,
+     "ROC-AUC >30": 0.6479460475502156,
+     "ROC-AUC <30": 0.6604115853538977,
+     "recall <30": 0.42128494359980384,
+     "inside ways, ROC-AUC >30": 0.6514783058273818,
+     "inside ways, ROC-AUC <30": 0.6659139700777428,
+     "<30 observed over expected": 0.8815340023996158,
+     ">30 observed over expected": 1.0110945617673754
+    },
+    "separate codes": {
+     "urgency": 0.45504666053681914,
+     "log loss": 0.8816036630993203,
+     "ROC-AUC NO": 0.6898626850612489,
+     "ROC-AUC >30": 0.6473650921912375,
+     "ROC-AUC <30": 0.6605402728960206,
+     "recall <30": 0.4296223639038744,
+     "inside ways, ROC-AUC >30": 0.6508460643544768,
+     "inside ways, ROC-AUC <30": 0.6662879671665477,
+     "<30 observed over expected": 0.8711656692079779,
+     ">30 observed over expected": 1.0087820117553887
+    },
+    "only the codes of admission type merged": {
+     "urgency": 0.4555506291599621,
+     "log loss": 0.8813456328245509,
+     "ROC-AUC NO": 0.6893866737265237,
+     "ROC-AUC >30": 0.6479512661056848,
+     "ROC-AUC <30": 0.6606270600640204,
+     "recall <30": 0.4242275625306523,
+     "inside ways, ROC-AUC >30": 0.651211875760079,
+     "inside ways, ROC-AUC <30": 0.6661525675360223,
+     "<30 observed over expected": 0.8801405051601939,
+     ">30 observed over expected": 1.0110295796612307
+    }
+   },
+   "known: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16218,
+     -0.12466184583820779
+    ],
+    "only type empty": [
+     795,
+     -6.067033055279703
+    ],
+    "only source empty": [
+     207,
+     5.020741289174616
+    ],
+    "both empty": [
+     1077,
+     0.05471859827486864
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     111,
+     -15.563599785254578
+    ],
+    "code for empty in 500 or more": [
+     1968,
+     -1.014993051617341
+    ],
+    "way --TO-": [
+     2437,
+     0.002715158373982833
+    ],
+    "way -STO-": [
+     3218,
+     0.1990065227812913
+    ],
+    "way P--O-": [
+     314,
+     -1.6202070177380923
+    ],
+    "way P-TO-": [
+     5595,
+     -0.0697184918536674
+    ],
+    "way PSTO-": [
+     4472,
+     -0.5129835779399748
+    ],
+    "way payer and source empty": [
+     891,
+     0.06414033210938494
+    ],
+    "way payer and type empty, source filled": [
+     467,
+     -9.196375200241658
+    ],
+    "way payer filled, source empty": [
+     317,
+     4.850557173075187
+    ],
+    "way weight recorded": [
+     586,
+     -0.8550127372707781
+    ]
+   },
+   "never seen: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16218,
+     0.011672822044121392
+    ],
+    "only type empty": [
+     795,
+     -6.255285569847783
+    ],
+    "only source empty": [
+     207,
+     5.056906691246395
+    ],
+    "both empty": [
+     1077,
+     7.741234287850308
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     111,
+     -24.628455615146745
+    ],
+    "code for empty in 500 or more": [
+     1968,
+     3.630536360952788
+    ],
+    "way --TO-": [
+     2437,
+     0.07179875126941097
+    ],
+    "way -STO-": [
+     3218,
+     0.2688036638862431
+    ],
+    "way P--O-": [
+     314,
+     -7.78351827719201
+    ],
+    "way P-TO-": [
+     5595,
+     0.11858086740830856
+    ],
+    "way PSTO-": [
+     4472,
+     -0.42007253939431544
+    ],
+    "way payer and source empty": [
+     891,
+     10.46056291928165
+    ],
+    "way payer and type empty, source filled": [
+     467,
+     -6.033835728123647
+    ],
+    "way payer filled, source empty": [
+     317,
+     3.912818680893862
+    ],
+    "way weight recorded": [
+     586,
+     -0.8930572526851551
+    ]
+   }
+  },
+  "fold 4": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.0551999668446745
+   ],
+   "known": {
+    "merged": {
+     "urgency": 0.4786996847757688,
+     "log loss": 0.8591201122368433,
+     "ROC-AUC NO": 0.7122869397327458,
+     "ROC-AUC >30": 0.6766407268850868,
+     "ROC-AUC <30": 0.6857307642063303,
+     "recall <30": 0.3558492413117964,
+     "inside ways, ROC-AUC >30": 0.6681721763358179,
+     "inside ways, ROC-AUC <30": 0.684260494320796,
+     "<30 observed over expected": 0.9947747315934993,
+     ">30 observed over expected": 0.9968909517345427
+    },
+    "separate codes": {
+     "urgency": 0.47854280034359453,
+     "log loss": 0.8593028600889662,
+     "ROC-AUC NO": 0.7122941825406376,
+     "ROC-AUC >30": 0.67683844226745,
+     "ROC-AUC <30": 0.6858030834655497,
+     "recall <30": 0.3568281938325991,
+     "inside ways, ROC-AUC >30": 0.668190715025774,
+     "inside ways, ROC-AUC <30": 0.6844259780020859,
+     "<30 observed over expected": 0.9943922163592986,
+     ">30 observed over expected": 0.9967373507058808
+    }
+   },
+   "never seen": {
+    "merged": {
+     "urgency": 0.45875070463597506,
+     "log loss": 0.8773619769105365,
+     "ROC-AUC NO": 0.6953498408445559,
+     "ROC-AUC >30": 0.6514760418183376,
+     "ROC-AUC <30": 0.6706178308245492,
+     "recall <30": 0.44150758688203623,
+     "inside ways, ROC-AUC >30": 0.6541588738649076,
+     "inside ways, ROC-AUC <30": 0.6775971553158533,
+     "<30 observed over expected": 0.8755568643184664,
+     ">30 observed over expected": 1.0056698425434827
+    },
+    "separate codes": {
+     "urgency": 0.45831146497793657,
+     "log loss": 0.8781307587051224,
+     "ROC-AUC NO": 0.6947868132090063,
+     "ROC-AUC >30": 0.6504044324620392,
+     "ROC-AUC <30": 0.6699198438205143,
+     "recall <30": 0.4532550171316691,
+     "inside ways, ROC-AUC >30": 0.6530960337169164,
+     "inside ways, ROC-AUC <30": 0.6774861048894519,
+     "<30 observed over expected": 0.8657762995680244,
+     ">30 observed over expected": 1.0025391038416027
+    },
+    "only the codes of admission type merged": {
+     "urgency": 0.45748397303312505,
+     "log loss": 0.8777340665894963,
+     "ROC-AUC NO": 0.6946386752477611,
+     "ROC-AUC >30": 0.6507180069164575,
+     "ROC-AUC <30": 0.6707059148691952,
+     "recall <30": 0.4400391581008321,
+     "inside ways, ROC-AUC >30": 0.6531442638481076,
+     "inside ways, ROC-AUC <30": 0.6777279463614861,
+     "<30 observed over expected": 0.8742126018482078,
+     ">30 observed over expected": 1.0046990214191662
+    }
+   },
+   "known: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16185,
+     -0.0426691092821421
+    ],
+    "only type empty": [
+     788,
+     -1.457770155981288
+    ],
+    "only source empty": [
+     219,
+     26.890531440378595
+    ],
+    "both empty": [
+     1105,
+     -0.6388837271545397
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     92,
+     53.532402489170465
+    ],
+    "code for empty in 500 or more": [
+     2020,
+     -0.44091289355435137
+    ],
+    "way --TO-": [
+     2448,
+     0.2165558675074349
+    ],
+    "way -STO-": [
+     3310,
+     0.028546359223442293
+    ],
+    "way P--O-": [
+     338,
+     -1.083452525450809
+    ],
+    "way P-TO-": [
+     5309,
+     -0.03329481187402201
+    ],
+    "way PSTO-": [
+     4653,
+     -0.2512739705655852
+    ],
+    "way payer and source empty": [
+     902,
+     -1.4536883709255066
+    ],
+    "way payer and type empty, source filled": [
+     437,
+     -1.1729887294129275
+    ],
+    "way payer filled, source empty": [
+     344,
+     19.620900728235505
+    ],
+    "way weight recorded": [
+     556,
+     -0.8893880084476704
+    ]
+   },
+   "never seen: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16185,
+     0.12308142062593497
+    ],
+    "only type empty": [
+     788,
+     -0.0958095629470616
+    ],
+    "only source empty": [
+     219,
+     20.973229366786374
+    ],
+    "both empty": [
+     1105,
+     6.838632042516282
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     92,
+     24.470856353318933
+    ],
+    "code for empty in 500 or more": [
+     2020,
+     4.8628757020787505
+    ],
+    "way --TO-": [
+     2448,
+     0.3598230776670074
+    ],
+    "way -STO-": [
+     3310,
+     0.25623464453758554
+    ],
+    "way P--O-": [
+     338,
+     1.267791498823846
+    ],
+    "way P-TO-": [
+     5309,
+     0.15557165802523354
+    ],
+    "way PSTO-": [
+     4653,
+     -0.1852538773584449
+    ],
+    "way payer and source empty": [
+     902,
+     11.273111638874562
+    ],
+    "way payer and type empty, source filled": [
+     437,
+     -1.1254437001340574
+    ],
+    "way payer filled, source empty": [
+     344,
+     8.939901850177211
+    ],
+    "way weight recorded": [
+     556,
+     -1.4512487005213557
+    ]
+   }
+  },
+  "fold 5": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "converged": true
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.371035772929757
+   ],
+   "known": {
+    "merged": {
+     "urgency": 0.48299374840264786,
+     "log loss": 0.8573681951759301,
+     "ROC-AUC NO": 0.7133083979351651,
+     "ROC-AUC >30": 0.6773510523297194,
+     "ROC-AUC <30": 0.6865944495324863,
+     "recall <30": 0.3944281524926686,
+     "inside ways, ROC-AUC >30": 0.6722929327026865,
+     "inside ways, ROC-AUC <30": 0.6869989351193154,
+     "<30 observed over expected": 0.9890892757704085,
+     ">30 observed over expected": 0.9966791610395245
+    },
+    "separate codes": {
+     "urgency": 0.47751597548017227,
+     "log loss": 0.8590338537857023,
+     "ROC-AUC NO": 0.7124901931767393,
+     "ROC-AUC >30": 0.6763632214494012,
+     "ROC-AUC <30": 0.6838950525420704,
+     "recall <30": 0.37976539589442815,
+     "inside ways, ROC-AUC >30": 0.6715917777522483,
+     "inside ways, ROC-AUC <30": 0.68438849411796,
+     "<30 observed over expected": 0.9908309136767324,
+     ">30 observed over expected": 0.9974249226182464
+    }
+   },
+   "never seen": {
+    "merged": {
+     "urgency": 0.4636902244614282,
+     "log loss": 0.8752152818824851,
+     "ROC-AUC NO": 0.6963895642746154,
+     "ROC-AUC >30": 0.654404846286103,
+     "ROC-AUC <30": 0.6718450189093029,
+     "recall <30": 0.4657869012707722,
+     "inside ways, ROC-AUC >30": 0.6586510296984083,
+     "inside ways, ROC-AUC <30": 0.6765425612172689,
+     "<30 observed over expected": 0.8838588147090422,
+     ">30 observed over expected": 1.0054593452418534
+    },
+    "separate codes": {
+     "urgency": 0.46073385464262034,
+     "log loss": 0.8757599811792882,
+     "ROC-AUC NO": 0.6964201556322112,
+     "ROC-AUC >30": 0.6542447249084012,
+     "ROC-AUC <30": 0.6710038841623895,
+     "recall <30": 0.4687194525904203,
+     "inside ways, ROC-AUC >30": 0.6580978700709996,
+     "inside ways, ROC-AUC <30": 0.6763446711197497,
+     "<30 observed over expected": 0.8745206687657663,
+     ">30 observed over expected": 1.0034338352093084
+    },
+    "only the codes of admission type merged": {
+     "urgency": 0.4628735281730115,
+     "log loss": 0.8752700521620538,
+     "ROC-AUC NO": 0.6961878750217699,
+     "ROC-AUC >30": 0.6543253697901936,
+     "ROC-AUC <30": 0.6718997161095095,
+     "recall <30": 0.46774193548387094,
+     "inside ways, ROC-AUC >30": 0.658529662316642,
+     "inside ways, ROC-AUC <30": 0.676542690290196,
+     "<30 observed over expected": 0.8822792164071737,
+     ">30 observed over expected": 1.0054358035799893
+    }
+   },
+   "known: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16125,
+     1.602710582849424
+    ],
+    "only type empty": [
+     858,
+     0.859610176112998
+    ],
+    "only source empty": [
+     205,
+     2.303801257096226
+    ],
+    "both empty": [
+     1121,
+     3.071374263213719
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     109,
+     -11.6999806994803
+    ],
+    "code for empty in 500 or more": [
+     2075,
+     2.8569316790918604
+    ],
+    "way --TO-": [
+     2467,
+     1.1382096997848905
+    ],
+    "way -STO-": [
+     3269,
+     1.4116247849210328
+    ],
+    "way P--O-": [
+     349,
+     -2.0075352701771054
+    ],
+    "way P-TO-": [
+     5251,
+     1.7556533470257314
+    ],
+    "way PSTO-": [
+     4683,
+     1.8917294755181917
+    ],
+    "way payer and source empty": [
+     925,
+     2.3547657385147835
+    ],
+    "way payer and type empty, source filled": [
+     490,
+     2.548936786996778
+    ],
+    "way payer filled, source empty": [
+     331,
+     10.446934999453548
+    ],
+    "way weight recorded": [
+     544,
+     -2.184502083313745
+    ]
+   },
+   "never seen: log loss saved by merging, times 1000": {
+    "type and source recorded": [
+     16125,
+     0.32784367411347176
+    ],
+    "only type empty": [
+     858,
+     0.18364372621328376
+    ],
+    "only source empty": [
+     205,
+     1.3339802901649453
+    ],
+    "both empty": [
+     1121,
+     3.7960641422947297
+    ],
+    "code for empty in fewer than 500 other training rows": [
+     109,
+     -11.361745361544731
+    ],
+    "code for empty in 500 or more": [
+     2075,
+     2.8553496021665437
+    ],
+    "way --TO-": [
+     2467,
+     0.10315880216138874
+    ],
+    "way -STO-": [
+     3269,
+     0.33866950098440485
+    ],
+    "way P--O-": [
+     349,
+     -8.24407185891433
+    ],
+    "way P-TO-": [
+     5251,
+     0.30244840516772664
+    ],
+    "way PSTO-": [
+     4683,
+     0.45244694526110724
+    ],
+    "way payer and source empty": [
+     925,
+     7.284681692520622
+    ],
+    "way payer and type empty, source filled": [
+     490,
+     5.221012674193077
+    ],
+    "way payer filled, source empty": [
+     331,
+     -1.1664098538442407
+    ],
+    "way weight recorded": [
+     544,
+     -2.0754294011569225
+    ]
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.0012762728454926986,
+    0.0003973558445009573,
+    -0.001656838473458988,
+    -0.0013086386329722588,
+    0.007566300994003905
+   ],
+   "recall NO": [
+    0.000303889789303069,
+    -0.003851611595378057,
+    0.0031395584362974294,
+    0.003242147922999039,
+    -0.018332826901651056
+   ],
+   "F1 NO": [
+    0.0007433967997756419,
+    -0.002012982254204987,
+    0.001083191403582373,
+    0.0012077836553456844,
+    -0.007244280876158249
+   ],
+   "F2 NO": [
+    0.0004697642139301905,
+    -0.0031744257382758656,
+    0.00238586480285663,
+    0.002479242597218101,
+    -0.014271433967785518
+   ],
+   "ROC-AUC NO": [
+    -0.00029527364676962264,
+    -0.00014070087066642145,
+    -0.00034282955871600684,
+    -1.2008666895102493e-05,
+    0.0008133272415103976
+   ],
+   "precision >30": [
+    0.001198861091921688,
+    0.0005921488096212735,
+    -0.0032169259598653355,
+    -0.00011498885360011757,
+    -0.0010777070002582767
+   ],
+   "recall >30": [
+    0.00203125000000004,
+    -0.011849080137199874,
+    0.0101753287413901,
+    0.012668126368470423,
+    0.002033474112310363
+   ],
+   "F1 >30": [
+    0.0016883691454125938,
+    -0.006213948035694916,
+    0.0035123033679724802,
+    0.00674648478294454,
+    0.0005445898857973086
+   ],
+   "F2 >30": [
+    0.0019085152026530605,
+    -0.009720344291981153,
+    0.007517884923628149,
+    0.010402573372906287,
+    0.0014531201635379354
+   ],
+   "ROC-AUC >30": [
+    -0.00020326257861635888,
+    -0.0004722754989557876,
+    -0.0004573987472838992,
+    -0.0002070715954144431,
+    0.0009822414757036935
+   ],
+   "precision <30": [
+    5.782495559869538e-05,
+    -0.004480624920694065,
+    0.0024372047586548595,
+    0.002709289362474415,
+    0.0003710510388051369
+   ],
+   "recall <30": [
+    0.0,
+    0.015033947623666388,
+    -0.022048015678588884,
+    -0.020068526676456144,
+    0.03323558162267837
+   ],
+   "F1 <30": [
+    4.968493162488263e-05,
+    -0.00012116932649608447,
+    -0.004381044787890254,
+    -0.00336677502616195,
+    0.008982623213470209
+   ],
+   "F2 <30": [
+    3.0033955531971746e-05,
+    0.006489751253257403,
+    -0.012763310894455648,
+    -0.011156675059404264,
+    0.020154690480738868
+   ],
+   "ROC-AUC <30": [
+    -7.139347124207607e-05,
+    1.25114092142109e-06,
+    -0.000310960206915345,
+    -8.110787763060401e-05,
+    0.002699049369721984
+   ],
+   "macro-F1": [
+    0.0008271502922710949,
+    -0.0027826998721320884,
+    7.148332788814438e-05,
+    0.0015291644707093877,
+    0.000760977407703145
+   ],
+   "accuracy": [
+    0.0008731241473397544,
+    -0.0045251335732199305,
+    0.0027864284543517304,
+    0.003932921833178615,
+    -0.005460899956312826
+   ],
+   "urgency": [
+    0.0008205999669068098,
+    -0.0005790596788807778,
+    -0.002722605374300302,
+    -0.00106746887370468,
+    0.0044849998301259575
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.69795198823959,
+   "recall NO": 0.6146298340451274,
+   "F1 NO": 0.6535561731074835,
+   "F2 NO": 0.6296122970442859,
+   "ROC-AUC NO": 0.7142910283662919,
+   "precision >30": 0.48166620963307827,
+   "recall >30": 0.4496064464956719,
+   "F1 >30": 0.4647259381793404,
+   "F2 >30": 0.4554569055665631,
+   "ROC-AUC >30": 0.6769709735491387,
+   "precision <30": 0.2178057266855995,
+   "recall <30": 0.38769951802953734,
+   "F1 <30": 0.2785364413273527,
+   "F2 <30": 0.33495909252406914,
+   "ROC-AUC <30": 0.687906065734982,
+   "macro-F1": 0.46560618420472555,
+   "accuracy": 0.5316133461590401,
+   "urgency": 0.48441373460363096
+  },
+  "training urgency": 0.5625314844498401,
+  "urgency differences": {
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.00018729317402940148
+  }
+ },
+ "number_of_models": 75,
+ "margin": 0.014134426536822788
+}

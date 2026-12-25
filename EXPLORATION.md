@@ -1264,3 +1264,68 @@ Models:
 **What this does not show:** Fold 2 disagrees in most comparisons with history. Many sets were compared, so differences below about 0.001 should not be read. "Not explained" refers to curves of single columns, not their combinations.
 **Ideas this raises:**
 - Use the unexplained part only in the question *when* of a model with two questions.
+
+## three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen
+
+**Script:** explorations/three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen.py
+**Researcher was in:** BROAD
+**Motivated by:** `models_that_tie__by_what_each_loses_on_ways_of_recording_never_seen_in_training`: three models lose 0.024 to 0.029 urgency on new ways, and two of them are parts of the best model. Its lead over its best part is only 0.005, so a slightly larger loss would remove it, and the choice of the final model depends on this. Building a sturdier model first would not say whether the present one needs replacing.
+**Question:** does the joined model still beat its three parts and their plain average on ways never seen? Is the loss one of level or ranking? Would weights and cut-offs learned from ways left out serve better? Expected: a lead on all folds, and a loss of at least 0.024.
+**What was done:** 5 folds. The parts were trained as in the joined model, then again without each of 9 ways, keeping joining weights and factors.
+- Repair: a shift of returning and one of timing per way, learned from all training patients of that way.
+- Control: equally many random rows left out instead of `P-TO-`.
+- Leak check: joining weights and cut-offs learned without the tested way.
+- "Never seen": each validation patient is predicted by models trained without any patient of the same way of recording (9 ways; the group "other" is left out). "Known" is scored on the same patients. Class factors were chosen on training rows that include the way.
+- A way such as `P-TO-` shows which fields are filled: payer (P), specialty (S), type (T), admission source (O), weight (W); a dash means empty.
+
+**What we saw:**
+
+| Model | Urgency known | Never seen | Never seen, level repaired | Log loss known | Never seen |
+|---|---|---|---|---|---|
+| Naive Bayes with pairs | 0.4853 | 0.4614 | 0.4737 | 0.8575 | 0.8765 |
+| Networks | 0.4829 | 0.4613 | 0.4710 | 0.8569 | 0.8797 |
+| Two questions | 0.4806 | 0.4515 | 0.4668 | 0.8650 | 0.8905 |
+| Plain average | 0.4883 | 0.4615 | 0.4763 | 0.8550 | 0.8747 |
+| Joined | 0.4892 | 0.4654 | 0.4773 | 0.8531 | 0.8725 |
+
+- The joined model never seen, by fold: 0.4732, 0.4672, 0.4583, 0.4635, 0.4649.
+- Joined minus others, never seen: naive Bayes +0.0023 to +0.0057, two questions +0.0118 to +0.0158, plain average +0.0001 to +0.0073 (all folds). Networks -0.0006 to +0.0063 (4 of 5 folds). Its log loss is lower than that of every part and of the average on all folds.
+- Loss of urgency: joined 0.0238, naive Bayes 0.0238, networks 0.0217, two questions 0.0291, plain average 0.0268. The expected "at least as much as naive Bayes" is a tie.
+- **Level against ranking:** the two numbers per way win back 0.0119 of 0.0238, half of it (more than a third on every fold). The rest stays. ROC-AUC inside ways falls from 0.7148 to 0.6999 for whether and from 0.6314 to 0.6179 for when, on all folds.
+- **Not the smaller training set:** for `P-TO-`, the joined model has 0.4827 known, 0.4841 with random rows left out and 0.4581 never seen.
+- **The leak is harmless:** with weights and cut-offs learned without the way, urgency is 0.4660 instead of 0.4654.
+- **Other joining weights do not help:** learned from ways left out, they trust naive Bayes more for whether (0.61 to 0.70 instead of about 0.5), but urgency is 0.4644. This is a diagnosis only, because those tables come from models that saw the tested way.
+- Worst ways, joined, known to never seen: payer filled and source empty 0.431 to 0.387, weight recorded 0.441 to 0.381. Naive Bayes alone falls from 0.442 to 0.204 on weight recorded.
+- Leaving out "payer filled, source empty" changes little: 0.4890 known, 0.4666 never seen.
+
+**What this does not show:** performance in a real new hospital. The ways are stand-ins, and one can hold several hospitals. The repair used all training patients of the way.
+**Ideas this raises:**
+- Why does naive Bayes fail completely on patients with a recorded weight?
+- Which columns lose their meaning on a new way?
+
+## ranking_lost_on_a_way_of_recording_never_seen__by_columns_whose_weights_differ_and_by_number_of_local_patients
+
+**Script:** explorations/ranking_lost_on_a_way_of_recording_never_seen__by_columns_whose_weights_differ_and_by_number_of_local_patients.py
+**Researcher was in:** FOCUS
+**Motivated by:** `three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen`: two numbers per way repair half of the loss, and the rest is ranking inside a way. No remedy can be chosen before we know whose effects differ. Administrative columns could simply be dropped, but different effects of illness or care could only be learned from local patients.
+**Question:** (1) how much ranking inside a way is lost, with and without the administrative columns? (2) How much returns if the weights of one group of columns come from the model that knew the way? (3) How many local patients bring it back? Expected: administrative columns bring back more than half, and a model without them loses less than half as much.
+**What was done:** logistic regression (C = 0.03), one for whether and one for when. 5 folds, 9 ways, one shared list of columns per fold so that weights can be exchanged. ROC-AUC inside each way, averaged by validation patients.
+**What we saw:**
+
+| ROC-AUC inside ways | Whether | When |
+|---|---|---|
+| Known | 0.6976 | 0.6188 |
+| Random rows left out | 0.6968 | 0.6175 |
+| Never seen | 0.6854 | 0.6092 |
+| Known, no administrative columns | 0.6893 | 0.6168 |
+| Never seen, no administrative columns | 0.6807 | 0.6104 |
+
+- **Whether:** administrative weights bring back 0.0062 of the 0.0122 lost, on every fold about half. Then diagnoses 0.0021, size of the stay 0.0015, drugs and tests 0.0014, discharge destination 0.0011, age, sex and race 0.0008. Earlier visits bring back 0.0000: their effect is the same everywhere.
+- **When:** administrative 0.0040 of 0.0096, discharge destination 0.0027, diagnoses 0.0016, earlier visits 0.0001.
+- **Dropping administrative columns is no cure.** That model still loses 0.0086 for whether, 70% as much (expected: less than half). On new ways it ranks whether worse than the model with them on every fold (-0.0027 to -0.0065). For when there is no clear difference.
+- **Local patients help slowly.** For whether, 300 bring back 0.0010, 1,000 bring 0.0025, and 3,000 bring 0.0049 of 0.0128 (the 5 ways that are large enough). For when: 0.0006, 0.0017, 0.0028.
+
+**What this does not show:** the joined model itself; this is logistic regression. The shares of the groups need not add up, because columns are related. Local patients were added with the same weight as all others; counting them more could work faster.
+**Ideas this raises:**
+- Count local patients more, or let them correct a few weights with a strong penalty.
+- For the report: earlier visits are the evidence that carries over; administrative columns and steps of care are local.
