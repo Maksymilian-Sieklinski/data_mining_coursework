@@ -3,16 +3,18 @@
 Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNED.md`. Delete or update parts once they are used.
 
 ## Where things stand
-- Nothing is running or waiting in the queue, and every finished result has a log entry.
-- No researcher is active. The subagents of the old session cannot be resumed: start new ones from the plans below.
+- Directions marked active in `STATE.md` have researchers and runs. Look for results without a log entry.
 - The limit is **7 subagents at once**, set and tested with the user. The user's other session rules: keep each run under about 30 minutes, 10 tests are a maximum, end the turn while researchers run, and report a closed direction in at most 5 plain sentences.
 - `BLOCK_0.md` is answered: no. Do not use the order of `encounter_id` as a stand-in for time.
 - The inventor was used once. All 4 of its ideas were taken up.
 
+- Scripts with long training can set `KEEP_MODELS = True` (see `common/README.md`), so that a new check in `explain` needs no new training. The user asked that kept models are deleted when they are no longer needed: when a direction closes, run `python -m common.models` and delete what is left.
+
 ## Before a final model is chosen
-- Candidate: `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, urgency 0.489. It equals the earlier joined model on known ways of recording and is safer when a value was never counted.
-- Tied with it: `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, simpler, not yet checked on new ways of recording.
-- The candidate keeps its lead on new ways of recording. **It has not been verified.** Launch the verifier when the directions that could still change it have closed (choice between two tied models, boosting as a measuring stick, kernel PCA).
+
+- Candidate: `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, urgency 0.489: naive Bayes and a kernel for each question.
+- It ties on every check with `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, which has three kinds of model. The candidate is preferred only because it is simpler, not because it scores better.
+- **It has not been verified.** Launch the verifier when the directions that could still change it have closed (boosting as a measuring stick, kernel PCA, diagnosis codes grouped by similarity, preprocessing). Best point of attack: move its fixed settings by one step, which nobody has tested.
 - The test file has never been used.
 
 ## Tools for writing the logs

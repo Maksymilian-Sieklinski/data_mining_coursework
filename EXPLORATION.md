@@ -1404,3 +1404,100 @@ Models:
 **What this does not show:** the joining weights come from models that had seen the patients of the scored fold, so tiny gains are not reliable. Many combinations were looked at.
 **Ideas this raises:**
 - Test the join of naive Bayes and the kernel properly (done next).
+
+## two_models_joined_by_question__by_what_they_lose_on_ways_of_recording_never_seen_against_the_join_of_three
+
+**Names used here:** "A" is `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "B" is `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
+**Script:** explorations/two_models_joined_by_question__by_what_they_lose_on_ways_of_recording_never_seen_against_the_join_of_three.py
+**Researcher was in:** BROAD
+**Motivated by:** B ties with A on known ways (0.4892 against 0.4894) but was never tried on new ways of recording, where A falls to 0.467. This came before stability, because a larger loss on new ways would decide the choice whatever the stability.
+**Question:** does B lose more or less than A when all patients with one way of recording are left out of training?
+- Rule written before the run: urgency on new ways that is higher on all 5 folds favours that model. If the folds disagree, a model is favoured only if log loss and ROC-AUC of `<30` inside ways both agree on all 5 folds. Otherwise neither is favoured.
+- Expected: B loses more ranking, because an RBF kernel multiplies over the columns. A value never seen makes a patient less similar to everybody, and the answer shrinks towards the average.
+- That reason is wrong if the spread of the kernels' log-odds inside ways does not shrink more than that of naive Bayes on all folds.
+
+**What was done:** 5 folds, all rows.
+- B was trained as in its own script, with fixed kernel settings. Both parts were then trained again without each of the 9 ways, keeping joining weights and factors.
+- Patients, ways, scoring and choice of cut-offs are those used for A. A's numbers are read from its saved run.
+- Check that the two are comparable: naive Bayes is part of both models, and its urgency on new ways is identical in both runs (difference 0.0000 on every fold).
+- Repair: two numbers per way, learned from all training patients of that way.
+- Control: equally many random rows left out instead of `P-TO-`.
+- Time: 33 minutes on the laptop.
+
+**What we saw:**
+
+| Model | Urgency known | Never seen | Never seen, level repaired | Log loss never seen |
+|---|---|---|---|---|
+| A | 0.4894 | 0.4672 | 0.4775 | 0.8726 |
+| B | 0.4892 | 0.4666 | 0.4769 | 0.8728 |
+| Naive Bayes with pairs alone | 0.4852 | 0.4647 | 0.4737 | 0.8741 |
+| Kernels by question alone | 0.4861 | 0.4604 | 0.4732 | 0.8809 |
+| Plain average of B's two parts | 0.4888 | 0.4670 | 0.4770 | 0.8726 |
+
+- B on new ways, by fold: 0.4734, 0.4682, 0.4592, 0.4651, 0.4671.
+- **B minus A on new ways, urgency:** -0.0006 (-0.0047, -0.0001, -0.0018, +0.0017, +0.0017). The folds disagree.
+- **The second part of the rule does not decide either:** log loss +0.0002 and ROC-AUC of `<30` inside ways +0.0001, and the folds disagree for both. **Neither model is favoured.**
+- Loss of urgency from known to new ways: A 0.0221, B 0.0225.
+- With the level repaired, B minus A is -0.0007, and the folds disagree.
+- **The expected shrinking is there but small.** For whether, the kernels keep 0.948 of their spread and naive Bayes 0.957. For when, 0.995 against 1.020. The kernels keep less on every fold, so the reason was not refuted. This does not show that shrinking causes the loss.
+- **The kernels alone are the weaker part on new ways.**
+  - They lose 0.0258 urgency, naive Bayes 0.0205 (larger on 4 of 5 folds).
+  - ROC-AUC inside ways for whether falls by 0.0169 against 0.0133, on all folds.
+  - Joined with naive Bayes this disadvantage is not visible against A. So the expectation that B loses more than A was wrong.
+- B beats its kernels on new ways on every fold (+0.0063). It beats naive Bayes on 4 of 5 folds (+0.0019, fold 1: -0.0015).
+- The learned joining weights add nothing over the plain average on new ways (-0.0004).
+- Not the smaller training set: for `P-TO-`, B has 0.4831 known, 0.4808 with random rows left out and 0.4577 never seen.
+- By way, B minus A on new ways:
+  - Lower on all 5 folds for `--TO-` (-0.0052).
+  - Higher on 4 of 5 folds for weight recorded (+0.0059, about 580 patients per fold).
+  - This is 1 of 9 ways looked at without a prediction, so it may be chance.
+- B is slightly further off in level: `>30` observed over expected is 1.037 on new ways, against 1.025 for A.
+
+**What this does not show:** performance in a real new hospital, since the ways are stand-ins. A was not trained again, so the two can be compared by fold but not patient by patient.
+**Ideas this raises:**
+- None that would change the choice.
+
+## two_tied_joined_models__by_what_new_folds_and_other_random_starts_change
+
+**Names used here:** "A" is `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`; "B" is `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
+**Script:** explorations/two_tied_joined_models__by_what_new_folds_and_other_random_starts_change.py
+**Researcher was in:** BROAD
+**Motivated by:** both models tie on the same 5 folds on which earlier work compared about 90 models and fixed most settings. A score that rests on luck with these folds falls when patients are dealt into other folds. Comparing how simple the models are needs no run.
+**Question:** (1) Do they still tie on other folds? (2) How many patients get another class when only the training patients change, and when only the random starts of A's networks change?
+- Rule written before the run: urgency higher on all 10 new folds favours that model. Otherwise, a model that gives fewer patients another class, by at least 1 percentage point in all 3 pairs of partitions, is favoured on that point only.
+- Expected: still a tie, scores as high as before, and B a little steadier because it has no random starts. The reason is wrong if other starts change the class of fewer than 1 in 100 patients.
+
+**What was done:** patients were dealt into 5 folds twice more (seeds 101 and 102), keeping all visits of a patient together.
+- Both models were trained on all training rows with unchanged settings. Naive Bayes was shared, and joining weights and cut-offs were learned again.
+- A was also scored with networks from other random starts, all else fixed.
+- Patients were drawn again 300 times to see how large a difference chance alone makes.
+- Time: 46 minutes on the PC, above the 30-minute limit.
+
+**What we saw:**
+
+| Folds | A, urgency (spread over folds) | B, urgency (spread over folds) | B minus A | B minus A with patients drawn again, 95% |
+|---|---|---|---|---|
+| Usual | 0.4894 (0.0093) | 0.4892 (0.0078) | -0.0002 | -0.0020 to +0.0015 |
+| Seed 101 | 0.4887 (0.0041) | 0.4891 (0.0027) | +0.0005 | -0.0014 to +0.0019 |
+| Seed 102 | 0.4885 (0.0043) | 0.4888 (0.0044) | +0.0004 | -0.0015 to +0.0023 |
+
+- **Still a tie.** On the 10 new folds B is higher on 4 and lower on 6, on average +0.0004.
+- **No sign of luck with the usual folds.** Neither model falls by more than 0.001 on new folds.
+- ROC-AUC, B minus A on the 10 new folds: `<30` 0.0000, NO -0.0002, `>30` -0.0005 (B higher on 6, 4 and 3 folds).
+
+| Visits given another class | A | B |
+|---|---|---|
+| Usual folds against seed 101 | 8.7% | 9.0% |
+| Usual folds against seed 102 | 8.3% | 9.0% |
+| Seed 101 against seed 102 | 8.7% | 8.9% |
+| Only other random starts of the networks | 1.4% to 2.5% per fold | has none |
+
+- **B is not steadier.** It changes slightly more classes, 0.2 to 0.7 percentage points, below the 1 point of the rule. **Neither model is favoured.**
+- The random starts are a real source of chance in A: they change more than 1 in 100 patients on every fold. But they move its urgency by at most 0.0015 on a fold, and changing the training patients matters far more. So the expectation that B would be steadier was wrong.
+- Of the real `<30` patients, 6.4% to 7.2% (A) and 6.8% to 7.3% (B) are found with one partition and missed with another.
+- A and B give different classes to 7.4% to 7.5% of visits. That is fewer than one model against itself with other training patients.
+- The balance between classes is less stable than urgency: recall of `<30`, B minus A, runs from -0.041 to +0.040 on the new folds, with average -0.0002. This comes from the choice of cut-offs, not from the ranking.
+
+**What this does not show:** the new folds contain the same patients on whom the settings were chosen. This rules out luck with the partition, not settings fitted to these patients. How sensitive each model is to its fixed settings was not tested. The three partitions are not independent, so the 10 folds are not 10 separate confirmations.
+**Ideas this raises:**
+- Cut-offs averaged over several inner partitions might steady the recall of `<30` in either model.
