@@ -814,3 +814,68 @@ Models:
 **Ideas this raises:**
 - Naive Bayes with pairs without the administrative columns (tested below).
 - The same check for any candidate for the final model.
+
+## surprise_of_the_discharge_destination__by_outcome_and_what_it_adds_to_a_finished_model
+
+**Script:** `explorations/surprise_of_the_discharge_destination__by_outcome_and_what_it_adds_to_a_finished_model.py`
+**Motivated by:** Corrections of every weight for each kind of destination raise ROC-AUC of `<30` by 0.007. Before building a readmission model on the surprise, it is cheaper to see whether the destination can be predicted at all, from which columns, and whether anything is left for the surprise to explain.
+**Question:** How well can the destination be predicted, and from the patient or the hospital? Within a destination, do patients for whom it was unlikely return differently than the plain logistic regression expects? Which description of the fit adds most?
+**What was done:**
+- All training rows, with the 5 common folds. A multinomial logistic regression (L2) predicts nine kinds of destination from all other columns, never from `readmitted`: home, home with care, nursing facility, rehabilitation, other hospital, hospice, died, left against advice, unknown or outpatient.
+- Surprise is minus the logarithm of the held-out probability of the real destination.
+- New numbers were then put next to the saved log-odds and the destination of the plain model `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`, in a small logistic regression trained on four folds and scored on the fifth.
+
+**What we saw:**
+- The destination is predictable: log loss 1.003 with all columns, 1.075 with medical columns, 1.197 with five administrative columns (`payer_code`, `medical_specialty`, `admission_type_id`, `admission_source_id`, `weight`), and 1.334 using only the shares. ROC-AUC with all columns: home 0.818, home with care 0.739, nursing facility 0.853, rehabilitation 0.885, other hospital 0.703, hospice 0.871, died 0.890.
+- "Unknown or outpatient" is predicted by administrative columns (ROC-AUC 0.914, against 0.775 from medical columns), so its surprise describes recording.
+- After a nursing facility, the share of `<30` rises with each fifth of surprise: 0.106, 0.133, 0.144, 0.158, 0.182. Real minus expected share goes from -0.031 to +0.037.
+- After rehabilitation it falls: 0.332, 0.285, 0.279, 0.240, 0.257. Real minus expected share goes from +0.077 to -0.004.
+- After going home, real minus expected share only moves from -0.008 to +0.006. For patients sent home without an earlier inpatient visit it moves from -0.009 to -0.001, with no steady pattern.
+
+| Added to the plain model | Gain in ROC-AUC `<30` | Folds above 0 |
+|---|---|---|
+| Surprise, one weight | 0.0013 | 5 |
+| Surprise, one weight per destination | 0.0017 | 5 |
+| Shuffled surprise, one weight per destination | -0.0001 | - |
+| Chances of all destinations, shared weights | 0.0002 | 3 (one more is 0.0000 after rounding) |
+| Chances, weights per destination | 0.0036 | 4 |
+| Log-odds of the model with full corrections | 0.0057 | 5 |
+
+- Next to the model with full corrections, the surprise adds 0.0003 (4 folds) and the chances -0.0003.
+
+**What this does not show:** The new numbers were added to a finished model, not trained with it. The nursing facility and rehabilitation patterns are associations, not effects of the place.
+**Ideas this raises:**
+- Put chances and surprise inside one readmission model.
+- Give the chances their own weights for each real destination.
+- Find out which columns the surprise after a nursing facility comes from.
+
+## surprise_of_the_discharge_destination__by_columns_it_comes_from_and_place_expected_instead
+
+**Script:** `explorations/surprise_of_the_discharge_destination__by_columns_it_comes_from_and_place_expected_instead.py`
+**Motivated by:** In `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`, a surprise from only five administrative columns ranked nursing facility patients better than one from all medical columns. The meaning of the surprise had to be settled before refining it.
+**Question:** From which columns must the surprise be calculated? Does the place expected instead matter? Does the effect remain among patients recorded in the same way?
+**What was done:** Held-out chances were calculated from 12 sets of columns. Inside each destination, one number at a time was added to the log-odds of the plain model, trained on four folds and scored on the fifth.
+**What we saw:** (weights are per standard deviation, `<30` against NO, average over folds)
+
+| Surprise after a nursing facility, calculated from | Gain in ROC-AUC `<30` | Folds above 0 | Gain in `<30` against `>30` | Folds above 0 |
+|---|---|---|---|---|
+| All columns | 0.0118 | 5 | 0.0130 | 5 |
+| Payer alone | 0.0103 | 5 | 0.0107 | 4 |
+| Medical columns only | 0.0043 | 3 | 0.0024 | 3 |
+
+- **Recording is part of it.** Nursing facility patients without a payer are more surprising than Medicare patients (1.58 against 1.07) and return early more often than expected (0.181 against 0.151 expected). Medicare patients do so less often (0.128 against 0.143 expected).
+- **A medical part remains.** In all seven groups with similar recording, the medical surprise after a nursing facility has a positive weight for `<30` on every fold (averages 0.138 to 0.153). It raises `>30` too (0.034 to 0.122), so it speaks more about returning than about timing.
+- **Looking like patients who died or went to hospice reverses its meaning.** The sign was the same on all folds, also with medical columns only:
+
+| Real destination | Weight, all columns | Weight, medical columns |
+|---|---|---|
+| Home | +0.087 | +0.091 |
+| Home with care | +0.158 | +0.142 |
+| Nursing facility | -0.116 | -0.107 |
+| Rehabilitation | -0.178 | -0.213 |
+| Other hospital | -0.243 | -0.229 |
+
+**What this does not show:** Whether facility patients who resemble those who died really die later; deaths after discharge are not recorded. Many numbers were compared here, so small gains can be luck. The groups were chosen by hand.
+**Ideas this raises:**
+- Test the chance of dying alone, with one weight for each destination.
+- Test the missing payer after a transfer in the direction "What the way of recording means".

@@ -4521,3 +4521,253 @@ Not needed
 
 ### Ideas this raises
 - Keep the administrative columns only for the question whether, not for when, in a model meant for other hospitals.
+
+## logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+**Lectures:** 2 (ridge penalty), 3 (logistic regression, cut-offs), 5 (cross-validation)
+**Compared with:**
+- `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+- `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Direction:** Discharge destination that does not fit the patient
+**Researcher was in:** BROAD
+**Motivated by:** `surprise_of_the_discharge_destination__by_outcome_and_what_it_adds_to_a_finished_model`: the destination can be predicted, mostly from medical columns, and the surprise raised ROC-AUC of `<30` by 0.0013, positive on every fold. This is the direct test of the question inside one model, so it came before richer descriptions of the fit.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the plain logistic regression on every fold, but by less than half of what the full corrections gain (0.0066 on average).
+- Why we expect it: (1) staff who send a patient to an unlikely place know something that no single column says, so the surprise itself carries information. (2) The gain stays small because the surprise means different things: after a nursing facility surprising patients return early, after rehabilitation the fitting patients do.
+- What result would prove it wrong: equal or lower on any fold, or an average gain of 0.0033 or more. Reason 1 is wrong if a surprise shuffled within the destination, or the chances without the surprise, give half of the gain or more. Reason 2 is wrong if one weight per destination does not help further on at least 4 folds, or if the weights for nursing facility and rehabilitation do not have opposite signs.
+
+### Setup
+- Input features: all columns as in the plain logistic regression (numbers scaled, texts one-hot, values with fewer than 50 rows joined, `?` kept as its own value), plus the logarithm of the chance of each of nine destinations, plus the surprise. All ten new columns are scaled.
+- Model: a multinomial logistic regression predicts the destination from all other columns. Its output goes into a multinomial logistic regression for the three classes.
+- Training choices: chances of training patients come from inner splits that did not contain them (5 splits; 3 inside model selection). Chances of validation patients come from a model of all training rows. Average surprise is alike in both (1.008 and 1.003), so the columns behave the same.
+- Rows used: all
+- The run took 44 minutes, above the limit of 30, because of the list of penalties for the destination model.
+
+### Model selection
+- What was being chosen: C of the destination model, C of the readmission model, and class factors.
+- Values tried: 0.03, 0.1, 0.3, 1.0 for the destination model; 0.01, 0.03, 0.1 for the readmission model; a grid of factors.
+- How the winner was picked: held-out log loss of the destination; urgency score on 3 inner splits.
+- Winner in each of the 5 folds: destination model 0.3 in all folds; readmission model 0.03, 0.03, 0.01, 0.01, 0.03.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.477 | 0.485 | 0.480 | 0.468 | 0.476 | 0.473 |
+| Urgency score, training | 0.491 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.002 | +0.001 | +0.003 | +0.003 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.002 | -0.003 | -0.002 | -0.004 | +0.002 | -0.002 |
+| ROC-AUC <30, validation | 0.679 | 0.687 | 0.688 | 0.662 | 0.677 | 0.680 |
+| ROC-AUC <30, training | 0.696 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | -0.000 | +0.002 | +0.002 | +0.004 | +0.002 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.005 | -0.007 | -0.003 | -0.007 | -0.001 | -0.006 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.686 | 0.616 | 0.649 | - | 0.702 |
+| >30 | 0.475 | 0.425 | 0.448 | - | 0.665 |
+| <30 | 0.213 | 0.387 | 0.274 | 0.332 | 0.679 |
+
+Macro-F1: 0.457. Accuracy: 0.524.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,390 | 11,758 | 7,207 |
+| >30 | 10,907 | 13,594 | 7,488 |
+| <30 | 3,003 | 3,275 | 3,967 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` rose by 0.0019 on average, but fell by 0.0003 on fold 1.
+- **Reason: Partly confirmed.** The surprise carries information and needs separate weights, but those for nursing facility and rehabilitation do not have opposite signs.
+
+### Explanation
+All checks refit the readmission model at the chosen C. Gains are in ROC-AUC of `<30` over the same model without new columns.
+- Reason: (1) The surprise itself carries information.
+  Test: shuffle the surprise among patients with the same destination; remove it and keep the chances.
+  Result: chances and surprise 0.0018, chances alone 0.0008 (44%), surprise alone 0.0013 (all 5 folds), shuffled surprise 0.0000. Adding the real surprise to the chances helped on every fold, adding the shuffled one did not. Confirmed, although 44% is close to the limit of half.
+- Reason: (2) One weight cannot express its different meanings.
+  Test: one weight for each destination, and the signs of the weights.
+  Result: 0.0025 against 0.0013, higher on all 5 folds: this part is confirmed. The weights for `<30` against NO were 0.22 to 0.25 for nursing facility and 0.02 to 0.14 for rehabilitation, both positive: the opposite signs are rejected. In rehabilitation patients are ranked worse (-0.009, better on 1 fold).
+- Reason (unplanned): the surprise reflects recording as well as the patient.
+  Test: calculate it from medical or from administrative columns only, one weight for each destination.
+  Result: 0.0016 and 0.0026. Within nursing facility 0.0039 and 0.0126. Confirmed: the surprise is not only about the patient.
+- Patients sent home without an earlier inpatient visit: ROC-AUC of `<30` 0.5949 to 0.5994, `<30` against `>30` 0.5552 to 0.5597. Still close to guessing on timing.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give all chances their own weights for each real destination.
+- Find which columns make a nursing facility surprising.
+
+## logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+**Lectures:** 2 (ridge penalty), 3 (logistic regression, cut-offs), 5 (cross-validation), 8 (principal components, in a check)
+**Compared with:**
+- `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+- `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+- `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Direction:** Discharge destination that does not fit the patient
+**Researcher was in:** FOCUS
+**Motivated by:** In `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`, one weight per destination gained twice as much as a shared one. The surprise does not say which place was expected instead. In `surprise_of_the_discharge_destination__by_outcome_and_what_it_adds_to_a_finished_model`, all chances with own weights added twice as much as the surprise.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the plain logistic regression on every fold, and on average by at least half of what the full corrections gain (0.0033 of 0.0066), with 81 new numbers instead of about 4,000.
+- Why we expect it: (1) which destination was expected instead matters, and means something else in each real destination. (2) The effects of columns change mainly along the directions that separate the destinations.
+- What result would prove it wrong: equal or lower on any fold, or an average gain below 0.0033. Reason 1 is wrong if shuffled chances give half of the gain or more, or if the surprise alone with a weight per destination gives as much. Reason 2 is wrong if nine principal components, or the two log-odds of the plain model, give as much with own weights per destination.
+
+### Setup
+- Input features: as in the experiment with chances and surprise, but without the surprise. Each scaled chance has a copy for each real destination that is zero for all other patients: 9 x 9 = 81 columns.
+- Model and training choices: as in that experiment, including inner splits for the chances of training patients.
+- Rows used: all
+- The run took 35 minutes, above the limit of 30.
+
+### Model selection
+- What was being chosen: C of the readmission model, and class factors. C of the destination model was fixed at 0.3, the winner in all folds of the experiment with chances and surprise, to save time.
+- Values tried: 0.01, 0.03, 0.1; a grid of factors.
+- How the winner was picked: urgency score on 3 inner splits.
+- Winner in each of the 5 folds: 0.03, 0.03, 0.03, 0.01, 0.01.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.479 | 0.488 | 0.479 | 0.472 | 0.476 | 0.480 |
+| Urgency score, training | 0.494 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.005 | +0.001 | +0.006 | +0.003 | +0.009 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.000 | -0.003 | +0.000 | +0.002 | +0.004 |
+| Urgency score minus `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.003 | -0.001 | +0.004 | -0.000 | +0.006 |
+| ROC-AUC <30, validation | 0.682 | 0.692 | 0.687 | 0.669 | 0.679 | 0.684 |
+| ROC-AUC <30, training | 0.701 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.005 | +0.001 | +0.008 | +0.006 | +0.007 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.001 | -0.004 | +0.000 | +0.002 | -0.002 |
+| ROC-AUC <30 minus `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.005 | -0.001 | +0.007 | +0.003 | +0.005 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.688 | 0.611 | 0.647 | - | 0.704 |
+| >30 | 0.473 | 0.436 | 0.453 | - | 0.666 |
+| <30 | 0.218 | 0.390 | 0.280 | 0.337 | 0.682 |
+
+Macro-F1: 0.460. Accuracy: 0.525.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,134 | 12,182 | 7,039 |
+| >30 | 10,778 | 13,938 | 7,273 |
+| <30 | 2,885 | 3,362 | 3,998 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rose on all 5 folds, by 0.0055 on average, 83% of the gain of the full corrections.
+- **Reason: Confirmed.** Shuffled chances, surprise alone, principal components and plain risk all gave less on average, though the last two gave over half.
+
+### Explanation
+All checks refit the readmission model at the chosen C, with weights for each destination. Gains are in ROC-AUC of `<30` over the same model without new columns.
+
+| New numbers | Gain | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Nine chances (this experiment) | 0.0053 | 0.0050 | 0.0001 | 0.0075 | 0.0062 | 0.0077 |
+| Shuffled chances | -0.0014 | -0.0035 | -0.0011 | -0.0007 | -0.0016 | -0.0005 |
+| Surprise alone | 0.0024 | 0.0011 | 0.0014 | 0.0034 | 0.0025 | 0.0035 |
+| Nine principal components | 0.0031 | 0.0010 | 0.0025 | 0.0055 | 0.0008 | 0.0058 |
+| Two log-odds of the plain model | 0.0029 | 0.0027 | 0.0022 | 0.0028 | 0.0024 | 0.0045 |
+| Chances and log-odds together | 0.0075 | 0.0078 | 0.0019 | 0.0099 | 0.0066 | 0.0114 |
+| Chances from medical columns | 0.0034 | 0.0011 | 0.0012 | 0.0076 | 0.0043 | 0.0030 |
+| Chances from administrative columns | 0.0029 | 0.0065 | -0.0004 | 0.0018 | 0.0017 | 0.0052 |
+
+- Reason: (1) Which destination was expected matters, differently in each real destination.
+  Test: shuffled chances and surprise alone.
+  Result: -0.0014 and 0.0024 against 0.0053. Confirmed.
+- Reason: (2) Effects change along the directions that separate destinations.
+  Test: nine principal components and the two log-odds of the plain model.
+  Result: 0.0031 and 0.0029, less than 0.0053. Confirmed on average, but both did better than the chances on fold 2. More than half of the gain is available to any broad summary of the patient that may change its effect with the destination.
+- Where it helps: ROC-AUC of `<30` within rehabilitation +0.034 (4 folds), other hospital +0.020 (5), nursing facility +0.018 (5), home with care +0.007 (3), home +0.002 (4). For patients sent home without an earlier inpatient visit it goes from 0.5942 to 0.5999, and `<30` against `>30` from 0.5536 to 0.5606.
+- What the weights say: after rehabilitation, a higher chance of rehabilitation goes with early return (+0.49 on average, positive on all folds). A higher chance of hospice goes with early return at home (+0.14) and with no return after a nursing facility (-0.21), on all folds.
+- **Overfitting:** rejected as a serious problem. Training urgency is 0.4945 against 0.4790 in validation; for the plain model training urgency is 0.4897. Validation still improves on all folds.
+- Not checked: whether the chances add anything beyond free corrections inside one model. Only the exploration speaks to this (-0.0003). The unfinished experiment described below tests it.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the chances and the risk of the plain model their own weights for each destination (script ready).
+- Add these 81 numbers to a stronger model instead of thousands of corrections.
+
+## logistic_regression_for_dying_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chance_of_dying_with_a_weight_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/logistic_regression_for_dying_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chance_of_dying_with_a_weight_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+**Lectures:** 2 (ridge penalty), 3 (logistic regression, cut-offs), 5 (cross-validation)
+**Compared with:**
+- `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+- `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Direction:** Discharge destination that does not fit the patient
+**Researcher was in:** FOCUS
+**Motivated by:** `surprise_of_the_discharge_destination__by_columns_it_comes_from_and_place_expected_instead`: a higher chance of death or hospice went with more early returns after going home and with fewer after a facility, in every fold and also with medical columns only. The surprise mixes this with recording, so one medical meaning was tested alone.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the plain logistic regression on every fold, and on average by at least the 0.0025 that the surprise with one weight per destination gave.
+- Why we expect it: (1) being gravely ill means the opposite in different places: at home it ends in an early return; in a facility the patient is cared for or dies there and is recorded as NO. (2) Patients who died or went to hospice show which columns together mean grave illness; this is more than age, number of diagnoses, days in hospital and earlier inpatient visits.
+- What result would prove it wrong: equal or lower on any fold, or an average gain below 0.0025. Reason 1 is wrong if the weights are not higher for home and home with care than for nursing facility, rehabilitation and other hospital on every fold, or if one shared weight gives half of the gain or more. Reason 2 is wrong if those four columns with weights for each destination give as much and the chance of dying adds nothing to them on at least 4 folds.
+
+### Setup
+- Input features: all columns as in the plain logistic regression, plus the logarithm of the chance of death or hospice, copied once for each of nine destinations (9 columns).
+- Model: a multinomial logistic regression predicts the destination from medical columns only (no payer, specialty, admission type, admission source or weight). The chances of died and hospice are added together and passed to the readmission model.
+- Training choices: chances of training patients come from inner splits, as in the experiment with chances and surprise.
+- Rows used: all
+
+### Model selection
+- What was being chosen: C of the destination model, C of the readmission model, and class factors.
+- Values tried: 0.1, 0.3; 0.01, 0.03, 0.1; a grid of factors. The destination winner is at the edge of this short list; 1.0 lost to 0.3 in the experiment with chances and surprise, but there with all columns.
+- How the winner was picked: held-out log loss; urgency score on 3 inner splits.
+- Winner in each of the 5 folds: destination model 0.3 in all folds; readmission model 0.03, 0.03, 0.01, 0.03, 0.03.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.476 | 0.483 | 0.481 | 0.470 | 0.475 | 0.473 |
+| Urgency score, training | 0.491 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.000 | +0.003 | +0.003 | +0.001 | +0.003 |
+| Urgency score minus `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.001 | +0.000 | +0.001 | -0.001 | -0.000 |
+| ROC-AUC <30, validation | 0.679 | 0.688 | 0.687 | 0.666 | 0.676 | 0.679 |
+| ROC-AUC <30, training | 0.698 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | +0.001 | +0.005 | +0.003 | +0.001 |
+| ROC-AUC <30 minus `logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.001 | -0.001 | +0.004 | -0.001 | -0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.687 | 0.612 | 0.648 | - | 0.702 |
+| >30 | 0.473 | 0.431 | 0.451 | - | 0.664 |
+| <30 | 0.213 | 0.384 | 0.274 | 0.331 | 0.679 |
+
+Macro-F1: 0.457. Accuracy: 0.523.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,210 | 12,004 | 7,141 |
+| >30 | 10,783 | 13,782 | 7,424 |
+| <30 | 2,958 | 3,355 | 3,932 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` rose on all 5 folds, but the average gain of 0.0023 missed the required 0.0025.
+- **Reason: Partly confirmed.** The meaning reverses between home and facilities; that the chance says more than four simple columns has only weak support.
+
+### Explanation
+All checks refit the readmission model at the chosen C. Gains are in ROC-AUC of `<30` over the same model without new columns.
+- Reason: (1) Grave illness means the opposite at home and in a facility.
+  Test: signs of the weights; one shared weight; shuffled chance of dying.
+  Result: weights for `<30` against NO, range over the folds: home +0.137 to +0.159, home with care +0.104 to +0.144, nursing facility -0.101 to -0.068, rehabilitation -0.248 to -0.224, other hospital -0.158 to -0.106. One shared weight gains 0.0003 and the shuffled chance -0.0001, against 0.0022. The reversal is confirmed. That facility patients die there is **not** tested: deaths after discharge are not in the data.
+- Reason: (2) The chance of dying says more than four simple columns.
+  Test: age, number of diagnoses, days in hospital and earlier inpatient visits with weights for each destination, without and with the chance of dying.
+  Result: the four columns alone gain 0.0037, more than the chance of dying (0.0022). With it they gain 0.0044, higher on 4 of 5 folds (lower on fold 5, 0.0050 against 0.0061). By the rule set beforehand the reason is not rejected, but the support is weak. Next to the four columns, the weights keep their opposite signs on all folds.
+- Other destinations as control: chance of home 0.0005 and chance of a nursing facility 0.0010, with weights for each destination. Dying is the more useful of these three.
+- Patients sent home without an earlier inpatient visit: ROC-AUC of `<30` 0.5948 to 0.5971, `<30` against `>30` 0.5552 to 0.5559.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Four simple columns with a weight for each destination gained 0.0037 with 36 numbers: a small, readable model worth its own experiment.
