@@ -1,0 +1,2063 @@
+{
+ "name": "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "kernels_built_from_findings__by_what_they_add_to_the_best_joined_model_and_to_its_parts: naive Bayes with pairs and the kernel by question with evidence, joined on saved predictions, came close to\nthe best model, which joins naive Bayes, 16 networks and two logistic regressions with corrections. Those weights were learned from models that had seen the scored patients. This is the honest version. Adding the\nkernel to the three parts was the alternative, but it gained only 0.001 there and would make the model harder to explain.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher on every fold than that of each of the two models alone. Against the best joined model of three kinds I expect no clear difference in urgency.\nWhy: (1) the two know different things and do not only cancel each other's noise: naive Bayes gives each pair of columns its own weight, the kernel compares whole patients. (2) Both questions need both models.\nWrong if: ROC-AUC of <30 is not higher than that of both models on every fold. Reason 1 is wrong if joining the kernel with the general kernel, another good model of its own kind, gains half as much or more over the kernel. Reason 2\nis wrong if on any fold one of the two models gets less than a fifth of the weight in either question.",
+ "compare_to": [
+  "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+  "naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "machine": "pc",
+ "seconds": 690.7,
+ "peak_memory_gb": 5.78,
+ "scores": [
+  {
+   "precision NO": 0.6961696602466998,
+   "recall NO": 0.651742301458671,
+   "F1 NO": 0.6732238150047086,
+   "F2 NO": 0.6601682741637594,
+   "ROC-AUC NO": 0.7233126668943214,
+   "precision >30": 0.4999096983926314,
+   "recall >30": 0.4325,
+   "F1 >30": 0.463768115942029,
+   "F2 >30": 0.44448726595368854,
+   "ROC-AUC >30": 0.6845883385744235,
+   "precision <30": 0.24196277495769883,
+   "recall <30": 0.4179249878226985,
+   "F1 <30": 0.30648330058939094,
+   "F2 <30": 0.3648579690423541,
+   "ROC-AUC <30": 0.703320912964743,
+   "macro-F1": 0.48115841051204283,
+   "accuracy": 0.5489768076398363,
+   "urgency": 0.5006166333296972
+  },
+  {
+   "precision NO": 0.7032702237521514,
+   "recall NO": 0.6212244070545307,
+   "F1 NO": 0.6597061514450245,
+   "F2 NO": 0.636065505718259,
+   "ROC-AUC NO": 0.7243194244117038,
+   "precision >30": 0.4920368818105616,
+   "recall >30": 0.45759276582475833,
+   "F1 >30": 0.47419016075611925,
+   "F2 >30": 0.46409031972423387,
+   "ROC-AUC >30": 0.6840133018252955,
+   "precision <30": 0.2247405789186237,
+   "recall <30": 0.3991270611057226,
+   "F1 <30": 0.28756114605171207,
+   "F2 <30": 0.34550797649034426,
+   "ROC-AUC <30": 0.698495085995086,
+   "macro-F1": 0.47381915275095193,
+   "accuracy": 0.5390360920292225,
+   "urgency": 0.49313476289716274
+  },
+  {
+   "precision NO": 0.6901782748311371,
+   "recall NO": 0.6312537978529471,
+   "F1 NO": 0.6594022745305474,
+   "F2 NO": 0.6422197951655779,
+   "ROC-AUC NO": 0.7134326611881063,
+   "precision >30": 0.47748217701269347,
+   "recall >30": 0.42986850344395744,
+   "F1 >30": 0.45242606474997943,
+   "F2 >30": 0.4386161070823883,
+   "ROC-AUC >30": 0.6782705639587024,
+   "precision <30": 0.21953990343652371,
+   "recall <30": 0.3787359137677609,
+   "F1 <30": 0.27795756921970516,
+   "F2 <30": 0.33076593923833975,
+   "ROC-AUC <30": 0.6795962862174036,
+   "macro-F1": 0.4632619695000773,
+   "accuracy": 0.5328088291536907,
+   "urgency": 0.4808647595062889
+  },
+  {
+   "precision NO": 0.7018274346518621,
+   "recall NO": 0.6147922998986829,
+   "F1 NO": 0.6554331389068914,
+   "F2 NO": 0.6304284586294311,
+   "ROC-AUC NO": 0.7165106680793663,
+   "precision >30": 0.4786017641293695,
+   "recall >30": 0.45824210197059745,
+   "F1 >30": 0.468200703100032,
+   "F2 >30": 0.46217426967001074,
+   "ROC-AUC >30": 0.6803232832257619,
+   "precision <30": 0.21729302062729586,
+   "recall <30": 0.37640724424865396,
+   "F1 <30": 0.2755284844141885,
+   "F2 <30": 0.32832379813850227,
+   "ROC-AUC <30": 0.6890396502255131,
+   "macro-F1": 0.46638744214037064,
+   "accuracy": 0.5335117714535423,
+   "urgency": 0.48398588004847526
+  },
+  {
+   "precision NO": 0.702914410782168,
+   "recall NO": 0.618049225159526,
+   "F1 NO": 0.6577557400021559,
+   "F2 NO": 0.6333423286903452,
+   "ROC-AUC NO": 0.7181802204743938,
+   "precision >30": 0.4796553374820488,
+   "recall >30": 0.4702017832003754,
+   "F1 >30": 0.47488151658767774,
+   "F2 >30": 0.47206256477904457,
+   "ROC-AUC >30": 0.6814790308538524,
+   "precision <30": 0.2259215219976219,
+   "recall <30": 0.37145650048875856,
+   "F1 <30": 0.2809611829944547,
+   "F2 <30": 0.3290613093176308,
+   "ROC-AUC <30": 0.6911234343410306,
+   "macro-F1": 0.47119947986142946,
+   "accuracy": 0.5388816076889471,
+   "urgency": 0.4872328553024881
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.735863418877773,
+   "recall NO": 0.6855608743003317,
+   "F1 NO": 0.7098220724559771,
+   "F2 NO": 0.6950635797777276,
+   "ROC-AUC NO": 0.7752450489178115,
+   "precision >30": 0.5665934065934066,
+   "recall >30": 0.5037320723748485,
+   "F1 >30": 0.5333167835495148,
+   "F2 >30": 0.5151631416558758,
+   "ROC-AUC >30": 0.7468245997400356,
+   "precision <30": 0.2904588492352513,
+   "recall <30": 0.48681640625,
+   "F1 <30": 0.36383541647659884,
+   "F2 <30": 0.4288356488451116,
+   "ROC-AUC <30": 0.757511139853979,
+   "macro-F1": 0.5356580908273636,
+   "accuracy": 0.5998307490718497,
+   "urgency": 0.5573248349502012
+  },
+  {
+   "precision NO": 0.7450232585016324,
+   "recall NO": 0.6529919724480235,
+   "F1 NO": 0.695978407557355,
+   "F2 NO": 0.6695332014311902,
+   "ROC-AUC NO": 0.7727816800319622,
+   "precision >30": 0.5508651368266045,
+   "recall >30": 0.5265689149560118,
+   "F1 >30": 0.5384430850425813,
+   "F2 >30": 0.5312551776373405,
+   "ROC-AUC >30": 0.7440504755779023,
+   "precision <30": 0.28388188032983297,
+   "recall <30": 0.4922400097763656,
+   "F1 <30": 0.3600929733595566,
+   "F2 <30": 0.4292321135525671,
+   "ROC-AUC <30": 0.7550761739568611,
+   "macro-F1": 0.5315048219864976,
+   "accuracy": 0.5908910945158163,
+   "urgency": 0.5545512020508344
+  },
+  {
+   "precision NO": 0.7367147766323024,
+   "recall NO": 0.6787568703933538,
+   "F1 NO": 0.7065492512128243,
+   "F2 NO": 0.6896072547980175,
+   "ROC-AUC NO": 0.7750716687910418,
+   "precision >30": 0.5625921748937278,
+   "recall >30": 0.506620835123628,
+   "F1 >30": 0.5331415065255369,
+   "F2 >30": 0.5169060562100464,
+   "ROC-AUC >30": 0.7459559479614114,
+   "precision <30": 0.28902359818142453,
+   "recall <30": 0.4881764992686494,
+   "F1 <30": 0.3630841756946648,
+   "F2 <30": 0.4290489147901356,
+   "ROC-AUC <30": 0.7596763631990735,
+   "macro-F1": 0.5342583111443421,
+   "accuracy": 0.5972900690445652,
+   "urgency": 0.5562465575094989
+  },
+  {
+   "precision NO": 0.7461064104402696,
+   "recall NO": 0.6588071419526402,
+   "F1 NO": 0.6997444519166106,
+   "F2 NO": 0.6745935012058816,
+   "ROC-AUC NO": 0.7746982629781072,
+   "precision >30": 0.5537214016796989,
+   "recall >30": 0.5229146317640164,
+   "F1 >30": 0.5378772656030222,
+   "F2 >30": 0.5287986661504057,
+   "ROC-AUC >30": 0.7439054268347893,
+   "precision <30": 0.2838691562543872,
+   "recall <30": 0.493050475493782,
+   "F1 <30": 0.3602993585174626,
+   "F2 <30": 0.4297190462022357,
+   "ROC-AUC <30": 0.7546864440996373,
+   "macro-F1": 0.5326403586790318,
+   "accuracy": 0.5927922272863732,
+   "urgency": 0.5557802545739562
+  },
+  {
+   "precision NO": 0.7430397727272727,
+   "recall NO": 0.6624537764044375,
+   "F1 NO": 0.7004365175008703,
+   "F2 NO": 0.6771415848556398,
+   "ROC-AUC NO": 0.7733013219520952,
+   "precision >30": 0.549981795380072,
+   "recall >30": 0.5311376777621504,
+   "F1 >30": 0.5403955082977243,
+   "F2 >30": 0.5348024830255776,
+   "ROC-AUC >30": 0.7424562130837495,
+   "precision <30": 0.2897888905524779,
+   "recall <30": 0.4721307476521527,
+   "F1 <30": 0.35914088231201,
+   "F2 <30": 0.41935693547688174,
+   "ROC-AUC <30": 0.75353089291621,
+   "macro-F1": 0.5333243027035349,
+   "accuracy": 0.5952891084514923,
+   "urgency": 0.5533963204251587
+  }
+ ],
+ "confusion": [
+  [
+   30966,
+   11827,
+   6562
+  ],
+  [
+   10517,
+   14385,
+   7087
+  ],
+  [
+   2832,
+   3430,
+   3983
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  121.2,
+  123.6,
+  122.7,
+  126.7,
+  121.9
+ ],
+ "explain": {
+  "fold 1": {
+   "C": {
+    "whether": 1e-05,
+    "when": 1e-05
+   },
+   "share of the weight": {
+    "whether": {
+     "naive Bayes with pairs": 0.4997690095773779,
+     "kernels by question": 0.5002309904226221
+    },
+    "when": {
+     "naive Bayes with pairs": 0.4999350365548269,
+     "kernels by question": 0.500064963445173
+    }
+   },
+   "factors": [
+    1.0,
+    1.4190675485932571,
+    4.0551999668446745
+   ],
+   "joined": {
+    "NO": 0.7233126668943214,
+    ">30": 0.6845883385744235,
+    "<30": 0.703320912964743,
+    "<30 against NO": 0.7623934140732501,
+    "<30 against >30": 0.649482693010229,
+    ">30 against NO": 0.7191091439171394,
+    "urgency, score divided by share": 0.49642235705795973,
+    "whether": 0.7233126668943213,
+    "when": 0.6516821419873355
+   },
+   "alone": {
+    "naive Bayes with pairs": {
+     "NO": 0.7195018513082445,
+     ">30": 0.6806390788784067,
+     "<30": 0.6983713398049045,
+     "<30 against NO": 0.7571581118985459,
+     "<30 against >30": 0.6438226452143205,
+     ">30 against NO": 0.7154380444692058,
+     "urgency, score divided by share": 0.4913143501448869,
+     "whether": 0.7195018513082445,
+     "when": 0.645645358925962
+    },
+    "kernels by question": {
+     "NO": 0.7200694142326883,
+     ">30": 0.6817583071278827,
+     "<30": 0.700198069736065,
+     "<30 against NO": 0.759352394527201,
+     "<30 against >30": 0.6447074403312226,
+     ">30 against NO": 0.71537897589141,
+     "urgency, score divided by share": 0.48996460221257676,
+     "whether": 0.7200694441914592,
+     "when": 0.6476843719556745
+    },
+    "general kernel": {
+     "NO": 0.7187662676126416,
+     ">30": 0.6789624934486373,
+     "<30": 0.694942821762143,
+     "<30 against NO": 0.7550773623767566,
+     "<30 against >30": 0.6408996742571845,
+     ">30 against NO": 0.713832770398602,
+     "urgency, score divided by share": 0.4901922174357522,
+     "whether": 0.7187465307743207,
+     "when": 0.6412868363370678
+    }
+   },
+   "best joined model of three kinds": {
+    "NO": 0.7233890377933011,
+    ">30": 0.6849188220649896,
+    "<30": 0.7032638281221189,
+    "<30 against NO": 0.762144341877049,
+    "<30 against >30": 0.648556000365319,
+    ">30 against NO": 0.719307796039303,
+    "urgency, score divided by share": 0.494697688014512,
+    "whether": 0.723389031801547,
+    "when": 0.6513059775328787
+   },
+   "within groups": {
+    "home": {
+     "rows": 10766,
+     "<30": 0.6771969641888611,
+     "NO": 0.714151700132224,
+     "<30 against >30": 0.6171362351695548
+    },
+    "home with care": {
+     "rows": 2310,
+     "<30": 0.6668486029889539,
+     "NO": 0.6932965121421482,
+     "<30 against >30": 0.5921196433707219
+    },
+    "nursing facility": {
+     "rows": 2728,
+     "<30": 0.62448305653826,
+     "NO": 0.6911881454388985,
+     "<30 against >30": 0.5961568202907517
+    },
+    "rehabilitation": {
+     "rows": 375,
+     "<30": 0.6970155273240572,
+     "NO": 0.6574920054819553,
+     "<30 against >30": 0.6750257997936017
+    },
+    "other hospital": {
+     "rows": 743,
+     "<30": 0.7839367878393678,
+     "NO": 0.703202666473444,
+     "<30 against >30": 0.7611654088828405
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1403,
+     "<30": 0.745422630299757,
+     "NO": 0.8311325620809078,
+     "<30 against >30": 0.6000589535740604
+    },
+    "no earlier inpatient visit": {
+     "rows": 12194,
+     "<30": 0.666366798592612,
+     "NO": 0.6844629441951412,
+     "<30 against >30": 0.6406744238436839
+    },
+    "1 to 3": {
+     "rows": 5493,
+     "<30": 0.6483261294157173,
+     "NO": 0.6765951281768348,
+     "<30 against >30": 0.6274279594824284
+    },
+    "4 or more": {
+     "rows": 638,
+     "<30": 0.6346443440517318,
+     "NO": 0.704239024916406,
+     "<30 against >30": 0.6069445320880924
+    },
+    "fewer than 4": {
+     "rows": 17687,
+     "<30": 0.6863168260668631,
+     "NO": 0.7129745555224066,
+     "<30 against >30": 0.637896068008192
+    }
+   },
+   "within groups, best joined model of three kinds": {
+    "home": {
+     "rows": 10766,
+     "<30": 0.6748630266350099,
+     "NO": 0.7141229375782767,
+     "<30 against >30": 0.6128722820634331
+    },
+    "home with care": {
+     "rows": 2310,
+     "<30": 0.6729478016027723,
+     "NO": 0.697112691442097,
+     "<30 against >30": 0.5996081392004602
+    },
+    "nursing facility": {
+     "rows": 2728,
+     "<30": 0.6319168058831237,
+     "NO": 0.6894459982788297,
+     "<30 against >30": 0.6068280235075781
+    },
+    "rehabilitation": {
+     "rows": 375,
+     "<30": 0.6919405794178934,
+     "NO": 0.6622316126084971,
+     "<30 against >30": 0.6329205366357069
+    },
+    "other hospital": {
+     "rows": 743,
+     "<30": 0.7867191828671919,
+     "NO": 0.6947974784435911,
+     "<30 against >30": 0.7670110107633303
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1403,
+     "<30": 0.7459762354847421,
+     "NO": 0.8343723135116548,
+     "<30 against >30": 0.5846425939572586
+    },
+    "no earlier inpatient visit": {
+     "rows": 12194,
+     "<30": 0.6647224152719289,
+     "NO": 0.6847559299558141,
+     "<30 against >30": 0.6356360586592406
+    },
+    "1 to 3": {
+     "rows": 5493,
+     "<30": 0.6498354075204995,
+     "NO": 0.6761005051896202,
+     "<30 against >30": 0.6302118231924783
+    },
+    "4 or more": {
+     "rows": 638,
+     "<30": 0.6333377624235983,
+     "NO": 0.6955021033329738,
+     "<30 against >30": 0.6088691865968322
+    },
+    "fewer than 4": {
+     "rows": 17687,
+     "<30": 0.6861526302557828,
+     "NO": 0.7131748274011727,
+     "<30 against >30": 0.6362106068755169
+    }
+   },
+   "joined instead: kernels by question + general kernel": {
+    "C": {
+     "whether": 0.1,
+     "when": 0.1
+    },
+    "share of the weight": {
+     "whether": {
+      "kernels by question": 0.6708747275814365,
+      "general kernel": 0.32912527241856343
+     },
+     "when": {
+      "kernels by question": 0.8376107801220755,
+      "general kernel": 0.1623892198779246
+     }
+    },
+    "scores": {
+     "NO": 0.72003274469701,
+     ">30": 0.6816055948637316,
+     "<30": 0.7009654372980327,
+     "<30 against NO": 0.7598558677225329,
+     "<30 against >30": 0.6459950377496346,
+     ">30 against NO": 0.7154723903464344,
+     "urgency, score divided by share": 0.4916987221773946,
+     "whether": 0.7200327446970098,
+     "when": 0.6483696876522163
+    }
+   },
+   "joined instead: naive Bayes with pairs + kernels by question + general kernel": {
+    "C": {
+     "whether": 1.0,
+     "when": 0.1
+    },
+    "share of the weight": {
+     "whether": {
+      "naive Bayes with pairs": 0.5118146142054499,
+      "kernels by question": 0.714608000152914,
+      "general kernel": -0.2264226143583638
+     },
+     "when": {
+      "naive Bayes with pairs": 0.4565026109152354,
+      "kernels by question": 0.5021910397623282,
+      "general kernel": 0.04130634932243655
+     }
+    },
+    "scores": {
+     "NO": 0.7235782454072964,
+     ">30": 0.6847991876310273,
+     "<30": 0.7034435241421887,
+     "<30 against NO": 0.7625989183714231,
+     "<30 against >30": 0.6494619154895276,
+     ">30 against NO": 0.7193299704973664,
+     "urgency, score divided by share": 0.4963250681330938,
+     "whether": 0.7235782454072965,
+     "when": 0.6516835119337555
+    }
+   },
+   "<30 when whether is answered by naive Bayes with pairs only, when by it only": [
+    0.7016903878584282,
+    0.7003850398079219
+   ],
+   "<30 when whether is answered by kernels by question only, when by it only": [
+    0.7022214535076137,
+    0.7015377225740109
+   ],
+   "correlation of log-odds, whether and when: with naive Bayes, with the general kernel": [
+    [
+     0.9059837962315292,
+     0.8362846028456179
+    ],
+    [
+     0.9769162704698378,
+     0.6994412066262066
+    ]
+   ]
+  },
+  "fold 2": {
+   "C": {
+    "whether": 1e-05,
+    "when": 0.01
+   },
+   "share of the weight": {
+    "whether": {
+     "naive Bayes with pairs": 0.5001100921953266,
+     "kernels by question": 0.4998899078046734
+    },
+    "when": {
+     "naive Bayes with pairs": 0.465912987269987,
+     "kernels by question": 0.534087012730013
+    }
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.263114515168816
+   ],
+   "joined": {
+    "NO": 0.7243194244117038,
+    ">30": 0.6840133018252955,
+    "<30": 0.698495085995086,
+    "<30 against NO": 0.7597241444669924,
+    "<30 against >30": 0.6374183141448886,
+    ">30 against NO": 0.7206716398239686,
+    "urgency, score divided by share": 0.4901988731732172,
+    "whether": 0.7243194244117039,
+    "when": 0.638710498403559
+   },
+   "alone": {
+    "naive Bayes with pairs": {
+     "NO": 0.7186036159669347,
+     ">30": 0.6780959245756213,
+     "<30": 0.692540280779854,
+     "<30 against NO": 0.7529711912665606,
+     "<30 against >30": 0.6309609465472746,
+     ">30 against NO": 0.7149093613700164,
+     "urgency, score divided by share": 0.4838314172870075,
+     "whether": 0.7186036159669349,
+     "when": 0.6327114063350145
+    },
+    "kernels by question": {
+     "NO": 0.7229607808819397,
+     ">30": 0.6827449208294147,
+     "<30": 0.6969391135249525,
+     "<30 against NO": 0.7585709614557674,
+     "<30 against >30": 0.6342968839078676,
+     ">30 against NO": 0.7189413760227398,
+     "urgency, score divided by share": 0.48906200376131004,
+     "whether": 0.7229607569654225,
+     "when": 0.6361494557401561
+    },
+    "general kernel": {
+     "NO": 0.721020726819131,
+     ">30": 0.6781888451590952,
+     "<30": 0.691581042951072,
+     "<30 against NO": 0.7548480875546091,
+     "<30 against >30": 0.6299873851362365,
+     ">30 against NO": 0.7159906261206055,
+     "urgency, score divided by share": 0.4850675884311431,
+     "whether": 0.7210093664734627,
+     "when": 0.6299503359679073
+    }
+   },
+   "best joined model of three kinds": {
+    "NO": 0.7244859371835546,
+    ">30": 0.6840831066327286,
+    "<30": 0.6984244561111681,
+    "<30 against NO": 0.7593682601958386,
+    "<30 against >30": 0.6370458565873572,
+    ">30 against NO": 0.7212477570508109,
+    "urgency, score divided by share": 0.4914677843970963,
+    "whether": 0.724485943162684,
+    "when": 0.6398364528733067
+   },
+   "within groups": {
+    "home": {
+     "rows": 10892,
+     "<30": 0.6887099914443664,
+     "NO": 0.7323895816298719,
+     "<30 against >30": 0.6079426436661914
+    },
+    "home with care": {
+     "rows": 2306,
+     "<30": 0.6712670151862868,
+     "NO": 0.6979334068290391,
+     "<30 against >30": 0.6268333624759572
+    },
+    "nursing facility": {
+     "rows": 2680,
+     "<30": 0.6183273413257145,
+     "NO": 0.630904863344611,
+     "<30 against >30": 0.6079550705963584
+    },
+    "rehabilitation": {
+     "rows": 354,
+     "<30": 0.6721330956625073,
+     "NO": 0.6572421936499606,
+     "<30 against >30": 0.6782781081846503
+    },
+    "other hospital": {
+     "rows": 683,
+     "<30": 0.6873472793372668,
+     "NO": 0.6725832175747286,
+     "<30 against >30": 0.6871537852809285
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7878218125960061,
+     "NO": 0.8223703601363175,
+     "<30 against >30": 0.6617904761904763
+    },
+    "no earlier inpatient visit": {
+     "rows": 12149,
+     "<30": 0.6664991479056417,
+     "NO": 0.6836507370882545,
+     "<30 against >30": 0.6351575939031029
+    },
+    "1 to 3": {
+     "rows": 5495,
+     "<30": 0.6282678446318176,
+     "NO": 0.6913984249225307,
+     "<30 against >30": 0.5975652741645087
+    },
+    "4 or more": {
+     "rows": 698,
+     "<30": 0.6303745689338909,
+     "NO": 0.7290450588837686,
+     "<30 against >30": 0.5960627434466785
+    },
+    "fewer than 4": {
+     "rows": 17644,
+     "<30": 0.6789605461467013,
+     "NO": 0.7132979116553348,
+     "<30 against >30": 0.6224241261590263
+    }
+   },
+   "within groups, best joined model of three kinds": {
+    "home": {
+     "rows": 10892,
+     "<30": 0.6882413707190492,
+     "NO": 0.7319967804578904,
+     "<30 against >30": 0.6051448927810443
+    },
+    "home with care": {
+     "rows": 2306,
+     "<30": 0.668839529084266,
+     "NO": 0.70134375911593,
+     "<30 against >30": 0.6232663052981291
+    },
+    "nursing facility": {
+     "rows": 2680,
+     "<30": 0.6262320068896696,
+     "NO": 0.6345772245659469,
+     "<30 against >30": 0.6196413911587372
+    },
+    "rehabilitation": {
+     "rows": 354,
+     "<30": 0.6254703901762726,
+     "NO": 0.6507478352138547,
+     "<30 against >30": 0.5921835174171624
+    },
+    "other hospital": {
+     "rows": 683,
+     "<30": 0.682400619822397,
+     "NO": 0.6651746668724596,
+     "<30 against >30": 0.6880958661491502
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7895115207373271,
+     "NO": 0.8235953762549506,
+     "<30 against >30": 0.6881269841269841
+    },
+    "no earlier inpatient visit": {
+     "rows": 12149,
+     "<30": 0.6655577181810028,
+     "NO": 0.6841724018014692,
+     "<30 against >30": 0.6345718562874252
+    },
+    "1 to 3": {
+     "rows": 5495,
+     "<30": 0.6282655109664123,
+     "NO": 0.6913070831377315,
+     "<30 against >30": 0.5965941976740228
+    },
+    "4 or more": {
+     "rows": 698,
+     "<30": 0.6339973585736298,
+     "NO": 0.7388632872503841,
+     "<30 against >30": 0.5991025371091694
+    },
+    "fewer than 4": {
+     "rows": 17644,
+     "<30": 0.6789262707215717,
+     "NO": 0.7133432106918244,
+     "<30 against >30": 0.6216304362678435
+    }
+   },
+   "joined instead: kernels by question + general kernel": {
+    "C": {
+     "whether": 0.01,
+     "when": 0.1
+    },
+    "share of the weight": {
+     "whether": {
+      "kernels by question": 0.5541664754573592,
+      "general kernel": 0.44583352454264086
+     },
+     "when": {
+      "kernels by question": 0.8204178123004043,
+      "general kernel": 0.17958218769959564
+     }
+    },
+    "scores": {
+     "NO": 0.7225365676372979,
+     ">30": 0.6821853582779287,
+     "<30": 0.697622593936852,
+     "<30 against NO": 0.7590245664356303,
+     "<30 against >30": 0.6354941013187386,
+     ">30 against NO": 0.7185027892626172,
+     "urgency, score divided by share": 0.49015309280154407,
+     "whether": 0.7225365676372979,
+     "when": 0.6368215200925957
+    }
+   },
+   "joined instead: naive Bayes with pairs + kernels by question + general kernel": {
+    "C": {
+     "whether": 1.0,
+     "when": 0.1
+    },
+    "share of the weight": {
+     "whether": {
+      "naive Bayes with pairs": 0.5393248031696752,
+      "kernels by question": 0.6151488707409211,
+      "general kernel": -0.1544736739105964
+     },
+     "when": {
+      "naive Bayes with pairs": 0.4288911228240931,
+      "kernels by question": 0.5088099628642038,
+      "general kernel": 0.06229891431170316
+     }
+    },
+    "scores": {
+     "NO": 0.7244825948502763,
+     ">30": 0.6841627014974161,
+     "<30": 0.6983971693234544,
+     "<30 against NO": 0.7596814776786828,
+     "<30 against >30": 0.6375231103638772,
+     ">30 against NO": 0.7208316890675558,
+     "urgency, score divided by share": 0.49059136410510956,
+     "whether": 0.7244825948502764,
+     "when": 0.6387492110039357
+    }
+   },
+   "<30 when whether is answered by naive Bayes with pairs only, when by it only": [
+    0.6956266071203026,
+    0.6955585093072969
+   ],
+   "<30 when whether is answered by kernels by question only, when by it only": [
+    0.6982549860944623,
+    0.6972832964346058
+   ],
+   "correlation of log-odds, whether and when: with naive Bayes, with the general kernel": [
+    [
+     0.9077383665385134,
+     0.8360985074854126
+    ],
+    [
+     0.9759317835516825,
+     0.7067844670704082
+    ]
+   ]
+  },
+  "fold 3": {
+   "C": {
+    "whether": 1e-05,
+    "when": 1e-05
+   },
+   "share of the weight": {
+    "whether": {
+     "naive Bayes with pairs": 0.4998653801031733,
+     "kernels by question": 0.5001346198968267
+    },
+    "when": {
+     "naive Bayes with pairs": 0.4999866526129299,
+     "kernels by question": 0.5000133473870702
+    }
+   },
+   "factors": [
+    1.0,
+    1.4190675485932571,
+    4.0551999668446745
+   ],
+   "joined": {
+    "NO": 0.7134326611881063,
+    ">30": 0.6782705639587024,
+    "<30": 0.6795962862174036,
+    "<30 against NO": 0.7401106464728484,
+    "<30 against >30": 0.621345387618934,
+    ">30 against NO": 0.7117064809968153,
+    "urgency, score divided by share": 0.4786223204508225,
+    "whether": 0.7134326611881062,
+    "when": 0.6220254813885786
+   },
+   "alone": {
+    "naive Bayes with pairs": {
+     "NO": 0.7086904319373688,
+     ">30": 0.6735319266007314,
+     "<30": 0.6760770518477712,
+     "<30 against NO": 0.7354312549788283,
+     "<30 against >30": 0.6192083116401803,
+     ">30 against NO": 0.706984460051375,
+     "urgency, score divided by share": 0.4723328209589344,
+     "whether": 0.7086904319373688,
+     "when": 0.6194542099852216
+    },
+    "kernels by question": {
+     "NO": 0.711204599474316,
+     ">30": 0.6756820317995529,
+     "<30": 0.6761863895661026,
+     "<30 against NO": 0.7372646447641061,
+     "<30 against >30": 0.6177056932753322,
+     ">30 against NO": 0.7087961413370142,
+     "urgency, score divided by share": 0.47788687929841694,
+     "whether": 0.7112046054819136,
+     "when": 0.6186270067253121
+    },
+    "general kernel": {
+     "NO": 0.7106934190109653,
+     ">30": 0.6752436376851162,
+     "<30": 0.6678350999203332,
+     "<30 against NO": 0.7303009591603842,
+     "<30 against >30": 0.6148724933478593,
+     ">30 against NO": 0.709125748361731,
+     "urgency, score divided by share": 0.471253001605129,
+     "whether": 0.7107075188422889,
+     "when": 0.6149827104164258
+    }
+   },
+   "best joined model of three kinds": {
+    "NO": 0.7143954267476456,
+    ">30": 0.6792247502464098,
+    "<30": 0.6782819136733972,
+    "<30 against NO": 0.7390497534986892,
+    "<30 against >30": 0.6211259505742792,
+    ">30 against NO": 0.7129950240912771,
+    "urgency, score divided by share": 0.47989668548757347,
+    "whether": 0.7143954267476456,
+    "when": 0.6226091639855106
+   },
+   "within groups": {
+    "home": {
+     "rows": 10802,
+     "<30": 0.6608822469360722,
+     "NO": 0.717783854368502,
+     "<30 against >30": 0.5916545472018451
+    },
+    "home with care": {
+     "rows": 2416,
+     "<30": 0.6318688714704329,
+     "NO": 0.702772446194627,
+     "<30 against >30": 0.5730330982094411
+    },
+    "nursing facility": {
+     "rows": 2704,
+     "<30": 0.6168493522964036,
+     "NO": 0.6451154426267548,
+     "<30 against >30": 0.5840241459886503
+    },
+    "rehabilitation": {
+     "rows": 349,
+     "<30": 0.6405924449678413,
+     "NO": 0.6179446744201327,
+     "<30 against >30": 0.6397864184008764
+    },
+    "other hospital": {
+     "rows": 697,
+     "<30": 0.7272218582814718,
+     "NO": 0.6885529371078505,
+     "<30 against >30": 0.6995677490801272
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1335,
+     "<30": 0.7522736068111456,
+     "NO": 0.7941116061554018,
+     "<30 against >30": 0.6475192816852768
+    },
+    "no earlier inpatient visit": {
+     "rows": 12247,
+     "<30": 0.6495327645695531,
+     "NO": 0.6693932120546319,
+     "<30 against >30": 0.6225523800610663
+    },
+    "1 to 3": {
+     "rows": 5442,
+     "<30": 0.6185135328549615,
+     "NO": 0.6887973735261725,
+     "<30 against >30": 0.5946732778933975
+    },
+    "4 or more": {
+     "rows": 614,
+     "<30": 0.6504393101204036,
+     "NO": 0.7169408752548481,
+     "<30 against >30": 0.6356215213358071
+    },
+    "fewer than 4": {
+     "rows": 17689,
+     "<30": 0.6672269239989355,
+     "NO": 0.7038910185577549,
+     "<30 against >30": 0.6142976638743161
+    }
+   },
+   "within groups, best joined model of three kinds": {
+    "home": {
+     "rows": 10802,
+     "<30": 0.6612768304360542,
+     "NO": 0.7181594238902975,
+     "<30 against >30": 0.5909700483710798
+    },
+    "home with care": {
+     "rows": 2416,
+     "<30": 0.6360062067425104,
+     "NO": 0.7029762974685941,
+     "<30 against >30": 0.578759056525486
+    },
+    "nursing facility": {
+     "rows": 2704,
+     "<30": 0.6125781320771809,
+     "NO": 0.6473499749347098,
+     "<30 against >30": 0.579178257483031
+    },
+    "rehabilitation": {
+     "rows": 349,
+     "<30": 0.61549959235438,
+     "NO": 0.6272094092910178,
+     "<30 against >30": 0.583789704271632
+    },
+    "other hospital": {
+     "rows": 697,
+     "<30": 0.7245878371001201,
+     "NO": 0.6905538263919766,
+     "<30 against >30": 0.6893151859393418
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1335,
+     "<30": 0.7470906125608138,
+     "NO": 0.7965183640366121,
+     "<30 against >30": 0.6335616438356164
+    },
+    "no earlier inpatient visit": {
+     "rows": 12247,
+     "<30": 0.647147852100915,
+     "NO": 0.6709785038062138,
+     "<30 against >30": 0.6229542887373283
+    },
+    "1 to 3": {
+     "rows": 5442,
+     "<30": 0.6187381073692861,
+     "NO": 0.6901881104259494,
+     "<30 against >30": 0.5952317728814128
+    },
+    "4 or more": {
+     "rows": 614,
+     "<30": 0.6582622844126261,
+     "NO": 0.7251276215763438,
+     "<30 against >30": 0.6424860853432284
+    },
+    "fewer than 4": {
+     "rows": 17689,
+     "<30": 0.6658042659623045,
+     "NO": 0.704826926410977,
+     "<30 against >30": 0.6140111129914819
+    }
+   },
+   "joined instead: kernels by question + general kernel": {
+    "C": {
+     "whether": 1.0,
+     "when": 1.0
+    },
+    "share of the weight": {
+     "whether": {
+      "kernels by question": 0.6843698516694567,
+      "general kernel": 0.3156301483305433
+     },
+     "when": {
+      "kernels by question": 0.8547198993480271,
+      "general kernel": 0.14528010065197294
+     }
+    },
+    "scores": {
+     "NO": 0.7114323354802004,
+     ">30": 0.676359944724306,
+     "<30": 0.6762609886817234,
+     "<30 against NO": 0.73727243523169,
+     "<30 against >30": 0.6189845027285052,
+     ">30 against NO": 0.7094130090486404,
+     "urgency, score divided by share": 0.4768934280039036,
+     "whether": 0.7114323354802004,
+     "when": 0.6194902587132843
+    }
+   },
+   "joined instead: naive Bayes with pairs + kernels by question + general kernel": {
+    "C": {
+     "whether": 1.0,
+     "when": 0.1
+    },
+    "share of the weight": {
+     "whether": {
+      "naive Bayes with pairs": 0.5277657991224965,
+      "kernels by question": 0.718786247908304,
+      "general kernel": -0.24655204703080058
+     },
+     "when": {
+      "naive Bayes with pairs": 0.49441711379806735,
+      "kernels by question": 0.4755650511500033,
+      "general kernel": 0.030017835051929214
+     }
+    },
+    "scores": {
+     "NO": 0.713504884525205,
+     ">30": 0.6781851777790449,
+     "<30": 0.6797073714109796,
+     "<30 against NO": 0.7402737004631706,
+     "<30 against >30": 0.6215071466986881,
+     ">30 against NO": 0.7117049114395548,
+     "urgency, score divided by share": 0.47871830352520917,
+     "whether": 0.713504884525205,
+     "when": 0.6220152036661096
+    }
+   },
+   "<30 when whether is answered by naive Bayes with pairs only, when by it only": [
+    0.6786776866874504,
+    0.6770469608663765
+   ],
+   "<30 when whether is answered by kernels by question only, when by it only": [
+    0.6780045170427342,
+    0.6778149159786786
+   ],
+   "correlation of log-odds, whether and when: with naive Bayes, with the general kernel": [
+    [
+     0.9072578360924466,
+     0.8368333869407946
+    ],
+    [
+     0.9769130963431396,
+     0.7129656407270848
+    ]
+   ]
+  },
+  "fold 4": {
+   "C": {
+    "whether": 0.001,
+    "when": 0.1
+   },
+   "share of the weight": {
+    "whether": {
+     "naive Bayes with pairs": 0.4869498993526315,
+     "kernels by question": 0.5130501006473686
+    },
+    "when": {
+     "naive Bayes with pairs": 0.40871742005877004,
+     "kernels by question": 0.59128257994123
+    }
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.263114515168816
+   ],
+   "joined": {
+    "NO": 0.7165106680793663,
+    ">30": 0.6803232832257619,
+    "<30": 0.6890396502255131,
+    "<30 against NO": 0.749378781724831,
+    "<30 against >30": 0.6250801695360816,
+    ">30 against NO": 0.714276523805404,
+    "urgency, score divided by share": 0.4822501722757419,
+    "whether": 0.7165106680793663,
+    "when": 0.6321774222070342
+   },
+   "alone": {
+    "naive Bayes with pairs": {
+     "NO": 0.712346458686163,
+     ">30": 0.6768109299143847,
+     "<30": 0.6854007204666805,
+     "<30 against NO": 0.7450848797460476,
+     "<30 against >30": 0.6229514760151273,
+     ">30 against NO": 0.710108023004089,
+     "urgency, score divided by share": 0.4788770244868387,
+     "whether": 0.7123464827034969,
+     "when": 0.6285903282736768
+    },
+    "kernels by question": {
+     "NO": 0.7142022120204594,
+     ">30": 0.6774130956367246,
+     "<30": 0.6858555866865346,
+     "<30 against NO": 0.7463375819079259,
+     "<30 against >30": 0.6221572445165874,
+     ">30 against NO": 0.7114743938957463,
+     "urgency, score divided by share": 0.47995193659028973,
+     "whether": 0.7142020799251235,
+     "when": 0.6286141360805246
+    },
+    "general kernel": {
+     "NO": 0.713311637274854,
+     ">30": 0.6765683070680744,
+     "<30": 0.6816400386043403,
+     "<30 against NO": 0.7424422534554693,
+     "<30 against >30": 0.622263728951717,
+     ">30 against NO": 0.7112488785237172,
+     "urgency, score divided by share": 0.4797983026627855,
+     "whether": 0.7133139609518981,
+     "when": 0.6254327700452164
+    }
+   },
+   "best joined model of three kinds": {
+    "NO": 0.7166537453410875,
+    ">30": 0.6805337419049027,
+    "<30": 0.6884421153993854,
+    "<30 against NO": 0.7483030249831262,
+    "<30 against >30": 0.6252642781388756,
+    ">30 against NO": 0.7145198655401039,
+    "urgency, score divided by share": 0.482226294001582,
+    "whether": 0.7166537393367541,
+    "when": 0.632076526099557
+   },
+   "within groups": {
+    "home": {
+     "rows": 10903,
+     "<30": 0.6881146883547086,
+     "NO": 0.721543825081572,
+     "<30 against >30": 0.6002590516479405
+    },
+    "home with care": {
+     "rows": 2355,
+     "<30": 0.616024683632094,
+     "NO": 0.676492322610984,
+     "<30 against >30": 0.5745493923873974
+    },
+    "nursing facility": {
+     "rows": 2631,
+     "<30": 0.6067186761229314,
+     "NO": 0.6477829324050381,
+     "<30 against >30": 0.5934090746695249
+    },
+    "rehabilitation": {
+     "rows": 341,
+     "<30": 0.7235344458707744,
+     "NO": 0.6225723961573018,
+     "<30 against >30": 0.7644283121597095
+    },
+    "other hospital": {
+     "rows": 694,
+     "<30": 0.7216553937865414,
+     "NO": 0.6773908623519904,
+     "<30 against >30": 0.7241103558576569
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1383,
+     "<30": 0.7253628898710613,
+     "NO": 0.8095936794582393,
+     "<30 against >30": 0.5552346061716218
+    },
+    "no earlier inpatient visit": {
+     "rows": 12185,
+     "<30": 0.667487578369879,
+     "NO": 0.6771708821038309,
+     "<30 against >30": 0.6331714134724814
+    },
+    "1 to 3": {
+     "rows": 5475,
+     "<30": 0.6296523890807564,
+     "NO": 0.6898148810460507,
+     "<30 against >30": 0.5897146764979613
+    },
+    "4 or more": {
+     "rows": 647,
+     "<30": 0.6299403299403301,
+     "NO": 0.7090771902850146,
+     "<30 against >30": 0.6058725392058726
+    },
+    "fewer than 4": {
+     "rows": 17660,
+     "<30": 0.6771078493014129,
+     "NO": 0.7070170141010151,
+     "<30 against >30": 0.6185891013170705
+    }
+   },
+   "within groups, best joined model of three kinds": {
+    "home": {
+     "rows": 10903,
+     "<30": 0.6872742667051661,
+     "NO": 0.7219437972254574,
+     "<30 against >30": 0.5960774051051829
+    },
+    "home with care": {
+     "rows": 2355,
+     "<30": 0.6195004564471956,
+     "NO": 0.6763148824805983,
+     "<30 against >30": 0.5874883151422591
+    },
+    "nursing facility": {
+     "rows": 2631,
+     "<30": 0.6098498817966903,
+     "NO": 0.6493986653444933,
+     "<30 against >30": 0.6051504108610218
+    },
+    "rehabilitation": {
+     "rows": 341,
+     "<30": 0.697560975609756,
+     "NO": 0.6133630520422972,
+     "<30 against >30": 0.7074410163339383
+    },
+    "other hospital": {
+     "rows": 694,
+     "<30": 0.7067236042645879,
+     "NO": 0.6784741144414168,
+     "<30 against >30": 0.7059576169532187
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1383,
+     "<30": 0.7222907458800152,
+     "NO": 0.8077613947456894,
+     "<30 against >30": 0.5547179559438261
+    },
+    "no earlier inpatient visit": {
+     "rows": 12185,
+     "<30": 0.6661252516369682,
+     "NO": 0.6773258078365652,
+     "<30 against >30": 0.6285810400321239
+    },
+    "1 to 3": {
+     "rows": 5475,
+     "<30": 0.6342746748177258,
+     "NO": 0.6894502169551883,
+     "<30 against >30": 0.5982455869725063
+    },
+    "4 or more": {
+     "rows": 647,
+     "<30": 0.6248274248274248,
+     "NO": 0.7285669542438997,
+     "<30 against >30": 0.6042542542542542
+    },
+    "fewer than 4": {
+     "rows": 17660,
+     "<30": 0.6767232970060473,
+     "NO": 0.7069979421762571,
+     "<30 against >30": 0.6191714709799381
+    }
+   },
+   "joined instead: kernels by question + general kernel": {
+    "C": {
+     "whether": 1.0,
+     "when": 0.1
+    },
+    "share of the weight": {
+     "whether": {
+      "kernels by question": 0.6976109696293429,
+      "general kernel": 0.3023890303706571
+     },
+     "when": {
+      "kernels by question": 0.8258202316100047,
+      "general kernel": 0.17417976838999524
+     }
+    },
+    "scores": {
+     "NO": 0.7143196627870266,
+     ">30": 0.6778359691014993,
+     "<30": 0.6869985306081569,
+     "<30 against NO": 0.7469581802790164,
+     "<30 against >30": 0.6239527818465397,
+     ">30 against NO": 0.7118267695873697,
+     "urgency, score divided by share": 0.48014112197962594,
+     "whether": 0.7143196627870266,
+     "when": 0.6306734730966423
+    }
+   },
+   "joined instead: naive Bayes with pairs + kernels by question + general kernel": {
+    "C": {
+     "whether": 1.0,
+     "when": 0.1
+    },
+    "share of the weight": {
+     "whether": {
+      "naive Bayes with pairs": 0.512994911924762,
+      "kernels by question": 0.7233062941801676,
+      "general kernel": -0.23630120610492947
+     },
+     "when": {
+      "naive Bayes with pairs": 0.3792101152585883,
+      "kernels by question": 0.5524524158939756,
+      "general kernel": 0.06833746884743608
+     }
+    },
+    "scores": {
+     "NO": 0.716680650759266,
+     ">30": 0.6805587905706004,
+     "<30": 0.6890445859182519,
+     "<30 against NO": 0.7493194197102717,
+     "<30 against >30": 0.6255640574688306,
+     ">30 against NO": 0.7144712827597048,
+     "urgency, score divided by share": 0.4820628475644315,
+     "whether": 0.716680650759266,
+     "when": 0.6326468417298339
+    }
+   },
+   "<30 when whether is answered by naive Bayes with pairs only, when by it only": [
+    0.6876421569795873,
+    0.6866885450276026
+   ],
+   "<30 when whether is answered by kernels by question only, when by it only": [
+    0.687798865224048,
+    0.6871885848742927
+   ],
+   "correlation of log-odds, whether and when: with naive Bayes, with the general kernel": [
+    [
+     0.9113186817478884,
+     0.8189376588387601
+    ],
+    [
+     0.9756095804968775,
+     0.6838199325534418
+    ]
+   ]
+  },
+  "fold 5": {
+   "C": {
+    "whether": 1e-05,
+    "when": 0.1
+   },
+   "share of the weight": {
+    "whether": {
+     "naive Bayes with pairs": 0.5000143440374276,
+     "kernels by question": 0.4999856559625724
+    },
+    "when": {
+     "naive Bayes with pairs": 0.43063832114589634,
+     "kernels by question": 0.5693616788541036
+    }
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.157857842756006
+   ],
+   "joined": {
+    "NO": 0.7181802204743938,
+    ">30": 0.6814790308538524,
+    "<30": 0.6911234343410306,
+    "<30 against NO": 0.7514614489649041,
+    "<30 against >30": 0.6335264973190528,
+    ">30 against NO": 0.7157650954863352,
+    "urgency, score divided by share": 0.4866234283903676,
+    "whether": 0.7181802204743938,
+    "when": 0.6378632451580182
+   },
+   "alone": {
+    "naive Bayes with pairs": {
+     "NO": 0.7133301904443572,
+     ">30": 0.6774368207571189,
+     "<30": 0.6864493088330262,
+     "<30 against NO": 0.7458507007717464,
+     "<30 against >30": 0.6270737070528173,
+     ">30 against NO": 0.7112896589755752,
+     "urgency, score divided by share": 0.4789647074000632,
+     "whether": 0.7133301904443572,
+     "when": 0.6322673305159189
+    },
+    "kernels by question": {
+     "NO": 0.7158863892083567,
+     ">30": 0.6786928483463388,
+     "<30": 0.6878998093643326,
+     "<30 against NO": 0.7485580063284654,
+     "<30 against >30": 0.630855259425823,
+     ">30 against NO": 0.7126458312132993,
+     "urgency, score divided by share": 0.48514986341176175,
+     "whether": 0.7158877514549724,
+     "when": 0.6341716005057462
+    },
+    "general kernel": {
+     "NO": 0.7151119610089732,
+     ">30": 0.6776941629055198,
+     "<30": 0.6870005969909588,
+     "<30 against NO": 0.7480058819341907,
+     "<30 against >30": 0.6275931993677714,
+     ">30 against NO": 0.7123035600776823,
+     "urgency, score divided by share": 0.47929780275768225,
+     "whether": 0.7151089964722854,
+     "when": 0.6313272749596753
+    }
+   },
+   "best joined model of three kinds": {
+    "NO": 0.7188414141742564,
+    ">30": 0.6825422782151702,
+    "<30": 0.691768892504248,
+    "<30 against NO": 0.7516421406208803,
+    "<30 against >30": 0.6325985976536226,
+    ">30 against NO": 0.7168234133324283,
+    "urgency, score divided by share": 0.4857027660215653,
+    "whether": 0.7188414141742565,
+    "when": 0.6377898128742046
+   },
+   "within groups": {
+    "home": {
+     "rows": 10824,
+     "<30": 0.6790498645138875,
+     "NO": 0.72077673629285,
+     "<30 against >30": 0.5941263148487783
+    },
+    "home with care": {
+     "rows": 2300,
+     "<30": 0.647477915381039,
+     "NO": 0.6878190711881578,
+     "<30 against >30": 0.5978844359962686
+    },
+    "nursing facility": {
+     "rows": 2644,
+     "<30": 0.6116517036286541,
+     "NO": 0.6664328100792188,
+     "<30 against >30": 0.5854377104377104
+    },
+    "rehabilitation": {
+     "rows": 372,
+     "<30": 0.6685956790123457,
+     "NO": 0.643306744017404,
+     "<30 against >30": 0.626508531002913
+    },
+    "other hospital": {
+     "rows": 745,
+     "<30": 0.6793441514536849,
+     "NO": 0.6718855874169225,
+     "<30 against >30": 0.6611917494270435
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.758639377709768,
+     "NO": 0.8200072491695573,
+     "<30 against >30": 0.6375902992776057
+    },
+    "no earlier inpatient visit": {
+     "rows": 12152,
+     "<30": 0.6658646715693866,
+     "NO": 0.6794413371285424,
+     "<30 against >30": 0.6352636486397023
+    },
+    "1 to 3": {
+     "rows": 5482,
+     "<30": 0.6282018764730373,
+     "NO": 0.6767578565712757,
+     "<30 against >30": 0.6010977038455525
+    },
+    "4 or more": {
+     "rows": 678,
+     "<30": 0.6011865793780686,
+     "NO": 0.6603222060570467,
+     "<30 against >30": 0.6034162212409947
+    },
+    "fewer than 4": {
+     "rows": 17634,
+     "<30": 0.6761228445597582,
+     "NO": 0.7080373764932001,
+     "<30 against >30": 0.6240993951151844
+    }
+   },
+   "within groups, best joined model of three kinds": {
+    "home": {
+     "rows": 10824,
+     "<30": 0.6789266403405402,
+     "NO": 0.7210329812387715,
+     "<30 against >30": 0.5915423158399292
+    },
+    "home with care": {
+     "rows": 2300,
+     "<30": 0.6474711526269072,
+     "NO": 0.6893379492171409,
+     "<30 against >30": 0.5915694246440326
+    },
+    "nursing facility": {
+     "rows": 2644,
+     "<30": 0.6142913430147472,
+     "NO": 0.668532360765055,
+     "<30 against >30": 0.5983356018817012
+    },
+    "rehabilitation": {
+     "rows": 372,
+     "<30": 0.6538650392817059,
+     "NO": 0.6335605511240029,
+     "<30 against >30": 0.6241156887224304
+    },
+    "other hospital": {
+     "rows": 745,
+     "<30": 0.6820969767217231,
+     "NO": 0.6744950477920506,
+     "<30 against >30": 0.6612554112554112
+    },
+    "died, hospice, unknown or other": {
+     "rows": 1427,
+     "<30": 0.7614766641162969,
+     "NO": 0.8212919121290535,
+     "<30 against >30": 0.6533797729618163
+    },
+    "no earlier inpatient visit": {
+     "rows": 12152,
+     "<30": 0.6682530015169714,
+     "NO": 0.6797237357931638,
+     "<30 against >30": 0.6344428997242635
+    },
+    "1 to 3": {
+     "rows": 5482,
+     "<30": 0.6255521764212166,
+     "NO": 0.6774902394808184,
+     "<30 against >30": 0.6004516941092628
+    },
+    "4 or more": {
+     "rows": 678,
+     "<30": 0.6138809328968904,
+     "NO": 0.6645933716848413,
+     "<30 against >30": 0.6173454566581454
+    },
+    "fewer than 4": {
+     "rows": 17634,
+     "<30": 0.6769226227986811,
+     "NO": 0.7087240925062355,
+     "<30 against >30": 0.623028308494487
+    }
+   },
+   "joined instead: kernels by question + general kernel": {
+    "C": {
+     "whether": 0.1,
+     "when": 0.1
+    },
+    "share of the weight": {
+     "whether": {
+      "kernels by question": 0.6245017297257552,
+      "general kernel": 0.3754982702742448
+     },
+     "when": {
+      "kernels by question": 0.8610209217982778,
+      "general kernel": 0.1389790782017222
+     }
+    },
+    "scores": {
+     "NO": 0.716026298536982,
+     ">30": 0.6788900840619958,
+     "<30": 0.6894902127496931,
+     "<30 against NO": 0.749746709901972,
+     "<30 against >30": 0.6325476805260641,
+     ">30 against NO": 0.7130063776170409,
+     "urgency, score divided by share": 0.4838661951570254,
+     "whether": 0.716026298536982,
+     "when": 0.6360120329557668
+    }
+   },
+   "joined instead: naive Bayes with pairs + kernels by question + general kernel": {
+    "C": {
+     "whether": 1.0,
+     "when": 0.1
+    },
+    "share of the weight": {
+     "whether": {
+      "naive Bayes with pairs": 0.5347573750108904,
+      "kernels by question": 0.6527013415251974,
+      "general kernel": -0.18745871653608784
+     },
+     "when": {
+      "naive Bayes with pairs": 0.422410716379897,
+      "kernels by question": 0.5605911998884483,
+      "general kernel": 0.016998083731654547
+     }
+    },
+    "scores": {
+     "NO": 0.7182648357928125,
+     ">30": 0.681559019654633,
+     "<30": 0.6912202185104697,
+     "<30 against NO": 0.7514869438149939,
+     "<30 against >30": 0.6336888052196631,
+     ">30 against NO": 0.7158500632045435,
+     "urgency, score divided by share": 0.4862251872610764,
+     "whether": 0.7182648357928125,
+     "when": 0.6380254001543416
+    }
+   },
+   "<30 when whether is answered by naive Bayes with pairs only, when by it only": [
+    0.6893059892964701,
+    0.6884019091691538
+   ],
+   "<30 when whether is answered by kernels by question only, when by it only": [
+    0.6896978134409865,
+    0.6894098647617763
+   ],
+   "correlation of log-odds, whether and when: with naive Bayes, with the general kernel": [
+    [
+     0.9052073853827938,
+     0.8290050288752537
+    ],
+    [
+     0.9768200112136077,
+     0.6811811840739413
+    ]
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.016003941756400186,
+    -0.0015565792007162793,
+    -0.009762797649711441,
+    0.004798640341893146,
+    0.006778123063651109
+   ],
+   "recall NO": [
+    0.04669773095623986,
+    -0.007804581390634446,
+    0.029775167105529632,
+    -0.000810536980749732,
+    -0.015192950470981459
+   ],
+   "F1 NO": [
+    0.01897111770474691,
+    -0.005068097390067305,
+    0.012417144621511,
+    0.0016428553753908837,
+    -0.005445702662530638
+   ],
+   "F2 NO": [
+    0.0363562637198952,
+    -0.006790157336703739,
+    0.02332898421957852,
+    9.877005960312601e-05,
+    -0.011552767548798193
+   ],
+   "ROC-AUC NO": [
+    -7.637089897960525e-05,
+    -0.00016650679272134372,
+    -0.0009627535443442747,
+    -0.00014305924872093367,
+    -0.0006611997009490223
+   ],
+   "precision >30": [
+    0.011455264895094464,
+    -0.004893481283632428,
+    0.004671554186262861,
+    -0.001952400450834113,
+    -0.0035672269530298006
+   ],
+   "recall >30": [
+    -0.06328125000000001,
+    0.01590271281571559,
+    -0.03835316217908574,
+    0.007976227713481387,
+    0.003910527139058373
+   ],
+   "F1 >30": [
+    -0.028322454777574002,
+    0.006505472353312836,
+    -0.01807889041755245,
+    0.003283464504957312,
+    0.0002755621218283322
+   ],
+   "F2 >30": [
+    -0.04981108898150588,
+    0.012357054424619762,
+    -0.03051620987601561,
+    0.006160077634023764,
+    0.0024806360433399788
+   ],
+   "ROC-AUC >30": [
+    -0.0003304769392034057,
+    -6.981134285166668e-05,
+    -0.0009541862877074925,
+    -0.0002104455509093217,
+    -0.0010632407994800586
+   ],
+   "precision <30": [
+    -0.0029529717012204137,
+    0.0023735299092389195,
+    0.0027586892326290913,
+    0.002233281810957999,
+    -0.0033637404944717175
+   ],
+   "recall <30": [
+    0.007306380905991228,
+    -0.014548981571290032,
+    0.007839294463498292,
+    -0.0024473813020068347,
+    0.017106549364613866
+   ],
+   "F1 <30": [
+    -0.0003410852158866051,
+    -0.0016894473697867674,
+    0.004326627596715815,
+    0.0011576939143657095,
+    0.0025433642540553247
+   ],
+   "F2 <30": [
+    0.003179575357782294,
+    -0.007438067865829179,
+    0.006040475957625968,
+    -0.0004503077148662049,
+    0.009565451746680664
+   ],
+   "ROC-AUC <30": [
+    5.708484262423319e-05,
+    7.062988391792757e-05,
+    0.001314372544006348,
+    0.0005975197782840391,
+    -0.0006454581632173717
+   ],
+   "macro-F1": [
+    -0.003230807429571214,
+    -8.402413551372723e-05,
+    -0.00044503939977524887,
+    0.002028004598237987,
+    -0.0008755920955489938
+   ],
+   "accuracy": [
+    0.0038744884038198757,
+    -0.000272598408025293,
+    0.0035513303829973752,
+    0.002075708745288618,
+    -0.004914809960681499
+   ],
+   "urgency": [
+    -0.0020572539050149885,
+    -0.0020002309675278274,
+    0.0001262433871948021,
+    0.0014920040551607006,
+    0.0014651037353260454
+   ]
+  },
+  "naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.008856173478053564,
+    -0.0006037847545734554,
+    -0.010012156018660567,
+    0.003810503189494052,
+    0.005015489714592758
+   ],
+   "recall NO": [
+    0.04355753646677474,
+    0.0006081491992702137,
+    0.035446627506582895,
+    0.004964539007092261,
+    -0.004355312468347972
+   ],
+   "F1 NO": [
+    0.020189227230072992,
+    7.78185605645465e-05,
+    0.015607133361801528,
+    0.004484131174235739,
+    -0.00023762117141734596
+   ],
+   "F2 NO": [
+    0.03480372120983899,
+    0.00041158050595913043,
+    0.028102295478743433,
+    0.004791803950928708,
+    -0.002825549231678881
+   ],
+   "ROC-AUC NO": [
+    0.0032433485297002074,
+    0.001353991767169327,
+    0.0022252081049797257,
+    0.002310695675282748,
+    0.002295595585442456
+   ],
+   "precision >30": [
+    0.01840978135264465,
+    0.0015247071674046042,
+    0.01486679239730887,
+    0.0056243648499721965,
+    0.0008694366987589963
+   ],
+   "recall >30": [
+    -0.020937499999999998,
+    0.002182725288431553,
+    -0.04085785848465873,
+    0.006568658116984705,
+    0.01126231816048806
+   ],
+   "F1 >30": [
+    -0.003279441795156157,
+    0.0018803539811172443,
+    -0.014209565293471837,
+    0.006120703100031988,
+    0.00622885306240023
+   ],
+   "F2 >30": [
+    -0.014297949210569871,
+    0.002067606111883724,
+    -0.030465385492178032,
+    0.006394962808070226,
+    0.00928653954245151
+   ],
+   "ROC-AUC >30": [
+    0.0028178852201258264,
+    0.0012681457208065794,
+    0.00259209265379301,
+    0.002910437025435697,
+    0.0027842533272486314
+   ],
+   "precision <30": [
+    0.010603705682183218,
+    -0.0013982497147819462,
+    0.0007807149625454757,
+    0.0029274532712310064,
+    0.0007069614767577226
+   ],
+   "recall <30": [
+    -0.008280565026790088,
+    -0.005334626576139645,
+    0.014208721215090647,
+    0.0009789525208027672,
+    -0.0004887585532746819
+   ],
+   "F1 <30": [
+    0.006568990392304408,
+    -0.0025258104700270345,
+    0.00452868278089591,
+    0.002623307399422403,
+    0.0004081876027496323
+   ],
+   "F2 <30": [
+    9.225285092506752e-05,
+    -0.0038552942871356577,
+    0.009105757655979152,
+    0.001940819415097994,
+    -5.541845562173631e-06
+   ],
+   "ROC-AUC <30": [
+    0.0031361640231025723,
+    0.0015566278296638147,
+    0.0034109511622246735,
+    0.003170129235697261,
+    0.0032254879442563666
+   ],
+   "macro-F1": [
+    0.00782625860907371,
+    -0.00018921264278182193,
+    0.001975416949741793,
+    0.004409380557896692,
+    0.0021331398312441907
+   ],
+   "accuracy": [
+    0.015225102319236017,
+    0.0004906771344455052,
+    0.006447030541441245,
+    0.005080024034522346,
+    0.001529051987767538
+   ],
+   "urgency": [
+    0.005667346095280579,
+    -0.000632373915151252,
+    0.003501108574769596,
+    0.0041818845631219626,
+    0.001995230015140237
+   ]
+  },
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.011736549250177752,
+    -0.0033028303575205475,
+    -0.005113231185920886,
+    0.007143200212970768,
+    0.009669925488050346
+   ],
+   "recall NO": [
+    0.04315235008103724,
+    0.02959659436448414,
+    0.028559854162446774,
+    -0.004863221884498503,
+    0.00688747088017827
+   ],
+   "F1 NO": [
+    0.018721935817389013,
+    0.015694456183811933,
+    0.013712479055041582,
+    0.0004047571997048971,
+    0.008135241536310955
+   ],
+   "F2 NO": [
+    0.03400881611269113,
+    0.024541147415482745,
+    0.023033446190445228,
+    -0.0029076361431643605,
+    0.007356769722796086
+   ],
+   "ROC-AUC NO": [
+    0.004005116191138747,
+    0.006596605940078271,
+    0.0047422292507375285,
+    0.0041642093932032775,
+    0.0055516890555799
+   ],
+   "precision >30": [
+    0.014314361173647205,
+    0.012404416266916907,
+    0.006525822712308338,
+    -0.0007195508229104752,
+    0.001143361942724852
+   ],
+   "recall >30": [
+    -0.023125000000000007,
+    -0.030714062987215462,
+    -0.029586725109580436,
+    0.03409446355958712,
+    0.029563585171281104
+   ],
+   "F1 >30": [
+    -0.0063648949406796,
+    -0.009740617983064914,
+    -0.012708642064600595,
+    0.018150918831860707,
+    0.016086728314062104
+   ],
+   "F2 >30": [
+    -0.01683214553183593,
+    -0.02245662615285554,
+    -0.02309418740540431,
+    0.02803198882221669,
+    0.024336953666167505
+   ],
+   "ROC-AUC >30": [
+    0.004200163784067068,
+    0.006651526977058286,
+    0.004738637357971087,
+    0.0035123533113771144,
+    0.005048166053653325
+   ],
+   "precision <30": [
+    0.013942947146584811,
+    0.003394479228395586,
+    0.005986372684815278,
+    0.008450367831457112,
+    0.017106687275772914
+   ],
+   "recall <30": [
+    -0.007793472966390658,
+    0.01794374393792436,
+    0.011268985791278774,
+    -0.016642192853646598,
+    -0.008308895405669592
+   ],
+   "F1 <30": [
+    0.00950742563186463,
+    0.007497009226484941,
+    0.007833312061412356,
+    0.0027703322402754527,
+    0.011496990173230526
+   ],
+   "F2 <30": [
+    0.002051825414292663,
+    0.012428901992505459,
+    0.009594305117065327,
+    -0.005786212679505576,
+    0.0027278359870974156
+   ],
+   "ROC-AUC <30": [
+    0.005417746698717862,
+    0.00570091297540376,
+    0.003519234369632418,
+    0.00363892975883251,
+    0.007150970924605371
+   ],
+   "macro-F1": [
+    0.007288155502857996,
+    0.004483615809077357,
+    0.0029457163506176887,
+    0.007108669423947056,
+    0.011906320007867843
+   ],
+   "accuracy": [
+    0.014297407912687521,
+    0.00719659797186778,
+    0.006337758837349106,
+    0.007428852351559545,
+    0.013106159895150737
+   ],
+   "urgency": [
+    0.004802955430333988,
+    0.006127580064417604,
+    0.003532714035835438,
+    0.004256487784020047,
+    0.008983268612490103
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6988720008528037,
+   "recall NO": 0.6274124062848715,
+   "F1 NO": 0.6611042239778656,
+   "F2 NO": 0.6404448724734746,
+   "ROC-AUC NO": 0.7191511282095784,
+   "precision >30": 0.48553717176546096,
+   "recall >30": 0.4496810308879377,
+   "F1 >30": 0.4666933122271675,
+   "F2 >30": 0.45628610544187326,
+   "ROC-AUC >30": 0.6817349036876071,
+   "precision <30": 0.22589155998755278,
+   "recall <30": 0.38873034148671887,
+   "F1 <30": 0.2856983366538903,
+   "F2 <30": 0.33970339844543423,
+   "ROC-AUC <30": 0.6923150739487552,
+   "macro-F1": 0.4711652909529745,
+   "accuracy": 0.5386430215930478,
+   "urgency": 0.4891669782168225
+  },
+  "training urgency": 0.5554598339019299,
+  "urgency differences": {
+   "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": -0.00019482673897225355,
+   "naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0029426390666322244,
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.005540601185419436
+  }
+ },
+ "number_of_models": 91,
+ "margin": 0.014320073984908666
+}

@@ -1,0 +1,1949 @@
+{
+ "name": "kernels_built_from_findings__by_what_they_add_to_the_best_joined_model_and_to_its_parts",
+ "kind": "exploration",
+ "script": "explorations/kernels_built_from_findings__by_what_they_add_to_the_best_joined_model_and_to_its_parts.py",
+ "motivated_by": "The kernel for each question with evidence of pairs only for when ranks <30 better than the general kernel, the kernel by question and the kernel with evidence for all, on every fold. It is one\nof the best single models, so it matters whether it knows something the best joined model lacks. More changes to the similarity were the alternative, but they can only matter for the project if this answer is yes.",
+ "mode": "FOCUS",
+ "question": "Does the kernel raise ROC-AUC of <30, or urgency, of the best joined model on every fold, and more than the general kernel does in its place? Which part of the join could it replace?\nExpected: it adds clearly to each part alone and little to the join, because its evidence comes from naive Bayes and its combinations are shared with the networks.",
+ "machine": "pc",
+ "seconds": 125.7,
+ "peak_memory_gb": 0.23,
+ "findings": {
+  "gain from adding a kernel: average, folds": {
+   "naive Bayes with pairs, adding kernel by question with evidence": {
+    "ROC-AUC NO": [
+     0.00483870947565288,
+     [
+      0.00394,
+      0.00584,
+      0.00479,
+      0.00422,
+      0.0054
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.004683979674699667,
+     [
+      0.00432,
+      0.00598,
+      0.00459,
+      0.0037,
+      0.00483
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.00466049186072095,
+     [
+      0.00481,
+      0.00578,
+      0.00303,
+      0.00338,
+      0.00631
+     ]
+    ],
+    "<30 against >30": [
+     0.005058447158049062,
+     [
+      0.00602,
+      0.00561,
+      0.00212,
+      0.00372,
+      0.00783
+     ]
+    ],
+    "urgency": [
+     0.005911042049774562,
+     [
+      0.00582,
+      0.00452,
+      0.00444,
+      0.00609,
+      0.00869
+     ]
+    ]
+   },
+   "naive Bayes with pairs, adding kernel by question": {
+    "ROC-AUC NO": [
+     0.004655948694886791,
+     [
+      0.00386,
+      0.00562,
+      0.00442,
+      0.00431,
+      0.00507
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.004144286194504798,
+     [
+      0.00362,
+      0.00447,
+      0.00409,
+      0.00395,
+      0.00459
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.0032395770563103943,
+     [
+      0.00302,
+      0.00463,
+      0.0013,
+      0.0024,
+      0.00485
+     ]
+    ],
+    "<30 against >30": [
+     0.0033824448657008956,
+     [
+      0.00339,
+      0.00305,
+      0.00224,
+      0.00321,
+      0.00503
+     ]
+    ],
+    "urgency": [
+     0.004129558318701321,
+     [
+      0.0025,
+      0.0021,
+      0.00578,
+      0.00425,
+      0.00602
+     ]
+    ]
+   },
+   "naive Bayes with pairs, adding general kernel": {
+    "ROC-AUC NO": [
+     0.0035274585896586164,
+     [
+      0.00255,
+      0.00408,
+      0.00381,
+      0.00307,
+      0.00413
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0032263314904344975,
+     [
+      0.00244,
+      0.00338,
+      0.0039,
+      0.00278,
+      0.00364
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.0029308902012786576,
+     [
+      0.00259,
+      0.00404,
+      0.00049,
+      0.00236,
+      0.00518
+     ]
+    ],
+    "<30 against >30": [
+     0.002594451656615937,
+     [
+      0.00222,
+      0.00251,
+      0.00118,
+      0.00235,
+      0.00472
+     ]
+    ],
+    "urgency": [
+     0.0036238659143732256,
+     [
+      0.00256,
+      0.00348,
+      0.00283,
+      0.00374,
+      0.00552
+     ]
+    ]
+   },
+   "16 networks, adding kernel by question with evidence": {
+    "ROC-AUC NO": [
+     0.0010613142129316966,
+     [
+      0.00128,
+      0.00091,
+      0.00073,
+      0.00103,
+      0.00136
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0020759438153602704,
+     [
+      0.00237,
+      0.00232,
+      0.00138,
+      0.0023,
+      0.002
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.005916961963254241,
+     [
+      0.00781,
+      0.00306,
+      0.00637,
+      0.00542,
+      0.00692
+     ]
+    ],
+    "<30 against >30": [
+     0.007530221024960393,
+     [
+      0.01042,
+      0.00288,
+      0.00549,
+      0.00683,
+      0.01203
+     ]
+    ],
+    "urgency": [
+     0.002898481491252147,
+     [
+      0.00143,
+      0.00232,
+      0.00234,
+      0.00759,
+      0.00082
+     ]
+    ]
+   },
+   "16 networks, adding kernel by question": {
+    "ROC-AUC NO": [
+     0.0009990870251304963,
+     [
+      0.00121,
+      0.00091,
+      0.00051,
+      0.00113,
+      0.00123
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.001205814987995124,
+     [
+      0.00102,
+      0.0003,
+      0.00074,
+      0.0021,
+      0.00188
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.0024450900499644267,
+     [
+      0.00336,
+      8e-05,
+      0.00196,
+      0.00212,
+      0.00471
+     ]
+    ],
+    "<30 against >30": [
+     0.0035907282080523293,
+     [
+      0.00463,
+      -0.00258,
+      0.00281,
+      0.00492,
+      0.00817
+     ]
+    ],
+    "urgency": [
+     0.0025413551501774823,
+     [
+      0.00181,
+      0.00047,
+      0.00201,
+      0.00809,
+      0.00032
+     ]
+    ]
+   },
+   "16 networks, adding general kernel": {
+    "ROC-AUC NO": [
+     0.00037684018783676885,
+     [
+      0.00055,
+      1e-05,
+      0.00032,
+      0.00048,
+      0.00052
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0007887797495012228,
+     [
+      0.00054,
+      1e-05,
+      0.00099,
+      0.00125,
+      0.00116
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.003119941905365753,
+     [
+      0.0039,
+      0.00101,
+      0.00158,
+      0.0026,
+      0.00651
+     ]
+    ],
+    "<30 against >30": [
+     0.003912375415936897,
+     [
+      0.0038,
+      -0.00017,
+      0.00256,
+      0.00361,
+      0.00976
+     ]
+    ],
+    "urgency": [
+     0.00181393381671342,
+     [
+      0.00222,
+      0.00028,
+      0.00134,
+      0.00512,
+      0.0001
+     ]
+    ]
+   },
+   "corrections and products, adding kernel by question with evidence": {
+    "ROC-AUC NO": [
+     0.011841500213863699,
+     [
+      0.01229,
+      0.01417,
+      0.01052,
+      0.01089,
+      0.01133
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.012852337433792238,
+     [
+      0.01357,
+      0.01536,
+      0.01077,
+      0.01171,
+      0.01284
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.004470333798279902,
+     [
+      0.00368,
+      0.00589,
+      0.00539,
+      0.00486,
+      0.00254
+     ]
+    ],
+    "<30 against >30": [
+     0.004913062419640779,
+     [
+      0.00447,
+      0.00492,
+      0.00405,
+      0.00482,
+      0.00631
+     ]
+    ],
+    "urgency": [
+     0.0066214685993981285,
+     [
+      0.00414,
+      0.01219,
+      0.0077,
+      0.00039,
+      0.00868
+     ]
+    ]
+   },
+   "corrections and products, adding kernel by question": {
+    "ROC-AUC NO": [
+     0.011486826134613114,
+     [
+      0.01202,
+      0.01376,
+      0.00989,
+      0.01093,
+      0.01083
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.01200493876770361,
+     [
+      0.01244,
+      0.01337,
+      0.01004,
+      0.01167,
+      0.0125
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.0026794581002772323,
+     [
+      0.00205,
+      0.00422,
+      0.00253,
+      0.00294,
+      0.00165
+     ]
+    ],
+    "<30 against >30": [
+     0.002909821838579374,
+     [
+      0.00195,
+      0.00146,
+      0.00312,
+      0.00443,
+      0.00359
+     ]
+    ],
+    "urgency": [
+     0.006456586058208957,
+     [
+      0.00533,
+      0.01123,
+      0.0077,
+      0.00186,
+      0.00616
+     ]
+    ]
+   },
+   "corrections and products, adding general kernel": {
+    "ROC-AUC NO": [
+     0.010643641773611568,
+     [
+      0.01108,
+      0.01258,
+      0.0096,
+      0.00979,
+      0.01018
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.011587478138904529,
+     [
+      0.01186,
+      0.01258,
+      0.01045,
+      0.01082,
+      0.01222
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.003038444727428602,
+     [
+      0.0023,
+      0.00482,
+      0.00178,
+      0.00349,
+      0.0028
+     ]
+    ],
+    "<30 against >30": [
+     0.003115418109953816,
+     [
+      0.00205,
+      0.00214,
+      0.00281,
+      0.00415,
+      0.00443
+     ]
+    ],
+    "urgency": [
+     0.005345466607216687,
+     [
+      0.00445,
+      0.01054,
+      0.00569,
+      0.00156,
+      0.00448
+     ]
+    ]
+   },
+   "join, adding kernel by question with evidence": {
+    "ROC-AUC NO": [
+     0.0004127439903263364,
+     [
+      0.00027,
+      0.00067,
+      0.00035,
+      0.00038,
+      0.00039
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0004561007209272994,
+     [
+      0.00048,
+      0.00101,
+      0.00037,
+      0.00032,
+      0.0001
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.0008440206579447107,
+     [
+      0.00084,
+      0.00093,
+      0.00102,
+      0.00101,
+      0.00042
+     ]
+    ],
+    "<30 against >30": [
+     0.0009365374700780249,
+     [
+      0.00139,
+      0.00046,
+      0.0,
+      0.00104,
+      0.0018
+     ]
+    ],
+    "urgency": [
+     0.0010375124090383659,
+     [
+      -0.00102,
+      0.00059,
+      0.00223,
+      0.0,
+      0.00338
+     ]
+    ]
+   },
+   "join, adding kernel by question": {
+    "ROC-AUC NO": [
+     0.0003808483909421012,
+     [
+      0.00026,
+      0.00064,
+      0.00023,
+      0.00045,
+      0.00033
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.00025341035066084316,
+     [
+      8e-05,
+      0.00037,
+      9e-05,
+      0.00036,
+      0.00037
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.00020059010953525912,
+     [
+      0.00026,
+      0.00054,
+      -3e-05,
+      0.00019,
+      4e-05
+     ]
+    ],
+    "<30 against >30": [
+     -5.253915153278221e-05,
+     [
+      1e-05,
+      -5e-05,
+      -1e-05,
+      -3e-05,
+      -0.00019
+     ]
+    ],
+    "urgency": [
+     -1.5883409151040694e-06,
+     [
+      0.00041,
+      -0.00094,
+      -0.00059,
+      0.00121,
+      -0.0001
+     ]
+    ]
+   },
+   "join, adding general kernel": {
+    "ROC-AUC NO": [
+     8.312748134642333e-06,
+     [
+      -2e-05,
+      2e-05,
+      2e-05,
+      1e-05,
+      2e-05
+     ]
+    ],
+    "ROC-AUC >30": [
+     8.10274770222108e-06,
+     [
+      -3e-05,
+      -4e-05,
+      8e-05,
+      4e-05,
+      -0.0
+     ]
+    ],
+    "ROC-AUC <30": [
+     7.657935949325622e-05,
+     [
+      -0.0,
+      6e-05,
+      -0.00014,
+      0.00019,
+      0.00028
+     ]
+    ],
+    "<30 against >30": [
+     6.829355422706129e-05,
+     [
+      -0.00012,
+      -0.00023,
+      -2e-05,
+      0.00034,
+      0.00036
+     ]
+    ],
+    "urgency": [
+     -0.00032962349799172677,
+     [
+      -0.00054,
+      0.00029,
+      -0.00083,
+      -0.00172,
+      0.00116
+     ]
+    ]
+   },
+   "three parts, adding kernel by question with evidence": {
+    "ROC-AUC NO": [
+     0.0005486609908796237,
+     [
+      0.00056,
+      0.00065,
+      0.00026,
+      0.00046,
+      0.00081
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0006584359240586535,
+     [
+      0.00085,
+      0.00119,
+      0.00028,
+      0.00038,
+      0.00059
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.0010205518931619474,
+     [
+      0.00091,
+      0.00075,
+      0.00114,
+      0.00089,
+      0.00141
+     ]
+    ],
+    "<30 against >30": [
+     0.0011878434529572824,
+     [
+      0.00174,
+      0.00068,
+      -0.00031,
+      0.00071,
+      0.00312
+     ]
+    ],
+    "urgency": [
+     0.00025837603353093817,
+     [
+      -0.00128,
+      -0.00021,
+      0.00114,
+      -0.00061,
+      0.00225
+     ]
+    ]
+   },
+   "three parts, adding kernel by question": {
+    "ROC-AUC NO": [
+     0.0005031108013486385,
+     [
+      0.00051,
+      0.00063,
+      0.00012,
+      0.00055,
+      0.0007
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0003773930047687335,
+     [
+      0.00041,
+      0.00025,
+      2e-05,
+      0.00057,
+      0.00065
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.00021895089932928437,
+     [
+      0.00026,
+      0.00021,
+      2e-05,
+      0.00025,
+      0.00036
+     ]
+    ],
+    "<30 against >30": [
+     -7.767778560272554e-05,
+     [
+      0.00019,
+      -0.00083,
+      4e-05,
+      0.00022,
+      -1e-05
+     ]
+    ],
+    "urgency": [
+     0.001023596813859573,
+     [
+      0.00035,
+      0.00013,
+      0.00113,
+      0.00209,
+      0.00142
+     ]
+    ]
+   },
+   "three parts, adding general kernel": {
+    "ROC-AUC NO": [
+     2.4188247941991926e-05,
+     [
+      3e-05,
+      3e-05,
+      0.0,
+      1e-05,
+      5e-05
+     ]
+    ],
+    "ROC-AUC >30": [
+     5.861847003714171e-05,
+     [
+      2e-05,
+      -3e-05,
+      0.00013,
+      0.00014,
+      3e-05
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.00014992912823286186,
+     [
+      0.00019,
+      -4e-05,
+      -0.0002,
+      0.00023,
+      0.00056
+     ]
+    ],
+    "<30 against >30": [
+     9.085175106422483e-05,
+     [
+      0.0,
+      -0.0006,
+      -0.00018,
+      0.00045,
+      0.00078
+     ]
+    ],
+    "urgency": [
+     -0.0011737608471789728,
+     [
+      -0.00143,
+      -0.00147,
+      -0.00035,
+      -8e-05,
+      -0.00253
+     ]
+    ]
+   },
+   "join, adding a kernel with shuffled patients": {
+    "ROC-AUC NO": [
+     -1.5207114215787243e-05,
+     [
+      -0.0,
+      -6e-05,
+      -0.0,
+      -2e-05,
+      0.0
+     ]
+    ],
+    "ROC-AUC >30": [
+     -1.132941009289734e-05,
+     [
+      -1e-05,
+      -3e-05,
+      -7e-05,
+      6e-05,
+      -1e-05
+     ]
+    ],
+    "ROC-AUC <30": [
+     -8.278032838366922e-05,
+     [
+      1e-05,
+      -4e-05,
+      -0.00025,
+      -0.00012,
+      -2e-05
+     ]
+    ],
+    "<30 against >30": [
+     -8.039620759594523e-05,
+     [
+      1e-05,
+      -0.0,
+      -0.00041,
+      8e-05,
+      -8e-05
+     ]
+    ],
+    "urgency": [
+     -0.0003404925362596956,
+     [
+      -7e-05,
+      -0.00052,
+      -0.00028,
+      0.0006,
+      -0.00144
+     ]
+    ]
+   }
+  },
+  "gain from putting a kernel in the place of one part of the join: average, folds": {
+   "kernel by question with evidence for naive Bayes with pairs": {
+    "ROC-AUC NO": [
+     -0.0009200352658710331,
+     [
+      -0.00205,
+      -0.00046,
+      -0.00086,
+      -0.00106,
+      -0.00017
+     ]
+    ],
+    "ROC-AUC >30": [
+     -0.001115158585974596,
+     [
+      -0.00165,
+      -7e-05,
+      -0.00095,
+      -0.00182,
+      -0.00109
+     ]
+    ],
+    "ROC-AUC <30": [
+     -0.00037526187667475953,
+     [
+      -0.00058,
+      -0.00012,
+      -0.00137,
+      -0.00091,
+      0.0011
+     ]
+    ],
+    "<30 against >30": [
+     -0.00048503474550642967,
+     [
+      0.00017,
+      -0.0008,
+      -0.00259,
+      -0.00139,
+      0.00219
+     ]
+    ],
+    "urgency": [
+     -0.0013343897163703878,
+     [
+      -0.00348,
+      -0.00169,
+      -0.00093,
+      -0.00194,
+      0.00137
+     ]
+    ]
+   },
+   "kernel by question with evidence for 16 networks": {
+    "ROC-AUC NO": [
+     -0.00026484726154656356,
+     [
+      0.00013,
+      -0.00074,
+      -0.00089,
+      -3e-05,
+      0.00021
+     ]
+    ],
+    "ROC-AUC >30": [
+     -0.00023120144972492706,
+     [
+      0.00016,
+      -0.00022,
+      -0.00086,
+      -0.00016,
+      -8e-05
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.001107774145401219,
+     [
+      0.00113,
+      0.00072,
+      0.00104,
+      0.00111,
+      0.00153
+     ]
+    ],
+    "<30 against >30": [
+     0.0013334198193817315,
+     [
+      0.00177,
+      0.00123,
+      -0.00018,
+      0.00074,
+      0.00311
+     ]
+    ],
+    "urgency": [
+     0.0006289307086934648,
+     [
+      0.00026,
+      -0.00202,
+      -0.0001,
+      0.00349,
+      0.00153
+     ]
+    ]
+   },
+   "kernel by question with evidence for corrections and products": {
+    "ROC-AUC NO": [
+     0.00038959884552485223,
+     [
+      0.00028,
+      0.0003,
+      0.00022,
+      0.00042,
+      0.00072
+     ]
+    ],
+    "ROC-AUC >30": [
+     0.0003542947233782012,
+     [
+      0.00043,
+      0.00119,
+      0.00012,
+      -0.00011,
+      0.00014
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.000864821979523489,
+     [
+      -2e-05,
+      0.00091,
+      0.00111,
+      0.00104,
+      0.00128
+     ]
+    ],
+    "<30 against >30": [
+     0.0010183388317085429,
+     [
+      0.00086,
+      0.00175,
+      -0.00039,
+      0.00018,
+      0.0027
+     ]
+    ],
+    "urgency": [
+     -0.0007028569531576601,
+     [
+      -0.00398,
+      -0.00295,
+      0.00177,
+      -0.00011,
+      0.00176
+     ]
+    ]
+   },
+   "kernel by question for naive Bayes with pairs": {
+    "ROC-AUC NO": [
+     -0.0009773384696579956,
+     [
+      -0.00213,
+      -0.00045,
+      -0.00105,
+      -0.00097,
+      -0.00029
+     ]
+    ],
+    "ROC-AUC >30": [
+     -0.0017000026703229087,
+     [
+      -0.00255,
+      -0.00162,
+      -0.00145,
+      -0.00185,
+      -0.00104
+     ]
+    ],
+    "ROC-AUC <30": [
+     -0.002111534383809466,
+     [
+      -0.0021,
+      -0.00181,
+      -0.00405,
+      -0.00275,
+      0.00015
+     ]
+    ],
+    "<30 against >30": [
+     -0.0028356763737125367,
+     [
+      -0.00248,
+      -0.00445,
+      -0.00377,
+      -0.00227,
+      -0.00121
+     ]
+    ],
+    "urgency": [
+     -0.0023149630055686265,
+     [
+      -0.00404,
+      -0.00322,
+      -0.00287,
+      -0.00045,
+      -0.001
+     ]
+    ]
+   },
+   "kernel by question for 16 networks": {
+    "ROC-AUC NO": [
+     -0.0004657466684123479,
+     [
+      2e-05,
+      -0.001,
+      -0.00129,
+      5e-05,
+      -0.00012
+     ]
+    ],
+    "ROC-AUC >30": [
+     -0.0006674209216415595,
+     [
+      -0.00034,
+      -0.00136,
+      -0.00132,
+      6e-05,
+      -0.00039
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.0003498281748150367,
+     [
+      0.00061,
+      0.00019,
+      -0.00014,
+      0.00049,
+      0.0006
+     ]
+    ],
+    "<30 against >30": [
+     9.025615423825517e-05,
+     [
+      0.0002,
+      -0.0002,
+      -1e-05,
+      0.00026,
+      0.00021
+     ]
+    ],
+    "urgency": [
+     0.00032623327038533434,
+     [
+      -0.00086,
+      -0.00106,
+      0.00061,
+      0.00207,
+      0.00087
+     ]
+    ]
+   },
+   "kernel by question for corrections and products": {
+    "ROC-AUC NO": [
+     0.0003544523909230657,
+     [
+      0.00025,
+      0.00029,
+      9e-05,
+      0.0005,
+      0.00065
+     ]
+    ],
+    "ROC-AUC >30": [
+     -1.2364572208567459e-05,
+     [
+      -0.00016,
+      1e-05,
+      -0.00018,
+      2e-05,
+      0.00026
+     ]
+    ],
+    "ROC-AUC <30": [
+     -0.0006583977084708037,
+     [
+      -0.00201,
+      -0.00016,
+      -0.00055,
+      -6e-05,
+      -0.00051
+     ]
+    ],
+    "<30 against >30": [
+     -0.0008790278576954024,
+     [
+      -0.00193,
+      -0.00054,
+      -0.00023,
+      -0.00088,
+      -0.00082
+     ]
+    ],
+    "urgency": [
+     -0.002066793935568745,
+     [
+      -0.00444,
+      -0.00537,
+      0.00086,
+      -0.00119,
+      -0.0002
+     ]
+    ]
+   },
+   "general kernel for naive Bayes with pairs": {
+    "ROC-AUC NO": [
+     -0.0015860511766681907,
+     [
+      -0.00279,
+      -0.00121,
+      -0.00127,
+      -0.00163,
+      -0.00102
+     ]
+    ],
+    "ROC-AUC >30": [
+     -0.0020129333513156044,
+     [
+      -0.00297,
+      -0.00189,
+      -0.00121,
+      -0.00237,
+      -0.00163
+     ]
+    ],
+    "ROC-AUC <30": [
+     -0.001693078728275288,
+     [
+      -0.00166,
+      -0.00141,
+      -0.0043,
+      -0.00238,
+      0.00128
+     ]
+    ],
+    "<30 against >30": [
+     -0.0022577117184009454,
+     [
+      -0.00233,
+      -0.0033,
+      -0.00373,
+      -0.00215,
+      0.00022
+     ]
+    ],
+    "urgency": [
+     -0.002418074197614506,
+     [
+      -0.00357,
+      -0.00163,
+      -0.00278,
+      -0.00129,
+      -0.00282
+     ]
+    ]
+   },
+   "general kernel for 16 networks": {
+    "ROC-AUC NO": [
+     -0.0014548163431088224,
+     [
+      -0.00105,
+      -0.00229,
+      -0.00183,
+      -0.00114,
+      -0.00097
+     ]
+    ],
+    "ROC-AUC >30": [
+     -0.0013646379692798583,
+     [
+      -0.00116,
+      -0.00244,
+      -0.00138,
+      -0.00085,
+      -0.00099
+     ]
+    ],
+    "ROC-AUC <30": [
+     0.00019284061079489768,
+     [
+      0.00021,
+      0.0001,
+      -0.00072,
+      0.00057,
+      0.00081
+     ]
+    ],
+    "<30 against >30": [
+     0.00018880123432580832,
+     [
+      2e-05,
+      -0.00017,
+      -0.00017,
+      0.00041,
+      0.00085
+     ]
+    ],
+    "urgency": [
+     -0.0008717143186839805,
+     [
+      -0.00088,
+      -0.0027,
+      -0.00157,
+      0.00276,
+      -0.00196
+     ]
+    ]
+   },
+   "general kernel for corrections and products": {
+    "ROC-AUC NO": [
+     -6.165650115836918e-05,
+     [
+      -0.00013,
+      -0.00019,
+      -0.0,
+      4e-05,
+      -3e-05
+     ]
+    ],
+    "ROC-AUC >30": [
+     -0.000223426873776722,
+     [
+      -0.00042,
+      7e-05,
+      -9e-05,
+      -0.00045,
+      -0.00023
+     ]
+    ],
+    "ROC-AUC <30": [
+     -0.0008257432509082951,
+     [
+      -0.00215,
+      -0.00037,
+      -0.0008,
+      -0.00017,
+      -0.00063
+     ]
+    ],
+    "<30 against >30": [
+     -0.0009632815956214901,
+     [
+      -0.00258,
+      0.0001,
+      -0.00067,
+      -0.00115,
+      -0.00052
+     ]
+    ],
+    "urgency": [
+     -0.002331547048094851,
+     [
+      -0.0046,
+      -0.00452,
+      -0.00027,
+      -0.00246,
+      0.0002
+     ]
+    ]
+   }
+  },
+  "averages": {
+   "naive Bayes with pairs": {
+    "ROC-AUC NO": 0.7142868006192755,
+    "ROC-AUC >30": 0.676988350227687,
+    "ROC-AUC <30": 0.6875877163530232,
+    "<30 against >30": 0.6313670738024921,
+    "urgency": 0.4836912656687525
+   },
+   "naive Bayes with pairs + kernel by question with evidence": {
+    "ROC-AUC NO": 0.7191255100949284,
+    "ROC-AUC >30": 0.6816723299023866,
+    "ROC-AUC <30": 0.6922482082137442,
+    "<30 against >30": 0.6364255209605413,
+    "urgency": 0.4896023077185271
+   },
+   "naive Bayes with pairs + kernel by question": {
+    "ROC-AUC NO": 0.7189427493141622,
+    "ROC-AUC >30": 0.6811326364221917,
+    "ROC-AUC <30": 0.6908272934093336,
+    "<30 against >30": 0.6347495186681932,
+    "urgency": 0.48782082398745386
+   },
+   "naive Bayes with pairs + general kernel": {
+    "ROC-AUC NO": 0.7178142592089342,
+    "ROC-AUC >30": 0.6802146817181215,
+    "ROC-AUC <30": 0.6905186065543019,
+    "<30 against >30": 0.6339615254591082,
+    "urgency": 0.4873151315831257
+   },
+   "16 networks": {
+    "ROC-AUC NO": 0.7175113081529447,
+    "ROC-AUC >30": 0.6788626460641894,
+    "ROC-AUC <30": 0.6845670063261241,
+    "<30 against >30": 0.6272836929260219,
+    "urgency": 0.484242577080858
+   },
+   "16 networks + kernel by question with evidence": {
+    "ROC-AUC NO": 0.7185726223658764,
+    "ROC-AUC >30": 0.6809385898795497,
+    "ROC-AUC <30": 0.6904839682893783,
+    "<30 against >30": 0.6348139139509824,
+    "urgency": 0.48714105857211026
+   },
+   "16 networks + kernel by question": {
+    "ROC-AUC NO": 0.7185103951780751,
+    "ROC-AUC >30": 0.6800684610521845,
+    "ROC-AUC <30": 0.6870120963760885,
+    "<30 against >30": 0.6308744211340743,
+    "urgency": 0.48678393223103555
+   },
+   "16 networks + general kernel": {
+    "ROC-AUC NO": 0.7178881483407815,
+    "ROC-AUC >30": 0.6796514258136905,
+    "ROC-AUC <30": 0.6876869482314899,
+    "<30 against >30": 0.6311960683419587,
+    "urgency": 0.4860565108975715
+   },
+   "corrections and products": {
+    "ROC-AUC NO": 0.7050271226304146,
+    "ROC-AUC >30": 0.6662533370682918,
+    "ROC-AUC <30": 0.6864710000157306,
+    "<30 against >30": 0.6299399104566288,
+    "urgency": 0.48089596285368613
+   },
+   "corrections and products + kernel by question with evidence": {
+    "ROC-AUC NO": 0.7168686228442782,
+    "ROC-AUC >30": 0.679105674502084,
+    "ROC-AUC <30": 0.6909413338140105,
+    "<30 against >30": 0.6348529728762695,
+    "urgency": 0.48751743145308424
+   },
+   "corrections and products + kernel by question": {
+    "ROC-AUC NO": 0.7165139487650276,
+    "ROC-AUC >30": 0.6782582758359954,
+    "ROC-AUC <30": 0.6891504581160077,
+    "<30 against >30": 0.632849732295208,
+    "urgency": 0.48735254891189506
+   },
+   "corrections and products + general kernel": {
+    "ROC-AUC NO": 0.7156707644040261,
+    "ROC-AUC >30": 0.6778408152071963,
+    "ROC-AUC <30": 0.6895094447431592,
+    "<30 against >30": 0.6330553285665825,
+    "urgency": 0.4862414294609028
+   },
+   "join": {
+    "ROC-AUC NO": 0.7195531687831653,
+    "ROC-AUC >30": 0.6822219524989539,
+    "ROC-AUC <30": 0.6920182186480834,
+    "<30 against >30": 0.63669861927355,
+    "urgency": 0.48811283337013534
+   },
+   "join + kernel by question with evidence": {
+    "ROC-AUC NO": 0.7199659127734916,
+    "ROC-AUC >30": 0.6826780532198813,
+    "ROC-AUC <30": 0.6928622393060281,
+    "<30 against >30": 0.6376351567436279,
+    "urgency": 0.4891503457791737
+   },
+   "join + kernel by question": {
+    "ROC-AUC NO": 0.7199340171741074,
+    "ROC-AUC >30": 0.6824753628496149,
+    "ROC-AUC <30": 0.6922188087576188,
+    "<30 against >30": 0.6366460801220171,
+    "urgency": 0.48811124502922026
+   },
+   "join + general kernel": {
+    "ROC-AUC NO": 0.7195614815313001,
+    "ROC-AUC >30": 0.6822300552466561,
+    "ROC-AUC <30": 0.6920947980075767,
+    "<30 against >30": 0.636766912827777,
+    "urgency": 0.48778320987214363
+   },
+   "naive Bayes with pairs + 16 networks + corrections and products": {
+    "ROC-AUC NO": 0.7194412211570539,
+    "ROC-AUC >30": 0.6820485492043536,
+    "ROC-AUC <30": 0.6914726104825155,
+    "<30 against >30": 0.6356503412732338,
+    "urgency": 0.4890248226243588
+   },
+   "naive Bayes with pairs + 16 networks + corrections and products + kernel by question with evidence": {
+    "ROC-AUC NO": 0.7199898821479336,
+    "ROC-AUC >30": 0.6827069851284124,
+    "ROC-AUC <30": 0.6924931623756774,
+    "<30 against >30": 0.636838184726191,
+    "urgency": 0.4892831986578898
+   },
+   "kernel by question with evidence + 16 networks + corrections and products": {
+    "ROC-AUC NO": 0.7185211858911827,
+    "ROC-AUC >30": 0.680933390618379,
+    "ROC-AUC <30": 0.6910973486058406,
+    "<30 against >30": 0.6351653065277273,
+    "urgency": 0.4876904329079884
+   },
+   "naive Bayes with pairs + kernel by question with evidence + corrections and products": {
+    "ROC-AUC NO": 0.7191763738955073,
+    "ROC-AUC >30": 0.6818173477546287,
+    "ROC-AUC <30": 0.6925803846279166,
+    "<30 against >30": 0.6369837610926156,
+    "urgency": 0.4896537533330522
+   },
+   "naive Bayes with pairs + 16 networks + kernel by question with evidence": {
+    "ROC-AUC NO": 0.7198308200025788,
+    "ROC-AUC >30": 0.6824028439277319,
+    "ROC-AUC <30": 0.6923374324620389,
+    "<30 against >30": 0.6366686801049423,
+    "urgency": 0.4883219656712011
+   },
+   "naive Bayes with pairs + 16 networks + corrections and products + kernel by question": {
+    "ROC-AUC NO": 0.7199443319584026,
+    "ROC-AUC >30": 0.6824259422091223,
+    "ROC-AUC <30": 0.6916915613818447,
+    "<30 against >30": 0.6355726634876311,
+    "urgency": 0.49004841943821836
+   },
+   "kernel by question + 16 networks + corrections and products": {
+    "ROC-AUC NO": 0.7184638826873959,
+    "ROC-AUC >30": 0.6803485465340308,
+    "ROC-AUC <30": 0.6893610760987061,
+    "<30 against >30": 0.6328146648995212,
+    "urgency": 0.4867098596187901
+   },
+   "naive Bayes with pairs + kernel by question + corrections and products": {
+    "ROC-AUC NO": 0.7189754744886414,
+    "ROC-AUC >30": 0.6813811282827121,
+    "ROC-AUC <30": 0.6918224386573305,
+    "<30 against >30": 0.6357405974274719,
+    "urgency": 0.48935105589474415
+   },
+   "naive Bayes with pairs + 16 networks + kernel by question": {
+    "ROC-AUC NO": 0.719795673547977,
+    "ROC-AUC >30": 0.6820361846321451,
+    "ROC-AUC <30": 0.6908142127740446,
+    "<30 against >30": 0.6347713134155384,
+    "urgency": 0.48695802868879
+   },
+   "naive Bayes with pairs + 16 networks + corrections and products + general kernel": {
+    "ROC-AUC NO": 0.7194654094049959,
+    "ROC-AUC >30": 0.6821071676743908,
+    "ROC-AUC <30": 0.6916225396107483,
+    "<30 against >30": 0.635741193024298,
+    "urgency": 0.48785106177717985
+   },
+   "general kernel + 16 networks + corrections and products": {
+    "ROC-AUC NO": 0.7178551699803858,
+    "ROC-AUC >30": 0.6800356158530381,
+    "ROC-AUC <30": 0.6897795317542401,
+    "<30 against >30": 0.6333926295548327,
+    "urgency": 0.48660674842674434
+   },
+   "naive Bayes with pairs + general kernel + corrections and products": {
+    "ROC-AUC NO": 0.717986404813945,
+    "ROC-AUC >30": 0.6806839112350738,
+    "ROC-AUC <30": 0.6916654510933103,
+    "<30 against >30": 0.6358391425075596,
+    "urgency": 0.4881531083056748
+   },
+   "naive Bayes with pairs + 16 networks + general kernel": {
+    "ROC-AUC NO": 0.7193795646558956,
+    "ROC-AUC >30": 0.6818251223305769,
+    "ROC-AUC <30": 0.6906468672316072,
+    "<30 against >30": 0.6346870596776123,
+    "urgency": 0.48669327557626396
+   },
+   "kernel by question with evidence": {
+    "ROC-AUC NO": 0.716866270419413,
+    "ROC-AUC >30": 0.6792270641672506,
+    "ROC-AUC <30": 0.6894736585745239,
+    "<30 against >30": 0.6332500496290557,
+    "urgency": 0.48648715125563396
+   },
+   "kernel by question": {
+    "ROC-AUC NO": 0.7164245391538226,
+    "ROC-AUC >30": 0.678104208135308,
+    "ROC-AUC <30": 0.6860380820235173,
+    "<30 against >30": 0.6303415683626892,
+    "urgency": 0.4847403986988459
+   },
+   "general kernel": {
+    "ROC-AUC NO": 0.7157733242923378,
+    "ROC-AUC >30": 0.6772186415555786,
+    "ROC-AUC <30": 0.6867673401859845,
+    "<30 against >30": 0.6287647033421944,
+    "urgency": 0.48619530006858575
+   }
+  },
+  "weights": {
+   "naive Bayes with pairs": {
+    "whether": {
+     "naive Bayes with pairs": 1.03621310271691
+    },
+    "when": {
+     "naive Bayes with pairs": 0.962413068130709
+    }
+   },
+   "naive Bayes with pairs + kernel by question with evidence": {
+    "whether": {
+     "naive Bayes with pairs": 0.481898465210175,
+     "kernel by question with evidence": 0.5648929751008407
+    },
+    "when": {
+     "naive Bayes with pairs": 0.4459969620488845,
+     "kernel by question with evidence": 0.5818058091993539
+    }
+   },
+   "naive Bayes with pairs + kernel by question": {
+    "whether": {
+     "naive Bayes with pairs": 0.4988412605141462,
+     "kernel by question": 0.5476533626373177
+    },
+    "when": {
+     "naive Bayes with pairs": 0.6461039016354279,
+     "kernel by question": 0.38071232660726945
+    }
+   },
+   "naive Bayes with pairs + general kernel": {
+    "whether": {
+     "naive Bayes with pairs": 0.5027356006003666,
+     "general kernel": 0.5629763693275235
+    },
+    "when": {
+     "naive Bayes with pairs": 0.6932984569256849,
+     "general kernel": 0.26994132981337554
+    }
+   },
+   "16 networks": {
+    "whether": {
+     "16 networks": 1.010908162965298
+    },
+    "when": {
+     "16 networks": 0.9612351103150132
+    }
+   },
+   "16 networks + kernel by question with evidence": {
+    "whether": {
+     "16 networks": 0.6150825072176979,
+     "kernel by question with evidence": 0.40081491535817815
+    },
+    "when": {
+     "16 networks": 0.23421802479449658,
+     "kernel by question with evidence": 0.7764268041669249
+    }
+   },
+   "16 networks + kernel by question": {
+    "whether": {
+     "16 networks": 0.6347673181711954,
+     "kernel by question": 0.38090009284664217
+    },
+    "when": {
+     "16 networks": 0.34176342501221424,
+     "kernel by question": 0.6552677845697877
+    }
+   },
+   "16 networks + general kernel": {
+    "whether": {
+     "16 networks": 0.7317394177237427,
+     "general kernel": 0.29577604451053885
+    },
+    "when": {
+     "16 networks": 0.5164336509737429,
+     "general kernel": 0.40623485714485447
+    }
+   },
+   "corrections and products": {
+    "whether": {
+     "corrections and products": 0.9786840859155268
+    },
+    "when": {
+     "corrections and products": 0.9291838173680855
+    }
+   },
+   "corrections and products + kernel by question with evidence": {
+    "whether": {
+     "corrections and products": 0.1811348070471334,
+     "kernel by question with evidence": 0.8272980472098462
+    },
+    "when": {
+     "corrections and products": 0.3617018985438296,
+     "kernel by question with evidence": 0.641081330540632
+    }
+   },
+   "corrections and products + kernel by question": {
+    "whether": {
+     "corrections and products": 0.19907265575944966,
+     "kernel by question": 0.80808007502932
+    },
+    "when": {
+     "corrections and products": 0.5997432010218884,
+     "kernel by question": 0.39472609091854804
+    }
+   },
+   "corrections and products + general kernel": {
+    "whether": {
+     "corrections and products": 0.06326839148843941,
+     "general kernel": 0.9741720310118549
+    },
+    "when": {
+     "corrections and products": 0.6341548581930156,
+     "general kernel": 0.30404678278604236
+    }
+   },
+   "join": {
+    "whether": {
+     "join": 1.020374887017876
+    },
+    "when": {
+     "join": 1.0108208073701999
+    }
+   },
+   "join + kernel by question with evidence": {
+    "whether": {
+     "join": 0.7841029671893395,
+     "kernel by question with evidence": 0.24024547265863747
+    },
+    "when": {
+     "join": 0.6326436120445574,
+     "kernel by question with evidence": 0.39975187401617873
+    }
+   },
+   "join + kernel by question": {
+    "whether": {
+     "join": 0.7950057845369413,
+     "kernel by question": 0.22895335196339545
+    },
+    "when": {
+     "join": 1.0149859292598769,
+     "kernel by question": -0.003649993860119444
+    }
+   },
+   "join + general kernel": {
+    "whether": {
+     "join": 0.9831970039931452,
+     "general kernel": 0.039885062019523805
+    },
+    "when": {
+     "join": 0.9308286791277401,
+     "general kernel": 0.0757904039178841
+    }
+   },
+   "naive Bayes with pairs + 16 networks + corrections and products": {
+    "whether": {
+     "naive Bayes with pairs": 0.45872753087127977,
+     "16 networks": 0.6577816051359161,
+     "corrections and products": -0.06334658274996766
+    },
+    "when": {
+     "naive Bayes with pairs": 0.5312217202405362,
+     "16 networks": 0.08098758606274364,
+     "corrections and products": 0.422234751096236
+    }
+   },
+   "naive Bayes with pairs + 16 networks + corrections and products + kernel by question with evidence": {
+    "whether": {
+     "naive Bayes with pairs": 0.41558998333502045,
+     "16 networks": 0.4365816041082963,
+     "corrections and products": -0.101487348317881,
+     "kernel by question with evidence": 0.297241321390808
+    },
+    "when": {
+     "naive Bayes with pairs": 0.3814370762734115,
+     "16 networks": -0.024977419491748348,
+     "corrections and products": 0.2367057102200866,
+     "kernel by question with evidence": 0.4453687266602131
+    }
+   },
+   "kernel by question with evidence + 16 networks + corrections and products": {
+    "whether": {
+     "kernel by question with evidence": 0.38282776764510223,
+     "16 networks": 0.5914844856370897,
+     "corrections and products": 0.04642462880285289
+    },
+    "when": {
+     "kernel by question with evidence": 0.61306394551464,
+     "16 networks": 0.07778377926778524,
+     "corrections and products": 0.3234202091507874
+    }
+   },
+   "naive Bayes with pairs + kernel by question with evidence + corrections and products": {
+    "whether": {
+     "naive Bayes with pairs": 0.49576821605499644,
+     "kernel by question with evidence": 0.5878719780596672,
+     "corrections and products": -0.03920323123966675
+    },
+    "when": {
+     "naive Bayes with pairs": 0.377581746239228,
+     "kernel by question with evidence": 0.43751376805680414,
+     "corrections and products": 0.2265412959650878
+    }
+   },
+   "naive Bayes with pairs + 16 networks + kernel by question with evidence": {
+    "whether": {
+     "naive Bayes with pairs": 0.37171343500432596,
+     "16 networks": 0.41244695882641713,
+     "kernel by question with evidence": 0.2699192653409245
+    },
+    "when": {
+     "naive Bayes with pairs": 0.4274021132588879,
+     "16 networks": 0.06813378040994751,
+     "kernel by question with evidence": 0.5422387877389128
+    }
+   },
+   "naive Bayes with pairs + 16 networks + corrections and products + kernel by question": {
+    "whether": {
+     "naive Bayes with pairs": 0.4155461641662021,
+     "16 networks": 0.4537791685776485,
+     "corrections and products": -0.0992729817798115,
+     "kernel by question": 0.2781219634422197
+    },
+    "when": {
+     "naive Bayes with pairs": 0.5150242714188955,
+     "16 networks": 0.031350764661909655,
+     "corrections and products": 0.4077216989816154,
+     "kernel by question": 0.08110423378378312
+    }
+   },
+   "kernel by question + 16 networks + corrections and products": {
+    "whether": {
+     "kernel by question": 0.36332746121019327,
+     "16 networks": 0.6090223981370394,
+     "corrections and products": 0.04834714296665825
+    },
+    "when": {
+     "kernel by question": 0.3004928407413324,
+     "16 networks": 0.12784721562724857,
+     "corrections and products": 0.5746993341822935
+    }
+   },
+   "naive Bayes with pairs + kernel by question + corrections and products": {
+    "whether": {
+     "naive Bayes with pairs": 0.5107596556575085,
+     "kernel by question": 0.5644718289964146,
+     "corrections and products": -0.030800498311662504
+    },
+    "when": {
+     "naive Bayes with pairs": 0.5199491626600201,
+     "kernel by question": 0.10305060096458503,
+     "corrections and products": 0.41051853850634173
+    }
+   },
+   "naive Bayes with pairs + 16 networks + kernel by question": {
+    "whether": {
+     "naive Bayes with pairs": 0.37307383447412545,
+     "16 networks": 0.4270315687104305,
+     "kernel by question": 0.25399495707605685
+    },
+    "when": {
+     "naive Bayes with pairs": 0.6239844797516815,
+     "16 networks": 0.15622260140658714,
+     "kernel by question": 0.2573425111669148
+    }
+   },
+   "naive Bayes with pairs + 16 networks + corrections and products + general kernel": {
+    "whether": {
+     "naive Bayes with pairs": 0.4443631824685463,
+     "16 networks": 0.6021969373867793,
+     "corrections and products": -0.0868273981107732,
+     "general kernel": 0.09454401310001734
+    },
+    "when": {
+     "naive Bayes with pairs": 0.48897793008623225,
+     "16 networks": 0.011917826872997778,
+     "corrections and products": 0.3918428465952763,
+     "general kernel": 0.12289466454883238
+    }
+   },
+   "general kernel + 16 networks + corrections and products": {
+    "whether": {
+     "general kernel": 0.2602632616566182,
+     "16 networks": 0.7307512768960187,
+     "corrections and products": 0.03853699975050614
+    },
+    "when": {
+     "general kernel": 0.2584880556145864,
+     "16 networks": 0.13016926788711525,
+     "corrections and products": 0.5721778427642347
+    }
+   },
+   "naive Bayes with pairs + general kernel + corrections and products": {
+    "whether": {
+     "naive Bayes with pairs": 0.5310202740121251,
+     "general kernel": 0.6296085953329903,
+     "corrections and products": -0.09780901732907592
+    },
+    "when": {
+     "naive Bayes with pairs": 0.4814954241558665,
+     "general kernel": 0.12350399572949042,
+     "corrections and products": 0.40945673221393164
+    }
+   },
+   "naive Bayes with pairs + 16 networks + general kernel": {
+    "whether": {
+     "naive Bayes with pairs": 0.4181492956503652,
+     "16 networks": 0.6102199271558199,
+     "general kernel": 0.02929915110600363
+    },
+    "when": {
+     "naive Bayes with pairs": 0.6138099115712263,
+     "16 networks": 0.21996868298434807,
+     "general kernel": 0.17356639949725633
+    }
+   },
+   "kernel by question with evidence": {
+    "whether": {
+     "kernel by question with evidence": 0.9876760931755492
+    },
+    "when": {
+     "kernel by question with evidence": 0.9635670274812176
+    }
+   },
+   "kernel by question": {
+    "whether": {
+     "kernel by question": 0.9831489530677437
+    },
+    "when": {
+     "kernel by question": 0.969065980971971
+    }
+   },
+   "general kernel": {
+    "whether": {
+     "general kernel": 1.0338326598226584
+    },
+    "when": {
+     "general kernel": 0.7682735506787645
+    }
+   },
+   "join + shuffled kernel": {
+    "whether": {
+     "join": 1.0202360784262026,
+     "shuffled kernel": -0.004193660050513843
+    },
+    "when": {
+     "join": 1.0119018537466373,
+     "shuffled kernel": -0.008928712326738022
+    }
+   }
+  },
+  "correlation of log-odds: whether, when": {
+   "kernel by question with evidence with naive Bayes with pairs": [
+    0.9263426882301296,
+    0.842255682314231
+   ],
+   "kernel by question with evidence with 16 networks": [
+    0.9626877318226621,
+    0.851620721767243
+   ],
+   "kernel by question with evidence with corrections and products": [
+    0.9148037329753549,
+    0.8791602921567248
+   ],
+   "kernel by question with evidence with join": [
+    0.9590773309384768,
+    0.8993427901640845
+   ],
+   "kernel by question with naive Bayes with pairs": [
+    0.9256344995962951,
+    0.8450108400197265
+   ],
+   "kernel by question with 16 networks": [
+    0.9606416546380365,
+    0.9253184323276934
+   ],
+   "kernel by question with corrections and products": [
+    0.9136359621467726,
+    0.8883550130258221
+   ],
+   "kernel by question with join": [
+    0.9577361382958348,
+    0.9139031270585973
+   ],
+   "general kernel with naive Bayes with pairs": [
+    0.9388412062387824,
+    0.7858459246122709
+   ],
+   "general kernel with 16 networks": [
+    0.9704425172197259,
+    0.8231264095177107
+   ],
+   "general kernel with corrections and products": [
+    0.9394752875709377,
+    0.7923862783567301
+   ],
+   "general kernel with join": [
+    0.9678536060128193,
+    0.832100452736638
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

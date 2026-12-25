@@ -1379,3 +1379,28 @@ Models:
 **What this does not show:** that these returns were planned. No column says so. The groups in A come from the route's own chance, which favours it a little in the comparison with corrections. Recording columns may stand for hospitals that take their own patients back, or for something else; the data cannot settle it.
 **Ideas this raises:**
 - A compact model with two conditions and a route (tested next).
+
+## kernels_built_from_findings__by_what_they_add_to_the_best_joined_model_and_to_its_parts
+
+**Names used here:** "general kernel" is `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "best joined model" is `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
+**Script:** explorations/kernels_built_from_findings__by_what_they_add_to_the_best_joined_model_and_to_its_parts.py
+**Researcher was in:** FOCUS
+**Motivated by:** the kernel by question with evidence is one of the best single models, so it matters whether it knows something the best joined model lacks.
+**Question:** does it raise ROC-AUC of `<30` or urgency of the best joined model on every fold, and more than the general kernel does? Which part of the join could it replace?
+**What was done:** saved validation predictions of three kernels, the best joined model and three single models (naive Bayes with pairs, 16 networks, two questions with corrections and products), all rows. Their log-odds of whether and when were joined by logistic regression, learned on four folds and scored on the fifth. Cut-offs were chosen the same way.
+**What we saw:** gain in ROC-AUC of `<30` (all 5 folds up unless stated)
+
+| Starting model | Adding the kernel by question with evidence | Adding the general kernel |
+|---|---|---|
+| Naive Bayes with pairs (0.6876) | +0.0047 | +0.0029 |
+| 16 networks (0.6846) | +0.0059 | +0.0031 |
+| Corrections and products (0.6865) | +0.0045 | +0.0030 |
+| Best joined model (0.6920) | **+0.0008** | +0.0001 (3 folds) |
+
+- The kernel adds a little to the best joined model, on every fold: NO +0.0004, `<30` +0.0008. The general kernel adds nothing, and the kernel with shuffled patients gives -0.0001. Urgency rises by 0.0010, but not on every fold (-0.0010, +0.0006, +0.0022, +0.0000, +0.0034).
+- In the place of the networks, `<30` rises on all folds (+0.0011) and urgency shows no clear difference (+0.0006). In the place of naive Bayes, `<30` changes by -0.0004 and urgency by -0.0013, both with folds disagreeing.
+- **Naive Bayes with pairs and this kernel alone** reach urgency 0.4896 and ROC-AUC of `<30` 0.6922, about the same as the best joined model here (0.4881 and 0.6920).
+
+**What this does not show:** the joining weights come from models that had seen the patients of the scored fold, so tiny gains are not reliable. Many combinations were looked at.
+**Ideas this raises:**
+- Test the join of naive Bayes and the kernel properly (done next).

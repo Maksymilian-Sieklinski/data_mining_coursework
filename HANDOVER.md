@@ -11,7 +11,8 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 
 ## Before a final model is chosen
 - Candidate: `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, urgency 0.489. It equals the earlier joined model on known ways of recording and is safer when a value was never counted.
-- It keeps its lead on new ways of recording. **It has not been verified.** Launch the verifier when the directions that could still change it have closed (kernels, boosting as a measuring stick).
+- Tied with it: `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, simpler, not yet checked on new ways of recording.
+- The candidate keeps its lead on new ways of recording. **It has not been verified.** Launch the verifier when the directions that could still change it have closed (choice between two tied models, boosting as a measuring stick, kernel PCA).
 - The test file has never been used.
 
 ## Tools for writing the logs

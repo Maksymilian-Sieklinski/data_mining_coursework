@@ -6398,3 +6398,543 @@ Not needed. A verifier would be needed before calling this a final model.
 
 ### Ideas this raises
 - Use this model in the join in the place of the two questions model, trained with it and not only joined through saved predictions.
+
+## ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2 (ridge), 5 (model selection), 6 (kernels)
+**Compared with:** ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share
+**Direction:** Kernels built from what we found
+**Researcher was in:** BROAD
+**Motivated by:** the best kernel so far chose its width by urgency on a single inner split, and the winner jumped between 0.125 and 2. Any new similarity compared with it would also differ in this luck. A steady reference was more useful first than a new similarity.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold than with the settings chosen by urgency on one split.
+- Why we expect it: (1) urgency depends on which side of a cut-off a few hundred patients fall, so it ranks settings partly by luck. Squared error uses every patient, so three splits agree. (2) The settings that lost were narrow and left patients with 4 or more earlier inpatient visits without neighbours, so these gain most.
+- What result would prove it wrong: not higher on every fold. (1) is wrong if the three splits taken alone disagree about the width as often by squared error as by urgency. (2) is wrong if patients with 4 or more visits do not gain more than the others.
+
+### Setup
+- Input features: all columns. Numbers scaled, the rest one-hot, `?` its own category, categories under 50 training rows merged. Each column is multiplied by the square root of the size of its ridge weights (penalty 100).
+- Model: RBF kernel ridge regression on three 0/1 targets.
+- Training choices: the equations are solved by conjugate gradients. A rough copy of the kernel from 2,000 rows makes the steps larger, so 6 or 7 steps suffice. This changes speed, not the solution: the error calculated anew is at most 0.0008.
+- Rows used: all. Time: 9 minutes on the laptop.
+- Two things differ from the compared kernel: how the settings are chosen, and the final class choice. ROC-AUC isolates the first.
+
+### Model selection
+- What was being chosen: width, penalty, class factors.
+- Values tried: widths 0.125, 0.25, 0.5, 1, 2 (times the typical squared distance); penalties 1, 3, 10, 30, 100.
+- How the winner was picked: lowest squared error on 3 inner splits; factors by inner urgency.
+- Winner in each of the 5 folds: width 1, penalty 3 on all. Factors for `>30`: 1.42, 1.42, 1.42, 1.53, 1.42; for `<30`: 3.96, 3.86, 4.16, 4.06, 4.06.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.485 | 0.496 | 0.490 | 0.477 | 0.480 | 0.481 |
+| Urgency score, training | 0.538 | - | - | - | - | - |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share` | +0.004 | +0.007 | +0.007 | +0.004 | +0.001 | -0.001 |
+| ROC-AUC <30, validation | 0.685 | 0.695 | 0.692 | 0.668 | 0.682 | 0.687 |
+| ROC-AUC <30, training | 0.759 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__largest_score_divided_by_class_share` | +0.001 | +0.001 | -0.002 | +0.003 | +0.001 | -0.002 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.695 | 0.621 | 0.656 | - | 0.716 |
+| >30 | 0.483 | 0.447 | 0.464 | - | 0.677 |
+| <30 | 0.221 | 0.385 | 0.280 | 0.334 | 0.685 |
+
+Macro-F1: 0.467. Accuracy: 0.534.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,648 | 11,810 | 6,897 |
+| >30 | 10,622 | 14,308 | 7,059 |
+| <30 | 2,803 | 3,502 | 3,940 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` rises on 3 folds and falls on 2 (average +0.0005).
+- **Reason: Confirmed.** The choice is steadier, though the test passed narrowly, and frequent patients gain most.
+
+### Explanation
+- Reason 1: squared error chooses more steadily.
+  Test: the width each inner split would choose alone.
+  Result: the three splits disagree on 3 of 5 folds by squared error (only 0.5 or 1) and on 4 of 5 by urgency (0.25 to 1). Passed, but narrowly. The clearer sign is that the three splits together choose the same setting on every fold.
+- Reason 2: frequent patients gain most.
+  Test: change in ROC-AUC of `<30` with 4 or more earlier inpatient visits against fewer.
+  Result: +0.0064, -0.0018, +0.1620, +0.1152, +0.0064 (average +0.058) against -0.0008. Larger on every fold, and huge on the two folds that had the narrow width. Confirmed.
+- Why the overall ranking of `<30` hardly moves: the group is only 655 of about 18,300 visits per fold, and the setting is a compromise. Over the three classes penalty 3 is best, but on inner splits `<30` alone is ranked best at penalty 10 (0.6833 against 0.6810). NO gains on every fold (+0.0056), `>30` on 4 folds (+0.0046).
+- Urgency: +0.0036 on average (+0.0071, +0.0070, +0.0043, +0.0011, -0.0013), and 0.4848 in total. With the old class choice both kernels have 0.4811, so the gain comes from the chosen cut-offs, not from the settings.
+- Lead for the next test: a patient takes similarity from each kind of destination in nearly the same proportion as its share of the rows. Patients sent to a nursing facility take 58% from patients sent home, who are 59% of the rows.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Make the similarity depend on the destination (tested next).
+- Give whether and when their own smoothness (tested below).
+
+## ridge_then_kernel_ridge_regression_rbf_kernel_plus_rbf_kernel_within_each_destination__all_columns_one_hot_and_scaled_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/ridge_then_kernel_ridge_regression_rbf_kernel_plus_rbf_kernel_within_each_destination__all_columns_one_hot_and_scaled_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 5, 6
+**Compared with:** `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the general kernel")
+**Direction:** Kernels built from what we found
+**Researcher was in:** BROAD
+**Motivated by:** the general distance seems to ignore the destination (58% of a nursing-facility patient's similarity comes from patients sent home), although weights per destination raised ROC-AUC of `<30` by 0.007 in logistic regression. A kernel for each question had no such direct sign of a fault.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the general kernel on every fold.
+- Why we expect it: (1) the kernel K times (1 - s + s [same destination]) equals a common function plus a correction for each destination. The general distance cannot see that other columns change meaning, because it barely separates destinations. (2) The correction is the same thing logistic regression learned.
+- What result would prove it wrong: not higher on every fold, or s = 0 wins. (1) is wrong if shuffled destinations gain half as much or more, or if patients not sent home are not ranked better within their destination. (2) is wrong if the changes correlate below 0.3 with those in logistic regression.
+
+### Setup
+- Input features: as in the general kernel, plus the six kinds of destination used in the logistic regression with corrections.
+- Model: RBF kernel ridge with the similarity above. It stays valid: "same destination" is a valid kernel, and products and sums of valid kernels are valid. A patient's similarity to itself stays 1.
+- Training choices: as in the general kernel. s = 0 gives exactly the general kernel.
+- Rows used: all. Time: 31 minutes on the laptop.
+- **Repeated run:** the gain was a surprise, so checks were added to `explain`. The scores are identical.
+
+### Model selection
+- What was being chosen: width, s, penalty, class factors.
+- Values tried: widths 0.5, 1, 2; s = 0, 0.25, 0.5, 0.75; penalties 1, 3, 10, 30.
+- How the winner was picked: lowest squared error on 3 inner splits.
+- Winner in each of the 5 folds: width 1, s = 0.25, penalty 3 on all. Factors for `>30`: 1.42, 1.38, 1.45, 1.42, 1.38; for `<30`: 3.76, 3.67, 3.96, 3.96, 3.86.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.486 | 0.499 | 0.487 | 0.478 | 0.481 | 0.485 |
+| Urgency score, training | 0.545 | - | - | - | - | - |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.003 | -0.003 | +0.001 | +0.001 | +0.004 |
+| ROC-AUC <30, validation | 0.685 | 0.696 | 0.691 | 0.669 | 0.681 | 0.687 |
+| ROC-AUC <30, training | 0.768 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.001 | -0.001 | +0.001 | -0.001 | +0.000 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.691 | 0.635 | 0.662 | - | 0.716 |
+| >30 | 0.486 | 0.451 | 0.468 | - | 0.677 |
+| <30 | 0.228 | 0.369 | 0.282 | 0.328 | 0.685 |
+
+Macro-F1: 0.470. Accuracy: 0.541.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 31,351 | 11,681 | 6,323 |
+| >30 | 11,086 | 14,413 | 6,490 |
+| <30 | 2,922 | 3,543 | 3,780 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` changes by +0.0013, -0.0006, +0.0014, -0.0005, +0.0005 (average +0.0004).
+- **Reason: Partly confirmed.** The destination does change other columns, but the claim that the general kernel cannot see this was rejected.
+
+### Explanation
+- Reason 1, tests planned:
+  Shuffled destinations: ROC-AUC of `<30` falls to 0.6814, against 0.6846 without the new part and 0.6850 with the true one. Passed.
+  Patients not sent home, ranked within their own kind: 0.6505 to 0.6535, higher on every fold. Passed.
+- **The general kernel cannot see the destination's effect on other columns:** rejected.
+  Test (added): take the destination out of the distance and give it a separate kernel that is only added. It can then shift a prediction but not change other columns.
+  Result: ROC-AUC of `<30` falls from 0.6846 to 0.6783, on every fold, and within the kinds other than home from 0.6505 to 0.6297. So the general kernel already holds about 0.006, close to the 0.007 that corrections gave logistic regression.
+- Why it holds it: an RBF kernel is a product of one factor per column, so every column is already combined with the destination. The proportions of similarity were a misleading sign. Few neighbours change sides, yet the small differences in similarity are enough for ridge regression to use.
+- Reason 2: the correction is the one logistic regression learned.
+  Test: correlation of the changes in the `<30` score.
+  Result: 0.52 for the new part. For what the general kernel already holds (general minus "destination only added") it is 0.67. Confirmed.
+- A separate kernel model for each destination (s = 1) is worse: 0.6831.
+- Urgency 0.4859, +0.0012, folds disagree.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Open the general kernel to see what else it already holds (tested below).
+
+## ridge_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__all_columns_one_hot_and_scaled_times_root_of_ridge_weights_of_each_question__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/ridge_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__all_columns_one_hot_and_scaled_times_root_of_ridge_weights_of_each_question__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 5, 6
+**Compared with:** `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the general kernel")
+**Direction:** Kernels built from what we found
+**Researcher was in:** BROAD
+**Motivated by:** the inner scores of the previous test: penalty 3 is best for NO, but `<30` is ranked best at 10. One similarity and one smoothness serve two questions. Column weights for each destination were the alternative, but the destination had just added little.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the general kernel on every fold.
+- Why we expect it: (1) whether and when depend on different columns, so patients alike for one question are not alike for the other. (2) When is a weaker signal on fewer rows, so it needs a smoother function.
+- What result would prove it wrong: not higher on every fold. (1) is wrong if exchanging the column weights does not lower `<30` against `>30` for the kernel of when on every fold. (2) is wrong if when does not choose a larger penalty or width on every fold.
+
+### Setup
+- Input features: as in the general kernel, but the column weights come from a ridge regression on the target of each question.
+- Model: kernel 1 predicts returning on all rows. Kernel 2 predicts `<30` on returning patients. Both are cut to 0.01-0.99 and multiplied into three probabilities.
+- Training choices: solver as in the general kernel.
+- Rows used: all; kernel 2 uses returning patients.
+- **Repeated run:** the first run tried widths from 0.5 up, and 0.5 won everywhere. Widths 0.125 and 0.25 were added and 8 removed. The winners and scores did not change.
+
+### Model selection
+- What was being chosen: width and penalty for each question; class factors.
+- Values tried: widths 0.125 to 4; penalties 1 to 300.
+- How the winner was picked: lowest squared error of each question on 3 inner splits.
+- Winner in each of the 5 folds: whether (0.5, 3), when (0.5, 10) on all. Factors for `>30`: 1.49, 1.53, 1.53, 1.49, 1.49; for `<30`: 4.16, 4.37, 4.16, 4.26, 4.16.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.485 | 0.494 | 0.491 | 0.477 | 0.480 | 0.484 |
+| Urgency score, training | 0.540 | - | - | - | - | - |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.002 | +0.001 | -0.001 | -0.000 | +0.003 |
+| ROC-AUC <30, validation | 0.686 | 0.696 | 0.694 | 0.671 | 0.683 | 0.686 |
+| ROC-AUC <30, training | 0.745 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | +0.002 | +0.004 | +0.001 | -0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.701 | 0.609 | 0.652 | - | 0.716 |
+| >30 | 0.479 | 0.461 | 0.469 | - | 0.678 |
+| <30 | 0.220 | 0.383 | 0.279 | 0.333 | 0.686 |
+
+Macro-F1: 0.467. Accuracy: 0.532.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,077 | 12,489 | 6,789 |
+| >30 | 10,093 | 14,740 | 7,156 |
+| <30 | 2,744 | 3,574 | 3,927 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` rises on 4 folds and falls on one (average +0.0014).
+- **Reason: Partly confirmed.** When needs more smoothing on every fold; a similarity built from each question's own columns was rejected.
+
+### Explanation
+- Reason 1: each question needs its own column weights.
+  Test: exchange the weights of the two questions.
+  Result: the kernel for when loses on only 4 folds (0.6302 to 0.6296 on average). Rejected.
+  Both kernels rank slightly better with the common weights of the general kernel (whether 0.7169, when 0.6311, `<30` 0.6870) than with their own (0.7164, 0.6302, 0.6860).
+- This is not because the questions use the same columns: their weights have a rank correlation of only 0.17, and they agree on 45% of a patient's 20 nearest among 1,000. A likely cause is noise, because the weights for when come from fewer rows and a weaker signal. That was not tested.
+- Reason 2: when needs a smoother function.
+  Test: the chosen settings.
+  Result: penalty 10 against 3 at the same width, on all folds. Confirmed.
+- Where the gain comes from: replacing only the kernel of when gives `<30` 0.6860, replacing only whether 0.6849, against 0.6847 for the general kernel.
+- Curves and combinations matter for both questions: ridge regression reaches 0.6986 for whether and 0.6227 for when, against 0.7164 and 0.6302.
+- Urgency 0.4849, +0.0001, folds disagree.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Two kernels with common column weights (used below).
+
+## ridge_then_kernel_ridge_regression_rbf_kernel_cut_after_combinations_of_two_columns__all_columns_one_hot_and_scaled_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/ridge_then_kernel_ridge_regression_rbf_kernel_cut_after_combinations_of_two_columns__all_columns_one_hot_and_scaled_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2 (polynomial features), 5, 6 (polynomial and RBF kernels)
+**Compared with:** `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the general kernel")
+**Direction:** Kernels built from what we found
+**Researcher was in:** FOCUS
+**Motivated by:** two kernels built from our findings gained almost nothing, because the general one already held what the first added. Knowing what it holds says which similarities can still help. This was more useful than building a third one.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` differs from the complete RBF kernel by less than 0.002 on every fold.
+- Why we expect it: (1) exp(-|x-z|²/2s) = n(x) n(z) (1 + x·z/s + (x·z/s)²/2 + ...). At the winning width the later terms are small, so the kernel is almost a polynomial of degree 2. (2) What it holds beyond single columns is pairs, and those that matter most for `<30` include the destination.
+- What result would prove it wrong: a difference of 0.002 or more on any fold. (1) is wrong if single columns alone lose less than 0.004, or if products of three gain on every fold. (2) is wrong if removing the pairs of the destination with other groups costs less `<30` ROC-AUC than removing all pairs without it.
+
+### Setup
+- Input features: as in the general kernel, centred.
+- Model: the sum above, stopped after the squared term. It stays valid: powers of x·z are valid kernels, and so are positive sums of them and the product with n(x) n(z).
+- Training choices: because the sum is finite, the finished model can be written out as one weight per column and per pair of columns. The written-out model matches its own predictions within 0.0035.
+- Rows used: all. Time: 47 minutes on the laptop, above the 30-minute limit, because of 12 extra kernels per fold in `explain`.
+
+### Model selection
+- What was being chosen: width, penalty, class factors.
+- Values tried: widths 0.25 to 4; penalties 1 to 100.
+- How the winner was picked: lowest squared error on 3 inner splits.
+- Winner in each of the 5 folds: width 2, penalty 1 on all. Penalty 1 is the lowest tried; at a third of it the validation error was higher. Factors for `>30`: 1.45, 1.42, 1.49, 1.49, 1.42; for `<30`: 4.16, 3.86, 4.06, 4.16, 4.06.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.485 | 0.493 | 0.491 | 0.477 | 0.482 | 0.481 |
+| Urgency score, training | 0.527 | - | - | - | - | - |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.003 | +0.001 | -0.001 | +0.002 | +0.000 |
+| ROC-AUC <30, validation | 0.681 | 0.692 | 0.688 | 0.665 | 0.678 | 0.684 |
+| ROC-AUC <30, training | 0.745 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.003 | -0.003 | -0.004 | -0.003 | -0.003 | -0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.696 | 0.612 | 0.651 | - | 0.714 |
+| >30 | 0.482 | 0.454 | 0.467 | - | 0.675 |
+| <30 | 0.219 | 0.387 | 0.280 | 0.336 | 0.681 |
+
+Macro-F1: 0.466. Accuracy: 0.531.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,195 | 12,074 | 7,086 |
+| >30 | 10,436 | 14,519 | 7,034 |
+| <30 | 2,769 | 3,510 | 3,966 |
+
+### Status
+- **Prediction: Refuted.** The cut kernel ranks `<30` worse by 0.0027 to 0.0037 on every fold.
+- **Reason: Partly confirmed.** Pairs, above all with the destination, carry most of the gain; combinations of three columns also matter a little.
+
+### Explanation
+- Reason 1: hardly anything beyond pairs.
+  Test: stop the sum earlier or later, at the same width, each at the better of the same three penalties (taken on the validation fold, equally for all).
+
+| Kernel stops after | ROC-AUC `<30` | ROC-AUC NO |
+|---|---|---|
+| Single columns | 0.6761 | 0.7024 |
+| Two columns | 0.6832 | 0.7138 |
+| Three columns | 0.6843 | 0.7151 |
+| Never (RBF) | 0.6844 | 0.7152 |
+
+  Result: pairs bring 0.0071 of the 0.0083 for `<30`. Three columns gain on every fold at equal penalty, so "hardly anything beyond pairs" is rejected. Beyond three nothing is left. No patient needs a "twin" that resembles them in many columns.
+- Reason 2: pairs with the destination matter most for `<30`.
+  Test: remove groups of pairs from the opened model.
+
+| Removed | NO | `>30` | `<30` |
+|---|---|---|---|
+| All pairs | -0.0142 | -0.0170 | -0.0121 |
+| Destination with other groups | -0.0032 | -0.0025 | **-0.0063** |
+| All pairs without the destination | **-0.0097** | **-0.0127** | -0.0043 |
+
+  Result: larger for `<30` on every fold, and the opposite for NO and `>30` on every fold. Confirmed.
+- So the kernel itself separates the two questions: whether rests on pairs without the destination, `<30` on pairs with it.
+- Single groups of pairs that matter most. For `<30`: destination with way of recording (-0.0028), earlier visits among themselves, which includes their curves (-0.0027), destination with diagnoses and with earlier visits (-0.0009 each). For NO: way of recording within itself (-0.0030).
+- "Without the destination" includes pairs inside one group, and therefore also curves of single columns.
+- Urgency 0.4847, no clear difference (-0.0001).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Let the kernel see counted evidence of pairs with the destination (tested next).
+
+## naive_bayes_then_kernel_ridge_regression_rbf_kernel__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/naive_bayes_then_kernel_ridge_regression_rbf_kernel__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 4 (naive Bayes), 5, 6
+**Compared with:** `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the general kernel"); categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Kernels built from what we found
+**Researcher was in:** FOCUS
+**Motivated by:** pairs with the destination carry most of what combinations give for `<30`. An RBF kernel treats any two different diagnoses as equally unlike, so it learns each rare combination from its own few patients. Naive Bayes counts these pairs. Dropping pairs that do not matter was the alternative, but could only remove noise.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the general kernel on every fold.
+- Why we expect it: (1) patients with different values become neighbours if their pairs with the destination have meant the same, so rare combinations borrow from others. (2) The pair matters, not the description of values by evidence.
+- What result would prove it wrong: not higher on every fold. (1) is wrong if patients whose first diagnosis and destination were seen together fewer than 30 times do not gain more than the others. (2) is wrong if evidence of single columns gives half of the gain or more.
+
+### Setup
+- Input features: those of the general kernel, plus two numbers for each pair of the destination with another column: evidence for `<30` against `>30`, and for `>30` against NO. These 86 columns are scaled, and all columns are multiplied by the root of their ridge weights.
+- Model: naive Bayes counts the evidence (caution 10); the general RBF kernel ridge uses it in its distance.
+- Training choices: a training patient's evidence is counted without the patients of the same inner part.
+- Rows used: all.
+- **Repeated run:** a check was wrong. In the version with evidence of single columns, columns with one value varied by rounding only (1e-7). Scaling them put every new patient far from all others. Corrected; the main model's scores are identical. Two checks about NO were added.
+
+### Model selection
+- What was being chosen: width, penalty, class factors.
+- Values tried: widths 0.5, 1, 2; penalties 1, 3, 10, 30.
+- How the winner was picked: lowest squared error on 3 inner splits.
+- Winner in each of the 5 folds: width 1, penalty 3 on all. Factors for `>30`: 1.45, 1.45, 1.45, 1.42, 1.49; for `<30`: 4.06, 4.16, 4.06, 4.06, 4.16.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.494 | 0.491 | 0.475 | 0.479 | 0.480 |
+| Urgency score, training | 0.552 | - | - | - | - | - |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.001 | +0.001 | -0.002 | -0.000 | -0.000 |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.001 | +0.010 | +0.003 | +0.008 | +0.003 |
+| ROC-AUC <30, validation | 0.687 | 0.697 | 0.697 | 0.670 | 0.684 | 0.687 |
+| ROC-AUC <30, training | 0.772 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.005 | +0.002 | +0.002 | +0.000 |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.004 | +0.004 | -0.005 | +0.001 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.694 | 0.616 | 0.652 | - | 0.713 |
+| >30 | 0.481 | 0.446 | 0.463 | - | 0.674 |
+| <30 | 0.220 | 0.390 | 0.281 | 0.337 | 0.687 |
+
+Macro-F1: 0.465. Accuracy: 0.531.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,379 | 11,901 | 7,075 |
+| >30 | 10,636 | 14,252 | 7,101 |
+| <30 | 2,780 | 3,473 | 3,992 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds (+0.0018, +0.0051, +0.0023, +0.0024, +0.0002; average +0.0024).
+- **Reason: Partly confirmed.** The pairs matter, not the description by evidence; borrowing strength for rare combinations was rejected.
+
+### Explanation
+- Reason 1: rare combinations gain most.
+  Test: gain in ROC-AUC of `<30` by how often the first diagnosis was seen with the destination.
+  Result: under 30 times +0.0015, 30 to 299 times +0.0032, 300 or more +0.0028. Rejected.
+- Reason 2: pairs, not the description by evidence.
+  Test: evidence of single columns instead.
+  Result: 0.6818, below the general kernel (0.6846). Confirmed.
+- What the evidence does instead: if it is only added to the similarity (it shifts a prediction but does not decide who is alike), ROC-AUC of `<30` is still 0.6861. So about 0.0015 of the 0.0024 is a simple shift, and only 0.0009 comes from resemblance.
+- **Surprise: NO is ranked worse on every fold** (-0.0027).
+  Taking weight from the original columns: rejected. With their old weights kept, NO stays at 0.7132 (0.7131 with this model).
+  Evidence makes up 46% of all squared distance. The next experiment shows that this space is what harms whether.
+- Urgency 0.4841: -0.0007 against the general kernel (folds disagree), +0.0050 against naive Bayes with the same pairs (all folds).
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the evidence only to the kernel for when (tested next).
+
+## naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 4, 5, 6
+**Compared with:** ridge_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__all_columns_one_hot_and_scaled_times_root_of_ridge_weights_of_each_question__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; naive_bayes_then_kernel_ridge_regression_rbf_kernel__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` ("the general kernel")
+**Direction:** Kernels built from what we found
+**Researcher was in:** FOCUS
+**Motivated by:** evidence of pairs helped `<30` against `>30` and hurt NO, and two kernels gained only through their own smoothness and ranked better with common column weights. Each finding points to where it belongs. Repairing the evidence for NO was the alternative, but whether depends mostly on other pairs.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of the two kernels without evidence on every fold.
+- Why we expect it: (1) this evidence is about when. (2) In the kernel for whether it does harm, because a training patient's evidence is counted on fewer patients than a new one's, and a strong model of whether learns this difference.
+- What result would prove it wrong: not higher on every fold. (1) is wrong if the kernel for when, all else equal, is not better with the evidence on every fold. (2) is wrong if the evidence harms whether as much or more when it is counted on one half of the patients and the kernel trained on the other.
+
+### Setup
+- Input features: whether uses the columns of the general kernel. When also uses the evidence of pairs with the destination. Column weights are the common ones, learned with all three classes.
+- Model: two RBF kernel ridge regressions, joined as in the kernel by question.
+- Training choices: as in the compared kernels.
+- Rows used: all; when uses returning patients.
+- Two things change against the kernel by question: the evidence and the common weights. The first check separates them.
+- **Repeated run:** reason 2 was rejected, so a check for another reason was added. The scores are identical.
+
+### Model selection
+- What was being chosen: width and penalty for each question; class factors.
+- Values tried: widths 0.25, 0.5, 1, 2; penalties 1 to 100.
+- How the winner was picked: lowest squared error of each question on 3 inner splits.
+- Winner in each of the 5 folds: whether (0.5, 3), when (2, 3) on all. Width 2 is the largest tried and was not extended. Factors for `>30`: 1.53, 1.49, 1.53, 1.49, 1.45; for `<30`: 4.37, 4.26, 4.26, 4.26, 4.06.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.486 | 0.495 | 0.494 | 0.477 | 0.480 | 0.485 |
+| Urgency score, training | 0.537 | - | - | - | - | - |
+| Urgency score minus `ridge_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__all_columns_one_hot_and_scaled_times_root_of_ridge_weights_of_each_question__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | +0.003 | +0.001 | +0.000 | +0.002 |
+| Urgency score minus `naive_bayes_then_kernel_ridge_regression_rbf_kernel__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | +0.002 | +0.003 | +0.000 | +0.005 |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.001 | +0.003 | +0.000 | -0.000 | +0.004 |
+| ROC-AUC <30, validation | 0.689 | 0.700 | 0.697 | 0.676 | 0.686 | 0.688 |
+| ROC-AUC <30, training | 0.738 | - | - | - | - | - |
+| ROC-AUC <30 minus `ridge_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__all_columns_one_hot_and_scaled_times_root_of_ridge_weights_of_each_question__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.004 | +0.003 | +0.005 | +0.003 | +0.001 |
+| ROC-AUC <30 minus `naive_bayes_then_kernel_ridge_regression_rbf_kernel__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.003 | +0.000 | +0.006 | +0.002 | +0.001 |
+| ROC-AUC <30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.005 | +0.005 | +0.008 | +0.004 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.701 | 0.611 | 0.653 | - | 0.717 |
+| >30 | 0.477 | 0.458 | 0.467 | - | 0.679 |
+| <30 | 0.223 | 0.389 | 0.283 | 0.338 | 0.689 |
+
+Macro-F1: 0.468. Accuracy: 0.533.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,174 | 12,531 | 6,650 |
+| >30 | 10,140 | 14,652 | 7,197 |
+| <30 | 2,731 | 3,533 | 3,981 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds (average +0.0034), and also against the two other kernels.
+- **Reason: Partly confirmed.** The evidence is about when; it harms whether by taking up distance, not through the way it is counted.
+
+### Explanation
+- Reason 1: the evidence is about when.
+  Test: each kernel with and without it, same settings.
+  Result: when 0.6292 to 0.6331, higher on every fold. Whether 0.7169 to 0.7132, lower on every fold. For `<30`: no evidence 0.6856, only in when 0.6894, only in whether 0.6853, in both 0.6880. Confirmed.
+- **Evidence counted differently for training and new patients:** rejected. Counted on one half and trained on the other, it harms whether by 0.0045. That is no less than the 0.0037 with all rows, or the 0.0045 when both use the same half.
+- Reason found instead: evidence takes up distance that whether needs for other columns.
+  Test (added): give every patient the evidence of another one, or let the true evidence count for a tenth of its squared distance.
+  Result for whether: other patients' evidence 0.7075, true evidence 0.7132, a tenth 0.7166, none 0.7169. The harm nearly vanishes when the evidence takes up little room, and pure noise harms more. Confirmed.
+- For when, a tenth of the evidence is as good as all of it (0.6331), and other patients' evidence is harmful (0.6223). **An RBF kernel pays for every column in the distance, useful or not.** That also explains why multiplying columns by their importance was needed in the first place.
+- Against the other kernels, ROC-AUC of `<30`: +0.0048 over the general kernel and +0.0024 over evidence for all, both on all folds.
+- Urgency 0.4862: +0.0013 over the kernel by question (all folds) and +0.0022 over evidence for all (all folds). Against the general kernel +0.0014, folds disagree.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Does it add something to the best joined model? (tested next)
+- Choose how much room the evidence gets.
+
+## naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs
+
+**Names used here:** "general kernel" is `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "best joined model" is `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
+**Script:** experiments/naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 3, 4, 5, 6
+**Compared with:** `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` ("the best joined model"); naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs; categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Kernels built from what we found
+**Researcher was in:** FOCUS
+**Motivated by:** `kernels_built_from_findings__by_what_they_add_to_the_best_joined_model_and_to_its_parts`: two models came close to the best model of three kinds, but with weights learned from models that had seen the scored patients. This is the honest version. Adding the kernel to the three parts was the alternative, but it gained only 0.001 and makes the model harder to explain.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of each of the two models alone on every fold. No clear difference in urgency from the best joined model.
+- Why we expect it: (1) they know different things and do not only cancel noise: naive Bayes gives each pair of columns its own weight, the kernel compares whole patients. (2) Both questions need both models.
+- What result would prove it wrong: not higher than both on every fold. (1) is wrong if joining the kernel with the general kernel gains half as much or more. (2) is wrong if either model gets less than a fifth of the weight in either question on any fold.
+
+### Setup
+- Input features: those of the two parts.
+- Model: naive Bayes with 300 chosen pairs (smoothing in proportion to class sizes), and the kernel by question with evidence. For each question a logistic regression joins their log-odds, with a penalty that pulls towards equal weights. The method is that of the best joined model.
+- Training choices: joining weights and cut-offs are learned from predictions for training patients whom the inner models had not seen (3 splits). The kernel settings are fixed at whether (0.5, 3) and when (2, 3), which won the inner choice in all 5 folds of the previous experiment. Naive Bayes has the fixed settings of the earlier joins.
+- Rows used: all. Time: 12 minutes on the PC.
+
+### Model selection
+- What was being chosen: the penalty of the join for each question; class factors.
+- Values tried: C = 0.00001 to 1.
+- How the winner was picked: lowest log loss on 5 inner splits; factors by inner urgency.
+- Winner in each of the 5 folds: whether 0.00001, 0.00001, 0.00001, 0.001, 0.00001; when 0.00001, 0.01, 0.00001, 0.1, 0.1. The smallest value means practically equal weights. Factors for `>30`: 1.42, 1.49, 1.42, 1.49, 1.49; for `<30`: 4.06, 4.26, 4.06, 4.26, 4.16.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.489 | 0.501 | 0.493 | 0.481 | 0.484 | 0.487 |
+| Urgency score, training | 0.555 | - | - | - | - | - |
+| Urgency score minus `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.002 | -0.002 | +0.000 | +0.001 | +0.001 |
+| Urgency score minus `naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.006 | -0.001 | +0.004 | +0.004 | +0.002 |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.006 | +0.005 | +0.006 | +0.004 | +0.004 | +0.009 |
+| ROC-AUC <30, validation | 0.692 | 0.703 | 0.698 | 0.680 | 0.689 | 0.691 |
+| ROC-AUC <30, training | 0.756 | - | - | - | - | - |
+| ROC-AUC <30 minus `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.000 | +0.000 | +0.001 | +0.001 | -0.001 |
+| ROC-AUC <30 minus `naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.003 | +0.002 | +0.003 | +0.003 | +0.003 |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.005 | +0.006 | +0.004 | +0.004 | +0.007 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.699 | 0.627 | 0.661 | - | 0.719 |
+| >30 | 0.486 | 0.450 | 0.467 | - | 0.682 |
+| <30 | 0.226 | 0.389 | 0.286 | 0.340 | 0.692 |
+
+Macro-F1: 0.471. Accuracy: 0.539.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,966 | 11,827 | 6,562 |
+| >30 | 10,517 | 14,385 | 7,087 |
+| <30 | 2,832 | 3,430 | 3,983 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` beats the kernel (+0.0029) and naive Bayes (+0.0051) on all folds, and urgency ties with the best model.
+- **Reason: Confirmed.** Another kernel as partner gives only a third of the gain, and both questions use both models about equally.
+
+### Explanation
+- Reason 1: different knowledge, not only less noise.
+  Test: join the kernel with the general kernel instead.
+  Result: ROC-AUC of `<30` rises from 0.6894 to 0.6903 instead of 0.6923, or 31% of the gain. NO does not rise at all (0.7169, against 0.7192 with naive Bayes). Confirmed.
+- Reason 2: both questions need both models.
+  Test: shares of the weight.
+  Result: naive Bayes gets 0.49 to 0.50 for whether and 0.41 to 0.50 for when. Confirmed. If one question is answered by one model only, ROC-AUC of `<30` falls to between 0.6896 and 0.6912.
+- Against the best joined model: urgency 0.4892, difference -0.0002 (-0.0021, -0.0020, +0.0001, +0.0015, +0.0015). ROC-AUC of `<30` +0.0003 (folds disagree), NO -0.0004 (lower on all folds). Accuracy is 0.5386; the difference in accuracy per fold is at most 0.005, below the margin of 0.0143. This is a tie, not a win.
+- Against the parts, urgency: +0.0055 over naive Bayes (all folds) and +0.0029 over the kernel (not on fold 2, -0.0006).
+- By group, against the best joined model: patients sent to rehabilitation are ranked better on every fold (0.6804 against 0.6569), but there are only about 360 per fold and this was not predicted. Other groups are about the same.
+
+### Verified
+"Not needed" for now. Case 2 of the verifier rule applies if this becomes the final model.
+
+### Ideas this raises
+- Does it lose less than the best joined model on ways of recording it never saw?
