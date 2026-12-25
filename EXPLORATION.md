@@ -1329,3 +1329,53 @@ Models:
 **Ideas this raises:**
 - Count local patients more, or let them correct a few weights with a strong penalty.
 - For the report: earlier visits are the evidence that carries over; administrative columns and steps of care are local.
+
+## route_of_early_returns__by_what_it_adds_to_networks_naive_bayes_two_questions_and_their_join
+
+
+**Script:** explorations/route_of_early_returns__by_what_it_adds_to_networks_naive_bayes_two_questions_and_their_join.py
+**Researcher was in:** FOCUS
+**Motivated by:** the experiment with a route of all columns: the route depends on the patient and rests much on recording columns. The best single models already combine the destination with recording columns, so they may contain it. This decides whether the direction can help the best model.
+**Question:** Does the route add knowledge to a network, to 16 networks, to naive Bayes with pairs, to the two questions model with corrections and administrative products, or to the join of three? It counts only if ROC-AUC of `<30` rises on every fold and by at least twice as much as when two questions without a route are added instead.
+**What was done:** saved held-out predictions of 8 finished models, all rows. Their log-odds of whether and when were joined by a logistic regression, learned on the predictions of 4 folds and scored on the fifth. Cut-offs were chosen the same way.
+**What we saw:** gain in ROC-AUC of `<30` (average; folds where it rose)
+
+| Starting model | Adding the route | Adding destination-only route | Adding two questions without route | Adding corrections and products |
+|---|---|---|---|---|
+| One network (0.6844) | 0.0042; 5 | 0.0011; 5 | 0.0002; 3 | 0.0047; 5 |
+| 16 networks (0.6846) | 0.0039; 5 | 0.0010; 5 | 0.0002; 4 | 0.0044; 5 |
+| Naive Bayes with pairs (0.6876) | 0.0029; 5 | 0.0011; 5 | 0.0009; 5 | 0.0033; 5 |
+| Corrections and products (0.6865) | 0.0012; 4 | 0.0003; 4 | 0.0000; 2 | - |
+| Join of three models (0.6922) | 0.00004; 3 | -0.00001; 3 | 0.0001; 4 | -0.0002; 0 |
+
+- **Networks do not know the route,** unlike the product of two chances. The gain over 16 networks is nearly that over one, so it is not only less noise. Naive Bayes with pairs also lacks part of it.
+- **The best model gains nothing.** Urgency of the join changes by -0.0015 when the route is added (lower on 4 of 5 folds).
+- **The route says nearly the same as the corrections and products already in the join.** In their place, ROC-AUC of `<30` changes by only -0.0003 (folds disagree), but urgency falls by 0.0024 on all folds.
+
+**What this does not show:** the joining weights are learned from predictions of models that had seen the patients of the scored fold, so tiny gains are not reliable. The route was joined through its log-odds, not trained together with the other models.
+**Ideas this raises:** none for the best model.
+
+## patients_on_the_route_of_early_returns__by_risk_of_relapse_by_diagnosis_and_by_way_of_recording
+
+
+**Script:** explorations/patients_on_the_route_of_early_returns__by_risk_of_relapse_by_diagnosis_and_by_way_of_recording.py
+**Researcher was in:** FOCUS
+**Motivated by:** recording columns carry the route more than medical ones, which speaks against planned care, but the patients with the highest chance are often stroke, hip and joint patients sent to rehabilitation, which speaks for it. As the best model gains nothing, what is left to learn is what the route means.
+**Question:** (A) Do patients with a high chance of the route return early even when their risk of relapse is low? (B) Do medical columns raise real early returns both where the recording columns point to the route and where they do not? (C) Does the route take the same share from NO and from `>30`, as its form demands?
+**What was done:** the route of all columns, trained on 4 folds with the penalties chosen in all folds of its experiment (0.1, 0.1, 0.03), applied to the fifth. All rows; A and B use the 18,740 patients sent to a nursing facility, rehabilitation or another hospital.
+**What we saw:**
+- **(A) Yes.** In the third with the highest chance and the lowest risk of relapse, 21.7% return early. The route expects 22.8%, no route 14.4%, corrections by destination 19.2%. Over the 9 cells of thirds by chance and risk, the squared error in units of chance is 14.6 for the route, 191 without it and 25.4 for corrections (about 9 if a model is right).
+- **(B) Yes, both raise it independently.** Halves are taken inside each destination.
+
+  | Real share of `<30` | Recording low | Recording high |
+  |---|---|---|
+  | Medical low | 0.120 | 0.160 |
+  | Medical high | 0.156 | 0.221 |
+
+  Medical columns raise it by 0.036 (standard error 0.007) and 0.061 (0.008), recording columns by 0.040 (0.007) and 0.065 (0.008). Each rise is above 2 standard errors inside each of the three destinations too. The route overstates the medical rise (it expects 0.049 and 0.079), above all in nursing facilities (0.039 and 0.067 expected, 0.020 and 0.043 real).
+- **(C) Yes, within error.** Where the chance is 0.3 or more (736 patients), both classes should shrink to 0.62 of their relapse part. NO shrinks to 0.60 (0.03) and `>30` to 0.70 (0.045). All other groups are also within about 2 standard errors.
+- **Named first diagnoses, sent to the three destinations:** for rehabilitation (V57), 35.5% return early both with and without a recorded payer (76 and 110 patients), more than the route expects (24.7% and 31.7%). After a heart attack it is 12.4% and 13.5%.
+
+**What this does not show:** that these returns were planned. No column says so. The groups in A come from the route's own chance, which favours it a little in the comparison with corrections. Recording columns may stand for hospitals that take their own patients back, or for something else; the data cannot settle it.
+**Ideas this raises:**
+- A compact model with two conditions and a route (tested next).

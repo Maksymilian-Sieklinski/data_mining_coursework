@@ -1,0 +1,684 @@
+{
+ "name": "patients_on_the_route_of_early_returns__by_risk_of_relapse_by_diagnosis_and_by_way_of_recording",
+ "kind": "exploration",
+ "script": "explorations/patients_on_the_route_of_early_returns__by_risk_of_relapse_by_diagnosis_and_by_way_of_recording.py",
+ "motivated_by": "logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs:\nrecording columns carry the route more than medical ones, which speaks against planned care, but the 1,000 patients with the highest chance are often stroke, hip and joint patients sent to rehabilitation, which speaks for it.\nroute_of_early_returns__by_what_it_adds_to_networks_naive_bayes_two_questions_and_their_join showed that the best model gains nothing, so what is left to learn is what the route means.",
+ "mode": "FOCUS",
+ "question": "(A) If the route is planned, patients with a high chance of it must return early even when their risk of relapse is low. In thirds by both, does the route model describe the real shares of <30 better than no route and\nthan corrections by destination? (B) If it is planned care, medical columns must raise the real share of <30 by more than 2 standard errors both where the recording columns point to the route and where they do not. If the medical part\nworks only in one of them, or not at all, the route stands for a way of recording. (C) A route that is always early takes the same share from NO and from >30: both must shrink to 1 - a. If only one shrinks, the form is wrong.",
+ "machine": "pc",
+ "seconds": 87.6,
+ "peak_memory_gb": 0.88,
+ "findings": {
+  "converged": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "patients sent to a nursing facility, rehabilitation or another hospital": 18740,
+  "A: thirds by chance of the route, then by risk of relapse (0 = low)": {
+   "route 0, relapse 0": {
+    "rows": 1878,
+    "real <30": 0.08146964856230032,
+    "standard error": 0.006312434477582977,
+    "expected <30, route": 0.0766489613118947,
+    "expected <30, no route": 0.08677725689224276,
+    "expected <30, corrections by destination": 0.09165622557278354,
+    "average a": 0.034253852923860524,
+    "average R": 0.27817687434491123,
+    "real >30": 0.24547390841320554,
+    "real NO": 0.6730564430244942
+   },
+   "route 0, relapse 1": {
+    "rows": 2193,
+    "real <30": 0.10442316461468308,
+    "standard error": 0.006530260939450872,
+    "expected <30, route": 0.09768563988858553,
+    "expected <30, no route": 0.12028389052207562,
+    "expected <30, corrections by destination": 0.11181474079552492,
+    "average a": 0.03684536838854254,
+    "average R": 0.42028819472159323,
+    "real >30": 0.3588691290469676,
+    "real NO": 0.5367077063383493
+   },
+   "route 0, relapse 2": {
+    "rows": 2176,
+    "real <30": 0.1484375,
+    "standard error": 0.007621678658076625,
+    "expected <30, route": 0.14209061358733782,
+    "expected <30, no route": 0.18734551363633792,
+    "expected <30, corrections by destination": 0.1468624651315622,
+    "average a": 0.035187211763844484,
+    "average R": 0.6200730141463424,
+    "real >30": 0.45358455882352944,
+    "real NO": 0.39797794117647056
+   },
+   "route 1, relapse 0": {
+    "rows": 2059,
+    "real <30": 0.10781932977173385,
+    "standard error": 0.006835126324326686,
+    "expected <30, route": 0.11562179463954025,
+    "expected <30, no route": 0.10046226031464658,
+    "expected <30, corrections by destination": 0.11777989207728504,
+    "average a": 0.08093097243284654,
+    "average R": 0.2742464157288755,
+    "real >30": 0.2569208353569694,
+    "real NO": 0.6352598348712968
+   },
+   "route 1, relapse 1": {
+    "rows": 2150,
+    "real <30": 0.1413953488372093,
+    "standard error": 0.007514411090029586,
+    "expected <30, route": 0.13446414335646706,
+    "expected <30, no route": 0.13911653522436734,
+    "expected <30, corrections by destination": 0.14155081864706306,
+    "average a": 0.080126803012506,
+    "average R": 0.41973825440302304,
+    "real >30": 0.3293023255813953,
+    "real NO": 0.5293023255813953
+   },
+   "route 1, relapse 2": {
+    "rows": 2038,
+    "real <30": 0.17517173699705593,
+    "standard error": 0.008419992317999865,
+    "expected <30, route": 0.18012203048138167,
+    "expected <30, no route": 0.21449536814267015,
+    "expected <30, corrections by destination": 0.18170170926135235,
+    "average a": 0.07993079665645761,
+    "average R": 0.617252663351161,
+    "real >30": 0.444062806673209,
+    "real NO": 0.380765456329735
+   },
+   "route 2, relapse 0": {
+    "rows": 2310,
+    "real <30": 0.21688311688311687,
+    "standard error": 0.008574724523087121,
+    "expected <30, route": 0.22769509649844052,
+    "expected <30, no route": 0.14418548549903132,
+    "expected <30, corrections by destination": 0.19245417202093126,
+    "average a": 0.20002656759697113,
+    "average R": 0.26880193952372405,
+    "real >30": 0.20606060606060606,
+    "real NO": 0.577056277056277
+   },
+   "route 2, relapse 1": {
+    "rows": 1904,
+    "real <30": 0.24789915966386555,
+    "standard error": 0.009895599095609988,
+    "expected <30, route": 0.2404389478507712,
+    "expected <30, no route": 0.19273154133975792,
+    "expected <30, corrections by destination": 0.22077952021294656,
+    "average a": 0.19391549762544916,
+    "average R": 0.4177666783194594,
+    "real >30": 0.30934873949579833,
+    "real NO": 0.4427521008403361
+   },
+   "route 2, relapse 2": {
+    "rows": 2032,
+    "real <30": 0.2549212598425197,
+    "standard error": 0.00966812511654175,
+    "expected <30, route": 0.2815449116481531,
+    "expected <30, no route": 0.2697919867629069,
+    "expected <30, corrections by destination": 0.2670420888760017,
+    "average a": 0.1919374628967391,
+    "average R": 0.6218634835497263,
+    "real >30": 0.4109251968503937,
+    "real NO": 0.33415354330708663
+   }
+  },
+  "A: squared error of the 9 cells in units of chance (about 9 if a model is right)": {
+   "route": 14.577269300280804,
+   "no route": 191.17816998525134,
+   "corrections by destination": 25.357633650423494
+  },
+  "B: medical columns x recording columns (route part, halves inside each destination)": {
+   "all three": {
+    "medical low, recording low": {
+     "rows": 4831,
+     "real <30": 0.1196439660525771,
+     "standard error": 0.00466934597696234,
+     "expected <30, route": 0.11548217213808969,
+     "expected <30, no route": 0.1450567524376087,
+     "expected <30, corrections by destination": 0.12640386476690196,
+     "average a": 0.04825441664882549,
+     "average R": 0.44207389879200265,
+     "real >30": 0.3566549368660733,
+     "real NO": 0.5237010970813496
+    },
+    "medical low, recording high": {
+     "rows": 4543,
+     "real <30": 0.15980629539951574,
+     "standard error": 0.005436448585481505,
+     "expected <30, route": 0.15291674488984866,
+     "expected <30, no route": 0.1541341706899776,
+     "expected <30, corrections by destination": 0.1556581959026699,
+     "average a": 0.09293695765194665,
+     "average R": 0.4268628927737792,
+     "real >30": 0.3035439137134052,
+     "real NO": 0.536649790887079
+    },
+    "medical high, recording low": {
+     "rows": 4543,
+     "real <30": 0.1560642747083425,
+     "standard error": 0.005384372117624942,
+     "expected <30, route": 0.16434683871085629,
+     "expected <30, no route": 0.16608999016960743,
+     "expected <30, corrections by destination": 0.16591504437718954,
+     "average a": 0.09855756100704727,
+     "average R": 0.44125857230250015,
+     "real >30": 0.3579132731675105,
+     "real NO": 0.486022452124147
+    },
+    "medical high, recording high": {
+     "rows": 4823,
+     "real <30": 0.2210242587601078,
+     "standard error": 0.005974799101238139,
+     "expected <30, route": 0.23185989435557247,
+     "expected <30, no route": 0.1804285947607153,
+     "expected <30, corrections by destination": 0.2052794009618571,
+     "average a": 0.1745227414271068,
+     "average R": 0.43933456731825715,
+     "real >30": 0.32116939664109473,
+     "real NO": 0.45780634459879743
+    },
+    "rise of real <30 from medical, where recording is low: rise, standard error, expected with route, without route": [
+     0.0364203086557654,
+     0.007127008836365456,
+     0.0488646665727666,
+     0.021033237731998722
+    ],
+    "rise of real <30 from medical, where recording is high: rise, standard error, expected with route, without route": [
+     0.06121796336059207,
+     0.008077945129965907,
+     0.07894314946572381,
+     0.026294424070737704
+    ],
+    "rise of real <30 from recording, where medical is low: rise, standard error, expected with route, without route": [
+     0.04016232934693864,
+     0.007166433218495673,
+     0.037434572751758974,
+     0.00907741825236888
+    ],
+    "rise of real <30 from recording, where medical is high: rise, standard error, expected with route, without route": [
+     0.06495998405176531,
+     0.008042989954066396,
+     0.06751305564471619,
+     0.014338604591107862
+    ]
+   },
+   "nursing facility": {
+    "medical low, recording low": {
+     "rows": 3358,
+     "real <30": 0.1179273377010125,
+     "standard error": 0.005565690886654622,
+     "expected <30, route": 0.1075412992774678,
+     "expected <30, no route": 0.13284631278724415,
+     "expected <30, corrections by destination": 0.1144140954792251,
+     "average a": 0.037034727077449515,
+     "average R": 0.45742920796062786,
+     "real >30": 0.36658725431804645,
+     "real NO": 0.515485407980941
+    },
+    "medical low, recording high": {
+     "rows": 3336,
+     "real <30": 0.1396882494004796,
+     "standard error": 0.006001984143851287,
+     "expected <30, route": 0.1325470891250679,
+     "expected <30, no route": 0.13909126841051367,
+     "expected <30, corrections by destination": 0.13712969531218033,
+     "average a": 0.06924152034361118,
+     "average R": 0.43943124646587134,
+     "real >30": 0.31264988009592326,
+     "real NO": 0.5476618705035972
+    },
+    "medical high, recording low": {
+     "rows": 3336,
+     "real <30": 0.138189448441247,
+     "standard error": 0.00597489564192378,
+     "expected <30, route": 0.14643456070243632,
+     "expected <30, no route": 0.1529442292443975,
+     "expected <30, corrections by destination": 0.1475481943638294,
+     "average a": 0.07723546238389815,
+     "average R": 0.4570821152981212,
+     "real >30": 0.3890887290167866,
+     "real NO": 0.47272182254196643
+    },
+    "medical high, recording high": {
+     "rows": 3357,
+     "real <30": 0.182901400059577,
+     "standard error": 0.006672215695889225,
+     "expected <30, route": 0.19962338231781404,
+     "expected <30, no route": 0.16251168122370688,
+     "expected <30, corrections by destination": 0.17824799849437858,
+     "average a": 0.13870903347706684,
+     "average R": 0.4525836185235569,
+     "real >30": 0.3386952636282395,
+     "real NO": 0.4784033363121835
+    },
+    "rise of real <30 from medical, where recording is low: rise, standard error, expected with route, without route": [
+     0.0202621107402345,
+     0.008165555276750633,
+     0.03889326142496852,
+     0.020097916457153336
+    ],
+    "rise of real <30 from medical, where recording is high: rise, standard error, expected with route, without route": [
+     0.043213150659097394,
+     0.008974534860120205,
+     0.06707629319274613,
+     0.02342041281319321
+    ],
+    "rise of real <30 from recording, where medical is low: rise, standard error, expected with route, without route": [
+     0.021760911699467103,
+     0.008185397284728004,
+     0.0250057898476001,
+     0.006244955623269516
+    ],
+    "rise of real <30 from recording, where medical is high: rise, standard error, expected with route, without route": [
+     0.04471195161833,
+     0.008956441270077659,
+     0.05318882161537772,
+     0.009567451979309388
+    ]
+   },
+   "rehabilitation": {
+    "medical low, recording low": {
+     "rows": 447,
+     "real <30": 0.1610738255033557,
+     "standard error": 0.017386837588954356,
+     "expected <30, route": 0.18033106402500876,
+     "expected <30, no route": 0.24241109678819006,
+     "expected <30, corrections by destination": 0.21912999749517015,
+     "average a": 0.12398817480432278,
+     "average R": 0.3988727704943288,
+     "real >30": 0.3243847874720358,
+     "real NO": 0.5145413870246085
+    },
+    "medical low, recording high": {
+     "rows": 450,
+     "real <30": 0.30444444444444446,
+     "standard error": 0.02169270357062526,
+     "expected <30, route": 0.27097305599324045,
+     "expected <30, no route": 0.2519143455244794,
+     "expected <30, corrections by destination": 0.2623474978407224,
+     "average a": 0.2260435563212605,
+     "average R": 0.37742961924335267,
+     "real >30": 0.21777777777777776,
+     "real NO": 0.4777777777777778
+    },
+    "medical high, recording low": {
+     "rows": 450,
+     "real <30": 0.28,
+     "standard error": 0.021166010488516726,
+     "expected <30, route": 0.2902442301254081,
+     "expected <30, no route": 0.2658899479035718,
+     "expected <30, corrections by destination": 0.2881103394097752,
+     "average a": 0.24465019622325676,
+     "average R": 0.3796838184463989,
+     "real >30": 0.23333333333333334,
+     "real NO": 0.4866666666666667
+    },
+    "medical high, recording high": {
+     "rows": 444,
+     "real <30": 0.36936936936936937,
+     "standard error": 0.02290479897496225,
+     "expected <30, route": 0.39114267725984747,
+     "expected <30, no route": 0.27981044850449655,
+     "expected <30, corrections by destination": 0.3307014609443712,
+     "average a": 0.3543538353532339,
+     "average R": 0.37606348815269874,
+     "real >30": 0.24324324324324326,
+     "real NO": 0.38738738738738737
+    },
+    "rise of real <30 from medical, where recording is low: rise, standard error, expected with route, without route": [
+     0.11892617449664433,
+     0.027391643275726928,
+     0.10991316610039936,
+     0.023478851115381727
+    ],
+    "rise of real <30 from medical, where recording is high: rise, standard error, expected with route, without route": [
+     0.06492492492492491,
+     0.03154684143121859,
+     0.12016962126660702,
+     0.027896102980017157
+    ],
+    "rise of real <30 from recording, where medical is low: rise, standard error, expected with route, without route": [
+     0.14337061894108877,
+     0.027800638653593807,
+     0.0906419919682317,
+     0.009503248736289327
+    ],
+    "rise of real <30 from recording, where medical is high: rise, standard error, expected with route, without route": [
+     0.08936936936936934,
+     0.03118701358071067,
+     0.10089844713443935,
+     0.013920500600924757
+    ]
+   },
+   "other hospital": {
+    "medical low, recording low": {
+     "rows": 1026,
+     "real <30": 0.10721247563352826,
+     "standard error": 0.00965879699334919,
+     "expected <30, route": 0.11321901072728609,
+     "expected <30, no route": 0.14260574310156024,
+     "expected <30, corrections by destination": 0.12524700700713878,
+     "average a": 0.0519802720924641,
+     "average R": 0.41063898276940664,
+     "real >30": 0.3382066276803119,
+     "real NO": 0.5545808966861598
+    },
+    "medical low, recording high": {
+     "rows": 757,
+     "real <30": 0.16248348745046234,
+     "standard error": 0.013407671641980872,
+     "expected <30, route": 0.1725043692422692,
+     "expected <30, no route": 0.1623006744267884,
+     "expected <30, corrections by destination": 0.17388922905689658,
+     "average a": 0.11823419603955021,
+     "average R": 0.40086149934164284,
+     "real >30": 0.3143989431968296,
+     "real NO": 0.523117569352708
+    },
+    "medical high, recording low": {
+     "rows": 757,
+     "real <30": 0.16116248348745046,
+     "standard error": 0.013363584334538567,
+     "expected <30, route": 0.16844397649096274,
+     "expected <30, no route": 0.16469537651863833,
+     "expected <30, corrections by destination": 0.1742161393308301,
+     "average a": 0.10567623360880576,
+     "average R": 0.40812950995356173,
+     "real >30": 0.29458388375165123,
+     "real NO": 0.5442536327608983
+    },
+    "medical high, recording high": {
+     "rows": 1022,
+     "real <30": 0.28180039138943247,
+     "standard error": 0.014072392188961908,
+     "expected <30, route": 0.2685491461180547,
+     "expected <30, no route": 0.19610524415552769,
+     "expected <30, corrections by destination": 0.2395817722447231,
+     "average a": 0.2140350818234706,
+     "average R": 0.42330256560917345,
+     "real >30": 0.2974559686888454,
+     "real NO": 0.4207436399217221
+    },
+    "rise of real <30 from medical, where recording is low: rise, standard error, expected with route, without route": [
+     0.053950007853922205,
+     0.01648871570575028,
+     0.05522496576367665,
+     0.02208963341707809
+    ],
+    "rise of real <30 from medical, where recording is high: rise, standard error, expected with route, without route": [
+     0.11931690393897013,
+     0.019437023454714823,
+     0.0960447768757855,
+     0.0338045697287393
+    ],
+    "rise of real <30 from recording, where medical is low: rise, standard error, expected with route, without route": [
+     0.055271011816934085,
+     0.016524467259730627,
+     0.05928535851498311,
+     0.01969493132522815
+    ],
+    "rise of real <30 from recording, where medical is high: rise, standard error, expected with route, without route": [
+     0.120637907901982,
+     0.019406638250513166,
+     0.10010516962709196,
+     0.031409867636889355
+    ]
+   }
+  },
+  "C: by chance of the route: rows, 1 - a, real NO / relapse part of NO, real >30 / relapse part of >30, standard errors": {
+   "0 to 0.02": [
+    69911,
+    0.9987434409066536,
+    0.998879508624859,
+    0.9955753546806422,
+    0.003451667416007046,
+    0.005045917395613729
+   ],
+   "0.02 to 0.05": [
+    5968,
+    0.9635671779816184,
+    0.9630753071366552,
+    0.9568583549527543,
+    0.011031929935120472,
+    0.017584999777169794
+   ],
+   "0.05 to 0.1": [
+    8377,
+    0.928388729975796,
+    0.9217505508594767,
+    0.9436222284561683,
+    0.009381544441414317,
+    0.014648527259882829
+   ],
+   "0.1 to 0.2": [
+    5109,
+    0.8614726775098558,
+    0.8713226439517705,
+    0.8755978514622639,
+    0.01231250692031483,
+    0.017928881735453404
+   ],
+   "0.2 to 0.3": [
+    1488,
+    0.7606458778663899,
+    0.7367355545353287,
+    0.802108229745004,
+    0.02201474096154616,
+    0.03310340508271307
+   ],
+   "0.3 to 1.01": [
+    736,
+    0.6207875975293486,
+    0.5956024632894151,
+    0.6963513378890984,
+    0.030425658646845224,
+    0.04461968787335682
+   ]
+  },
+  "named first diagnoses, patients sent to the three destinations: with payer recorded, without": {
+   "stroke (433, 434, 436)": [
+    {
+     "rows": 619,
+     "real <30": 0.2148626817447496,
+     "standard error": 0.016508513970153488,
+     "expected <30, route": 0.21360107176839313,
+     "expected <30, no route": 0.19703127530202347,
+     "expected <30, corrections by destination": 0.20655764267450388,
+     "average a": 0.16686343682752242,
+     "average R": 0.3840217377965936,
+     "real >30": 0.2988691437802908,
+     "real NO": 0.4862681744749596
+    },
+    {
+     "rows": 351,
+     "real <30": 0.24216524216524216,
+     "standard error": 0.022865968794781213,
+     "expected <30, route": 0.2729501426027059,
+     "expected <30, no route": 0.2072776974504453,
+     "expected <30, corrections by destination": 0.2320949318062546,
+     "average a": 0.22714519530497507,
+     "average R": 0.4144423532984099,
+     "real >30": 0.2849002849002849,
+     "real NO": 0.47293447293447294
+    }
+   ],
+   "hip or knee: fracture or joint disease (715, 820)": [
+    {
+     "rows": 1176,
+     "real <30": 0.1564625850340136,
+     "standard error": 0.010593848672347155,
+     "expected <30, route": 0.15239225875915108,
+     "expected <30, no route": 0.14108597834426334,
+     "expected <30, corrections by destination": 0.15062075458961177,
+     "average a": 0.11643475768699801,
+     "average R": 0.3315730835324069,
+     "real >30": 0.26700680272108845,
+     "real NO": 0.576530612244898
+    },
+    {
+     "rows": 545,
+     "real <30": 0.1834862385321101,
+     "standard error": 0.01658002771112699,
+     "expected <30, route": 0.21624876650224448,
+     "expected <30, no route": 0.14835366650920118,
+     "expected <30, corrections by destination": 0.18448947892276518,
+     "average a": 0.18528889540354107,
+     "average R": 0.31489590654482935,
+     "real >30": 0.26605504587155965,
+     "real NO": 0.5504587155963303
+    }
+   ],
+   "rehabilitation (V57)": [
+    {
+     "rows": 76,
+     "real <30": 0.35526315789473684,
+     "standard error": 0.0548983805888801,
+     "expected <30, route": 0.24719908254656695,
+     "expected <30, no route": 0.1751378942293961,
+     "expected <30, corrections by destination": 0.2117099082587581,
+     "average a": 0.19926314750444488,
+     "average R": 0.4345823899037214,
+     "real >30": 0.23684210526315788,
+     "real NO": 0.40789473684210525
+    },
+    {
+     "rows": 110,
+     "real <30": 0.35454545454545455,
+     "standard error": 0.04561129995622213,
+     "expected <30, route": 0.3169173229902292,
+     "expected <30, no route": 0.20084492146341096,
+     "expected <30, corrections by destination": 0.24277417984875765,
+     "average a": 0.2747175200829707,
+     "average R": 0.43103674697416056,
+     "real >30": 0.2545454545454545,
+     "real NO": 0.39090909090909093
+    }
+   ],
+   "heart attack (410)": [
+    {
+     "rows": 516,
+     "real <30": 0.12403100775193798,
+     "standard error": 0.014510575992551561,
+     "expected <30, route": 0.11942030270650095,
+     "expected <30, no route": 0.14689286840611165,
+     "expected <30, corrections by destination": 0.13245186447202004,
+     "average a": 0.049966671813127306,
+     "average R": 0.4121030659233197,
+     "real >30": 0.32170542635658916,
+     "real NO": 0.5542635658914729
+    },
+    {
+     "rows": 208,
+     "real <30": 0.1346153846153846,
+     "standard error": 0.023665749638722124,
+     "expected <30, route": 0.15290610903035165,
+     "expected <30, no route": 0.15589161774185578,
+     "expected <30, corrections by destination": 0.16994890176619476,
+     "average a": 0.08802208993111497,
+     "average R": 0.40283288684810886,
+     "real >30": 0.35096153846153844,
+     "real NO": 0.5144230769230769
+    }
+   ],
+   "heart failure (428)": [
+    {
+     "rows": 804,
+     "real <30": 0.16169154228855723,
+     "standard error": 0.012984270403514143,
+     "expected <30, route": 0.16287518084544922,
+     "expected <30, no route": 0.1881869880250287,
+     "expected <30, corrections by destination": 0.1644128802561419,
+     "average a": 0.07266894453712153,
+     "average R": 0.5694492089323354,
+     "real >30": 0.42039800995024873,
+     "real NO": 0.417910447761194
+    },
+    {
+     "rows": 393,
+     "real <30": 0.22391857506361323,
+     "standard error": 0.02102821603781605,
+     "expected <30, route": 0.21109006397907962,
+     "expected <30, no route": 0.20549648955726782,
+     "expected <30, corrections by destination": 0.21828580376604434,
+     "average a": 0.12867160773294975,
+     "average R": 0.5728938130377406,
+     "real >30": 0.35368956743002544,
+     "real NO": 0.4223918575063613
+    }
+   ]
+  },
+  "named first diagnoses, patients sent home": {
+   "stroke (433, 434, 436)": {
+    "rows": 1189,
+    "real <30": 0.08578637510513036,
+    "standard error": 0.008121608974785761,
+    "expected <30, route": 0.07780914435692804,
+    "expected <30, no route": 0.09392629209212396,
+    "expected <30, corrections by destination": 0.08709354095843984,
+    "average a": 0.0012270290509061124,
+    "average R": 0.41872237015867114,
+    "real >30": 0.33641715727502103,
+    "real NO": 0.5777964676198486
+   },
+   "hip or knee: fracture or joint disease (715, 820)": {
+    "rows": 466,
+    "real <30": 0.0536480686695279,
+    "standard error": 0.010437834921516813,
+    "expected <30, route": 0.043193532315886164,
+    "expected <30, no route": 0.06405463076906405,
+    "expected <30, corrections by destination": 0.054803704383259426,
+    "average a": 0.0011061776784461977,
+    "average R": 0.3189216887659503,
+    "real >30": 0.259656652360515,
+    "real NO": 0.6866952789699571
+   },
+   "rehabilitation (V57)": {
+    "rows": 348,
+    "real <30": 0.08045977011494253,
+    "standard error": 0.014580927109336922,
+    "expected <30, route": 0.08578389247119862,
+    "expected <30, no route": 0.11022301449578532,
+    "expected <30, corrections by destination": 0.11152949700688665,
+    "average a": 0.002270926787374576,
+    "average R": 0.4554512719289322,
+    "real >30": 0.3793103448275862,
+    "real NO": 0.5402298850574713
+   },
+   "heart attack (410)": {
+    "rows": 1756,
+    "real <30": 0.09225512528473805,
+    "standard error": 0.006905814341681516,
+    "expected <30, route": 0.09023526083272294,
+    "expected <30, no route": 0.08312314654074497,
+    "expected <30, corrections by destination": 0.08480741984501548,
+    "average a": 0.0005293258628080303,
+    "average R": 0.39726613415254486,
+    "real >30": 0.30466970387243736,
+    "real NO": 0.6030751708428246
+   },
+   "heart failure (428)": {
+    "rows": 3413,
+    "real <30": 0.13184881336067975,
+    "standard error": 0.005791187819927653,
+    "expected <30, route": 0.12839632584842112,
+    "expected <30, no route": 0.12398550019901611,
+    "expected <30, corrections by destination": 0.12732984383262796,
+    "average a": 0.0007973733546848162,
+    "average R": 0.5929410614281831,
+    "real >30": 0.48051567535892176,
+    "real NO": 0.38763551128039847
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

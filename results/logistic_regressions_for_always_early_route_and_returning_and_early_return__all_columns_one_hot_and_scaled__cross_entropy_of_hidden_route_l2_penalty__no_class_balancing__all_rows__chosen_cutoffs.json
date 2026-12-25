@@ -1,0 +1,3496 @@
+{
+ "name": "logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs:\na route with one chance per destination raised ROC-AUC of <30 on every fold, but by 0.0020 only, and did not reproduce the reversed effects at all, while a route with all columns, fitted in its checks, gained 0.0070.\nSo the route seems to depend on the patient. This tests it with penalties chosen inside the training folds and asks which columns carry it, before the route is added to stronger models.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher on every fold than with a route that holds only the destination. (A fit at one fixed penalty already showed this on the same folds; the reasons below are the open part.)\nWhy: (1) PLANNED CARE. Which patients have a next step of care ahead is told by what is wrong with them and what was done, so medical columns carry the route more than columns about how the visit was recorded or arranged.\n(2) A ROUTE. What helps is a chance that is always early, and not merely a second set of weights for patients who are not sent home.\nWrong if: ROC-AUC of <30 is equal or lower on any fold. Reason 1 is wrong if taking the recording columns (payer, specialty, admission type and source, weight) out of the route costs as much ROC-AUC of <30 as taking out\nall medical columns, or more. Reason 2 is wrong if two separate questions with one shared set of corrections for all patients not sent home reach at least 80% of the gain over no route.",
+ "compare_to": [
+  "logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  5
+ ],
+ "machine": "pc",
+ "seconds": 1386.6,
+ "peak_memory_gb": 2.04,
+ "scores": [
+  {
+   "precision NO": 0.6897831381189841,
+   "recall NO": 0.6025121555915721,
+   "F1 NO": 0.6432008650986754,
+   "F2 NO": 0.6181538525493131,
+   "ROC-AUC NO": 0.70484664368773,
+   "precision >30": 0.47192513368983957,
+   "recall >30": 0.44125,
+   "F1 >30": 0.4560723514211886,
+   "F2 >30": 0.4470618034447822,
+   "ROC-AUC >30": 0.6647848270440252,
+   "precision <30": 0.23372781065088757,
+   "recall <30": 0.42328300048709205,
+   "F1 <30": 0.30116097730029456,
+   "F2 <30": 0.3642078792958927,
+   "ROC-AUC <30": 0.6929163846849061,
+   "macro-F1": 0.46681139794005283,
+   "accuracy": 0.5261118690313779,
+   "urgency": 0.48782703193858556
+  },
+  {
+   "precision NO": 0.687305430646835,
+   "recall NO": 0.6041962294749645,
+   "F1 NO": 0.64307675710664,
+   "F2 NO": 0.6191702848120988,
+   "ROC-AUC NO": 0.7051080156016052,
+   "precision >30": 0.4713193116634799,
+   "recall >30": 0.46117867165575305,
+   "F1 >30": 0.466193853427896,
+   "F2 >30": 0.4631717399473882,
+   "ROC-AUC >30": 0.6622031455963721,
+   "precision <30": 0.2278219864426761,
+   "recall <30": 0.37487875848690594,
+   "F1 <30": 0.2834097158570119,
+   "F2 <30": 0.33201614981530797,
+   "ROC-AUC <30": 0.6921515632112141,
+   "macro-F1": 0.46422677546384933,
+   "accuracy": 0.528404754116236,
+   "urgency": 0.4804289201166147
+  },
+  {
+   "precision NO": 0.6737385951412553,
+   "recall NO": 0.6207210856795625,
+   "F1 NO": 0.6461441147013863,
+   "F2 NO": 0.6306463893976498,
+   "ROC-AUC NO": 0.6972888649685047,
+   "precision >30": 0.47100494233937396,
+   "recall >30": 0.4475579211020664,
+   "F1 >30": 0.45898218012522074,
+   "F2 >30": 0.4520586933147808,
+   "ROC-AUC >30": 0.6619016693858686,
+   "precision <30": 0.2222576530612245,
+   "recall <30": 0.34149926506614403,
+   "F1 <30": 0.26926791578134057,
+   "F2 <30": 0.3084070796460177,
+   "ROC-AUC <30": 0.6706596676868508,
+   "macro-F1": 0.45813140353598253,
+   "accuracy": 0.5291482270666011,
+   "urgency": 0.47117779149087485
+  },
+  {
+   "precision NO": 0.6879456706281833,
+   "recall NO": 0.61580547112462,
+   "F1 NO": 0.6498797113071372,
+   "F2 NO": 0.6289972058366967,
+   "ROC-AUC NO": 0.7016539897174588,
+   "precision >30": 0.4703610411418976,
+   "recall >30": 0.4380669377541445,
+   "F1 >30": 0.4536399708478419,
+   "F2 >30": 0.4441660587992769,
+   "ROC-AUC >30": 0.6631576873107845,
+   "precision <30": 0.21865226044924652,
+   "recall <30": 0.37640724424865396,
+   "F1 <30": 0.27661870503597125,
+   "F2 <30": 0.3289417400975276,
+   "ROC-AUC <30": 0.6827461002610138,
+   "macro-F1": 0.4600461290636501,
+   "accuracy": 0.5270115256459278,
+   "urgency": 0.4774871407508356
+  },
+  {
+   "precision NO": 0.6788393645189762,
+   "recall NO": 0.6232148283196597,
+   "F1 NO": 0.6498389396419707,
+   "F2 NO": 0.6335983194661834,
+   "ROC-AUC NO": 0.70150572178985,
+   "precision >30": 0.4684385382059801,
+   "recall >30": 0.41905208822149226,
+   "F1 >30": 0.44237120211360637,
+   "F2 >30": 0.42807836119011855,
+   "ROC-AUC >30": 0.6633452088158499,
+   "precision <30": 0.22244261830546896,
+   "recall <30": 0.3836754643206256,
+   "F1 <30": 0.28161434977578476,
+   "F2 <30": 0.3350977546316059,
+   "ROC-AUC <30": 0.6876046191499364,
+   "macro-F1": 0.4579414971771207,
+   "accuracy": 0.525174748798602,
+   "urgency": 0.47576929879572766
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.6989642596644785,
+   "recall NO": 0.6067674695438543,
+   "F1 NO": 0.6496108896662057,
+   "F2 NO": 0.6232083118720962,
+   "ROC-AUC NO": 0.7145577534843741,
+   "precision >30": 0.4857449354293023,
+   "recall >30": 0.4600805033412795,
+   "F1 >30": 0.47256452454541803,
+   "F2 >30": 0.4649941149984596,
+   "ROC-AUC >30": 0.6776470716976722,
+   "precision <30": 0.23400216919739697,
+   "recall <30": 0.42138671875,
+   "F1 <30": 0.3009065550906555,
+   "F2 <30": 0.3632154882154882,
+   "ROC-AUC <30": 0.7061550045646553,
+   "macro-F1": 0.47436065643409314,
+   "accuracy": 0.5348056344179952,
+   "urgency": 0.4951303008090373
+  },
+  {
+   "precision NO": 0.6994724025974026,
+   "recall NO": 0.6110309200030388,
+   "F1 NO": 0.6522673514901669,
+   "F2 NO": 0.6268835865566479,
+   "ROC-AUC NO": 0.7143738366765111,
+   "precision >30": 0.4823800811391297,
+   "recall >30": 0.4742130987292278,
+   "F1 >30": 0.4782617268371552,
+   "F2 >30": 0.475824296542741,
+   "ROC-AUC >30": 0.678021937786999,
+   "precision <30": 0.24116393563083255,
+   "recall <30": 0.40107540021996824,
+   "F1 <30": 0.3012114537444934,
+   "F2 <30": 0.35411406745646407,
+   "ROC-AUC <30": 0.7055639622222744,
+   "macro-F1": 0.4772468440239385,
+   "accuracy": 0.5398036779663331,
+   "urgency": 0.49488104859459536
+  },
+  {
+   "precision NO": 0.6903009486424599,
+   "recall NO": 0.6413971277323269,
+   "F1 NO": 0.6649510930217292,
+   "F2 NO": 0.6506155964811313,
+   "ROC-AUC NO": 0.7160711646121367,
+   "precision >30": 0.49083791437614527,
+   "recall >30": 0.46037264169368386,
+   "F1 >30": 0.47511740874367603,
+   "F2 >30": 0.4661593469181116,
+   "ROC-AUC >30": 0.6778876111864158,
+   "precision <30": 0.2552025416997617,
+   "recall <30": 0.3916382252559727,
+   "F1 <30": 0.3090314513802058,
+   "F2 <30": 0.35380786680174425,
+   "ROC-AUC <30": 0.7113016117640948,
+   "macro-F1": 0.4830333177152036,
+   "accuracy": 0.5502005840133177,
+   "urgency": 0.49795878952238315
+  },
+  {
+   "precision NO": 0.6948426102012433,
+   "recall NO": 0.6199822717487653,
+   "F1 NO": 0.6552813319770866,
+   "F2 NO": 0.6336354835870809,
+   "ROC-AUC NO": 0.7154069087170186,
+   "precision >30": 0.48784714883543984,
+   "recall >30": 0.4509083805430748,
+   "F1 >30": 0.46865101924794933,
+   "F2 >30": 0.4578417448844387,
+   "ROC-AUC >30": 0.6774942507110726,
+   "precision <30": 0.2413505627344727,
+   "recall <30": 0.42355523043160204,
+   "F1 <30": 0.3074880509824748,
+   "F2 <30": 0.3679928816575569,
+   "ROC-AUC <30": 0.7086396619949832,
+   "macro-F1": 0.47714013406917016,
+   "accuracy": 0.5389454436287219,
+   "urgency": 0.4973084109608643
+  },
+  {
+   "precision NO": 0.691261923034755,
+   "recall NO": 0.6387720986778785,
+   "F1 NO": 0.6639812547718716,
+   "F2 NO": 0.6486225130136,
+   "ROC-AUC NO": 0.7152309904009999,
+   "precision >30": 0.4925922640170334,
+   "recall >30": 0.43385685263322393,
+   "F1 >30": 0.46136269214790193,
+   "F2 >30": 0.4444560066598361,
+   "ROC-AUC >30": 0.6774144249255302,
+   "precision <30": 0.24163099164853674,
+   "recall <30": 0.4199292596658129,
+   "F1 <30": 0.3067533856022808,
+   "F2 <30": 0.36592624083324476,
+   "ROC-AUC <30": 0.7075160777635481,
+   "macro-F1": 0.4773657775073515,
+   "accuracy": 0.5427078073611092,
+   "urgency": 0.49709006258433946
+  }
+ ],
+ "confusion": [
+  [
+   30269,
+   12472,
+   6614
+  ],
+  [
+   11082,
+   14121,
+   6786
+  ],
+  [
+   2941,
+   3411,
+   3893
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  206.2,
+  208.3,
+  205.8,
+  192.4,
+  193.6
+ ],
+ "explain": {
+  "fold 1": {
+   "chosen": {
+    "C of the route": 0.1,
+    "C of returning": 0.1,
+    "C of early return": 0.03
+   },
+   "tried": {
+    "None": {
+     "log loss": 0.8712193752713786,
+     "ROC-AUC <30": 0.6735025635215847
+    },
+    "0.01": {
+     "log loss": 0.8697535907572281,
+     "ROC-AUC <30": 0.6790063622134425
+    },
+    "0.03": {
+     "log loss": 0.8692605132509925,
+     "ROC-AUC <30": 0.6804057605031494
+    },
+    "0.1": {
+     "log loss": 0.8691385986417521,
+     "ROC-AUC <30": 0.6808142304449782
+    },
+    "0.3": {
+     "log loss": 0.8695594627465753,
+     "ROC-AUC <30": 0.6799791203337746
+    },
+    "1.0": {
+     "log loss": 0.8707077154859842,
+     "ROC-AUC <30": 0.6777741690364375
+    }
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.481689070338064
+   ],
+   "inner urgency": 0.4762655172924903,
+   "training loss by start": {
+    "small": 0.8600721183051329,
+    "middle": 0.8600721421479434,
+    "excess of early returns per destination": 0.8600721663100408
+   },
+   "converged": true,
+   "best freedom of these corrections": [
+    0.3,
+    0.3
+   ],
+   "average a, R, e by destination": {
+    "died, hospice, unknown or other": [
+     0.036151165059222674,
+     0.28758452448998195,
+     0.1914646468822809
+    ],
+    "home": [
+     0.0008582066075687201,
+     0.4457186552420558,
+     0.19397512666880926
+    ],
+    "home with care": [
+     0.0019271553466063413,
+     0.5413215043023039,
+     0.22573955121965378
+    ],
+    "nursing facility": [
+     0.08296663331154207,
+     0.45910195526332037,
+     0.14754447307746277
+    ],
+    "other hospital": [
+     0.1193533095545546,
+     0.4056751275694034,
+     0.15218871105657955
+    ],
+    "rehabilitation": [
+     0.23962726080313404,
+     0.382050775977824,
+     0.13721213667751161
+    ]
+   },
+   "spread of a inside destinations: 10%, 50%, 90%, 99%": {
+    "died, hospice, unknown or other": [
+     0.0007487253287441523,
+     0.030985458987323383,
+     0.08069065277481452,
+     0.13090599103361727
+    ],
+    "home": [
+     0.0003298903340289193,
+     0.0007142592308338378,
+     0.0015634277136969594,
+     0.002988179249718324
+    ],
+    "home with care": [
+     0.0004500338086983546,
+     0.0010217118190301226,
+     0.0023218988150529012,
+     0.020622560840157244
+    ],
+    "nursing facility": [
+     0.03141339561459083,
+     0.06985743208149975,
+     0.14999454050620384,
+     0.26099803855136117
+    ],
+    "other hospital": [
+     0.012456873622782262,
+     0.10314012825473272,
+     0.23064108277483023,
+     0.4388748639160918
+    ],
+    "rehabilitation": [
+     0.1161801959075617,
+     0.2283385553548991,
+     0.3805145761829779,
+     0.5313386736805837
+    ]
+   },
+   "share of <30 patients expected to come by the route": 0.2294402705007732,
+   "ranking": {
+    "no route": {
+     "log loss": 0.8668422635883439,
+     "ROC-AUC <30": 0.6874367187428906,
+     "ROC-AUC NO": 0.7034418529495057,
+     "<30 against NO": 0.7433332234678902,
+     "<30 against >30": 0.6337382032391622,
+     ">30 against NO": 0.6981299856918558
+    },
+    "route of all columns": {
+     "log loss": 0.8643639995397604,
+     "ROC-AUC <30": 0.6929163846849061,
+     "ROC-AUC NO": 0.70484664368773,
+     "<30 against NO": 0.7479364704061968,
+     "<30 against >30": 0.6395323916220166,
+     ">30 against NO": 0.6982971883863452
+    },
+    "chances of the route exchanged within destinations": {
+     "log loss": 0.8704692093947755,
+     "ROC-AUC <30": 0.6751427330606192,
+     "ROC-AUC NO": 0.7014243933612513,
+     "<30 against NO": 0.7323490804065047,
+     "<30 against >30": 0.624289226132489,
+     ">30 against NO": 0.6982971883863452
+    },
+    "route without recording": {
+     "log loss": 0.8659483483761934,
+     "ROC-AUC <30": 0.6880666276801439,
+     "ROC-AUC NO": 0.7045914908270557,
+     "<30 against NO": 0.7444481274586504,
+     "<30 against >30": 0.6339858591086215,
+     ">30 against NO": 0.698243501190235
+    },
+    "route without all medical": {
+     "log loss": 0.8643752058731284,
+     "ROC-AUC <30": 0.6949171979418565,
+     "ROC-AUC NO": 0.7038000160483143,
+     "<30 against NO": 0.7482933521801909,
+     "<30 against >30": 0.6437850858499756,
+     ">30 against NO": 0.6983579505166126
+    },
+    "route without diagnoses": {
+     "log loss": 0.8642364288371419,
+     "ROC-AUC <30": 0.6946073173488589,
+     "ROC-AUC NO": 0.7042393674164763,
+     "<30 against NO": 0.7483427916295953,
+     "<30 against >30": 0.6430136537993181,
+     ">30 against NO": 0.6983967756027147
+    },
+    "route without numbers": {
+     "log loss": 0.8643897527664987,
+     "ROC-AUC <30": 0.6933330112395176,
+     "ROC-AUC NO": 0.7047459822172404,
+     "<30 against NO": 0.7482447515238403,
+     "<30 against >30": 0.6400012938382855,
+     ">30 against NO": 0.6983077137358185
+    },
+    "route without other medical": {
+     "log loss": 0.8645812657905673,
+     "ROC-AUC <30": 0.6923283539305742,
+     "ROC-AUC NO": 0.7044857123984829,
+     "<30 against NO": 0.7471721819119114,
+     "<30 against >30": 0.6395591816853385,
+     ">30 against NO": 0.698301841698744
+    },
+    "route without payer": {
+     "log loss": 0.8650933027114441,
+     "ROC-AUC <30": 0.6903489736821813,
+     "ROC-AUC NO": 0.7047546103432825,
+     "<30 against NO": 0.746053577363561,
+     "<30 against >30": 0.6367513242815392,
+     ">30 against NO": 0.6982579834380065
+    },
+    "route without admission type and source": {
+     "log loss": 0.8648179442826532,
+     "ROC-AUC <30": 0.6913268097960583,
+     "ROC-AUC NO": 0.7049619370219659,
+     "<30 against NO": 0.7469460038320014,
+     "<30 against >30": 0.6375815879201169,
+     ">30 against NO": 0.6982857925192463
+    },
+    "no route, corrections shared by all not sent home": {
+     "log loss": 0.8660838604237057,
+     "ROC-AUC <30": 0.6879679041295541,
+     "ROC-AUC NO": 0.7039999009682867,
+     "<30 against NO": 0.7437561231892925,
+     "<30 against >30": 0.6338780899902581,
+     ">30 against NO": 0.6984934663695299
+    },
+    "saved: route of destination only": {
+     "log loss": 0.8661745186861821,
+     "ROC-AUC <30": 0.6889872592139187,
+     "ROC-AUC NO": 0.7035868593927985,
+     "<30 against NO": 0.7443800865397596,
+     "<30 against >30": 0.6362356916707257,
+     ">30 against NO": 0.6982533301256078
+    },
+    "saved: corrections for each destination": {
+     "log loss": 0.863162643096013,
+     "ROC-AUC <30": 0.6932113878962652,
+     "ROC-AUC NO": 0.7083473260766321,
+     "<30 against NO": 0.7499613168379908,
+     "<30 against >30": 0.6380598514369216,
+     ">30 against NO": 0.7020092654730551
+    }
+   }
+  },
+  "fold 2": {
+   "chosen": {
+    "C of the route": 0.1,
+    "C of returning": 0.1,
+    "C of early return": 0.03
+   },
+   "tried": {
+    "None": {
+     "log loss": 0.8714716360246474,
+     "ROC-AUC <30": 0.6749635238214543
+    },
+    "0.01": {
+     "log loss": 0.8696967706089774,
+     "ROC-AUC <30": 0.6810292817056361
+    },
+    "0.03": {
+     "log loss": 0.8691673810955441,
+     "ROC-AUC <30": 0.6821301990603216
+    },
+    "0.1": {
+     "log loss": 0.8691393069336528,
+     "ROC-AUC <30": 0.6818800312938664
+    },
+    "0.3": {
+     "log loss": 0.869684034422627,
+     "ROC-AUC <30": 0.6805648126807384
+    },
+    "1.0": {
+     "log loss": 0.871008326092103,
+     "ROC-AUC <30": 0.6783829096525067
+    }
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.371035772929757
+   ],
+   "inner urgency": 0.47642117974403336,
+   "training loss by start": {
+    "small": 0.8597916782321,
+    "middle": 0.8597916839180939,
+    "excess of early returns per destination": 0.859791672103573
+   },
+   "converged": true,
+   "best freedom of these corrections": [
+    1.0,
+    0.3
+   ],
+   "average a, R, e by destination": {
+    "died, hospice, unknown or other": [
+     0.03230335852904488,
+     0.2907317809044465,
+     0.1933305781058402
+    ],
+    "home": [
+     0.0009895335875972839,
+     0.4504100139538676,
+     0.19556296638402856
+    ],
+    "home with care": [
+     0.0013582095132278645,
+     0.5460361865569398,
+     0.22483566380046763
+    ],
+    "nursing facility": [
+     0.0789824284606388,
+     0.44657312554673434,
+     0.1537194652992268
+    ],
+    "other hospital": [
+     0.12681889846897415,
+     0.40811256739452634,
+     0.15558949943359554
+    ],
+    "rehabilitation": [
+     0.24105906436252753,
+     0.37067380899952396,
+     0.15257566642387385
+    ]
+   },
+   "spread of a inside destinations: 10%, 50%, 90%, 99%": {
+    "died, hospice, unknown or other": [
+     0.000663718033748968,
+     0.026678473511625764,
+     0.07349420665802572,
+     0.1186565918409827
+    ],
+    "home": [
+     0.0003472501321968577,
+     0.0008139965385756954,
+     0.001823767172370755,
+     0.0033800735847612983
+    ],
+    "home with care": [
+     0.0003774166066697586,
+     0.0008887541595201441,
+     0.0021422750816949155,
+     0.0062880210959940196
+    ],
+    "nursing facility": [
+     0.027139141738405394,
+     0.06761423408297518,
+     0.14726536992886882,
+     0.24791315787179272
+    ],
+    "other hospital": [
+     0.008681489770744727,
+     0.10153500476093034,
+     0.2587286703701698,
+     0.49204611876626
+    ],
+    "rehabilitation": [
+     0.11265472609921544,
+     0.228272713535486,
+     0.3979694879316245,
+     0.576010984419886
+    ]
+   },
+   "share of <30 patients expected to come by the route": 0.21544569264771327,
+   "ranking": {
+    "no route": {
+     "log loss": 0.8671417249100136,
+     "ROC-AUC <30": 0.6860150148826192,
+     "ROC-AUC NO": 0.7047322631999324,
+     "<30 against NO": 0.744122207512776,
+     "<30 against >30": 0.6275135592395031,
+     ">30 against NO": 0.6995361321597148
+    },
+    "route of all columns": {
+     "log loss": 0.8653438684095776,
+     "ROC-AUC <30": 0.6921515632112141,
+     "ROC-AUC NO": 0.7051080156016052,
+     "<30 against NO": 0.7492937368497321,
+     "<30 against >30": 0.6332016651257237,
+     ">30 against NO": 0.6987182501838956
+    },
+    "chances of the route exchanged within destinations": {
+     "log loss": 0.8711736452860207,
+     "ROC-AUC <30": 0.6744047548121263,
+     "ROC-AUC NO": 0.7027551325563399,
+     "<30 against NO": 0.7345396302696678,
+     "<30 against >30": 0.6179014927639194,
+     ">30 against NO": 0.6987182501838956
+    },
+    "route without recording": {
+     "log loss": 0.8658067740236034,
+     "ROC-AUC <30": 0.6906734593689007,
+     "ROC-AUC NO": 0.7059329321544849,
+     "<30 against NO": 0.7491353093627254,
+     "<30 against >30": 0.6301926677730003,
+     ">30 against NO": 0.6986896789919124
+    },
+    "route without all medical": {
+     "log loss": 0.8657740406683118,
+     "ROC-AUC <30": 0.690376164454729,
+     "ROC-AUC NO": 0.704848258308335,
+     "<30 against NO": 0.747574874806402,
+     "<30 against >30": 0.6331459401521344,
+     ">30 against NO": 0.6989478152867381
+    },
+    "route without diagnoses": {
+     "log loss": 0.8655439728901161,
+     "ROC-AUC <30": 0.6912912548824285,
+     "ROC-AUC NO": 0.7050869810247309,
+     "<30 against NO": 0.7485261770577337,
+     "<30 against >30": 0.6322845091832034,
+     ">30 against NO": 0.6989055115915286
+    },
+    "route without numbers": {
+     "log loss": 0.8655161455987244,
+     "ROC-AUC <30": 0.6922516544849231,
+     "ROC-AUC NO": 0.7049347882675516,
+     "<30 against NO": 0.7493244589035265,
+     "<30 against >30": 0.6333053271864983,
+     ">30 against NO": 0.698726404351519
+    },
+    "route without other medical": {
+     "log loss": 0.865516687060284,
+     "ROC-AUC <30": 0.6909671795947256,
+     "ROC-AUC NO": 0.7050395426128718,
+     "<30 against NO": 0.7481904464538689,
+     "<30 against >30": 0.6335103073810713,
+     ">30 against NO": 0.6987560975316829
+    },
+    "route without payer": {
+     "log loss": 0.865243479973841,
+     "ROC-AUC <30": 0.6923573163146394,
+     "ROC-AUC NO": 0.7057891580113589,
+     "<30 against NO": 0.7501911649075301,
+     "<30 against >30": 0.6324356546678775,
+     ">30 against NO": 0.6986987023053097
+    },
+    "route without admission type and source": {
+     "log loss": 0.8656952020049173,
+     "ROC-AUC <30": 0.6905204031295205,
+     "ROC-AUC NO": 0.7050037515448875,
+     "<30 against NO": 0.747866513118661,
+     "<30 against >30": 0.6322538113008733,
+     ">30 against NO": 0.6987346533350451
+    },
+    "no route, corrections shared by all not sent home": {
+     "log loss": 0.864929943451529,
+     "ROC-AUC <30": 0.6890452781941628,
+     "ROC-AUC NO": 0.7068182139967686,
+     "<30 against NO": 0.747835299512006,
+     "<30 against >30": 0.6282351863059016,
+     ">30 against NO": 0.7010986034186443
+    },
+    "saved: route of destination only": {
+     "log loss": 0.8663871577509452,
+     "ROC-AUC <30": 0.6883558548628869,
+     "ROC-AUC NO": 0.7053063672369736,
+     "<30 against NO": 0.746982848540963,
+     "<30 against >30": 0.6285222039446327,
+     ">30 against NO": 0.6990344296137625
+    },
+    "saved: corrections for each destination": {
+     "log loss": 0.8646147491168522,
+     "ROC-AUC <30": 0.691069400786908,
+     "ROC-AUC NO": 0.7084573325028243,
+     "<30 against NO": 0.7504252423798,
+     "<30 against >30": 0.628792587262889,
+     ">30 against NO": 0.7022788085635954
+    }
+   }
+  },
+  "fold 3": {
+   "chosen": {
+    "C of the route": 0.1,
+    "C of returning": 0.1,
+    "C of early return": 0.03
+   },
+   "tried": {
+    "None": {
+     "log loss": 0.8699652349990894,
+     "ROC-AUC <30": 0.6792953193908728
+    },
+    "0.01": {
+     "log loss": 0.8684524998857556,
+     "ROC-AUC <30": 0.6845496891885602
+    },
+    "0.03": {
+     "log loss": 0.867848643520974,
+     "ROC-AUC <30": 0.6861604258130436
+    },
+    "0.1": {
+     "log loss": 0.8677131844631177,
+     "ROC-AUC <30": 0.6864944229453566
+    },
+    "0.3": {
+     "log loss": 0.8681522902922895,
+     "ROC-AUC <30": 0.6855402503065893
+    },
+    "1.0": {
+     "log loss": 0.8691924589371136,
+     "ROC-AUC <30": 0.6835312444080033
+    }
+   },
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.0551999668446745
+   ],
+   "inner urgency": 0.4782358098316088,
+   "training loss by start": {
+    "small": 0.8582210901153992,
+    "middle": 0.858221108967567,
+    "excess of early returns per destination": 0.8582211076732872
+   },
+   "converged": true,
+   "best freedom of these corrections": [
+    0.3,
+    0.3
+   ],
+   "average a, R, e by destination": {
+    "died, hospice, unknown or other": [
+     0.03258851810342596,
+     0.29663503951112424,
+     0.19310085187289855
+    ],
+    "home": [
+     0.0007630079146984975,
+     0.4484023656053142,
+     0.1929361283222714
+    ],
+    "home with care": [
+     0.0017899565802687266,
+     0.5411750519244617,
+     0.21823244784202647
+    ],
+    "nursing facility": [
+     0.08520372864574315,
+     0.4455358263587483,
+     0.1484717350775658
+    ],
+    "other hospital": [
+     0.1251213051798808,
+     0.4030895311622161,
+     0.1522502000021274
+    ],
+    "rehabilitation": [
+     0.2415584582088647,
+     0.37647700073295903,
+     0.1446751119343833
+    ]
+   },
+   "spread of a inside destinations: 10%, 50%, 90%, 99%": {
+    "died, hospice, unknown or other": [
+     0.0007637594224566312,
+     0.026078120179867742,
+     0.07349729548651747,
+     0.15032360043820592
+    ],
+    "home": [
+     0.00027418981237608994,
+     0.0006232340094526933,
+     0.001406695269356431,
+     0.0027240340051401675
+    ],
+    "home with care": [
+     0.0004854666221390506,
+     0.0012058606919164534,
+     0.00290570287707027,
+     0.011849144096568176
+    ],
+    "nursing facility": [
+     0.027929666857930704,
+     0.07244111390705052,
+     0.15995168271952617,
+     0.2842609109154986
+    ],
+    "other hospital": [
+     0.009226168544361936,
+     0.10264568863728529,
+     0.2549183108303205,
+     0.4402460521984371
+    ],
+    "rehabilitation": [
+     0.1133315790102721,
+     0.22428912565202816,
+     0.38628616274793476,
+     0.5182143833141922
+    ]
+   },
+   "share of <30 patients expected to come by the route": 0.22462813413818883,
+   "ranking": {
+    "no route": {
+     "log loss": 0.8738160454439848,
+     "ROC-AUC <30": 0.6626776527020697,
+     "ROC-AUC NO": 0.6960553129594235,
+     "<30 against NO": 0.7197357949755354,
+     "<30 against >30": 0.6117251325902898,
+     ">30 against NO": 0.694702563508726
+    },
+    "route of all columns": {
+     "log loss": 0.8717272117986274,
+     "ROC-AUC <30": 0.6706596676868508,
+     "ROC-AUC NO": 0.6972888649685047,
+     "<30 against NO": 0.7263381418216416,
+     "<30 against >30": 0.6178668387597152,
+     ">30 against NO": 0.6939948992876938
+    },
+    "chances of the route exchanged within destinations": {
+     "log loss": 0.8784856809058783,
+     "ROC-AUC <30": 0.6503226713039437,
+     "ROC-AUC NO": 0.6933327779109195,
+     "<30 against NO": 0.7088582677751427,
+     "<30 against >30": 0.5995593771638824,
+     ">30 against NO": 0.6939948992876938
+    },
+    "route without recording": {
+     "log loss": 0.8727240970994918,
+     "ROC-AUC <30": 0.6670101560248336,
+     "ROC-AUC NO": 0.696817701112076,
+     "<30 against NO": 0.7235662239861649,
+     "<30 against >30": 0.6140752028622997,
+     ">30 against NO": 0.6940963973238764
+    },
+    "route without all medical": {
+     "log loss": 0.8721408123545206,
+     "ROC-AUC <30": 0.6681697263652617,
+     "ROC-AUC NO": 0.6966627171118701,
+     "<30 against NO": 0.7238977406353865,
+     "<30 against >30": 0.6170454646558328,
+     ">30 against NO": 0.694158228367474
+    },
+    "route without diagnoses": {
+     "log loss": 0.871664629073348,
+     "ROC-AUC <30": 0.6700937568675023,
+     "ROC-AUC NO": 0.6972866902182111,
+     "<30 against NO": 0.7258998908044396,
+     "<30 against >30": 0.6170421665807122,
+     ">30 against NO": 0.6941530123640526
+    },
+    "route without numbers": {
+     "log loss": 0.8718154575643308,
+     "ROC-AUC <30": 0.670493476765298,
+     "ROC-AUC NO": 0.6972517260007836,
+     "<30 against NO": 0.7261684882632389,
+     "<30 against >30": 0.6184172338077552,
+     ">30 against NO": 0.6939980066939873
+    },
+    "route without other medical": {
+     "log loss": 0.8719211028725912,
+     "ROC-AUC <30": 0.6693445720496396,
+     "ROC-AUC NO": 0.6968167158660865,
+     "<30 against NO": 0.7248120041082063,
+     "<30 against >30": 0.6177831596909565,
+     ">30 against NO": 0.6940186646041944
+    },
+    "route without payer": {
+     "log loss": 0.871943303192099,
+     "ROC-AUC <30": 0.6702329824382955,
+     "ROC-AUC NO": 0.6972193570654742,
+     "<30 against NO": 0.7260305424041106,
+     "<30 against >30": 0.6177847703788062,
+     ">30 against NO": 0.6940375309995486
+    },
+    "route without admission type and source": {
+     "log loss": 0.8719736184706054,
+     "ROC-AUC <30": 0.6693207099738837,
+     "ROC-AUC NO": 0.6970965137118726,
+     "<30 against NO": 0.7253148118026477,
+     "<30 against >30": 0.6163687456607303,
+     ">30 against NO": 0.6940159535507444
+    },
+    "no route, corrections shared by all not sent home": {
+     "log loss": 0.8718800919445907,
+     "ROC-AUC <30": 0.6643168748682992,
+     "ROC-AUC NO": 0.698767707183354,
+     "<30 against NO": 0.7225370883320927,
+     "<30 against >30": 0.6112709953161197,
+     ">30 against NO": 0.6971054446958413
+    },
+    "saved: route of destination only": {
+     "log loss": 0.8733469610447071,
+     "ROC-AUC <30": 0.6636163331328959,
+     "ROC-AUC NO": 0.6962297255299319,
+     "<30 against NO": 0.7205091353404688,
+     "<30 against >30": 0.6125285590295622,
+     ">30 against NO": 0.6943356993167131
+    },
+    "saved: corrections for each destination": {
+     "log loss": 0.8701125413887383,
+     "ROC-AUC <30": 0.6688807378876915,
+     "ROC-AUC NO": 0.7013634879322865,
+     "<30 against NO": 0.7274643854060425,
+     "<30 against >30": 0.6146519825113047,
+     ">30 against NO": 0.698525878162531
+    }
+   }
+  },
+  "fold 4": {
+   "chosen": {
+    "C of the route": 0.1,
+    "C of returning": 0.1,
+    "C of early return": 0.03
+   },
+   "tried": {
+    "None": {
+     "log loss": 0.8699728621939024,
+     "ROC-AUC <30": 0.6787272903441333
+    },
+    "0.01": {
+     "log loss": 0.8686298436900995,
+     "ROC-AUC <30": 0.6836869093795912
+    },
+    "0.03": {
+     "log loss": 0.8680937951966133,
+     "ROC-AUC <30": 0.6853086561854657
+    },
+    "0.1": {
+     "log loss": 0.8679242974819688,
+     "ROC-AUC <30": 0.6859537478453919
+    },
+    "0.3": {
+     "log loss": 0.8682585543196168,
+     "ROC-AUC <30": 0.6854548570536185
+    },
+    "1.0": {
+     "log loss": 0.8691938741586671,
+     "ROC-AUC <30": 0.6839077899659294
+    }
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.371035772929757
+   ],
+   "inner urgency": 0.4803098981655003,
+   "training loss by start": {
+    "small": 0.8590729736401588,
+    "middle": 0.8590729959387405,
+    "excess of early returns per destination": 0.8590730530962499
+   },
+   "converged": true,
+   "best freedom of these corrections": [
+    0.3,
+    0.3
+   ],
+   "average a, R, e by destination": {
+    "died, hospice, unknown or other": [
+     0.034080018656322035,
+     0.307733224452057,
+     0.1847295246003984
+    ],
+    "home": [
+     0.0008000453523313682,
+     0.4491579504951209,
+     0.19549938115129087
+    ],
+    "home with care": [
+     0.0012147555460570816,
+     0.5440600927251895,
+     0.22417281669840164
+    ],
+    "nursing facility": [
+     0.0797743593472429,
+     0.4440044527914968,
+     0.15294240371100934
+    ],
+    "other hospital": [
+     0.12435461797276859,
+     0.420080397770181,
+     0.15363117964550632
+    ],
+    "rehabilitation": [
+     0.22900764354212225,
+     0.3947912265388164,
+     0.14639066715148658
+    ]
+   },
+   "spread of a inside destinations: 10%, 50%, 90%, 99%": {
+    "died, hospice, unknown or other": [
+     0.0007015085223560712,
+     0.028130278556253156,
+     0.07642877293008503,
+     0.15284657536968474
+    ],
+    "home": [
+     0.000296475493269512,
+     0.0006658630613971134,
+     0.0014242704257600414,
+     0.0028921929791089936
+    ],
+    "home with care": [
+     0.00035645570243715346,
+     0.0008717027543448045,
+     0.0020362322419875028,
+     0.005942313440776715
+    ],
+    "nursing facility": [
+     0.028150828310656895,
+     0.06723645618421299,
+     0.14799060555057567,
+     0.24627588148839183
+    ],
+    "other hospital": [
+     0.006492662774217093,
+     0.10590250133369197,
+     0.24903705615596392,
+     0.457023328215659
+    ],
+    "rehabilitation": [
+     0.10315191918680965,
+     0.221699967219662,
+     0.35648197445545493,
+     0.5537154017281296
+    ]
+   },
+   "share of <30 patients expected to come by the route": 0.21303930204653407,
+   "ranking": {
+    "no route": {
+     "log loss": 0.8716448055281967,
+     "ROC-AUC <30": 0.6747575009889444,
+     "ROC-AUC NO": 0.6998040305649393,
+     "<30 against NO": 0.7327165535713667,
+     "<30 against >30": 0.6182062203139231,
+     ">30 against NO": 0.696201938937815
+    },
+    "route of all columns": {
+     "log loss": 0.8687722231981774,
+     "ROC-AUC <30": 0.6827461002610138,
+     "ROC-AUC NO": 0.7016539897174588,
+     "<30 against NO": 0.7404238953681263,
+     "<30 against >30": 0.6249049410155842,
+     ">30 against NO": 0.696696260013266
+    },
+    "chances of the route exchanged within destinations": {
+     "log loss": 0.8757348668984739,
+     "ROC-AUC <30": 0.6615331850699387,
+     "ROC-AUC NO": 0.6994765061840432,
+     "<30 against NO": 0.7232631155585509,
+     "<30 against >30": 0.6030659096549613,
+     ">30 against NO": 0.696696260013266
+    },
+    "route without recording": {
+     "log loss": 0.869887411565173,
+     "ROC-AUC <30": 0.6797356286471459,
+     "ROC-AUC NO": 0.7010534362860363,
+     "<30 against NO": 0.7378780237061239,
+     "<30 against >30": 0.6218630535142851,
+     ">30 against NO": 0.696732499027869
+    },
+    "route without all medical": {
+     "log loss": 0.869593039661254,
+     "ROC-AUC <30": 0.6810236638778799,
+     "ROC-AUC NO": 0.7008222454309725,
+     "<30 against NO": 0.7378035856243748,
+     "<30 against >30": 0.6265104752053557,
+     ">30 against NO": 0.696704277915054
+    },
+    "route without diagnoses": {
+     "log loss": 0.8695221008082357,
+     "ROC-AUC <30": 0.6805931751648461,
+     "ROC-AUC NO": 0.7012302879234,
+     "<30 against NO": 0.7380998501815823,
+     "<30 against >30": 0.6244066612253197,
+     ">30 against NO": 0.6967028201147288
+    },
+    "route without numbers": {
+     "log loss": 0.86864611279324,
+     "ROC-AUC <30": 0.6841192761914943,
+     "ROC-AUC NO": 0.70146389252051,
+     "<30 against NO": 0.7410668598783698,
+     "<30 against >30": 0.6273758239147046,
+     ">30 against NO": 0.6967188559183048
+    },
+    "route without other medical": {
+     "log loss": 0.8687688898877275,
+     "ROC-AUC <30": 0.6823313816881947,
+     "ROC-AUC NO": 0.7015776866480076,
+     "<30 against NO": 0.7399646704267568,
+     "<30 against >30": 0.6251986727032854,
+     ">30 against NO": 0.6967146885108538
+    },
+    "route without payer": {
+     "log loss": 0.8695081633310752,
+     "ROC-AUC <30": 0.681002235748428,
+     "ROC-AUC NO": 0.701375184498156,
+     "<30 against NO": 0.7388125415025781,
+     "<30 against >30": 0.6237422626541556,
+     ">30 against NO": 0.6967034064039901
+    },
+    "route without admission type and source": {
+     "log loss": 0.8689371245322376,
+     "ROC-AUC <30": 0.6825922511068592,
+     "ROC-AUC NO": 0.7015329663724904,
+     "<30 against NO": 0.7404615359437742,
+     "<30 against >30": 0.623823484786199,
+     ">30 against NO": 0.6967008394077654
+    },
+    "no route, corrections shared by all not sent home": {
+     "log loss": 0.869492823732781,
+     "ROC-AUC <30": 0.6770378512257011,
+     "ROC-AUC NO": 0.7008959786457081,
+     "<30 against NO": 0.7356966556422925,
+     "<30 against >30": 0.6185386109805893,
+     ">30 against NO": 0.696871449582768
+    },
+    "saved: route of destination only": {
+     "log loss": 0.8709177658037703,
+     "ROC-AUC <30": 0.6766801188370353,
+     "ROC-AUC NO": 0.7002930054679063,
+     "<30 against NO": 0.7344201987561252,
+     "<30 against >30": 0.6210141635781586,
+     ">30 against NO": 0.6967152906457706
+    },
+    "saved: corrections for each destination": {
+     "log loss": 0.8672195387369827,
+     "ROC-AUC <30": 0.6778785441584391,
+     "ROC-AUC NO": 0.7040634326606199,
+     "<30 against NO": 0.7386759642359979,
+     "<30 against >30": 0.6180182075370158,
+     ">30 against NO": 0.700092522783676
+    }
+   }
+  },
+  "fold 5": {
+   "chosen": {
+    "C of the route": 0.1,
+    "C of returning": 0.1,
+    "C of early return": 0.03
+   },
+   "tried": {
+    "None": {
+     "log loss": 0.871016401441458,
+     "ROC-AUC <30": 0.6766990422380025
+    },
+    "0.01": {
+     "log loss": 0.8697279672622127,
+     "ROC-AUC <30": 0.6813502819386867
+    },
+    "0.03": {
+     "log loss": 0.8691381822841943,
+     "ROC-AUC <30": 0.6828809378570742
+    },
+    "0.1": {
+     "log loss": 0.868932256493879,
+     "ROC-AUC <30": 0.6834803405399481
+    },
+    "0.3": {
+     "log loss": 0.8693036009891263,
+     "ROC-AUC <30": 0.6828425795787905
+    },
+    "1.0": {
+     "log loss": 0.8706466644788818,
+     "ROC-AUC <30": 0.6793799179939104
+    }
+   },
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.263114515168816
+   ],
+   "inner urgency": 0.47792686165387255,
+   "training loss by start": {
+    "small": 0.8595456541206538,
+    "middle": 0.8595456547769216,
+    "excess of early returns per destination": 0.8595457214251712
+   },
+   "converged": true,
+   "best freedom of these corrections": [
+    0.3,
+    0.3
+   ],
+   "average a, R, e by destination": {
+    "died, hospice, unknown or other": [
+     0.0359388317926595,
+     0.29159091216660893,
+     0.19001980006546024
+    ],
+    "home": [
+     0.000717688013196785,
+     0.4494145390920646,
+     0.19531315023291548
+    ],
+    "home with care": [
+     0.002224252606735028,
+     0.5420500090312934,
+     0.2261428183405347
+    ],
+    "nursing facility": [
+     0.07583762075766377,
+     0.4629145862691021,
+     0.16047606597189568
+    ],
+    "other hospital": [
+     0.12450931379949405,
+     0.42112688860926767,
+     0.15604546368917
+    ],
+    "rehabilitation": [
+     0.23376770388136756,
+     0.3910598116478515,
+     0.1490733020968383
+    ]
+   },
+   "spread of a inside destinations: 10%, 50%, 90%, 99%": {
+    "died, hospice, unknown or other": [
+     0.0006981059815920386,
+     0.028984120716158364,
+     0.08150610659205032,
+     0.16434079321961298
+    ],
+    "home": [
+     0.00026039134093688225,
+     0.0005952048847034752,
+     0.0012869252099000706,
+     0.0026971354078701203
+    ],
+    "home with care": [
+     0.0004632116615185698,
+     0.0011842747892978076,
+     0.0028256086161955085,
+     0.013103356930410879
+    ],
+    "nursing facility": [
+     0.023791761446788684,
+     0.0627631724669541,
+     0.13925513912990028,
+     0.26821659517681656
+    ],
+    "other hospital": [
+     0.018469181366232053,
+     0.09873927270599206,
+     0.2539878185706493,
+     0.4545971427215726
+    ],
+    "rehabilitation": [
+     0.0998236475974006,
+     0.2218040286606727,
+     0.38472785464239667,
+     0.5213226055372374
+    ]
+   },
+   "share of <30 patients expected to come by the route": 0.21603131286936472,
+   "ranking": {
+    "no route": {
+     "log loss": 0.8699529251750939,
+     "ROC-AUC <30": 0.6777510832555395,
+     "ROC-AUC NO": 0.6995811013642665,
+     "<30 against NO": 0.7353726639167872,
+     "<30 against >30": 0.6218549308345103,
+     ">30 against NO": 0.695787446923496
+    },
+    "route of all columns": {
+     "log loss": 0.8665500109231916,
+     "ROC-AUC <30": 0.6876046191499364,
+     "ROC-AUC NO": 0.70150572178985,
+     "<30 against NO": 0.7438721518910891,
+     "<30 against >30": 0.6326798662821429,
+     ">30 against NO": 0.6961415926264815
+    },
+    "chances of the route exchanged within destinations": {
+     "log loss": 0.8727710788508145,
+     "ROC-AUC <30": 0.6681897628370184,
+     "ROC-AUC NO": 0.6980665351732617,
+     "<30 against NO": 0.727255252161889,
+     "<30 against >30": 0.6148290553007405,
+     ">30 against NO": 0.6961415926264815
+    },
+    "route without recording": {
+     "log loss": 0.8676610197998709,
+     "ROC-AUC <30": 0.6840357141698153,
+     "ROC-AUC NO": 0.7008135564830115,
+     "<30 against NO": 0.7412936077034644,
+     "<30 against >30": 0.6271285232396933,
+     ">30 against NO": 0.6961622206274337
+    },
+    "route without all medical": {
+     "log loss": 0.8672871652706463,
+     "ROC-AUC <30": 0.6855992247170362,
+     "ROC-AUC NO": 0.7010338083565297,
+     "<30 against NO": 0.7419369195033029,
+     "<30 against >30": 0.6318452382317598,
+     ">30 against NO": 0.6961161007266871
+    },
+    "route without diagnoses": {
+     "log loss": 0.8667995886361874,
+     "ROC-AUC <30": 0.6867697993487786,
+     "ROC-AUC NO": 0.701582139624229,
+     "<30 against NO": 0.7434010169623426,
+     "<30 against >30": 0.631300516709457,
+     ">30 against NO": 0.6961996108595747
+    },
+    "route without numbers": {
+     "log loss": 0.8666876083303785,
+     "ROC-AUC <30": 0.6874185928248826,
+     "ROC-AUC NO": 0.701479677074819,
+     "<30 against NO": 0.7436097282011358,
+     "<30 against >30": 0.6328950790660421,
+     ">30 against NO": 0.6961569764889428
+    },
+    "route without other medical": {
+     "log loss": 0.866730943018688,
+     "ROC-AUC <30": 0.6870798332079135,
+     "ROC-AUC NO": 0.7011788906216425,
+     "<30 against NO": 0.7432072065970969,
+     "<30 against >30": 0.6327926331937775,
+     ">30 against NO": 0.6960997028918288
+    },
+    "route without payer": {
+     "log loss": 0.8670333151608435,
+     "ROC-AUC <30": 0.6856968201787992,
+     "ROC-AUC NO": 0.7011062294673578,
+     "<30 against NO": 0.7424155791256681,
+     "<30 against >30": 0.6302639785481401,
+     ">30 against NO": 0.6961731842039769
+    },
+    "route without admission type and source": {
+     "log loss": 0.8668563518918849,
+     "ROC-AUC <30": 0.6861062223236638,
+     "ROC-AUC NO": 0.701522692862225,
+     "<30 against NO": 0.742928099869318,
+     "<30 against >30": 0.6305054144172535,
+     ">30 against NO": 0.696104550947352
+    },
+    "no route, corrections shared by all not sent home": {
+     "log loss": 0.8679947831792422,
+     "ROC-AUC <30": 0.6795384804362566,
+     "ROC-AUC NO": 0.7013487093649486,
+     "<30 against NO": 0.7373431930581928,
+     "<30 against >30": 0.6238572124722804,
+     ">30 against NO": 0.6976007305924614
+    },
+    "saved: route of destination only": {
+     "log loss": 0.8688491330095149,
+     "ROC-AUC <30": 0.6810221838571097,
+     "ROC-AUC NO": 0.7003201951668523,
+     "<30 against NO": 0.7385132334113427,
+     "<30 against >30": 0.6247307546636953,
+     ">30 against NO": 0.6962126182242304
+    },
+    "saved: corrections for each destination": {
+     "log loss": 0.8655582122068044,
+     "ROC-AUC <30": 0.6861016550483597,
+     "ROC-AUC NO": 0.704110019261447,
+     "<30 against NO": 0.7440250714870646,
+     "<30 against >30": 0.6287477796386229,
+     ">30 against NO": 0.6989437211890239
+    }
+   }
+  },
+  "weights of the route in log-odds, without destination: average, lowest, highest fold": {
+   "payer_code_?": [
+    0.5686904194403437,
+    0.4742764238622087,
+    0.6585715465445231
+   ],
+   "weight_[100-125)": [
+    0.532700578207502,
+    0.48805020747469036,
+    0.5910246834997347
+   ],
+   "admission_type_id_6": [
+    0.5057581262369395,
+    0.4221364378701164,
+    0.5808990173499596
+   ],
+   "diag_1_296": [
+    0.4887246143519114,
+    0.3920887400707621,
+    0.6020555461637701
+   ],
+   "diag_1_V57": [
+    0.47511061541188776,
+    0.3850814112742797,
+    0.5425533070172619
+   ],
+   "diag_1_507": [
+    0.473497315552188,
+    0.3542988457017252,
+    0.5630261238353763
+   ],
+   "admission_source_id_4": [
+    0.4347303090095954,
+    0.390555516207471,
+    0.500818000250604
+   ],
+   "repaglinide_Up": [
+    0.39955622012081066,
+    0.3287173514769673,
+    0.4429097613719101
+   ],
+   "diag_1_434": [
+    0.39147889575313466,
+    0.3200399321048945,
+    0.4543501618611174
+   ],
+   "medical_specialty_Psychiatry": [
+    0.3823778021217391,
+    0.31331075674481323,
+    0.44710211487104407
+   ],
+   "medical_specialty_Pulmonology": [
+    0.36409683579259666,
+    0.30050229555882746,
+    0.4196087999753068
+   ],
+   "payer_code_UN": [
+    0.36205859422774,
+    0.26913028647361925,
+    0.44427111874537184
+   ],
+   "admission_source_id_1": [
+    0.32371532260975105,
+    0.2793088293273044,
+    0.3714400177822505
+   ],
+   "diag_1_682": [
+    0.31009846690513676,
+    0.21879998239074297,
+    0.3945434944695631
+   ],
+   "diag_2_440": [
+    0.3077503960097273,
+    0.24640349415061708,
+    0.3698661440329105
+   ],
+   "medical_specialty_PhysicalMedicineandRehabilitation": [
+    0.304199696992988,
+    0.2556364295023554,
+    0.41081997974150014
+   ],
+   "diag_3_785": [
+    0.3016528592086146,
+    0.1095638182169399,
+    0.5175036232930996
+   ],
+   "insulin_Down": [
+    0.28850449857838484,
+    0.24646465359332728,
+    0.32825674408327726
+   ],
+   "diag_2_433": [
+    0.2824054796931398,
+    0.20462463191097954,
+    0.36195829075055425
+   ],
+   "diag_3_357": [
+    0.2797415487051452,
+    0.12889032745300824,
+    0.3436472127105205
+   ],
+   "admission_type_id_5": [
+    -0.5751190068781751,
+    -0.6583036389499756,
+    -0.534325571052205
+   ],
+   "diag_1_410": [
+    -0.5423863088668452,
+    -0.5916385291910067,
+    -0.4808513064488767
+   ],
+   "medical_specialty_Orthopedics-Reconstructive": [
+    -0.4885638492564281,
+    -0.641921464388217,
+    -0.403648936306342
+   ],
+   "diag_2_410": [
+    -0.4407095301896279,
+    -0.5115297613381845,
+    -0.3319753130891418
+   ],
+   "diag_2_285": [
+    -0.43447321688859813,
+    -0.4922006690290602,
+    -0.3436051088189139
+   ],
+   "weight_?": [
+    -0.43192488287284886,
+    -0.47639961590357,
+    -0.3816491310370852
+   ],
+   "admission_source_id_5": [
+    -0.394572848596317,
+    -0.4697915435289443,
+    -0.34559298324751564
+   ],
+   "diag_2_411": [
+    -0.3656264404176106,
+    -0.4583619122667481,
+    -0.2671295569085993
+   ],
+   "diag_1_414": [
+    -0.3409107064568263,
+    -0.37958537941764803,
+    -0.2936208015586954
+   ],
+   "diag_2_425": [
+    -0.3394464393463672,
+    -0.420521953065031,
+    -0.2398044257371575
+   ],
+   "admission_source_id_17": [
+    -0.3272476745000841,
+    -0.45049293860423134,
+    -0.28568511328009893
+   ],
+   "age_[90-100)": [
+    -0.32214263347095007,
+    -0.36600193315375956,
+    -0.2923386605544514
+   ],
+   "diag_2_295": [
+    -0.3214214137958808,
+    -0.40727111984872577,
+    -0.1965472608862993
+   ],
+   "diag_3_276": [
+    -0.31802345982292046,
+    -0.4111937898785121,
+    -0.2749190658888331
+   ],
+   "diag_1_599": [
+    -0.3147455285989777,
+    -0.3868054952265046,
+    -0.2400232575616804
+   ]
+  },
+  "patients by chance of the route: rows, average chance, real shares of NO, >30, <30, <30 expected with route, without route": {
+   "0 to 0.01": [
+    68624,
+    0.0010015910146980425,
+    0.5443139426439729,
+    0.35840230823035674,
+    0.09728374912567032,
+    0.09637197106470383,
+    0.0978044538276798
+   ],
+   "0.01 to 0.05": [
+    7254,
+    0.032606746949684115,
+    0.5646539840088227,
+    0.329473393989523,
+    0.10587262200165426,
+    0.1022660710516975,
+    0.12519317499473417
+   ],
+   "0.05 to 0.1": [
+    8376,
+    0.07161379110821238,
+    0.5355778414517669,
+    0.3310649474689589,
+    0.13335721107927412,
+    0.1348363819001766,
+    0.1430001509175738
+   ],
+   "0.1 to 0.2": [
+    5112,
+    0.13853279835772137,
+    0.49471830985915494,
+    0.31846635367762127,
+    0.1868153364632238,
+    0.197485465332846,
+    0.17598343545829162
+   ],
+   "0.2 to 0.3": [
+    1487,
+    0.23937004914511054,
+    0.429724277067922,
+    0.2824478816408877,
+    0.2878278412911903,
+    0.2883112740469169,
+    0.22015742786928058
+   ],
+   "0.3 to 0.5": [
+    681,
+    0.3645506923653774,
+    0.3465491923641703,
+    0.2540381791483113,
+    0.39941262848751835,
+    0.4071360804744137,
+    0.2707030101000748
+   ],
+   "0.5 to 1.01": [
+    55,
+    0.5602143399668502,
+    0.2909090909090909,
+    0.18181818181818182,
+    0.5272727272727272,
+    0.5948991718604532,
+    0.3189491062234304
+   ]
+  },
+  "the 1,000 patients with the highest chance: share having the value, share among all not sent home": {
+   "diag_1": {
+    "434": [
+     0.223,
+     0.03192342655472969
+    ],
+    "715": [
+     0.105,
+     0.04063953799262072
+    ],
+    "820": [
+     0.082,
+     0.02467782471525587
+    ],
+    "V57": [
+     0.066,
+     0.01922357093203572
+    ],
+    "250.7": [
+     0.045,
+     0.01438425752633549
+    ]
+   },
+   "discharge_disposition_id": {
+    "22": [
+     0.594,
+     0.04788513983209454
+    ],
+    "3": [
+     0.116,
+     0.3370675364953746
+    ],
+    "2": [
+     0.095,
+     0.05061226672370461
+    ],
+    "5": [
+     0.09,
+     0.028634832361905782
+    ],
+    "28": [
+     0.081,
+     0.0034757499598951926
+    ]
+   },
+   "payer_code": {
+    "?": [
+     0.638,
+     0.40578043954868726
+    ],
+    "MC": [
+     0.196,
+     0.39428372814288004
+    ],
+    "SP": [
+     0.056,
+     0.035131811133094486
+    ],
+    "UN": [
+     0.026,
+     0.013796053686968611
+    ],
+    "CM": [
+     0.019,
+     0.019571145928025238
+    ]
+   },
+   "medical_specialty": {
+    "?": [
+     0.515,
+     0.5460403186995347
+    ],
+    "InternalMedicine": [
+     0.095,
+     0.12207903320678039
+    ],
+    "Family/GeneralPractice": [
+     0.07,
+     0.07761617025827496
+    ],
+    "Orthopedics": [
+     0.059,
+     0.025372974707234906
+    ],
+    "Surgery-General": [
+     0.054,
+     0.02914282658681354
+    ]
+   },
+   "admission_type_id": {
+    "1": [
+     0.488,
+     0.537538099566868
+    ],
+    "3": [
+     0.299,
+     0.1708197422597722
+    ],
+    "6": [
+     0.106,
+     0.05598631089246564
+    ],
+    "2": [
+     0.101,
+     0.1639217154162879
+    ],
+    "5": [
+     0.006,
+     0.0698091011175873
+    ]
+   },
+   "admission_source_id": {
+    "7": [
+     0.448,
+     0.5680979626757927
+    ],
+    "1": [
+     0.426,
+     0.25800759317683547
+    ],
+    "4": [
+     0.06,
+     0.035292230362012726
+    ],
+    "17": [
+     0.037,
+     0.08510240094112614
+    ],
+    "6": [
+     0.013,
+     0.018154109405914123
+    ]
+   },
+   "number_inpatient": {
+    "0": [
+     0.596,
+     0.6133361852307363
+    ],
+    "1": [
+     0.194,
+     0.21383883214801347
+    ],
+    "2": [
+     0.097,
+     0.08897919897331694
+    ],
+    "3": [
+     0.052,
+     0.04307256296454735
+    ],
+    "4": [
+     0.036,
+     0.019758301695096517
+    ]
+   }
+  },
+  "inside each destination: ROC-AUC <30, <30 against >30": {
+   "died, hospice, unknown or other": {
+    "no route": [
+     0.7357810715464075,
+     0.6091366161776202
+    ],
+    "route of all columns": [
+     0.7307570873835689,
+     0.6108498637429495
+    ],
+    "chances of the route exchanged within destinations": [
+     0.6806378010710388,
+     0.5609998521241313
+    ],
+    "route without recording": [
+     0.7306093753965636,
+     0.6113642605150306
+    ],
+    "route without all medical": [
+     0.7313063120225376,
+     0.6081733105181992
+    ],
+    "route without diagnoses": [
+     0.7313578335575239,
+     0.6073621057523713
+    ],
+    "route without numbers": [
+     0.7317712748407401,
+     0.6131018019730865
+    ],
+    "route without other medical": [
+     0.7289370828151569,
+     0.6074624500918943
+    ],
+    "route without payer": [
+     0.7305154691505291,
+     0.6126285991930203
+    ],
+    "route without admission type and source": [
+     0.7300466993223522,
+     0.6102203350444684
+    ],
+    "no route, corrections shared by all not sent home": [
+     0.7301225857211747,
+     0.6085947567441958
+    ],
+    "saved: route of destination only": [
+     0.7313408289129717,
+     0.6067515896655893
+    ],
+    "saved: corrections for each destination": [
+     0.7274871196162535,
+     0.6110484399095845
+    ]
+   },
+   "home": {
+    "no route": [
+     0.6698005917459801,
+     0.5944281462585034
+    ],
+    "route of all columns": [
+     0.6719054530609662,
+     0.5961747633836143
+    ],
+    "chances of the route exchanged within destinations": [
+     0.671862288095222,
+     0.5961133499293436
+    ],
+    "route without recording": [
+     0.6715801332639594,
+     0.5952721396529627
+    ],
+    "route without all medical": [
+     0.671861206145089,
+     0.5968858449176772
+    ],
+    "route without diagnoses": [
+     0.6719670354017313,
+     0.5965746183739196
+    ],
+    "route without numbers": [
+     0.6720310036847669,
+     0.5965111406881594
+    ],
+    "route without other medical": [
+     0.67183518282212,
+     0.5962908430280325
+    ],
+    "route without payer": [
+     0.671872744255087,
+     0.5959452126261132
+    ],
+    "route without admission type and source": [
+     0.6716908837788546,
+     0.5957859176279208
+    ],
+    "no route, corrections shared by all not sent home": [
+     0.6733470062762796,
+     0.5958428945249598
+    ],
+    "saved: route of destination only": [
+     0.6710054502026799,
+     0.5954213394294916
+    ],
+    "saved: corrections for each destination": [
+     0.6719325805382685,
+     0.5936900756679484
+    ]
+   },
+   "home with care": {
+    "no route": [
+     0.6390123622981798,
+     0.584258921832369
+    ],
+    "route of all columns": [
+     0.6502540406425896,
+     0.598382079765897
+    ],
+    "chances of the route exchanged within destinations": [
+     0.6508277207771734,
+     0.5994782091230829
+    ],
+    "route without recording": [
+     0.649065069649699,
+     0.5976393159803404
+    ],
+    "route without all medical": [
+     0.6487619244398826,
+     0.5962733512677622
+    ],
+    "route without diagnoses": [
+     0.6493532793489631,
+     0.5969467795143508
+    ],
+    "route without numbers": [
+     0.6501257517812064,
+     0.5986631070783668
+    ],
+    "route without other medical": [
+     0.6502202563872787,
+     0.5982738453517209
+    ],
+    "route without payer": [
+     0.6501012940674196,
+     0.5988732974917733
+    ],
+    "route without admission type and source": [
+     0.6500933371578677,
+     0.5981136092833189
+    ],
+    "no route, corrections shared by all not sent home": [
+     0.627317140109307,
+     0.5757628615377476
+    ],
+    "saved: route of destination only": [
+     0.6437897038373045,
+     0.5909695919985697
+    ],
+    "saved: corrections for each destination": [
+     0.643588857091687,
+     0.5888753311522666
+    ]
+   },
+   "nursing facility": {
+    "no route": [
+     0.5851337660317467,
+     0.5536468189463097
+    ],
+    "route of all columns": [
+     0.6066502244275462,
+     0.5843033030369574
+    ],
+    "chances of the route exchanged within destinations": [
+     0.5425141295795731,
+     0.5251970298639465
+    ],
+    "route without recording": [
+     0.5813384042761844,
+     0.5473931277369218
+    ],
+    "route without all medical": [
+     0.6074755226309987,
+     0.5925553863673215
+    ],
+    "route without diagnoses": [
+     0.6098285062436172,
+     0.5907713269540756
+    ],
+    "route without numbers": [
+     0.6062393337736967,
+     0.5836575640863019
+    ],
+    "route without other medical": [
+     0.6017741837307501,
+     0.5846005183672167
+    ],
+    "route without payer": [
+     0.5962291212494899,
+     0.5703253022337854
+    ],
+    "route without admission type and source": [
+     0.5986728227371819,
+     0.5724681907786943
+    ],
+    "no route, corrections shared by all not sent home": [
+     0.5952085451549125,
+     0.5657944951686338
+    ],
+    "saved: route of destination only": [
+     0.5802541408065865,
+     0.5495434713325345
+    ],
+    "saved: corrections for each destination": [
+     0.60374240542143,
+     0.5767602169551314
+    ]
+   },
+   "other hospital": {
+    "no route": [
+     0.6427146219038988,
+     0.6337998030813297
+    ],
+    "route of all columns": [
+     0.697942956454654,
+     0.6923467446882308
+    ],
+    "chances of the route exchanged within destinations": [
+     0.5454391430201762,
+     0.5552728889982881
+    ],
+    "route without recording": [
+     0.6905212111137574,
+     0.6853636841693054
+    ],
+    "route without all medical": [
+     0.6735875907139208,
+     0.6739611421282881
+    ],
+    "route without diagnoses": [
+     0.6701697517791144,
+     0.6677179251932823
+    ],
+    "route without numbers": [
+     0.6982530394258244,
+     0.6927383443167704
+    ],
+    "route without other medical": [
+     0.6998402166957836,
+     0.6974892869530193
+    ],
+    "route without payer": [
+     0.6927035132613749,
+     0.6839371426653389
+    ],
+    "route without admission type and source": [
+     0.6956951213079746,
+     0.6909621602873222
+    ],
+    "no route, corrections shared by all not sent home": [
+     0.6522217018653461,
+     0.6456400975642502
+    ],
+    "saved: route of destination only": [
+     0.6494778405225164,
+     0.6529420320664152
+    ],
+    "saved: corrections for each destination": [
+     0.6904610060007981,
+     0.6899342112624053
+    ]
+   },
+   "rehabilitation": {
+    "no route": [
+     0.5667464960881514,
+     0.5418468515979327
+    ],
+    "route of all columns": [
+     0.6325840535560284,
+     0.6313064725943114
+    ],
+    "chances of the route exchanged within destinations": [
+     0.5092305353741539,
+     0.5313170200049221
+    ],
+    "route without recording": [
+     0.599359710132339,
+     0.6195285307457019
+    ],
+    "route without all medical": [
+     0.5887564602889991,
+     0.5911428119396688
+    ],
+    "route without diagnoses": [
+     0.6267814266303504,
+     0.624679182927258
+    ],
+    "route without numbers": [
+     0.6227082648268674,
+     0.6220818830643744
+    ],
+    "route without other medical": [
+     0.6238483158266999,
+     0.6188737123369545
+    ],
+    "route without payer": [
+     0.6276360771077759,
+     0.6296232816510214
+    ],
+    "route without admission type and source": [
+     0.6294834250544433,
+     0.6342729318285694
+    ],
+    "no route, corrections shared by all not sent home": [
+     0.5837045608244352,
+     0.5622736701473122
+    ],
+    "saved: route of destination only": [
+     0.5446496708587454,
+     0.5657235523678936
+    ],
+    "saved: corrections for each destination": [
+     0.6405551040160817,
+     0.6302297577611364
+    ]
+   }
+  },
+  "slopes reproduced": {
+   "whether": {
+    "no route": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 460.4554214803056,
+     "by column": {
+      "earlier inpatient visits (log)": 125.68577117013571,
+      "earlier emergency visits (log)": 35.75268786294998,
+      "earlier outpatient visits (log)": 15.038155735870042,
+      "days in hospital": 10.81836694050294,
+      "number of diagnoses": 39.991975987460506,
+      "medications": 14.907586834561986,
+      "procedures": 6.678908526166928,
+      "lab tests": 13.280008332509201,
+      "age": 76.66017262044244,
+      "admitted as emergency": 4.6123562281323265,
+      "planned admission (elective)": 17.815762702349847,
+      "came from another facility": 28.753873158300514,
+      "insulin changed": 18.09459126647823,
+      "payer not recorded": 32.3242979714055,
+      "specialty not recorded": 20.04090614303947
+     },
+     "by destination": {
+      "home": 141.06875474691705,
+      "home with care": 53.63568313734907,
+      "nursing facility": 135.54960504958208,
+      "rehabilitation": 47.42985153800369,
+      "other hospital": 51.314747942646086,
+      "died, hospice, unknown or other": 31.45677906580763
+     },
+     "share of differences from home reproduced": 0.40894949129381625,
+     "weighted correlation with differences from home": 0.7921925530666453
+    },
+    "route of all columns": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 375.752337209978,
+     "by column": {
+      "earlier inpatient visits (log)": 111.5975652912519,
+      "earlier emergency visits (log)": 24.61222750017441,
+      "earlier outpatient visits (log)": 14.808323748426687,
+      "days in hospital": 10.63107546927052,
+      "number of diagnoses": 19.298119436471854,
+      "medications": 13.790387238453985,
+      "procedures": 6.847699788777659,
+      "lab tests": 12.206833140550346,
+      "age": 71.48056303122527,
+      "admitted as emergency": 2.3937467404301107,
+      "planned admission (elective)": 6.134363826019989,
+      "came from another facility": 18.610579303962243,
+      "insulin changed": 15.456394383553516,
+      "payer not recorded": 30.72995354220278,
+      "specialty not recorded": 17.154504769206774
+     },
+     "by destination": {
+      "home": 131.1880972029829,
+      "home with care": 46.67542782911414,
+      "nursing facility": 110.96112052305877,
+      "rehabilitation": 22.160417979540775,
+      "other hospital": 30.95156355197502,
+      "died, hospice, unknown or other": 33.81571012330644
+     },
+     "share of differences from home reproduced": 0.4836647879555388,
+     "weighted correlation with differences from home": 0.8484199962424698
+    },
+    "chances of the route exchanged within destinations": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 451.24869274901994,
+     "by column": {
+      "earlier inpatient visits (log)": 106.84585062445491,
+      "earlier emergency visits (log)": 30.408724265151875,
+      "earlier outpatient visits (log)": 13.422804846300561,
+      "days in hospital": 10.446335219734367,
+      "number of diagnoses": 33.58103701477879,
+      "medications": 14.929735940673767,
+      "procedures": 6.647776812017483,
+      "lab tests": 11.576032350951342,
+      "age": 84.28897954498397,
+      "admitted as emergency": 4.249076738490674,
+      "planned admission (elective)": 15.685767220233133,
+      "came from another facility": 24.107323907773072,
+      "insulin changed": 21.239257982320016,
+      "payer not recorded": 51.78106093795875,
+      "specialty not recorded": 22.03892934319718
+     },
+     "by destination": {
+      "home": 132.57304479213622,
+      "home with care": 46.321816882211394,
+      "nursing facility": 128.5893050139998,
+      "rehabilitation": 41.09458784197945,
+      "other hospital": 54.403793658489974,
+      "died, hospice, unknown or other": 48.2661445602031
+     },
+     "share of differences from home reproduced": 0.42412755877364916,
+     "weighted correlation with differences from home": 0.8429306946574763
+    },
+    "route without recording": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 402.29638157120485,
+     "by column": {
+      "earlier inpatient visits (log)": 110.49652077933608,
+      "earlier emergency visits (log)": 24.33234475157609,
+      "earlier outpatient visits (log)": 15.035629724477506,
+      "days in hospital": 12.237482380485888,
+      "number of diagnoses": 18.04004755673104,
+      "medications": 13.959150334786775,
+      "procedures": 7.788949945700604,
+      "lab tests": 12.567392571959315,
+      "age": 70.6802834629251,
+      "admitted as emergency": 3.4350718032497554,
+      "planned admission (elective)": 12.349069127294475,
+      "came from another facility": 20.543445446890875,
+      "insulin changed": 18.303053518179418,
+      "payer not recorded": 39.91997571860333,
+      "specialty not recorded": 22.6079644490086
+     },
+     "by destination": {
+      "home": 127.46385939461216,
+      "home with care": 49.04561935453291,
+      "nursing facility": 108.26265512924708,
+      "rehabilitation": 32.49189310713015,
+      "other hospital": 50.24699404538937,
+      "died, hospice, unknown or other": 34.78536054029319
+     },
+     "share of differences from home reproduced": 0.46856458043739574,
+     "weighted correlation with differences from home": 0.8396097984283889
+    },
+    "route without all medical": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 408.2454304510132,
+     "by column": {
+      "earlier inpatient visits (log)": 105.81525052386166,
+      "earlier emergency visits (log)": 31.66014264660175,
+      "earlier outpatient visits (log)": 14.28532037924899,
+      "days in hospital": 11.185690325263604,
+      "number of diagnoses": 32.616506400219166,
+      "medications": 15.667632019902285,
+      "procedures": 5.483038847981563,
+      "lab tests": 14.708350369866812,
+      "age": 76.98431661356346,
+      "admitted as emergency": 2.5735329314821693,
+      "planned admission (elective)": 5.404717959607444,
+      "came from another facility": 20.59236468124847,
+      "insulin changed": 21.203626103399056,
+      "payer not recorded": 31.03613718207203,
+      "specialty not recorded": 19.02880346669474
+     },
+     "by destination": {
+      "home": 130.9375862453549,
+      "home with care": 47.775846389181446,
+      "nursing facility": 128.398571150806,
+      "rehabilitation": 35.9045964778749,
+      "other hospital": 33.346218936382535,
+      "died, hospice, unknown or other": 31.882611251413405
+     },
+     "share of differences from home reproduced": 0.46042977510460026,
+     "weighted correlation with differences from home": 0.8292008895541562
+    },
+    "route without diagnoses": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 376.93581749849164,
+     "by column": {
+      "earlier inpatient visits (log)": 110.89344964196748,
+      "earlier emergency visits (log)": 23.918335405925642,
+      "earlier outpatient visits (log)": 14.423923155046472,
+      "days in hospital": 12.160380845320287,
+      "number of diagnoses": 16.731541959234157,
+      "medications": 14.423342280005658,
+      "procedures": 8.151713699768653,
+      "lab tests": 11.899412793802675,
+      "age": 71.06560484101556,
+      "admitted as emergency": 2.5126627435692916,
+      "planned admission (elective)": 6.257937586711241,
+      "came from another facility": 20.373094711266113,
+      "insulin changed": 15.75295795033325,
+      "payer not recorded": 30.325339429871434,
+      "specialty not recorded": 18.046120454653764
+     },
+     "by destination": {
+      "home": 131.4635980253641,
+      "home with care": 47.05131843467815,
+      "nursing facility": 111.14807716141102,
+      "rehabilitation": 21.45914651984581,
+      "other hospital": 33.69146580306875,
+      "died, hospice, unknown or other": 32.122211554123844
+     },
+     "share of differences from home reproduced": 0.4830280634485971,
+     "weighted correlation with differences from home": 0.8476731353929716
+    },
+    "route without numbers": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 386.0245758428968,
+     "by column": {
+      "earlier inpatient visits (log)": 105.07584942957472,
+      "earlier emergency visits (log)": 30.118201627243312,
+      "earlier outpatient visits (log)": 13.740810912541857,
+      "days in hospital": 11.189496903025288,
+      "number of diagnoses": 28.35459260580924,
+      "medications": 15.669844812030544,
+      "procedures": 5.981905336669467,
+      "lab tests": 14.157697536619187,
+      "age": 71.15800438471415,
+      "admitted as emergency": 2.3782567675486055,
+      "planned admission (elective)": 5.6889183743128715,
+      "came from another facility": 18.957656465655905,
+      "insulin changed": 15.436228504931357,
+      "payer not recorded": 30.447499219839308,
+      "specialty not recorded": 17.669612962381027
+     },
+     "by destination": {
+      "home": 130.6860642683464,
+      "home with care": 47.39048260401039,
+      "nursing facility": 114.06370342016078,
+      "rehabilitation": 29.306991223404292,
+      "other hospital": 31.70356968391765,
+      "died, hospice, unknown or other": 32.87376464305732
+     },
+     "share of differences from home reproduced": 0.47783553476045204,
+     "weighted correlation with differences from home": 0.8449453476639684
+    },
+    "route without other medical": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 390.44298847426467,
+     "by column": {
+      "earlier inpatient visits (log)": 114.87271975024949,
+      "earlier emergency visits (log)": 24.42046776034264,
+      "earlier outpatient visits (log)": 14.391298588128283,
+      "days in hospital": 10.725408245292362,
+      "number of diagnoses": 19.44411361872187,
+      "medications": 13.391867482422795,
+      "procedures": 7.04920483920111,
+      "lab tests": 12.5077669289072,
+      "age": 76.42047339567462,
+      "admitted as emergency": 2.480904111578258,
+      "planned admission (elective)": 6.3097775352366705,
+      "came from another facility": 18.698143464045604,
+      "insulin changed": 21.501827619709204,
+      "payer not recorded": 30.520008115405766,
+      "specialty not recorded": 17.709007019348743
+     },
+     "by destination": {
+      "home": 133.33409499512038,
+      "home with care": 46.813531551158626,
+      "nursing facility": 120.31462886358699,
+      "rehabilitation": 25.415005275048287,
+      "other hospital": 30.892372721558846,
+      "died, hospice, unknown or other": 33.673355067791505
+     },
+     "share of differences from home reproduced": 0.47377793457613954,
+     "weighted correlation with differences from home": 0.8376497663060114
+    },
+    "route without payer": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 383.661604812425,
+     "by column": {
+      "earlier inpatient visits (log)": 111.16338297975678,
+      "earlier emergency visits (log)": 23.66278584310275,
+      "earlier outpatient visits (log)": 15.023208298445642,
+      "days in hospital": 11.861904314649292,
+      "number of diagnoses": 17.744627298530027,
+      "medications": 13.681115171229182,
+      "procedures": 7.367054331565303,
+      "lab tests": 12.740692722236462,
+      "age": 70.65470418658454,
+      "admitted as emergency": 2.250216415324595,
+      "planned admission (elective)": 7.327831131903176,
+      "came from another facility": 18.670537300506236,
+      "insulin changed": 17.349972015147582,
+      "payer not recorded": 36.25571699126303,
+      "specialty not recorded": 17.907855812180475
+     },
+     "by destination": {
+      "home": 128.92590272691052,
+      "home with care": 48.253773667946135,
+      "nursing facility": 106.15863962644885,
+      "rehabilitation": 23.935372000868654,
+      "other hospital": 41.951099025999056,
+      "died, hospice, unknown or other": 34.43681776425188
+     },
+     "share of differences from home reproduced": 0.47949239729898196,
+     "weighted correlation with differences from home": 0.8507010349762615
+    },
+    "route without admission type and source": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 383.4293435857304,
+     "by column": {
+      "earlier inpatient visits (log)": 111.645764017158,
+      "earlier emergency visits (log)": 24.630900122599478,
+      "earlier outpatient visits (log)": 14.909573679465366,
+      "days in hospital": 10.416368540708557,
+      "number of diagnoses": 19.33189694495156,
+      "medications": 13.78110811694436,
+      "procedures": 6.9629695814310715,
+      "lab tests": 12.176526507122727,
+      "age": 70.83692100182392,
+      "admitted as emergency": 3.661029236350103,
+      "planned admission (elective)": 10.774313105924477,
+      "came from another facility": 19.987627159538945,
+      "insulin changed": 15.642924510183281,
+      "payer not recorded": 31.27472386289265,
+      "specialty not recorded": 17.39669719863592
+     },
+     "by destination": {
+      "home": 130.63805057839917,
+      "home with care": 47.23283874147007,
+      "nursing facility": 113.06752987922467,
+      "rehabilitation": 24.07484777367948,
+      "other hospital": 33.99144704458598,
+      "died, hospice, unknown or other": 34.42462956837104
+     },
+     "share of differences from home reproduced": 0.477818932049125,
+     "weighted correlation with differences from home": 0.8458250331412793
+    },
+    "no route, corrections shared by all not sent home": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 250.5197864593042,
+     "by column": {
+      "earlier inpatient visits (log)": 37.918117724058625,
+      "earlier emergency visits (log)": 12.073949386381052,
+      "earlier outpatient visits (log)": 13.891760405865515,
+      "days in hospital": 7.258404046875482,
+      "number of diagnoses": 32.106867477830754,
+      "medications": 12.100282755143201,
+      "procedures": 6.039786908794791,
+      "lab tests": 0.40215383336146715,
+      "age": 21.194478121411436,
+      "admitted as emergency": 4.729675579185691,
+      "planned admission (elective)": 16.71583923623509,
+      "came from another facility": 17.757462100231475,
+      "insulin changed": 17.910130819429778,
+      "payer not recorded": 32.963175992254875,
+      "specialty not recorded": 17.457702072245
+     },
+     "by destination": {
+      "home": 22.40402421470203,
+      "home with care": 53.659784057052214,
+      "nursing facility": 47.05826931615212,
+      "rehabilitation": 40.20717411060897,
+      "other hospital": 54.997080454984825,
+      "died, hospice, unknown or other": 32.19345430580405
+     },
+     "share of differences from home reproduced": 0.7282666653310929,
+     "weighted correlation with differences from home": 0.9112798894627797
+    },
+    "saved: route of destination only": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 434.5648600069903,
+     "by column": {
+      "earlier inpatient visits (log)": 108.4165233808916,
+      "earlier emergency visits (log)": 32.354702169171986,
+      "earlier outpatient visits (log)": 14.150037397462402,
+      "days in hospital": 10.235933954460302,
+      "number of diagnoses": 34.84389210653978,
+      "medications": 15.008556852266503,
+      "procedures": 6.669398413874874,
+      "lab tests": 12.645473416591992,
+      "age": 77.10283819775546,
+      "admitted as emergency": 3.9437119215051206,
+      "planned admission (elective)": 16.254319081957693,
+      "came from another facility": 24.33010055414895,
+      "insulin changed": 20.535809124521627,
+      "payer not recorded": 35.30475556350151,
+      "specialty not recorded": 22.76880787234043
+     },
+     "by destination": {
+      "home": 127.6156035231658,
+      "home with care": 50.700229748428924,
+      "nursing facility": 129.34199306932018,
+      "rehabilitation": 43.03183488717294,
+      "other hospital": 51.66216981593013,
+      "died, hospice, unknown or other": 32.21302896297223
+     },
+     "share of differences from home reproduced": 0.436751440826544,
+     "weighted correlation with differences from home": 0.8211153219686438
+    },
+    "saved: corrections for each destination": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 101.26689481696933,
+     "by column": {
+      "earlier inpatient visits (log)": 20.533546303260124,
+      "earlier emergency visits (log)": 7.651503234140714,
+      "earlier outpatient visits (log)": 14.49702984924015,
+      "days in hospital": 0.23868962994612203,
+      "number of diagnoses": 5.497831906163243,
+      "medications": 0.45020550536665893,
+      "procedures": 2.2188585272974604,
+      "lab tests": 0.505887419760613,
+      "age": 11.264092012725973,
+      "admitted as emergency": 1.6496645838383892,
+      "planned admission (elective)": 2.5798505983666162,
+      "came from another facility": 14.616904328166315,
+      "insulin changed": 3.3666307089604546,
+      "payer not recorded": 9.836074352677581,
+      "specialty not recorded": 6.360125857058918
+     },
+     "by destination": {
+      "home": 29.489996233616974,
+      "home with care": 9.619840220837148,
+      "nursing facility": 12.273796109845062,
+      "rehabilitation": 10.400572895238563,
+      "other hospital": 24.73481309531876,
+      "died, hospice, unknown or other": 14.747876262112829
+     },
+     "share of differences from home reproduced": 0.8235861378133852,
+     "weighted correlation with differences from home": 0.9786255175651617
+    }
+   },
+   "when": {
+    "no route": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 250.20860293647166,
+     "by column": {
+      "earlier inpatient visits (log)": 25.297327652308365,
+      "earlier emergency visits (log)": 21.078887809070146,
+      "earlier outpatient visits (log)": 7.970873208630755,
+      "days in hospital": 17.08015268619152,
+      "number of diagnoses": 21.15946028765855,
+      "medications": 7.7289073218157895,
+      "procedures": 9.231892647343109,
+      "lab tests": 3.0957421338963362,
+      "age": 12.93537315168296,
+      "admitted as emergency": 11.474481491413389,
+      "planned admission (elective)": 25.46712587331003,
+      "came from another facility": 17.83352732355483,
+      "insulin changed": 9.328179818043921,
+      "payer not recorded": 50.02230854850284,
+      "specialty not recorded": 10.504362983049115
+     },
+     "by destination": {
+      "home": 33.09863814819232,
+      "home with care": 29.978228463655277,
+      "nursing facility": 68.54478825936636,
+      "rehabilitation": 46.398315944439005,
+      "other hospital": 53.15880649249359,
+      "died, hospice, unknown or other": 19.029825628325106
+     },
+     "share of differences from home reproduced": 0.10310069060677045,
+     "weighted correlation with differences from home": 0.5548324811136468
+    },
+    "route of all columns": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 151.9099175974071,
+     "by column": {
+      "earlier inpatient visits (log)": 3.6608498927023043,
+      "earlier emergency visits (log)": 17.723249375323615,
+      "earlier outpatient visits (log)": 8.081831788394963,
+      "days in hospital": 16.143184217203906,
+      "number of diagnoses": 10.665165949056417,
+      "medications": 8.233632360082236,
+      "procedures": 9.870534746644157,
+      "lab tests": 4.530704623809067,
+      "age": 12.121663325926999,
+      "admitted as emergency": 4.338032694967447,
+      "planned admission (elective)": 11.959001151972581,
+      "came from another facility": 16.268126902976476,
+      "insulin changed": 9.021572994703348,
+      "payer not recorded": 10.08636046474499,
+      "specialty not recorded": 9.206007108898582
+     },
+     "by destination": {
+      "home": 14.700294903216024,
+      "home with care": 22.96719105258141,
+      "nursing facility": 35.76616842418258,
+      "rehabilitation": 26.821322065437485,
+      "other hospital": 30.862413347989825,
+      "died, hospice, unknown or other": 20.792527803999764
+     },
+     "share of differences from home reproduced": 0.561646993872621,
+     "weighted correlation with differences from home": 0.7273337578606943
+    },
+    "chances of the route exchanged within destinations": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 264.05306749185206,
+     "by column": {
+      "earlier inpatient visits (log)": 15.986926496638137,
+      "earlier emergency visits (log)": 16.71484174065072,
+      "earlier outpatient visits (log)": 7.755421031482147,
+      "days in hospital": 15.632397844152141,
+      "number of diagnoses": 14.13359497821962,
+      "medications": 7.373231416505679,
+      "procedures": 9.297962663521833,
+      "lab tests": 3.4713526652864752,
+      "age": 7.043901360112943,
+      "admitted as emergency": 14.192079693203366,
+      "planned admission (elective)": 23.405058864777132,
+      "came from another facility": 23.948496839412144,
+      "insulin changed": 9.514690495946523,
+      "payer not recorded": 81.44744945317497,
+      "specialty not recorded": 14.135661948768185
+     },
+     "by destination": {
+      "home": 14.936076626136728,
+      "home with care": 22.855403596167925,
+      "nursing facility": 82.44788670294172,
+      "rehabilitation": 46.87836497650152,
+      "other hospital": 67.5734415501707,
+      "died, hospice, unknown or other": 29.3618940399334
+     },
+     "share of differences from home reproduced": 0.32161617516894925,
+     "weighted correlation with differences from home": 0.5111166397533654
+    },
+    "route without recording": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 236.0361953113556,
+     "by column": {
+      "earlier inpatient visits (log)": 4.589168235572119,
+      "earlier emergency visits (log)": 17.180673098695493,
+      "earlier outpatient visits (log)": 8.786220076355356,
+      "days in hospital": 19.101717414579763,
+      "number of diagnoses": 11.635501158676869,
+      "medications": 7.450730487070571,
+      "procedures": 9.438627199985296,
+      "lab tests": 3.6538245191996253,
+      "age": 12.663209355705304,
+      "admitted as emergency": 9.291971568124666,
+      "planned admission (elective)": 13.410216001209237,
+      "came from another facility": 18.54023898570323,
+      "insulin changed": 9.583437086969493,
+      "payer not recorded": 78.85997505093711,
+      "specialty not recorded": 11.850685072571489
+     },
+     "by destination": {
+      "home": 21.500868316955916,
+      "home with care": 23.1372394424876,
+      "nursing facility": 72.7252218127875,
+      "rehabilitation": 30.56101529186021,
+      "other hospital": 65.63999966526544,
+      "died, hospice, unknown or other": 22.471850781998977
+     },
+     "share of differences from home reproduced": 0.3194927256519463,
+     "weighted correlation with differences from home": 0.4991774770013368
+    },
+    "route without all medical": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 155.9816902278294,
+     "by column": {
+      "earlier inpatient visits (log)": 4.915332455763251,
+      "earlier emergency visits (log)": 16.907813460991658,
+      "earlier outpatient visits (log)": 7.789138516254379,
+      "days in hospital": 16.39249062508931,
+      "number of diagnoses": 11.358845735754802,
+      "medications": 7.52990711212402,
+      "procedures": 9.897977983940464,
+      "lab tests": 3.087672164334132,
+      "age": 13.533510632445747,
+      "admitted as emergency": 5.568310827840369,
+      "planned admission (elective)": 12.472203278000624,
+      "came from another facility": 16.159678096361297,
+      "insulin changed": 9.204922539751864,
+      "payer not recorded": 11.584950082639994,
+      "specialty not recorded": 9.578936716537493
+     },
+     "by destination": {
+      "home": 14.412994228508959,
+      "home with care": 22.82316434718181,
+      "nursing facility": 28.990936439928227,
+      "rehabilitation": 39.226627268028025,
+      "other hospital": 34.788851374159236,
+      "died, hospice, unknown or other": 15.739116570023153
+     },
+     "share of differences from home reproduced": 0.4904856340236609,
+     "weighted correlation with differences from home": 0.714646122453758
+    },
+    "route without diagnoses": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 151.67623196893408,
+     "by column": {
+      "earlier inpatient visits (log)": 2.7802381434156915,
+      "earlier emergency visits (log)": 16.31179687751657,
+      "earlier outpatient visits (log)": 7.490733965079967,
+      "days in hospital": 17.64073533773923,
+      "number of diagnoses": 8.203006977839593,
+      "medications": 7.879099284044953,
+      "procedures": 9.341007482341222,
+      "lab tests": 4.981500492342569,
+      "age": 11.590001561111789,
+      "admitted as emergency": 5.1117131516785905,
+      "planned admission (elective)": 12.546497366798924,
+      "came from another facility": 17.18616174782085,
+      "insulin changed": 9.056689222261465,
+      "payer not recorded": 12.144545618267049,
+      "specialty not recorded": 9.41250474067561
+     },
+     "by destination": {
+      "home": 15.891269588165775,
+      "home with care": 22.5442965568717,
+      "nursing facility": 36.21254603475044,
+      "rehabilitation": 26.692049504676035,
+      "other hospital": 32.69853013481473,
+      "died, hospice, unknown or other": 17.637540149655397
+     },
+     "share of differences from home reproduced": 0.5178611697211712,
+     "weighted correlation with differences from home": 0.7186868816062931
+    },
+    "route without numbers": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 156.98557978230667,
+     "by column": {
+      "earlier inpatient visits (log)": 12.064881691019716,
+      "earlier emergency visits (log)": 16.17860435290307,
+      "earlier outpatient visits (log)": 8.208320468635579,
+      "days in hospital": 17.091274350871394,
+      "number of diagnoses": 9.087210610032017,
+      "medications": 7.112475749444948,
+      "procedures": 9.996124443490185,
+      "lab tests": 3.7106695021630216,
+      "age": 12.609870439789944,
+      "admitted as emergency": 4.417347224309777,
+      "planned admission (elective)": 12.508530677287343,
+      "came from another facility": 16.38786027726213,
+      "insulin changed": 9.202131808191485,
+      "payer not recorded": 9.276707422964638,
+      "specialty not recorded": 9.133570763941432
+     },
+     "by destination": {
+      "home": 15.256145956914997,
+      "home with care": 22.837162481274877,
+      "nursing facility": 35.427506597852336,
+      "rehabilitation": 33.20698502378193,
+      "other hospital": 30.97031218557137,
+      "died, hospice, unknown or other": 19.287467536911155
+     },
+     "share of differences from home reproduced": 0.5627108959263163,
+     "weighted correlation with differences from home": 0.7127476592758122
+    },
+    "route without other medical": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 156.51854252465034,
+     "by column": {
+      "earlier inpatient visits (log)": 3.246043960262635,
+      "earlier emergency visits (log)": 17.38065275478922,
+      "earlier outpatient visits (log)": 8.121204393702767,
+      "days in hospital": 16.158240276971917,
+      "number of diagnoses": 10.663954580654842,
+      "medications": 9.774806835202948,
+      "procedures": 9.887824383907093,
+      "lab tests": 3.9030130239679885,
+      "age": 14.14399886398104,
+      "admitted as emergency": 4.661377321288593,
+      "planned admission (elective)": 11.456936278092341,
+      "came from another facility": 15.797351849987821,
+      "insulin changed": 9.38296234059715,
+      "payer not recorded": 12.493644424484579,
+      "specialty not recorded": 9.446531236759421
+     },
+     "by destination": {
+      "home": 14.571575830818144,
+      "home with care": 23.121889105193024,
+      "nursing facility": 30.383389932300766,
+      "rehabilitation": 30.817040505520076,
+      "other hospital": 36.44053838078487,
+      "died, hospice, unknown or other": 21.18410877003347
+     },
+     "share of differences from home reproduced": 0.5350826827437023,
+     "weighted correlation with differences from home": 0.7160516285211778
+    },
+    "route without payer": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 206.57877162661296,
+     "by column": {
+      "earlier inpatient visits (log)": 3.896708354655629,
+      "earlier emergency visits (log)": 18.035579208569942,
+      "earlier outpatient visits (log)": 8.237573185101814,
+      "days in hospital": 18.175322718189445,
+      "number of diagnoses": 12.287003446806743,
+      "medications": 8.282020175803458,
+      "procedures": 9.404750144440609,
+      "lab tests": 4.552199137436036,
+      "age": 11.882717296259699,
+      "admitted as emergency": 5.338416889304311,
+      "planned admission (elective)": 11.705670439869412,
+      "came from another facility": 16.834254582418726,
+      "insulin changed": 8.394943973204262,
+      "payer not recorded": 59.53201690710846,
+      "specialty not recorded": 10.019595167444406
+     },
+     "by destination": {
+      "home": 18.806602847984987,
+      "home with care": 22.41978366699752,
+      "nursing facility": 68.92128824423354,
+      "rehabilitation": 25.40136617473215,
+      "other hospital": 49.62450409519692,
+      "died, hospice, unknown or other": 21.405226597467852
+     },
+     "share of differences from home reproduced": 0.40888843051109,
+     "weighted correlation with differences from home": 0.5883020691460641
+    },
+    "route without admission type and source": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 162.83824830602728,
+     "by column": {
+      "earlier inpatient visits (log)": 3.882095611042247,
+      "earlier emergency visits (log)": 17.57528121245829,
+      "earlier outpatient visits (log)": 8.117503997702768,
+      "days in hospital": 16.26073196433385,
+      "number of diagnoses": 11.299849454151751,
+      "medications": 8.038941435280325,
+      "procedures": 9.686224400049682,
+      "lab tests": 3.9301404126457355,
+      "age": 12.97151431043654,
+      "admitted as emergency": 9.11454552489982,
+      "planned admission (elective)": 12.598146268167449,
+      "came from another facility": 19.119345887573765,
+      "insulin changed": 9.362814769668285,
+      "payer not recorded": 11.18732761794991,
+      "specialty not recorded": 9.693785439666867
+     },
+     "by destination": {
+      "home": 15.328593120464518,
+      "home with care": 23.113973991836644,
+      "nursing facility": 36.889683118983214,
+      "rehabilitation": 26.094768658226716,
+      "other hospital": 39.215898512810455,
+      "died, hospice, unknown or other": 22.195330903705727
+     },
+     "share of differences from home reproduced": 0.49747267417311997,
+     "weighted correlation with differences from home": 0.7001161553293752
+    },
+    "no route, corrections shared by all not sent home": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 183.93611425764243,
+     "by column": {
+      "earlier inpatient visits (log)": 13.055864233587755,
+      "earlier emergency visits (log)": 17.988001529910342,
+      "earlier outpatient visits (log)": 8.108777348379228,
+      "days in hospital": 8.075323743083025,
+      "number of diagnoses": 18.61958597828905,
+      "medications": 7.0424356277812645,
+      "procedures": 9.139087771883826,
+      "lab tests": 2.876425761120096,
+      "age": 11.734727203762949,
+      "admitted as emergency": 2.0574317529404,
+      "planned admission (elective)": 24.65095182831778,
+      "came from another facility": 17.468164917144698,
+      "insulin changed": 8.186145886523084,
+      "payer not recorded": 24.313133354096017,
+      "specialty not recorded": 10.620057320822944
+     },
+     "by destination": {
+      "home": 5.766459474772903,
+      "home with care": 36.82096944934562,
+      "nursing facility": 38.214953334679045,
+      "rehabilitation": 43.72561703948031,
+      "other hospital": 41.5694407814057,
+      "died, hospice, unknown or other": 17.83867417795887
+     },
+     "share of differences from home reproduced": 0.3737881269210671,
+     "weighted correlation with differences from home": 0.7252011327673304
+    },
+    "saved: route of destination only": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 233.19704504652407,
+     "by column": {
+      "earlier inpatient visits (log)": 4.071854591296834,
+      "earlier emergency visits (log)": 16.92775976088756,
+      "earlier outpatient visits (log)": 8.431127469015905,
+      "days in hospital": 17.04137316470673,
+      "number of diagnoses": 15.443073840300535,
+      "medications": 6.7141989107532,
+      "procedures": 8.769905802274737,
+      "lab tests": 3.0330443886304543,
+      "age": 13.521788170182319,
+      "admitted as emergency": 11.759760857623574,
+      "planned admission (elective)": 21.654692413370473,
+      "came from another facility": 19.29960410127001,
+      "insulin changed": 10.45992252651846,
+      "payer not recorded": 64.57413247837813,
+      "specialty not recorded": 11.494806571315143
+     },
+     "by destination": {
+      "home": 23.56551354094124,
+      "home with care": 26.282658962133247,
+      "nursing facility": 62.39014436966064,
+      "rehabilitation": 42.55755820785231,
+      "other hospital": 60.84948309279893,
+      "died, hospice, unknown or other": 17.551686873137697
+     },
+     "share of differences from home reproduced": 0.21467714264201976,
+     "weighted correlation with differences from home": 0.48939846029690776
+    },
+    "saved: corrections for each destination": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 77.79807801488279,
+     "by column": {
+      "earlier inpatient visits (log)": 2.756046516893889,
+      "earlier emergency visits (log)": 10.03831056912344,
+      "earlier outpatient visits (log)": 3.952549553419119,
+      "days in hospital": 6.500496940674327,
+      "number of diagnoses": 1.458364511141716,
+      "medications": 1.9209075359504832,
+      "procedures": 2.402893678812169,
+      "lab tests": 2.4218663360736317,
+      "age": 9.206031574856546,
+      "admitted as emergency": 4.228765127831953,
+      "planned admission (elective)": 7.064382498875896,
+      "came from another facility": 12.386826030582402,
+      "insulin changed": 1.7604511202743844,
+      "payer not recorded": 8.481921770530187,
+      "specialty not recorded": 3.2182642498426515
+     },
+     "by destination": {
+      "home": 8.212618098887788,
+      "home with care": 5.681502164102851,
+      "nursing facility": 6.753155164608631,
+      "rehabilitation": 18.701803901402705,
+      "other hospital": 32.702304413373824,
+      "died, hospice, unknown or other": 5.746694272506993
+     },
+     "share of differences from home reproduced": 0.6060487714595799,
+     "weighted correlation with differences from home": 0.9078776973207541
+    }
+   }
+  },
+  "effects that truly reverse": {
+   "whether": {
+    "cells (column, destination number, difference from home)": [
+     [
+      "earlier outpatient visits (log)",
+      5,
+      -0.13272000635064388
+     ],
+     [
+      "days in hospital",
+      2,
+      -0.08294307095139836
+     ],
+     [
+      "number of diagnoses",
+      3,
+      -0.2460645600169744
+     ],
+     [
+      "medications",
+      1,
+      -0.08110252557454325
+     ],
+     [
+      "medications",
+      5,
+      -0.09503889642277435
+     ],
+     [
+      "procedures",
+      2,
+      0.05828616103243652
+     ],
+     [
+      "lab tests",
+      1,
+      -0.06586295039259027
+     ],
+     [
+      "lab tests",
+      2,
+      -0.04728396001925921
+     ],
+     [
+      "lab tests",
+      5,
+      -0.11479668804593296
+     ],
+     [
+      "age",
+      2,
+      -0.2929831631978922
+     ],
+     [
+      "age",
+      5,
+      -0.45525481628826514
+     ],
+     [
+      "planned admission (elective)",
+      3,
+      0.4021516113062098
+     ],
+     [
+      "came from another facility",
+      4,
+      0.8589027192652645
+     ],
+     [
+      "payer not recorded",
+      1,
+      -0.22739057598320486
+     ]
+    ],
+    "no route": 0.4158382180468955,
+    "route of all columns": 0.4652481944360909,
+    "chances of the route exchanged within destinations": 0.41846000082414414,
+    "route without recording": 0.4588560646507641,
+    "route without all medical": 0.44155001461599996,
+    "route without diagnoses": 0.46509727897650144,
+    "route without numbers": 0.4578789498683109,
+    "route without other medical": 0.45608048904332066,
+    "route without payer": 0.46655083361999555,
+    "route without admission type and source": 0.4622279062836885,
+    "no route, corrections shared by all not sent home": 0.679844872547081,
+    "saved: route of destination only": 0.43096310075830857,
+    "saved: corrections for each destination": 0.7790058537145665
+   },
+   "when": {
+    "cells (column, destination number, difference from home)": [
+     [
+      "earlier emergency visits (log)",
+      3,
+      -0.43034972989612474
+     ],
+     [
+      "earlier outpatient visits (log)",
+      5,
+      0.1525562267015996
+     ],
+     [
+      "days in hospital",
+      1,
+      -0.15153120261731606
+     ],
+     [
+      "days in hospital",
+      4,
+      -0.1593321428107511
+     ],
+     [
+      "number of diagnoses",
+      2,
+      -0.14134940203162188
+     ],
+     [
+      "number of diagnoses",
+      3,
+      -0.20306564651753004
+     ],
+     [
+      "procedures",
+      1,
+      0.12408393009426255
+     ],
+     [
+      "age",
+      5,
+      0.148726099179931
+     ],
+     [
+      "admitted as emergency",
+      2,
+      0.2352986034225785
+     ],
+     [
+      "admitted as emergency",
+      5,
+      0.32967155987824664
+     ],
+     [
+      "insulin changed",
+      2,
+      -0.17631844021534754
+     ],
+     [
+      "payer not recorded",
+      2,
+      0.46611196478049377
+     ],
+     [
+      "payer not recorded",
+      4,
+      0.5738605516284764
+     ],
+     [
+      "specialty not recorded",
+      3,
+      0.4183786002011553
+     ]
+    ],
+    "no route": 0.07861223578034755,
+    "route of all columns": 0.5303068431867268,
+    "chances of the route exchanged within destinations": 0.12301155952474196,
+    "route without recording": 0.17653990018964358,
+    "route without all medical": 0.41956774532190794,
+    "route without diagnoses": 0.4978651010451541,
+    "route without numbers": 0.4587278160530552,
+    "route without other medical": 0.523961904842306,
+    "route without payer": 0.28810738280837006,
+    "route without admission type and source": 0.47695810108114584,
+    "no route, corrections shared by all not sent home": 0.37291766530238324,
+    "saved: route of destination only": 0.07595140563650797,
+    "saved: corrections for each destination": 0.6174780108927957
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.004849731094392129,
+    -0.0011759447113312005,
+    -0.011052853679471952,
+    0.004671256134148871,
+    -0.009611205823229163
+   ],
+   "recall NO": [
+    0.011243922204213885,
+    -0.004662477194405046,
+    0.023799878468705682,
+    -0.010840932117527902,
+    0.03636179479388235
+   ],
+   "F1 NO": [
+    0.004404695468032349,
+    -0.003149911711605391,
+    0.008299842205309327,
+    -0.0038566801948182183,
+    0.01623404052228128
+   ],
+   "F2 NO": [
+    0.008749162732854865,
+    -0.004104736458315661,
+    0.018002687341645007,
+    -0.008211233955605302,
+    0.028897643169948917
+   ],
+   "ROC-AUC NO": [
+    0.0012597663196688424,
+    -0.00019833967710969347,
+    0.0010591634689627316,
+    0.0013610022625529794,
+    0.0011855266229978678
+   ],
+   "precision >30": [
+    0.004586762573130898,
+    6.847104478452382e-05,
+    0.0022138779504120576,
+    -0.003055434079631769,
+    0.011955412095855766
+   ],
+   "recall >30": [
+    0.006406250000000002,
+    0.024165887121920804,
+    0.0007827175954915333,
+    -0.013137316233969354,
+    -0.02315032066322542
+   ],
+   "F1 >30": [
+    0.005566483351581164,
+    0.01270736256881172,
+    0.0014637447292604744,
+    -0.00840359097150467,
+    -0.006858100285885127
+   ],
+   "F2 >30": [
+    0.006085729922361005,
+    0.01971521545681737,
+    0.0010473153122523837,
+    -0.01131231189854437,
+    -0.016908259304136142
+   ],
+   "ROC-AUC >30": [
+    -0.00025326257861624235,
+    6.838662156916087e-05,
+    -0.0008701402204247533,
+    -5.089815351677629e-05,
+    0.0005444094212923023
+   ],
+   "precision <30": [
+    0.01391434959719462,
+    0.008961261449489943,
+    0.016880712928186797,
+    0.002897752382179125,
+    0.012882801940359595
+   ],
+   "recall <30": [
+    -0.0014612761811982344,
+    -0.014548981571289976,
+    -0.021558059774620275,
+    0.042584434654919234,
+    0.004398826979472137
+   ],
+   "F1 <30": [
+    0.011459980622553712,
+    0.0031793895614264933,
+    0.006920597671940698,
+    0.014512632783857504,
+    0.011654356733516558
+   ],
+   "F2 <30": [
+    0.0062146121967877055,
+    -0.004897502949649635,
+    -0.006322787836143373,
+    0.028050537415095722,
+    0.008690755388735538
+   ],
+   "ROC-AUC <30": [
+    0.00392912547098756,
+    0.003795723242861926,
+    0.007043319489513089,
+    0.006065996471822377,
+    0.006582435292826649
+   ],
+   "macro-F1": [
+    0.0071437198140557046,
+    0.004245613472877607,
+    0.005561394868836889,
+    0.0007507872058448717,
+    0.007010098989970959
+   ],
+   "accuracy": [
+    0.008130968622100943,
+    0.004307054846799718,
+    0.01070862700103814,
+    -0.005680887092369025,
+    0.012013979903888194
+   ],
+   "urgency": [
+    0.005395263672133721,
+    0.0015533159691856202,
+    0.0011469330328087723,
+    0.005263422082924296,
+    0.006022231875043915
+   ]
+  },
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.005064167623263338,
+    0.0073140970968403884,
+    -0.015075936407501822,
+    0.0002836987971974736,
+    -0.007769010998741277
+   ],
+   "recall NO": [
+    0.005571312803889783,
+    -0.032029191161564996,
+    0.03696576868543655,
+    -0.002532928064842954,
+    0.01873797224754381
+   ],
+   "F1 NO": [
+    0.001017025944313632,
+    -0.014303983323794123,
+    0.014195863413150378,
+    -0.001280598108707065,
+    0.00690869455713361
+   ],
+   "F2 NO": [
+    0.00390298219554297,
+    -0.025351740036448245,
+    0.028523708468350173,
+    -0.002064731915345508,
+    0.014305608192731634
+   ],
+   "ROC-AUC NO": [
+    0.0014047907382243041,
+    9.133717917320094e-05,
+    0.0008237016926984086,
+    0.0018499591525195092,
+    0.0007393818547335451
+   ],
+   "precision >30": [
+    0.00381421514564545,
+    -0.010940176421250891,
+    0.00628024121123788,
+    -0.0012628904820340403,
+    0.004088842756320488
+   ],
+   "recall >30": [
+    0.01921874999999995,
+    0.03523542251325229,
+    0.015497808390732615,
+    0.006568658116984649,
+    0.013608634443923018
+   ],
+   "F1 >30": [
+    0.012193961938855025,
+    0.013838526000128804,
+    0.011184662481025065,
+    0.0029702550686847573,
+    0.009469323199201352
+   ],
+   "F2 >30": [
+    0.016554949762920546,
+    0.02704262529587642,
+    0.013838249378418044,
+    0.005198325075608579,
+    0.01208041550096145
+   ],
+   "ROC-AUC >30": [
+    0.00018603249475890316,
+    -0.0009019008552928476,
+    -0.0016696749123867871,
+    0.0015032087629579527,
+    -0.0005195663040030718
+   ],
+   "precision <30": [
+    0.018705719340136456,
+    0.003503936529733548,
+    0.022808203611775046,
+    0.008434505005360415,
+    0.016400022961239158
+   ],
+   "recall <30": [
+    -0.003409644422795899,
+    0.0,
+    -0.0489955903968643,
+    0.007831620166421971,
+    -0.022971652003910104
+   ],
+   "F1 <30": [
+    0.015213531568288696,
+    0.0027270724292704496,
+    0.005229486097722891,
+    0.008885371702637923,
+    0.008110076271511224
+   ],
+   "F2 <30": [
+    0.0077045421641980805,
+    0.001504776461451307,
+    -0.01930673614345596,
+    0.008625252093443836,
+    -0.005272070274301488
+   ],
+   "ROC-AUC <30": [
+    0.005479665942015544,
+    0.005536417733314036,
+    0.008455189100623262,
+    0.008108982021799438,
+    0.009617419780316605
+   ],
+   "macro-F1": [
+    0.009474839817152358,
+    0.0007538717018684138,
+    0.010203337330632778,
+    0.003525009554205205,
+    0.008162698009282154
+   ],
+   "accuracy": [
+    0.009331514324693035,
+    -0.004906771344455274,
+    0.01988745014478499,
+    0.0018025891735401478,
+    0.012287024901703858
+   ],
+   "urgency": [
+    0.006971843349122209,
+    0.0003464397125953478,
+    0.0020245965835730684,
+    0.0034383030178072316,
+    0.0037019824940111024
+   ]
+  },
+  "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.001548306640222763,
+    0.005954635106192097,
+    -0.007480699186569573,
+    -0.006921917841467451,
+    -0.00013974381615200482
+   ],
+   "recall NO": [
+    -0.015498379254457073,
+    -0.03385363875937564,
+    0.0028357302005266316,
+    0.01499493414387032,
+    -0.015395523143927892
+   ],
+   "F1 NO": [
+    -0.009417201970908007,
+    -0.015913036141200876,
+    -0.0018643823777426682,
+    0.005454586334305178,
+    -0.008337374361891747
+   ],
+   "F2 NO": [
+    -0.01324970342940901,
+    -0.027093805695672768,
+    0.0010542156999696628,
+    0.011468984901136237,
+    -0.012697141602331152
+   ],
+   "ROC-AUC NO": [
+    -0.003500670405393591,
+    -0.003349328859477696,
+    -0.004074616956184274,
+    -0.0024094789691616603,
+    -0.002604303472683367
+   ],
+   "precision >30": [
+    -0.007751093654872754,
+    -0.012164171820003566,
+    -0.002504412442930648,
+    0.001749753887617278,
+    -0.007734482321879177
+   ],
+   "recall >30": [
+    0.015312499999999951,
+    0.03445587776738385,
+    0.023638071383844717,
+    -0.024241476384110117,
+    0.012670107930549013
+   ],
+   "F1 >30": [
+    0.004859904181264751,
+    0.012860520094562677,
+    0.011637668685557712,
+    -0.011798542772060439,
+    0.003853183715429309
+   ],
+   "F2 >30": [
+    0.01136190254013747,
+    0.02618863173140329,
+    0.01906966194386206,
+    -0.01938932948324723,
+    0.009424242329734378
+   ],
+   "ROC-AUC >30": [
+    -0.003252358490566043,
+    -0.002756129856783418,
+    -0.0037620238955173857,
+    -0.0031294421832815944,
+    -0.0017296479060973091
+   ],
+   "precision <30": [
+    0.007634019715598073,
+    0.0015000805739950884,
+    0.013602746776770258,
+    0.00826265005963614,
+    0.0045154474371216224
+   ],
+   "recall <30": [
+    0.002922552362396469,
+    -0.002909796314257973,
+    -0.029397354238118567,
+    0.019579050416054844,
+    0.003421309872922773
+   ],
+   "F1 <30": [
+    0.007123498595013489,
+    0.00034285539189565784,
+    0.0022014137527641142,
+    0.011912822683030067,
+    0.004548822710257694
+   ],
+   "F2 <30": [
+    0.005491444014489422,
+    -0.0011746115191659245,
+    -0.012573245998487026,
+    0.015716682092887235,
+    0.004146589070945728
+   ],
+   "ROC-AUC <30": [
+    -0.00029500321135900176,
+    0.0010821475297713157,
+    0.0017789599280426671,
+    0.004867556102574611,
+    0.001502964101576798
+   ],
+   "macro-F1": [
+    0.0008554002684567075,
+    -0.0009032202182475135,
+    0.003991566686859627,
+    0.0018562887484249724,
+    2.1544021265140767e-05
+   ],
+   "accuracy": [
+    -0.002673942701227894,
+    -0.006487842111002062,
+    0.006501666393487482,
+    0.0018025891735401478,
+    -0.003494975972040182
+   ],
+   "urgency": [
+    0.0003113820749487406,
+    -0.0014090425219346892,
+    -0.0009333198968907719,
+    0.00312424188504401,
+    -0.00011253385850551467
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6835224398108468,
+   "recall NO": 0.6132899540380758,
+   "F1 NO": 0.6464280775711619,
+   "F2 NO": 0.6261132104123883,
+   "ROC-AUC NO": 0.7020806471530298,
+   "precision >30": 0.4706097934081142,
+   "recall >30": 0.4414211237466913,
+   "F1 >30": 0.4554519115871507,
+   "F2 >30": 0.4469073313392693,
+   "ROC-AUC >30": 0.6630785076305801,
+   "precision <30": 0.22498046578190073,
+   "recall <30": 0.3799487465218843,
+   "F1 <30": 0.28241433275008065,
+   "F2 <30": 0.3337341206972704,
+   "ROC-AUC <30": 0.6852156669987842,
+   "macro-F1": 0.4614314406361311,
+   "accuracy": 0.5271702249317489,
+   "urgency": 0.4785380366185277
+  },
+  "training urgency": 0.49647372249424393,
+  "urgency differences": {
+   "logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.003876233326419265,
+   "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0032966330314217916,
+   "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.000196145536532355
+  }
+ },
+ "number_of_models": 87,
+ "margin": 0.014277133474370927
+}

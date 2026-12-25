@@ -6133,3 +6133,268 @@ Not needed now. The first exploration and this one support the choice of the joi
 
 ### Ideas this raises
 - Use the neutral smoothing in the final model. It costs nothing on known ways, and protects against values never counted.
+
+## logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties), 3 (logistic regression, maximum likelihood, cut-offs), 5 (model selection)
+**Compared with:** logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Hidden route of early returns
+**Researcher was in:** BROAD
+**Motivated by:** `two_hidden_routes_give_no_gain__by_controls_for_the_freed_planned_route_and_nested_selection`: the route raised ROC-AUC of `<30` by 0.0070, but its chance was 0.002 at home and 0.23 after rehabilitation, and freeing the penalty of the destination alone gave all of the gain. One number per destination might be enough. This comes before adding the route to stronger models, because it decides what would be added.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher than that of two separate questions on every fold, although the route holds only the destination.
+- Why we expect it:
+  - (1) Dilution. A column that raises relapse adds mostly late returns, so it lowers the early share among returning patients. A constant chance could therefore reverse effects on when.
+  - (2) It must be a route of its own that adds patients to both questions. A floor under the chance of an early return, blind to the risk of relapse, cannot do this.
+- What result would prove it wrong: an equal or lower ROC-AUC of `<30` on any fold. Reason 1 is wrong if the reproduced share of reversed effects on when does not lose at least half of its rise once the risk of relapse is replaced by its average per destination. Reason 2 is wrong if the floor gives at least half of the gain.
+
+### Setup
+- Input features: all columns. Numbers are standardised, text and codes are one-hot encoded. `?` is a category of its own, and values seen under 50 times are merged.
+- Model: P(NO) = (1-a)(1-R), P(>30) = (1-a)R(1-e), P(<30) = a + (1-a)Re. R (relapse) and e (a relapse is early) are logistic regressions on all columns. a (always early) is a logistic regression on the discharge destination only.
+- Training choices: maximum likelihood by gradient descent with curvature (L-BFGS), and one L2 penalty per part. The search has three starts at the weakest penalty of the route and then moves to stronger ones; the lowest training loss wins.
+- Rows used: all.
+- **Corrected twice.** The first two runs left the route at 0. The first used a single start. The second tried all starts only at the strongest penalty, from where weaker penalties never left 0. Both faults showed in the training loss: other starts reached a lower one. The hypothesis was not changed. These results replace the earlier ones.
+
+### Model selection
+- What was being chosen: C of returning, C of early return, C of the route, and the class factors.
+- Values tried: C of returning and of early return 0.01, 0.03, 0.1, chosen without a route. C of the route 0.1, 1, 10.
+- How the winner was picked: log loss on 3 inner splits. Factors by inner urgency.
+- Winner in each of the 5 folds: returning 0.1, early return 0.03, route 10, the same in all folds. Two winners are at an edge: returning at 0.1 and the route at 10. For the route, inner log loss at 1 and 10 differs by less than 0.0001 on every fold. The ranges were not widened.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.475 | 0.482 | 0.479 | 0.470 | 0.472 | 0.470 |
+| Urgency score, training | 0.489 | - | - | - | - | - |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | +0.002 | -0.001 | +0.001 | -0.002 | -0.002 |
+| ROC-AUC <30, validation | 0.680 | 0.689 | 0.688 | 0.664 | 0.677 | 0.681 |
+| ROC-AUC <30, training | 0.697 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.002 | +0.001 | +0.002 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.688 | 0.602 | 0.642 | - | 0.701 |
+| >30 | 0.467 | 0.442 | 0.455 | - | 0.663 |
+| <30 | 0.214 | 0.378 | 0.273 | 0.327 | 0.680 |
+
+Macro-F1: 0.456. Accuracy: 0.521.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,717 | 12,680 | 6,958 |
+| >30 | 10,561 | 14,152 | 7,276 |
+| <30 | 2,925 | 3,446 | 3,874 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rose on all folds, by 0.0014 to 0.0030.
+- **Reason: Partly confirmed.** It must be a route of its own, but dilution weakens effects on when instead of reversing them.
+
+### Explanation
+- Reason 1: dilution by a constant chance reverses effects on when.
+  Test: share of the truly reversed effects on when that is reproduced, with and without the risk of relapse in the early share.
+  Result: rejected. The share does not rise at all: 0.079 without a route, 0.076 with it. A route with all columns reaches 0.469.
+- What dilution does instead: it weakens effects.
+  Test: slope of earlier inpatient visits on when, in patients sent to a nursing facility.
+  Result: 0.069 in the data, 0.177 without a route, 0.097 with it, and 0.150 when the early share is blind to the risk of relapse. Over all columns, the reproduced share of differences from home on when rises from 0.103 to 0.215, and falls to 0.137 when blind.
+- Reason 2: it must be a route of its own.
+  Test: a floor under the early share per destination, with its penalty read from the validation fold, which favours this rival.
+  Result: confirmed. The floor gains 0.0006 and the route 0.0020, so the floor gives about a third. On fold 4 the floor gains nothing.
+- **How much needs the patient?** With the same penalties for the questions, a route of all columns (C 0.03) gains 0.0070 on average, so the destination alone gives under a third. This is evidence for the next experiment only.
+- **Local optimum:** rejected for the corrected version. Five other starts per fold, one of them the solution of a route with all columns, end within 0.0000002 of the same training loss.
+- With the route, the chance that a relapse is early becomes similar everywhere. On fold 1 it lies between 0.20 and 0.24 for all kinds of destination, against 0.20 to 0.47 when the route was at 0.
+- Urgency does not improve: the difference is -0.0006 on average and the folds disagree.
+
+### Verified
+Not needed.
+
+### Ideas this raises
+- A route whose chance depends on all columns, with its penalty chosen on inner splits (tested next).
+
+## logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5
+**Compared with:**
+- logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+- logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+- logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Direction:** Hidden route of early returns
+**Researcher was in:** FOCUS
+**Motivated by:** the destination-only route (first experiment of this report) gained only 0.0020 and reproduced no reversed effects, while a route of all columns, fitted in its checks, gained 0.0070. So the route seems to depend on the patient. This tests it with penalties chosen inside the training folds and asks which columns carry it, before adding it to stronger models.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold than with a route that holds only the destination. A fit at one fixed penalty had already shown this on the same folds, so the reasons are the open part.
+- Why we expect it:
+  - (1) Planned care: medical columns carry the route more than columns about how the visit was recorded or arranged.
+  - (2) A route: what helps is a chance that is always early, not merely a second set of weights for patients who are not sent home.
+- What result would prove it wrong: an equal or lower ROC-AUC of `<30` on any fold. Reason 1 is wrong if removing the recording columns from the route costs as much as removing all medical ones, or more. Reason 2 is wrong if one shared set of corrections for all patients not sent home reaches 80% of the gain.
+
+### Setup
+- Input features: as in the destination-only route.
+- Model: the same, but a depends on all columns. In the route, numbers and destination are penalised 30 times less than the rest, as in the verification.
+- Training choices: as before. Inner splits use one start, because all starts had agreed. The final fit uses three, which again agree.
+- Against the destination-only route, the columns of the route change and so does its penalty.
+- Rows used: all.
+
+### Model selection
+- What was being chosen: the same three penalties and the class factors.
+- Values tried: C of returning and of early return 0.01, 0.03, 0.1. C of the route 0.01, 0.03, 0.1, 0.3, 1.
+- How the winner was picked: inner log loss, 3 splits.
+- Winner in each of the 5 folds: returning 0.1, early return 0.03, route 0.1, the same in all folds. The route is no longer at an edge of its range; returning is still at its upper edge.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.479 | 0.488 | 0.480 | 0.471 | 0.477 | 0.476 |
+| Urgency score, training | 0.496 | - | - | - | - | - |
+| Urgency score minus `logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.005 | +0.002 | +0.001 | +0.005 | +0.006 |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.007 | +0.000 | +0.002 | +0.003 | +0.004 |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | +0.000 | -0.001 | -0.001 | +0.003 | -0.000 |
+| ROC-AUC <30, validation | 0.685 | 0.693 | 0.692 | 0.671 | 0.683 | 0.688 |
+| ROC-AUC <30, training | 0.708 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.004 | +0.004 | +0.007 | +0.006 | +0.007 |
+| ROC-AUC <30 minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.005 | +0.006 | +0.008 | +0.008 | +0.010 |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | -0.000 | +0.001 | +0.002 | +0.005 | +0.002 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.684 | 0.613 | 0.646 | - | 0.702 |
+| >30 | 0.471 | 0.441 | 0.455 | - | 0.663 |
+| <30 | 0.225 | 0.380 | 0.282 | 0.334 | 0.685 |
+
+Macro-F1: 0.461. Accuracy: 0.527.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,269 | 12,472 | 6,614 |
+| >30 | 11,082 | 14,121 | 6,786 |
+| <30 | 2,941 | 3,411 | 3,893 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rose on all folds, by 0.0038 to 0.0070.
+- **Reason: Partly confirmed.** An always-early route beats a second set of weights, but recording columns carry it more than medical ones.
+
+### Explanation
+- Reason 1: medical columns carry the route.
+  Test: fit the route again without a group of columns; the two questions keep all columns.
+  Result: rejected on average. Without recording columns (payer, specialty, admission type and source, weight) ROC-AUC of `<30` falls by 0.0033, without all medical columns by 0.0012. Recording costs more on 4 of 5 folds.
+
+  | Route without | ROC-AUC `<30` | Reversed effects on when reproduced |
+  |---|---|---|
+  | nothing | 0.6852 | 0.530 |
+  | recording columns | 0.6819 | 0.177 |
+  | all medical columns | 0.6840 | 0.420 |
+  | payer | 0.6839 | 0.288 |
+  | admission type and source | 0.6840 | 0.477 |
+  | diagnoses | 0.6847 | 0.498 |
+  | numbers | 0.6855 | 0.459 |
+
+  It differs by destination (pooled ROC-AUC of `<30`: full route, without recording, without medical):
+  - nursing facility 0.607, 0.581, 0.608
+  - rehabilitation 0.633, 0.599, 0.589
+  - other hospital 0.698, 0.691, 0.674
+- Reason 2: it is a route.
+  Test: two separate questions with one shared set of corrections for all patients not sent home, with the best freedom read from the validation fold.
+  Result: confirmed. This gives 0.0019 of the 0.0075 gain over no route at the same penalties, or 25%.
+- Does the chance say something about the patient? Yes. Exchanging it between patients of one destination lowers ROC-AUC of `<30` from 0.6852 to 0.6659, below having no route (0.6777).
+- Who has a high chance? Largest weights: payer missing 0.57, weight 100-125 0.53, admission type 6 0.51, first diagnosis 296 0.49, V57 (rehabilitation) 0.48, 507 0.47, admission source 4 0.43, 434 (stroke) 0.39. Lowest: admission type 5 -0.58, first diagnosis 410 (heart attack) -0.54. Among the 1,000 patients with the highest chance, 22% have first diagnosis 434, against 3% of all patients not sent home.
+- Is the chance true on unseen patients?
+
+  | Chance a | Patients | Real share of `<30` | Expected with route | Expected without |
+  |---|---|---|---|---|
+  | 0.2 to 0.3 | 1,487 | 0.288 | 0.288 | 0.220 |
+  | 0.3 to 0.5 | 681 | 0.399 | 0.407 | 0.271 |
+
+- Against corrections per destination, ROC-AUC of `<30` is 0.0018 higher, but only on 4 of 5 folds. ROC-AUC of NO is 0.0032 lower on all folds, because the route does not repair whether.
+
+### Verified
+Not needed.
+
+### Ideas this raises
+- Does the best model already contain the route? (tested next)
+- Join it with the product of two chances, which repairs whether (tested below).
+
+## logistic_regressions_for_always_early_route_and_two_conditions_of_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regressions_for_always_early_route_and_two_conditions_of_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5, 9
+**Compared with:**
+- logistic_regression_for_staying_within_reach_times_logistic_regression_for_relapse_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+- product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+- logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Direction:** Hidden route of early returns
+**Researcher was in:** FOCUS
+**Motivated by:** `patients_on_the_route_of_early_returns__by_risk_of_relapse_by_diagnosis_and_by_way_of_recording`: the route describes unseen patients well, but `route_of_early_returns__by_what_it_adds_to_networks_naive_bayes_two_questions_and_their_join` showed no gain for the best model. So its use is a compact model that can be explained. This joins it with the best compact model of whether.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold than that of the product of two chances without the route. A verifier had seen this on the same folds with other penalties fixed, so the reasons are the open part.
+- Why we expect it:
+  - (1) The two hidden parts repair different questions, so together they keep at least 80% of the sum of what each adds alone.
+  - (2) The route says with one more weight per column what corrections by destination for when say with one per column and destination.
+- What result would prove it wrong: an equal or lower ROC-AUC of `<30` on any fold. Reason 1 is wrong if less than 80% of the sum is kept. Reason 2 is wrong if the corrections, added beside the route, still gain at least half of what they gain without it.
+
+### Setup
+- Input features: as in the destination-only route.
+- Model: as the route of all columns, but R is the product of two logistic regressions (still within reach, ill again).
+- Training choices: maximum likelihood with L2 penalties. The search starts at the fitted product and at the excess of early returns per destination.
+- The compared product without a route chose its penalties by inner urgency, this model by inner log loss. The clean comparison at equal penalties is under Explanation.
+- Rows used: all.
+
+### Model selection
+- What was being chosen: C of returning, C of early return, C of the route, and the class factors.
+- Values tried: returning 0.03, 0.1; early return 0.01, 0.03, 0.1; route 0.03, 0.1, 0.3.
+- How the winner was picked: inner log loss, 3 splits.
+- Winner in each of the 5 folds: 0.1, 0.03, 0.1, the same in all folds. Returning is at its upper edge.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.482 | 0.491 | 0.488 | 0.474 | 0.479 | 0.476 |
+| Urgency score, training | 0.500 | - | - | - | - | - |
+| Urgency score minus `logistic_regression_for_staying_within_reach_times_logistic_regression_for_relapse_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.008 | +0.003 | -0.000 | +0.005 | -0.000 |
+| Urgency score minus `product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.000 | +0.006 | +0.003 | +0.003 | -0.000 |
+| Urgency score minus `logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.003 | +0.008 | +0.003 | +0.001 | +0.000 |
+| ROC-AUC <30, validation | 0.687 | 0.695 | 0.694 | 0.673 | 0.684 | 0.689 |
+| ROC-AUC <30, training | 0.709 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression_for_staying_within_reach_times_logistic_regression_for_relapse_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.006 | +0.006 | +0.004 | +0.007 | +0.005 | +0.007 |
+| ROC-AUC <30 minus `product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.002 | +0.002 | +0.003 | +0.001 | +0.002 |
+| ROC-AUC <30 minus `logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.002 | +0.003 | +0.001 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.687 | 0.621 | 0.652 | - | 0.707 |
+| >30 | 0.476 | 0.444 | 0.459 | - | 0.668 |
+| <30 | 0.226 | 0.378 | 0.283 | 0.333 | 0.687 |
+
+Macro-F1: 0.465. Accuracy: 0.532.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,640 | 12,165 | 6,550 |
+| >30 | 11,044 | 14,202 | 6,743 |
+| <30 | 2,887 | 3,482 | 3,876 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rose on all folds, by 0.0043 to 0.0070.
+- **Reason: Confirmed.** The two parts repair different questions, and beside the route corrections by destination for when gain nothing.
+
+### Explanation
+- Reason 1: the parts repair different questions.
+  Test: each part alone and both, at the same penalties, against two separate questions.
+  Result: confirmed, narrowly. Two conditions add 0.0038, the route 0.0075 and both 0.0092, which is 82% of the sum against a limit of 80%. The product alone leaves `<30` against `>30` unchanged (0.6226), and the route raises it to 0.6301. The product raises ROC-AUC of NO from 0.7007 to 0.7070, and the route then adds only 0.0004.
+- Reason 2: the route replaces corrections for when.
+  Test: corrections of the administrative columns, with and without the route.
+  Result: confirmed. They gain 0.0041 without the route, on all folds, and -0.0002 beside it.
+- Effects reproduced: the share of differences from home is 0.77 for whether and 0.51 for when, against 0.41 and 0.10 for two separate questions.
+- Urgency against the product without a route: +0.0031 on average, but only on 3 of 5 folds, so no clear difference. At equal penalties it is +0.0028 on 4 of 5 folds. Against the route with one condition it is higher on all 5 folds (+0.0031).
+- Against the product with corrections for when: ROC-AUC of `<30` +0.0013 and urgency +0.0023, each on 4 of 5 folds. No clear difference, with far fewer weights.
+
+### Verified
+Not needed. A verifier would be needed before calling this a final model.
+
+### Ideas this raises
+- Use this model in the join in the place of the two questions model, trained with it and not only joined through saved predictions.
