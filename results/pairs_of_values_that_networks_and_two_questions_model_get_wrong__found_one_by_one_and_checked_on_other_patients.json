@@ -1,0 +1,373 @@
+{
+ "name": "pairs_of_values_that_networks_and_two_questions_model_get_wrong__found_one_by_one_and_checked_on_other_patients",
+ "kind": "exploration",
+ "script": "explorations/pairs_of_values_that_networks_and_two_questions_model_get_wrong__found_one_by_one_and_checked_on_other_patients.py",
+ "motivated_by": "pairs_with_the_discharge_destination__by_which_destinations_and_companion_columns_add_to_networks_and_two_questions_model: four pairs of the destination with\ndiagnoses give half of the gain of all destination pairs for <30, and half is lost without the 4% of patients sent to other hospitals or institutions. So the\ngain may sit in a few pairs of values. Naming them is more useful than another split by columns, because only values can be read as medicine or as recording.",
+ "mode": "FOCUS",
+ "question": "(1) Which pairs of values have clearly more or fewer <30 patients (or returning patients) than the joined networks and two questions model\nexpect, more than chance gives among all pairs searched? (2) Are they medical, about recording, or both? (3) Does the error repeat on patients not used to find\nit? (4) How much of the gain of naive Bayes with pairs do these few pairs of values give when only they are corrected?",
+ "machine": "pc",
+ "seconds": 52.2,
+ "peak_memory_gb": 1.36,
+ "findings": {
+  "by fold": {
+   "<30": [
+    {
+     "largest |z| in any draw": 4.904250545838891,
+     "largest |z|, real classes": 6.157364089026136,
+     "|z| above 4: real, average draw": [
+      61,
+      6.6
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      0.00041539924546241114,
+      0.0004808657115449311
+     ],
+     "validation patients inside a corrected pair of values": 0.002237380627557981,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical & medical": [
+       2,
+       0.0004808657115449311
+      ]
+     }
+    },
+    {
+     "largest |z| in any draw": 4.970473455211257,
+     "largest |z|, real classes": 8.495043646006646,
+     "|z| above 4: real, average draw": [
+      41,
+      8.3
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      1.4834956638898333e-05,
+      0.0001674443599758435,
+      0.0004342948450609674
+     ],
+     "validation patients inside a corrected pair of values": 0.0025079053538327335,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical & medical": [
+       2,
+       0.0001674443599758435
+      ],
+      "medical & recording": [
+       1,
+       0.00026720795391976804
+      ]
+     }
+    },
+    {
+     "largest |z| in any draw": 5.821332165873575,
+     "largest |z|, real classes": 7.408614130749583,
+     "|z| above 4: real, average draw": [
+      49,
+      7.9
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      0.00011542375280426675,
+      0.00010041956880624259
+     ],
+     "validation patients inside a corrected pair of values": 0.0008741736327378026,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical & medical": [
+       2,
+       0.00010041956880624259
+      ]
+     }
+    },
+    {
+     "largest |z| in any draw": 5.375056465570242,
+     "largest |z|, real classes": 6.901197019372269,
+     "|z| above 4: real, average draw": [
+      57,
+      9.6
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      0.0003469129890337763,
+      0.0006324006800181303
+     ],
+     "validation patients inside a corrected pair of values": 0.0012017261156934507,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical & medical": [
+       1,
+       0.0003469129890337763
+      ],
+      "medical & recording": [
+       1,
+       0.00028569836079628264
+      ]
+     }
+    },
+    {
+     "largest |z| in any draw": 5.485309811629436,
+     "largest |z|, real classes": 8.19432648059882,
+     "|z| above 4: real, average draw": [
+      59,
+      8.3
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      0.00010724082605662044,
+      0.00023518463030125503
+     ],
+     "validation patients inside a corrected pair of values": 0.0015290519877675841,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical & medical": [
+       1,
+       0.00010724082605662044
+      ],
+      "medical & recording": [
+       1,
+       0.000127673373470083
+      ]
+     }
+    }
+   ],
+   "returning": [
+    {
+     "largest |z| in any draw": 5.277640340666338,
+     "largest |z|, real classes": 6.262424493787063,
+     "|z| above 4: real, average draw": [
+      39,
+      4.9
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      6.810227818965231e-05
+     ],
+     "validation patients inside a corrected pair of values": 0.016534788540245565,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical": [
+       1,
+       6.810227818965231e-05
+      ]
+     }
+    },
+    {
+     "largest |z| in any draw": 5.316354366723166,
+     "largest |z|, real classes": 6.278366465673816,
+     "|z| above 4: real, average draw": [
+      42,
+      8.1
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      1.582077612560795e-05
+     ],
+     "validation patients inside a corrected pair of values": 0.01717369970559372,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical": [
+       1,
+       1.582077612560795e-05
+      ]
+     }
+    },
+    {
+     "largest |z| in any draw": 4.808362757668446,
+     "largest |z|, real classes": 6.411373541441976,
+     "|z| above 4: real, average draw": [
+      61,
+      5.8
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      6.764554780547272e-06
+     ],
+     "validation patients inside a corrected pair of values": 0.01518876686881932,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical": [
+       1,
+       6.764554780547272e-06
+      ]
+     }
+    },
+    {
+     "largest |z| in any draw": 4.4739921334336215,
+     "largest |z|, real classes": 6.524873914347732,
+     "|z| above 4: real, average draw": [
+      44,
+      4.0
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      3.794738738793768e-06,
+      -4.000086942745895e-05
+     ],
+     "validation patients inside a corrected pair of values": 0.01567706341836456,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical": [
+       1,
+       3.794738738793768e-06
+      ],
+      "medical & medical": [
+       1,
+       -4.3783599499302994e-05
+      ]
+     }
+    },
+    {
+     "largest |z| in any draw": 5.105864766895497,
+     "largest |z|, real classes": 5.928623099404017,
+     "|z| above 4: real, average draw": [
+      39,
+      2.1
+     ],
+     "gain in ROC-AUC after 1, 2, 3 ... corrections": [
+      1.0465894703548528e-05
+     ],
+     "validation patients inside a corrected pair of values": 0.01692878986456968,
+     "gain when only these kinds are corrected: number, gain": {
+      "medical": [
+       1,
+       1.0465894703548528e-05
+      ]
+     }
+    }
+   ]
+  },
+  "tables": {
+   "<30": {
+    "discharge_disposition_id 2 & diag_1 V57": {
+     "kind": "medical & medical",
+     "folds": 5,
+     "z in training": 7.431309073150691,
+     "training rows": 64.8,
+     "training share, expected": [
+      0.6535773161744617,
+      0.2589722369217334
+     ],
+     "validation, all folds that found it: rows, seen, expected": [
+      81,
+      53,
+      20.841140985824538
+     ]
+    },
+    "discharge_disposition_id 2 & medical_specialty Psychiatry": {
+     "kind": "medical & recording",
+     "folds": 3,
+     "z in training": 5.519867433108986,
+     "training rows": 34.666666666666664,
+     "training share, expected": [
+      0.6737472766884531,
+      0.27256677045281147
+     ],
+     "validation, all folds that found it: rows, seen, expected": [
+      25,
+      14,
+      5.97069525666309
+     ]
+    },
+    "discharge_disposition_id 2 & diag_1 296": {
+     "kind": "medical & medical",
+     "folds": 1,
+     "z in training": 6.838174022703236,
+     "training rows": 31.0,
+     "training share, expected": [
+      0.7419354838709677,
+      0.23731350111042032
+     ],
+     "validation, all folds that found it: rows, seen, expected": [
+      5,
+      1,
+      2.0327995677688633
+     ]
+    },
+    "discharge_disposition_id 28 & number_emergency up to 0": {
+     "kind": "medical & medical",
+     "folds": 1,
+     "z in training": 5.440929763030222,
+     "training rows": 85.0,
+     "training share, expected": [
+      0.4470588235294118,
+      0.21339914864747375
+     ],
+     "validation, all folds that found it: rows, seen, expected": [
+      15,
+      5,
+      3.132144323008968
+     ]
+    },
+    "diag_1 V58 & A1Cresult None": {
+     "kind": "medical & medical",
+     "folds": 1,
+     "z in training": 5.3903772642307,
+     "training rows": 170.0,
+     "training share, expected": [
+      0.43529411764705883,
+      0.2613383262379867
+     ],
+     "validation, all folds that found it: rows, seen, expected": [
+      27,
+      10,
+      6.82272423832808
+     ]
+    }
+   },
+   "<30, all found together": {
+    "everything": {
+     "found": 11,
+     "seen minus expected as a share of the training error: 1 = repeats fully": 0.8409983728613489,
+     "same direction in validation": 0.9090909090909091
+    },
+    "medical & medical": {
+     "found": 8,
+     "seen minus expected as a share of the training error: 1 = repeats fully": 0.8519098621634108,
+     "same direction in validation": 0.875
+    },
+    "medical & recording": {
+     "found": 3,
+     "seen minus expected as a share of the training error: 1 = repeats fully": 0.7951200077530701,
+     "same direction in validation": 1.0
+    }
+   },
+   "returning": {
+    "discharge_disposition_id 11": {
+     "kind": "medical",
+     "folds": 5,
+     "z in training": -6.281132302930921,
+     "training rows": 1180.0,
+     "training share, expected": [
+      0.0,
+      0.031266928377516115
+     ],
+     "validation, all folds that found it: rows, seen, expected": [
+      1475,
+      0,
+      46.399940800004096
+     ]
+    },
+    "num_procedures up to 0 & diag_1 648": {
+     "kind": "medical & medical",
+     "folds": 1,
+     "z in training": 5.376514255554562,
+     "training rows": 85.0,
+     "training share, expected": [
+      0.6235294117647059,
+      0.36264296712205707
+     ],
+     "validation, all folds that found it: rows, seen, expected": [
+      18,
+      8,
+      7.1343415950825335
+     ]
+    }
+   },
+   "returning, all found together": {
+    "everything": {
+     "found": 6,
+     "seen minus expected as a share of the training error: 1 = repeats fully": 0.9318177882142469,
+     "same direction in validation": 1.0
+    },
+    "medical": {
+     "found": 5,
+     "seen minus expected as a share of the training error: 1 = repeats fully": 1.0080780546563068,
+     "same direction in validation": 1.0
+    },
+    "medical & medical": {
+     "found": 1,
+     "seen minus expected as a share of the training error: 1 = repeats fully": 0.18434125112326355,
+     "same direction in validation": 1.0
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

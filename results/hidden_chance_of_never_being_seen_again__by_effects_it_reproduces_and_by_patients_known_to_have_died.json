@@ -1,0 +1,2201 @@
+{
+ "name": "hidden_chance_of_never_being_seen_again__by_effects_it_reproduces_and_by_patients_known_to_have_died",
+ "kind": "exploration",
+ "script": "explorations/hidden_chance_of_never_being_seen_again__by_effects_it_reproduces_and_by_patients_known_to_have_died.py",
+ "motivated_by": "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_with_one_strength_of_all_effects_per_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs:\nafter a transfer the effects of illness on whether patients return fade (strength of earlier visits 0.55 after a nursing facility, of diagnoses\n0.49), while those of the way of recording hardly do (0.85). A planned route cannot do this, but its mirror image can: a patient who dies or is cared for\nelsewhere is recorded as NO. If illness raises both the risk of a relapse and the risk of never being seen again, the two cancel where the second is\nlarge. This keeps mixing as the explanation and is more specific than saying that destinations weaken effects.",
+ "mode": "FOCUS",
+ "question": "Is P(return) = (1 - d) r, with d the chance of never being seen again and r the risk of a relapse, both logistic regressions without products, closer\nto the data than one logistic regression, and does it reproduce the fading effects of earlier inpatient visits, number of diagnoses and age after a\ntransfer? Is d what its name says: trained only on patients who did not die and did not go to hospice, does it single out those who\nreally died? The explanation fails if the held-out log loss is not lower in every fold, if less than half of the difference of these three\neffects from home is reproduced, or if d ranks the patients who died no better than the plain model's chance of NO does.",
+ "machine": "pc",
+ "seconds": 270.9,
+ "peak_memory_gb": 0.55,
+ "findings": {
+  "folds": {
+   "fold 1": {
+    "few columns: training loss from 5 starts": [
+     [
+      0.6387104030005737,
+      true
+     ],
+     [
+      0.6387104011131713,
+      true
+     ],
+     [
+      0.6387104028382821,
+      true
+     ],
+     [
+      0.6387104008252523,
+      true
+     ],
+     [
+      0.6387104021148935,
+      true
+     ]
+    ],
+    "few columns: weights on staying within reach, on falling ill": {
+     "earlier inpatient visits (log)": [
+      0.05621319051897695,
+      0.594676293264883
+     ],
+     "earlier emergency visits (log)": [
+      -0.030196109367881963,
+      0.26262187749254035
+     ],
+     "earlier outpatient visits (log)": [
+      0.07036734626666576,
+      0.11516265787223205
+     ],
+     "days in hospital": [
+      -0.16303028027345398,
+      0.1422061235135848
+     ],
+     "number of diagnoses": [
+      -0.22081706018390654,
+      0.21233308139079668
+     ],
+     "medications": [
+      0.1574314584229519,
+      -0.06850011617587123
+     ],
+     "procedures": [
+      0.11554277006968705,
+      -0.06832733703273236
+     ],
+     "lab tests": [
+      -0.1040369844221278,
+      0.07144645735610491
+     ],
+     "age": [
+      -0.48294459939400375,
+      0.2723103930961059
+     ],
+     "admitted as emergency": [
+      -0.1702307620803369,
+      -0.03554105726909609
+     ],
+     "planned admission (elective)": [
+      0.031566972234348636,
+      -0.2147709697088814
+     ],
+     "came from another facility": [
+      -0.1815575305129713,
+      -0.7244845257763638
+     ],
+     "insulin changed": [
+      0.08919277179165751,
+      0.1705686700620517
+     ],
+     "payer not recorded": [
+      -0.11012885316311541,
+      0.22561689282184755
+     ],
+     "specialty not recorded": [
+      0.15436309261861006,
+      0.04195787959350504
+     ]
+    },
+    "few columns: weights of destinations": {
+     "home with care": [
+      -0.15310628474850774,
+      0.2153490769010436
+     ],
+     "nursing facility": [
+      -0.9218689005893204,
+      0.6746443007234562
+     ],
+     "rehabilitation": [
+      -0.8386943868465501,
+      1.0056577551369648
+     ],
+     "other hospital": [
+      -0.5955264681167458,
+      0.3405859017215925
+     ],
+     "died, hospice, unknown or other": [
+      -0.7735084205368147,
+      0.20391584507726856
+     ]
+    },
+    "all columns: training loss from 2 starts": [
+     [
+      0.6224315318807406,
+      true
+     ],
+     [
+      0.6224315306728192,
+      true
+     ]
+    ],
+    "ROC-AUC for patients who really died, or went to hospice": {
+     "chance of never being seen again, all columns": [
+      0.6779490911737414,
+      0.7560811473077999
+     ],
+     "risk of falling ill, all columns": [
+      0.622911155182766,
+      0.6871192434793765
+     ],
+     "chance of NO of one logistic regression": [
+      0.4565111624606539,
+      0.4282769265831702
+     ],
+     "chance of never being seen again, few columns": [
+      0.6556145266643619,
+      0.781950875884431
+     ],
+     "risk of falling ill, few columns": [
+      0.6317898145958043,
+      0.6917566537015211
+     ],
+     "age alone": [
+      0.6309369371008534,
+      0.7146596191100029
+     ],
+     "a model trained to predict death or hospice": [
+      0.8782616764614909,
+      0.8243665048214882
+     ]
+    }
+   },
+   "fold 2": {
+    "few columns: training loss from 5 starts": [
+     [
+      0.6389449325088558,
+      true
+     ],
+     [
+      0.638944930627861,
+      true
+     ],
+     [
+      0.6389449344947041,
+      true
+     ],
+     [
+      0.6389449340017733,
+      true
+     ],
+     [
+      0.6389449356408977,
+      true
+     ]
+    ],
+    "few columns: weights on staying within reach, on falling ill": {
+     "earlier inpatient visits (log)": [
+      0.11345989169112111,
+      0.5897645903759798
+     ],
+     "earlier emergency visits (log)": [
+      -0.011322302264936789,
+      0.2725384828530498
+     ],
+     "earlier outpatient visits (log)": [
+      0.0818459422862446,
+      0.11008777590183612
+     ],
+     "days in hospital": [
+      -0.17184782038100263,
+      0.16604915152342178
+     ],
+     "number of diagnoses": [
+      -0.20040947199134748,
+      0.2349659234903448
+     ],
+     "medications": [
+      0.24435298858617951,
+      -0.11256134279299933
+     ],
+     "procedures": [
+      0.13825460876414725,
+      -0.10352819092110904
+     ],
+     "lab tests": [
+      -0.08130797186930457,
+      0.07562659068453477
+     ],
+     "age": [
+      -0.36641525064508457,
+      0.266975166303083
+     ],
+     "admitted as emergency": [
+      -0.24555893718979532,
+      -0.018120461977201466
+     ],
+     "planned admission (elective)": [
+      0.06690347566704728,
+      -0.24245115671105147
+     ],
+     "came from another facility": [
+      -0.0923361890159624,
+      -0.7537314801007096
+     ],
+     "insulin changed": [
+      0.17513431821498765,
+      0.1017553153705485
+     ],
+     "payer not recorded": [
+      -0.007166933955347696,
+      0.21042741666106343
+     ],
+     "specialty not recorded": [
+      0.22185783664674413,
+      0.03731338763744744
+     ]
+    },
+    "few columns: weights of destinations": {
+     "home with care": [
+      -0.00682349395705097,
+      0.1803366193544581
+     ],
+     "nursing facility": [
+      -0.7744764756469066,
+      0.672177548760221
+     ],
+     "rehabilitation": [
+      -0.8035540278458032,
+      1.105578349564104
+     ],
+     "other hospital": [
+      -0.4710162154911029,
+      0.3291521612897572
+     ],
+     "died, hospice, unknown or other": [
+      -0.4913752790606381,
+      0.059345927986801404
+     ]
+    },
+    "all columns: training loss from 2 starts": [
+     [
+      0.6233256132467494,
+      true
+     ],
+     [
+      0.6233258036319728,
+      true
+     ]
+    ],
+    "ROC-AUC for patients who really died, or went to hospice": {
+     "chance of never being seen again, all columns": [
+      0.6453156105479159,
+      0.777251151615582
+     ],
+     "risk of falling ill, all columns": [
+      0.6025913885814042,
+      0.716768046711675
+     ],
+     "chance of NO of one logistic regression": [
+      0.4763881220002012,
+      0.41897890515453795
+     ],
+     "chance of never being seen again, few columns": [
+      0.6396695791421834,
+      0.782185566614787
+     ],
+     "risk of falling ill, few columns": [
+      0.6269592268011919,
+      0.7090506452625595
+     ],
+     "age alone": [
+      0.6642887332262848,
+      0.7278136697608824
+     ],
+     "a model trained to predict death or hospice": [
+      0.8727004642168039,
+      0.8438203793257751
+     ]
+    }
+   },
+   "fold 3": {
+    "few columns: training loss from 5 starts": [
+     [
+      0.6384496677955945,
+      true
+     ],
+     [
+      0.6384496649107565,
+      true
+     ],
+     [
+      0.6384496678114501,
+      true
+     ],
+     [
+      0.6384496666645354,
+      true
+     ],
+     [
+      0.6384496688275193,
+      true
+     ]
+    ],
+    "few columns: weights on staying within reach, on falling ill": {
+     "earlier inpatient visits (log)": [
+      0.09382446034588608,
+      0.5944779255678485
+     ],
+     "earlier emergency visits (log)": [
+      -0.026441544352209984,
+      0.2639805106817394
+     ],
+     "earlier outpatient visits (log)": [
+      0.07239317073412407,
+      0.12340968688001702
+     ],
+     "days in hospital": [
+      -0.1679314933678834,
+      0.14474571371333264
+     ],
+     "number of diagnoses": [
+      -0.2392141802770544,
+      0.24438064157227157
+     ],
+     "medications": [
+      0.20839445169378232,
+      -0.09480474199526716
+     ],
+     "procedures": [
+      0.14085930551862552,
+      -0.09815576554044148
+     ],
+     "lab tests": [
+      -0.05847951502694829,
+      0.06577679340788978
+     ],
+     "age": [
+      -0.37984465277261514,
+      0.2618720413349324
+     ],
+     "admitted as emergency": [
+      -0.2384158725135392,
+      -0.006344708135697967
+     ],
+     "planned admission (elective)": [
+      -0.039120062109549554,
+      -0.17829720834740365
+     ],
+     "came from another facility": [
+      -0.09640628916064015,
+      -0.7391455184935354
+     ],
+     "insulin changed": [
+      0.1385404046626776,
+      0.15595484260284947
+     ],
+     "payer not recorded": [
+      -0.13795284499502544,
+      0.24024585764379833
+     ],
+     "specialty not recorded": [
+      0.09954200311394926,
+      0.052661577320260944
+     ]
+    },
+    "few columns: weights of destinations": {
+     "home with care": [
+      -0.03319984849532286,
+      0.20062454982689468
+     ],
+     "nursing facility": [
+      -0.8023471451825871,
+      0.6755694173797444
+     ],
+     "rehabilitation": [
+      -0.6094937487440563,
+      0.9493126863310763
+     ],
+     "other hospital": [
+      -0.48511923942704993,
+      0.32875637240910144
+     ],
+     "died, hospice, unknown or other": [
+      -0.40055697355805986,
+      0.06006068044133006
+     ]
+    },
+    "all columns: training loss from 2 starts": [
+     [
+      0.6222342875489383,
+      true
+     ],
+     [
+      0.6222342849116633,
+      true
+     ]
+    ],
+    "ROC-AUC for patients who really died, or went to hospice": {
+     "chance of never being seen again, all columns": [
+      0.6415043055708001,
+      0.7476627287540007
+     ],
+     "risk of falling ill, all columns": [
+      0.6007930631916104,
+      0.7043044567720181
+     ],
+     "chance of NO of one logistic regression": [
+      0.4625268661631028,
+      0.41855709999216706
+     ],
+     "chance of never being seen again, few columns": [
+      0.63091729113242,
+      0.7531457673966269
+     ],
+     "risk of falling ill, few columns": [
+      0.6170368892126243,
+      0.6812295500883723
+     ],
+     "age alone": [
+      0.6556589069936839,
+      0.6898094973674436
+     ],
+     "a model trained to predict death or hospice": [
+      0.881874694419222,
+      0.820332379165694
+     ]
+    }
+   },
+   "fold 4": {
+    "few columns: training loss from 5 starts": [
+     [
+      0.6383936855740484,
+      true
+     ],
+     [
+      0.6383936853475876,
+      true
+     ],
+     [
+      0.6383936858272268,
+      true
+     ],
+     [
+      0.6383936861939,
+      true
+     ],
+     [
+      0.6383936854906649,
+      true
+     ]
+    ],
+    "few columns: weights on staying within reach, on falling ill": {
+     "earlier inpatient visits (log)": [
+      0.09491965733908175,
+      0.6199079707678922
+     ],
+     "earlier emergency visits (log)": [
+      -0.018663609940026155,
+      0.2826300143280284
+     ],
+     "earlier outpatient visits (log)": [
+      0.10935328595493478,
+      0.1027851465623842
+     ],
+     "days in hospital": [
+      -0.1524317741739171,
+      0.1581669681893035
+     ],
+     "number of diagnoses": [
+      -0.20087203535663173,
+      0.24394463650672432
+     ],
+     "medications": [
+      0.18719890068583075,
+      -0.1057736823683789
+     ],
+     "procedures": [
+      0.12301395671891904,
+      -0.09442602619122023
+     ],
+     "lab tests": [
+      -0.05920669236238861,
+      0.06875701686894425
+     ],
+     "age": [
+      -0.3969006946940362,
+      0.293011874128744
+     ],
+     "admitted as emergency": [
+      -0.23292891882445585,
+      0.005114856613660709
+     ],
+     "planned admission (elective)": [
+      -0.027499413453431893,
+      -0.16086538782813573
+     ],
+     "came from another facility": [
+      -0.2903996257479914,
+      -0.6431764387810486
+     ],
+     "insulin changed": [
+      0.12084567834741206,
+      0.1541757026180917
+     ],
+     "payer not recorded": [
+      -0.08967981264997661,
+      0.24313897094229242
+     ],
+     "specialty not recorded": [
+      0.17169349614739635,
+      0.05245251050868993
+     ]
+    },
+    "few columns: weights of destinations": {
+     "home with care": [
+      -0.05644644763583434,
+      0.17766958867457558
+     ],
+     "nursing facility": [
+      -0.7118638138780391,
+      0.6033697171687544
+     ],
+     "rehabilitation": [
+      -0.6389565808507152,
+      0.9775509917661047
+     ],
+     "other hospital": [
+      -0.39123255649452754,
+      0.3416234658874775
+     ],
+     "died, hospice, unknown or other": [
+      -0.3775173318939596,
+      0.01938116541143263
+     ]
+    },
+    "all columns: training loss from 2 starts": [
+     [
+      0.6223289774496491,
+      true
+     ],
+     [
+      0.622328974340095,
+      true
+     ]
+    ],
+    "ROC-AUC for patients who really died, or went to hospice": {
+     "chance of never being seen again, all columns": [
+      0.6631849426768213,
+      0.7334206268001461
+     ],
+     "risk of falling ill, all columns": [
+      0.5665856015264438,
+      0.6900796458980335
+     ],
+     "chance of NO of one logistic regression": [
+      0.5098902868605163,
+      0.4196933159647881
+     ],
+     "chance of never being seen again, few columns": [
+      0.6480120354213214,
+      0.7420807096463037
+     ],
+     "risk of falling ill, few columns": [
+      0.6092232831585642,
+      0.6839504726017209
+     ],
+     "age alone": [
+      0.6522788613643405,
+      0.6895304182423814
+     ],
+     "a model trained to predict death or hospice": [
+      0.8795891159347022,
+      0.804476757551035
+     ]
+    }
+   },
+   "fold 5": {
+    "few columns: training loss from 5 starts": [
+     [
+      0.6381418206716777,
+      true
+     ],
+     [
+      0.6381418251465579,
+      true
+     ],
+     [
+      0.6381418200879119,
+      true
+     ],
+     [
+      0.6381418218956021,
+      true
+     ],
+     [
+      0.6381418209408222,
+      true
+     ]
+    ],
+    "few columns: weights on staying within reach, on falling ill": {
+     "earlier inpatient visits (log)": [
+      0.13720655824812805,
+      0.610742996495624
+     ],
+     "earlier emergency visits (log)": [
+      -0.021677873334055273,
+      0.3030020438028709
+     ],
+     "earlier outpatient visits (log)": [
+      0.09907724185712827,
+      0.11496617677324972
+     ],
+     "days in hospital": [
+      -0.12786333375422357,
+      0.15095779170416374
+     ],
+     "number of diagnoses": [
+      -0.18501233316705712,
+      0.2437887950078304
+     ],
+     "medications": [
+      0.13505357869006818,
+      -0.08925987441234577
+     ],
+     "procedures": [
+      0.12224001397208603,
+      -0.10466503696312317
+     ],
+     "lab tests": [
+      -0.06297007718760862,
+      0.07441436781612962
+     ],
+     "age": [
+      -0.36505716250319736,
+      0.29579637542202125
+     ],
+     "admitted as emergency": [
+      -0.2388904285278643,
+      0.013394016162743392
+     ],
+     "planned admission (elective)": [
+      -0.14332119056660972,
+      -0.1425254098377797
+     ],
+     "came from another facility": [
+      -0.32447567179379083,
+      -0.6404626975739618
+     ],
+     "insulin changed": [
+      0.12092441352446974,
+      0.13351505388046042
+     ],
+     "payer not recorded": [
+      -0.14718779611357002,
+      0.27713502365346965
+     ],
+     "specialty not recorded": [
+      0.12807654137245317,
+      0.0595665046138952
+     ]
+    },
+    "few columns: weights of destinations": {
+     "home with care": [
+      -0.09982926006154552,
+      0.2593652070550742
+     ],
+     "nursing facility": [
+      -0.736502198818106,
+      0.8183120098078035
+     ],
+     "rehabilitation": [
+      -0.7084458287735429,
+      1.235549221573431
+     ],
+     "other hospital": [
+      -0.3853652977046406,
+      0.3476400107236845
+     ],
+     "died, hospice, unknown or other": [
+      -0.5179959365104271,
+      0.14009274540798924
+     ]
+    },
+    "all columns: training loss from 2 starts": [
+     [
+      0.6219987456786374,
+      true
+     ],
+     [
+      0.6219987436827162,
+      true
+     ]
+    ],
+    "ROC-AUC for patients who really died, or went to hospice": {
+     "chance of never being seen again, all columns": [
+      0.6731664886039886,
+      0.7486112099989644
+     ],
+     "risk of falling ill, all columns": [
+      0.5985496794871794,
+      0.6893155809859154
+     ],
+     "chance of NO of one logistic regression": [
+      0.48370655270655266,
+      0.42970004077775475
+     ],
+     "chance of never being seen again, few columns": [
+      0.659815170940171,
+      0.7358426755385253
+     ],
+     "risk of falling ill, few columns": [
+      0.621321225071225,
+      0.6755874747566282
+     ],
+     "age alone": [
+      0.6678562143874645,
+      0.6958922075652444
+     ],
+     "a model trained to predict death or hospice": [
+      0.87653400997151,
+      0.8200244666528583
+     ]
+    }
+   }
+  },
+  "rows: died, hospice": [
+   1484,
+   687
+  ],
+  "share returning: died, hospice": [
+   0.0,
+   0.11353711790393013
+  ],
+  "log loss of whether, patients who neither died nor went to hospice: average, folds": {
+   "one strength per destination": [
+    0.6335346120967518,
+    [
+     0.6329331934819927,
+     0.6300758040594165,
+     0.6355631245727805,
+     0.6341910655155731,
+     0.634909872853996
+    ]
+   ],
+   "corrections per destination": [
+    0.6320496653093642,
+    [
+     0.6314870950589703,
+     0.6297600568331962,
+     0.6334028610060655,
+     0.6327402827093188,
+     0.6328580309392707
+    ]
+   ],
+   "few columns: one logistic regression": [
+    0.6436806104931726,
+    [
+     0.6413352531724854,
+     0.6426293913160166,
+     0.6446930419468392,
+     0.6449841684243854,
+     0.6447611976061361
+    ]
+   ],
+   "few columns: two hidden parts": [
+    0.639559010729946,
+    [
+     0.6388798091042236,
+     0.6379069204754834,
+     0.6398060242376079,
+     0.6400683227890994,
+     0.6411339770433162
+    ]
+   ],
+   "all columns: one logistic regression, C 0.03": [
+    0.6344905173465479,
+    [
+     0.6329194065127857,
+     0.6317130239383777,
+     0.6362018391772134,
+     0.6356044714972853,
+     0.6360138456070776
+    ]
+   ],
+   "all columns: one logistic regression, C 0.1": [
+    0.6349483207951029,
+    [
+     0.6336285534012792,
+     0.6320168739600234,
+     0.6364813406888243,
+     0.6361368969246579,
+     0.6364779390007298
+    ]
+   ],
+   "all columns: two hidden parts, C 0.03": [
+    0.6295439542287167,
+    [
+     0.6293468554188543,
+     0.6265641494472702,
+     0.6306920513563806,
+     0.6300790147689236,
+     0.631037700152154
+    ]
+   ],
+   "all columns: two hidden parts, C 0.1": [
+    0.6299406593685735,
+    [
+     0.6302677189946488,
+     0.6266339771967906,
+     0.6306288335702324,
+     0.630621145350958,
+     0.6315516217302373
+    ]
+   ],
+   "all columns: two hidden parts, C 0.3": [
+    0.6316940201845618,
+    [
+     0.6323273859464221,
+     0.6282565755675414,
+     0.6318956798432946,
+     0.6327386819374348,
+     0.633251777628116
+    ]
+   ]
+  },
+  "log loss of whether by destination": {
+   "home": {
+    "one strength per destination": 0.6207760283942959,
+    "corrections per destination": 0.6203666992546977,
+    "few columns: one logistic regression": 0.6311790956134328,
+    "few columns: two hidden parts": 0.6291706493587907,
+    "all columns: one logistic regression, C 0.03": 0.6213467948955382,
+    "all columns: one logistic regression, C 0.1": 0.6214502633757342,
+    "all columns: two hidden parts, C 0.03": 0.6177719994073652,
+    "all columns: two hidden parts, C 0.1": 0.6180096663320138,
+    "all columns: two hidden parts, C 0.3": 0.6195176641511171
+   },
+   "home with care": {
+    "one strength per destination": 0.642613631522843,
+    "corrections per destination": 0.6411749603632206,
+    "few columns: one logistic regression": 0.6472985454492688,
+    "few columns: two hidden parts": 0.6443153800235882,
+    "all columns: one logistic regression, C 0.03": 0.643352300744683,
+    "all columns: one logistic regression, C 0.1": 0.6445097764961579,
+    "all columns: two hidden parts, C 0.03": 0.6384345687039829,
+    "all columns: two hidden parts, C 0.1": 0.6393720345955156,
+    "all columns: two hidden parts, C 0.3": 0.6414271765365761
+   },
+   "nursing facility": {
+    "one strength per destination": 0.6665442762542588,
+    "corrections per destination": 0.6629431721147857,
+    "few columns: one logistic regression": 0.6797213193310465,
+    "few columns: two hidden parts": 0.6670075411234326,
+    "all columns: one logistic regression, C 0.03": 0.6700869462550414,
+    "all columns: one logistic regression, C 0.1": 0.6711409382201883,
+    "all columns: two hidden parts, C 0.03": 0.6601354942171243,
+    "all columns: two hidden parts, C 0.1": 0.6607727691515539,
+    "all columns: two hidden parts, C 0.3": 0.6631291764541403
+   },
+   "rehabilitation": {
+    "one strength per destination": 0.6760523023455631,
+    "corrections per destination": 0.6692953865176858,
+    "few columns: one logistic regression": 0.6918218617131232,
+    "few columns: two hidden parts": 0.6796113431788995,
+    "all columns: one logistic regression, C 0.03": 0.6830474990418713,
+    "all columns: one logistic regression, C 0.1": 0.6847437133298698,
+    "all columns: two hidden parts, C 0.03": 0.6690072761936269,
+    "all columns: two hidden parts, C 0.1": 0.6698703394528743,
+    "all columns: two hidden parts, C 0.3": 0.6732863057836883
+   },
+   "other hospital": {
+    "one strength per destination": 0.654375962968964,
+    "corrections per destination": 0.6521829948071218,
+    "few columns: one logistic regression": 0.6721535861687574,
+    "few columns: two hidden parts": 0.6685074090204175,
+    "all columns: one logistic regression, C 0.03": 0.6552525310522701,
+    "all columns: one logistic regression, C 0.1": 0.6550203767023233,
+    "all columns: two hidden parts, C 0.03": 0.6515447132367358,
+    "all columns: two hidden parts, C 0.1": 0.651526765295225,
+    "all columns: two hidden parts, C 0.3": 0.6529374401797293
+   }
+  },
+  "staying within reach, falling ill, by destination": {
+   "home": [
+    0.7888294679663166,
+    0.5704172128248892
+   ],
+   "home with care": [
+    0.7851443311180668,
+    0.6974473121826682
+   ],
+   "nursing facility": [
+    0.5894825892575309,
+    0.8407009697778369
+   ],
+   "rehabilitation": [
+    0.672924702122975,
+    0.7909631898839782
+   ],
+   "other hospital": [
+    0.6916023901828946,
+    0.709116691741111
+   ]
+  },
+  "slopes for whether: home, home with care, nursing facility, rehabilitation, other hospital": {
+   "earlier inpatient visits (log)": {
+    "data": [
+     0.5103914891815949,
+     0.38123459236806617,
+     0.27501976730244526,
+     0.2723261338158978,
+     0.3916722826308313
+    ],
+    "error": [
+     0.01083721722508287,
+     0.020500682102296774,
+     0.018450012534322824,
+     0.06044192808090122,
+     0.03894791238595487
+    ],
+    "one strength per destination": [
+     0.4488005732540698,
+     0.36569175048837765,
+     0.28407197802182593,
+     0.22735763840147943,
+     0.3398378267133429
+    ],
+    "corrections per destination": [
+     0.476402037339072,
+     0.3485175288904492,
+     0.2611416731994057,
+     0.25058924775353547,
+     0.3586533259150938
+    ],
+    "few columns: one logistic regression": [
+     0.4420232088964627,
+     0.4410342808200114,
+     0.44119044220542675,
+     0.43980040923235586,
+     0.4420065600789979
+    ],
+    "few columns: two hidden parts": [
+     0.4896058509101845,
+     0.42265197505676516,
+     0.2997409380437534,
+     0.29690913000593816,
+     0.39942173638142053
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.4186132773599463,
+     0.408715305550629,
+     0.39709837306222534,
+     0.39092250457348937,
+     0.388838585393456
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.420178241965635,
+     0.4075271211798994,
+     0.39610066331642585,
+     0.3899701773407874,
+     0.3858807350929632
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.49363466359460056,
+     0.41847804923977894,
+     0.27634980144946936,
+     0.3163313309120005,
+     0.3688298672341264
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.4972184447584838,
+     0.4255758799646428,
+     0.2611868593440536,
+     0.2924340700877184,
+     0.3585686501029669
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.4944438058432903,
+     0.42763402258054006,
+     0.25810783353572714,
+     0.2888805606440152,
+     0.35600457215435743
+    ]
+   },
+   "earlier emergency visits (log)": {
+    "data": [
+     0.20647850640500523,
+     0.1295573763008382,
+     0.049203544288663845,
+     0.018504524513949117,
+     0.1359666454667387
+    ],
+    "error": [
+     0.01091865776327085,
+     0.021782166105528054,
+     0.019813730430323747,
+     0.06396920778427391,
+     0.04080654314353431
+    ],
+    "one strength per destination": [
+     0.1697712553125611,
+     0.11982541057677353,
+     0.08687774963710497,
+     0.08114325363302965,
+     0.12433520722434815
+    ],
+    "corrections per destination": [
+     0.18113956121673197,
+     0.11550735413334597,
+     0.050698320124621804,
+     0.0663468500063081,
+     0.1131120315514814
+    ],
+    "few columns: one logistic regression": [
+     0.15877294825599597,
+     0.1591590306289182,
+     0.15898902450920635,
+     0.15814790242775045,
+     0.15937294114111675
+    ],
+    "few columns: two hidden parts": [
+     0.19247872459784188,
+     0.14560596733193382,
+     0.06719526438649902,
+     0.06256662306087457,
+     0.13872175422216218
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.15757203914747991,
+     0.1328503409156354,
+     0.11890117369008261,
+     0.13691677738325123,
+     0.13912068928706278
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.158317602204586,
+     0.13254761390309458,
+     0.11769344524646072,
+     0.13498418063741904,
+     0.14000768457921556
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.1929056709566949,
+     0.1407892724342234,
+     0.06509608747111172,
+     0.09658921821326735,
+     0.14681609998387074
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.1977284746073353,
+     0.14470318938171647,
+     0.05440049132076287,
+     0.08705541911793076,
+     0.14246952375462388
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.19816350224340387,
+     0.14687098898934997,
+     0.05239600983934454,
+     0.0847663081182825,
+     0.14132008977991717
+    ]
+   },
+   "earlier outpatient visits (log)": {
+    "data": [
+     0.11109213890657606,
+     0.12588197782178376,
+     0.11445186852311301,
+     0.05310452811482793,
+     0.09991791059404802
+    ],
+    "error": [
+     0.010309929203270812,
+     0.017763281742529956,
+     0.016964509436572326,
+     0.059727210058343264,
+     0.038179614986701554
+    ],
+    "one strength per destination": [
+     0.09439579444981211,
+     0.08328444266883431,
+     0.06449231610850673,
+     0.04696357634275817,
+     0.06748536112786555
+    ],
+    "corrections per destination": [
+     0.08740508899142826,
+     0.11044037233539027,
+     0.07751825712311233,
+     0.04405278505227657,
+     0.037293543835508
+    ],
+    "few columns: one logistic regression": [
+     0.11197493545367472,
+     0.11161543780191664,
+     0.1120841668344274,
+     0.11222370746253453,
+     0.11232812369903203
+    ],
+    "few columns: two hidden parts": [
+     0.11433366072002162,
+     0.11657514157679687,
+     0.10532484410477753,
+     0.10685349818133233,
+     0.11073508888681727
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.08497301900675773,
+     0.09206426338303159,
+     0.08882994674622506,
+     0.08262811698976871,
+     0.07532467732009206
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.08474772328527669,
+     0.09208256210386884,
+     0.08877548899593045,
+     0.08510690314199713,
+     0.07307100664697291
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.09800294540118915,
+     0.0960734736694903,
+     0.06119312300291118,
+     0.07491555455125741,
+     0.06852791581269983
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.09758350632940806,
+     0.09809567214596798,
+     0.06028057155081713,
+     0.07662887228834868,
+     0.06462897017939183
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.09758044708199097,
+     0.09890391155655219,
+     0.06070486536263815,
+     0.08039562380180687,
+     0.06160799113431468
+    ]
+   },
+   "days in hospital": {
+    "data": [
+     0.05554107641268394,
+     0.06025655437096832,
+     -0.02740199453881822,
+     -0.019184983531616646,
+     0.04358684375224394
+    ],
+    "error": [
+     0.012622243284602052,
+     0.022949654742369218,
+     0.020459143661794712,
+     0.060422569528609305,
+     0.03976116396202218
+    ],
+    "one strength per destination": [
+     0.04469210039683215,
+     0.03650820533712234,
+     0.023820165216760402,
+     0.025979704745365574,
+     0.03722007355113941
+    ],
+    "corrections per destination": [
+     0.053923594467231564,
+     0.054096397879826924,
+     -0.03416407130482068,
+     0.003339824028817685,
+     0.059749189406592684
+    ],
+    "few columns: one logistic regression": [
+     0.03941194523129924,
+     0.03996952421547335,
+     0.03988123365056128,
+     0.04142071728422933,
+     0.040345936142387344
+    ],
+    "few columns: two hidden parts": [
+     0.07311283109588781,
+     0.0462459122262074,
+     -0.03998824503473514,
+     -0.03337673363909528,
+     0.011430928301584615
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.04219144555419688,
+     0.04014059671305928,
+     0.031738603891370336,
+     0.04498702349952415,
+     0.03824402722142446
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.04266959406862789,
+     0.040699068243431835,
+     0.02893323523119975,
+     0.04511279762304791,
+     0.036001809304865
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.06791834579521935,
+     0.04262590910127024,
+     -0.04793555917926285,
+     -0.011976858822977115,
+     0.010734239444516184
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.06935461717686284,
+     0.049566035328729885,
+     -0.05405318708510287,
+     -0.025185757856281722,
+     0.006794548925419784
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.06973223421318091,
+     0.05277077821284495,
+     -0.05577894098951244,
+     -0.0299176608142586,
+     0.0062027775483257
+    ]
+   },
+   "number of diagnoses": {
+    "data": [
+     0.13098623270954424,
+     0.16217274603758566,
+     0.020109616872597977,
+     -0.115078341591573,
+     0.042799919787655266
+    ],
+    "error": [
+     0.009850858525818709,
+     0.024791458859395887,
+     0.024505752628729692,
+     0.06131873784042939,
+     0.042625115250990636
+    ],
+    "one strength per destination": [
+     0.1425755675568126,
+     0.10430840943557854,
+     0.08436355473842579,
+     0.07252147153487343,
+     0.08935114822948989
+    ],
+    "corrections per destination": [
+     0.13738069981613127,
+     0.16883910653173484,
+     0.029059920867823243,
+     -0.0489116359887784,
+     0.041751530944006264
+    ],
+    "few columns: one logistic regression": [
+     0.13067831897387194,
+     0.13103637362822196,
+     0.13072390759643868,
+     0.12999185778798156,
+     0.13074043677348832
+    ],
+    "few columns: two hidden parts": [
+     0.15437092214477782,
+     0.12031897763371902,
+     -0.0035489147837052147,
+     0.01929458201797178,
+     0.0834743202339658
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.13681426093268284,
+     0.12432557106006473,
+     0.12666343124488189,
+     0.13811826350033368,
+     0.10811181730281025
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.13662487204940163,
+     0.12309520341070067,
+     0.12244098040471753,
+     0.13376942632479885,
+     0.10440637082156864
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.15125529346505853,
+     0.11975155420105867,
+     0.014361984922789854,
+     0.06603352246367637,
+     0.07144280637831302
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.1481328477365426,
+     0.12244252504363672,
+     0.015814015561773764,
+     0.04953470004643859,
+     0.06876209324536728
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.1457971260647556,
+     0.12366937484840224,
+     0.022156186182879734,
+     0.044435576106593884,
+     0.06948103988707495
+    ]
+   },
+   "medications": {
+    "data": [
+     0.019612769235931693,
+     -0.06148975633876528,
+     0.038203608280572114,
+     0.0584840063328397,
+     -0.0011591022514838574
+    ],
+    "error": [
+     0.012849538400395358,
+     0.02385169812322767,
+     0.02383497631270412,
+     0.051446963684022615,
+     0.04617789322933695
+    ],
+    "one strength per destination": [
+     0.014944525164903445,
+     0.013244385590321962,
+     0.005075833940897862,
+     -0.0015662379875021277,
+     -0.01057526125767598
+    ],
+    "corrections per destination": [
+     0.027258173674259405,
+     -0.0647830898866074,
+     0.04888558477588985,
+     0.06269059283403376,
+     -0.005199702255233546
+    ],
+    "few columns: one logistic regression": [
+     0.011707304454693444,
+     0.010566376431040098,
+     0.01099483750241714,
+     0.011309362405010938,
+     0.010954949351188424
+    ],
+    "few columns: two hidden parts": [
+     -0.022562029861046363,
+     -0.009984341234726092,
+     0.07603860796015759,
+     0.06570426519430153,
+     0.036542914922912006
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.01652456801338814,
+     0.018707183843373082,
+     0.012691205716856818,
+     0.0011152586630238668,
+     -0.00905283305516885
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.015996006599096307,
+     0.018833634256923297,
+     0.014089114808971091,
+     -0.0001122301113524625,
+     -0.014250092538369265
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     -0.003590133763827694,
+     0.0010529499937356366,
+     0.058693800195702424,
+     0.028279816025642845,
+     0.022355901821744698
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     -0.00215286217998557,
+     -0.0024840894130439555,
+     0.05593868788425632,
+     0.03217914993031069,
+     0.01319035646521331
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     -0.0012570596080580725,
+     -0.004258652407295527,
+     0.056860554706425176,
+     0.03299305052167415,
+     0.009084743392867238
+    ]
+   },
+   "procedures": {
+    "data": [
+     -0.04104991544843115,
+     -0.02594294070213521,
+     0.01723624558401724,
+     -0.029934119694344594,
+     0.03398594450279121
+    ],
+    "error": [
+     0.010878543809731163,
+     0.025596844694299167,
+     0.025405543757098404,
+     0.06614868069264762,
+     0.04378003228371885
+    ],
+    "one strength per destination": [
+     -0.04717381156012816,
+     -0.04201657921794442,
+     -0.020116929682510772,
+     -0.02106286730690326,
+     -0.03739323907014584
+    ],
+    "corrections per destination": [
+     -0.04392725167421061,
+     -0.04396979346205752,
+     0.01591960363487324,
+     -0.04085373751415993,
+     -0.0119406187075989
+    ],
+    "few columns: one logistic regression": [
+     -0.03514934861563091,
+     -0.03607799855210584,
+     -0.03539270990971521,
+     -0.03415188369170255,
+     -0.03602360203997089
+    ],
+    "few columns: two hidden parts": [
+     -0.04759950146270401,
+     -0.02196913304451884,
+     0.044845600093625364,
+     0.035376114559985884,
+     -0.0006063716342576646
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     -0.04259421468071261,
+     -0.04669208769773758,
+     -0.028203597554181822,
+     -0.0422662627293278,
+     -0.041030954386528824
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     -0.04095893377919919,
+     -0.04365057430320459,
+     -0.022569706593565,
+     -0.04191570673668208,
+     -0.03904124939662521
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     -0.04796359953043702,
+     -0.03477677716713176,
+     0.03508774534329674,
+     0.016692846200535027,
+     -0.012934168048430781
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     -0.04508517164369202,
+     -0.03629314076479588,
+     0.038583488600507455,
+     0.02501104050556786,
+     -0.010244536141211822
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     -0.04295173688063664,
+     -0.036655602434855196,
+     0.03568620065547885,
+     0.02180231265928427,
+     -0.01111915780790205
+    ]
+   },
+   "lab tests": {
+    "data": [
+     0.04603518150026915,
+     -0.019827768892536013,
+     -0.0012487785192639767,
+     -0.023734801759199932,
+     -0.004613660204039325
+    ],
+    "error": [
+     0.010454857601137029,
+     0.021933287091707616,
+     0.019517898073813156,
+     0.05724462195227443,
+     0.038626235036157815
+    ],
+    "one strength per destination": [
+     0.02711435382336176,
+     0.02571693804846013,
+     0.027045689782390015,
+     0.00035482614467079133,
+     0.037563734890349226
+    ],
+    "corrections per destination": [
+     0.044897865989161255,
+     -0.009459317804337767,
+     -0.0026461087809840473,
+     -0.02960652468027525,
+     -0.012531193676947466
+    ],
+    "few columns: one logistic regression": [
+     0.027815158533406683,
+     0.028418931663118305,
+     0.028047634464059792,
+     0.02893911622620425,
+     0.027907442716134455
+    ],
+    "few columns: two hidden parts": [
+     0.03970232306115404,
+     0.021103047847554093,
+     -0.020129419206794008,
+     -0.009778954409333825,
+     0.009220273266356964
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.02456328942460724,
+     0.02584874904465167,
+     0.03274901463409449,
+     -0.0006032154380853814,
+     0.040884373988960755
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.024287500330342472,
+     0.023869298236283344,
+     0.03037171072146926,
+     -0.001293776282677251,
+     0.04329833649734889
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.03267431357271776,
+     0.02350832687309195,
+     0.00467737515932413,
+     -0.016313898401535513,
+     0.020630066039950115
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.03126557852331653,
+     0.023647030281267776,
+     0.006618015675280129,
+     -0.018822204316049546,
+     0.022630563238309833
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.02932440779428965,
+     0.022840328935917614,
+     0.009147536583729904,
+     -0.01571641271668845,
+     0.02524574572415921
+    ]
+   },
+   "age": {
+    "data": [
+     0.13223939844658134,
+     0.018881203453098586,
+     -0.16074376475130234,
+     0.026759372241947868,
+     0.04118454663093457
+    ],
+    "error": [
+     0.010204310628710982,
+     0.02420565149476219,
+     0.025342240088657535,
+     0.06812833749952579,
+     0.041104395261381835
+    ],
+    "one strength per destination": [
+     0.0900661545907597,
+     0.04917533912216181,
+     0.0027374861225575226,
+     0.04123537870114556,
+     0.04764413646821252
+    ],
+    "corrections per destination": [
+     0.12120664719791108,
+     0.016800259942114093,
+     -0.12269965579283577,
+     0.014184817564018357,
+     0.029440688996710065
+    ],
+    "few columns: one logistic regression": [
+     0.07888404684215045,
+     0.07769363867780187,
+     0.0785415197155419,
+     0.07790317217539408,
+     0.07939470017465138
+    ],
+    "few columns: two hidden parts": [
+     0.12609148127246486,
+     0.05119956381529363,
+     -0.12650683197117576,
+     -0.10434545926883275,
+     0.005504512566332333
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.08920543881711912,
+     0.06048307972877428,
+     0.007063277083885756,
+     0.07854561018452107,
+     0.058546620286860925
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.092682988872544,
+     0.06084044032251677,
+     0.0021397153067474126,
+     0.08180947744799309,
+     0.04989918690007902
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.11193125170771655,
+     0.06155394712815289,
+     -0.08752709485562056,
+     0.00882079179338759,
+     0.02514080138403584
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.11799505474374247,
+     0.07092482709376077,
+     -0.11857625895125386,
+     -0.018199235242794008,
+     0.007888940932217606
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.12060573672840136,
+     0.07585244344747903,
+     -0.12866350765740947,
+     -0.018485571646253182,
+     0.004123741375555583
+    ]
+   },
+   "admitted as emergency": {
+    "data": [
+     -0.09563944809849399,
+     -0.13400359877578952,
+     -0.10391122540783597,
+     0.1097862097106283,
+     -0.13588957424003745
+    ],
+    "error": [
+     0.02262393469695295,
+     0.050330530696677395,
+     0.0430309945228003,
+     0.14750088250816207,
+     0.08271096909319328
+    ],
+    "one strength per destination": [
+     -0.10873528593606482,
+     -0.05745155443953322,
+     -0.09248457487924855,
+     -0.05853701759745846,
+     -0.13499840706952138
+    ],
+    "corrections per destination": [
+     -0.09511891067006668,
+     -0.0991868654729003,
+     -0.1064152428891668,
+     -0.00789170417954988,
+     -0.1750303985408038
+    ],
+    "few columns: one logistic regression": [
+     -0.09842982032044414,
+     -0.10204097306067189,
+     -0.09873756488856811,
+     -0.09377348290378237,
+     -0.10139015543453044
+    ],
+    "few columns: two hidden parts": [
+     -0.08014811116288265,
+     -0.11077027419103132,
+     -0.1622032191445392,
+     -0.13165435994029326,
+     -0.13247781349882473
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     -0.08804418711523254,
+     -0.05610288563079803,
+     -0.11992644032236766,
+     -0.08508270539087477,
+     -0.1460311848667468
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     -0.0921071717569164,
+     -0.061910476186514275,
+     -0.13148626546436282,
+     -0.09274669498840346,
+     -0.15644564014261694
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     -0.07706923631746043,
+     -0.06260192306437859,
+     -0.1442675870752937,
+     -0.10170056849945186,
+     -0.15903893166770733
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     -0.08282323053752261,
+     -0.06941542899941985,
+     -0.14794007448796867,
+     -0.10284992167532724,
+     -0.17384763082014146
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     -0.0834157734659864,
+     -0.07165983961355138,
+     -0.15014213127820317,
+     -0.09062793856234089,
+     -0.18259541747648975
+    ]
+   },
+   "planned admission (elective)": {
+    "data": [
+     -0.19746761464101203,
+     -0.26874483764533086,
+     -0.039047985412509395,
+     0.20468397602785246,
+     0.015082333800697517
+    ],
+    "error": [
+     0.028486183653500897,
+     0.061131815812477376,
+     0.06178320560248528,
+     0.16709356676987033,
+     0.119513283874303
+    ],
+    "one strength per destination": [
+     -0.21327181747702698,
+     -0.14672362933911,
+     -0.1235729021434743,
+     -0.10641990761300371,
+     -0.21453150634937868
+    ],
+    "corrections per destination": [
+     -0.20055469011763902,
+     -0.2579291910224408,
+     -0.083340184480708,
+     0.12180655598712302,
+     -0.046670485259610324
+    ],
+    "few columns: one logistic regression": [
+     -0.17748131036481968,
+     -0.1801947017761831,
+     -0.18037018268544425,
+     -0.17532598260393742,
+     -0.1833944116290108
+    ],
+    "few columns: two hidden parts": [
+     -0.17883066190481467,
+     -0.17332999257175935,
+     -0.13898835699515721,
+     -0.10158063445280759,
+     -0.14272038604266346
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     -0.18463227887692638,
+     -0.15649932082923876,
+     -0.17100808802680484,
+     -0.1695102129660035,
+     -0.23791930517755758
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     -0.18778123911521427,
+     -0.15647872775428817,
+     -0.17399480615102622,
+     -0.16761296365215428,
+     -0.2437671086359806
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     -0.19038070639321472,
+     -0.15386752568803863,
+     -0.06615802319308232,
+     -0.09584460327473114,
+     -0.18694645972965807
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     -0.1930958999652972,
+     -0.1580527567758357,
+     -0.04143888621712231,
+     -0.0768195227155089,
+     -0.18827453938740135
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     -0.19375013363717378,
+     -0.1608975365041691,
+     -0.03611604199335915,
+     -0.06259103047344407,
+     -0.1943423168420167
+    ]
+   },
+   "came from another facility": {
+    "data": [
+     -0.7201766851164302,
+     -0.41592789895396726,
+     -0.5136720101729565,
+     -0.680006295699901,
+     0.13872603414883947
+    ],
+    "error": [
+     0.04603083619125872,
+     0.0976989973468636,
+     0.06680269285619904,
+     0.29432248834139235,
+     0.1376850060805299
+    ],
+    "one strength per destination": [
+     -0.6349359616093587,
+     -0.44857300565159014,
+     -0.35197139171734565,
+     -0.3925458720830113,
+     -0.41720606036393093
+    ],
+    "corrections per destination": [
+     -0.6675361133363367,
+     -0.40805285365781485,
+     -0.5000474589730625,
+     -0.6401702141660471,
+     -0.3038444900738243
+    ],
+    "few columns: one logistic regression": [
+     -0.5829768690456217,
+     -0.5897996727637635,
+     -0.5947522415461514,
+     -0.5960648372691001,
+     -0.5975636706618686
+    ],
+    "few columns: two hidden parts": [
+     -0.6397835570136459,
+     -0.5880235291817781,
+     -0.47101669658413325,
+     -0.487844982122444,
+     -0.5571134916271576
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     -0.5811527062785915,
+     -0.5166937831229744,
+     -0.4715931260761561,
+     -0.6886604514542793,
+     -0.4794303136901902
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     -0.605446501323715,
+     -0.5363511487922136,
+     -0.5016469729842038,
+     -0.7531675685334646,
+     -0.5046876272152772
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     -0.5907803827386305,
+     -0.4887855428707911,
+     -0.4338528386042218,
+     -0.6346435435913667,
+     -0.4415487636693808
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     -0.6198125778137921,
+     -0.5168043653096341,
+     -0.45920171013145,
+     -0.6725996421822844,
+     -0.4592201507382816
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     -0.6386117480995793,
+     -0.5293711331477414,
+     -0.46539704931002984,
+     -0.6794753334208445,
+     -0.4693291686292059
+    ]
+   },
+   "insulin changed": {
+    "data": [
+     0.15912018252699703,
+     0.016111253157602205,
+     0.2678844807853529,
+     0.40062167054518183,
+     0.045146907887122056
+    ],
+    "error": [
+     0.02377400752086885,
+     0.04699637905724538,
+     0.04169609185312545,
+     0.11891288736945438,
+     0.09022731101133108
+    ],
+    "one strength per destination": [
+     0.181323249125738,
+     0.11837820683644179,
+     0.11269039056713873,
+     0.09632063738816941,
+     0.13248994504223047
+    ],
+    "corrections per destination": [
+     0.16434980051088716,
+     0.06521935618270769,
+     0.26685862126448123,
+     0.24750573934130984,
+     0.06480468911675277
+    ],
+    "few columns: one logistic regression": [
+     0.15869095595773536,
+     0.15911465451019052,
+     0.15880783855844482,
+     0.15748260234451825,
+     0.15998145220671747
+    ],
+    "few columns: two hidden parts": [
+     0.16291357691087913,
+     0.16413613379948652,
+     0.16734679093134125,
+     0.1678610538482974,
+     0.15622374178923373
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.1701053783405668,
+     0.14113169763283923,
+     0.16728999401781297,
+     0.18060883427356764,
+     0.1599816341790044
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.17078919896197528,
+     0.13710860516926207,
+     0.1636923855613386,
+     0.17716755676579357,
+     0.15078994380376007
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.16351977639267934,
+     0.14845823275486708,
+     0.18507842537318733,
+     0.18713108376893856,
+     0.17049540649539235
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.16203939543465237,
+     0.1448558956851749,
+     0.19341683198297732,
+     0.19459058566368426,
+     0.16913815511912608
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.162995071614148,
+     0.14226472549818264,
+     0.19149840420528316,
+     0.19347897547200082,
+     0.16025788936282198
+    ]
+   },
+   "payer not recorded": {
+    "data": [
+     0.1717285881817755,
+     -0.05566198780131382,
+     0.05542123625299867,
+     0.1860190145539675,
+     0.5280085847205463
+    ],
+    "error": [
+     0.019836341642855065,
+     0.0448579971864432,
+     0.04154174649240466,
+     0.11492488848433677,
+     0.07830458814384571
+    ],
+    "one strength per destination": [
+     0.16921168883976984,
+     0.09449819083833406,
+     0.05348337721992236,
+     0.04927648455896449,
+     0.20148043448941433
+    ],
+    "corrections per destination": [
+     0.16482811618760163,
+     -0.017085223814284276,
+     0.06763056493099383,
+     0.08996871825163379,
+     0.39891823133363374
+    ],
+    "few columns: one logistic regression": [
+     0.13988083482946054,
+     0.13825644537380807,
+     0.13985335430079943,
+     0.13820131033919292,
+     0.14019358507392246
+    ],
+    "few columns: two hidden parts": [
+     0.16608064721544916,
+     0.1304071316925972,
+     0.041034341080560505,
+     0.06941472132310998,
+     0.11223718454635173
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.14784289317322824,
+     0.10003762690710645,
+     0.07919748130674245,
+     0.08281490887073542,
+     0.22307314966223393
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.15253341895317424,
+     0.10112910547008105,
+     0.07671240049460393,
+     0.08159560361876418,
+     0.2414884364747349
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.14491320930833362,
+     0.10167079907567773,
+     0.10585743250000372,
+     0.12442928493891142,
+     0.2330431474059471
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.14888908001134812,
+     0.10324656937779443,
+     0.11566965731543559,
+     0.12805083959517874,
+     0.26731139559494327
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.15250358385390655,
+     0.10268004161006605,
+     0.11591288019908505,
+     0.12471352185555268,
+     0.2823106386625406
+    ]
+   },
+   "specialty not recorded": {
+    "data": [
+     0.12860541508920503,
+     0.08083287787359421,
+     0.03255517028186878,
+     0.5160701825699007,
+     0.2767839238787695
+    ],
+    "error": [
+     0.0196821179802009,
+     0.04287005488594315,
+     0.03901489287560575,
+     0.11482222319597253,
+     0.07606960371072086
+    ],
+    "one strength per destination": [
+     0.1170414864976457,
+     0.08853505645180358,
+     0.058931582795367775,
+     0.08316321413634171,
+     0.1113264145338
+    ],
+    "corrections per destination": [
+     0.12867280834756079,
+     0.0880197778250972,
+     0.055326455983580984,
+     0.3518594974533409,
+     0.19363262902079156
+    ],
+    "few columns: one logistic regression": [
+     0.09805232340746901,
+     0.09732145210318006,
+     0.09655586330995743,
+     0.09573538384003567,
+     0.0973598404044183
+    ],
+    "few columns: two hidden parts": [
+     0.08705534918321507,
+     0.096226475017904,
+     0.1358408686700226,
+     0.12930405157680322,
+     0.11262988475930723
+    ],
+    "all columns: one logistic regression, C 0.03": [
+     0.1080859996133715,
+     0.09644878339592113,
+     0.08035779102779306,
+     0.14403834896198905,
+     0.11975568306495583
+    ],
+    "all columns: one logistic regression, C 0.1": [
+     0.10879905759492468,
+     0.09872248142741226,
+     0.08167927706990706,
+     0.1560358867290889,
+     0.1325126385476389
+    ],
+    "all columns: two hidden parts, C 0.03": [
+     0.08298024152482944,
+     0.10161972890860727,
+     0.1684972421535415,
+     0.19633147490716527,
+     0.16322028853582607
+    ],
+    "all columns: two hidden parts, C 0.1": [
+     0.08366739382812965,
+     0.10004453096516253,
+     0.18514491598892505,
+     0.22316305235859807,
+     0.1859051832237869
+    ],
+    "all columns: two hidden parts, C 0.3": [
+     0.08658749265154889,
+     0.09495765119433061,
+     0.1868423515729681,
+     0.22623546044069562,
+     0.19176265649365065
+    ]
+   }
+  },
+  "slopes reproduced": {
+   "one strength per destination": {
+    "sum of squared distances in standard errors, 75 slopes": 313.27573815390326,
+    "share of differences from home, all": 0.43571331022124143,
+    "share of differences from home, the three effects": 0.521864196999198,
+    "earlier inpatient visits (log)": 0.7203109302014771,
+    "number of diagnoses": 0.3741075049341766,
+    "age": 0.3146323792187399
+   },
+   "corrections per destination": {
+    "sum of squared distances in standard errors, 75 slopes": 67.32033608453526,
+    "share of differences from home, all": 0.8351995944315884,
+    "share of differences from home, the three effects": 0.8985471885772732,
+    "earlier inpatient visits (log)": 0.9346039293741277,
+    "number of diagnoses": 0.9002708661043278,
+    "age": 0.8530198347359907
+   },
+   "few columns: one logistic regression": {
+    "sum of squared distances in standard errors, 75 slopes": 564.8997120917367,
+    "share of differences from home, all": -0.0002500158732721823,
+    "share of differences from home, the three effects": 0.003330618365918444,
+    "earlier inpatient visits (log)": 0.004594747837686488,
+    "number of diagnoses": 0.0012741807197065417,
+    "age": 0.002317895610081339
+   },
+   "few columns: two hidden parts": {
+    "sum of squared distances in standard errors, 75 slopes": 212.1841046276538,
+    "share of differences from home, all": 0.6446665181231258,
+    "share of differences from home, the three effects": 0.8185310811483029,
+    "earlier inpatient visits (log)": 0.7536839573857425,
+    "number of diagnoses": 0.9159040320913486,
+    "age": 0.8727189915495792
+   },
+   "all columns: one logistic regression, C 0.03": {
+    "sum of squared distances in standard errors, 75 slopes": 439.7218844733487,
+    "share of differences from home, all": 0.16398313858078,
+    "share of differences from home, the three effects": 0.16452517306721468,
+    "earlier inpatient visits (log)": 0.09875464961273751,
+    "number of diagnoses": 0.05949334710419315,
+    "age": 0.27565268548808564
+   },
+   "all columns: one logistic regression, C 0.1": {
+    "sum of squared distances in standard errors, 75 slopes": 421.19745229490303,
+    "share of differences from home, all": 0.1831200212894572,
+    "share of differences from home, the three effects": 0.18683229713869734,
+    "earlier inpatient visits (log)": 0.11279275603134403,
+    "number of diagnoses": 0.08588686212706952,
+    "age": 0.3071655345711522
+   },
+   "all columns: two hidden parts, C 0.03": {
+    "sum of squared distances in standard errors, 75 slopes": 199.30280813906484,
+    "share of differences from home, all": 0.6246336046884637,
+    "share of differences from home, the three effects": 0.7683267515170517,
+    "earlier inpatient visits (log)": 0.8539205263582348,
+    "number of diagnoses": 0.7610668005922462,
+    "age": 0.6633797436379733
+   },
+   "all columns: two hidden parts, C 0.1": {
+    "sum of squared distances in standard errors, 75 slopes": 183.36329803655056,
+    "share of differences from home, all": 0.6886006312120376,
+    "share of differences from home, the three effects": 0.8467405252225494,
+    "earlier inpatient visits (log)": 0.919575313608741,
+    "number of diagnoses": 0.770374135852436,
+    "age": 0.7767824368853412
+   },
+   "all columns: two hidden parts, C 0.3": {
+    "sum of squared distances in standard errors, 75 slopes": 178.58597141115598,
+    "share of differences from home, all": 0.6983024636313919,
+    "share of differences from home, the three effects": 0.8547227959779271,
+    "earlier inpatient visits (log)": 0.9140513343495765,
+    "number of diagnoses": 0.7397261798638725,
+    "age": 0.8122876135432383
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

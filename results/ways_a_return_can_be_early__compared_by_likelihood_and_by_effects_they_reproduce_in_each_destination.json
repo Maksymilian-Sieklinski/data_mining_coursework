@@ -1,0 +1,3710 @@
+{
+ "name": "ways_a_return_can_be_early__compared_by_likelihood_and_by_effects_they_reproduce_in_each_destination",
+ "kind": "exploration",
+ "script": "explorations/ways_a_return_can_be_early__compared_by_likelihood_and_by_effects_they_reproduce_in_each_destination.py",
+ "motivated_by": "The effect of columns on when patients return differs between destinations (effects_of_columns_on_whether_and_when__by_kind_of_discharge_destination),\nand the early share is U-shaped in the risk of returning. The proposed two routes with a constant early share q of relapses imply\nodds(early : late) = q/(1-q) + odds(a) / (r (1-q)). The slope for when is then (share of the excess) x (w_a - (1-r) w_r): it grows where the\nplanned route is large, but keeps its sign. That fits the number of diagnoses (0.00 home, -0.14 nursing facility, -0.20 rehabilitation) and\ncontradicts earlier inpatient visits (0.24, 0.07, 0.05). Before spending an experiment on this one story it is compared with its rivals.",
+ "mode": "BROAD",
+ "question": "Which story of early returns fits unseen patients best, and which one reproduces the slopes inside each destination without any products?\n(1) Two routes, a constant share q of relapses is early. (2) No relapse is early (q = 0). (3) A clock without a planned route: the relapse risk is a\nrate, so a patient with a higher risk also returns sooner; one number c says how much of the follow-up passes in 30 days. (4) Planned route plus\nclock. References: softmax, two separate questions, and corrections per destination. Expected: (1) reproduces the number of diagnoses but not\nearlier inpatient visits, (4) reproduces both. Is q determined by the data at all: is it the same from 5 starts and in 5 folds, is the\nlikelihood worse at other values, and does it come back when labels are simulated with a known q or without any routes?",
+ "machine": "pc",
+ "seconds": 833.8,
+ "peak_memory_gb": 0.49,
+ "findings": {
+  "folds": {
+   "fold 1": {
+    "softmax": {
+     "log loss": 0.8674234576228604,
+     "ROC-AUC <30": 0.686957619159146,
+     "<30 against NO": 0.7439474666870871,
+     "<30 against >30": 0.6313560947394057,
+     ">30 against NO": 0.6982598194388168
+    },
+    "two separate questions": {
+     "log loss": 0.8673657046205779,
+     "ROC-AUC <30": 0.6873990613060676,
+     "<30 against NO": 0.7437348573183411,
+     "<30 against >30": 0.6337382032391622,
+     ">30 against NO": 0.6995045963330633
+    },
+    "softmax with corrections per destination": {
+     "log loss": 0.8631626431402359,
+     "ROC-AUC <30": 0.6932113878962651,
+     "<30 against NO": 0.7499614155195267,
+     "<30 against >30": 0.6380598514369216,
+     ">30 against NO": 0.7020092654730551
+    },
+    "planned route, no early relapse": {
+     "log loss": 0.8689145094759291,
+     "ROC-AUC <30": 0.6844922843563943,
+     "<30 against NO": 0.7420212031094946,
+     "<30 against >30": 0.6306757641256697,
+     ">30 against NO": 0.6988368618314423,
+     "q or c": 0.0,
+     "loss": 0.8703036993814646,
+     "steps": 297,
+     "converged": true
+    },
+    "two routes, constant share": {
+     "log loss": 0.8689137634555815,
+     "ROC-AUC <30": 0.684493601468652,
+     "<30 against NO": 0.742022535310227,
+     "<30 against >30": 0.6306772862883585,
+     ">30 against NO": 0.698838302142423,
+     "q or c": 2.8343660746170627e-05,
+     "loss": 0.870303918799982,
+     "steps": 349,
+     "converged": true
+    },
+    "clock without planned route": {
+     "log loss": 0.8758918065960564,
+     "ROC-AUC <30": 0.6579757912372282,
+     "<30 against NO": 0.7295014766705008,
+     "<30 against >30": 0.5476474214564052,
+     ">30 against NO": 0.6969073516004862,
+     "q or c": 0.17525088071279152,
+     "loss": 0.8776045170301626,
+     "steps": 243,
+     "converged": true
+    },
+    "planned route and clock": {
+     "log loss": 0.8689139903550458,
+     "ROC-AUC <30": 0.6844943797622588,
+     "<30 against NO": 0.7420239661924953,
+     "<30 against >30": 0.630676677423283,
+     ">30 against NO": 0.698840438867504,
+     "q or c": 9.472499922854424e-06,
+     "loss": 0.870303783001994,
+     "steps": 656,
+     "converged": true
+    },
+    "constant: q or c and loss from other starts": [
+     [
+      5.274560582561101e-05,
+      0.8703040468417106,
+      true
+     ],
+     [
+      2.1010127066806618e-05,
+      0.8703038667331531,
+      true
+     ],
+     [
+      3.156778342327435e-05,
+      0.8703039264615978,
+      true
+     ]
+    ],
+    "constant: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8704362425439452,
+      0.8688281918636039
+     ],
+     "0.05": [
+      0.8706819605234476,
+      0.8687291333231695
+     ],
+     "0.1": [
+      0.8712670453982972,
+      0.8686971413001332
+     ],
+     "0.15": [
+      0.8722097016733606,
+      0.8690668579093996
+     ],
+     "0.2": [
+      0.8738882702200105,
+      0.8704200124689441
+     ],
+     "0.25": [
+      0.8772658176404156,
+      0.8739427339721824
+     ]
+    },
+    "clock: q or c and loss from other starts": [
+     [
+      4.571806329619362e-05,
+      0.8703040339801826,
+      true
+     ],
+     [
+      1.4578461434037076e-05,
+      0.8703038348533448,
+      true
+     ],
+     [
+      5.933471605558116e-05,
+      0.8703041871687425,
+      true
+     ]
+    ],
+    "clock: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8704370088541192,
+      0.8687208423025378
+     ],
+     "0.05": [
+      0.8706999179423079,
+      0.8684689830643593
+     ],
+     "0.1": [
+      0.8714487380894629,
+      0.8683619201866725
+     ],
+     "0.15": [
+      0.8731330025730855,
+      0.8694462292729316
+     ],
+     "0.2": [
+      0.8781920435547838,
+      0.8745945753952659
+     ],
+     "0.25": [
+      0.8865529354744848,
+      0.884794463421448
+     ]
+    },
+    "labels simulated from a known model, then fitted": {
+     "two routes, constant share": {
+      "constant": {
+       "q or c": 3.015323299228847e-05,
+       "loss": 0.8735628379900375,
+       "converged": true
+      },
+      "clock": {
+       "q or c": 7.357223862964303e-06,
+       "loss": 0.8735626540884189,
+       "converged": true
+      }
+     },
+     "planned route and clock": {
+      "constant": {
+       "q or c": 1.0943434052097353e-05,
+       "loss": 0.8770290457902292,
+       "converged": true
+      },
+      "clock": {
+       "q or c": 1.4478053391756832e-05,
+       "loss": 0.8770291267120972,
+       "converged": true
+      }
+     },
+     "two separate questions": {
+      "constant": {
+       "q or c": 6.986390906058341e-06,
+       "loss": 0.8740055274541194,
+       "converged": true
+      },
+      "clock": {
+       "q or c": 1.5194648946590843e-05,
+       "loss": 0.8740056349449257,
+       "converged": true
+      }
+     }
+    }
+   },
+   "fold 2": {
+    "softmax": {
+     "log loss": 0.8678652100446304,
+     "ROC-AUC <30": 0.6865827647592925,
+     "<30 against NO": 0.7452102597699571,
+     "<30 against >30": 0.6256987548757462,
+     ">30 against NO": 0.6991082437939358
+    },
+    "two separate questions": {
+     "log loss": 0.8679692666741349,
+     "ROC-AUC <30": 0.6866151454779,
+     "<30 against NO": 0.7448041879517248,
+     "<30 against >30": 0.6275135592395031,
+     ">30 against NO": 0.6999638941042903
+    },
+    "softmax with corrections per destination": {
+     "log loss": 0.8639740642362366,
+     "ROC-AUC <30": 0.69055400519998,
+     "<30 against NO": 0.7503819857280576,
+     "<30 against >30": 0.6279437832554091,
+     ">30 against NO": 0.7022904551169645
+    },
+    "planned route, no early relapse": {
+     "log loss": 0.869727953863964,
+     "ROC-AUC <30": 0.6840226921216253,
+     "<30 against NO": 0.7437001110712843,
+     "<30 against >30": 0.6233812159809244,
+     ">30 against NO": 0.6988103796359209,
+     "q or c": 0.0,
+     "loss": 0.87004888121005,
+     "steps": 287,
+     "converged": true
+    },
+    "two routes, constant share": {
+     "log loss": 0.869728036745764,
+     "ROC-AUC <30": 0.6840216792932603,
+     "<30 against NO": 0.7436993737419934,
+     "<30 against >30": 0.6233779647273772,
+     ">30 against NO": 0.6988138562190161,
+     "q or c": 3.690165456926766e-05,
+     "loss": 0.8700491437369433,
+     "steps": 356,
+     "converged": true
+    },
+    "clock without planned route": {
+     "log loss": 0.8747377985501061,
+     "ROC-AUC <30": 0.6568676316736453,
+     "<30 against NO": 0.727693134559843,
+     "<30 against >30": 0.5479240065605759,
+     ">30 against NO": 0.6984095928156346,
+     "q or c": 0.17545540349181293,
+     "loss": 0.8778623035109472,
+     "steps": 200,
+     "converged": true
+    },
+    "planned route and clock": {
+     "log loss": 0.8697276296516712,
+     "ROC-AUC <30": 0.684022572965347,
+     "<30 against NO": 0.7437023230591577,
+     "<30 against >30": 0.6233732768734253,
+     ">30 against NO": 0.6988125445990303,
+     "q or c": 1.6779392723769588e-05,
+     "loss": 0.8700490174241188,
+     "steps": 544,
+     "converged": true
+    },
+    "constant: q or c and loss from other starts": [
+     [
+      5.8379122535788636e-05,
+      0.8700492570861647,
+      true
+     ],
+     [
+      4.885484799289826e-05,
+      0.8700492279650535,
+      true
+     ],
+     [
+      5.3115313178325337e-05,
+      0.8700492288817049,
+      true
+     ]
+    ],
+    "constant: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8701696525092034,
+      0.8696890013622929
+     ],
+     "0.05": [
+      0.8703938789435427,
+      0.8696649156640408
+     ],
+     "0.1": [
+      0.8709339447195448,
+      0.8697806689216012
+     ],
+     "0.15": [
+      0.8718380406276568,
+      0.8702634530392404
+     ],
+     "0.2": [
+      0.8735368647247232,
+      0.8715182384720853
+     ],
+     "0.25": [
+      0.8770544845557074,
+      0.8744750747668494
+     ]
+    },
+    "clock: q or c and loss from other starts": [
+     [
+      3.386443021348959e-06,
+      0.8700489215259848,
+      true
+     ],
+     [
+      1.777618754942535e-05,
+      0.8700490173426647,
+      true
+     ],
+     [
+      6.673119171860431e-07,
+      0.8700488934903258,
+      true
+     ]
+    ],
+    "clock: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8701651327369735,
+      0.869599486546287
+     ],
+     "0.05": [
+      0.8703982793235296,
+      0.8694449690498274
+     ],
+     "0.1": [
+      0.8710954758458002,
+      0.8694807190283205
+     ],
+     "0.15": [
+      0.8728461921825457,
+      0.8702496804575736
+     ],
+     "0.2": [
+      0.8781114053672365,
+      0.8745621705190648
+     ],
+     "0.25": [
+      0.8867532035853083,
+      0.8838790117485693
+     ]
+    }
+   },
+   "fold 3": {
+    "softmax": {
+     "log loss": 0.8743462922089569,
+     "ROC-AUC <30": 0.6613969039920832,
+     "<30 against NO": 0.7190153503968721,
+     "<30 against >30": 0.6105242497492696,
+     ">30 against NO": 0.6943814067266341
+    },
+    "two separate questions": {
+     "log loss": 0.8743151027492461,
+     "ROC-AUC <30": 0.6622044785862276,
+     "<30 against NO": 0.7196587338535116,
+     "<30 against >30": 0.6117251325902898,
+     ">30 against NO": 0.6951068275550584
+    },
+    "softmax with corrections per destination": {
+     "log loss": 0.8701125414225777,
+     "ROC-AUC <30": 0.6688807077588081,
+     "<30 against NO": 0.7274643854060425,
+     "<30 against >30": 0.6146519825113047,
+     ">30 against NO": 0.6985258940166448
+    },
+    "planned route, no early relapse": {
+     "log loss": 0.8762129088411313,
+     "ROC-AUC <30": 0.6578722765522989,
+     "<30 against NO": 0.7160149783400191,
+     "<30 against >30": 0.6094280616184744,
+     ">30 against NO": 0.6937965643247688,
+     "q or c": 0.0,
+     "loss": 0.8685135366211244,
+     "steps": 295,
+     "converged": true
+    },
+    "two routes, constant share": {
+     "log loss": 0.8762109064924657,
+     "ROC-AUC <30": 0.6578717041035117,
+     "<30 against NO": 0.7160158218938338,
+     "<30 against >30": 0.6094325868843375,
+     ">30 against NO": 0.693799021712399,
+     "q or c": 1.5209938097893441e-05,
+     "loss": 0.8685136545841282,
+     "steps": 397,
+     "converged": true
+    },
+    "clock without planned route": {
+     "log loss": 0.8811488778644504,
+     "ROC-AUC <30": 0.6366835366319921,
+     "<30 against NO": 0.7086234124689361,
+     "<30 against >30": 0.525485300249089,
+     ">30 against NO": 0.6927781753284877,
+     "q or c": 0.17529382357960108,
+     "loss": 0.8762398254467624,
+     "steps": 194,
+     "converged": true
+    },
+    "planned route and clock": {
+     "log loss": 0.8762102682605523,
+     "ROC-AUC <30": 0.6578712521702588,
+     "<30 against NO": 0.7160134400948273,
+     "<30 against >30": 0.6094315130924378,
+     ">30 against NO": 0.6937995924604938,
+     "q or c": 2.8743914152427752e-05,
+     "loss": 0.8685137786290241,
+     "steps": 425,
+     "converged": true
+    },
+    "constant: q or c and loss from other starts": [
+     [
+      4.6651769783565115e-05,
+      0.8685138775469587,
+      true
+     ]
+    ],
+    "constant: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8686537827978489,
+      0.8760791974756102
+     ],
+     "0.05": [
+      0.8689105519003658,
+      0.8758981456284664
+     ],
+     "0.1": [
+      0.8695171380521116,
+      0.875686170926548
+     ],
+     "0.15": [
+      0.8705103279462405,
+      0.8757208170592445
+     ],
+     "0.2": [
+      0.8723280391615221,
+      0.8764248524696705
+     ],
+     "0.25": [
+      0.875949203031113,
+      0.8789594838954548
+     ]
+    },
+    "clock: q or c and loss from other starts": [
+     [
+      5.1310214973443596e-05,
+      0.8685139102568759,
+      true
+     ]
+    ],
+    "clock: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8686491621555384,
+      0.8759893983853801
+     ],
+     "0.05": [
+      0.868907870067141,
+      0.8756597413340119
+     ],
+     "0.1": [
+      0.8696359397929928,
+      0.8753944561423946
+     ],
+     "0.15": [
+      0.8713962856538684,
+      0.8760388880752039
+     ],
+     "0.2": [
+      0.8766159805276503,
+      0.8804810942948827
+     ],
+     "0.25": [
+      0.8851891404263826,
+      0.8900657786906212
+     ]
+    }
+   },
+   "fold 4": {
+    "softmax": {
+     "log loss": 0.8720738995496085,
+     "ROC-AUC <30": 0.6729856173913588,
+     "<30 against NO": 0.732290208342322,
+     "<30 against >30": 0.6146414796911752,
+     ">30 against NO": 0.6970601713422443
+    },
+    "two separate questions": {
+     "log loss": 0.8719593114788277,
+     "ROC-AUC <30": 0.6744666261699096,
+     "<30 against NO": 0.7328430635957114,
+     "<30 against >30": 0.6182062203139231,
+     ">30 against NO": 0.697584678391818
+    },
+    "softmax with corrections per destination": {
+     "log loss": 0.86738955476011,
+     "ROC-AUC <30": 0.6779992278650433,
+     "<30 against NO": 0.7383567880240482,
+     "<30 against >30": 0.6183466940295685,
+     ">30 against NO": 0.7005147778169694
+    },
+    "planned route, no early relapse": {
+     "log loss": 0.8729640052325786,
+     "ROC-AUC <30": 0.6729932616959666,
+     "<30 against NO": 0.7320325266149617,
+     "<30 against >30": 0.6170882485737134,
+     ">30 against NO": 0.6975042299977912,
+     "q or c": 0.0,
+     "loss": 0.8693346880992372,
+     "steps": 267,
+     "converged": true
+    },
+    "two routes, constant share": {
+     "log loss": 0.8729634608215683,
+     "ROC-AUC <30": 0.6729865202619817,
+     "<30 against NO": 0.7320284104518804,
+     "<30 against >30": 0.6170807464352212,
+     ">30 against NO": 0.6975043884543483,
+     "q or c": 5.2380936201673703e-05,
+     "loss": 0.8693350132945752,
+     "steps": 402,
+     "converged": true
+    },
+    "clock without planned route": {
+     "log loss": 0.8789094246003056,
+     "ROC-AUC <30": 0.6521401404481464,
+     "<30 against NO": 0.7223021650521886,
+     "<30 against >30": 0.5438356076295829,
+     ">30 against NO": 0.6934987809937064,
+     "q or c": 0.1751529615782178,
+     "loss": 0.8768492971543719,
+     "steps": 199,
+     "converged": true
+    },
+    "planned route and clock": {
+     "log loss": 0.8729631398112252,
+     "ROC-AUC <30": 0.6729997021730771,
+     "<30 against NO": 0.7320386760634207,
+     "<30 against >30": 0.617089626517518,
+     ">30 against NO": 0.6975023602104176,
+     "q or c": 5.012322259663976e-05,
+     "loss": 0.8693350098793097,
+     "steps": 403,
+     "converged": true
+    },
+    "constant: q or c and loss from other starts": [
+     [
+      5.745909520843744e-05,
+      0.8693350408261409,
+      true
+     ]
+    ],
+    "constant: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8694522772045676,
+      0.8729325483955052
+     ],
+     "0.05": [
+      0.8696729182684086,
+      0.8729122541157472
+     ],
+     "0.1": [
+      0.8702139736334306,
+      0.8730061293688723
+     ],
+     "0.15": [
+      0.871135784370917,
+      0.873390370177911
+     ],
+     "0.2": [
+      0.8728764096517845,
+      0.8744714837821256
+     ],
+     "0.25": [
+      0.8763981126952637,
+      0.8774113451380198
+     ]
+    },
+    "clock: q or c and loss from other starts": [
+     [
+      7.547652770958776e-05,
+      0.8693351373687022,
+      true
+     ]
+    ],
+    "clock: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8694502734276088,
+      0.8728269011041284
+     ],
+     "0.05": [
+      0.8696891448096906,
+      0.8726285523911271
+     ],
+     "0.1": [
+      0.870430343895685,
+      0.8724456300655588
+     ],
+     "0.15": [
+      0.8722322824848124,
+      0.8730425677589112
+     ],
+     "0.2": [
+      0.8773979774382614,
+      0.8776482085892651
+     ],
+     "0.25": [
+      0.8858284605443344,
+      0.8876898988895144
+     ]
+    }
+   },
+   "fold 5": {
+    "softmax": {
+     "log loss": 0.8705211886658252,
+     "ROC-AUC <30": 0.6775017761292318,
+     "<30 against NO": 0.7358500364205072,
+     "<30 against >30": 0.6209431625713547,
+     ">30 against NO": 0.6963506927467338
+    },
+    "two separate questions": {
+     "log loss": 0.8707259821247707,
+     "ROC-AUC <30": 0.6779871993696198,
+     "<30 against NO": 0.7362505283374516,
+     "<30 against >30": 0.6218549308345103,
+     ">30 against NO": 0.6971097303025129
+    },
+    "softmax with corrections per destination": {
+     "log loss": 0.8655582122455348,
+     "ROC-AUC <30": 0.6861016550483596,
+     "<30 against NO": 0.7440251209916279,
+     "<30 against >30": 0.6287477796386229,
+     ">30 against NO": 0.6989437211890239
+    },
+    "planned route, no early relapse": {
+     "log loss": 0.8721921899817525,
+     "ROC-AUC <30": 0.6757763977394873,
+     "<30 against NO": 0.7357176612182935,
+     "<30 against >30": 0.61868843595581,
+     ">30 against NO": 0.6969832214026632,
+     "q or c": 0.0,
+     "loss": 0.8695351163880708,
+     "steps": 301,
+     "converged": true
+    },
+    "two routes, constant share": {
+     "log loss": 0.8721929755728863,
+     "ROC-AUC <30": 0.6757780804198624,
+     "<30 against NO": 0.7357192453643184,
+     "<30 against >30": 0.6186913411372623,
+     ">30 against NO": 0.6969814152643309,
+     "q or c": 3.636752222176127e-05,
+     "loss": 0.8695353674187017,
+     "steps": 376,
+     "converged": true
+    },
+    "clock without planned route": {
+     "log loss": 0.8781662243606144,
+     "ROC-AUC <30": 0.6543315077453178,
+     "<30 against NO": 0.7248051723159789,
+     "<30 against >30": 0.5454958296120253,
+     ">30 against NO": 0.6930511315068489,
+     "q or c": 0.17523024142270274,
+     "loss": 0.8770336793682378,
+     "steps": 206,
+     "converged": true
+    },
+    "planned route and clock": {
+     "log loss": 0.872191792754367,
+     "ROC-AUC <30": 0.6757751056813419,
+     "<30 against NO": 0.735720581987527,
+     "<30 against >30": 0.6186827784971924,
+     ">30 against NO": 0.6969845363981156,
+     "q or c": 4.1342925479198904e-05,
+     "loss": 0.8695354477708396,
+     "steps": 399,
+     "converged": true
+    },
+    "constant: q or c and loss from other starts": [
+     [
+      4.867292962173449e-05,
+      0.86953544429589,
+      true
+     ]
+    ],
+    "constant: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8696631276829948,
+      0.8721258277613615
+     ],
+     "0.05": [
+      0.8699011447430376,
+      0.8720478081014819
+     ],
+     "0.1": [
+      0.8704751650099255,
+      0.8720229060477599
+     ],
+     "0.15": [
+      0.8714284332701032,
+      0.8722866483473065
+     ],
+     "0.2": [
+      0.8731788073028067,
+      0.8733070894936713
+     ],
+     "0.25": [
+      0.8766595476133875,
+      0.8764615506830854
+     ]
+    },
+    "clock: q or c and loss from other starts": [
+     [
+      4.702539302408788e-05,
+      0.869535456480974,
+      true
+     ]
+    ],
+    "clock: training loss and held-out log loss at fixed values": {
+     "0.02": [
+      0.8696707273655466,
+      0.871991877148693
+     ],
+     "0.05": [
+      0.8699421278252946,
+      0.8716834872205623
+     ],
+     "0.1": [
+      0.8707264918968057,
+      0.8713612607116203
+     ],
+     "0.15": [
+      0.8725370729071326,
+      0.871872081515155
+     ],
+     "0.2": [
+      0.8776989501424356,
+      0.8765394843448373
+     ],
+     "0.25": [
+      0.8859948115813867,
+      0.8870224259810416
+     ]
+    }
+   }
+  },
+  "average over folds": {
+   "softmax": {
+    "log loss": 0.8704460096183763,
+    "ROC-AUC <30": 0.6770849362862225,
+    "<30 against >30": 0.6206327483253903,
+    "<30 against NO": 0.7352626643233491,
+    ">30 against NO": 0.6970320668096729
+   },
+   "two separate questions": {
+    "log loss": 0.8704670735295114,
+    "ROC-AUC <30": 0.6777345021819449,
+    "<30 against >30": 0.6226076092434776,
+    "<30 against NO": 0.735458274211348,
+    ">30 against NO": 0.6978539453373486
+   },
+   "softmax with corrections per destination": {
+    "log loss": 0.8660394031609391,
+    "ROC-AUC <30": 0.6833493967536912,
+    "<30 against >30": 0.6255500181743653,
+    "<30 against NO": 0.7420379391338606,
+    ">30 against NO": 0.7004568227225315
+   },
+   "planned route, no early relapse": {
+    "log loss": 0.8720023134790711,
+    "ROC-AUC <30": 0.6750313824931544,
+    "<30 against >30": 0.6198523452509184,
+    "<30 against NO": 0.7338972960708107,
+    ">30 against NO": 0.6971862514385172
+   },
+   "two routes, constant share": {
+    "log loss": 0.8720018286176531,
+    "ROC-AUC <30": 0.6750303171094536,
+    "<30 against >30": 0.6198519850945112,
+    "<30 against NO": 0.7338970773524507,
+    ">30 against NO": 0.6971873967585035
+   },
+   "clock without planned route": {
+    "log loss": 0.8777708263943067,
+    "ROC-AUC <30": 0.6515997215472659,
+    "<30 against >30": 0.5420776331015356,
+    "<30 against NO": 0.7225850722134894,
+    ">30 against NO": 0.6949290064490328
+   },
+   "planned route and clock": {
+    "log loss": 0.8720013641665723,
+    "ROC-AUC <30": 0.6750326025504567,
+    "<30 against >30": 0.6198507744807713,
+    "<30 against NO": 0.7338997974794855,
+    ">30 against NO": 0.6971878945071123
+   }
+  },
+  "log loss minus two separate questions, by fold": {
+   "softmax": [
+    5.775300228250124e-05,
+    -0.0001040566295045231,
+    3.1189459710811995e-05,
+    0.00011458807078079669,
+    -0.00020479345894552914
+   ],
+   "two separate questions": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "softmax with corrections per destination": [
+    -0.004203061480341996,
+    -0.003995202437898304,
+    -0.004202561326668408,
+    -0.004569756718717621,
+    -0.0051677698792359505
+   ],
+   "planned route, no early relapse": [
+    0.001548804855351138,
+    0.001758687189829078,
+    0.001897806091885279,
+    0.001004693753750896,
+    0.001466207856981816
+   ],
+   "two routes, constant share": [
+    0.0015480588350035296,
+    0.0017587700716291677,
+    0.0018958037432196262,
+    0.0010041493427406234,
+    0.0014669934481156277
+   ],
+   "clock without planned route": [
+    0.008526101975478428,
+    0.006768531875971262,
+    0.0068337751152043325,
+    0.006950113121477974,
+    0.007440242235843719
+   ],
+   "planned route and clock": [
+    0.001548285734467858,
+    0.0017583629775362875,
+    0.001895165511306196,
+    0.0010038283323975383,
+    0.0014658106295962758
+   ]
+  },
+  "log loss minus two separate questions, by destination": {
+   "died, hospice, unknown or other": {
+    "softmax": -0.005015317789183187,
+    "two separate questions": 0.0,
+    "softmax with corrections per destination": -0.013771221132526962,
+    "planned route, no early relapse": 0.009008173564439642,
+    "two routes, constant share": 0.009007965483310183,
+    "clock without planned route": 0.008344265918199915,
+    "planned route and clock": 0.009005463696683537
+   },
+   "home": {
+    "softmax": 0.00048750573832936206,
+    "two separate questions": 0.0,
+    "softmax with corrections per destination": -0.0010525920105637432,
+    "planned route, no early relapse": 0.001666687167622098,
+    "two routes, constant share": 0.0016661180986205844,
+    "clock without planned route": 0.004000249885021539,
+    "planned route and clock": 0.0016662303197966292
+   },
+   "home with care": {
+    "softmax": 0.0010222865698327512,
+    "two separate questions": 0.0,
+    "softmax with corrections per destination": -0.0029128555100213067,
+    "planned route, no early relapse": 0.0008948813729252683,
+    "two routes, constant share": 0.0008940906032251749,
+    "clock without planned route": 0.0030385784620707104,
+    "planned route and clock": 0.0008943131678372293
+   },
+   "nursing facility": {
+    "softmax": 0.0006368210264564648,
+    "two separate questions": 0.0,
+    "softmax with corrections per destination": -0.008514118509762728,
+    "planned route, no early relapse": -0.0007206273912632625,
+    "two routes, constant share": -0.0007210635579782653,
+    "clock without planned route": 0.0054463094748278375,
+    "planned route and clock": -0.0007229421567201936
+   },
+   "other hospital": {
+    "softmax": -0.0034796334484152734,
+    "two separate questions": 0.0,
+    "softmax with corrections per destination": -0.015481559051254885,
+    "planned route, no early relapse": -0.0014919651381495053,
+    "two routes, constant share": -0.0014892522392577416,
+    "clock without planned route": 0.03175220639258675,
+    "planned route and clock": -0.0014900637153405312
+   },
+   "rehabilitation": {
+    "softmax": -0.0008065884990167119,
+    "two separate questions": 0.0,
+    "softmax with corrections per destination": -0.027500777292668945,
+    "planned route, no early relapse": -0.004480450543526878,
+    "two routes, constant share": -0.0044841778069173565,
+    "clock without planned route": 0.09629452101938211,
+    "planned route and clock": -0.004487371472780363
+   }
+  },
+  "how well slopes are reproduced": {
+   "whether": {
+    "softmax": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 488.70424125596156,
+     "by column": {
+      "earlier inpatient visits (log)": 143.4221096488101,
+      "earlier emergency visits (log)": 36.38097016825286,
+      "earlier outpatient visits (log)": 15.374665658863945,
+      "days in hospital": 10.845969899095412,
+      "number of diagnoses": 39.988541529371815,
+      "medications": 14.650443267097865,
+      "procedures": 7.174366082592564,
+      "lab tests": 13.249841132173271,
+      "age": 86.33142090609432,
+      "admitted as emergency": 3.9789057468173796,
+      "planned admission (elective)": 16.2008448481257,
+      "came from another facility": 24.608397055701406,
+      "insulin changed": 17.03197481380743,
+      "payer not recorded": 40.10725183256618,
+      "specialty not recorded": 19.358538666591244
+     },
+     "by destination": {
+      "home": 160.06019946041977,
+      "home with care": 52.749933816365115,
+      "nursing facility": 138.78003814151933,
+      "rehabilitation": 46.3793140726741,
+      "other hospital": 47.47276566476086,
+      "died, hospice, unknown or other": 43.261990100222334
+     },
+     "share of differences from home reproduced": 0.36838739036625356,
+     "weighted correlation with differences from home": 0.7913526637299794
+    },
+    "two separate questions": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 507.79676662885316,
+     "by column": {
+      "earlier inpatient visits (log)": 131.40398413917666,
+      "earlier emergency visits (log)": 36.835559559215255,
+      "earlier outpatient visits (log)": 16.709765089818433,
+      "days in hospital": 11.633818908262608,
+      "number of diagnoses": 40.92598152310194,
+      "medications": 15.555743617080893,
+      "procedures": 8.488833139580025,
+      "lab tests": 14.109999599237977,
+      "age": 92.86491229653507,
+      "admitted as emergency": 4.480608064931268,
+      "planned admission (elective)": 17.724455123608937,
+      "came from another facility": 29.90074209342398,
+      "insulin changed": 17.800833781938532,
+      "payer not recorded": 49.190616517209776,
+      "specialty not recorded": 20.17091317573185
+     },
+     "by destination": {
+      "home": 160.1344341208747,
+      "home with care": 53.955712251980536,
+      "nursing facility": 137.3081158490124,
+      "rehabilitation": 47.88997632860807,
+      "other hospital": 52.237665865982095,
+      "died, hospice, unknown or other": 56.2708622123954
+     },
+     "share of differences from home reproduced": 0.34714164312008833,
+     "weighted correlation with differences from home": 0.7987652565393375
+    },
+    "softmax with corrections per destination": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 107.44443547028656,
+     "by column": {
+      "earlier inpatient visits (log)": 20.804214232818794,
+      "earlier emergency visits (log)": 8.035669129924987,
+      "earlier outpatient visits (log)": 14.553226268430361,
+      "days in hospital": 0.2651401227571217,
+      "number of diagnoses": 5.815764411367422,
+      "medications": 0.5100449402683839,
+      "procedures": 2.2793733201897637,
+      "lab tests": 0.49838400359813656,
+      "age": 12.601825043240357,
+      "admitted as emergency": 1.904349717307082,
+      "planned admission (elective)": 3.4773356156919073,
+      "came from another facility": 15.401138696458885,
+      "insulin changed": 3.9133085502835256,
+      "payer not recorded": 10.592604620289974,
+      "specialty not recorded": 6.792056797659861
+     },
+     "by destination": {
+      "home": 30.556101446085904,
+      "home with care": 10.358358571468653,
+      "nursing facility": 13.406078630329679,
+      "rehabilitation": 11.528881243555045,
+      "other hospital": 26.484085985285144,
+      "died, hospice, unknown or other": 15.110929593562135
+     },
+     "share of differences from home reproduced": 0.8126971869215035,
+     "weighted correlation with differences from home": 0.9764589730264636
+    },
+    "planned route, no early relapse": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 551.4047426064737,
+     "by column": {
+      "earlier inpatient visits (log)": 156.49852436381295,
+      "earlier emergency visits (log)": 39.15497258436424,
+      "earlier outpatient visits (log)": 17.33830825727706,
+      "days in hospital": 11.647916254432127,
+      "number of diagnoses": 39.971083572319465,
+      "medications": 16.04928999754087,
+      "procedures": 9.273781261787693,
+      "lab tests": 14.517549315316602,
+      "age": 102.8685913458273,
+      "admitted as emergency": 3.7378188631320333,
+      "planned admission (elective)": 15.684178647655612,
+      "came from another facility": 25.775709012560206,
+      "insulin changed": 17.57862540233257,
+      "payer not recorded": 61.301749224882116,
+      "specialty not recorded": 20.006644503232916
+     },
+     "by destination": {
+      "home": 203.99930795842178,
+      "home with care": 52.64389294310728,
+      "nursing facility": 127.74421727802458,
+      "rehabilitation": 43.94227863318915,
+      "other hospital": 49.39870042061327,
+      "died, hospice, unknown or other": 73.67634537311775
+     },
+     "share of differences from home reproduced": 0.3211718201049426,
+     "weighted correlation with differences from home": 0.8092620769109928
+    },
+    "two routes, constant share": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 551.3526387684145,
+     "by column": {
+      "earlier inpatient visits (log)": 156.47921366278823,
+      "earlier emergency visits (log)": 39.14464462554682,
+      "earlier outpatient visits (log)": 17.33933235217712,
+      "days in hospital": 11.650771165463318,
+      "number of diagnoses": 39.97401008139522,
+      "medications": 16.048620197004176,
+      "procedures": 9.275149183095898,
+      "lab tests": 14.52262249717702,
+      "age": 102.86402711750426,
+      "admitted as emergency": 3.738366438412927,
+      "planned admission (elective)": 15.67630441979504,
+      "came from another facility": 25.772765021206364,
+      "insulin changed": 17.5737284039071,
+      "payer not recorded": 61.29093569418927,
+      "specialty not recorded": 20.002147908751734
+     },
+     "by destination": {
+      "home": 203.97099851814994,
+      "home with care": 52.64556409332891,
+      "nursing facility": 127.73677925568866,
+      "rehabilitation": 43.941859558627165,
+      "other hospital": 49.389954121372156,
+      "died, hospice, unknown or other": 73.66748322124768
+     },
+     "share of differences from home reproduced": 0.32119658941064205,
+     "weighted correlation with differences from home": 0.8092957751980538
+    },
+    "clock without planned route": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 523.7591929678877,
+     "by column": {
+      "earlier inpatient visits (log)": 121.70149966153113,
+      "earlier emergency visits (log)": 46.6810989061809,
+      "earlier outpatient visits (log)": 29.716556210962302,
+      "days in hospital": 11.633884467629157,
+      "number of diagnoses": 39.38448132283132,
+      "medications": 15.830342669650543,
+      "procedures": 7.397058683557178,
+      "lab tests": 14.304831588823957,
+      "age": 95.56662470688971,
+      "admitted as emergency": 4.839595296659655,
+      "planned admission (elective)": 17.498479949959542,
+      "came from another facility": 31.490658648962093,
+      "insulin changed": 18.346277908843167,
+      "payer not recorded": 49.17143793261669,
+      "specialty not recorded": 20.196365012790345
+     },
+     "by destination": {
+      "home": 173.03614861946235,
+      "home with care": 61.40968182507405,
+      "nursing facility": 138.16633003583047,
+      "rehabilitation": 45.57171576857483,
+      "other hospital": 49.029661306915756,
+      "died, hospice, unknown or other": 56.545655412030186
+     },
+     "share of differences from home reproduced": 0.3433413224831319,
+     "weighted correlation with differences from home": 0.7986728106436936
+    },
+    "planned route and clock": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 550.7798421983044,
+     "by column": {
+      "earlier inpatient visits (log)": 156.36909666733277,
+      "earlier emergency visits (log)": 39.09146081678289,
+      "earlier outpatient visits (log)": 17.267991633830817,
+      "days in hospital": 11.524682985822519,
+      "number of diagnoses": 39.71475486470708,
+      "medications": 16.01737407051396,
+      "procedures": 9.203356180454769,
+      "lab tests": 14.528389902159077,
+      "age": 102.66893477473315,
+      "admitted as emergency": 3.76184615191489,
+      "planned admission (elective)": 15.860519730634374,
+      "came from another facility": 25.783782813527445,
+      "insulin changed": 17.68087730568528,
+      "payer not recorded": 61.27335402043594,
+      "specialty not recorded": 20.033420279769473
+     },
+     "by destination": {
+      "home": 203.96206032153705,
+      "home with care": 52.648437523457936,
+      "nursing facility": 127.16598121823559,
+      "rehabilitation": 43.94040271516696,
+      "other hospital": 49.39458850652106,
+      "died, hospice, unknown or other": 73.66837191338587
+     },
+     "share of differences from home reproduced": 0.32159218431345515,
+     "weighted correlation with differences from home": 0.8097236814518105
+    }
+   },
+   "when": {
+    "softmax": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 247.12786892509607,
+     "by column": {
+      "earlier inpatient visits (log)": 25.687862295190055,
+      "earlier emergency visits (log)": 21.565949968352133,
+      "earlier outpatient visits (log)": 8.22118252696727,
+      "days in hospital": 16.49876644379749,
+      "number of diagnoses": 20.222286003767657,
+      "medications": 7.740223708445254,
+      "procedures": 8.892686095770207,
+      "lab tests": 3.2655407784188633,
+      "age": 11.68818286511013,
+      "admitted as emergency": 11.024044255232905,
+      "planned admission (elective)": 25.891040193009573,
+      "came from another facility": 16.039124989576962,
+      "insulin changed": 9.316598603513516,
+      "payer not recorded": 50.517351547045486,
+      "specialty not recorded": 10.557028650898573
+     },
+     "by destination": {
+      "home": 43.99733122110393,
+      "home with care": 31.51765567209986,
+      "nursing facility": 61.42233968285503,
+      "rehabilitation": 44.46906918412465,
+      "other hospital": 49.09765879689517,
+      "died, hospice, unknown or other": 16.623814368017424
+     },
+     "share of differences from home reproduced": 0.11296452800348177,
+     "weighted correlation with differences from home": 0.5307566531889585
+    },
+    "two separate questions": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 249.64395013031873,
+     "by column": {
+      "earlier inpatient visits (log)": 25.365661969921554,
+      "earlier emergency visits (log)": 20.96734928039953,
+      "earlier outpatient visits (log)": 8.041069357338662,
+      "days in hospital": 16.774759319269585,
+      "number of diagnoses": 21.096955274823408,
+      "medications": 7.582588322873622,
+      "procedures": 9.368971257587377,
+      "lab tests": 3.1509582747175484,
+      "age": 12.6514475137112,
+      "admitted as emergency": 11.73748451211129,
+      "planned admission (elective)": 25.694530296468574,
+      "came from another facility": 17.934417935774725,
+      "insulin changed": 9.189967112083778,
+      "payer not recorded": 49.37413202752321,
+      "specialty not recorded": 10.713657675714684
+     },
+     "by destination": {
+      "home": 32.39957778984062,
+      "home with care": 29.82412015955,
+      "nursing facility": 68.6103199200317,
+      "rehabilitation": 46.49027020880503,
+      "other hospital": 53.327840137702836,
+      "died, hospice, unknown or other": 18.99182191438856
+     },
+     "share of differences from home reproduced": 0.10428484736403629,
+     "weighted correlation with differences from home": 0.5578638130024001
+    },
+    "softmax with corrections per destination": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 84.70904446066753,
+     "by column": {
+      "earlier inpatient visits (log)": 2.867860469931052,
+      "earlier emergency visits (log)": 10.677400489623146,
+      "earlier outpatient visits (log)": 4.352619855793748,
+      "days in hospital": 6.846544152280794,
+      "number of diagnoses": 1.6887173338898283,
+      "medications": 2.25509860017225,
+      "procedures": 2.1985068073743776,
+      "lab tests": 2.66977935520569,
+      "age": 9.498390128703322,
+      "admitted as emergency": 4.973141761713569,
+      "planned admission (elective)": 8.44166253421079,
+      "came from another facility": 13.104220079672174,
+      "insulin changed": 1.8547847060325562,
+      "payer not recorded": 9.758509255500995,
+      "specialty not recorded": 3.521808930563237
+     },
+     "by destination": {
+      "home": 9.20008207660785,
+      "home with care": 6.670813465787338,
+      "nursing facility": 7.968285290581105,
+      "rehabilitation": 20.499698146723027,
+      "other hospital": 33.99388615900912,
+      "died, hospice, unknown or other": 6.376279321959087
+     },
+     "share of differences from home reproduced": 0.5786966211795379,
+     "weighted correlation with differences from home": 0.8992610363756393
+    },
+    "planned route, no early relapse": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 242.90862248226512,
+     "by column": {
+      "earlier inpatient visits (log)": 21.338700642339493,
+      "earlier emergency visits (log)": 22.301214300162,
+      "earlier outpatient visits (log)": 8.82860740312729,
+      "days in hospital": 16.647738947926488,
+      "number of diagnoses": 19.01384649475201,
+      "medications": 6.928035779110307,
+      "procedures": 9.54470029037453,
+      "lab tests": 3.4393616366239477,
+      "age": 11.915743922566818,
+      "admitted as emergency": 10.430936736102748,
+      "planned admission (elective)": 24.900910420394496,
+      "came from another facility": 16.05614555649413,
+      "insulin changed": 9.318086658571916,
+      "payer not recorded": 50.80496020283781,
+      "specialty not recorded": 11.439633490881143
+     },
+     "by destination": {
+      "home": 45.98942760980988,
+      "home with care": 31.52740040782116,
+      "nursing facility": 56.65781780290567,
+      "rehabilitation": 40.231038442563815,
+      "other hospital": 49.088478409257945,
+      "died, hospice, unknown or other": 19.414459809906653
+     },
+     "share of differences from home reproduced": 0.14572873582707885,
+     "weighted correlation with differences from home": 0.5631652892805041
+    },
+    "two routes, constant share": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 242.9289780734098,
+     "by column": {
+      "earlier inpatient visits (log)": 21.33951109567538,
+      "earlier emergency visits (log)": 22.31609093998731,
+      "earlier outpatient visits (log)": 8.829613310266467,
+      "days in hospital": 16.64667921779825,
+      "number of diagnoses": 19.010412789622553,
+      "medications": 6.941051930751559,
+      "procedures": 9.544627867930831,
+      "lab tests": 3.447393231320049,
+      "age": 11.917970971528234,
+      "admitted as emergency": 10.42969073000058,
+      "planned admission (elective)": 24.88952009266883,
+      "came from another facility": 16.054520075780072,
+      "insulin changed": 9.31057299557639,
+      "payer not recorded": 50.7987946351248,
+      "specialty not recorded": 11.452528189378507
+     },
+     "by destination": {
+      "home": 45.993543409350174,
+      "home with care": 31.533078317599177,
+      "nursing facility": 56.651112515055786,
+      "rehabilitation": 40.254122028535406,
+      "other hospital": 49.08077003501616,
+      "died, hospice, unknown or other": 19.41635176785311
+     },
+     "share of differences from home reproduced": 0.14570797877937916,
+     "weighted correlation with differences from home": 0.5630878591510315
+    },
+    "clock without planned route": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 487.257788716129,
+     "by column": {
+      "earlier inpatient visits (log)": 66.26015498654353,
+      "earlier emergency visits (log)": 30.204606859539467,
+      "earlier outpatient visits (log)": 54.659039388604654,
+      "days in hospital": 22.04879207039939,
+      "number of diagnoses": 29.631478387745254,
+      "medications": 10.132246233515096,
+      "procedures": 15.549659552081469,
+      "lab tests": 3.9567890111032815,
+      "age": 16.014643856481342,
+      "admitted as emergency": 26.802614811050454,
+      "planned admission (elective)": 38.19240632883127,
+      "came from another facility": 83.10975278610182,
+      "insulin changed": 11.424800521958266,
+      "payer not recorded": 65.77907611223515,
+      "specialty not recorded": 13.491727809938581
+     },
+     "by destination": {
+      "home": 123.73217402314482,
+      "home with care": 63.64616161508575,
+      "nursing facility": 108.70129202320727,
+      "rehabilitation": 53.70789102476965,
+      "other hospital": 88.03909266781106,
+      "died, hospice, unknown or other": 49.431177362110446
+     },
+     "share of differences from home reproduced": 0.013363749184635142,
+     "weighted correlation with differences from home": 0.1402977458033955
+    },
+    "planned route and clock": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 242.9766590179808,
+     "by column": {
+      "earlier inpatient visits (log)": 21.345466608134085,
+      "earlier emergency visits (log)": 22.298795817760084,
+      "earlier outpatient visits (log)": 8.826153225318494,
+      "days in hospital": 16.645862716887468,
+      "number of diagnoses": 19.02241500744955,
+      "medications": 6.943777607770723,
+      "procedures": 9.54397111079041,
+      "lab tests": 3.436171276269517,
+      "age": 11.933133247699722,
+      "admitted as emergency": 10.430319445037927,
+      "planned admission (elective)": 24.909367862557872,
+      "came from another facility": 16.061345742191282,
+      "insulin changed": 9.324305995240206,
+      "payer not recorded": 50.79998678786497,
+      "specialty not recorded": 11.455586567008492
+     },
+     "by destination": {
+      "home": 45.99399416890838,
+      "home with care": 31.53007486908523,
+      "nursing facility": 56.64732744939077,
+      "rehabilitation": 40.29585216215096,
+      "other hospital": 49.09221649373818,
+      "died, hospice, unknown or other": 19.41719387470728
+     },
+     "share of differences from home reproduced": 0.14561682341431417,
+     "weighted correlation with differences from home": 0.5628705235548701
+    }
+   }
+  },
+  "slopes by destination: home, home with care, nursing facility, rehabilitation, other hospital, died or hospice or unknown": {
+   "whether": {
+    "earlier inpatient visits (log)": {
+     "data": [
+      0.5103914891815949,
+      0.38123459236806617,
+      0.27501976730244526,
+      0.2723261338158978,
+      0.3916722826308313,
+      0.3357113475080248
+     ],
+     "error": [
+      0.01083721722508287,
+      0.020500682102296774,
+      0.018450012534322824,
+      0.06044192808090122,
+      0.03894791238595487,
+      0.02861242975667715
+     ],
+     "softmax": [
+      0.40312122294700137,
+      0.39505113268084957,
+      0.39062815144457325,
+      0.41343487476980995,
+      0.3890057513327792,
+      0.32076633361079027
+     ],
+     "two separate questions": [
+      0.4069378451872805,
+      0.39742238214067743,
+      0.3857332936577023,
+      0.3795103511425633,
+      0.3770286208611244,
+      0.31862157631435545
+     ],
+     "softmax with corrections per destination": [
+      0.4724020542421307,
+      0.3466760173086941,
+      0.26708905931764154,
+      0.28077878417879065,
+      0.3549681645687103,
+      0.2744656580125725
+     ],
+     "planned route, no early relapse": [
+      0.39095325547969434,
+      0.38910429791475515,
+      0.37655992797264926,
+      0.3829970115782939,
+      0.3696098383681304,
+      0.308210756842841
+     ],
+     "two routes, constant share": [
+      0.3909561198720854,
+      0.3891069288315287,
+      0.37653548825160654,
+      0.3830148377445107,
+      0.36961276608318383,
+      0.30821075105010415
+     ],
+     "clock without planned route": [
+      0.41718692526734746,
+      0.40813122206726155,
+      0.394958063527452,
+      0.38810521105832324,
+      0.38456004757901185,
+      0.3292438247374478
+     ],
+     "planned route and clock": [
+      0.3909628456131412,
+      0.38911475795823863,
+      0.37637295800928544,
+      0.3830177114071761,
+      0.3696159929744365,
+      0.3082099927477384
+     ]
+    },
+    "earlier emergency visits (log)": {
+     "data": [
+      0.20647850640500523,
+      0.1295573763008382,
+      0.049203544288663845,
+      0.018504524513949117,
+      0.1359666454667387,
+      0.13782021152712925
+     ],
+     "error": [
+      0.01091865776327085,
+      0.021782166105528054,
+      0.019813730430323747,
+      0.06396920778427391,
+      0.04080654314353431,
+      0.03641477348140807
+     ],
+     "softmax": [
+      0.15671810687905222,
+      0.13173458648240727,
+      0.11716145872033419,
+      0.1351930229519972,
+      0.1363266442166872,
+      0.16382508381573818
+     ],
+     "two separate questions": [
+      0.1563045552142324,
+      0.13172475552672192,
+      0.11773767530427151,
+      0.1361136512689688,
+      0.13624158094973843,
+      0.1598197509731188
+     ],
+     "softmax with corrections per destination": [
+      0.17912303674395774,
+      0.11609807600663215,
+      0.05534825144292193,
+      0.0811879286151687,
+      0.11338422601958902,
+      0.14216905186151618
+     ],
+     "planned route, no early relapse": [
+      0.1486006042791307,
+      0.12454516820127833,
+      0.10692105773700133,
+      0.11653886773997404,
+      0.12112724161475469,
+      0.14480521535381696
+     ],
+     "two routes, constant share": [
+      0.14861307997763654,
+      0.12455193710877403,
+      0.10692398065685522,
+      0.11655779580193382,
+      0.12112888931290756,
+      0.14482322833221303
+     ],
+     "clock without planned route": [
+      0.1408633077512918,
+      0.1168797746468086,
+      0.10349619012871056,
+      0.12049034039717735,
+      0.12208067338349653,
+      0.14694406127760934
+     ],
+     "planned route and clock": [
+      0.14861261916956636,
+      0.12455203130685226,
+      0.10674330888196072,
+      0.11654959786988531,
+      0.12113505541253104,
+      0.14481543023072868
+     ]
+    },
+    "earlier outpatient visits (log)": {
+     "data": [
+      0.11109213890657606,
+      0.12588197782178376,
+      0.11445186852311301,
+      0.05310452811482793,
+      0.09991791059404802,
+      -0.02162786744408172
+     ],
+     "error": [
+      0.010309929203270812,
+      0.017763281742529956,
+      0.016964509436572326,
+      0.059727210058343264,
+      0.038179614986701554,
+      0.04063696875709851
+     ],
+     "softmax": [
+      0.08456408834118669,
+      0.0912755930653577,
+      0.08574781433271375,
+      0.07435176816367542,
+      0.07156772073719661,
+      0.026758288355360954
+     ],
+     "two separate questions": [
+      0.0829967063246197,
+      0.0904776246219757,
+      0.08688775845548397,
+      0.08118492009699532,
+      0.07428339223997157,
+      0.03583145900850304
+     ],
+     "softmax with corrections per destination": [
+      0.08728093502179195,
+      0.10805433368589651,
+      0.07547016257244249,
+      0.049195548574559204,
+      0.03594648825929677,
+      -0.007538431020645235
+     ],
+     "planned route, no early relapse": [
+      0.0834182649723348,
+      0.0904123620898492,
+      0.0824074812893488,
+      0.06549260837287273,
+      0.07050999437040358,
+      0.035001080448071674
+     ],
+     "two routes, constant share": [
+      0.08342381539192206,
+      0.09041817665706985,
+      0.08238644172007317,
+      0.0654963753661573,
+      0.07051775545302673,
+      0.03501305232894257
+     ],
+     "clock without planned route": [
+      0.07186772685549664,
+      0.07853528131326203,
+      0.07420889759813584,
+      0.071938891202465,
+      0.06086484905332666,
+      0.025843530406121
+     ],
+     "planned route and clock": [
+      0.08342069185379238,
+      0.09041300270319622,
+      0.08271754424311267,
+      0.06548957023800887,
+      0.07051648669857341,
+      0.035002359150640615
+     ]
+    },
+    "days in hospital": {
+     "data": [
+      0.05554107641268394,
+      0.06025655437096832,
+      -0.02740199453881822,
+      -0.019184983531616646,
+      0.04358684375224394,
+      0.10749723759066304
+     ],
+     "error": [
+      0.012622243284602052,
+      0.022949654742369218,
+      0.020459143661794712,
+      0.060422569528609305,
+      0.03976116396202218,
+      0.030957663527153165
+     ],
+     "softmax": [
+      0.042710357465219624,
+      0.040649231296132224,
+      0.03029594097154458,
+      0.03696386054631014,
+      0.029088279616129604,
+      0.0962091264872962
+     ],
+     "two separate questions": [
+      0.04156800321791844,
+      0.03964139031843579,
+      0.03157245248968841,
+      0.043849177115524704,
+      0.031721021330036354,
+      0.09700018953907344
+     ],
+     "softmax with corrections per destination": [
+      0.05378258396960668,
+      0.05596886427875121,
+      -0.029544188810539666,
+      -0.0005595790703387257,
+      0.056127654350463206,
+      0.10523011243515301
+     ],
+     "planned route, no early relapse": [
+      0.04049604402370272,
+      0.03864031209032171,
+      0.0303200269897514,
+      0.035575295548641694,
+      0.027201041743446657,
+      0.0881912565552032
+     ],
+     "two routes, constant share": [
+      0.040508963627863666,
+      0.03865094094604683,
+      0.030341227638765098,
+      0.0355889098189626,
+      0.027207724058694847,
+      0.08819006647827617
+     ],
+     "clock without planned route": [
+      0.038410230772788906,
+      0.035877727249758115,
+      0.028312579193644397,
+      0.03901308701451567,
+      0.026799223131799672,
+      0.09584742053072934
+     ],
+     "planned route and clock": [
+      0.04048707392487439,
+      0.038629666329690816,
+      0.029860671661403018,
+      0.03555772659574944,
+      0.0271817644145123,
+      0.08817855414353663
+     ]
+    },
+    "number of diagnoses": {
+     "data": [
+      0.13098623270954424,
+      0.16217274603758566,
+      0.020109616872597977,
+      -0.115078341591573,
+      0.042799919787655266,
+      0.1076650443520312
+     ],
+     "error": [
+      0.009850858525818709,
+      0.024791458859395887,
+      0.024505752628729692,
+      0.06131873784042939,
+      0.042625115250990636,
+      0.03074710378186796
+     ],
+     "softmax": [
+      0.13620982045026978,
+      0.12235512466931693,
+      0.12206738714698262,
+      0.1329652388843058,
+      0.10249134994104016,
+      0.07009345036072263
+     ],
+     "two separate questions": [
+      0.13516690458578764,
+      0.1228139733703267,
+      0.12403436727340102,
+      0.13595563594030796,
+      0.10578038076935675,
+      0.07264226397254539
+     ],
+     "softmax with corrections per destination": [
+      0.13878570753119532,
+      0.16643609024937242,
+      0.03754091792196056,
+      -0.021441335236289074,
+      0.04444155096817565,
+      0.060832762514761274
+     ],
+     "planned route, no early relapse": [
+      0.13652998903504365,
+      0.12427862600944074,
+      0.1242715727504792,
+      0.13284272504729425,
+      0.10168918250732646,
+      0.0769891580964496
+     ],
+     "two routes, constant share": [
+      0.13653039060959418,
+      0.1242853723673143,
+      0.12427853504479834,
+      0.13284543540222812,
+      0.10170326395588952,
+      0.07698874512804732
+     ],
+     "clock without planned route": [
+      0.13259984962251045,
+      0.120437066306082,
+      0.11996154910601477,
+      0.1326959948877564,
+      0.10439774303620676,
+      0.06994659321736453
+     ],
+     "planned route and clock": [
+      0.13651601875331934,
+      0.12427026585955216,
+      0.12353653529084967,
+      0.1328258026363681,
+      0.10168106895557734,
+      0.07697258179701363
+     ]
+    },
+    "medications": {
+     "data": [
+      0.019612769235931693,
+      -0.06148975633876528,
+      0.038203608280572114,
+      0.0584840063328397,
+      -0.0011591022514838574,
+      -0.07542612718701637
+     ],
+     "error": [
+      0.012849538400395358,
+      0.02385169812322767,
+      0.02383497631270412,
+      0.051446963684022615,
+      0.04617789322933695,
+      0.03607521223370083
+     ],
+     "softmax": [
+      0.01652351677251888,
+      0.02014368193483921,
+      0.016329813288907494,
+      0.011687827143593243,
+      -0.007074517277962556,
+      -0.03602546351077292
+     ],
+     "two separate questions": [
+      0.019027440353584033,
+      0.02126261578443248,
+      0.014814319448716012,
+      0.0018683527854100805,
+      -0.010224949186758972,
+      -0.0342302665954143
+     ],
+     "softmax with corrections per destination": [
+      0.027487187858504323,
+      -0.06295239700274596,
+      0.046690647086129924,
+      0.05955374942572956,
+      -0.0031024077947750333,
+      -0.07391836376311721
+     ],
+     "planned route, no early relapse": [
+      0.019062617131202605,
+      0.022909736838001463,
+      0.017295121396993948,
+      0.013341282091688033,
+      0.0005109898211770764,
+      -0.024591576438722177
+     ],
+     "two routes, constant share": [
+      0.019056482036577994,
+      0.022903481935570267,
+      0.017276933897028352,
+      0.013347307024265195,
+      0.0004911626072492441,
+      -0.02459103930814997
+     ],
+     "clock without planned route": [
+      0.020495598636627425,
+      0.022892200739759398,
+      0.01801337676209528,
+      0.005756550630625273,
+      -0.011632387201889235,
+      -0.03138516548106304
+     ],
+     "planned route and clock": [
+      0.019071107187727906,
+      0.022913709063289125,
+      0.017742697843677793,
+      0.013357212744230304,
+      0.0005212035869148745,
+      -0.02459053564787099
+     ]
+    },
+    "procedures": {
+     "data": [
+      -0.04104991544843115,
+      -0.02594294070213521,
+      0.01723624558401724,
+      -0.029934119694344594,
+      0.03398594450279121,
+      -0.17390099622277766
+     ],
+     "error": [
+      0.010878543809731163,
+      0.025596844694299167,
+      0.025405543757098404,
+      0.06614868069264762,
+      0.04378003228371885,
+      0.03528586304851858
+     ],
+     "softmax": [
+      -0.044848058738558814,
+      -0.049688102694398155,
+      -0.0277920079693438,
+      -0.04206769767558905,
+      -0.036492866238875966,
+      -0.15088772988904212
+     ],
+     "two separate questions": [
+      -0.046349302177630565,
+      -0.05207427901197016,
+      -0.03179545586664708,
+      -0.04650457653047895,
+      -0.041279803962777285,
+      -0.14980696242171704
+     ],
+     "softmax with corrections per destination": [
+      -0.043539220575772065,
+      -0.05091773989331441,
+      0.01386324735368936,
+      -0.036147673429311,
+      -0.014814398000663255,
+      -0.17114915966329874
+     ],
+     "planned route, no early relapse": [
+      -0.048473948088994495,
+      -0.054233639247064466,
+      -0.03276868007536768,
+      -0.045583506577860436,
+      -0.038973928211945695,
+      -0.1408153130056243
+     ],
+     "two routes, constant share": [
+      -0.04847319534562432,
+      -0.05423346494830606,
+      -0.032777075928070706,
+      -0.04558422217520024,
+      -0.03896667389877592,
+      -0.1408017020033446
+     ],
+     "clock without planned route": [
+      -0.04459382233932234,
+      -0.0476167651582905,
+      -0.02783998106028359,
+      -0.04397541473311802,
+      -0.039130777433133694,
+      -0.14675898893646058
+     ],
+     "planned route and clock": [
+      -0.04847660984071661,
+      -0.05423355743380576,
+      -0.03230551033278855,
+      -0.04558441733304322,
+      -0.03898027671481759,
+      -0.14081168294840135
+     ]
+    },
+    "lab tests": {
+     "data": [
+      0.04603518150026915,
+      -0.019827768892536013,
+      -0.0012487785192639767,
+      -0.023734801759199932,
+      -0.004613660204039325,
+      -0.0687615065458922
+     ],
+     "error": [
+      0.010454857601137029,
+      0.021933287091707616,
+      0.019517898073813156,
+      0.05724462195227443,
+      0.038626235036157815,
+      0.035048173557578034
+     ],
+     "softmax": [
+      0.022736599319092183,
+      0.023164545542747637,
+      0.030840106971268533,
+      -0.005206605915034044,
+      0.04078599534174254,
+      -0.051156997729422324
+     ],
+     "two separate questions": [
+      0.021812707715436377,
+      0.02348092422362639,
+      0.032256968241604296,
+      -0.0038026122038600937,
+      0.04120536685328651,
+      -0.047501786667403276
+     ],
+     "softmax with corrections per destination": [
+      0.04334800144020357,
+      -0.007053899118274001,
+      -0.0030399545557961184,
+      -0.03205159805372501,
+      -0.009399718629247204,
+      -0.06106263930380676
+     ],
+     "planned route, no early relapse": [
+      0.0185003170973377,
+      0.021079415519535953,
+      0.029144952234221335,
+      -0.009345217094745251,
+      0.03532313670120281,
+      -0.04287370835440634
+     ],
+     "two routes, constant share": [
+      0.018496930170631334,
+      0.02107890297590763,
+      0.029165402981655503,
+      -0.009350779975114711,
+      0.035323787827449236,
+      -0.04286888253892576
+     ],
+     "clock without planned route": [
+      0.01874954626396907,
+      0.020171975949141958,
+      0.028980925099352982,
+      -0.005361077368356659,
+      0.04088350745774146,
+      -0.05027053130122074
+     ],
+     "planned route and clock": [
+      0.01850486734236202,
+      0.0210897796805807,
+      0.02921016587615724,
+      -0.009337011634724657,
+      0.03533047584906227,
+      -0.04286213721535421
+     ]
+    },
+    "age": {
+     "data": [
+      0.13223939844658134,
+      0.018881203453098586,
+      -0.16074376475130234,
+      0.026759372241947868,
+      0.04118454663093457,
+      -0.3230154178415953
+     ],
+     "error": [
+      0.010204310628710982,
+      0.02420565149476219,
+      0.025342240088657535,
+      0.06812833749952579,
+      0.041104395261381835,
+      0.03073140157495314
+     ],
+     "softmax": [
+      0.08633327188997891,
+      0.056980430739737485,
+      0.0006380052615406734,
+      0.07833918541904647,
+      0.04974055975503974,
+      -0.1774167907268841
+     ],
+     "two separate questions": [
+      0.08414665615406128,
+      0.05496644550972518,
+      -0.0003559559192315371,
+      0.07159146967336365,
+      0.05118410105073443,
+      -0.16073894568317718
+     ],
+     "softmax with corrections per destination": [
+      0.11364121181173328,
+      0.017510077032562955,
+      -0.1018446354716962,
+      0.026649607474156057,
+      0.03037425882689427,
+      -0.2630617865854475
+     ],
+     "planned route, no early relapse": [
+      0.07821963386436386,
+      0.05238359590413344,
+      -0.001623495898036305,
+      0.06735090055686085,
+      0.04952784190439207,
+      -0.14618776619630683
+     ],
+     "two routes, constant share": [
+      0.07822123152758834,
+      0.05238512201529793,
+      -0.001621614433783935,
+      0.0673464123274707,
+      0.049523063895336096,
+      -0.1461981485374414
+     ],
+     "clock without planned route": [
+      0.08176474420657014,
+      0.0537301741555429,
+      0.0007015554299089398,
+      0.07312439582278407,
+      0.04661620035841423,
+      -0.16051117493404485
+     ],
+     "planned route and clock": [
+      0.07822006075206694,
+      0.05238102673767186,
+      -0.002013261487361047,
+      0.06734766176224197,
+      0.04951887710629405,
+      -0.14620344964611706
+     ]
+    },
+    "admitted as emergency": {
+     "data": [
+      -0.09563944809849399,
+      -0.13400359877578952,
+      -0.10391122540783597,
+      0.1097862097106283,
+      -0.13588957424003745,
+      -0.19459999690476673
+     ],
+     "error": [
+      0.02262393469695295,
+      0.050330530696677395,
+      0.0430309945228003,
+      0.14750088250816207,
+      0.08271096909319328,
+      0.07043452078582582
+     ],
+     "softmax": [
+      -0.09485415679747908,
+      -0.06093478477748661,
+      -0.12226898460758456,
+      -0.07521099431767087,
+      -0.13825785698952534,
+      -0.21839930387108322
+     ],
+     "two separate questions": [
+      -0.0913906440240534,
+      -0.05671811829989787,
+      -0.12331935717437113,
+      -0.08941117794195784,
+      -0.1477185926983105,
+      -0.2086368266809012
+     ],
+     "softmax with corrections per destination": [
+      -0.09273582157199894,
+      -0.0905840854448307,
+      -0.11518279769878523,
+      -0.02622924466974059,
+      -0.1719539246471223,
+      -0.1815013045731621
+     ],
+     "planned route, no early relapse": [
+      -0.09487350974538397,
+      -0.05955113397018701,
+      -0.1199122477944463,
+      -0.06379427815660141,
+      -0.1281104253470494,
+      -0.20362910041272117
+     ],
+     "two routes, constant share": [
+      -0.0948528002601088,
+      -0.059532312892359614,
+      -0.11986125190307792,
+      -0.06380123924603572,
+      -0.12808718009153877,
+      -0.20365494210436788
+     ],
+     "clock without planned route": [
+      -0.08432445993968637,
+      -0.049247045212347074,
+      -0.11298662101920115,
+      -0.08274713544496703,
+      -0.14191861021171195,
+      -0.19462383446115597
+     ],
+     "planned route and clock": [
+      -0.09487092747359588,
+      -0.05954526438046984,
+      -0.12122303624505816,
+      -0.06379613512140399,
+      -0.12810315175344464,
+      -0.20364180663410342
+     ]
+    },
+    "planned admission (elective)": {
+     "data": [
+      -0.19746761464101203,
+      -0.26874483764533086,
+      -0.039047985412509395,
+      0.20468397602785246,
+      0.015082333800697517,
+      -0.10691153929145254
+     ],
+     "error": [
+      0.028486183653500897,
+      0.061131815812477376,
+      0.06178320560248528,
+      0.16709356676987033,
+      0.119513283874303,
+      0.0958994882136924
+     ],
+     "softmax": [
+      -0.18702794125361252,
+      -0.15206686127144192,
+      -0.16080793088625578,
+      -0.14393937916249377,
+      -0.22687098256907132,
+      -0.07843626878009331
+     ],
+     "two separate questions": [
+      -0.1824354421653215,
+      -0.14949543239536814,
+      -0.16530402490148757,
+      -0.17123076291814274,
+      -0.2347774633484672,
+      -0.08957148603291479
+     ],
+     "softmax with corrections per destination": [
+      -0.1990342780264026,
+      -0.2340485751708091,
+      -0.08999932641858809,
+      0.04837804340090164,
+      -0.10544676649464044,
+      -0.03387878475710927
+     ],
+     "planned route, no early relapse": [
+      -0.19027158968379557,
+      -0.15612045695581228,
+      -0.1642005529161092,
+      -0.13778714396108957,
+      -0.2213887559022902,
+      -0.09878744921513224
+     ],
+     "two routes, constant share": [
+      -0.1902399490993255,
+      -0.15608093852644056,
+      -0.16406824278651586,
+      -0.13776038442246114,
+      -0.22134500510898877,
+      -0.0988115761209151
+     ],
+     "clock without planned route": [
+      -0.17434573198297607,
+      -0.13960689019202055,
+      -0.15531526468336457,
+      -0.15733205120915772,
+      -0.22296292699141548,
+      -0.066833683234419
+     ],
+     "planned route and clock": [
+      -0.19028076961844922,
+      -0.1561196338125009,
+      -0.16687040388309043,
+      -0.13779554363158994,
+      -0.2213686931824925,
+      -0.09880256113285751
+     ]
+    },
+    "came from another facility": {
+     "data": [
+      -0.7201766851164302,
+      -0.41592789895396726,
+      -0.5136720101729565,
+      -0.680006295699901,
+      0.13872603414883947,
+      -0.5281029719918446
+     ],
+     "error": [
+      0.04603083619125872,
+      0.0976989973468636,
+      0.06680269285619904,
+      0.29432248834139235,
+      0.1376850060805299,
+      0.10351969667401399
+     ],
+     "softmax": [
+      -0.609382541053696,
+      -0.5278819915843215,
+      -0.47614875721942235,
+      -0.613082468630376,
+      -0.43120576233378655,
+      -0.5291672593178733
+     ],
+     "two separate questions": [
+      -0.5801415574786122,
+      -0.5154971998256672,
+      -0.47613835571685365,
+      -0.6928918235574016,
+      -0.4657234219967899,
+      -0.5414435721293819
+     ],
+     "softmax with corrections per destination": [
+      -0.6543116136879416,
+      -0.4398641679544763,
+      -0.4772901908024192,
+      -0.5655731791721506,
+      -0.34788346505189915,
+      -0.4664099201609806
+     ],
+     "planned route, no early relapse": [
+      -0.5940673053951333,
+      -0.5226364128810524,
+      -0.45433478637444324,
+      -0.541247194826964,
+      -0.41232914736792864,
+      -0.5055641227421969
+     ],
+     "two routes, constant share": [
+      -0.5940833460657076,
+      -0.5226676132436314,
+      -0.4543706720596152,
+      -0.5412101429041135,
+      -0.41231487186129256,
+      -0.5055800956627817
+     ],
+     "clock without planned route": [
+      -0.5582509742079927,
+      -0.49916759643636793,
+      -0.4690711916536207,
+      -0.6767286599871182,
+      -0.44438090219248394,
+      -0.5186741367159368
+     ],
+     "planned route and clock": [
+      -0.5940630714035023,
+      -0.5226246335221015,
+      -0.4539363461388827,
+      -0.5412081704926808,
+      -0.4122773232357769,
+      -0.5055428505093579
+     ]
+    },
+    "insulin changed": {
+     "data": [
+      0.15912018252699703,
+      0.016111253157602205,
+      0.2678844807853529,
+      0.40062167054518183,
+      0.045146907887122056,
+      0.06669065153691349
+     ],
+     "error": [
+      0.02377400752086885,
+      0.04699637905724538,
+      0.04169609185312545,
+      0.11891288736945438,
+      0.09022731101133108,
+      0.08363644524388975
+     ],
+     "softmax": [
+      0.16397074098006845,
+      0.1387026330909774,
+      0.16787580327262752,
+      0.1980703337677468,
+      0.15676217040164495,
+      0.06975679009736392
+     ],
+     "two separate questions": [
+      0.16604338306150773,
+      0.13896880855189128,
+      0.16565668670302403,
+      0.17916115113366093,
+      0.15170099256448336,
+      0.07413981275361431
+     ],
+     "softmax with corrections per destination": [
+      0.1602854470863342,
+      0.07691764369880963,
+      0.25980010006730225,
+      0.2376640784302968,
+      0.08469127331325098,
+      0.03662893574135723
+     ],
+     "planned route, no early relapse": [
+      0.16689399511863665,
+      0.1402711085961796,
+      0.16712496026505658,
+      0.1928014228073132,
+      0.15700638275508255,
+      0.08737249643802673
+     ],
+     "two routes, constant share": [
+      0.16686415034565516,
+      0.14024997804782344,
+      0.16713727842839543,
+      0.1927876087498948,
+      0.15698874893930276,
+      0.08733934329523158
+     ],
+     "clock without planned route": [
+      0.17722329766128903,
+      0.14518389491289777,
+      0.17003580624426962,
+      0.18445434739127328,
+      0.15185766392116148,
+      0.0762618741852342
+     ],
+     "planned route and clock": [
+      0.1668576342566191,
+      0.14025174215018615,
+      0.1662119394773908,
+      0.19281335087491766,
+      0.1569929785783905,
+      0.08734493096224813
+     ]
+    },
+    "payer not recorded": {
+     "data": [
+      0.1717285881817755,
+      -0.05566198780131382,
+      0.05542123625299867,
+      0.1860190145539675,
+      0.5280085847205463,
+      1.3265460007210894
+     ],
+     "error": [
+      0.019836341642855065,
+      0.0448579971864432,
+      0.04154174649240466,
+      0.11492488848433677,
+      0.07830458814384571,
+      0.08633910339633903
+     ],
+     "softmax": [
+      0.14980931264392341,
+      0.10110174981338967,
+      0.08596951815251233,
+      0.12084104292926495,
+      0.24281904123961984,
+      1.0207231907382484
+     ],
+     "two separate questions": [
+      0.15374846664168684,
+      0.103652728993669,
+      0.08057765430779826,
+      0.09259335961762127,
+      0.22688035269460122,
+      0.9410111985481718
+     ],
+     "softmax with corrections per destination": [
+      0.16470232821430641,
+      0.005461599744971772,
+      0.06854658011342629,
+      0.11428211898207848,
+      0.3506995274661365,
+      1.17715917535969
+     ],
+     "planned route, no early relapse": [
+      0.14884854257706964,
+      0.1004470142978126,
+      0.08407762864586676,
+      0.11668757996157016,
+      0.22027005815092918,
+      0.8413879518529245
+     ],
+     "two routes, constant share": [
+      0.1488701514630265,
+      0.10047352250824344,
+      0.08408586448686621,
+      0.1167634671278271,
+      0.22032642664820762,
+      0.8414358522633912
+     ],
+     "clock without planned route": [
+      0.16157784804585373,
+      0.11186104907344552,
+      0.08795652704763918,
+      0.09890017267113115,
+      0.2434340972936555,
+      0.9349859835246589
+     ],
+     "planned route and clock": [
+      0.148860769424051,
+      0.10045770553654397,
+      0.0833593805836505,
+      0.11672478809649929,
+      0.22027557187247032,
+      0.8414197105733221
+     ]
+    },
+    "specialty not recorded": {
+     "data": [
+      0.12860541508920503,
+      0.08083287787359421,
+      0.03255517028186878,
+      0.5160701825699007,
+      0.2767839238787695,
+      0.12966447229765032
+     ],
+     "error": [
+      0.0196821179802009,
+      0.04287005488594315,
+      0.03901489287560575,
+      0.11482222319597253,
+      0.07606960371072086,
+      0.06200851417983894
+     ],
+     "softmax": [
+      0.11096976861165976,
+      0.10029491340985928,
+      0.08361011776316472,
+      0.1620112420103788,
+      0.11080133806722038,
+      0.2250825900265407
+     ],
+     "two separate questions": [
+      0.11141350980425047,
+      0.09864315901843368,
+      0.08250887665346295,
+      0.14486941392675903,
+      0.10557790224771181,
+      0.2190809843304776
+     ],
+     "softmax with corrections per destination": [
+      0.12849351789658472,
+      0.09491294988385852,
+      0.0625458509607458,
+      0.28805628439444625,
+      0.16826096059631587,
+      0.1506553385226127
+     ],
+     "planned route, no early relapse": [
+      0.10837322036873089,
+      0.10140279401893249,
+      0.08091588252425007,
+      0.14295568564472316,
+      0.09902102087692055,
+      0.19654144265834994
+     ],
+     "two routes, constant share": [
+      0.10837770717762432,
+      0.10142894954833366,
+      0.08088681217246353,
+      0.1429919713969355,
+      0.09902313674286062,
+      0.19652466623384934
+     ],
+     "clock without planned route": [
+      0.10798363837468129,
+      0.09672526046685126,
+      0.08419273323329239,
+      0.1517567243132908,
+      0.10999298712474147,
+      0.22441646817099198
+     ],
+     "planned route and clock": [
+      0.10837692459742378,
+      0.10141542638274133,
+      0.08133863536485755,
+      0.14295503180650845,
+      0.09901495403127308,
+      0.19652678037133092
+     ]
+    }
+   },
+   "when": {
+    "earlier inpatient visits (log)": {
+     "data": [
+      0.2421361610586765,
+      0.2116766828082743,
+      0.06894331979089743,
+      0.05456849965565458,
+      0.13071043208763988,
+      0.20004841924311295
+     ],
+     "error": [
+      0.014327640366862581,
+      0.02622469504349346,
+      0.025802762411462888,
+      0.07598003592914639,
+      0.05190570557487459,
+      0.04524334819127094
+     ],
+     "softmax": [
+      0.19571733073552844,
+      0.19011038690978244,
+      0.15926088391322596,
+      0.15286347179043622,
+      0.1641986342308076,
+      0.2188759216771047
+     ],
+     "two separate questions": [
+      0.21331118259160148,
+      0.20822600957861642,
+      0.177294733099979,
+      0.17211337588651707,
+      0.18202869249345113,
+      0.2246862551164078
+     ],
+     "softmax with corrections per destination": [
+      0.22300935500752875,
+      0.21094399822258833,
+      0.09101081077879536,
+      0.0782377582063391,
+      0.14394673634123883,
+      0.1802515969272961
+     ],
+     "planned route, no early relapse": [
+      0.19026603571005318,
+      0.203658366876286,
+      0.1327012713293281,
+      0.11433736052882894,
+      0.13017770112843266,
+      0.14624607939845977
+     ],
+     "two routes, constant share": [
+      0.1902610909091328,
+      0.20365261775662905,
+      0.1327021072676045,
+      0.11424500811706381,
+      0.13017937514141695,
+      0.14624743557801084
+     ],
+     "clock without planned route": [
+      0.14034323758611378,
+      0.1475672112929582,
+      0.12534235981987277,
+      0.13282471944961027,
+      0.12843231387775467,
+      0.1099298455241227
+     ],
+     "planned route and clock": [
+      0.19025383715617766,
+      0.20363075009029136,
+      0.13268721407674042,
+      0.11443188368039958,
+      0.130178862391443,
+      0.14623296900066587
+     ]
+    },
+    "earlier emergency visits (log)": {
+     "data": [
+      0.040845044216639134,
+      0.002876987457001191,
+      0.008899130017303216,
+      -0.38950468568032837,
+      -0.025166642794102953,
+      0.021011007069655845
+     ],
+     "error": [
+      0.012509777868475833,
+      0.025285754459164464,
+      0.027161552050368812,
+      0.0971419542309645,
+      0.053564581797305895,
+      0.0535302628375141
+     ],
+     "softmax": [
+      0.01792102798214027,
+      0.01468916475761844,
+      0.01283071419795801,
+      0.013989571013461027,
+      0.01593244489623885,
+      0.0019207791901154382
+     ],
+     "two separate questions": [
+      0.020595458287374538,
+      0.01652400041662505,
+      0.013907240034406895,
+      0.015474920295363155,
+      0.016711685224164784,
+      0.011662145387691983
+     ],
+     "softmax with corrections per destination": [
+      0.027003121158778193,
+      -0.006434129753430301,
+      -0.00623224569404146,
+      -0.10876331876164552,
+      -0.03934277064007637,
+      -0.01992934579182719
+     ],
+     "planned route, no early relapse": [
+      0.009964564304802321,
+      0.008435918782226446,
+      -0.012450688034958737,
+      -0.019285141716002246,
+      -0.01030416276969085,
+      -0.03088554616170707
+     ],
+     "two routes, constant share": [
+      0.009962225896007868,
+      0.008433198455833438,
+      -0.012450207922574359,
+      -0.01910807610117885,
+      -0.010306458970632289,
+      -0.03088984855211782
+     ],
+     "clock without planned route": [
+      0.06148630506732764,
+      0.050816671118650285,
+      0.038671987565835855,
+      0.047119680771809294,
+      0.05183878216268835,
+      0.05557584708213932
+     ],
+     "planned route and clock": [
+      0.009957899351972357,
+      0.008431034349186276,
+      -0.012450232772957065,
+      -0.01935242566346056,
+      -0.010319018800168516,
+      -0.030899208110166138
+     ]
+    },
+    "earlier outpatient visits (log)": {
+     "data": [
+      -0.05677017849564702,
+      -0.06374045864936694,
+      -0.07354180119578371,
+      -0.12123540468875237,
+      0.010318069283761812,
+      0.09578604820594111
+     ],
+     "error": [
+      0.01592239201168173,
+      0.024171998934428455,
+      0.024728273425021506,
+      0.08067846652223543,
+      0.055979689167898784,
+      0.06600821352649278
+     ],
+     "softmax": [
+      -0.052310828523618805,
+      -0.05093242454399998,
+      -0.0483357036719053,
+      -0.034671363435810676,
+      -0.055827623724191054,
+      -0.04070189025294002
+     ],
+     "two separate questions": [
+      -0.054740673205330895,
+      -0.054868467054996144,
+      -0.05198212293265841,
+      -0.03700402755873477,
+      -0.05619232986828631,
+      -0.04622100375040507
+     ],
+     "softmax with corrections per destination": [
+      -0.045869434701620054,
+      -0.04050126860401046,
+      -0.07222848561886773,
+      -0.06798060978459919,
+      -0.04246052221818337,
+      0.011456273247851135
+     ],
+     "planned route, no early relapse": [
+      -0.052597787817194104,
+      -0.04740621291144868,
+      -0.05008343248008996,
+      -0.0445809795251775,
+      -0.057981945425742455,
+      -0.051990263352273025
+     ],
+     "two routes, constant share": [
+      -0.05258824193299476,
+      -0.04739912711568748,
+      -0.05007803338773736,
+      -0.044549729509808476,
+      -0.057977705828770126,
+      -0.05198037674789938
+     ],
+     "clock without planned route": [
+      0.018404741764499678,
+      0.021771887996905236,
+      0.022602294589422367,
+      0.020446917313670532,
+      0.01876630705134192,
+      0.011525524421959593
+     ],
+     "planned route and clock": [
+      -0.052581887609302456,
+      -0.047398814599212295,
+      -0.05007561264967958,
+      -0.0446617903113964,
+      -0.057974366210638215,
+      -0.05196432012399109
+     ]
+    },
+    "days in hospital": {
+     "data": [
+      0.026219724179592684,
+      -0.1253114784376154,
+      -0.02803075640753012,
+      -0.0073234614174182205,
+      -0.13311241863111747,
+      -0.0423697096314787
+     ],
+     "error": [
+      0.020884248464238024,
+      0.0357516532949469,
+      0.031533297856512106,
+      0.08586950209151763,
+      0.06108669448112652,
+      0.05639395379956142
+     ],
+     "softmax": [
+      -0.018292210821160823,
+      -0.022032144793779455,
+      -0.016560979074506682,
+      -0.031143120415096915,
+      -0.029399105857787183,
+      -0.0017385834548134527
+     ],
+     "two separate questions": [
+      -0.010533321684028174,
+      -0.01556044837232144,
+      -0.01088999698935898,
+      -0.021184864976708375,
+      -0.020998963662210397,
+      -1.7660284569250207e-05
+     ],
+     "softmax with corrections per destination": [
+      0.00520495341290515,
+      -0.09694621877144088,
+      -0.01492500504620096,
+      -0.02956850832316337,
+      0.0014889474725022648,
+      -0.02370889565508543
+     ],
+     "planned route, no early relapse": [
+      -0.013177216310051813,
+      -0.015046647350142026,
+      -0.011851210459258936,
+      -0.02646000536916339,
+      -0.029415805417634774,
+      -0.00750063722819633
+     ],
+     "two routes, constant share": [
+      -0.013174264711906325,
+      -0.015040599073834185,
+      -0.01185081450540041,
+      -0.026338954064282664,
+      -0.029429512653815795,
+      -0.00750952479665409
+     ],
+     "clock without planned route": [
+      0.008457517430446917,
+      0.008770471020651623,
+      0.007308663241009185,
+      0.009731672794136415,
+      0.006782925134202843,
+      0.005486065205343602
+     ],
+     "planned route and clock": [
+      -0.013175439717221394,
+      -0.015046323143874494,
+      -0.011854982678268426,
+      -0.026270390636598494,
+      -0.029418929251040025,
+      -0.007515941765615941
+     ]
+    },
+    "number of diagnoses": {
+     "data": [
+      0.0014603115298659052,
+      0.05820007050861878,
+      -0.13988909050197168,
+      -0.20160533499000372,
+      -0.06672405238128543,
+      0.07144381141416783
+     ],
+     "error": [
+      0.01790545960016705,
+      0.042003562668450546,
+      0.03766773400197701,
+      0.08648580475882663,
+      0.06728113080285696,
+      0.05534479906641992
+     ],
+     "softmax": [
+      -0.01862020340063251,
+      -0.017020965687112533,
+      -0.03676895102901992,
+      -0.016844549529651313,
+      -0.0064027531796765754,
+      -0.02272836591735925
+     ],
+     "two separate questions": [
+      -0.013272628815193654,
+      -0.014620707221321805,
+      -0.027356633908102758,
+      -0.009934434116343017,
+      -0.003494503693871919,
+      -0.019401225138862513
+     ],
+     "softmax with corrections per destination": [
+      0.005861572033178771,
+      0.032557537288063994,
+      -0.12441514137630554,
+      -0.13814763425669932,
+      -0.0640183011214604,
+      0.030516237387117024
+     ],
+     "planned route, no early relapse": [
+      -0.014393575020536143,
+      -0.008364504907947773,
+      -0.0322752688893479,
+      -0.0195742652927111,
+      -0.00874875006126394,
+      -0.014009594575278797
+     ],
+     "two routes, constant share": [
+      -0.014415301601199993,
+      -0.008384222192077996,
+      -0.032293069938578806,
+      -0.0196567173374561,
+      -0.008784315967540236,
+      -0.014019470155880355
+     ],
+     "clock without planned route": [
+      0.021796568083603432,
+      0.02030035356700341,
+      0.019772076513240776,
+      0.03120107127815851,
+      0.01557276066461752,
+      0.021361909999096856
+     ],
+     "planned route and clock": [
+      -0.01441143865665866,
+      -0.008383271904956382,
+      -0.03228563865077608,
+      -0.019423952606501337,
+      -0.00878020425525995,
+      -0.014017547045299034
+     ]
+    },
+    "medications": {
+     "data": [
+      0.014972245008410913,
+      0.08256687907413379,
+      0.059129630866213534,
+      -0.11784723372066257,
+      -0.0213884784915693,
+      0.0764869365411971
+     ],
+     "error": [
+      0.023311764686296577,
+      0.03816952557735325,
+      0.03634558710455898,
+      0.0715776396691885,
+      0.07358262725997289,
+      0.06589401155531824
+     ],
+     "softmax": [
+      0.03195802093759225,
+      0.03170173404178039,
+      0.04058485411734985,
+      0.03796006491903453,
+      0.001498164514310263,
+      0.03817204029883875
+     ],
+     "two separate questions": [
+      0.030163279103060034,
+      0.03404540387907676,
+      0.041740677639580503,
+      0.03846504773252871,
+      0.010031476612564998,
+      0.036857544795927975
+     ],
+     "softmax with corrections per destination": [
+      0.013926210330762539,
+      0.06389504271223455,
+      0.04911320365335479,
+      -0.020562857368128247,
+      -0.031223538924210443,
+      0.05872025634312476
+     ],
+     "planned route, no early relapse": [
+      0.029820255695598635,
+      0.03658542072388437,
+      0.03949402916503422,
+      0.03288719854049314,
+      0.0023072289052150294,
+      0.04415133554186734
+     ],
+     "two routes, constant share": [
+      0.02981922894553864,
+      0.03658307665820201,
+      0.039497822474450404,
+      0.033106986389816635,
+      0.00232353853653394,
+      0.04415455507017527
+     ],
+     "clock without planned route": [
+      0.006906053498644801,
+      0.00870559166669324,
+      0.0044560372011699,
+      -0.00016488199601280733,
+      -0.0052806623847349195,
+      0.002695084284024854
+     ],
+     "planned route and clock": [
+      0.029813232690584206,
+      0.03658276047977147,
+      0.03948689241532457,
+      0.033152697562320074,
+      0.0023332578752875933,
+      0.04415931502180138
+     ]
+    },
+    "procedures": {
+     "data": [
+      -0.00601306972800277,
+      0.11807086036532112,
+      0.0130472506447077,
+      -0.00216701742083678,
+      -0.06167124695041391,
+      0.11094074013626364
+     ],
+     "error": [
+      0.018982601628749016,
+      0.03829019140181078,
+      0.03845152424203553,
+      0.09675393388720657,
+      0.07216952618919276,
+      0.0638109326883724
+     ],
+     "softmax": [
+      0.013359719479770759,
+      0.0308739263498162,
+      0.02817646989043654,
+      0.010261250764192771,
+      0.015573226032895992,
+      0.036845332266690504
+     ],
+     "two separate questions": [
+      0.017248490436103586,
+      0.034058859730676266,
+      0.03112999999902051,
+      0.015447913865407488,
+      0.022195929592655678,
+      0.03414017869218134
+     ],
+     "softmax with corrections per destination": [
+      0.014759052086233527,
+      0.10272322307949827,
+      0.013786944603151519,
+      0.02569936729267949,
+      -0.11968145121093446,
+      0.08968174819662514
+     ],
+     "planned route, no early relapse": [
+      0.011014692196336063,
+      0.022742410980399266,
+      0.022251504063430367,
+      0.008554249350622031,
+      0.013811220084727372,
+      0.03602609832415104
+     ],
+     "two routes, constant share": [
+      0.010998975084283267,
+      0.022727001253502216,
+      0.022232132837347908,
+      0.008080075341285698,
+      0.013807530410383179,
+      0.03600386483668225
+     ],
+     "clock without planned route": [
+      -0.006413765062909943,
+      -0.008890496020363445,
+      -0.005073368509982204,
+      -0.009650707668751094,
+      -0.008461263034277413,
+      -0.013174988716109271
+     ],
+     "planned route and clock": [
+      0.011010235011715323,
+      0.022736687837789683,
+      0.022235898668539054,
+      0.008247124406298724,
+      0.013791853018595451,
+      0.03601532178881879
+     ]
+    },
+    "lab tests": {
+     "data": [
+      0.005670211475379861,
+      -0.047318665249200774,
+      -0.004776217975280353,
+      0.08227957409199181,
+      0.03631836064114937,
+      0.008119887225650211
+     ],
+     "error": [
+      0.018204947297296933,
+      0.03341236234945238,
+      0.03011375832702012,
+      0.07897287620018704,
+      0.060301462255467765,
+      0.06679811390322066
+     ],
+     "softmax": [
+      -0.00862821339731014,
+      -0.010647740371220656,
+      -0.00838926301891994,
+      -0.00894030356207145,
+      0.017689069388457594,
+      0.00863535657968692
+     ],
+     "two separate questions": [
+      -0.0051470946694987165,
+      -0.006870911946267475,
+      -0.006774973186113277,
+      -0.004887457623282547,
+      0.016389733996312928,
+      0.00964166172595468
+     ],
+     "softmax with corrections per destination": [
+      0.004301406815180355,
+      -0.018009193239667067,
+      -0.0017339328186106809,
+      7.04705947547488e-05,
+      -0.012523732885436971,
+      -0.01729423129324691
+     ],
+     "planned route, no early relapse": [
+      -0.00950839873450215,
+      -0.009608887028585441,
+      -0.008779934849872783,
+      -0.009560414173245812,
+      0.01791553784642941,
+      0.002450349958159874
+     ],
+     "two routes, constant share": [
+      -0.009514450575531424,
+      -0.009612073908447389,
+      -0.008784017733212964,
+      -0.009811933373325109,
+      0.017894501091956793,
+      0.002440293003987222
+     ],
+     "clock without planned route": [
+      0.0033417342577422085,
+      0.00536973803063222,
+      0.007894627099780721,
+      -0.0022880233091371687,
+      0.015162075115974321,
+      0.002557723515427327
+     ],
+     "planned route and clock": [
+      -0.009496184876026272,
+      -0.009593567766804085,
+      -0.00877028837995411,
+      -0.009452346932851265,
+      0.01789994692088499,
+      0.0024500056841495824
+     ]
+    },
+    "age": {
+     "data": [
+      -0.01438784291732997,
+      0.013089325604274133,
+      -0.0066004967345413175,
+      -0.1731665877456215,
+      0.106992272527401,
+      0.1343382562625106
+     ],
+     "error": [
+      0.017870666589937363,
+      0.037689132675719224,
+      0.03904063034499482,
+      0.09767017293547571,
+      0.06373077121419551,
+      0.05666632248227743
+     ],
+     "softmax": [
+      -0.01683194094453964,
+      -0.009352084457190631,
+      0.017319772278615187,
+      0.012958287482613762,
+      -0.02647235657589821,
+      0.037467166519302035
+     ],
+     "two separate questions": [
+      -0.0005604152363185823,
+      0.009239379624632671,
+      0.03364216728713638,
+      0.034512194538886834,
+      -0.007902944325107072,
+      0.03283809580148175
+     ],
+     "softmax with corrections per destination": [
+      -0.025719193578338396,
+      0.023097796158136664,
+      0.012575239542156665,
+      0.013431774185861244,
+      -0.009991984036173336,
+      0.05905203494559305
+     ],
+     "planned route, no early relapse": [
+      -0.020395281664765584,
+      -0.012875515045793297,
+      0.009319992375734975,
+      0.0013954287914678943,
+      -0.03208521705021823,
+      0.03288736897692939
+     ],
+     "two routes, constant share": [
+      -0.02039411928131107,
+      -0.012877221901515537,
+      0.00932260565616944,
+      0.001545147333817224,
+      -0.03206115021892989,
+      0.03291395822099732
+     ],
+     "clock without planned route": [
+      0.010910049933235943,
+      0.0036056323710460564,
+      -0.005849334588224011,
+      0.008046186568204416,
+      0.0028805208224036913,
+      -0.024286527405347674
+     ],
+     "planned route and clock": [
+      -0.020400155109952793,
+      -0.012889444467786637,
+      0.009312044636427637,
+      0.0018939155012353383,
+      -0.03208984880134715,
+      0.03291466067330984
+     ]
+    },
+    "admitted as emergency": {
+     "data": [
+      -0.03122514443656576,
+      0.11328765458602154,
+      0.20407345898594906,
+      0.14469495313493036,
+      0.23727736808773336,
+      0.298446415441753
+     ],
+     "error": [
+      0.039017013065057726,
+      0.07579598874897044,
+      0.06591170914397725,
+      0.2182453082487951,
+      0.1291847580387746,
+      0.12947630447507413
+     ],
+     "softmax": [
+      0.06267476885798233,
+      0.07465377973462661,
+      0.10874286008587304,
+      0.08931814334065195,
+      0.06080007491867744,
+      0.17225769605319485
+     ],
+     "two separate questions": [
+      0.05437931240127008,
+      0.06161681177997249,
+      0.09196618919642337,
+      0.07408256368509959,
+      0.06210515802947719,
+      0.1335145141141466
+     ],
+     "softmax with corrections per destination": [
+      0.010069193554244057,
+      0.15904159638574317,
+      0.15200381977310437,
+      0.15311474096222336,
+      0.031551211399135116,
+      0.2244072862176211
+     ],
+     "planned route, no early relapse": [
+      0.05863972761824847,
+      0.07026268639545781,
+      0.1044444529224042,
+      0.08034376304537152,
+      0.07416331960328272,
+      0.1799286141553128
+     ],
+     "two routes, constant share": [
+      0.05863414471890146,
+      0.07025217223734498,
+      0.10444077229255065,
+      0.0805568703662457,
+      0.07418989896106866,
+      0.17991580049472777
+     ],
+     "clock without planned route": [
+      -0.030711711850006467,
+      -0.012598107220196053,
+      -0.027508799150180445,
+      -0.027442509553208597,
+      -0.031103427348400946,
+      -0.038219126206254256
+     ],
+     "planned route and clock": [
+      0.058625968202956506,
+      0.0702588277101566,
+      0.10443004240037515,
+      0.08041529099311728,
+      0.07416975333386037,
+      0.17988567932249158
+     ]
+    },
+    "planned admission (elective)": {
+     "data": [
+      0.018633263666092977,
+      -0.20232478338628648,
+      0.11345961596465959,
+      0.5327394690875499,
+      0.6431600653999241,
+      0.5028575626770753
+     ],
+     "error": [
+      0.05137892654180884,
+      0.10222513128513613,
+      0.0955200970029983,
+      0.24064757604725504,
+      0.1764008375086139,
+      0.1728161317376392
+     ],
+     "softmax": [
+      0.09450019451239616,
+      0.0928903790915336,
+      0.11744035856769801,
+      0.12142145597719696,
+      0.06730145764460242,
+      0.2716008298759557
+     ],
+     "two separate questions": [
+      0.08283202246591843,
+      0.0746674687162698,
+      0.09553445295602853,
+      0.10111178777998103,
+      0.059700132828792725,
+      0.22426360259628483
+     ],
+     "softmax with corrections per destination": [
+      0.057268703780277826,
+      -0.059027813278589164,
+      0.15254334057730945,
+      0.260210652442154,
+      0.3018170968344143,
+      0.3565339457893789
+     ],
+     "planned route, no early relapse": [
+      0.09569811703374076,
+      0.07946622433012548,
+      0.11725589522079799,
+      0.11747184927242428,
+      0.08101462798952115,
+      0.2635410702437968
+     ],
+     "two routes, constant share": [
+      0.09568937518919927,
+      0.07947241073723005,
+      0.11727740669968932,
+      0.11826422496958328,
+      0.08102725542370959,
+      0.2635050248808887
+     ],
+     "clock without planned route": [
+      -0.04477716331716387,
+      -0.04398685560703606,
+      -0.033852123583708836,
+      -0.052436479066409504,
+      -0.06033009187084745,
+      -0.04566297085276963
+     ],
+     "planned route and clock": [
+      0.09568333057058427,
+      0.0794490893574347,
+      0.11727152559610271,
+      0.11693694085361991,
+      0.08098320172789758,
+      0.2634524872833839
+     ]
+    },
+    "came from another facility": {
+     "data": [
+      0.41510429984417285,
+      0.15444635447508803,
+      0.025308673185161328,
+      -0.06427589692571832,
+      1.1328799999776897,
+      0.43122704621865415
+     ],
+     "error": [
+      0.08747007543584945,
+      0.16766945972916303,
+      0.11225046247006532,
+      0.4746649409326878,
+      0.20490851031115162,
+      0.18185400762410758
+     ],
+     "softmax": [
+      0.4220417548187424,
+      0.24624272450120965,
+      0.21222123907650672,
+      0.3307139410260394,
+      0.42220463555534665,
+      0.34229714959656593
+     ],
+     "two separate questions": [
+      0.3755312276635784,
+      0.19643101506313315,
+      0.18010635969316882,
+      0.2612382160185782,
+      0.34992361732461813,
+      0.27962999370197694
+     ],
+     "softmax with corrections per destination": [
+      0.42396844759969604,
+      0.23328894295231264,
+      0.1756709573213803,
+      0.28924451533959866,
+      0.4733207593126936,
+      0.35777278869558965
+     ],
+     "planned route, no early relapse": [
+      0.43222797188562934,
+      0.18188115126745877,
+      0.21029596829853353,
+      0.33427028860088503,
+      0.4100379467427245,
+      0.3666748483946457
+     ],
+     "two routes, constant share": [
+      0.43227787395571576,
+      0.18198610795774117,
+      0.21040666432554997,
+      0.33389105469586466,
+      0.41014689123005654,
+      0.36672965977070526
+     ],
+     "clock without planned route": [
+      -0.10550771996570675,
+      -0.11953917812925195,
+      -0.10293098520495768,
+      -0.17361183390064205,
+      -0.0810372384016736,
+      -0.10084104866326651
+     ],
+     "planned route and clock": [
+      0.4321555165185646,
+      0.18193003850303846,
+      0.21036696250967862,
+      0.3351973461202404,
+      0.41004079739813465,
+      0.3666344069806783
+     ]
+    },
+    "insulin changed": {
+     "data": [
+      0.1062258141109191,
+      0.09478368235241715,
+      -0.07009262610487028,
+      0.2842782969931896,
+      0.24377117397290304,
+      0.03752463061244123
+     ],
+     "error": [
+      0.038764823575646416,
+      0.06932445071320008,
+      0.0624748547949357,
+      0.16171229566114415,
+      0.13637508072496007,
+      0.1457547102033908
+     ],
+     "softmax": [
+      0.08000208386093645,
+      0.07358614116660146,
+      0.06583171584930395,
+      0.08620576372122303,
+      0.035541925855404506,
+      0.10276150381696675
+     ],
+     "two separate questions": [
+      0.07173191471419182,
+      0.06437453020248489,
+      0.056668763757409375,
+      0.0775940979232463,
+      0.03416614228206626,
+      0.0819987811909598
+     ],
+     "softmax with corrections per destination": [
+      0.10924088361739138,
+      0.1069055562867268,
+      -0.031469136420509164,
+      0.13717433565900336,
+      0.13761993323919572,
+      0.030095617674628084
+     ],
+     "planned route, no early relapse": [
+      0.08814995120132499,
+      0.07865563037313232,
+      0.06832232744330503,
+      0.0708523702656598,
+      0.039320576509362694,
+      0.09370711153982977
+     ],
+     "two routes, constant share": [
+      0.08815271411114964,
+      0.0786735904172458,
+      0.06833936301322205,
+      0.07133820708317505,
+      0.039353279074676936,
+      0.09372696337627293
+     ],
+     "clock without planned route": [
+      0.03789118968486469,
+      0.029045281772232454,
+      0.03904347680217868,
+      0.04507197764861341,
+      0.04312489772609652,
+      0.020405521538773088
+     ],
+     "planned route and clock": [
+      0.0881437479711169,
+      0.07865928320039402,
+      0.06834009284159043,
+      0.07050113547095972,
+      0.039360581466582764,
+      0.09370260228631186
+     ]
+    },
+    "payer not recorded": {
+     "data": [
+      -0.02682643662900114,
+      0.05359771235656301,
+      0.43928552815085714,
+      0.15198320892147796,
+      0.547034114998796,
+      -0.09716206769055263
+     ],
+     "error": [
+      0.03549808210042674,
+      0.07082808165416626,
+      0.06306353658469824,
+      0.16312019697432822,
+      0.11970397992132825,
+      0.17070199376254308
+     ],
+     "softmax": [
+      0.10318499867211009,
+      0.12890589907412822,
+      0.1112850848566247,
+      0.1311902455295728,
+      0.19169965445385795,
+      -0.14937021601061182
+     ],
+     "two separate questions": [
+      0.09361274314262216,
+      0.11602178764532589,
+      0.10946698409693131,
+      0.12639585443840703,
+      0.17416760177884857,
+      -0.08339233954662499
+     ],
+     "softmax with corrections per destination": [
+      0.014306542017599174,
+      0.10264015293606082,
+      0.3487645112163971,
+      0.19532036042982617,
+      0.25861372610827527,
+      -0.09797057775201058
+     ],
+     "planned route, no early relapse": [
+      0.09829604857403326,
+      0.13287686163452173,
+      0.10936647835900752,
+      0.11323440901008211,
+      0.17846790228333978,
+      -0.17770047225327681
+     ],
+     "two routes, constant share": [
+      0.09830153267135927,
+      0.1328883653772839,
+      0.10941343282062872,
+      0.11334407899262566,
+      0.178472339009584,
+      -0.17783038513263075
+     ],
+     "clock without planned route": [
+      0.03540197069197797,
+      0.031387478371294665,
+      0.022099882292732905,
+      0.015997201918667943,
+      0.06080307622774579,
+      0.12216387450064348
+     ],
+     "planned route and clock": [
+      0.09829208463615098,
+      0.1328660576053174,
+      0.10940698464313,
+      0.11348729866573226,
+      0.178404888996664,
+      -0.1777669443782123
+     ]
+    },
+    "specialty not recorded": {
+     "data": [
+      -0.016418229535979476,
+      -0.03219437308712517,
+      -0.09399227888939408,
+      0.401960370664363,
+      0.183477608580873,
+      0.15283290608439395
+     ],
+     "error": [
+      0.034424676004212,
+      0.06781446008269562,
+      0.060492241053801465,
+      0.16205740387474055,
+      0.1155303504457321,
+      0.11172564040542107
+     ],
+     "softmax": [
+      -0.0007939353675058418,
+      -0.006300027101266261,
+      0.01125366618150724,
+      0.045606138553341044,
+      0.037716270713273506,
+      0.05600526541530702
+     ],
+     "two separate questions": [
+      -0.0017873536410848204,
+      -0.0013568281079571808,
+      0.013303938298544435,
+      0.050731692119654094,
+      0.031084463296019806,
+      0.0565301644541275
+     ],
+     "softmax with corrections per destination": [
+      -0.01696075620979777,
+      0.005410200503902446,
+      -0.027011575731309544,
+      0.19641753199956505,
+      0.11308266454703791,
+      0.1427783799573314
+     ],
+     "planned route, no early relapse": [
+      -0.004233887309789988,
+      0.0019014322638372914,
+      0.007161204689691052,
+      0.03442553944606943,
+      0.023222308578187592,
+      0.030556869848531534
+     ],
+     "two routes, constant share": [
+      -0.004247726113029389,
+      0.0018828528983259505,
+      0.0071402506446316145,
+      0.034006706090382775,
+      0.023170418072082054,
+      0.03047333576300515
+     ],
+     "clock without planned route": [
+      0.01730996004890841,
+      0.018862574863356636,
+      0.008636013953599232,
+      0.028671198880118164,
+      0.02663110838623961,
+      -0.002689908438595154
+     ],
+     "planned route and clock": [
+      -0.00428318182448809,
+      0.0018277330850624835,
+      0.0070934904414817375,
+      0.03378676155462911,
+      0.023147947186940923,
+      0.030448799400442896
+     ]
+    }
+   }
+  },
+  "early share among returning, by tenth of the risk of returning": {
+   "data": [
+    0.26141953619114544,
+    0.23423423423423423,
+    0.21666666666666667,
+    0.21758737316798196,
+    0.22745797249108507,
+    0.22587816807469988,
+    0.23022333542058027,
+    0.22703196347031965,
+    0.24198152812762386,
+    0.3060670949321913
+   ],
+   "softmax": [
+    0.26080417795943384,
+    0.23031408478296228,
+    0.2236519703044284,
+    0.2228160455878742,
+    0.22451033012761717,
+    0.22354528116256156,
+    0.2277432692504163,
+    0.23184405959234167,
+    0.24443735860484053,
+    0.29709201241327615
+   ],
+   "two separate questions": [
+    0.2438792550840038,
+    0.22231353833311915,
+    0.21859079028802628,
+    0.219779558340807,
+    0.22281630882327125,
+    0.22316511125013486,
+    0.22858128546055367,
+    0.23375980340384045,
+    0.24797827700667327,
+    0.30621225899419846
+   ],
+   "softmax with corrections per destination": [
+    0.25734057078544487,
+    0.23018809406907675,
+    0.22430402861703513,
+    0.22321066686510513,
+    0.22518753954421666,
+    0.22444712560654842,
+    0.2283183228749649,
+    0.23200906126566906,
+    0.24328653634517808,
+    0.2969149696654663
+   ],
+   "planned route, no early relapse": [
+    0.28951633285018596,
+    0.24086674070231778,
+    0.22921554751166504,
+    0.22543235591757407,
+    0.22448786482246838,
+    0.22120647002066857,
+    0.22301606407273258,
+    0.22450472885315656,
+    0.23366066746691191,
+    0.29765063482078186
+   ],
+   "two routes, constant share": [
+    0.2895355976763859,
+    0.2408715664199544,
+    0.2292184079699223,
+    0.2254339685101211,
+    0.22448894339449188,
+    0.22120743373920604,
+    0.22301758501569272,
+    0.22450693751694706,
+    0.23366338178275883,
+    0.2976530860715912
+   ],
+   "clock without planned route": [
+    0.19336386158040234,
+    0.20200107829928968,
+    0.2077100482315383,
+    0.2127653399136836,
+    0.2179549385739937,
+    0.22348473457407034,
+    0.2303144351076589,
+    0.239436667149971,
+    0.2549349033531711,
+    0.32095894761254695
+   ],
+   "planned route and clock": [
+    0.28953946003371267,
+    0.24087658292493658,
+    0.22922194771381138,
+    0.22543699814255502,
+    0.22449241853020752,
+    0.22121020744911746,
+    0.22301937466428695,
+    0.22450778362789942,
+    0.23366427038200951,
+    0.29764981088201004
+   ]
+  },
+  "average a and r (constant share), a and r (clock), by destination": {
+   "died, hospice, unknown or other": [
+    0.10284177941719393,
+    0.2731888063504086,
+    0.1028443988122957,
+    0.27318690269083173
+   ],
+   "home": [
+    0.0930421741675422,
+    0.40126242744172447,
+    0.09304010915811202,
+    0.4012578168459327
+   ],
+   "home with care": [
+    0.12891016400296437,
+    0.484242153560175,
+    0.12890390464975698,
+    0.4842359462720274
+   ],
+   "nursing facility": [
+    0.14429375867418776,
+    0.41435524250225236,
+    0.14428644201787558,
+    0.41434918774440876
+   ],
+   "other hospital": [
+    0.161479841624254,
+    0.37239960982431164,
+    0.16147630279706623,
+    0.3724069409519716
+   ],
+   "rehabilitation": [
+    0.2568387369199148,
+    0.34725532189353286,
+    0.2568457525824745,
+    0.3472539490404953
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

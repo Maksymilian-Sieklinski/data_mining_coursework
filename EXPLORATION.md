@@ -810,7 +810,7 @@ Models:
 - On new ways, naive Bayes has higher urgency than the products on all 5 folds (+0.0006 to +0.0045), and higher ROC-AUC of `>30` on all folds.
 - Naive Bayes gives too much probability to `<30` on new ways: observed is 0.87 of expected (0.99 on known ways). The other two stay at 0.99.
 
-**What this does not show:** the network, the kernel, the products of components and the averages were not checked. The random-rows control was not repeated for these models.
+**What this does not show:** The class factors were chosen on training rows that include the way of recording that was left out, a small leak that may make the losses look too small. the network, the kernel, the products of components and the averages were not checked. The random-rows control was not repeated for these models.
 **Ideas this raises:**
 - Naive Bayes with pairs without the administrative columns (tested below).
 - The same check for any candidate for the final model.
@@ -879,3 +879,199 @@ Models:
 **Ideas this raises:**
 - Test the chance of dying alone, with one weight for each destination.
 - Test the missing payer after a transfer in the direction "What the way of recording means".
+
+## pairs_of_columns__medical_against_recording_by_what_they_add_to_networks_and_two_questions_model
+
+**Script:** explorations/pairs_of_columns__medical_against_recording_by_what_they_add_to_networks_and_two_questions_model.py
+
+**Question:** When naive Bayes joins the networks and the two questions model, does its gain come from pairs of medical columns, pairs of columns about recording, or pairs of one of each?
+
+**What was done:** Mode BROAD. All rows, 5 folds, 18 minutes on the PC. Recording columns: `payer_code`, `medical_specialty`, `admission_type_id`, `admission_source_id`, `weight` (mostly empty). All others, including the discharge destination, count as medical. Pairs were ranked on training rows only. Naive Bayes was refitted with each set of pairs (caution 10, penalty 0.001) and joined with the saved validation predictions of the partners. Motivated by `naive_bayes_joined_with_networks_and_two_questions_model__by_which_part_of_naive_bayes_adds_something`: the pairs carry the gain, but not which. Kinds of columns came first, because looking at single values straight away would mean searching thousands.
+
+**What we saw:** the partners alone have ROC-AUC 0.7176 for NO, 0.6890 for `<30` and 0.6323 for when. Gain from adding naive Bayes (folds above 0):
+
+| Pairs used | Number | ROC-AUC NO | ROC-AUC `<30` | When |
+|---|---|---|---|---|
+| none | 0 | +0.0000 (2) | -0.0000 (2) | +0.0005 (5) |
+| all 300 | 300 | +0.0019 (5) | +0.0029 (5) | +0.0040 (5) |
+| medical only, strongest 10 | 10 | +0.0003 (5) | +0.0016 (5) | +0.0022 (5) |
+| mixed only, strongest 10 | 10 | +0.0002 (3) | +0.0006 (3) | +0.0013 (5) |
+| recording only, all 10 | 10 | +0.0002 (4) | -0.0000 (3) | +0.0011 (5) |
+| medical only, strongest 30 | 30 | +0.0005 (5) | +0.0018 (5) | +0.0021 (5) |
+| mixed only, strongest 30 | 30 | +0.0005 (5) | +0.0008 (4) | +0.0018 (5) |
+| medical without the destination, strongest 30 | 30 | +0.0003 (4) | +0.0003 (4) | +0.0006 (4) |
+| 30 pairs at random | 30 | +0.0000 (2) | +0.0001 (3) | +0.0009 (5) |
+| without medical | 99-106 | +0.0008 (5) | +0.0009 (4) | +0.0025 (5) |
+| without mixed | 203-210 | +0.0012 (5) | +0.0020 (5) | +0.0031 (5) |
+| without as many others as mixed, similar strength | 203-210 | +0.0012 (5) | +0.0022 (5) | +0.0036 (5) |
+| without recording | 291-292 | +0.0016 (5) | +0.0029 (5) | +0.0033 (5) |
+| without as many others as recording, similar strength | 291-292 | +0.0017 (5) | +0.0026 (5) | +0.0038 (5) |
+| without the discharge destination | 270-272 | +0.0012 (5) | +0.0004 (4) | +0.0018 (5) |
+| without `diag_1` | 272-277 | +0.0015 (5) | +0.0017 (5) | +0.0028 (5) |
+| without `number_inpatient` | 277-280 | +0.0017 (5) | +0.0021 (5) | +0.0031 (5) |
+| without `payer_code` | 267-273 | +0.0014 (5) | +0.0027 (5) | +0.0035 (5) |
+
+- **With equal numbers of pairs, medical pairs add most to `<30`,** but only because of the destination. Medical pairs without it add +0.0003.
+- Recording pairs are strong for their number: 8 or 9 of 10 have z above 3, against 57 to 64 of 703 to 741 medical pairs. They still add nothing to `<30`. They do add to when alone, but +0.0005 of that is there without any pair.
+- For NO no kind dominates.
+
+**What this does not show:**
+- Calling the destination medical is a choice. It is a decision about care, but it is also written down by the hospital.
+- Leaving out as many others as medical is not a fair control: there are about 200 medical pairs and only 100 others, so all others were removed. Only the mixed and recording controls are fair.
+- The saved predictions for training rows come from models that saw labels of the validation fold. They only feed a few joining weights, so the effect should be small, but it was not measured.
+- All gains are small.
+
+**Ideas this raises:**
+- Which destinations and which companion columns carry the gain? (done next)
+- Recording pairs matter for NO and `>30`: does that part hold for ways of recording never seen?
+
+## pairs_with_the_discharge_destination__by_which_destinations_and_companion_columns_add_to_networks_and_two_questions_model
+
+**Script:** explorations/pairs_with_the_discharge_destination__by_which_destinations_and_companion_columns_add_to_networks_and_two_questions_model.py
+
+**Question:** Do pairs with the destination alone give the gain for `<30`? For which destinations, with which companion columns, with how many rows behind them, and by moving whole destinations or by reordering patients inside them?
+
+**What was done:** Mode FOCUS. All rows, 5 folds, 7 minutes on the PC. Only the 42 or 43 pairs with `discharge_disposition_id`, joined with the partners as before. Evidence was set to zero for some patients, companion columns or combinations, and the weights refitted. Motivated by `pairs_of_columns__medical_against_recording_by_what_they_add_to_networks_and_two_questions_model`: the destination carries most of the `<30` gain although the two questions model already corrects by destination. This was preferred to the recording pairs, which help only NO and `>30`.
+
+**What we saw:** all destination pairs give ROC-AUC NO +0.0004, `<30` +0.0022 (+0.0029, +0.0019, +0.0032, +0.0014, +0.0014) and when +0.0027, each on 5 folds. ROC-AUC of `<30` in detail (folds above 0):
+
+| Part | Alone | Left out |
+|---|---|---|
+| Patients sent to another hospital or institution (about 700 per fold) | +0.0004 (4) | +0.0012 (5) |
+| Nursing home | +0.0003 (4) | +0.0014 (5) |
+| Home with care | +0.0001 (2) | +0.0017 (5) |
+| Home | +0.0001 (3) | +0.0019 (5) |
+| Rehabilitation | +0.0000 (2) | +0.0019 (5) |
+| Died or hospice | +0.0000 (2) | +0.0019 (5) |
+| Destination not recorded | +0.0000 (2) | +0.0020 (5) |
+| Companion: diagnoses (4 pairs) | +0.0011 (5) | +0.0010 (5) |
+| Companion: recording (5 pairs) | +0.0006 (5) | +0.0015 (5) |
+| Companion: history (3 pairs) | +0.0001 (2) | +0.0019 (5) |
+| Companion: person (3), amount of care (4), diabetes medicines and tests (23-24) | at most +0.0001 | at least +0.0021 |
+| Combinations with under 100 rows | +0.0004 (4) | +0.0012 (5) |
+| Combinations with 100 to 999 rows | +0.0008 (4) | +0.0010 (4) |
+| Combinations with 1,000 rows or more | +0.0002 (3) | +0.0017 (5) |
+| Average shift of each destination | +0.0000 (2) | - |
+| Only differences inside each destination | +0.0020 (5) | - |
+
+- **The evidence reorders patients inside a destination.** It does not move whole destinations.
+- Inside a destination, ROC-AUC of `<30` changes most for another hospital or institution (+0.0216, all folds, from 0.698) and rehabilitation (+0.0147, all folds, from 0.636). At home it is +0.0014.
+- **Inside nursing homes the ranking gets worse on all folds (-0.0035),** although leaving out their evidence costs overall gain. This was not explained.
+- Patients who died, or went to a hospice, are not the source.
+- Combinations with under 100 rows are 4% of the entries but carry a good part of the gain, those with under 1,000 rows (17%) most of it.
+
+**What this does not show:** parts overlap and do not add up. Small groups can hardly move the overall ROC-AUC, so "alone +0.0000" does not mean that nothing is learned there. Evidence removed for one destination also changes the weights for the others.
+
+**Ideas this raises:**
+- Name the pairs of values (done next).
+- Why does pair evidence harm the ranking inside nursing homes? One weight per pair for all destinations may be wrong there.
+
+## pairs_of_values_that_networks_and_two_questions_model_get_wrong__found_one_by_one_and_checked_on_other_patients
+
+**Script:** explorations/pairs_of_values_that_networks_and_two_questions_model_get_wrong__found_one_by_one_and_checked_on_other_patients.py
+
+**Question:** Which pairs of values have clearly more or fewer `<30` (or returning) patients than the joined partners expect, are they medical, does the error repeat on other patients, and how much gain do they explain?
+
+**What was done:** Mode FOCUS. All rows, 5 folds, 52 seconds on the PC. Every single value and every pair of values with at least 30 training rows was compared with the number the partners expect. The strongest was corrected and the search repeated, until none passed the limit. The limit is the largest deviation found anywhere in 10 draws of classes from the partners' own probabilities. Corrections were then applied to validation patients. Motivated by `pairs_with_the_discharge_destination__by_which_destinations_and_companion_columns_add_to_networks_and_two_questions_model`: four diagnosis pairs give half of the destination gain, and half is lost without about 4% of patients. Values can be read as medicine or recording, columns cannot.
+
+**What we saw:** for `<30`, 2 or 3 pairs of values pass the limit in each fold (limits 4.9 to 5.8 standard errors). "Seen" and "expected" count validation patients in the folds that found the pair:
+
+| Pair of values | Folds | Kind | Validation rows | `<30` seen | Expected |
+|---|---|---|---|---|---|
+| Sent to another short term hospital (2) and first diagnosis V57, rehabilitation care | 5 | medical | 81 | 53 | 20.8 |
+| Sent to another short term hospital (2) and specialty Psychiatry | 3 | medical and recording | 25 | 14 | 6.0 |
+| Sent to another short term hospital (2) and first diagnosis 296, mood disorders | 1 | medical | 5 | 1 | 2.0 |
+| Sent to psychiatric hospital (28) and no emergency visit | 1 | medical | 15 | 5 | 3.1 |
+| First diagnosis V58, aftercare, and no A1C test | 1 | medical | 27 | 10 | 6.8 |
+
+- **No pair of two recording values was found.**
+- The errors repeat: 84% of the size seen in training returns in validation, and 10 of 11 findings keep their direction.
+- **They explain little.** Correcting them gives ROC-AUC of `<30` +0.0005, +0.0004, +0.0001, +0.0006, +0.0002 (average about +0.0004), against +0.0029 for all 300 pairs. They cover 0.1% to 0.25% of patients.
+- **More is there than can be named.** 41 to 61 values and pairs of values deviate by more than 4 standard errors, against 6.6 to 9.6 in the average draw. They overlap, so they are not 41 to 61 separate facts.
+- For returning, the only finding on all folds is death in hospital: 0 of 1,475 returned, 46.4 expected. Correcting it changes the ranking by at most 0.0001.
+
+**What this does not show:** a strict limit favours large single errors. V57 at another hospital was already known from `diagnoses_with_unusual_early_returns__by_illness_behind_them_and_way_of_recording`, so it is confirmed here, not discovered. Folds share most of their training rows, so "5 folds" is not five independent findings. Whether these stays are planned returns cannot be seen, because visits were not linked. The search looked at `<30` and at returning, not at when.
+
+**Ideas this raises:**
+- Are the many weak combinations learned better when they share strength? (tested in the second experiment below)
+- Psychiatric stays sent on to another hospital: a second possible step of care beside rehabilitation, seen on few rows.
+
+## ways_a_return_can_be_early__compared_by_likelihood_and_by_effects_they_reproduce_in_each_destination
+
+**Script:** explorations/ways_a_return_can_be_early__compared_by_likelihood_and_by_effects_they_reproduce_in_each_destination.py
+**Motivated by:** the constant-share mixture implies odds(early : late) = q/(1-q) + odds(a)/(r(1-q)). The slope for when is then (share of the excess) x (w_a - (1-r) w_r): it grows where the planned route is large but keeps its sign. That fits the number of diagnoses (0.00, -0.14, -0.20) and contradicts earlier inpatient visits (0.24, 0.07, 0.05). So the idea was compared with rivals before an experiment was spent on it.
+**Question:** Which story of early returns fits unseen patients best, which reproduces the slopes inside each destination without products, and is q determined by the data?
+**What was done:** All columns, all rows, the 5 outer folds, C = 0.03 everywhere. Four stories: planned route with a constant share q of early relapses; the same with q = 0; a clock without a planned route; planned route with a clock. References: softmax, two separate questions, softmax with corrections per destination. Several starts, fixed values of q, and labels simulated from fitted models. Slopes of 15 readable columns in 6 kinds of destination were compared with the data.
+**What we saw:**
+
+| Model | Held-out log loss | ROC-AUC `<30` | Differences from home reproduced, when |
+|---|---|---|---|
+| Two separate questions | 0.87047 | 0.6777 | 0.10 |
+| Softmax | 0.87045 | 0.6771 | 0.11 |
+| Planned route, q = 0 | 0.87200 | 0.6750 | 0.15 |
+| Two routes, constant share | 0.87200 | 0.6750 | 0.15 |
+| Planned route and clock | 0.87200 | 0.6750 | 0.15 |
+| Clock without planned route | 0.87777 | 0.6516 | 0.01 |
+| Softmax with corrections | 0.86604 | 0.6834 | 0.58 |
+
+- q and c fell to about 0 in every fold and from every start, so the two mixtures became the model with q = 0. All were worse than two separate questions on every fold.
+- Held-out log loss was slightly better with q or c fixed near 0.05 to 0.1 than at 0 in most folds, which suggested that the penalty causes the 0.
+- The U-shape of the early share does not need hidden routes: two separate questions give 0.24, 0.22 and 0.31 for the lowest, a middle and the highest tenth of risk (data 0.26, 0.23, 0.31).
+
+**What this does not show:** whether q = 0 is a fact about patients or an effect of the penalty (next exploration). The simulated truths had q near 0, so they could not show whether a larger q would be found.
+**Repeated run:** a label said 75 slopes where 90 were summed, and the q = 0 model showed an unused start value as its q. Both were corrected and the run repeated; nothing else changed.
+**Ideas this raises:**
+- Loosen the penalty on the planned route before judging q.
+
+## share_of_early_relapses__by_penalty_by_lowest_early_share_and_by_simulated_routes
+
+**Script:** explorations/share_of_early_relapses__by_penalty_by_lowest_early_share_and_by_simulated_routes.py
+**Motivated by:** `ways_a_return_can_be_early__compared_by_likelihood_and_by_effects_they_reproduce_in_each_destination`: q fell to 0, yet held-out log loss was as good or slightly better with q near 0.1. With q above 0 the planned route must become very unlikely for most patients, which needs large weights that the L2 penalty forbids. Giving up for that reason would be wrong.
+**Question:** Is q = 0 a fact about the patients or an effect of the penalty? The routes would be rescued if a version beat two separate questions on every fold and reproduced clearly more than 10 to 15% of the differences from home.
+**What was done:** (1) Readable columns and destinations with almost no penalty, 5 starts. (2) All columns with C of the planned route 0.03, 0.1, 0.3 and q or c free or fixed at 0.05, 0.1, 0.15. (3) Labels simulated with q = 0.15. (4) Real early share among the returning patients with the lowest predicted share. (5) Slopes per destination.
+**What we saw:**
+- Almost no penalty: constant q is still 0 (at most 0.005) in all folds and from all 5 starts. The clock c is 0.148 to 0.153 in all folds, the same from all starts.
+- Simulated q = 0.15: found again as 0.158 and 0.162 with few columns and almost no penalty. With all columns and a penalty it came back as about 0 (0.06 at best, with C = 1). So with few columns q = 0 is a fact about the data, while with all columns the penalty hides q.
+- Best version with all columns (clock 0.1, both C 0.1): log loss 0.0004 below two separate questions on average, but higher on folds 2 and 3. Not rescued.
+- Upper limit for q: the real early share is 0.11 among the 1% of returning patients with the lowest predicted share (422 rows) and 0.15 among the lowest 10%.
+- The clock with few columns gives slopes for when of the number of diagnoses of 0.02 (home), -0.08 (nursing facility), -0.18 (rehabilitation); the data give 0.00, -0.14, -0.20. For earlier inpatient visits it gives 0.11, 0.09, 0.07 against 0.24, 0.07, 0.05. Its total distance to all slopes for when is worse than that of two separate questions (376 against 298).
+
+**What this does not show:** that next steps of care do not exist. It shows that this mixture does not describe the reversed effects. Few columns and all columns differ in penalty and in columns at once.
+**Ideas this raises:**
+- Test the planned route with a clock as a full model (done).
+- Most effects fade instead of reversing; one strength per destination could say that (done).
+
+## hidden_chance_of_never_being_seen_again__by_effects_it_reproduces_and_by_patients_known_to_have_died
+
+**Script:** explorations/hidden_chance_of_never_being_seen_again__by_effects_it_reproduces_and_by_patients_known_to_have_died.py
+**Motivated by:** `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_with_one_strength_of_all_effects_per_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`: after a transfer the effects of illness on whether patients return fade, while those of the way of recording hardly do. A planned route cannot do this, but its mirror image can: a patient who dies or is cared for elsewhere is recorded as NO. If illness raises both the risk of relapse and the risk of never being seen again, the two cancel where the second is large.
+**Question:** Is P(return) = (1 - d) r closer to the data than one logistic regression, does it reproduce the fading effects, and is d what its name says? It fails if held-out log loss is not lower in every fold, if less than half of the difference of the three effects from home is reproduced, or if d ranks patients who died no better than the plain model's chance of NO does.
+**What was done:** Both versions were trained without patients who died (1,484) or went to hospice (687). Few readable columns with almost no penalty (5 starts), and all columns with C 0.03, 0.1, 0.3. For the check with real deaths, everybody was described as sent home, so that the destination gave nothing away.
+**What we saw:**
+
+| Model | Log loss of whether | Differences from home reproduced, three effects |
+|---|---|---|
+| One logistic regression, C 0.03 | 0.63449 | 0.16 |
+| Two hidden parts, C 0.03 | 0.62954 | 0.77 |
+| Two hidden parts, C 0.1 | 0.62994 | 0.85 |
+| Corrections per destination | 0.63205 | 0.90 |
+| Few columns: one logistic regression | 0.64368 | 0.00 |
+| Few columns: two hidden parts | 0.63956 | 0.82 |
+
+- Two hidden parts beat one logistic regression on every fold, with few and with all columns, and every start gives the same loss.
+- Age reverses without products (C 0.1): 0.12 at home and -0.12 after a nursing facility; data 0.13 and -0.16.
+- They also gain among patients sent home (0.6178 against 0.6213, C 0.03), so this is not only about transfers.
+- Check with real deaths, ROC-AUC for died / hospice:
+
+  | Score | Died | Hospice |
+  |---|---|---|
+  | d (never seen again), all columns | 0.660 | 0.753 |
+  | Risk of falling ill, all columns | 0.598 | 0.698 |
+  | Chance of NO of one logistic regression | 0.478 | 0.423 |
+  | Age alone | 0.654 | 0.704 |
+  | Model trained to predict death or hospice | 0.878 | 0.823 |
+
+**What this does not show:** that d is death. It passes the stated check, but for patients who died it is hardly better than age alone, and the other part ranks them above 0.5 too. The parts are interchangeable and are named by the weight of age, which itself favours this result. The corrections and strengths were trained including the patients who died; the one logistic regression is the exact comparison.
+**Ideas this raises:**
+- Make it a model of three classes (done).
+- Check d within age groups. **This check is still needed before calling d a chance of dying or leaving.**
