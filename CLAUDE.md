@@ -80,6 +80,14 @@ found, and the main agent writes it down.
 
 The user decides when to stop, and is often away for hours. Never stop to wait for an answer.
 
+### When a usage limit stops the subagents
+Their submitted runs continue, and a stopped subagent keeps what it knows. **Resume before restarting:**
+1. List what is running, and the results that have no log entry.
+2. Send each stopped subagent a message that says which of its runs have finished and that they must not
+   be repeated. It continues from there, with the same limit of tests.
+3. Start a new researcher only if the old one cannot be resumed, for example in a new session. Give it the
+   finished tests, their saved motivation and the unfinished scripts, whose hypotheses stay unchanged.
+
 ### When something is blocked
 A block is a problem that only the user can solve: a decision that is theirs, missing access, or a rule
 that would have to be broken. First try to solve it within the rules. A failed experiment, a bug or a
@@ -112,7 +120,8 @@ Stop only if every possible direction is blocked.
 - Reports when it reaches 10, has no specific untested idea left, finds something that affects other
   directions, or is blocked. If there is more to explore, the main agent starts a new researcher
   from the report.
-- Writes the hypothesis in the script **before** running it, and never edits it after seeing a result.
+- Writes the hypothesis, the motivation and BROAD or FOCUS in the script **before** running it, and never
+  edits them after seeing a result. They are saved with the result, so another agent can take over.
 - If a script crashes, does not converge or is too slow, fixes it until it runs. Training on fewer
   rows is allowed if the name and the entry say so.
 - Reports a complete entry for every test, why it switched between BROAD and FOCUS, what it learned
@@ -320,6 +329,8 @@ Each experiment script provides:
 
 ```python
 NAME = "..."          # the full name
+MOTIVATED_BY = "..."  # what led to this test, same text as in the entry
+MODE = "..."          # BROAD or FOCUS
 HYPOTHESIS = "..."    # same text as in the entry
 COMPARE_TO = [...]    # full names of earlier experiments, or an empty list
 LECTURES = [...]      # lecture numbers

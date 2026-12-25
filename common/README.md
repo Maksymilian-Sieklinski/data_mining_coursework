@@ -32,6 +32,8 @@ Run them from the project folder.
 ## An experiment script
 ```python
 NAME = "..."          # the full name, same as the file name
+MOTIVATED_BY = "..."  # what led to this test, and why it was more useful now than the main alternative
+MODE = "FOCUS"        # or "BROAD": what the researcher was in
 HYPOTHESIS = "..."
 COMPARE_TO = [...]    # full names of earlier experiments, or []
 LECTURES = [...]
@@ -48,6 +50,8 @@ def rows_used(model):             # only if fit trains on some of the rows: thei
 
 - The constants must be written as plain values, because they are read without running the script:
   `COMPARE_TO = ["full_name"]`, not `[BASELINE]`. Otherwise the run is refused.
+- `MOTIVATED_BY` and `MODE` are saved with the results, so that another agent can take over if this one is lost.
+  A new experiment or exploration is refused without them.
 - `X` is a pandas table without the ID columns. `y` holds `"NO"`, `">30"` or `"<30"`.
 - Keep the index of `X_train`: the helpers use it to keep patients together.
 - Scores from `predict` need 3 columns, in the order of `CLASSES`: `NO`, `>30`, `<30`.
@@ -64,7 +68,7 @@ def rows_used(model):             # only if fit trains on some of the rows: thei
   the top of the script. Pass `SEED` to `np.random.default_rng` and to `random_state` yourself.
 
 ## Other scripts
-- Exploration: `NAME`, `QUESTION` and `explore(X, y)`, which returns a dict.
+- Exploration: `NAME`, `MOTIVATED_BY`, `MODE`, `QUESTION` and `explore(X, y)`, which returns a dict.
 - Verification: `NAME`, `CONCLUSION` and `verify(X, y)`, which returns a dict.
 
 Both receive the whole training file and may use the optional constants and the helpers.

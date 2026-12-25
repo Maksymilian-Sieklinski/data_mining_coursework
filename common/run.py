@@ -27,9 +27,11 @@ from common.machines import ROOT, MachineUnavailable, load
 from common.supervise import (FINISHED, LOST_CONTACT, SCRIPT_FAILED, TOO_MUCH_MEMORY, WRONG_ENVIRONMENT)
 
 KINDS = {"experiments": "experiment", "explorations": "exploration", "verifications": "verification"}
-CONSTANTS = ["NAME", "HYPOTHESIS", "QUESTION", "CONCLUSION", "COMPARE_TO", "LECTURES", "MEMORY_GB", "GPU", "USES"]
+CONSTANTS = ["NAME", "MOTIVATED_BY", "MODE", "HYPOTHESIS", "QUESTION", "CONCLUSION", "COMPARE_TO", "LECTURES", "MEMORY_GB",
+             "GPU", "USES"]
 REQUIRED = {"experiment": ["NAME", "HYPOTHESIS", "COMPARE_TO", "LECTURES"], "exploration": ["NAME", "QUESTION"],
             "verification": ["NAME", "CONCLUSION"]}
+REASONING = ["MOTIVATED_BY", "MODE"]    # saved with the results, so that they outlive the agent that wrote them
 CLASSES = ["NO", ">30", "<30"]
 SHOWN = 15_000    # characters of the explanation shown on screen
 SETUP = "Run `python -m common.setup_machines` first."
@@ -52,6 +54,13 @@ def read_settings(path, kind):
     missing = [name for name in REQUIRED[kind] if name not in settings]
     if missing:
         raise Problem(f"The script must define {', '.join(missing)}.")
+    # Scripts that already have results may be older than this rule, and can still be run again.
+    if kind != "verification" and not (ROOT / f"results/{settings['NAME']}.json").exists():
+        missing = [name for name in REASONING if not str(settings.get(name, "")).strip()]
+        if missing:
+            raise Problem(f"The script must define {', '.join(missing)}. See common/README.md.")
+    if settings.get("MODE", "BROAD") not in ("BROAD", "FOCUS"):
+        raise Problem('MODE must be "BROAD" or "FOCUS".')
     return settings
 
 
@@ -165,7 +174,7 @@ def complete(result, settings, kind, script, machine, folder):
     """Adds everything that is only known on the laptop."""
     result = {
         "name": settings["NAME"], "kind": kind, "script": script,
-        **{k.lower(): settings[k] for k in ("HYPOTHESIS", "QUESTION", "CONCLUSION", "COMPARE_TO", "LECTURES")
+        **{k.lower(): settings[k] for k in (*REASONING, "HYPOTHESIS", "QUESTION", "CONCLUSION", "COMPARE_TO", "LECTURES")
            if k in settings},
         "machine": machine.name, **json.loads((folder / "output/run.json").read_text()), **result}
     if kind == "experiment":
