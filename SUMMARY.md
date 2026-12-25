@@ -24,5 +24,4 @@ Scores below are ROC-AUC of `<30` on validation folds: 0.5 is guessing, and our 
 
 ## Also important
 - **To do first in the next session:** check whether the best model survives on ways of recording it never saw. The plan is ready but no test was run. Other models lose 0.009 to 0.029 there.
-- **Needs your answer:** `BLOCK_0.md`.
 - Everything else needed to continue is in `HANDOVER.md`.

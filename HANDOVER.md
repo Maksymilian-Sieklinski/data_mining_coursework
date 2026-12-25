@@ -6,7 +6,7 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 - Nothing is running or waiting in the queue, and every finished result has a log entry.
 - No researcher is active. The subagents of the old session cannot be resumed: start new ones from the plans below.
 - The limit is **7 subagents at once**, set and tested with the user. The user's other session rules: keep each run under about 30 minutes, 10 tests are a maximum, end the turn while researchers run, and report a closed direction in at most 5 plain sentences.
-- `BLOCK_0.md` is still open. It asks whether one exploration may use the order of `encounter_id`.
+- `BLOCK_0.md` is answered: no. Do not use the order of `encounter_id` as a stand-in for time.
 - The inventor was used once. All 4 of its ideas were taken up.
 
 ## Before a final model is chosen

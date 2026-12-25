@@ -23,5 +23,5 @@ At most 15 one-sentence conclusions, each naming its source. The rules are in `C
 **Open questions** (at most 5)
 
 - Does counted evidence of pairs add something to the other models that fitted combinations of the same columns would not (`categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`)?
-- Does the way of recording stand for a hospital or a period (`BLOCK_0.md`), and why do early returns after transfers depend on it although they look only weakly like planned care?
+- Why do early returns after transfers depend on the way of recording, although they look only weakly like planned care? (Whether it stands for a hospital or a period cannot be settled with these data.)
 - Can the patients sent elsewhere than home, where flexible models still gain, be ranked better?
