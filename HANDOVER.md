@@ -14,7 +14,7 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 
 - Candidate: `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, urgency 0.489: naive Bayes and a kernel for each question.
 - It ties on every check with `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, which has three kinds of model. The candidate is preferred only because it is simpler, not because it scores better.
-- **It has not been verified.** Launch the verifier when the directions that could still change it have closed (kernel PCA, diagnosis codes grouped by similarity, preprocessing). Best point of attack: move its fixed settings by one step, which nobody has tested.
+- **Its verifier was launched on 25 December 2026** while kernel PCA and diagnosis codes grouped by similarity were still running, and before the repaired inputs of the kernels were tested (waiting in `STATE.md`). If one of them changes the candidate, the changed part must be verified again. Look in `verifications/` and `results/` for what it did.
 - The test file has never been used.
 
 ## Tools for writing the logs

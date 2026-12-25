@@ -1,0 +1,2181 @@
+{
+ "name": "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_summaries_of_drugs_visits_and_care_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_summaries_of_drugs_visits_and_care_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "what_the_shared_preprocessing_loses__by_value_errors_contradictions_and_what_repairs_add_to_two_models: summaries of drugs, earlier visits and care add nothing to the finished best model. But they\nwere added on top of it, one weight each, so what a summary says together with another column could not show. Combinations are where most gains of this project came from. A model that searches pairs is\nthe direct test. Networks with these columns were the alternative, but there one cannot see which combination uses a summary.",
+ "mode": "BROAD",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher on every fold than without the summaries, by 0.0005 to 0.003.\nWhy: this model counts pairs. A pair of a summary and another column, such as all earlier visits with the discharge destination, stands for a combination of three or more original columns, which the\nmodel cannot count otherwise.\nWrong if: ROC-AUC of <30 is equal or lower on some fold. The reason is wrong if the model keeps half or more of the gain when pairs of a summary with a column it was not made from are removed.",
+ "compare_to": [
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "machine": "pc",
+ "seconds": 285.6,
+ "peak_memory_gb": 2.87,
+ "scores": [
+  {
+   "precision NO": 0.7068698654601738,
+   "recall NO": 0.6013978930307942,
+   "F1 NO": 0.6498823271851568,
+   "F2 NO": 0.6198968404786268,
+   "ROC-AUC NO": 0.7186108055582772,
+   "precision >30": 0.48559102674719584,
+   "recall >30": 0.4396875,
+   "F1 >30": 0.4615006150061501,
+   "F2 >30": 0.44816053511705684,
+   "ROC-AUC >30": 0.6806340146750525,
+   "precision <30": 0.2205277172597434,
+   "recall <30": 0.4437408670238675,
+   "F1 <30": 0.2946313065976714,
+   "F2 <30": 0.3690350806124929,
+   "ROC-AUC <30": 0.6977893108916563,
+   "macro-F1": 0.46867141626299275,
+   "accuracy": 0.5272578444747612,
+   "urgency": 0.49347267426793323
+  },
+  {
+   "precision NO": 0.6922409115572437,
+   "recall NO": 0.6465639570241233,
+   "F1 NO": 0.6686232377757979,
+   "F2 NO": 0.6552106657901765,
+   "ROC-AUC NO": 0.7179235617587135,
+   "precision >30": 0.49281582384773276,
+   "recall >30": 0.41175553476769566,
+   "F1 >30": 0.4486536991421048,
+   "F2 >30": 0.4257617281960342,
+   "ROC-AUC >30": 0.6765393838971885,
+   "precision <30": 0.21921443736730362,
+   "recall <30": 0.4005819592628516,
+   "F1 <30": 0.28336192109777014,
+   "F2 <30": 0.34370838881491345,
+   "ROC-AUC <30": 0.691711489286659,
+   "macro-F1": 0.46687961933855765,
+   "accuracy": 0.5368007850834151,
+   "urgency": 0.4869951085776054
+  },
+  {
+   "precision NO": 0.6896746497966562,
+   "recall NO": 0.6182904597933968,
+   "F1 NO": 0.6520346042934957,
+   "F2 NO": 0.6313601389923058,
+   "ROC-AUC NO": 0.7081862383099061,
+   "precision >30": 0.47304516755706655,
+   "recall >30": 0.4574201628052599,
+   "F1 >30": 0.46510147234381216,
+   "F2 >30": 0.4604620378833244,
+   "ROC-AUC >30": 0.6729623525646466,
+   "precision <30": 0.21686010995723884,
+   "recall <30": 0.3478686918177364,
+   "F1 <30": 0.2671683913452493,
+   "F2 <30": 0.3103689456198636,
+   "ROC-AUC <30": 0.6740215388978047,
+   "macro-F1": 0.46143482266085245,
+   "accuracy": 0.531989291372999,
+   "urgency": 0.47583500741905715
+  },
+  {
+   "precision NO": 0.6994026284348865,
+   "recall NO": 0.5931104356636272,
+   "F1 NO": 0.6418859649122807,
+   "F2 NO": 0.6117032392894461,
+   "ROC-AUC NO": 0.7126058098650958,
+   "precision >30": 0.4689655172413793,
+   "recall >30": 0.4679386925242415,
+   "F1 >30": 0.4684515421950838,
+   "F2 >30": 0.46814369758417823,
+   "ROC-AUC >30": 0.6769774746591655,
+   "precision <30": 0.21619342142254708,
+   "recall <30": 0.37640724424865396,
+   "F1 <30": 0.27464285714285713,
+   "F2 <30": 0.32781993349816696,
+   "ROC-AUC <30": 0.6843865559915819,
+   "macro-F1": 0.46166012141674057,
+   "accuracy": 0.5252089364723876,
+   "urgency": 0.4793858135351772
+  },
+  {
+   "precision NO": 0.6930602957906712,
+   "recall NO": 0.6170363617947939,
+   "F1 NO": 0.6528425226383754,
+   "F2 NO": 0.6308769313615841,
+   "ROC-AUC NO": 0.7129304940849273,
+   "precision >30": 0.4785829307568438,
+   "recall >30": 0.46488346629125604,
+   "F1 >30": 0.47163373799888914,
+   "F2 >30": 0.4675602542319552,
+   "ROC-AUC >30": 0.6772460550133705,
+   "precision <30": 0.2267512077294686,
+   "recall <30": 0.3670576735092864,
+   "F1 <30": 0.2803284807764091,
+   "F2 <30": 0.3266353514265832,
+   "ROC-AUC <30": 0.6871075974341049,
+   "macro-F1": 0.46826824713789117,
+   "accuracy": 0.5359873307121014,
+   "urgency": 0.48370387068794923
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7335833779841638,
+   "recall NO": 0.6241673631689588,
+   "F1 NO": 0.674466658456149,
+   "F2 NO": 0.6433591261760805,
+   "ROC-AUC NO": 0.752396573796603,
+   "precision >30": 0.545568196024503,
+   "recall >30": 0.5116260893352612,
+   "F1 >30": 0.5280522728189408,
+   "F2 >30": 0.5180723845100631,
+   "ROC-AUC >30": 0.7315370102718699,
+   "precision <30": 0.2744847827474,
+   "recall <30": 0.525146484375,
+   "F1 <30": 0.3605279698302954,
+   "F2 <30": 0.4440453334984827,
+   "ROC-AUC <30": 0.7531842714098183,
+   "macro-F1": 0.5210156337017952,
+   "accuracy": 0.5737879449661498,
+   "urgency": 0.5488547549245242
+  },
+  {
+   "precision NO": 0.7169929993436884,
+   "recall NO": 0.6639570513307503,
+   "F1 NO": 0.6894565917667013,
+   "F2 NO": 0.6739271246735621,
+   "ROC-AUC NO": 0.7479456643729396,
+   "precision >30": 0.557770009533754,
+   "recall >30": 0.48039100684261976,
+   "F1 >30": 0.5161967984538465,
+   "F2 >30": 0.49410023566884104,
+   "ROC-AUC >30": 0.7256795400699174,
+   "precision <30": 0.27293202293202296,
+   "recall <30": 0.4886960772332885,
+   "F1 <30": 0.3502518064374863,
+   "F2 <30": 0.42197788282964716,
+   "ROC-AUC <30": 0.7391700838643702,
+   "macro-F1": 0.518635065552678,
+   "accuracy": 0.5802831515283903,
+   "urgency": 0.5425437576833984
+  },
+  {
+   "precision NO": 0.7386712000445906,
+   "recall NO": 0.6713355791393328,
+   "F1 NO": 0.7033955654631583,
+   "F2 NO": 0.683802359060091,
+   "ROC-AUC NO": 0.7695150344092052,
+   "precision >30": 0.5762246792026471,
+   "recall >30": 0.5577907113003399,
+   "F1 >30": 0.5668578687255622,
+   "F2 >30": 0.5613825421036907,
+   "ROC-AUC >30": 0.7536147298691988,
+   "precision <30": 0.3323562034542862,
+   "recall <30": 0.5113359336908825,
+   "F1 <30": 0.40286180735618937,
+   "F2 <30": 0.4616180289625424,
+   "ROC-AUC <30": 0.7805212551046319,
+   "macro-F1": 0.5577050805149699,
+   "accuracy": 0.6137597904101738,
+   "urgency": 0.5772904877170876
+  },
+  {
+   "precision NO": 0.7497711231209947,
+   "recall NO": 0.6429783462074206,
+   "F1 NO": 0.6922804242903499,
+   "F2 NO": 0.6618317944119165,
+   "ROC-AUC NO": 0.769335437567301,
+   "precision >30": 0.5681365464984572,
+   "recall >30": 0.568314123852315,
+   "F1 >30": 0.5682253213016133,
+   "F2 >30": 0.5682785995014963,
+   "ROC-AUC >30": 0.7530735857161758,
+   "precision <30": 0.3179186568244319,
+   "recall <30": 0.5356010729090466,
+   "F1 <30": 0.39900090826521345,
+   "F2 <30": 0.47108909192296144,
+   "ROC-AUC <30": 0.7787751184856497,
+   "macro-F1": 0.5531688846190589,
+   "accuracy": 0.6048825086651565,
+   "urgency": 0.5771982791716415
+  },
+  {
+   "precision NO": 0.7252936525864017,
+   "recall NO": 0.6506002735423737,
+   "F1 NO": 0.6859195172100724,
+   "F2 NO": 0.6642823154584575,
+   "ROC-AUC NO": 0.7515022965062899,
+   "precision >30": 0.5418840868352918,
+   "recall >30": 0.5314892952023754,
+   "F1 >30": 0.5366363582572335,
+   "F2 >30": 0.5335362266548487,
+   "ROC-AUC >30": 0.7288533625722929,
+   "precision <30": 0.3002508623392913,
+   "recall <30": 0.46713013782168555,
+   "F1 <30": 0.3655452159389167,
+   "F2 <30": 0.42039866526167896,
+   "ROC-AUC <30": 0.7521442093893682,
+   "macro-F1": 0.5293670304687409,
+   "accuracy": 0.58846568500348,
+   "urgency": 0.5476515135763282
+  }
+ ],
+ "confusion": [
+  [
+   30367,
+   12107,
+   6881
+  ],
+  [
+   10454,
+   14341,
+   7194
+  ],
+  [
+   2805,
+   3473,
+   3967
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  2.3,
+  4.3,
+  4.3,
+  4.6,
+  2.4
+ ],
+ "kept_models": {
+  "1": "loaded, not trained again",
+  "2": "loaded, not trained again",
+  "3": "loaded, not trained again",
+  "4": "loaded, not trained again",
+  "5": "loaded, not trained again"
+ },
+ "explain": {
+  "fold 1": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 100,
+    "penalty": 0.001,
+    "factors": [
+     1.0,
+     1.5295904196633785,
+     4.481689070338064
+    ],
+    "converged": true,
+    "inner urgency [caution][pairs][penalty]": [
+     [
+      [
+       0.4688867420722344,
+       0.46994233644914063,
+       0.4697736278388827
+      ],
+      [
+       0.47327523512779346,
+       0.4733687233175327,
+       0.4723195761966893
+      ],
+      [
+       0.4752368826689698,
+       0.4758255639880531,
+       0.47443105287688614
+      ],
+      [
+       0.4736013687329226,
+       0.47533184481634183,
+       0.47484031632758117
+      ]
+     ],
+     [
+      [
+       0.4694076444978913,
+       0.4697716971720485,
+       0.46847493358390746
+      ],
+      [
+       0.4716842371517038,
+       0.4712396020532589,
+       0.47016239243140023
+      ],
+      [
+       0.47290299642483447,
+       0.4735020494857569,
+       0.47198433521236444
+      ],
+      [
+       0.472503957278845,
+       0.4744471761106137,
+       0.47262841195696487
+      ]
+     ]
+    ]
+   },
+   "pairs of each kind": {
+    "summary with another column": 26,
+    "two original columns": 73,
+    "two summaries": 1
+   },
+   "compared model": {
+    "NO": 0.7193075507031828,
+    ">30": 0.6803881682389936,
+    "<30": 0.6979031662660251
+   },
+   "this model": {
+    "urgency": 0.49347267426793323,
+    "NO": 0.7186107815912604,
+    ">30": 0.6806340932914046,
+    "<30": 0.6977892809572868,
+    "<30 against >30": 0.6469678519240136,
+    "columns and pairs": [
+     56,
+     100
+    ]
+   },
+   "without the summaries as single columns": {
+    "urgency": 0.49369405634187596,
+    "NO": 0.7185973121278282,
+    ">30": 0.6807829795597484,
+    "<30": 0.6977941003907753,
+    "<30 against >30": 0.6472954213346322,
+    "columns and pairs": [
+     47,
+     100
+    ]
+   },
+   "without pairs of a summary with another column": {
+    "urgency": 0.49491113799648095,
+    "NO": 0.718321511682195,
+    ">30": 0.6799379979035639,
+    "<30": 0.6980610550979188,
+    "<30 against >30": 0.6461875913297613,
+    "columns and pairs": [
+     56,
+     74
+    ]
+   },
+   "without any pair with a summary": {
+    "urgency": 0.4943068647307783,
+    "NO": 0.7183023979863105,
+    ">30": 0.6799424528301887,
+    "<30": 0.6979696055991161,
+    "<30 against >30": 0.6460531082562104,
+    "columns and pairs": [
+     56,
+     73
+    ]
+   },
+   "without anything with a summary": {
+    "urgency": 0.49396050664555363,
+    "NO": 0.7183950185226693,
+    ">30": 0.6801499803459119,
+    "<30": 0.6979860844695223,
+    "<30 against >30": 0.646199197820263,
+    "columns and pairs": [
+     47,
+     73
+    ]
+   },
+   "only pairs with a summary beside the original columns": {
+    "urgency": 0.4840567350101504,
+    "NO": 0.7080742219203869,
+    ">30": 0.6701028432914046,
+    "<30": 0.6904969991393269,
+    "<30 against >30": 0.6400939174378959,
+    "columns and pairs": [
+     47,
+     27
+    ]
+   },
+   "without one summary": {
+    "summary: number of diabetes drugs": {
+     "urgency": 0.49336158746818476,
+     "NO": 0.7186475589785143,
+     ">30": 0.6806793107966457,
+     "<30": 0.6978963561969652,
+     "<30 against >30": 0.6470475371407696,
+     "columns and pairs": [
+      55,
+      100
+     ]
+    },
+    "summary: insulin with other drugs": {
+     "urgency": 0.49435514131113595,
+     "NO": 0.718501623813321,
+     ">30": 0.6805288915094339,
+     "<30": 0.6977191447295633,
+     "<30 against >30": 0.6470266074037994,
+     "columns and pairs": [
+      55,
+      98
+     ]
+    },
+    "summary: direction of doses": {
+     "urgency": 0.49338904030187813,
+     "NO": 0.7186031001623814,
+     ">30": 0.6805656315513626,
+     "<30": 0.6977952678311855,
+     "<30 against >30": 0.6469178488796883,
+     "columns and pairs": [
+      55,
+      100
+     ]
+    },
+    "summary: all earlier visits": {
+     "urgency": 0.4942657562715098,
+     "NO": 0.7185978394021972,
+     ">30": 0.6806249410377359,
+     "<30": 0.6979316338514134,
+     "<30 against >30": 0.6469565498660497,
+     "columns and pairs": [
+      55,
+      96
+     ]
+    },
+    "summary: kinds of earlier visits": {
+     "urgency": 0.4933909048695793,
+     "NO": 0.7188467848055249,
+     ">30": 0.6807408805031446,
+     "<30": 0.6973949255735785,
+     "<30 against >30": 0.6459497534096444,
+     "columns and pairs": [
+      55,
+      90
+     ]
+    },
+    "summary: medicines per day": {
+     "urgency": 0.4933618178440775,
+     "NO": 0.718634484970859,
+     ">30": 0.6806567479035639,
+     "<30": 0.6977053449852267,
+     "<30 against >30": 0.6468085575986361,
+     "columns and pairs": [
+      55,
+      100
+     ]
+    },
+    "summary: tests per day": {
+     "urgency": 0.4925702567835333,
+     "NO": 0.718761845698045,
+     ">30": 0.680661032494759,
+     "<30": 0.6980664432844277,
+     "<30 against >30": 0.646845393935704,
+     "columns and pairs": [
+      55,
+      98
+     ]
+    },
+    "summary: medicines per diagnosis": {
+     "urgency": 0.4944992797594046,
+     "NO": 0.7183740713500008,
+     ">30": 0.6805975497903565,
+     "<30": 0.6975981799424398,
+     "<30 against >30": 0.6470766865562592,
+     "columns and pairs": [
+      55,
+      97
+     ]
+    },
+    "summary: blood sugar with treatment": {
+     "urgency": 0.4926401903969108,
+     "NO": 0.7182526664264852,
+     ">30": 0.6803415356394129,
+     "<30": 0.698011813060102,
+     "<30 against >30": 0.6475044903799317,
+     "columns and pairs": [
+      55,
+      93
+     ]
+    }
+   },
+   "strongest pairs with a summary": [
+    [
+     "discharge_disposition_id",
+     "summary: kinds of earlier visits",
+     15.78,
+     1
+    ],
+    [
+     "discharge_disposition_id",
+     "summary: all earlier visits",
+     14.75,
+     3
+    ],
+    [
+     "age",
+     "summary: kinds of earlier visits",
+     13.17,
+     5
+    ],
+    [
+     "age",
+     "summary: all earlier visits",
+     10.11,
+     14
+    ],
+    [
+     "payer_code",
+     "summary: kinds of earlier visits",
+     9.72,
+     16
+    ],
+    [
+     "payer_code",
+     "summary: all earlier visits",
+     9.21,
+     18
+    ],
+    [
+     "payer_code",
+     "summary: blood sugar with treatment",
+     8.45,
+     25
+    ],
+    [
+     "diag_1",
+     "summary: kinds of earlier visits",
+     8.37,
+     27
+    ],
+    [
+     "admission_source_id",
+     "summary: blood sugar with treatment",
+     7.58,
+     32
+    ],
+    [
+     "admission_source_id",
+     "summary: medicines per diagnosis",
+     6.27,
+     45
+    ],
+    [
+     "medical_specialty",
+     "summary: blood sugar with treatment",
+     5.97,
+     50
+    ],
+    [
+     "medical_specialty",
+     "summary: insulin with other drugs",
+     5.92,
+     53
+    ],
+    [
+     "admission_type_id",
+     "summary: kinds of earlier visits",
+     5.91,
+     54
+    ],
+    [
+     "admission_type_id",
+     "summary: tests per day",
+     5.84,
+     60
+    ],
+    [
+     "admission_source_id",
+     "summary: tests per day",
+     5.75,
+     62
+    ]
+   ],
+   "20 strongest pairs of a summary with another column: average z against errors of original columns only, of original columns and pairs, share rebuilt": [
+    8.064521378028179,
+    2.214452459907766,
+    0.4569262310203447
+   ],
+   "the same, strongest three": [
+    [
+     15.766785161177049,
+     3.519512440392528,
+     0.7856935797703288
+    ],
+    [
+     14.80254635243246,
+     3.4418708349369345,
+     0.7617529781778252
+    ],
+    [
+     13.264554064653185,
+     3.016402246897156,
+     0.7660422596609284
+    ]
+   ]
+  },
+  "fold 2": {
+   "chosen": {
+    "caution": 50,
+    "pairs": 300,
+    "penalty": 0.001,
+    "factors": [
+     1.0,
+     1.4190675485932571,
+     4.157857842756006
+    ],
+    "converged": true,
+    "inner urgency [caution][pairs][penalty]": [
+     [
+      [
+       0.47303456302776864,
+       0.47280479646510065,
+       0.4706484064025881
+      ],
+      [
+       0.4766754150049081,
+       0.4762565335636325,
+       0.4751363209343295
+      ],
+      [
+       0.4760173501120927,
+       0.47649084055071855,
+       0.4760435795246608
+      ],
+      [
+       0.4761932535323623,
+       0.47702769909784326,
+       0.4766386582047899
+      ]
+     ],
+     [
+      [
+       0.47277902893439305,
+       0.4720127245571707,
+       0.47016210750213533
+      ],
+      [
+       0.4761739081143248,
+       0.477005861064395,
+       0.47382215593262367
+      ],
+      [
+       0.47627762200321544,
+       0.47635169115676046,
+       0.4754217143039036
+      ],
+      [
+       0.4760429860268861,
+       0.4776324004202618,
+       0.4757917367527231
+      ]
+     ]
+    ]
+   },
+   "pairs of each kind": {
+    "summary with another column": 97,
+    "summary with one of its own columns": 5,
+    "two original columns": 188,
+    "two summaries": 10
+   },
+   "compared model": {
+    "NO": 0.7177228244507547,
+    ">30": 0.6773617813836558,
+    "<30": 0.6927941581251476
+   },
+   "this model": {
+    "urgency": 0.4869951085776054,
+    "NO": 0.7179235617587135,
+    ">30": 0.6765394100388633,
+    "<30": 0.6917113999194503,
+    "<30 against >30": 0.6297187408605751,
+    "columns and pairs": [
+     56,
+     300
+    ]
+   },
+   "without the summaries as single columns": {
+    "urgency": 0.48789567939070233,
+    "NO": 0.7180428095134548,
+    ">30": 0.67686844223014,
+    "<30": 0.6921773009673106,
+    "<30 against >30": 0.6306913193344941,
+    "columns and pairs": [
+     47,
+     300
+    ]
+   },
+   "without pairs of a summary with another column": {
+    "urgency": 0.48922542854213863,
+    "NO": 0.7171262089919026,
+    ">30": 0.6761206465484519,
+    "<30": 0.6911131162464819,
+    "<30 against >30": 0.6296332253312271,
+    "columns and pairs": [
+     56,
+     203
+    ]
+   },
+   "without any pair with a summary": {
+    "urgency": 0.4878180500367348,
+    "NO": 0.7170744297321723,
+    ">30": 0.6763619472787248,
+    "<30": 0.6924361084036157,
+    "<30 against >30": 0.6320225186357318,
+    "columns and pairs": [
+     56,
+     188
+    ]
+   },
+   "without anything with a summary": {
+    "urgency": 0.4892505254681381,
+    "NO": 0.7171874591924425,
+    ">30": 0.6766320692055879,
+    "<30": 0.6926803191958381,
+    "<30 against >30": 0.6326016954304312,
+    "columns and pairs": [
+     47,
+     188
+    ]
+   },
+   "only pairs with a summary beside the original columns": {
+    "urgency": 0.48023052099611235,
+    "NO": 0.7111423920554305,
+    ">30": 0.6690155745825122,
+    "<30": 0.68904882309344,
+    "<30 against >30": 0.6278944851783668,
+    "columns and pairs": [
+     47,
+     112
+    ]
+   },
+   "without one summary": {
+    "summary: number of diabetes drugs": {
+     "urgency": 0.4865422267592132,
+     "NO": 0.7179003268622572,
+     ">30": 0.6764990865053119,
+     "<30": 0.6917469978575701,
+     "<30 against >30": 0.6297107261425283,
+     "columns and pairs": [
+      55,
+      292
+     ]
+    },
+    "summary: insulin with other drugs": {
+     "urgency": 0.4872366450433531,
+     "NO": 0.717721168231939,
+     ">30": 0.6765503503298138,
+     "<30": 0.6915755915513433,
+     "<30 against >30": 0.6300525614282771,
+     "columns and pairs": [
+      55,
+      288
+     ]
+    },
+    "summary: direction of doses": {
+     "urgency": 0.4876628105298753,
+     "NO": 0.7180426779726103,
+     ">30": 0.6765496445045912,
+     "<30": 0.6920092012478045,
+     "<30 against >30": 0.6300638273998713,
+     "columns and pairs": [
+      55,
+      292
+     ]
+    },
+    "summary: all earlier visits": {
+     "urgency": 0.4874312123348962,
+     "NO": 0.7178818393944644,
+     ">30": 0.6769264113942568,
+     "<30": 0.6916182197098782,
+     "<30 against >30": 0.6303563646085778,
+     "columns and pairs": [
+      55,
+      279
+     ]
+    },
+    "summary: kinds of earlier visits": {
+     "urgency": 0.4877272689986502,
+     "NO": 0.717567683982831,
+     ">30": 0.6762374998353075,
+     "<30": 0.6915327250802518,
+     "<30 against >30": 0.6297289482845024,
+     "columns and pairs": [
+      55,
+      278
+     ]
+    },
+    "summary: medicines per day": {
+     "urgency": 0.48671308038139277,
+     "NO": 0.7178736001542901,
+     ">30": 0.6765349398124534,
+     "<30": 0.6914884287338217,
+     "<30 against >30": 0.6291828889096566,
+     "columns and pairs": [
+      55,
+      288
+     ]
+    },
+    "summary: tests per day": {
+     "urgency": 0.48699912066379775,
+     "NO": 0.71806622378379,
+     ">30": 0.6767687378820265,
+     "<30": 0.6925027465522131,
+     "<30 against >30": 0.631139463050184,
+     "columns and pairs": [
+      55,
+      286
+     ]
+    },
+    "summary: medicines per diagnosis": {
+     "urgency": 0.4886425931914981,
+     "NO": 0.7179685008945256,
+     ">30": 0.6766346180188919,
+     "<30": 0.6933346063195724,
+     "<30 against >30": 0.6320064135890906,
+     "columns and pairs": [
+      55,
+      287
+     ]
+    },
+    "summary: blood sugar with treatment": {
+     "urgency": 0.4859121236556619,
+     "NO": 0.7178035725919392,
+     ">30": 0.6763484843161451,
+     "<30": 0.6913145797238911,
+     "<30 against >30": 0.6289285350274935,
+     "columns and pairs": [
+      55,
+      288
+     ]
+    }
+   },
+   "strongest pairs with a summary": [
+    [
+     "discharge_disposition_id",
+     "summary: kinds of earlier visits",
+     15.09,
+     1
+    ],
+    [
+     "discharge_disposition_id",
+     "summary: all earlier visits",
+     14.63,
+     3
+    ],
+    [
+     "age",
+     "summary: kinds of earlier visits",
+     10.96,
+     8
+    ],
+    [
+     "payer_code",
+     "summary: kinds of earlier visits",
+     10.8,
+     10
+    ],
+    [
+     "payer_code",
+     "summary: all earlier visits",
+     9.31,
+     16
+    ],
+    [
+     "age",
+     "summary: all earlier visits",
+     8.72,
+     18
+    ],
+    [
+     "admission_source_id",
+     "summary: medicines per diagnosis",
+     7.43,
+     29
+    ],
+    [
+     "diag_1",
+     "summary: kinds of earlier visits",
+     7.01,
+     36
+    ],
+    [
+     "admission_source_id",
+     "summary: blood sugar with treatment",
+     6.93,
+     39
+    ],
+    [
+     "payer_code",
+     "summary: blood sugar with treatment",
+     6.71,
+     43
+    ],
+    [
+     "discharge_disposition_id",
+     "summary: direction of doses",
+     6.39,
+     48
+    ],
+    [
+     "admission_source_id",
+     "summary: tests per day",
+     6.29,
+     52
+    ],
+    [
+     "payer_code",
+     "summary: tests per day",
+     6.19,
+     56
+    ],
+    [
+     "admission_type_id",
+     "summary: medicines per diagnosis",
+     5.89,
+     60
+    ],
+    [
+     "diag_1",
+     "summary: all earlier visits",
+     5.7,
+     63
+    ]
+   ],
+   "20 strongest pairs of a summary with another column: average z against errors of original columns only, of original columns and pairs, share rebuilt": [
+    7.730464456553899,
+    2.4232282237038363,
+    0.5861539665292581
+   ],
+   "the same, strongest three": [
+    [
+     15.014483151906507,
+     3.286738945475943,
+     0.8436705454156637
+    ],
+    [
+     14.732220626038897,
+     4.228454603364307,
+     0.7733707550145261
+    ],
+    [
+     11.056754914612615,
+     2.618804486288308,
+     0.8034896446156035
+    ]
+   ]
+  },
+  "fold 3": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "factors": [
+     1.0,
+     1.4549914146182013,
+     3.9550767229205763
+    ],
+    "converged": true,
+    "inner urgency [caution][pairs][penalty]": [
+     [
+      [
+       0.47737549925720524,
+       0.47654036980342185,
+       0.4743653138692836
+      ],
+      [
+       0.4786800032517782,
+       0.47924230385210315,
+       0.4773609573101426
+      ],
+      [
+       0.4801351162716725,
+       0.47979522221395265,
+       0.4793392672264867
+      ],
+      [
+       0.4785606731696443,
+       0.4803285469501463,
+       0.4794467387433812
+      ]
+     ],
+     [
+      [
+       0.4757810822716714,
+       0.47570010594049905,
+       0.4732299881571723
+      ],
+      [
+       0.47758960336138717,
+       0.47753082965470994,
+       0.47515394671650646
+      ],
+      [
+       0.4768357603367831,
+       0.4786837756684349,
+       0.47675252313953376
+      ],
+      [
+       0.47849064657888685,
+       0.47955370724995505,
+       0.4769541528879382
+      ]
+     ]
+    ]
+   },
+   "pairs of each kind": {
+    "summary with another column": 101,
+    "summary with one of its own columns": 3,
+    "two original columns": 186,
+    "two summaries": 10
+   },
+   "compared model": {
+    "NO": 0.7086904499601612,
+    ">30": 0.673531920031553,
+    "<30": 0.6760770518477713
+   },
+   "this model": {
+    "urgency": 0.47583500741905715,
+    "NO": 0.7081862022643212,
+    ">30": 0.6729623000112201,
+    "<30": 0.6740214786400377,
+    "<30 against >30": 0.6158859228029527,
+    "columns and pairs": [
+     56,
+     300
+    ]
+   },
+   "without the summaries as single columns": {
+    "urgency": 0.4763923386705066,
+    "NO": 0.7079229493420396,
+    ">30": 0.6727465156421333,
+    "<30": 0.6745277945277631,
+    "<30 against >30": 0.6171435632158165,
+    "columns and pairs": [
+     47,
+     300
+    ]
+   },
+   "without pairs of a summary with another column": {
+    "urgency": 0.4748268990559977,
+    "NO": 0.7086391270547515,
+    ">30": 0.673513835083669,
+    "<30": 0.6746060091094076,
+    "<30 against >30": 0.6170184664594964,
+    "columns and pairs": [
+     56,
+     199
+    ]
+   },
+   "without any pair with a summary": {
+    "urgency": 0.47530152456831803,
+    "NO": 0.7084620951717348,
+    ">30": 0.673182590836627,
+    "<30": 0.6751242259061276,
+    "<30 against >30": 0.6173010271279717,
+    "columns and pairs": [
+     56,
+     186
+    ]
+   },
+   "without anything with a summary": {
+    "urgency": 0.47747005804450854,
+    "NO": 0.7083177806646821,
+    ">30": 0.672939662622768,
+    "<30": 0.676020048000132,
+    "<30 against >30": 0.6190043678786504,
+    "columns and pairs": [
+     47,
+     186
+    ]
+   },
+   "only pairs with a summary beside the original columns": {
+    "urgency": 0.4657622627895665,
+    "NO": 0.6990464356767858,
+    ">30": 0.6655066767814495,
+    "<30": 0.6611416822196985,
+    "<30 against >30": 0.6077767997749332,
+    "columns and pairs": [
+     47,
+     114
+    ]
+   },
+   "without one summary": {
+    "summary: number of diabetes drugs": {
+     "urgency": 0.4758801999611751,
+     "NO": 0.7080924356826012,
+     ">30": 0.673066776223043,
+     "<30": 0.6738590839578097,
+     "<30 against >30": 0.6159643096116341,
+     "columns and pairs": [
+      55,
+      288
+     ]
+    },
+    "summary: insulin with other drugs": {
+     "urgency": 0.47529365993524353,
+     "NO": 0.7083562773494374,
+     ">30": 0.6731263192552339,
+     "<30": 0.6745002567282166,
+     "<30 against >30": 0.6167905924784866,
+     "columns and pairs": [
+      55,
+      289
+     ]
+    },
+    "summary: direction of doses": {
+     "urgency": 0.47560566033436963,
+     "NO": 0.7082205056460242,
+     ">30": 0.6728980797240735,
+     "<30": 0.6742280723944044,
+     "<30 against >30": 0.6159962932703621,
+     "columns and pairs": [
+      55,
+      292
+     ]
+    },
+    "summary: all earlier visits": {
+     "urgency": 0.47653423093183117,
+     "NO": 0.7081639381080003,
+     ">30": 0.6729147654369777,
+     "<30": 0.6739847816598978,
+     "<30 against >30": 0.6158176603178976,
+     "columns and pairs": [
+      55,
+      278
+     ]
+    },
+    "summary: kinds of earlier visits": {
+     "urgency": 0.47634140359798643,
+     "NO": 0.7079768615219701,
+     ">30": 0.6727895831751256,
+     "<30": 0.6743493712794972,
+     "<30 against >30": 0.6166365800402949,
+     "columns and pairs": [
+      55,
+      279
+     ]
+    },
+    "summary: medicines per day": {
+     "urgency": 0.4770440858944971,
+     "NO": 0.7080398211437298,
+     ">30": 0.6730416294084771,
+     "<30": 0.674204692380785,
+     "<30 against >30": 0.6167115153750127,
+     "columns and pairs": [
+      55,
+      288
+     ]
+    },
+    "summary: tests per day": {
+     "urgency": 0.47584039684127716,
+     "NO": 0.7080971696694283,
+     ">30": 0.6727344546307582,
+     "<30": 0.6743131262326103,
+     "<30 against >30": 0.6160594168941826,
+     "columns and pairs": [
+      55,
+      286
+     ]
+    },
+    "summary: medicines per diagnosis": {
+     "urgency": 0.4774292484144458,
+     "NO": 0.7084713468718788,
+     ">30": 0.6731269893114213,
+     "<30": 0.6747171846896343,
+     "<30 against >30": 0.6169836449221762,
+     "columns and pairs": [
+      55,
+      288
+     ]
+    },
+    "summary: blood sugar with treatment": {
+     "urgency": 0.4752876113892401,
+     "NO": 0.7081476575187857,
+     ">30": 0.6727797031309491,
+     "<30": 0.6737825867225264,
+     "<30 against >30": 0.6150550379708155,
+     "columns and pairs": [
+      55,
+      288
+     ]
+    }
+   },
+   "strongest pairs with a summary": [
+    [
+     "discharge_disposition_id",
+     "summary: kinds of earlier visits",
+     15.7,
+     2
+    ],
+    [
+     "discharge_disposition_id",
+     "summary: all earlier visits",
+     14.76,
+     3
+    ],
+    [
+     "age",
+     "summary: kinds of earlier visits",
+     12.12,
+     7
+    ],
+    [
+     "payer_code",
+     "summary: all earlier visits",
+     9.66,
+     18
+    ],
+    [
+     "payer_code",
+     "summary: kinds of earlier visits",
+     9.42,
+     20
+    ],
+    [
+     "diag_1",
+     "summary: kinds of earlier visits",
+     9.01,
+     22
+    ],
+    [
+     "age",
+     "summary: all earlier visits",
+     8.65,
+     27
+    ],
+    [
+     "admission_source_id",
+     "summary: blood sugar with treatment",
+     8.26,
+     30
+    ],
+    [
+     "payer_code",
+     "summary: blood sugar with treatment",
+     8.04,
+     31
+    ],
+    [
+     "medical_specialty",
+     "summary: blood sugar with treatment",
+     7.91,
+     33
+    ],
+    [
+     "medical_specialty",
+     "summary: insulin with other drugs",
+     7.66,
+     36
+    ],
+    [
+     "diag_1",
+     "summary: all earlier visits",
+     7.33,
+     39
+    ],
+    [
+     "payer_code",
+     "summary: insulin with other drugs",
+     6.77,
+     49
+    ],
+    [
+     "admission_source_id",
+     "summary: tests per day",
+     6.5,
+     55
+    ],
+    [
+     "medical_specialty",
+     "summary: number of diabetes drugs",
+     6.25,
+     59
+    ]
+   ],
+   "20 strongest pairs of a summary with another column: average z against errors of original columns only, of original columns and pairs, share rebuilt": [
+    8.379824615365761,
+    2.0446599048412777,
+    0.44225949797503794
+   ],
+   "the same, strongest three": [
+    [
+     15.675956080868346,
+     2.2921152429591,
+     0.8009889202471872
+    ],
+    [
+     14.82110200694821,
+     2.365673372373787,
+     0.7481493498809102
+    ],
+    [
+     12.203927738986248,
+     2.5626373434661343,
+     0.8053614292449558
+    ]
+   ]
+  },
+  "fold 4": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 300,
+    "penalty": 0.001,
+    "factors": [
+     1.0,
+     1.5295904196633785,
+     4.263114515168816
+    ],
+    "converged": true,
+    "inner urgency [caution][pairs][penalty]": [
+     [
+      [
+       0.47365099734183547,
+       0.47408763601504833,
+       0.4743907302105468
+      ],
+      [
+       0.47819422505410103,
+       0.47710998243485486,
+       0.47762670065033475
+      ],
+      [
+       0.47882487891137343,
+       0.4796211784498053,
+       0.4789195199183922
+      ],
+      [
+       0.4784625193555908,
+       0.481098683119866,
+       0.4795700161930812
+      ]
+     ],
+     [
+      [
+       0.4734198034870414,
+       0.47338822113224477,
+       0.47418939493854007
+      ],
+      [
+       0.47721225217946805,
+       0.4762225606308983,
+       0.47572999024405965
+      ],
+      [
+       0.47701996181935724,
+       0.4780340524892552,
+       0.47673118284167837
+      ],
+      [
+       0.47616683889083256,
+       0.47968764250918605,
+       0.47706739142902743
+      ]
+     ]
+    ]
+   },
+   "pairs of each kind": {
+    "summary with another column": 97,
+    "summary with one of its own columns": 4,
+    "two original columns": 189,
+    "two summaries": 10
+   },
+   "compared model": {
+    "NO": 0.7123464526818295,
+    ">30": 0.676810923350269,
+    "<30": 0.6854007204666805
+   },
+   "this model": {
+    "urgency": 0.4793858135351772,
+    "NO": 0.7126058218737628,
+    ">30": 0.6769774484027026,
+    "<30": 0.6843865860872693,
+    "<30 against >30": 0.6281521421437835,
+    "columns and pairs": [
+     56,
+     300
+    ]
+   },
+   "without the summaries as single columns": {
+    "urgency": 0.4801181077788816,
+    "NO": 0.7125862117207231,
+    ">30": 0.6769305674880239,
+    "<30": 0.6844952917102753,
+    "<30 against >30": 0.6282339766952958,
+    "columns and pairs": [
+     47,
+     300
+    ]
+   },
+   "without pairs of a summary with another column": {
+    "urgency": 0.48057697725018883,
+    "NO": 0.7124690791838285,
+    ">30": 0.6771290138353443,
+    "<30": 0.6854571498806163,
+    "<30 against >30": 0.6294775709790337,
+    "columns and pairs": [
+     56,
+     203
+    ]
+   },
+   "without any pair with a summary": {
+    "urgency": 0.4790103937468848,
+    "NO": 0.712114475259084,
+    ">30": 0.6766257430808771,
+    "<30": 0.6856331795564088,
+    "<30 against >30": 0.6294710640221781,
+    "columns and pairs": [
+     56,
+     189
+    ]
+   },
+   "without anything with a summary": {
+    "urgency": 0.47943819544711247,
+    "NO": 0.7120741741729841,
+    ">30": 0.6765695542500667,
+    "<30": 0.6856602957707855,
+    "<30 against >30": 0.629359220916697,
+    "columns and pairs": [
+     47,
+     189
+    ]
+   },
+   "only pairs with a summary beside the original columns": {
+    "urgency": 0.4701017257620155,
+    "NO": 0.7029526790074934,
+    ">30": 0.6674921829914782,
+    "<30": 0.6754304104642466,
+    "<30 against >30": 0.61932135961409,
+    "columns and pairs": [
+     47,
+     111
+    ]
+   },
+   "without one summary": {
+    "summary: number of diabetes drugs": {
+     "urgency": 0.4805626411383517,
+     "NO": 0.7126321568802636,
+     ">30": 0.677050362600441,
+     "<30": 0.6843246792582207,
+     "<30 against >30": 0.6281475489977679,
+     "columns and pairs": [
+      55,
+      290
+     ]
+    },
+    "summary: insulin with other drugs": {
+     "urgency": 0.4790078215432893,
+     "NO": 0.7125118060206412,
+     ">30": 0.6769647271463812,
+     "<30": 0.6847451160116521,
+     "<30 against >30": 0.6286288341477747,
+     "columns and pairs": [
+      55,
+      288
+     ]
+    },
+    "summary: direction of doses": {
+     "urgency": 0.47911823314606855,
+     "NO": 0.7124981401577147,
+     ">30": 0.6768819536467878,
+     "<30": 0.6845149140984813,
+     "<30 against >30": 0.6283561543793121,
+     "columns and pairs": [
+      55,
+      290
+     ]
+    },
+    "summary: all earlier visits": {
+     "urgency": 0.47958596040015866,
+     "NO": 0.7126057498217614,
+     ">30": 0.6768515355344074,
+     "<30": 0.6841296892993459,
+     "<30 against >30": 0.6274307885620254,
+     "columns and pairs": [
+      55,
+      283
+     ]
+    },
+    "summary: kinds of earlier visits": {
+     "urgency": 0.4776520422408524,
+     "NO": 0.7125006739864295,
+     ">30": 0.6763790767392655,
+     "<30": 0.6851640780763992,
+     "<30 against >30": 0.627671928727847,
+     "columns and pairs": [
+      55,
+      279
+     ]
+    },
+    "summary: medicines per day": {
+     "urgency": 0.48130382896288165,
+     "NO": 0.7124045446079345,
+     ">30": 0.6771184849936831,
+     "<30": 0.6843392154752506,
+     "<30 against >30": 0.6289020497832725,
+     "columns and pairs": [
+      55,
+      284
+     ]
+    },
+    "summary: tests per day": {
+     "urgency": 0.4801649090332285,
+     "NO": 0.7126571589247392,
+     ">30": 0.6769791550727973,
+     "<30": 0.6843550759025276,
+     "<30 against >30": 0.6279902337467317,
+     "columns and pairs": [
+      55,
+      288
+     ]
+    },
+    "summary: medicines per diagnosis": {
+     "urgency": 0.4795369725636481,
+     "NO": 0.7126671861615966,
+     ">30": 0.6770958125378865,
+     "<30": 0.6842668353469756,
+     "<30 against >30": 0.6280002621155327,
+     "columns and pairs": [
+      55,
+      292
+     ]
+    },
+    "summary: blood sugar with treatment": {
+     "urgency": 0.4796260507327708,
+     "NO": 0.7124930244656174,
+     ">30": 0.6770686239704545,
+     "<30": 0.6846306019209716,
+     "<30 against >30": 0.6287499400977207,
+     "columns and pairs": [
+      55,
+      285
+     ]
+    }
+   },
+   "strongest pairs with a summary": [
+    [
+     "discharge_disposition_id",
+     "summary: kinds of earlier visits",
+     16.24,
+     1
+    ],
+    [
+     "discharge_disposition_id",
+     "summary: all earlier visits",
+     15.48,
+     3
+    ],
+    [
+     "age",
+     "summary: kinds of earlier visits",
+     12.14,
+     7
+    ],
+    [
+     "payer_code",
+     "summary: kinds of earlier visits",
+     10.49,
+     14
+    ],
+    [
+     "age",
+     "summary: all earlier visits",
+     9.44,
+     17
+    ],
+    [
+     "payer_code",
+     "summary: all earlier visits",
+     9.24,
+     20
+    ],
+    [
+     "diag_1",
+     "summary: kinds of earlier visits",
+     9.16,
+     21
+    ],
+    [
+     "payer_code",
+     "summary: blood sugar with treatment",
+     8.5,
+     26
+    ],
+    [
+     "admission_source_id",
+     "summary: blood sugar with treatment",
+     8.32,
+     29
+    ],
+    [
+     "payer_code",
+     "summary: insulin with other drugs",
+     7.67,
+     33
+    ],
+    [
+     "admission_source_id",
+     "summary: medicines per diagnosis",
+     6.7,
+     41
+    ],
+    [
+     "admission_source_id",
+     "summary: tests per day",
+     6.46,
+     44
+    ],
+    [
+     "medical_specialty",
+     "summary: blood sugar with treatment",
+     6.17,
+     51
+    ],
+    [
+     "admission_type_id",
+     "summary: tests per day",
+     5.86,
+     56
+    ],
+    [
+     "discharge_disposition_id",
+     "summary: insulin with other drugs",
+     5.82,
+     59
+    ]
+   ],
+   "20 strongest pairs of a summary with another column: average z against errors of original columns only, of original columns and pairs, share rebuilt": [
+    8.242584411920925,
+    2.299341440997874,
+    0.5442163508542893
+   ],
+   "the same, strongest three": [
+    [
+     16.24799680324813,
+     2.9790837779069417,
+     0.8044265720449418
+    ],
+    [
+     15.575103427163473,
+     3.3320750123010874,
+     0.6972130826980836
+    ],
+    [
+     12.227936929352834,
+     2.298454326095431,
+     0.7939838700000338
+    ]
+   ]
+  },
+  "fold 5": {
+   "chosen": {
+    "caution": 10,
+    "pairs": 100,
+    "penalty": 0.001,
+    "factors": [
+     1.0,
+     1.4918246976412701,
+     4.0551999668446745
+    ],
+    "converged": true,
+    "inner urgency [caution][pairs][penalty]": [
+     [
+      [
+       0.4704310709029972,
+       0.470225889944026,
+       0.4695132666863275
+      ],
+      [
+       0.4762528717740633,
+       0.47566931050735406,
+       0.4740519889565602
+      ],
+      [
+       0.4768826064653138,
+       0.4774332832153959,
+       0.47727043523388396
+      ],
+      [
+       0.47480224661108866,
+       0.47636029394690993,
+       0.4769460493607778
+      ]
+     ],
+     [
+      [
+       0.4715634586017247,
+       0.4719017832456127,
+       0.4701972086340586
+      ],
+      [
+       0.47444389400887355,
+       0.47441419495500003,
+       0.47239064011033155
+      ],
+      [
+       0.4764974817395922,
+       0.47662149694601663,
+       0.4741058579239071
+      ],
+      [
+       0.47489695265387755,
+       0.47643658148931467,
+       0.4744216126136806
+      ]
+     ]
+    ]
+   },
+   "pairs of each kind": {
+    "summary with another column": 28,
+    "two original columns": 70,
+    "two summaries": 2
+   },
+   "compared model": {
+    "NO": 0.7126285314188139,
+    ">30": 0.6764308713620367,
+    "<30": 0.6839724634164253
+   },
+   "this model": {
+    "urgency": 0.4836517845671257,
+    "NO": 0.7129305060871001,
+    ">30": 0.6772460943843964,
+    "<30": 0.687107567386241,
+    "<30 against >30": 0.6339149506600801,
+    "columns and pairs": [
+     56,
+     100
+    ]
+   },
+   "without the summaries as single columns": {
+    "urgency": 0.4840217136563813,
+    "NO": 0.7127011925730986,
+    ">30": 0.6770782294539973,
+    "<30": 0.6872904086377273,
+    "<30 against >30": 0.6342975171860596,
+    "columns and pairs": [
+     47,
+     100
+    ]
+   },
+   "without pairs of a summary with another column": {
+    "urgency": 0.4824894587127952,
+    "NO": 0.7123779620567389,
+    ">30": 0.6767537203355561,
+    "<30": 0.6873502940303667,
+    "<30 against >30": 0.6349764886723153,
+    "columns and pairs": [
+     56,
+     72
+    ]
+   },
+   "without any pair with a summary": {
+    "urgency": 0.48175585060315235,
+    "NO": 0.712325104487616,
+    ">30": 0.6765050135654838,
+    "<30": 0.6873497832166816,
+    "<30 against >30": 0.6345506502331254,
+    "columns and pairs": [
+     56,
+     70
+    ]
+   },
+   "without anything with a summary": {
+    "urgency": 0.4808655812012017,
+    "NO": 0.7121930325778458,
+    ">30": 0.6764575189846758,
+    "<30": 0.6874655576360695,
+    "<30 against >30": 0.6347956793529824,
+    "columns and pairs": [
+     47,
+     70
+    ]
+   },
+   "only pairs with a summary beside the original columns": {
+    "urgency": 0.47139087056043305,
+    "NO": 0.7040499543875425,
+    ">30": 0.6680459518140377,
+    "<30": 0.6770743452660611,
+    "<30 against >30": 0.6225316087564615,
+    "columns and pairs": [
+     47,
+     30
+    ]
+   },
+   "without one summary": {
+    "summary: number of diabetes drugs": {
+     "urgency": 0.48331719168114656,
+     "NO": 0.7129166915861781,
+     ">30": 0.6772455563137103,
+     "<30": 0.6870062760372251,
+     "<30 against >30": 0.6338837581855399,
+     "columns and pairs": [
+      55,
+      100
+     ]
+    },
+    "summary: insulin with other drugs": {
+     "urgency": 0.4836350868861426,
+     "NO": 0.7128195099928111,
+     ">30": 0.677231671465273,
+     "<30": 0.6871771582389019,
+     "<30 against >30": 0.6341134968767006,
+     "columns and pairs": [
+      55,
+      96
+     ]
+    },
+    "summary: direction of doses": {
+     "urgency": 0.4838023302282551,
+     "NO": 0.7128770124028174,
+     ">30": 0.6771899513015844,
+     "<30": 0.6871357522825259,
+     "<30 against >30": 0.6340030999815138,
+     "columns and pairs": [
+      55,
+      100
+     ]
+    },
+    "summary: all earlier visits": {
+     "urgency": 0.48334657544884424,
+     "NO": 0.712814421071533,
+     ">30": 0.6772315139811697,
+     "<30": 0.6869673640535482,
+     "<30 against >30": 0.6342718292658499,
+     "columns and pairs": [
+      55,
+      96
+     ]
+    },
+    "summary: kinds of earlier visits": {
+     "urgency": 0.4822785058871248,
+     "NO": 0.7127343545766152,
+     ">30": 0.6767940231423152,
+     "<30": 0.6869249364698015,
+     "<30 against >30": 0.633136744291586,
+     "columns and pairs": [
+      55,
+      92
+     ]
+    },
+    "summary: medicines per day": {
+     "urgency": 0.48348584992413984,
+     "NO": 0.7130206904137097,
+     ">30": 0.6772735228657141,
+     "<30": 0.6871013174305615,
+     "<30 against >30": 0.6333404128018196,
+     "columns and pairs": [
+      55,
+      98
+     ]
+    },
+    "summary: tests per day": {
+     "urgency": 0.4818951159356289,
+     "NO": 0.7129554826087495,
+     ">30": 0.6773022505908837,
+     "<30": 0.6872749940835756,
+     "<30 against >30": 0.6339082228714538,
+     "columns and pairs": [
+      55,
+      96
+     ]
+    },
+    "summary: medicines per diagnosis": {
+     "urgency": 0.4845111396939559,
+     "NO": 0.7129449326988362,
+     ">30": 0.6773881187981858,
+     "<30": 0.6873845786430121,
+     "<30 against >30": 0.6347941503101128,
+     "columns and pairs": [
+      55,
+      98
+     ]
+    },
+    "summary: blood sugar with treatment": {
+     "urgency": 0.4835006984169364,
+     "NO": 0.7127325662528642,
+     ">30": 0.6767941150080421,
+     "<30": 0.6874115015290156,
+     "<30 against >30": 0.6340801637421429,
+     "columns and pairs": [
+      55,
+      92
+     ]
+    }
+   },
+   "strongest pairs with a summary": [
+    [
+     "discharge_disposition_id",
+     "summary: kinds of earlier visits",
+     15.32,
+     2
+    ],
+    [
+     "discharge_disposition_id",
+     "summary: all earlier visits",
+     15.02,
+     3
+    ],
+    [
+     "age",
+     "summary: kinds of earlier visits",
+     11.83,
+     8
+    ],
+    [
+     "age",
+     "summary: all earlier visits",
+     9.96,
+     16
+    ],
+    [
+     "payer_code",
+     "summary: kinds of earlier visits",
+     9.25,
+     20
+    ],
+    [
+     "payer_code",
+     "summary: all earlier visits",
+     8.95,
+     24
+    ],
+    [
+     "payer_code",
+     "summary: blood sugar with treatment",
+     8.84,
+     26
+    ],
+    [
+     "admission_source_id",
+     "summary: blood sugar with treatment",
+     7.64,
+     32
+    ],
+    [
+     "diag_1",
+     "summary: kinds of earlier visits",
+     7.21,
+     37
+    ],
+    [
+     "diag_1",
+     "summary: all earlier visits",
+     6.56,
+     48
+    ],
+    [
+     "admission_source_id",
+     "summary: medicines per diagnosis",
+     6.46,
+     51
+    ],
+    [
+     "number_diagnoses",
+     "summary: blood sugar with treatment",
+     6.44,
+     53
+    ],
+    [
+     "medical_specialty",
+     "summary: blood sugar with treatment",
+     6.12,
+     57
+    ],
+    [
+     "diag_2",
+     "summary: kinds of earlier visits",
+     5.97,
+     60
+    ],
+    [
+     "payer_code",
+     "summary: insulin with other drugs",
+     5.82,
+     61
+    ]
+   ],
+   "20 strongest pairs of a summary with another column: average z against errors of original columns only, of original columns and pairs, share rebuilt": [
+    7.916855906712293,
+    2.3727688970899385,
+    0.4439269951482204
+   ],
+   "the same, strongest three": [
+    [
+     15.371311222785485,
+     2.252384128428818,
+     0.774117060000221
+    ],
+    [
+     15.14997082538903,
+     3.2529506107444717,
+     0.6199314418786359
+    ],
+    [
+     11.942360722023041,
+     2.1613720608842137,
+     0.7685285581869463
+    ]
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.001036344036703718,
+    -0.014332142552428317,
+    -0.005616856220401867,
+    0.004718393995995163,
+    -0.00018418950344645246
+   ],
+   "recall NO": [
+    -0.007192058346839558,
+    0.054936144334076675,
+    0.015596516102896474,
+    -0.026545086119554195,
+    0.005874607515446217
+   ],
+   "F1 NO": [
+    -0.004619552002162797,
+    0.024611542514585305,
+    0.006344808817989822,
+    -0.013142416794905798,
+    0.00322202417253048
+   ],
+   "F2 NO": [
+    -0.006262617572441509,
+    0.04368630748740021,
+    0.012173790017173114,
+    -0.021632855483149305,
+    0.004891372394034921
+   ],
+   "ROC-AUC NO": [
+    -0.0006967451449054751,
+    0.00020074328708796774,
+    -0.000504193627462679,
+    0.00025935117893283177,
+    0.00030196266611337563
+   ],
+   "precision >30": [
+    -4.310471788337988e-06,
+    0.013183358304088066,
+    0.002088813256681421,
+    -0.010355797710900672,
+    7.095521751987466e-05
+   ],
+   "recall >30": [
+    -0.015937499999999993,
+    -0.07655129404427813,
+    -0.0020350657482779977,
+    0.04379105411323114,
+    0.024245268262161723
+   ],
+   "F1 >30": [
+    -0.008632395876558507,
+    -0.035277079597079375,
+    -3.3234470767862234e-05,
+    0.01840175792691251,
+    0.012838949725273496
+   ],
+   "F2 >30": [
+    -0.013158876368467631,
+    -0.060785217681055215,
+    -0.0012482566044682009,
+    0.03400141673638418,
+    0.01983464311907812
+   ],
+   "ROC-AUC >30": [
+    0.0002458398846960641,
+    -0.0008223909510487459,
+    -0.0005695740360847079,
+    0.00016654474478072778,
+    0.0008151902131714461
+   ],
+   "precision <30": [
+    -0.007492110551370612,
+    -0.002131662322924499,
+    0.003306579205530402,
+    0.007350768626708332,
+    0.017936373007619633
+   ],
+   "recall <30": [
+    0.018022406234778354,
+    0.019398642095053376,
+    -0.01959823615874573,
+    -0.016642192853646598,
+    -0.012707722385141729
+   ],
+   "F1 <30": [
+    -0.002344568359854915,
+    0.003297784272543014,
+    -0.0029558658130435234,
+    0.0018847049689441064,
+    0.010864287955184904
+   ],
+   "F2 <30": [
+    0.0062289369844314435,
+    0.010629314317074645,
+    -0.010802688501410806,
+    -0.006290077319840881,
+    0.0003018780960498124
+   ],
+   "ROC-AUC <30": [
+    -0.00011385537436880977,
+    -0.0010826837330232264,
+    -0.0020555129499665314,
+    -0.0010141644750986112,
+    0.0031351340176796194
+   ],
+   "macro-F1": [
+    -0.0051988387461920915,
+    -0.002455917603316926,
+    0.0011185695113928307,
+    0.0023813487003169764,
+    0.008975087284329553
+   ],
+   "accuracy": [
+    -0.007421555252387524,
+    0.004961291026060355,
+    0.005518221056657446,
+    -0.0008739826295951492,
+    0.010211882918304993
+   ],
+   "urgency": [
+    -0.002341003631429972,
+    -1.2074255139715717e-05,
+    -0.0014970380513962822,
+    -0.0003435787292780379,
+    0.005454283997951226
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6962496702079263,
+   "recall NO": 0.6152798214613471,
+   "F1 NO": 0.6530537313610213,
+   "F2 NO": 0.6298095631824279,
+   "ROC-AUC NO": 0.714051381915384,
+   "precision >30": 0.4798000932300437,
+   "recall >30": 0.44833707127769057,
+   "F1 >30": 0.463068213337208,
+   "F2 >30": 0.4540176506025098,
+   "ROC-AUC >30": 0.6768718561618847,
+   "precision <30": 0.2199093787472603,
+   "recall <30": 0.38713128717247913,
+   "F1 <30": 0.2800265913919914,
+   "F2 <30": 0.33551353999440403,
+   "ROC-AUC <30": 0.6870032985003613,
+   "macro-F1": 0.4653828453634069,
+   "accuracy": 0.5314488376231329,
+   "urgency": 0.4838784948975444
+  },
+  "training urgency": 0.5587077586145959,
+  "urgency differences": {
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0002521178661414436
+  }
+ },
+ "number_of_models": 99,
+ "margin": 0.014400220024947005
+}

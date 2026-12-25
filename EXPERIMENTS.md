@@ -7141,3 +7141,326 @@ Not needed
 
 ### Ideas this raises
 - More triples with a stronger penalty, since both settings ended at the edge; the size of the gain suggests little.
+
+## logistic_regression__all_columns_one_hot_and_scaled_with_one_scale_for_each_family_of_columns__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression__all_columns_one_hot_and_scaled_with_one_scale_for_each_family_of_columns__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties), 3 (logistic regression), 5 (model selection)
+**Compared with:** logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Is the preprocessing good enough?
+**Researcher was in:** FOCUS
+**Motivated by:** `what_the_shared_preprocessing_loses__by_value_errors_contradictions_and_what_repairs_add_to_two_models`: apart from extreme visit counts, the clearest fault of the plain model is the discharge destination. It expects 7 of 100 patients who died to return. The 0/1 column is there, but its small variance lets the common penalty hold its weight back. The visit counts were the alternative, but logarithms and ranges had already been tried for them.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold, by 0.0005 to 0.004. Urgency differs by less than 0.003.
+- Why we expect it: numbers have variance 1, while a 0/1 column of a rare value has a variance near 0. One penalty therefore holds back the large effects of rare destinations as much as the small noisy effects of hundreds of diagnosis codes.
+- What result would prove it wrong: ROC-AUC of `<30` not higher on some fold. The reason is wrong if any of these is true:
+  - destinations do not get a larger scale than diagnoses on every fold
+  - putting destinations back to the common scale loses less than half of the log loss gain
+  - patients who died are still expected to return in more than 3 of 100 cases
+
+### Setup
+- Input features: those of the compared model (8 numbers standardised, the rest one-hot, `?` its own category, categories under 50 rows merged). Each of six families of columns is then multiplied by one scale: destination, diagnoses, administrative, treatment and tests, person, numbers. A larger scale means a weaker penalty.
+- Model: softmax logistic regression with factors per class
+- Training choices: scales chosen by inner log loss, because it changes smoothly. C and factors chosen by inner urgency, as in the compared model.
+- Rows used: all
+
+### Model selection
+- What was being chosen: six scales, then C, then two factors
+- Values tried: each scale 3 times smaller or larger, repeated while it helped, within 1/30 to 30, two rounds, at C = 0.03. C from 0.001 to 0.3.
+- How the winner was picked: inner log loss for scales, inner urgency for C and factors, 3 inner splits
+- Winner in each of the 5 folds:
+  - destination 27 in all folds (the largest value allowed)
+  - diagnoses 1 and administrative 1 in all folds
+  - treatment and tests 0.33 in all folds
+  - person 0.33, 0.33, 0.33, 1, 9
+  - numbers 0.33, 1, 0.33, 0.33, 0.33
+  - C 0.03, 0.03, 0.01, 0.03, 0.03
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.476 | 0.482 | 0.480 | 0.469 | 0.474 | 0.473 |
+| Urgency score, training | 0.491 | - | - | - | - | - |
+| Urgency score minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.001 | +0.002 | +0.003 | +0.000 | +0.003 |
+| ROC-AUC <30, validation | 0.678 | 0.689 | 0.688 | 0.664 | 0.673 | 0.678 |
+| ROC-AUC <30, training | 0.697 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.002 | +0.002 | +0.004 | -0.000 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.687 | 0.612 | 0.647 | - | 0.702 |
+| >30 | 0.472 | 0.429 | 0.449 | - | 0.663 |
+| <30 | 0.212 | 0.385 | 0.273 | 0.330 | 0.678 |
+
+Macro-F1: 0.456. Accuracy: 0.522.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,185 | 11,975 | 7,195 |
+| >30 | 10,803 | 13,715 | 7,471 |
+| <30 | 2,950 | 3,354 | 3,941 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` rises on 4 folds and is unchanged to slightly lower on fold 4 (average +0.0017).
+- **Reason: Confirmed.** Destinations were held back by the common penalty; diagnoses were not, and all three tests passed.
+
+### Explanation
+- Reason: one common penalty holds back rare destinations.
+  Test 1: scales of destinations and diagnoses.
+  Result: 27 against 1 on all folds. A larger scale for diagnoses makes the inner log loss worse on every fold. Confirmed.
+  Test 2: put only the destinations back to scale 1.
+  Result: log loss 0.8707, against 0.8691 for this model and 0.8705 with one common scale at C = 0.03. The whole gain is lost. Giving only the destinations their scale keeps it (0.8692). Confirmed.
+  Test 3: expected returns of patients who died.
+  Result: 0.26 of 100, against 5.4 with a common scale at C = 0.03 and 10.8 at C = 0.01. Hospice: 11.3 expected and 11.2 observed, against 20.2 with a common scale at C = 0.03. Confirmed.
+- **A weaker penalty for everything does not replace this:** at C = 0.3 the dead are nearly right (1.0), but ROC-AUC of `<30` falls from 0.6771 to 0.6716, because the diagnoses are freed too.
+- **Giving every column variance 1 is worse:** ROC-AUC of `<30` is 0.668 to 0.673 at four penalties. It frees all rare columns, also the noisy ones. Leaving 0/1 columns unscaled is the better simple choice.
+- **Why urgency hardly moves** (+0.0013 on average, lower on fold 1): most of the repaired errors concern patients who died or went to hospice. I expect these to be predicted NO either way, but did not test it.
+- The winning scale of destinations is at the edge of the range. The last step from 9 to 27 improved the inner log loss by under 0.00003, so a wider range should not matter.
+- The solver reported 5 times that it stopped at 3,000 iterations. I did not check which fits these were.
+- Error rate: the accuracy difference (0.002) is far below the margin (0.014), so a winner here may be luck.
+
+- The run took 123 minutes, because the search for scales was not timed on one fold first.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- None beyond the later tests of this direction.
+
+## categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_summaries_of_drugs_visits_and_care_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_summaries_of_drugs_visits_and_care_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 4 (naive Bayes), 5
+**Compared with:** categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Is the preprocessing good enough?
+**Researcher was in:** BROAD
+**Motivated by:** `what_the_shared_preprocessing_loses__by_value_errors_contradictions_and_what_repairs_add_to_two_models`: summaries added nothing to the finished best model, but they had one weight each, so what a summary says together with another column could not show. A model that searches pairs is the direct test. Networks were the alternative, but there one cannot see which combination uses a summary.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold, by 0.0005 to 0.003.
+- Why we expect it: a pair of a summary and another column stands for a combination of three or more original columns, which this model cannot count otherwise.
+- What result would prove it wrong: equal or lower on some fold. The reason is wrong if the model keeps half or more of the gain without pairs of a summary with a column it was not made from.
+
+### Setup
+- Input features: all 47 columns as categories (numbers in ranges of at least 2% of the rows, `?` its own category, categories under 50 rows merged), plus nine summaries:
+  - number of diabetes drugs
+  - insulin with other drugs
+  - direction of doses
+  - all earlier visits
+  - kinds of earlier visits
+  - medicines per day
+  - tests per day
+  - medicines per diagnosis
+  - blood sugar results with treatment change
+- Model: evidence of columns and chosen pairs, one learned weight each, exactly as in the compared model
+- Training choices: unchanged, so that only the summaries differ. Each summary uses only the row itself.
+- Rows used: all
+
+### Model selection
+- What was being chosen: number of pairs, caution, penalty, two factors
+- Values tried: 10, 30, 100, 300 pairs; caution 10, 50; penalty 0.0001, 0.001, 0.01
+- How the winner was picked: inner urgency, 3 inner splits
+- Winner in each of the 5 folds: pairs 100, 300, 300, 300, 100; caution 10, 50, 10, 10, 10; penalty 0.001 in all
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.493 | 0.487 | 0.476 | 0.479 | 0.484 |
+| Urgency score, training | 0.559 | - | - | - | - | - |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.002 | -0.000 | -0.001 | -0.000 | +0.005 |
+| ROC-AUC <30, validation | 0.687 | 0.698 | 0.692 | 0.674 | 0.684 | 0.687 |
+| ROC-AUC <30, training | 0.761 | - | - | - | - | - |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.000 | -0.001 | -0.002 | -0.001 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.696 | 0.615 | 0.653 | - | 0.714 |
+| >30 | 0.480 | 0.448 | 0.463 | - | 0.677 |
+| <30 | 0.220 | 0.387 | 0.280 | 0.336 | 0.687 |
+
+Macro-F1: 0.465. Accuracy: 0.531.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,367 | 12,107 | 6,881 |
+| >30 | 10,454 | 14,341 | 7,194 |
+| <30 | 2,805 | 3,473 | 3,967 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` is lower on 4 folds and higher on fold 5 (average -0.0002).
+- **Reason: Rejected.** Pairs with a summary carry no new information; instead they mostly repeat what original columns and pairs already say.
+
+### Explanation
+- Reason: a pair with a summary shows a combination of three columns.
+  Test: remove the pairs of a summary with a column it was not made from.
+  Result: ROC-AUC of `<30` 0.6873 without them, 0.6870 with them. Without anything from the summaries it is 0.6880. Rejected.
+- **Pairs with a summary repeat what is known** (added after the first run, because the strongest pair of fold 1, destination with kinds of earlier visits, contains a summary and yet adds nothing): confirmed.
+  Test: for the 20 strongest such pairs, how strongly each agrees with the errors of a model without pairs, and with the errors left by the original columns and their pairs. Also how much of each can be rebuilt from the original evidence.
+  Result: the average z falls from 8.1 to 2.3, and for the three strongest from 15.6, 15.0 and 12.1 to 2.9, 3.3 and 2.5. The original evidence rebuilds 49% of them on validation patients, and 72% to 80% of the strongest three.
+- **They take places away from useful pairs:** on average 79 of 220 chosen pairs contain a summary. If only these stay beside the original columns, ROC-AUC of `<30` is 0.679 instead of 0.687.
+- No single summary matters: leaving one out changes urgency by at most 0.0011.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- None: a doctor's summaries of these columns are already contained in them.
+
+## logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5
+**Compared with:** logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Is the preprocessing good enough?
+**Researcher was in:** FOCUS
+**Motivated by:** `preprocessing_choices__each_changed_alone_in_logistic_regression_by_scores_and_by_patients_whose_class_changes`: logarithms raise ROC-AUC of NO on every fold and lower `<30` against `>30` on every fold; ranks do the same. One preparation for both questions is a compromise that a model with two questions can avoid. Repairing the numbers inside a network was the alternative, but it would not show which question needs which shape.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold, by 0.0005 to 0.003, and so is ROC-AUC of NO.
+- Why we expect it: the chance of returning rises fast with the first earlier visits and then flattens. Among patients who return, the share of early returns keeps rising with every further inpatient visit.
+- What result would prove it wrong: ROC-AUC of `<30` not higher on some fold. The reason is wrong if logarithms do not rank `<30` against `>30` worse on every fold, or if giving back only the plain number of inpatient visits repairs less than half of that loss.
+
+### Setup
+- Input features: the shared preprocessing. For whether, all 8 numbers enter as log(1 + number), then standardised. For when, they enter as in the compared model.
+- Model: two logistic regressions, the second trained only on returning patients; the chances are multiplied, then factors per class
+- Training choices: as in the compared model
+- Rows used: all
+
+### Model selection
+- What was being chosen: C for each question and two factors
+- Values tried: C from 0.0001 to 3, all combinations
+- How the winner was picked: inner urgency, 3 inner splits
+- Winner in each of the 5 folds: C for whether 0.1, 0.1, 0.03, 0.1, 0.1; for when 0.1, 0.03, 0.03, 0.01, 0.03
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.476 | 0.482 | 0.482 | 0.469 | 0.474 | 0.474 |
+| Urgency score, training | 0.491 | - | - | - | - | - |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | +0.002 | +0.000 | +0.000 | +0.002 |
+| ROC-AUC <30, validation | 0.677 | 0.686 | 0.686 | 0.663 | 0.674 | 0.678 |
+| ROC-AUC <30, training | 0.695 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.001 | -0.001 | +0.001 | -0.001 | -0.000 |
+| ROC-AUC NO, validation | 0.703 | 0.706 | 0.707 | 0.699 | 0.701 | 0.702 |
+| ROC-AUC NO, training | 0.714 | - | - | - | - | - |
+| ROC-AUC NO minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.003 | +0.002 | +0.003 | +0.002 | +0.002 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.691 | 0.605 | 0.645 | - | 0.703 |
+| >30 | 0.471 | 0.433 | 0.451 | - | 0.666 |
+| <30 | 0.211 | 0.390 | 0.273 | 0.333 | 0.677 |
+
+Macro-F1: 0.456. Accuracy: 0.521.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 29,846 | 12,237 | 7,272 |
+| >30 | 10,440 | 13,857 | 7,692 |
+| <30 | 2,903 | 3,351 | 3,991 |
+
+### Status
+- **Prediction: Inconclusive.** NO improves on every fold (+0.0022), but `<30` is higher on only one (average -0.0005).
+- **Reason: Confirmed.** Whether flattens with earlier visits while when does not, mostly through the number of inpatient visits.
+
+### Explanation
+- Reason: the two questions need different shapes.
+  Test 1: `<30` against `>30` with each shape in the model of when.
+  Result: plain 0.6217, logarithms 0.6201, lower on every fold. Confirmed.
+  Test 2: logarithms for when, except a plain number of inpatient visits.
+  Result: 0.6219, so the whole loss is repaired. Each of the other seven numbers repairs almost nothing. Confirmed.
+- The shapes, averaged over the folds:
+
+| Inpatient visits | Returns: observed | plain | logarithm | Early share: observed | plain | logarithm |
+|---|---|---|---|---|---|---|
+| 0 | 0.385 | 0.395 | 0.385 | 0.219 | 0.217 | 0.212 |
+| 1 | 0.550 | 0.517 | 0.551 | 0.236 | 0.242 | 0.255 |
+| 2 | 0.650 | 0.619 | 0.645 | 0.269 | 0.271 | 0.285 |
+| 4 to 5 | 0.763 | 0.797 | 0.762 | 0.345 | 0.341 | 0.329 |
+| 6 or more | 0.855 | 0.918 | 0.837 | 0.472 | 0.455 | 0.370 |
+
+- For whether, the logarithm of inpatient visits alone gives 57% of the gain in ROC-AUC of returning.
+- **Why `<30` does not gain** (added after the first run): the chance of `<30` is returning times early, so a better chance of returning also lifts `>30` patients.
+  Test: split the ranking of `<30` by opponent, with when unchanged.
+  Result: against NO +0.0015 (higher on every fold), against `>30` -0.0020 (lower on every fold). The two cancel. Confirmed.
+- **Urgency is higher on all 5 folds, by 0.0010 on average** (0.0001 to 0.0024), so this model counts as better by our rule. The accuracy difference (0.001) is far below the margin (0.014), so it may be luck.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the two questions model of the best join the same repair (done).
+
+## logistic_regressions_for_returning_then_for_early_return__corrections_by_destination_and_administrative_products_with_numbers_as_logarithms_for_returning__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/logistic_regressions_for_returning_then_for_early_return__corrections_by_destination_and_administrative_products_with_numbers_as_logarithms_for_returning__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5
+**Compared with:**
+- logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs (the same model without the repair)
+- logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs (the same repair without corrections and products)
+
+**Direction:** Is the preprocessing good enough?
+**Researcher was in:** FOCUS
+**Motivated by:** `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`: logarithms for whether and plain numbers for when raise ROC-AUC of NO by 0.0022 and urgency by 0.001 on every fold, but in a purely additive model. The question is whether a repair survives in a model that already finds combinations. The two questions model is a part of the best join and still gets plain numbers. Networks were the alternative, but they can bend a straight line by themselves.
+
+### Hypothesis
+- What we expect: ROC-AUC of NO is higher on every fold, by 0.001 to 0.003.
+- Why we expect it: corrections give each destination its own slope for the visit counts, but every slope is still a straight line.
+- What result would prove it wrong: not higher on some fold. The reason is wrong if, over the groups of inpatient visits, the compared model's error in expected returns is already under half of that without corrections, or if the repair does not halve it.
+
+### Setup
+- Input features: those of the first compared model. For whether, the 8 numbers enter as log(1 + number).
+- Model: whether is a logistic regression with corrections by kind of destination. When is taken unchanged from the first compared model.
+- Training choices: to keep the run short, the search for whether covered no corrections, or corrections of all columns with freedom 0.1 or 0.3. The compared model chose one of the last two in all 5 folds.
+- Rows used: all
+
+### Model selection
+- What was being chosen: corrections, freedom and C for whether; two factors
+- Values tried: the three options above, C 0.03 and 0.1
+- How the winner was picked: inner log loss; factors by inner urgency; 3 inner splits
+- Winner in each of the 5 folds: freedom 0.1 with C 0.1 in folds 1 to 4, freedom 0.3 with C 0.03 in fold 5. These are the compared model's choices.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.482 | 0.497 | 0.480 | 0.475 | 0.476 | 0.481 |
+| Urgency score, training | 0.503 | - | - | - | - | - |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.003 | -0.003 | +0.003 | -0.001 | +0.000 |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.006 | +0.016 | -0.002 | +0.005 | +0.002 | +0.006 |
+| ROC-AUC NO, validation | 0.707 | 0.710 | 0.710 | 0.704 | 0.705 | 0.707 |
+| ROC-AUC NO, training | 0.725 | - | - | - | - | - |
+| ROC-AUC NO minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.003 | +0.002 | +0.003 | +0.001 | +0.002 |
+| ROC-AUC NO minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.004 | +0.003 | +0.005 | +0.004 | +0.004 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.690 | 0.616 | 0.651 | - | 0.707 |
+| >30 | 0.475 | 0.463 | 0.468 | - | 0.669 |
+| <30 | 0.229 | 0.366 | 0.281 | 0.326 | 0.687 |
+
+Macro-F1: 0.467. Accuracy: 0.534.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,404 | 12,735 | 6,216 |
+| >30 | 10,804 | 14,796 | 6,389 |
+| <30 | 2,848 | 3,648 | 3,749 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of NO is higher on every fold, by 0.0015 to 0.0030 (average +0.0023).
+- **Reason: Confirmed.** Corrections by destination left the curve of the visit counts unrepaired, and logarithms removed most of that error.
+
+### Explanation
+- Reason: corrections change slopes, not curves.
+  Test: average error of the expected share of returns over groups of inpatient visits.
+  Result: 0.0173 without corrections, 0.0158 with them, 0.0035 with logarithms as well. Corrections remove 9% of the error, the repair 78% of the rest. Confirmed.
+- **The two improvements add up:** log loss of whether is 0.6237 for the plain model, 0.6202 with corrections, 0.6213 with logarithms and 0.6181 with both. The separate gains (0.0035 and 0.0024) sum to 0.0059, and together they give 0.0056.
+- The gain appears for patients sent home (ROC-AUC of NO 0.7066 to 0.7088) and elsewhere (0.6985 to 0.7012).
+- **Urgency shows no clear difference** (+0.0006, higher on 3 folds). ROC-AUC of `<30` changes by +0.0004, lower on fold 4, for the reason shown in `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Put this part into the best join (tested with saved predictions: no gain).

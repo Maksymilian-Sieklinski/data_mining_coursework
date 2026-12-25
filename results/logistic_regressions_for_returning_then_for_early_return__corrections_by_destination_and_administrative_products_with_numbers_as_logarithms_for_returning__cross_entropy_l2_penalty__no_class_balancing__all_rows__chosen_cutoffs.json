@@ -1,0 +1,1037 @@
+{
+ "name": "logistic_regressions_for_returning_then_for_early_return__corrections_by_destination_and_administrative_products_with_numbers_as_logarithms_for_returning__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/logistic_regressions_for_returning_then_for_early_return__corrections_by_destination_and_administrative_products_with_numbers_as_logarithms_for_returning__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs:\nlogarithms for whether and plain numbers for when raise ROC-AUC of NO by 0.0022 and urgency by 0.001, both on every fold. That was a purely additive model. The question of this direction is whether a repair survives in a model that already finds\ncombinations and in the join. The two questions model is a part of the best join and still gets plain numbers for both questions, so it is the place where the repair could matter most. Networks can bend a straight line by themselves.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of NO is higher on every fold than with plain numbers for both questions, by 0.001 to 0.003.\nWhy: corrections by destination give each destination its own slope for the visit counts, but every slope is still a straight line, so the flattening after the first visits stays unseen.\nWrong if: ROC-AUC of NO is not higher on some fold. The reason is wrong if, over the groups of earlier inpatient visits, the compared model's error in the expected returns is already under half of that of the\nplain two questions model without corrections, or if the repair does not halve the error of the compared model.",
+ "compare_to": [
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  2,
+  3,
+  5
+ ],
+ "machine": "pc",
+ "seconds": 786.7,
+ "peak_memory_gb": 0.85,
+ "scores": [
+  {
+   "precision NO": 0.6978153951732815,
+   "recall NO": 0.6180105348460292,
+   "F1 NO": 0.6554928820843405,
+   "F2 NO": 0.6324770375899318,
+   "ROC-AUC NO": 0.7104478313780402,
+   "precision >30": 0.4817021276595745,
+   "recall >30": 0.4421875,
+   "F1 >30": 0.4610997963340122,
+   "F2 >30": 0.4495631453534551,
+   "ROC-AUC >30": 0.6705442085953879,
+   "precision <30": 0.24143512274076073,
+   "recall <30": 0.43594739405747684,
+   "F1 <30": 0.3107638888888889,
+   "F2 <30": 0.3754509606510613,
+   "ROC-AUC <30": 0.6998143709878965,
+   "macro-F1": 0.47578552243574723,
+   "accuracy": 0.5362073669849932,
+   "urgency": 0.4973478796898047
+  },
+  {
+   "precision NO": 0.6811751904243744,
+   "recall NO": 0.6345023312385972,
+   "F1 NO": 0.6570109151973131,
+   "F2 NO": 0.6433181238952604,
+   "ROC-AUC NO": 0.7103517717882103,
+   "precision >30": 0.4792728508324839,
+   "recall >30": 0.4398191456189585,
+   "F1 >30": 0.4586991869918699,
+   "F2 >30": 0.4471815357301376,
+   "ROC-AUC >30": 0.6684259360340403,
+   "precision <30": 0.22841396203306796,
+   "recall <30": 0.3617846750727449,
+   "F1 <30": 0.28003003003003,
+   "F2 <30": 0.3239534479763766,
+   "ROC-AUC <30": 0.6919958557446434,
+   "macro-F1": 0.4652467107397377,
+   "accuracy": 0.535764911132919,
+   "urgency": 0.4798878500551866
+  },
+  {
+   "precision NO": 0.6875141884222474,
+   "recall NO": 0.6134292080210654,
+   "F1 NO": 0.6483622350674374,
+   "F2 NO": 0.6269407527015277,
+   "ROC-AUC NO": 0.704109686907328,
+   "precision >30": 0.4714548802946593,
+   "recall >30": 0.48090169067000627,
+   "F1 >30": 0.47613143211407316,
+   "F2 >30": 0.4789821629038294,
+   "ROC-AUC >30": 0.6680139219282062,
+   "precision <30": 0.22438696674504535,
+   "recall <30": 0.3272905438510534,
+   "F1 <30": 0.26624153049023513,
+   "F2 <30": 0.29979355533614577,
+   "ROC-AUC <30": 0.672236884610775,
+   "macro-F1": 0.4635783992239153,
+   "accuracy": 0.5352674424957657,
+   "urgency": 0.47476240750588544
+  },
+  {
+   "precision NO": 0.6938727507938375,
+   "recall NO": 0.5977710233029382,
+   "F1 NO": 0.642246775159201,
+   "F2 NO": 0.614801075380864,
+   "ROC-AUC NO": 0.7049636023310744,
+   "precision >30": 0.47025240384615385,
+   "recall >30": 0.4895214263371911,
+   "F1 >30": 0.4796934865900383,
+   "F2 >30": 0.4855423181931,
+   "ROC-AUC >30": 0.6681577843284152,
+   "precision <30": 0.22109275730622618,
+   "recall <30": 0.3406754772393539,
+   "F1 <30": 0.2681564245810056,
+   "F2 <30": 0.30742049469964666,
+   "ROC-AUC <30": 0.681998673863629,
+   "macro-F1": 0.4633655621100816,
+   "accuracy": 0.5312721909652046,
+   "urgency": 0.47645358548296207
+  },
+  {
+   "precision NO": 0.6908059023836549,
+   "recall NO": 0.6164286437759546,
+   "F1 NO": 0.651501364877161,
+   "F2 NO": 0.629994617200116,
+   "ROC-AUC NO": 0.7067315158467029,
+   "precision >30": 0.4711815561959654,
+   "recall >30": 0.46034725480994837,
+   "F1 >30": 0.465701400427249,
+   "F2 >30": 0.4624740712804073,
+   "ROC-AUC >30": 0.6685912667689238,
+   "precision <30": 0.2285012285012285,
+   "recall <30": 0.36363636363636365,
+   "F1 <30": 0.28064881176914375,
+   "F2 <30": 0.32517482517482516,
+   "ROC-AUC <30": 0.6873505043654137,
+   "macro-F1": 0.4659505256911846,
+   "accuracy": 0.5336937527304499,
+   "urgency": 0.4807925301597451
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7042497331294538,
+   "recall NO": 0.6182407618468708,
+   "F1 NO": 0.6584484246870954,
+   "F2 NO": 0.6337198132850104,
+   "ROC-AUC NO": 0.724430627693554,
+   "precision >30": 0.4934339433860008,
+   "recall >30": 0.46254249872992304,
+   "F1 >30": 0.4774891076327255,
+   "F2 >30": 0.46840743056599893,
+   "ROC-AUC >30": 0.6884615318881592,
+   "precision <30": 0.23604269293924465,
+   "recall <30": 0.421142578125,
+   "F1 <30": 0.30252542967379864,
+   "F2 <30": 0.36404693567448926,
+   "ROC-AUC <30": 0.70942234389167,
+   "macro-F1": 0.4794876539978732,
+   "accuracy": 0.5418213583751911,
+   "urgency": 0.4999948226647701
+  },
+  {
+   "precision NO": 0.6973149788741992,
+   "recall NO": 0.6478006533465016,
+   "F1 NO": 0.6716464935542311,
+   "F2 NO": 0.6571328753962423,
+   "ROC-AUC NO": 0.7243793640545695,
+   "precision >30": 0.5015522007229428,
+   "recall >30": 0.4611534701857283,
+   "F1 >30": 0.48050519454063967,
+   "F2 >30": 0.46870404959663,
+   "ROC-AUC >30": 0.6905075641517131,
+   "precision <30": 0.25438798191155054,
+   "recall <30": 0.4055969693266528,
+   "F1 <30": 0.312670748940179,
+   "F2 <30": 0.3625024574586601,
+   "ROC-AUC <30": 0.7127562620300993,
+   "macro-F1": 0.4882741456783499,
+   "accuracy": 0.5555722418665611,
+   "urgency": 0.5048847151845103
+  },
+  {
+   "precision NO": 0.7045415741847362,
+   "recall NO": 0.6271117752843139,
+   "F1 NO": 0.6635755732146925,
+   "F2 NO": 0.6412055980856287,
+   "ROC-AUC NO": 0.7258998147015805,
+   "precision >30": 0.4939019713124185,
+   "recall >30": 0.5030272254990039,
+   "F1 >30": 0.4984228350266086,
+   "F2 >30": 0.5011752984946839,
+   "ROC-AUC >30": 0.6891118077155496,
+   "precision <30": 0.26164043082021543,
+   "recall <30": 0.3849341784495368,
+   "F1 <30": 0.3115320114432278,
+   "F2 <30": 0.3517800650536916,
+   "ROC-AUC <30": 0.7154933907703819,
+   "macro-F1": 0.49117680656150964,
+   "accuracy": 0.5566547498840161,
+   "urgency": 0.5045928244316643
+  },
+  {
+   "precision NO": 0.7098322746831367,
+   "recall NO": 0.6141572749145245,
+   "F1 NO": 0.6585379100586574,
+   "F2 NO": 0.6311718192844463,
+   "ROC-AUC NO": 0.7256016576921668,
+   "precision >30": 0.4912186517370964,
+   "recall >30": 0.5004883766360617,
+   "F1 >30": 0.4958101910088441,
+   "F2 >30": 0.49860654844384933,
+   "ROC-AUC >30": 0.6889419186786854,
+   "precision <30": 0.25343148531554327,
+   "recall <30": 0.4029504998780785,
+   "F1 <30": 0.3111613237301699,
+   "F2 <30": 0.3604222556653362,
+   "ROC-AUC <30": 0.7126984914708167,
+   "macro-F1": 0.48850314159922376,
+   "accuracy": 0.5508173903550667,
+   "urgency": 0.5049234522442793
+  },
+  {
+   "precision NO": 0.702254023021013,
+   "recall NO": 0.6289195076237273,
+   "F1 NO": 0.663566761534453,
+   "F2 NO": 0.6423349733815518,
+   "ROC-AUC NO": 0.72351869193105,
+   "precision >30": 0.4956853301224162,
+   "recall >30": 0.48249726519768715,
+   "F1 >30": 0.489002395517808,
+   "F2 >30": 0.48507843737971235,
+   "ROC-AUC >30": 0.6874861400723191,
+   "precision <30": 0.24801968776436206,
+   "recall <30": 0.3933406512989389,
+   "F1 <30": 0.3042165833411942,
+   "F2 <30": 0.35208192318609577,
+   "ROC-AUC <30": 0.7099913346312289,
+   "macro-F1": 0.48559524679781846,
+   "accuracy": 0.5514144956807729,
+   "urgency": 0.5015503600794523
+  }
+ ],
+ "confusion": [
+  [
+   30404,
+   12735,
+   6216
+  ],
+  [
+   10804,
+   14796,
+   6389
+  ],
+  [
+   2848,
+   3648,
+   3749
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  155.3,
+  162.4,
+  162.6,
+  158.8,
+  144.6
+ ],
+ "kept_models": {
+  "1": "trained and kept, 0 MB",
+  "2": "trained and kept, 0 MB",
+  "3": "trained and kept, 0 MB",
+  "4": "trained and kept, 0 MB",
+  "5": "trained and kept, 0 MB"
+ },
+ "explain": {
+  "fold 1": {
+   "whether: corrected columns, freedom, C": [
+    "everything",
+    "0.1",
+    "0.1"
+   ],
+   "whether in the compared model": [
+    "everything",
+    "0.1",
+    "0.1"
+   ],
+   "when, C and freedom of products": [
+    "('administrative', 3.0, 0.03)",
+    0.03,
+    3.0
+   ],
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.4816890703380645
+   ],
+   "inner urgency": 0.47802639220282783,
+   "inner loss of whether": {
+    "('none', 0.0, 0.03)": 0.6233714750070024,
+    "('none', 0.0, 0.1)": 0.6220753548062635,
+    "('everything', 0.1, 0.03)": 0.6196984319928157,
+    "('everything', 0.1, 0.1)": 0.6190437725388912,
+    "('everything', 0.3, 0.03)": 0.6193483066098299,
+    "('everything', 0.3, 0.1)": 0.619651663130728
+   },
+   "expected minus observed share of returns by inpatient visits 0, 1, 2, 3, 4 to 5, 6 or more": {
+    "compared model": [
+     0.009522326757267552,
+     -0.03614894376738609,
+     -0.03695284725710357,
+     0.003882953994531091,
+     0.007279981489633491,
+     0.04645521277750564
+    ],
+    "logarithms without corrections": [
+     0.0005165217787990173,
+     -0.005674751985577431,
+     -0.010850213724802993,
+     0.009433868192077255,
+     -0.017869436011936246,
+     -0.029762537839511993
+    ],
+    "plain without corrections": [
+     0.010410104792329122,
+     -0.03961801614661331,
+     -0.03636894009930902,
+     0.009282904206265874,
+     0.017342248066247845,
+     0.05369139847194626
+    ],
+    "this model": [
+     0.00015054020063975937,
+     -0.0034555014357814384,
+     -0.013948563085742105,
+     0.0029616705200748994,
+     -0.02545128165787347,
+     -0.03196619747713403
+    ]
+   },
+   "average size of that error over the patients": {
+    "compared model": 0.01684909222057131,
+    "logarithms without corrections": 0.003325630567388499,
+    "plain without corrections": 0.018560613960406935,
+    "this model": 0.0028650430769813534
+   },
+   "log loss of whether": {
+    "compared model": 0.6194535309873946,
+    "logarithms without corrections": 0.6196906967521078,
+    "plain without corrections": 0.6220059378418824,
+    "this model": 0.6168156929564068
+   },
+   "ROC-AUC NO, inside home and elsewhere": {
+    "compared model": [
+     0.6981590045643101,
+     0.7160096447578674
+    ],
+    "logarithms without corrections": [
+     0.6979490099956855,
+     0.7129410525229658
+    ],
+    "plain without corrections": [
+     0.695003588338041,
+     0.7104579437470436
+    ],
+    "this model": [
+     0.7005186684333763,
+     0.7199889695687394
+    ]
+   },
+   "urgency of the compared model with this model's factors": 0.49530234277732593
+  },
+  "fold 2": {
+   "whether: corrected columns, freedom, C": [
+    "everything",
+    "0.1",
+    "0.1"
+   ],
+   "whether in the compared model": [
+    "everything",
+    "0.1",
+    "0.1"
+   ],
+   "when, C and freedom of products": [
+    "('everything', 0.3, 0.03)",
+    0.03,
+    1.0
+   ],
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.0551999668446745
+   ],
+   "inner urgency": 0.4802100326926544,
+   "inner loss of whether": {
+    "('none', 0.0, 0.03)": 0.6238818577957763,
+    "('none', 0.0, 0.1)": 0.6228588519947061,
+    "('everything', 0.1, 0.03)": 0.620754839766268,
+    "('everything', 0.1, 0.1)": 0.6204844675856069,
+    "('everything', 0.3, 0.03)": 0.6205415073093113,
+    "('everything', 0.3, 0.1)": 0.6211427850256658
+   },
+   "expected minus observed share of returns by inpatient visits 0, 1, 2, 3, 4 to 5, 6 or more": {
+    "compared model": [
+     0.008116509905518099,
+     -0.02922323035609342,
+     -0.03906036867245799,
+     -0.009656977862336324,
+     0.04467210000964572,
+     0.03132707617268371
+    ],
+    "logarithms without corrections": [
+     -0.0011609720705674231,
+     0.0027082840389492935,
+     -0.012868443398333262,
+     -0.007606568738745878,
+     0.011590920078257683,
+     -0.04310505957643784
+    ],
+    "plain without corrections": [
+     0.009255300535470024,
+     -0.031294782249872144,
+     -0.038816074487655894,
+     -0.008937246032263757,
+     0.046082063940519724,
+     0.040747117032331914
+    ],
+    "this model": [
+     -0.001361265624481911,
+     0.003026156655063117,
+     -0.014540856210054076,
+     -0.010467873614881329,
+     0.01084642558491522,
+     -0.043211745475148056
+    ]
+   },
+   "average size of that error over the patients": {
+    "compared model": 0.01569571116373713,
+    "logarithms without corrections": 0.0033860290901340305,
+    "plain without corrections": 0.01697704045912704,
+    "this model": 0.0037827307405021633
+   },
+   "log loss of whether": {
+    "compared model": 0.6174308815382161,
+    "logarithms without corrections": 0.6185373966718126,
+    "plain without corrections": 0.6208018549551865,
+    "this model": 0.6157043862723253
+   },
+   "ROC-AUC NO, inside home and elsewhere": {
+    "compared model": [
+     0.71601539929136,
+     0.6907142265330537
+    ],
+    "logarithms without corrections": [
+     0.7167971688470973,
+     0.6882365898215209
+    ],
+    "plain without corrections": [
+     0.7151565992095938,
+     0.6859834809303637
+    ],
+    "this model": [
+     0.7178811665303897,
+     0.6934064312966521
+    ]
+   },
+   "urgency of the compared model with this model's factors": 0.4793115946718667
+  },
+  "fold 3": {
+   "whether: corrected columns, freedom, C": [
+    "everything",
+    "0.1",
+    "0.1"
+   ],
+   "whether in the compared model": [
+    "everything",
+    "0.1",
+    "0.1"
+   ],
+   "when, C and freedom of products": [
+    "('administrative', 3.0, 0.03)",
+    0.03,
+    3.0
+   ],
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.157857842756006
+   ],
+   "inner urgency": 0.4841041799424777,
+   "inner loss of whether": {
+    "('none', 0.0, 0.03)": 0.6223744133762288,
+    "('none', 0.0, 0.1)": 0.6212347465666046,
+    "('everything', 0.1, 0.03)": 0.6187221633870537,
+    "('everything', 0.1, 0.1)": 0.618046787826771,
+    "('everything', 0.3, 0.03)": 0.6181974652624438,
+    "('everything', 0.3, 0.1)": 0.6185324516973976
+   },
+   "expected minus observed share of returns by inpatient visits 0, 1, 2, 3, 4 to 5, 6 or more": {
+    "compared model": [
+     0.010253540878473522,
+     -0.029696359475963385,
+     -0.030000768699885327,
+     -0.00565886724055209,
+     0.029384096271002247,
+     0.05562329355078477
+    ],
+    "logarithms without corrections": [
+     0.0006401692058170538,
+     -0.0006854975910569605,
+     -0.006032584665132346,
+     0.0014088781272338924,
+     0.002313157898538254,
+     -0.013542274870569804
+    ],
+    "plain without corrections": [
+     0.011361512162580412,
+     -0.03451560423383826,
+     -0.03222067836761722,
+     0.0014243378000375895,
+     0.0369362091168145,
+     0.0665316457800732
+    ],
+    "this model": [
+     0.0003871314357775657,
+     0.0022535954597969754,
+     -0.0065584802435616485,
+     -0.0061091167523371626,
+     -0.0029611271256010374,
+     -0.01668124995305731
+    ]
+   },
+   "average size of that error over the patients": {
+    "compared model": 0.01615990924170949,
+    "logarithms without corrections": 0.0012321916906936285,
+    "plain without corrections": 0.018131713077993324,
+    "this model": 0.001607511930779665
+   },
+   "log loss of whether": {
+    "compared model": 0.6228824100960217,
+    "logarithms without corrections": 0.6240993172924081,
+    "plain without corrections": 0.6265339941456504,
+    "this model": 0.6205618852763172
+   },
+   "ROC-AUC NO, inside home and elsewhere": {
+    "compared model": [
+     0.7038846161298536,
+     0.6940928658142077
+    ],
+    "logarithms without corrections": [
+     0.704939944168872,
+     0.6891561242989045
+    ],
+    "plain without corrections": [
+     0.7017250697543098,
+     0.6862968755860139
+    ],
+    "this model": [
+     0.7067931563271588,
+     0.6971916538358589
+    ]
+   },
+   "urgency of the compared model with this model's factors": 0.4724084719894972
+  },
+  "fold 4": {
+   "whether: corrected columns, freedom, C": [
+    "everything",
+    "0.1",
+    "0.1"
+   ],
+   "whether in the compared model": [
+    "everything",
+    "0.1",
+    "0.1"
+   ],
+   "when, C and freedom of products": [
+    "('administrative', 3.0, 0.03)",
+    0.03,
+    3.0
+   ],
+   "factors": [
+    1.0,
+    1.568312185490169,
+    4.371035772929758
+   ],
+   "inner urgency": 0.4834323806072028,
+   "inner loss of whether": {
+    "('none', 0.0, 0.03)": 0.6223762931280673,
+    "('none', 0.0, 0.1)": 0.6213224817048603,
+    "('everything', 0.1, 0.03)": 0.6188891120146321,
+    "('everything', 0.1, 0.1)": 0.618420773251071,
+    "('everything', 0.3, 0.03)": 0.6185129608435227,
+    "('everything', 0.3, 0.1)": 0.6189681784999134
+   },
+   "expected minus observed share of returns by inpatient visits 0, 1, 2, 3, 4 to 5, 6 or more": {
+    "compared model": [
+     0.006290349024311637,
+     -0.02175741469375192,
+     -0.028438846282060948,
+     0.032026986618954645,
+     0.0545537600820688,
+     0.06290409307658429
+    ],
+    "logarithms without corrections": [
+     -0.003273739881896054,
+     0.011089778648505133,
+     -0.00822985777972296,
+     0.034958454662912586,
+     0.021800331688773045,
+     -0.02808826403426279
+    ],
+    "plain without corrections": [
+     0.006758655720819573,
+     -0.023499663316233654,
+     -0.03410846724189909,
+     0.03513471752332009,
+     0.0558841227348299,
+     0.055250528025588164
+    ],
+    "this model": [
+     -0.0031451956803379977,
+     0.011567629475091823,
+     -0.004915064281277637,
+     0.029923778723058736,
+     0.020944468257511173,
+     -0.01507876057150892
+    ]
+   },
+   "average size of that error over the patients": {
+    "compared model": 0.013552424774429542,
+    "logarithms without corrections": 0.006916557439332916,
+    "plain without corrections": 0.014674625211338728,
+    "this model": 0.006346565583271816
+   },
+   "log loss of whether": {
+    "compared model": 0.6212046400852408,
+    "logarithms without corrections": 0.6227192602687385,
+    "plain without corrections": 0.6246701891162492,
+    "this model": 0.6193302726566899
+   },
+   "ROC-AUC NO, inside home and elsewhere": {
+    "compared model": [
+     0.707131842677215,
+     0.6922808670045871
+    ],
+    "logarithms without corrections": [
+     0.7086882996762442,
+     0.685528764548273
+    ],
+    "plain without corrections": [
+     0.7062462605787033,
+     0.6850395722959735
+    ],
+    "this model": [
+     0.7092677334088143,
+     0.6930034585026442
+    ]
+   },
+   "urgency of the compared model with this model's factors": 0.47543523648714975
+  },
+  "fold 5": {
+   "whether: corrected columns, freedom, C": [
+    "everything",
+    "0.3",
+    "0.03"
+   ],
+   "whether in the compared model": [
+    "everything",
+    "0.3",
+    "0.03"
+   ],
+   "when, C and freedom of products": [
+    "('administrative', 3.0, 0.03)",
+    0.03,
+    1.0
+   ],
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.263114515168816
+   ],
+   "inner urgency": 0.4817823484082406,
+   "inner loss of whether": {
+    "('none', 0.0, 0.03)": 0.6228382929362274,
+    "('none', 0.0, 0.1)": 0.621998752456802,
+    "('everything', 0.1, 0.03)": 0.6192523401599369,
+    "('everything', 0.1, 0.1)": 0.6189083995521073,
+    "('everything', 0.3, 0.03)": 0.618874437757654,
+    "('everything', 0.3, 0.1)": 0.6194012098520894
+   },
+   "expected minus observed share of returns by inpatient visits 0, 1, 2, 3, 4 to 5, 6 or more": {
+    "compared model": [
+     0.010213800485247726,
+     -0.035851415199437575,
+     -0.015593049685491911,
+     0.007415530614484633,
+     0.015876741521612447,
+     0.10045095654053271
+    ],
+    "logarithms without corrections": [
+     0.001836255120409025,
+     -0.0018649849948770836,
+     0.01002080222856716,
+     0.009146327795029552,
+     -0.0187607977121812,
+     0.02361216271626898
+    ],
+    "plain without corrections": [
+     0.011667889437421808,
+     -0.03808647842689861,
+     -0.01668792818946485,
+     0.008705905774419764,
+     0.015727812504588545,
+     0.10203514400618419
+    ],
+    "this model": [
+     0.001047354478239948,
+     -0.0015609361038215752,
+     0.008502347976618863,
+     0.00653924406741635,
+     -0.02033730439378667,
+     0.028367574593001432
+    ]
+   },
+   "average size of that error over the patients": {
+    "compared model": 0.01661837501100462,
+    "logarithms without corrections": 0.0033893198737742053,
+    "plain without corrections": 0.01814910810710853,
+    "this model": 0.0027032679151037225
+   },
+   "log loss of whether": {
+    "compared model": 0.6200732746509038,
+    "logarithms without corrections": 0.6215090144815729,
+    "plain without corrections": 0.6243833847450346,
+    "this model": 0.6181858106165363
+   },
+   "ROC-AUC NO, inside home and elsewhere": {
+    "compared model": [
+     0.7079836729261957,
+     0.6996014769485862
+    ],
+    "logarithms without corrections": [
+     0.7063224548513798,
+     0.6957287166189351
+    ],
+    "plain without corrections": [
+     0.7054345695579144,
+     0.6928989982674654
+    ],
+    "this model": [
+     0.7092933463554443,
+     0.7023848545781628
+    ]
+   },
+   "urgency of the compared model with this model's factors": 0.47961942623670195
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.005732624143142018,
+    -0.0068357087581869536,
+    0.00896611778784584,
+    -0.0005363243305982479,
+    0.008967970600035513
+   ],
+   "recall NO": [
+    -0.005368719611021033,
+    0.02027163997567405,
+    -0.0170143812031599,
+    -0.01003039513677817,
+    -0.01934569026638311
+   ],
+   "F1 NO": [
+    -0.00044401836332519373,
+    0.007980177272926325,
+    -0.005249692694007324,
+    -0.005978412587300697,
+    -0.006499578568512243
+   ],
+   "F2 NO": [
+    -0.003529576713499405,
+    0.015625051306596194,
+    -0.01257023969625326,
+    -0.008549368310816985,
+    -0.01448770240233177
+   ],
+   "ROC-AUC NO": [
+    0.0029805981247056357,
+    0.002246191462052183,
+    0.0029482404864347167,
+    0.0014810408968359834,
+    0.0018127721770239136
+   ],
+   "precision >30": [
+    0.0007004005438577265,
+    0.0028456264196602965,
+    -0.001993616186466707,
+    -0.0008634368349041965,
+    -0.004581769662237112
+   ],
+   "recall >30": [
+    0.007031249999999989,
+    0.006548175865294659,
+    0.017532874139010668,
+    0.004848295276822012,
+    0.02893790082903175
+   ],
+   "F1 >30": [
+    0.004167884931223054,
+    0.004873760356775614,
+    0.007777001734326328,
+    0.0018951517149226604,
+    0.013199349565887253
+   ],
+   "F2 >30": [
+    0.005950529870817289,
+    0.0059163320082029625,
+    0.01363189249759117,
+    0.0036427100572537507,
+    0.022868090853871537
+   ],
+   "ROC-AUC >30": [
+    0.002810966981132146,
+    0.00249089642312883,
+    0.002720257322597397,
+    0.0019171681585457012,
+    0.002399480291960354
+   ],
+   "precision <30": [
+    0.0009739643548150878,
+    0.006041630230852357,
+    0.00019510021741239725,
+    -0.0025318381630294873,
+    -0.0017798231760153826
+   ],
+   "recall <30": [
+    0.009254749147588892,
+    -0.03734238603297768,
+    0.011268985791278774,
+    0.0024473813020068347,
+    -0.008797653958944274
+   ],
+   "F1 <30": [
+    0.003179619225967545,
+    -0.005585100978125479,
+    0.003939781811910625,
+    -0.0010818376438141986,
+    -0.003945025765870247
+   ],
+   "F2 <30": [
+    0.005986599621959687,
+    -0.020426834892482704,
+    0.007700447827767909,
+    0.0006366197218451997,
+    -0.006331308993799245
+   ],
+   "ROC-AUC <30": [
+    0.0007409355137049101,
+    0.0007083840740484959,
+    0.000727070217351744,
+    -0.00040602091915120653,
+    4.8497252242984956e-05
+   ],
+   "macro-F1": [
+    0.002301161931288487,
+    0.0024229455505255237,
+    0.0021556969507432466,
+    -0.0017216995053974116,
+    0.0009182484105015876
+   ],
+   "accuracy": [
+    0.0006002728512960465,
+    0.008995747464834891,
+    -0.0018029831175216948,
+    -0.0034413066040311913,
+    -0.001310615989515096
+   ],
+   "urgency": [
+    0.003236822063285849,
+    -0.002524299087593551,
+    0.0034092522893622856,
+    -0.0011488803835109085,
+    0.0001228206678585697
+   ]
+  },
+  "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.00041142477506705966,
+    -0.005448446343931934,
+    0.0009974654295892282,
+    -0.0008305640581148799,
+    0.00046762620200524463
+   ],
+   "recall NO": [
+    0.01661264181523503,
+    0.009122237989053317,
+    0.016811829045979332,
+    0.0011144883485308954,
+    0.012863364732097593
+   ],
+   "F1 NO": [
+    0.00964028485834112,
+    0.0024384560417858303,
+    0.009944462106180274,
+    0.0002889618927269799,
+    0.007459214107098933
+   ],
+   "F2 NO": [
+    0.014052421436101636,
+    0.006579217806509163,
+    0.014277732962359346,
+    0.0008135448847946813,
+    0.01086486904950501
+   ],
+   "ROC-AUC NO": [
+    0.0042853864854018875,
+    0.003453018919782891,
+    0.004633059189037336,
+    0.0036482930460571827,
+    0.004239491500583337
+   ],
+   "precision >30": [
+    0.010906913021995313,
+    0.00047668120184091167,
+    0.002552015165379118,
+    0.0010041122743998931,
+    0.005684286627870072
+   ],
+   "recall >30": [
+    0.024062499999999987,
+    0.0032740879326473293,
+    0.06073888541014405,
+    0.0384735689709102,
+    0.020334741123103406
+   ],
+   "F1 >30": [
+    0.01820009424861002,
+    0.0020037050150308877,
+    0.03293460252358438,
+    0.01972538451667305,
+    0.013305131530497616
+   ],
+   "F2 >30": [
+    0.021868477152457766,
+    0.0027935215097211197,
+    0.049899159962276785,
+    0.030968205589859354,
+    0.01759031357045948
+   ],
+   "ROC-AUC >30": [
+    0.0035884696016772466,
+    0.002820712864653019,
+    0.0015959950084755148,
+    0.004509626288873969,
+    0.002515782302217495
+   ],
+   "precision <30": [
+    0.02874132429114834,
+    0.0043546689885981815,
+    0.02578766709522043,
+    0.01479525459178535,
+    0.015963422617258194
+   ],
+   "recall <30": [
+    0.008280565026790032,
+    -0.01939864209505332,
+    -0.06173444390004901,
+    -0.03132648066568772,
+    -0.014173998044965774
+   ],
+   "F1 <30": [
+    0.026667464362113313,
+    -0.0021961818191620908,
+    0.003284087204923014,
+    0.002746960638278173,
+    0.00860939596763044
+   ],
+   "F2 <30": [
+    0.019697313973589703,
+    -0.010343932084868723,
+    -0.02663301924040412,
+    -0.013092325813173877,
+    -0.0017856688612123972
+   ],
+   "ROC-AUC <30": [
+    0.013853925545320389,
+    0.005889626731042874,
+    0.009365804476441197,
+    0.008379421869067372,
+    0.009402968176066895
+   ],
+   "macro-F1": [
+    0.0181692811563548,
+    0.0007486597458849498,
+    0.015387717278229296,
+    0.007587102349226049,
+    0.009791247201742292
+   ],
+   "accuracy": [
+    0.01828103683492499,
+    0.003870897393959294,
+    0.02338414467573624,
+    0.010542415469492639,
+    0.01245085190039319
+   ],
+   "urgency": [
+    0.015845897693513633,
+    -0.0019672570093506314,
+    0.00541534846312014,
+    0.002307340198742125,
+    0.006326225592128143
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6902366854394791,
+   "recall NO": 0.6160283482369169,
+   "F1 NO": 0.6509228344770907,
+   "F2 NO": 0.62950632135354,
+   "ROC-AUC NO": 0.7073208816502712,
+   "precision >30": 0.4747727637657674,
+   "recall >30": 0.46255540348722085,
+   "F1 >30": 0.46826506049144856,
+   "F2 >30": 0.46474864669218585,
+   "ROC-AUC >30": 0.6687466235309947,
+   "precision <30": 0.22876600746526576,
+   "recall <30": 0.36586689077139856,
+   "F1 <30": 0.2811681371518607,
+   "F2 <30": 0.3263586567676111,
+   "ROC-AUC <30": 0.6866792579144715,
+   "macro-F1": 0.46678534404013333,
+   "accuracy": 0.5344411328618665,
+   "urgency": 0.4818488505787168
+  },
+  "training urgency": 0.5031892349209353,
+  "urgency differences": {
+   "logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.000619143109880449,
+   "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.005585510987630682
+  }
+ },
+ "number_of_models": 102,
+ "margin": 0.014428508509398216
+}

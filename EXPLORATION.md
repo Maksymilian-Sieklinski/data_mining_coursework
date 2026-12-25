@@ -1660,3 +1660,94 @@ Fixed before running: under a quarter of a plant worth 0.005 means the small rea
 
 
 (Results tables left empty for `python -m common.table <name> --score "ROC-AUC <30"`)
+
+## what_the_shared_preprocessing_loses__by_value_errors_contradictions_and_what_repairs_add_to_two_models
+
+**Names used here:** "plain" model: `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "best join": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
+**Script:** explorations/what_the_shared_preprocessing_loses__by_value_errors_contradictions_and_what_repairs_add_to_two_models.py
+**Question:** Which columns and values are predicted wrongly by the plain logistic regression and still by the best joined model? How many rows contradict themselves or are copies? Which repaired descriptions of a visit add to the two models?
+**What was done:** All rows, held-out predictions of both models, adjusted once per question ("whether", "when") on the other folds. Three checks:
+1. Copies, contradictions and extreme values.
+2. For every value of every column, observed minus expected returns. "Excess" is the sum of squared standard errors minus the number of values, so about 0 means no error.
+3. Repaired descriptions added to the finished predictions, with a control that takes them from a random patient.
+
+**What we saw:**
+- **The table is clean.** No two rows have the same 47 columns. No row says "no change" while a dose moved, "no diabetes medicine" while a drug is given, has more diabetes drugs than medicines, or more diagnoses filled in than counted.
+- 17,422 rows say "change" although no dose moved. All of them have at least two drugs, and both models predict them correctly (errors under 0.4 standard errors).
+- 9 "newborn" admissions are 10 years or older. 3 rows have an unknown gender.
+- **The plain model has two faults, both in "whether":**
+
+| Column | Excess, plain model | Excess, best join |
+|---|---|---|
+| number_emergency | 3,184 | -9 |
+| number_inpatient | 1,212 | 46 |
+| discharge_disposition_id | 192 | 19 |
+| number_outpatient | 135 | 8 |
+| num_medications | 57 | -13 |
+
+- The visit counts have long tails: the largest number of emergency visits is 80 standard deviations above the mean. Almost all of the emergency excess (3,173) comes from values with under 50 rows (187 patients).
+- The plain model expects 7.1 of 100 patients who died to return (none does) and 11.6 of 100 too many in hospice. The best join still expects 1.0 and 3.8 too many.
+- Drugs, blood tests, age, race, payer and specialty show no excess in either model.
+- **Added to the plain model** (log loss of "whether" gained, x 100,000): one column per value of the numbers 173, earlier visits together 171, flags for contradictions and special rows 168. All three gain on every fold. The third includes the flags for died and hospice.
+- Drug summaries (-14), age as a number (-2), care per day (0) and blood sugar with treatment (+1) add nothing.
+- **Added to the best join,** nothing gains on every fold for either question. All summaries together lose 11 for whether and 73 for when. The random control loses 18 and 59.
+- Keeping values from 10 rows up lowers ROC-AUC of `<30` on every fold for diagnoses, in both models (-0.0011 plain, -0.0007 best).
+
+**What this does not show:** Repairs were only added on top of finished predictions, so combinations with other columns and replaced choices are not tested. Several visits of one patient make the excess slightly too large.
+**Ideas this raises:**
+- Give rare destinations a weaker penalty.
+- Give summaries to a model that searches for pairs.
+- Change each preprocessing choice and train again.
+
+## preprocessing_choices__each_changed_alone_in_logistic_regression_by_scores_and_by_patients_whose_class_changes
+
+**Names used here:** "plain" model: `logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; "best join": `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
+**Script:** explorations/preprocessing_choices__each_changed_alone_in_logistic_regression_by_scores_and_by_patients_whose_class_changes.py
+**Question:** Which preprocessing choices change the scores of the plain logistic regression by more than training on other patients does, and is any alternative better on every fold?
+**What was done:** Trained again from scratch with one choice changed, on the 5 folds. C (0.01 or 0.03) and cut-offs were chosen on 3 inner splits. Control: the usual choices with 90% of the patients.
+**What we saw:** The usual choices give urgency 0.4745. (5) means the same direction on all 5 folds.
+
+| Changed choice | Urgency | ROC-AUC NO | ROC-AUC `<30` | `<30` against `>30` | Patients of 100 with another class |
+|---|---|---|---|---|---|
+| Control: 90% of the patients | -0.0003 | -0.0002 | -0.0009 | -0.0015 | 5.9 |
+| Merge values under 10 rows | -0.0008 (5) | 0.0000 | +0.0002 | 0.0000 | 5.6 |
+| Merge under 200 rows | -0.0015 (5) | -0.0013 (5) | -0.0022 (5) | -0.0017 | 7.1 |
+| Merge under 1,000 rows | -0.0088 (5) | -0.0087 (5) | -0.0089 (5) | -0.0072 (5) | 14.0 |
+| Merge only diagnoses under 1,000 | -0.0042 (5) | -0.0033 (5) | -0.0026 (5) | -0.0044 (5) | 12.0 |
+| Numbers as logarithms | 0.0000 | +0.0024 (5) | -0.0006 | -0.0020 (5) | 7.8 |
+| Numbers cut at the 99th percentile | -0.0002 | +0.0008 (5) | -0.0001 | -0.0001 | 2.8 |
+| Numbers as ranks | -0.0030 (5) | +0.0014 (5) | -0.0043 (5) | -0.0074 (5) | 10.7 |
+| Age as one number | -0.0003 | -0.0003 | -0.0004 | -0.0009 | 5.1 |
+| Empty fields filled with the most common value | -0.0029 (5) | -0.0027 (5) | -0.0001 | -0.0012 | 7.5 |
+| Columns with one value in 99% of rows dropped | -0.0003 | -0.0002 | -0.0001 | -0.0001 | 1.8 |
+
+- No alternative is better in urgency on every fold. The limit of 50 rows is a good one: 10 is slightly worse, and 200 and 1,000 are clearly worse.
+- Filling in empty fields, a standard cleaning step, hurts on every fold. The empty field itself is information.
+- Logarithms and ranks pull in two directions: better for whether a patient returns, worse for when.
+
+**What this does not show:** It covers a linear model only, with two penalties to choose from. Changes were not combined.
+**Ideas this raises:**
+- Prepare the numbers differently for each question.
+
+## repaired_preprocessing__by_what_it_adds_to_the_best_joined_model_and_in_the_place_of_its_parts
+
+**Script:** explorations/repaired_preprocessing__by_what_it_adds_to_the_best_joined_model_and_in_the_place_of_its_parts.py
+**Question:** Does the best joined model gain on every fold when its two questions model gets logarithms for whether, when its naive Bayes gets summaries, or when patients who died are set to never return?
+**What was done:** Saved held-out predictions were joined by question, with weights learned on the other folds. "Best join" is `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`. "Usual three parts" is the same join made again here from its saved parts (urgency 0.4876).
+**What we saw:**
+
+| Change to the usual three parts | Urgency | ROC-AUC NO | ROC-AUC `<30` | Log loss of whether |
+|---|---|---|---|---|
+| Logarithms for whether in the two questions model | -0.0001 | 0.0000 | 0.0000 | 0.0000 |
+| Summaries in naive Bayes | -0.0003 | -0.0001 | +0.0001 | 0.0000 |
+| Patients who died never return | 0.0000 | 0.0000 | +0.0001 | -0.0002 (5) |
+| All three | -0.0006 | 0.0000 | +0.0001 | -0.0002 |
+| Without the two questions model | -0.0020 (5) | 0.0000 | -0.0013 (5) | 0.0000 |
+
+- **Why the logarithms are lost:** alone, the repaired part gains 0.0023 ROC-AUC of NO on every fold. The join does not need that part for whether: leaving it out changes ROC-AUC of NO by less than 0.0001 on average. It is there for when, which the repair does not touch.
+- **Naive Bayes and networks already know the curve.** For 6 or more inpatient visits the usual two questions model expects 5.8 of 100 returns too many, naive Bayes 0.4 too many and networks 1.2 too few.
+- Added to the best join as a fourth part, naive Bayes with summaries and the repaired two questions model give no gain (urgency -0.0002 and -0.0004).
+- The additive model with logarithms for whether, added as a fourth part, gives urgency +0.0011 on all 5 folds. ROC-AUC of `<30` rises on only 4 folds (+0.0002), and it was the best of many comparisons, so I treat it as probably luck.
+
+**What this does not show:** The joining weights come from saved predictions of other folds, whose models had seen the scored patients, so small differences are not reliable. The join was not trained again.
+**Ideas this raises:** none worth a test.
