@@ -1075,3 +1075,74 @@ Models:
 **Ideas this raises:**
 - Make it a model of three classes (done).
 - Check d within age groups. **This check is still needed before calling d a chance of dying or leaving.**
+
+## chance_of_staying_within_reach__against_simpler_shapes_and_by_patients_known_to_have_died_inside_age_groups
+
+**Script:** explorations/chance_of_staying_within_reach__against_simpler_shapes_and_by_patients_known_to_have_died_inside_age_groups.py
+**Motivated by:** `hidden_chance_of_never_being_seen_again__by_effects_it_reproduces_and_by_patients_known_to_have_died`: the hidden chance ranked real deaths hardly better than age (0.660 against 0.654), and in the experiment with the product the destination carried 38% of the gain. So the hidden part may only be a name for age, for a ceiling by destination, or for a bend in the chance of returning.
+**Question:** Is "staying within reach" more than a name for something simpler? Limits set beforehand:
+- only a name if a simpler shape reaches 80% of the product's gain
+- not dying or leaving if it ranks real deaths or hospice below 0.55 inside age groups, or no better than relapse does
+- not a stable property if two models trained on different patients agree with rank correlation below 0.7 at home
+- if patients leave its reach during the follow-up, low reach must go with early returns
+
+**What was done:** All columns, 5 outer folds, C 0.03 and 0.1. Trained without patients who died or went to hospice. For real deaths, everybody was described as sent home. Labels were also drawn from a model with corrections by destination and no hidden parts.
+**What we saw:**
+
+| Shape of the chance of returning | Log loss of whether, best C | Share of the product's gain |
+|---|---|---|
+| One logistic regression | 0.63449 | 0 |
+| Curve of one score | 0.63349 | 0.20 |
+| One ceiling for everybody | 0.63291 | 0.32 |
+| Ceiling for each destination | 0.63185 | 0.53 |
+| Ceiling by destination and way of recording | 0.63126 | 0.65 |
+| Network with 2 hidden units | 0.63000 | 0.91 |
+| Product of two chances | 0.62954 | 1 |
+
+- **Not a simpler shape:** none of the simpler ones reaches 80%. The network has about as many weights as the product, is free to choose how to join its two units, and does slightly worse on average.
+- **Not produced by effects that merely differ by destination:** with labels drawn without hidden parts, corrections gain more than the product (0.0025 against 0.0009). In the real data it is the other way round (0.0030 against 0.0050).
+- **More than age, but weak for deaths.** ROC-AUC, always inside the same age group:
+
+  | Score | Died | Hospice | Died, also same number of diagnoses | Hospice, also same number of diagnoses |
+  |---|---|---|---|---|
+  | Never seen again (1 - reach) | 0.597 | 0.682 | 0.572 | 0.673 |
+  | Relapse | 0.558 | 0.646 | 0.506 | 0.585 |
+  | Chance of NO of one logistic regression | 0.490 | 0.448 | 0.535 | 0.507 |
+
+  It stays above relapse on every fold, for deaths by only 0.0002 on fold 3.
+- **Not stable for a patient:** two models trained on different halves agree about reach with a rank correlation of only 0.49 to 0.60 at home (0.55 to 0.68 after a nursing facility). For relapse it is 0.91 to 0.92 at home, and for the product of both 0.92 to 0.93.
+- **Reach says almost nothing about when:** slope at home -0.036 (error 0.016) beside the model of when, and no clear effect elsewhere. This fits patients who were out of reach from the start better than patients lost during the follow-up.
+- **Relapse does:** its slope beside the model of when is 0.098 at home (error 0.018), 0.110 at home with care (0.034), -0.085 after a nursing facility (0.030), -0.340 after rehabilitation (0.077) and -0.197 at another hospital (0.056).
+
+**What this does not show:**
+- That reach is death. Naming the parts by the weight of age favours that reading, and deaths known here happened in hospital, not afterwards.
+- The halves had half the rows, so with all rows reach may be somewhat more stable.
+- Each shape was compared at its best C on the same held-out folds, which is slightly favourable to all of them.
+- The model of when used here had no corrections by destination.
+
+**Ideas this raises:**
+- Give relapse to the model of when, with one weight per destination (done: product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_and_relapse_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs).
+- Do larger models already contain this shape? (done, next exploration)
+
+## chance_of_returning_as_a_product__by_what_it_adds_to_networks_to_naive_bayes_with_pairs_and_to_their_join
+
+**Script:** explorations/chance_of_returning_as_a_product__by_what_it_adds_to_networks_to_naive_bayes_with_pairs_and_to_their_join.py
+**Motivated by:** product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs has a better log loss of whether (0.6181) than corrections by destination (0.6202), and a network with two hidden units reaches 91% of the product's gain. So a full network may already contain the product.
+**Question:** On whether patients return, does the product add knowledge to a network, to naive Bayes with pairs, or to the join of three models? It counts only if log loss falls on every fold, and by at least twice as much as when corrections by destination are added instead. It is only less noise if the gain over one network at least halves over 16 averaged networks.
+**What was done:** Saved held-out predictions of 7 finished models, all rows. Their log-odds of returning were joined by a logistic regression, trained on the predictions of 4 folds and scored on the fifth.
+**What we saw:** gain in log loss of whether (average; number of folds where it fell)
+
+| Starting model (log loss) | Adding the product | Adding corrections by destination |
+|---|---|---|
+| One logistic regression (0.6237) | 0.0057; 5 | 0.0035; 5 |
+| Naive Bayes with pairs (0.6132) | 0.0009; 5 | 0.0005; 5 |
+| One network (0.6121) | 0.0002; 5 | 0.0003; 5 |
+| 16 networks (0.6113) | 0.0001; 4 | 0.0002; 4 |
+| Join of three models (0.6093) | 0.00002; 3 | 0.00001; 3 |
+
+- **Networks already know it:** the small gain over one network falls to less than a third over 16 networks, so it is mostly less noise.
+- **Naive Bayes with pairs gains on every fold,** but slightly less than twice what corrections add, so it misses the limit set beforehand. One network adds four times as much to it (0.0036).
+- **The best model gains nothing.** The join gives the product a small negative weight (-0.08), and ROC-AUC of `<30` does not rise on any fold.
+
+**What this does not show:** the joining weights are learned from predictions of models that had seen the patients of the scored fold, so tiny gains are not reliable. The model was added next to the join, not put in the place of one of its parts.
+**Ideas this raises:** none for the final model.

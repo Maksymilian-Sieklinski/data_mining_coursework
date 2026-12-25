@@ -1,0 +1,737 @@
+{
+ "name": "chance_of_staying_within_reach__against_simpler_shapes_and_by_patients_known_to_have_died_inside_age_groups",
+ "kind": "exploration",
+ "script": "explorations/chance_of_staying_within_reach__against_simpler_shapes_and_by_patients_known_to_have_died_inside_age_groups.py",
+ "motivated_by": "hidden_chance_of_never_being_seen_again__by_effects_it_reproduces_and_by_patients_known_to_have_died: the hidden chance ranked patients who really died hardly better than\nage alone (0.660 against 0.654), and in the experiment with the product the destination carried 38% of the gain. So the hidden part may be only a name for age, for a ceiling that depends on\nthe destination, or for a bend in the chance of returning. This decides what we may say about it, which matters more now than another model built on it.",
+ "mode": "FOCUS",
+ "question": "Is 'staying within reach' more than a name for something simpler? It is only a name for a simpler shape if a ceiling for everybody, a ceiling for each destination, or a curve of\none score reaches 80% or more of the gain in held-out log loss of the product over one logistic regression. It is not a chance of dying or leaving if, inside groups of the same age,\nit ranks patients who really died or went to hospice at ROC-AUC below 0.55, or no better than the chance of relapse does. It is not a stable property of a patient if two models trained on\ndifferent patients disagree about it (rank correlation below 0.7 among patients sent home). And if patients leave its reach during the follow-up, late returns are lost first, so a low chance must go\nwith an early return among those who do return; if they were gone from the start, it must not matter for when.",
+ "machine": "pc",
+ "seconds": 708.8,
+ "peak_memory_gb": 0.56,
+ "findings": {
+  "folds": {
+   "fold 1": {
+    "network with 2 hidden units, C 0.03: training loss of 3 starts, weights of the units, level": [
+     [
+      0.6321670372129082,
+      0.6321633341454156,
+      0.6321556370555916
+     ],
+     [
+      -3.3299827319292348,
+      2.6508120126831405
+     ],
+     -0.3033982940748446
+    ],
+    "network with 2 hidden units, C 0.1: training loss of 3 starts, weights of the units, level": [
+     [
+      0.6242927693948224,
+      0.6243053963326863,
+      0.6242966101868488
+     ],
+     [
+      4.529110406151684,
+      -3.8882075545298522
+     ],
+     -1.6735340372784944
+    ],
+    "rank correlation between halves: reach, relapse, their product, one part": {
+     "home": [
+      0.5008528303284104,
+      0.9079932325205243,
+      0.9216975213529708,
+      0.9017437818396699
+     ],
+     "nursing facility": [
+      0.588419942598286,
+      0.9140495539878932,
+      0.7617248083985221,
+      0.9050268565432649
+     ]
+    }
+   },
+   "fold 2": {
+    "network with 2 hidden units, C 0.03: training loss of 3 starts, weights of the units, level": [
+     [
+      0.632726854851549,
+      0.6327234874306659,
+      0.6327124599247894
+     ],
+     [
+      -2.8919529729478497,
+      -3.1603071048020106
+     ],
+     2.119764262680503
+    ],
+    "network with 2 hidden units, C 0.1: training loss of 3 starts, weights of the units, level": [
+     [
+      0.6247441199119508,
+      0.6270141407372859,
+      0.6247578450231906
+     ],
+     [
+      -4.469651758545462,
+      -3.8448405032511985
+     ],
+     2.367692601344287
+    ],
+    "rank correlation between halves: reach, relapse, their product, one part": {
+     "home": [
+      0.5990374922884125,
+      0.9147065836999796,
+      0.9285944242982208,
+      0.9129625398443085
+     ],
+     "nursing facility": [
+      0.6781120072812823,
+      0.9012499305594134,
+      0.8262826219501229,
+      0.9089407008155651
+     ]
+    }
+   },
+   "fold 3": {
+    "network with 2 hidden units, C 0.03: training loss of 3 starts, weights of the units, level": [
+     [
+      0.6315811265094833,
+      0.6315811978516057,
+      0.6315786151362002
+     ],
+     [
+      -3.1912808640144252,
+      2.762620966666745
+     ],
+     -0.6147755842710008
+    ],
+    "network with 2 hidden units, C 0.1: training loss of 3 starts, weights of the units, level": [
+     [
+      0.623783865201637,
+      0.6237720228308095,
+      0.6237768510558188
+     ],
+     [
+      4.149503819057303,
+      4.111224896683457
+     ],
+     -5.810730748055792
+    ],
+    "rank correlation between halves: reach, relapse, their product, one part": {
+     "home": [
+      0.5821805630828224,
+      0.9112567568067513,
+      0.9189205846691517,
+      0.9026461989743099
+     ],
+     "nursing facility": [
+      0.6229244130398718,
+      0.8860422027225412,
+      0.7572180412209258,
+      0.8970549844970467
+     ]
+    }
+   },
+   "fold 4": {
+    "network with 2 hidden units, C 0.03: training loss of 3 starts, weights of the units, level": [
+     [
+      0.6317516987515485,
+      0.6317431724250661,
+      0.6317484726431408
+     ],
+     [
+      3.1988766698821993,
+      -2.7233998736464655
+     ],
+     -0.9810584094017373
+    ],
+    "network with 2 hidden units, C 0.1: training loss of 3 starts, weights of the units, level": [
+     [
+      0.6239068696602296,
+      0.6238773225601852,
+      0.6238596357047156
+     ],
+     [
+      4.116057641740759,
+      -4.193136325807547
+     ],
+     -1.6360150788372536
+    ],
+    "rank correlation between halves: reach, relapse, their product, one part": {
+     "home": [
+      0.5657495101741171,
+      0.9097719061883859,
+      0.9206938915298273,
+      0.9110140770888189
+     ],
+     "nursing facility": [
+      0.6141710105343565,
+      0.894581967474406,
+      0.8027997818886595,
+      0.8936424982604082
+     ]
+    }
+   },
+   "fold 5": {
+    "network with 2 hidden units, C 0.03: training loss of 3 starts, weights of the units, level": [
+     [
+      0.6316115664553386,
+      0.631606629323816,
+      0.6316098078830364
+     ],
+     [
+      3.297353365258778,
+      -2.7084039501099038
+     ],
+     -1.0132957315811912
+    ],
+    "network with 2 hidden units, C 0.1: training loss of 3 starts, weights of the units, level": [
+     [
+      0.623806836601954,
+      0.6237905810974758,
+      0.6238077083252317
+     ],
+     [
+      4.231443868556836,
+      -4.120317623402199
+     ],
+     -1.584378010425783
+    ],
+    "rank correlation between halves: reach, relapse, their product, one part": {
+     "home": [
+      0.49069810391508845,
+      0.915301396955464,
+      0.9303504412305232,
+      0.9089205306677531
+     ],
+     "nursing facility": [
+      0.5461413978893461,
+      0.9089090795706263,
+      0.7445351549897249,
+      0.9040776558758149
+     ]
+    }
+   }
+  },
+  "log loss of whether, neither died nor hospice: average, folds": {
+   "one part, C 0.03": [
+    0.63449051734655,
+    [
+     0.6329194065127878,
+     0.6317130239383798,
+     0.6362018391772154,
+     0.6356044714972874,
+     0.6360138456070799
+    ]
+   ],
+   "curve of one score, C 0.03": [
+    0.6334853881326805,
+    [
+     0.6315102617254513,
+     0.6307136856462392,
+     0.6358785570940801,
+     0.6347511500043534,
+     0.6345732861932786
+    ]
+   ],
+   "ceiling for everybody, C 0.03": [
+    0.632912584260682,
+    [
+     0.6309871471228153,
+     0.6304508722127089,
+     0.634672074104638,
+     0.6342441034556712,
+     0.6342087244075756
+    ]
+   ],
+   "ceiling for each destination, C 0.03": [
+    0.6318469989036528,
+    [
+     0.6307235169517921,
+     0.6290977761767442,
+     0.6335933998959224,
+     0.632828304800186,
+     0.6329919966936192
+    ]
+   ],
+   "ceiling by destination and way of recording, C 0.03": [
+    0.6312613833361879,
+    [
+     0.6303306652708459,
+     0.6284076689831147,
+     0.6326507194206175,
+     0.6323509292532933,
+     0.6325669337530679
+    ]
+   ],
+   "product, C 0.03": [
+    0.6295439542287184,
+    [
+     0.6293468554188563,
+     0.6265641494472722,
+     0.6306920513563826,
+     0.6300790147689256,
+     0.631037700152156
+    ]
+   ],
+   "network with 2 hidden units, C 0.03": [
+    0.6300020190392642,
+    [
+     0.6293972908225915,
+     0.6269809227867684,
+     0.6313082758154855,
+     0.6310214006604691,
+     0.631302205111006
+    ]
+   ],
+   "one part, C 0.1": [
+    0.634948320795105,
+    [
+     0.6336285534012812,
+     0.6320168739600254,
+     0.6364813406888263,
+     0.6361368969246599,
+     0.6364779390007319
+    ]
+   ],
+   "curve of one score, C 0.1": [
+    0.634397556243451,
+    [
+     0.6327293607482716,
+     0.6314848648117408,
+     0.6366239320937048,
+     0.6357158452851536,
+     0.6354337782783839
+    ]
+   ],
+   "ceiling for everybody, C 0.1": [
+    0.6330457615156954,
+    [
+     0.6313009512304276,
+     0.6304692921338805,
+     0.6345979517777095,
+     0.6345029446898628,
+     0.6343576677465969
+    ]
+   ],
+   "ceiling for each destination, C 0.1": [
+    0.6319687633388129,
+    [
+     0.6312720127319051,
+     0.6289651760528275,
+     0.633496151020229,
+     0.632943003237394,
+     0.633167473651709
+    ]
+   ],
+   "ceiling by destination and way of recording, C 0.1": [
+    0.6314549065133479,
+    [
+     0.630637835234046,
+     0.6284821468603402,
+     0.6324766840202333,
+     0.6327756241455469,
+     0.6329022423065732
+    ]
+   ],
+   "product, C 0.1": [
+    0.6299403478850713,
+    [
+     0.630265443435693,
+     0.6266339771967926,
+     0.630629247819916,
+     0.630622100167781,
+     0.6315509708051738
+    ]
+   ],
+   "network with 2 hidden units, C 0.1": [
+    0.6304263534234872,
+    [
+     0.6305764435687525,
+     0.6276299261835291,
+     0.6311719367957493,
+     0.6312343506554093,
+     0.6315191099139958
+    ]
+   ]
+  },
+  "share of the product's gain, each shape at its best C": {
+   "curve of one score": 0.20319749084898803,
+   "ceiling for everybody": 0.31899584585908997,
+   "ceiling for each destination": 0.534415184831617,
+   "ceiling by destination and way of recording": 0.6528035594495197,
+   "network with 2 hidden units": 0.9073973586034868
+  },
+  "log loss of whether at home: average": {
+   "one part, C 0.03": 0.6213684103881476,
+   "curve of one score, C 0.03": 0.6199003207213867,
+   "ceiling for everybody, C 0.03": 0.6193601747864429,
+   "ceiling for each destination, C 0.03": 0.6187485625423689,
+   "ceiling by destination and way of recording, C 0.03": 0.6184705709347394,
+   "product, C 0.03": 0.6177913032743013,
+   "network with 2 hidden units, C 0.03": 0.6178157745665018,
+   "one part, C 0.1": 0.62147214655887,
+   "curve of one score, C 0.1": 0.6207608548521737,
+   "ceiling for everybody, C 0.1": 0.6191734591393829,
+   "ceiling for each destination, C 0.1": 0.618761750303269,
+   "ceiling by destination and way of recording, C 0.1": 0.6184754450234042,
+   "product, C 0.1": 0.6180295482527522,
+   "network with 2 hidden units, C 0.1": 0.6183003145727953
+  },
+  "worlds: log loss per fold": {
+   "real": [
+    {
+     "one part": 0.6336285534012812,
+     "corrections": 0.6312421957159,
+     "product": 0.630265443435693
+    },
+    {
+     "one part": 0.6320168739600254,
+     "corrections": 0.6293823430113553,
+     "product": 0.6266339771967926
+    },
+    {
+     "one part": 0.6364813406888263,
+     "corrections": 0.6336647364191382,
+     "product": 0.630629247819916
+    },
+    {
+     "one part": 0.6361368969246599,
+     "corrections": 0.6326259368211713,
+     "product": 0.630622100167781
+    },
+    {
+     "one part": 0.6364779390007319,
+     "corrections": 0.6330587797337641,
+     "product": 0.6315509708051738
+    }
+   ],
+   "drawn without hidden parts": [
+    {
+     "one part": 0.6352304745450601,
+     "corrections": 0.6332349989957032,
+     "product": 0.6341350975349518
+    },
+    {
+     "one part": 0.6331509969672536,
+     "corrections": 0.6294246674230066,
+     "product": 0.6317506364288227
+    },
+    {
+     "one part": 0.6391519661231586,
+     "corrections": 0.6362569265572015,
+     "product": 0.638865490780625
+    },
+    {
+     "one part": 0.6330797594925052,
+     "corrections": 0.6309811674656963,
+     "product": 0.6317976019763256
+    },
+    {
+     "one part": 0.6324666571574131,
+     "corrections": 0.630457137022366,
+     "product": 0.6318389040675116
+    }
+   ]
+  },
+  "worlds: average gain over one part of corrections, of the product": {
+   "real": [
+    0.0029535224548391525,
+    0.0050079729100336754
+   ],
+   "drawn without hidden parts": [
+    0.002544991364283389,
+    0.0009384246994307733
+   ]
+  },
+  "ROC-AUC for real deaths, hospice: overall / same age / same age and number of diagnoses": {
+   "never seen again (1 - reach)": {
+    "died": [
+     0.6614577200909699,
+     0.596947559443488,
+     0.5722976363206127
+    ],
+    "hospice": [
+     0.754993987807228,
+     0.6818876959140532,
+     0.672681097010622
+    ]
+   },
+   "relapse": {
+    "died": [
+     0.6005309702955423,
+     0.5581301345005025,
+     0.5064168508628942
+    ],
+    "hospice": [
+     0.6992004221509022,
+     0.6459000557525314,
+     0.5847054345026682
+    ]
+   },
+   "chance of NO of one part": {
+    "died": [
+     0.4768488667567491,
+     0.48999779267315524,
+     0.5354786802334767
+    ],
+    "hospice": [
+     0.42271225508327614,
+     0.4478087042948411,
+     0.5073460038203608
+    ]
+   },
+   "age alone": {
+    "died": [
+     0.6559125358359621,
+     0.5,
+     0.5
+    ],
+    "hospice": [
+     0.7066372977080999,
+     0.5,
+     0.5
+    ]
+   }
+  },
+  "same age, per fold, died: never seen again, relapse": [
+   [
+    0.6334142597197495,
+    0.5858628959875226
+   ],
+   [
+    0.582073776958245,
+    0.5639203870391316
+   ],
+   [
+    0.5723786527626799,
+    0.572211907533357
+   ],
+   [
+    0.596657382805948,
+    0.5154059739346797
+   ],
+   [
+    0.6063376395417645,
+    0.5539422180978533
+   ]
+  ],
+  "same age, per fold, hospice: never seen again, relapse": [
+   [
+    0.6792078994459176,
+    0.6180324687924456
+   ],
+   [
+    0.7043885820690239,
+    0.6633699401172264
+   ],
+   [
+    0.6833651373102132,
+    0.6600555878204596
+   ],
+   [
+    0.6607178208021539,
+    0.637746466326167
+   ],
+   [
+    0.6841238862588407,
+    0.6527721000971433
+   ]
+  ],
+  "early among returning, slopes per standard deviation and errors": {
+   "home": {
+    "reach, relapse": [
+     [
+      -0.02831177912299066,
+      0.01617136111387515
+     ],
+     [
+      0.263799928389222,
+      0.014871946766262887
+     ]
+    ],
+    "reach, relapse, model of when": [
+     [
+      -0.035981948368634775,
+      0.0161918949825765
+     ],
+     [
+      0.0984907037752094,
+      0.017985508098346273
+     ],
+     [
+      0.3059440641809871,
+      0.018671224846916065
+     ]
+    ],
+    "rows": 24360
+   },
+   "home with care": {
+    "reach, relapse": [
+     [
+      -0.001445949032490707,
+      0.03012474793303929
+     ],
+     [
+      0.2452768277668159,
+      0.02861809930069535
+     ]
+    ],
+    "reach, relapse, model of when": [
+     [
+      -0.008456672911636908,
+      0.03020723939305159
+     ],
+     [
+      0.10965779905558609,
+      0.033728646454996555
+     ],
+     [
+      0.25932588878706997,
+      0.034485144366447305
+     ]
+    ],
+    "rows": 6371
+   },
+   "nursing facility": {
+    "reach, relapse": [
+     [
+      0.05179864406626803,
+      0.027332164518992168
+     ],
+     [
+      0.013485044628226191,
+      0.02708895549115332
+     ]
+    ],
+    "reach, relapse, model of when": [
+     [
+      0.05852851397622028,
+      0.027356465622652204
+     ],
+     [
+      -0.08497553338036272,
+      0.02994636443758767
+     ],
+     [
+      0.22992401513637192,
+      0.030296283043701504
+     ]
+    ],
+    "rows": 6646
+   },
+   "rehabilitation": {
+    "reach, relapse": [
+     [
+      0.13925095349975086,
+      0.0658964326907889
+     ],
+     [
+      -0.1956745447277716,
+      0.06731007651455395
+     ]
+    ],
+    "reach, relapse, model of when": [
+     [
+      0.11921045243285436,
+      0.06669103081737505
+     ],
+     [
+      -0.34007319580492334,
+      0.0765822530843065
+     ],
+     [
+      0.3123390208953563,
+      0.07560633704052741
+     ]
+    ],
+    "rows": 955
+   },
+   "other hospital": {
+    "reach, relapse": [
+     [
+      -0.021066547550442412,
+      0.04993954122779551
+     ],
+     [
+      0.029528381778369833,
+      0.04968159355280728
+     ]
+    ],
+    "reach, relapse, model of when": [
+     [
+      -0.06706532979687016,
+      0.052022554909628885
+     ],
+     [
+      -0.1971396528063029,
+      0.056363462121106045
+     ],
+     [
+      0.5908963905812121,
+      0.06003715268864457
+     ]
+    ],
+    "rows": 1755
+   },
+   "died, hospice, unknown or other": {
+    "reach, relapse": [
+     [
+      0.016838780313881238,
+      0.04904438563625215
+     ],
+     [
+      0.11592733665680231,
+      0.047529457224069656
+     ]
+    ],
+    "reach, relapse, model of when": [
+     [
+      -0.02532938659209174,
+      0.049685922162163006
+     ],
+     [
+      -0.035125696438937606,
+      0.05241805304408965
+     ],
+     [
+      0.38963954077026886,
+      0.055801137265905486
+     ]
+    ],
+    "rows": 2069
+   },
+   "everybody": {
+    "reach, relapse": [
+     [
+      -0.0927143515990716,
+      0.011261274850566001
+     ],
+     [
+      0.23966901730784604,
+      0.010835130163991206
+     ]
+    ],
+    "reach, relapse, model of when": [
+     [
+      -0.0151297121047912,
+      0.011550288529528453
+     ],
+     [
+      0.024211963337444593,
+      0.012789448801213774
+     ],
+     [
+      0.43145092595505047,
+      0.013363305328027203
+     ]
+    ],
+    "rows": 42156
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

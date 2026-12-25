@@ -14,14 +14,6 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 - **It has not been verified.** A verifier must check its fixed settings and how much it depends on the way of recording.
 - The test file has never been used.
 
-## Direction: Two routes back to hospital (4 tests left)
-1. **First:** the product of two chances for whether patients return, with corrections of administrative columns per destination for when. Log loss is better for the product on whether (0.6184 against 0.6202) and for the corrections on when (0.5321 against 0.5352). Compare with both parent models.
-2. Is "not within reach" more than age? Rank patients who really died inside age groups (now 0.660 for the hidden chance, 0.654 for age alone), or let them teach that part directly.
-3. The product together with a clock, in which a higher risk also means a sooner return.
-4. Three parts instead of two: one network is still better on whether (0.6120).
-- **Verifier needed** before the mixture of planned care and relapse is given up for good. Its weak point: C of relapse lay at the edge of its range in 4 folds.
-- Code: `fit_story`, `compare_slopes` (first exploration), `fit_product`, `fit_reduced` (product experiment), `fit_strengths` (strength experiment). The gradients of `fit_product` and `fit_reduced` were not checked separately, and `fit_reduced` does not stop when it fails to converge.
-
 ## Direction: What the pairs of naive Bayes know (5 tests left)
 1. **First:** do fitted combinations add as much to the networks and the two questions model as counted evidence does? If yes, those models only lack the combinations as inputs. If no, counting itself matters. Cheap: use held-out predictions and `joined` from the first exploration.
 2. **Unfinished explanation** of the experiment with one-hot combinations: "Unexplained" needs two more tested reasons. (a) Counting estimates each table separately, fitting estimates about 9,400 correlated combinations together. (b) One weight shared by the classes is a stronger restriction than three. Add both to `explain` and run it again; this does not count as a new test.

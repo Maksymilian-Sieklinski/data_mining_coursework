@@ -1,0 +1,2734 @@
+{
+ "name": "two_hidden_routes_give_no_gain__by_a_mixture_that_contains_two_separate_questions",
+ "kind": "verification",
+ "script": "verifications/two_hidden_routes_give_no_gain__by_a_mixture_that_contains_two_separate_questions.py",
+ "conclusion": "Describing returns as a mixture of a planned next step of care (always early) and a relapse (early by chance) gives no gain in prediction and does\nnot explain why effects of columns reverse between discharge destinations.\nWEAKNESS TESTED: the rejected model did not contain its rival. It forced the early share of relapses to follow from the risk of relapse through\none clock number, so it could lose for that reason although a planned route exists. Here\nP(NO) = (1-a)(1-R), P(>30) = (1-a) R (1-e), P(<30) = a + (1-a) R e, where a (planned), R (relapse) and e (early relapse) each have their own weights. With a = 0\nthis is exactly two separate questions. R is one logistic regression, or the product of two (\"reach\"), the best known model of whether.\nEXPECTED IF THE CONCLUSION IS WRONG (written before running): with some C of the planned route, ROC-AUC of <30 is at least 0.002 higher than with a = 0 at the same\nother penalties, on average and with a rise on all 5 folds, or urgency is higher on all 5 folds; and the share of the differences from home that is reproduced for\nwhen rises by at least 0.15 (corrections reach about 0.5 to 0.6, a = 0 about 0.10).\nEXPECTED IF IT IS RIGHT: changes in ROC-AUC below 0.002 with folds that disagree, and a rise of that share below 0.15.\nSECOND TEST, placement: corrections of administrative columns by destination are given to the planned route only, or to the early relapse only (then a = 0).\nIf the changing effects come from a planned route, the first should be at least as good in log loss on all folds. If worse, that is evidence against it.\nThe best C is read from the validation folds here. That favours the idea, so a failure is strong and a success would need a nested check.",
+ "machine": "pc",
+ "seconds": 1962.6,
+ "peak_memory_gb": 1.44,
+ "findings": {
+  "fits": {
+   "fold 1": {
+    "two questions, a = 0": {
+     "loss": 0.8684266049964644,
+     "converged": true
+    },
+    "two questions, planned C 0.01": {
+     "loss": 0.8684267140224244,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 9.59185470355726e-07,
+      "home": 9.589396145518718e-07,
+      "home with care": 9.592031377154679e-07,
+      "nursing facility": 9.591429081963427e-07,
+      "other hospital": 9.591292858159397e-07,
+      "rehabilitation": 9.591041881960365e-07
+     },
+     "share of expected early returns that are planned": 8.576739961694197e-06
+    },
+    "two questions, planned C 0.03": {
+     "loss": 0.8684266252880293,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 2.5307055244969415e-07,
+      "home": 2.52920485566271e-07,
+      "home with care": 2.531111216870881e-07,
+      "nursing facility": 2.5315419018615864e-07,
+      "other hospital": 2.530695628013902e-07,
+      "rehabilitation": 2.5312283519942485e-07
+     },
+     "share of expected early returns that are planned": 2.2626049924237545e-06
+    },
+    "two questions, planned C 0.1": {
+     "loss": 0.8684269609475752,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 6.793267053801813e-06,
+      "home": 6.763417134442786e-06,
+      "home with care": 6.8222426593557525e-06,
+      "nursing facility": 6.847487199243045e-06,
+      "other hospital": 6.815587192928119e-06,
+      "rehabilitation": 6.839557772921377e-06
+     },
+     "share of expected early returns that are planned": 6.0716970489356785e-05,
+     "relative error of the gradient": 7.427033862328815e-09,
+     "training loss from two other starts": [
+      0.8684267082125275,
+      0.8684267161134812
+     ]
+    },
+    "two questions, planned C 0.3": {
+     "loss": 0.8684269231544625,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 5.972533626313801e-06,
+      "home": 5.890742202575979e-06,
+      "home with care": 6.0143394493934676e-06,
+      "nursing facility": 6.045701221654399e-06,
+      "other hospital": 5.992409450557117e-06,
+      "rehabilitation": 6.0066319262055785e-06
+     },
+     "share of expected early returns that are planned": 5.314192742743562e-05
+    },
+    "two questions, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8659054624994725,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.035073777342015444,
+      "home": 0.0020491952754253667,
+      "home with care": 0.003995483991039825,
+      "nursing facility": 0.08330166574540074,
+      "other hospital": 0.11710255594434438,
+      "rehabilitation": 0.2361324668264798
+     },
+     "share of expected early returns that are planned": 0.23615204494931427
+    },
+    "product, a = 0": {
+     "loss": 0.8568785978242891,
+     "converged": true
+    },
+    "product, planned C 0.03": {
+     "loss": 0.8568787442030398,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 2.184886755775002e-06,
+      "home": 2.1848685723650127e-06,
+      "home with care": 2.1852379645794035e-06,
+      "nursing facility": 2.185199536688371e-06,
+      "other hospital": 2.1852277091607295e-06,
+      "rehabilitation": 2.1853195385438557e-06
+     },
+     "share of expected early returns that are planned": 1.966485696200705e-05
+    },
+    "product, planned C 0.1": {
+     "loss": 0.8568787056678452,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 1.6555589475940373e-06,
+      "home": 1.6555582710230154e-06,
+      "home with care": 1.6558828861288962e-06,
+      "nursing facility": 1.6559990384035653e-06,
+      "other hospital": 1.6559383700586735e-06,
+      "rehabilitation": 1.6561642750211197e-06
+     },
+     "share of expected early returns that are planned": 1.4900914839981173e-05,
+     "relative error of the gradient": 1.9141202633110555e-08,
+     "training loss from two other starts": [
+      0.8568792848983198,
+      0.8568791839028342
+     ]
+    },
+    "product, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8551353680433204,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.03625376449746233,
+      "home": 0.0033768751350747982,
+      "home with care": 0.00386901498440383,
+      "nursing facility": 0.08175315986795383,
+      "other hospital": 0.11923009608433006,
+      "rehabilitation": 0.23444028378616183
+     },
+     "share of expected early returns that are planned": 0.24307786076501703
+    },
+    "corrections in early relapse, a = 0": {
+     "loss": 0.8661386919808444,
+     "converged": true
+    },
+    "corrections in planned route only": {
+     "loss": 0.8655686156908172,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.030728298954542592,
+      "home": 0.008717442202959651,
+      "home with care": 0.013901298105850396,
+      "nursing facility": 0.08269734387372554,
+      "other hospital": 0.12115416570498483,
+      "rehabilitation": 0.23641138614746932
+     },
+     "share of expected early returns that are planned": 0.27947311741505654
+    }
+   },
+   "fold 2": {
+    "two questions, a = 0": {
+     "loss": 0.8682416471185015,
+     "converged": true
+    },
+    "two questions, planned C 0.01": {
+     "loss": 0.8682417080042215,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 7.810221455508945e-07,
+      "home": 7.810379339209761e-07,
+      "home with care": 7.810706155777893e-07,
+      "nursing facility": 7.811148901521849e-07,
+      "other hospital": 7.81063635659616e-07,
+      "rehabilitation": 7.811041867437261e-07
+     },
+     "share of expected early returns that are planned": 6.931868167579545e-06
+    },
+    "two questions, planned C 0.03": {
+     "loss": 0.8682416515301471,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 3.0130440549729037e-07,
+      "home": 3.0133170705041705e-07,
+      "home with care": 3.0139872847889377e-07,
+      "nursing facility": 3.0145698411930704e-07,
+      "other hospital": 3.013466054735902e-07,
+      "rehabilitation": 3.0144795963721235e-07
+     },
+     "share of expected early returns that are planned": 2.6746079887153074e-06
+    },
+    "two questions, planned C 0.1": {
+     "loss": 0.8682419140579253,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 4.4610792870139035e-06,
+      "home": 4.464659915048986e-06,
+      "home with care": 4.462515829811633e-06,
+      "nursing facility": 4.454258179858923e-06,
+      "other hospital": 4.461767460498529e-06,
+      "rehabilitation": 4.459462161342295e-06
+     },
+     "share of expected early returns that are planned": 3.960440228375573e-05,
+     "relative error of the gradient": 5.676788348912729e-09,
+     "training loss from two other starts": [
+      0.868234906687579,
+      0.8682418477856483
+     ]
+    },
+    "two questions, planned C 0.3": {
+     "loss": 0.8682417473126259,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 1.6234926146449966e-06,
+      "home": 1.6401774933955879e-06,
+      "home with care": 1.6110006346214536e-06,
+      "nursing facility": 1.606161008771695e-06,
+      "other hospital": 1.6199189074827027e-06,
+      "rehabilitation": 1.6119629110274642e-06
+     },
+     "share of expected early returns that are planned": 1.4457465768118548e-05
+    },
+    "two questions, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8655550592970663,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.03332446784949435,
+      "home": 0.0020438442725221615,
+      "home with care": 0.0035979277486356764,
+      "nursing facility": 0.08351527453767744,
+      "other hospital": 0.12530357532897018,
+      "rehabilitation": 0.23733161694322338
+     },
+     "share of expected early returns that are planned": 0.22856687638464768
+    },
+    "product, a = 0": {
+     "loss": 0.8572845079928777,
+     "converged": true
+    },
+    "product, planned C 0.03": {
+     "loss": 0.8572848265551157,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 5.841943859412155e-06,
+      "home": 5.841337552722566e-06,
+      "home with care": 5.844044866007884e-06,
+      "nursing facility": 5.843822933098401e-06,
+      "other hospital": 5.843562042728058e-06,
+      "rehabilitation": 5.844416830547625e-06
+     },
+     "share of expected early returns that are planned": 5.1997610645637995e-05
+    },
+    "product, planned C 0.1": {
+     "loss": 0.8572764059611652,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 2.289016387124177e-05,
+      "home": 2.861580187348524e-05,
+      "home with care": 4.230006987326822e-05,
+      "nursing facility": 3.23505754988014e-05,
+      "other hospital": 2.6007544938193183e-05,
+      "rehabilitation": 2.475649196537373e-05
+     },
+     "share of expected early returns that are planned": 0.0002693751300485036,
+     "relative error of the gradient": 5.097611251932319e-08,
+     "training loss from two other starts": [
+      0.8572763986384444,
+      0.8572763436456617
+     ]
+    },
+    "product, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8553169780567423,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.03208759385761004,
+      "home": 0.0032543335456417283,
+      "home with care": 0.0036488589377848325,
+      "nursing facility": 0.07946133240481,
+      "other hospital": 0.12542114727123124,
+      "rehabilitation": 0.2340449944438144
+     },
+     "share of expected early returns that are planned": 0.22884105407936295
+    },
+    "corrections in early relapse, a = 0": {
+     "loss": 0.8656928238720742,
+     "converged": true
+    },
+    "corrections in planned route only": {
+     "loss": 0.86510754617891,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.03574425597006191,
+      "home": 0.0077346097722572425,
+      "home with care": 0.02134482838469823,
+      "nursing facility": 0.08672700100712133,
+      "other hospital": 0.1276184082930517,
+      "rehabilitation": 0.23846266489946402
+     },
+     "share of expected early returns that are planned": 0.28528220806430377
+    }
+   },
+   "fold 3": {
+    "two questions, a = 0": {
+     "loss": 0.8667012132699872,
+     "converged": true
+    },
+    "two questions, planned C 0.01": {
+     "loss": 0.8667013225427642,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 1.5825579029646884e-06,
+      "home": 1.5820971357021543e-06,
+      "home with care": 1.5823975447415569e-06,
+      "nursing facility": 1.5820872108242955e-06,
+      "other hospital": 1.5822938396718397e-06,
+      "rehabilitation": 1.5819831507392704e-06
+     },
+     "share of expected early returns that are planned": 1.4212683333588778e-05
+    },
+    "two questions, planned C 0.03": {
+     "loss": 0.8667012314557241,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 6.850110422853667e-08,
+      "home": 6.850698717613368e-08,
+      "home with care": 6.851026538596903e-08,
+      "nursing facility": 6.852526621197906e-08,
+      "other hospital": 6.850965526140099e-08,
+      "rehabilitation": 6.852804497119345e-08
+     },
+     "share of expected early returns that are planned": 6.154178882787411e-07
+    },
+    "two questions, planned C 0.1": {
+     "loss": 0.8666894588698478,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 1.7175617998048536e-05,
+      "home": 2.8352475824912507e-05,
+      "home with care": 0.0001864391496081383,
+      "nursing facility": 2.6079610848087206e-05,
+      "other hospital": 0.0001384539599937183,
+      "rehabilitation": 1.899939370143423e-05
+     },
+     "share of expected early returns that are planned": 0.0004677776631436018,
+     "relative error of the gradient": 5.738843813877828e-09
+    },
+    "two questions, planned C 0.3": {
+     "loss": 0.8666800847523392,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 8.957040240278853e-06,
+      "home": 1.6843118029319833e-05,
+      "home with care": 0.00014497404433668867,
+      "nursing facility": 1.5803049157249063e-05,
+      "other hospital": 9.960392684904478e-05,
+      "rehabilitation": 1.0965537533740688e-05
+     },
+     "share of expected early returns that are planned": 0.00032394608292677887
+    },
+    "two questions, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8640786692708006,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.034316125617815246,
+      "home": 0.0018197071228461803,
+      "home with care": 0.004191874505185685,
+      "nursing facility": 0.0876597999433019,
+      "other hospital": 0.12319800959897237,
+      "rehabilitation": 0.24029374127538677
+     },
+     "share of expected early returns that are planned": 0.2364248790271572
+    },
+    "product, a = 0": {
+     "loss": 0.8556960736727225,
+     "converged": true
+    },
+    "product, planned C 0.03": {
+     "loss": 0.8556965007617332,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 8.1579823662965e-06,
+      "home": 8.156223129902853e-06,
+      "home with care": 8.163336704208754e-06,
+      "nursing facility": 8.162981039666274e-06,
+      "other hospital": 8.16135418040795e-06,
+      "rehabilitation": 8.16443512873632e-06
+     },
+     "share of expected early returns that are planned": 7.337863075233447e-05
+    },
+    "product, planned C 0.1": {
+     "loss": 0.8556834486102473,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 1.1266456203371917e-05,
+      "home": 2.1578907767883004e-05,
+      "home with care": 0.0001828601863460749,
+      "nursing facility": 1.830043715090043e-05,
+      "other hospital": 0.0001283449823315776,
+      "rehabilitation": 1.2490931099735237e-05
+     },
+     "share of expected early returns that are planned": 0.00040937421410497317,
+     "relative error of the gradient": 9.45439602591609e-09
+    },
+    "product, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8538209497752585,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.03374816036508828,
+      "home": 0.002621955042670588,
+      "home with care": 0.004409438190631717,
+      "nursing facility": 0.08507488809677344,
+      "other hospital": 0.12468441932991005,
+      "rehabilitation": 0.23819893249504798
+     },
+     "share of expected early returns that are planned": 0.23741361387146212
+    },
+    "corrections in early relapse, a = 0": {
+     "loss": 0.8639197447863457,
+     "converged": true
+    },
+    "corrections in planned route only": {
+     "loss": 0.8633875742180532,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.034769003210051073,
+      "home": 0.007461566283240394,
+      "home with care": 0.021306257675926765,
+      "nursing facility": 0.08677465454127675,
+      "other hospital": 0.1292939356277064,
+      "rehabilitation": 0.23824081895658647
+     },
+     "share of expected early returns that are planned": 0.28744344955991813
+    }
+   },
+   "fold 4": {
+    "two questions, a = 0": {
+     "loss": 0.8673389542314536,
+     "converged": true
+    },
+    "two questions, planned C 0.01": {
+     "loss": 0.8673389439263384,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 4.627665089006632e-08,
+      "home": 4.625639343676889e-08,
+      "home with care": 4.6283266415645854e-08,
+      "nursing facility": 4.627641665495387e-08,
+      "other hospital": 4.627192372483562e-08,
+      "rehabilitation": 4.627677575811638e-08
+     },
+     "share of expected early returns that are planned": 4.161291184243496e-07
+    },
+    "two questions, planned C 0.03": {
+     "loss": 0.86734388829987,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 5.6518840907476074e-05,
+      "home": 6.078531235882456e-05,
+      "home with care": 6.623464936739185e-05,
+      "nursing facility": 6.515211567918833e-05,
+      "other hospital": 5.903289916681252e-05,
+      "rehabilitation": 5.985751322104492e-05
+     },
+     "share of expected early returns that are planned": 0.0005550500825582873
+    },
+    "two questions, planned C 0.1": {
+     "loss": 0.8673281930982558,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 2.144644724363406e-05,
+      "home": 2.523149378235737e-05,
+      "home with care": 2.7599254816322534e-05,
+      "nursing facility": 2.738719392792696e-05,
+      "other hospital": 2.2478819216264575e-05,
+      "rehabilitation": 2.4513279517792102e-05
+     },
+     "share of expected early returns that are planned": 0.00022885458076033114,
+     "relative error of the gradient": 1.771864960523873e-08
+    },
+    "two questions, planned C 0.3": {
+     "loss": 0.8673161576647753,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 2.2643844357620627e-06,
+      "home": 4.536852869963647e-06,
+      "home with care": 3.554701198403067e-06,
+      "nursing facility": 3.638530572555521e-06,
+      "other hospital": 2.324612204072402e-06,
+      "rehabilitation": 2.8666090146339153e-06
+     },
+     "share of expected early returns that are planned": 3.593403135071276e-05
+    },
+    "two questions, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8648869589233142,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.03398940815733755,
+      "home": 0.001963081738155648,
+      "home with care": 0.0032683090585492003,
+      "nursing facility": 0.08225253655401803,
+      "other hospital": 0.12226708246373245,
+      "rehabilitation": 0.23014130982050013
+     },
+     "share of expected early returns that are planned": 0.2241098871508558
+    },
+    "product, a = 0": {
+     "loss": 0.8561574211023336,
+     "converged": true
+    },
+    "product, planned C 0.03": {
+     "loss": 0.856161819371253,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 7.554909832133175e-05,
+      "home": 8.028946580945677e-05,
+      "home with care": 8.783534188063337e-05,
+      "nursing facility": 8.632476426443766e-05,
+      "other hospital": 7.883506188526587e-05,
+      "rehabilitation": 8.000312801322975e-05
+     },
+     "share of expected early returns that are planned": 0.0007353525246507973
+    },
+    "product, planned C 0.1": {
+     "loss": 0.8561461400279355,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 2.2131945597614406e-05,
+      "home": 2.595505453381897e-05,
+      "home with care": 2.847072061739805e-05,
+      "nursing facility": 2.8209773775144246e-05,
+      "other hospital": 2.31989485729308e-05,
+      "rehabilitation": 2.5324265429342144e-05
+     },
+     "share of expected early returns that are planned": 0.00023578906398969584,
+     "relative error of the gradient": 1.3205039731058623e-08
+    },
+    "product, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8543677613040578,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.03339908250232641,
+      "home": 0.0028228013673908007,
+      "home with care": 0.003432835081437272,
+      "nursing facility": 0.08065117809661204,
+      "other hospital": 0.12404968962574105,
+      "rehabilitation": 0.22903596314137425
+     },
+     "share of expected early returns that are planned": 0.22703159834554862
+    },
+    "corrections in early relapse, a = 0": {
+     "loss": 0.8648496689721755,
+     "converged": true
+    },
+    "corrections in planned route only": {
+     "loss": 0.8643434602900163,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.031988041735861054,
+      "home": 0.007836178854627653,
+      "home with care": 0.016559530472985137,
+      "nursing facility": 0.08343756244529607,
+      "other hospital": 0.12972038552093337,
+      "rehabilitation": 0.23225665617914323
+     },
+     "share of expected early returns that are planned": 0.2737191066525285
+    }
+   },
+   "fold 5": {
+    "two questions, a = 0": {
+     "loss": 0.8676471500505785,
+     "converged": true
+    },
+    "two questions, planned C 0.01": {
+     "loss": 0.8676471882120457,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 6.655438510951175e-07,
+      "home": 6.656818115445426e-07,
+      "home with care": 6.655080327500346e-07,
+      "nursing facility": 6.655258104534564e-07,
+      "other hospital": 6.655614907191784e-07,
+      "rehabilitation": 6.655516960970626e-07
+     },
+     "share of expected early returns that are planned": 5.923514586004588e-06
+    },
+    "two questions, planned C 0.03": {
+     "loss": 0.8676472341171633,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 1.8214427624764278e-06,
+      "home": 1.8219978710483934e-06,
+      "home with care": 1.8218529393179981e-06,
+      "nursing facility": 1.8222252732346677e-06,
+      "other hospital": 1.8219485657235986e-06,
+      "rehabilitation": 1.8222528314304268e-06
+     },
+     "share of expected early returns that are planned": 1.6214363108715975e-05
+    },
+    "two questions, planned C 0.1": {
+     "loss": 0.8676473349220903,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 3.4706514766175207e-06,
+      "home": 3.4721731262662615e-06,
+      "home with care": 3.4735480784134707e-06,
+      "nursing facility": 3.4731084323365143e-06,
+      "other hospital": 3.473248619178923e-06,
+      "rehabilitation": 3.473762933188572e-06
+     },
+     "share of expected early returns that are planned": 3.090224699010651e-05,
+     "relative error of the gradient": 1.3998550523657e-08
+    },
+    "two questions, planned C 0.3": {
+     "loss": 0.8676476647152619,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 9.392540824906256e-06,
+      "home": 9.407817963077974e-06,
+      "home with care": 9.375731629389423e-06,
+      "nursing facility": 9.342915427334659e-06,
+      "other hospital": 9.397271250536772e-06,
+      "rehabilitation": 9.370063437484466e-06
+     },
+     "share of expected early returns that are planned": 8.358197255649404e-05
+    },
+    "two questions, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8653178254484204,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.03638712224737329,
+      "home": 0.001789940791497246,
+      "home with care": 0.004836004318706959,
+      "nursing facility": 0.07915714872852733,
+      "other hospital": 0.12209957659992504,
+      "rehabilitation": 0.23188191034286237
+     },
+     "share of expected early returns that are planned": 0.22812195483777023
+    },
+    "product, a = 0": {
+     "loss": 0.8564073569133636,
+     "converged": true
+    },
+    "product, planned C 0.03": {
+     "loss": 0.8564077854446962,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 9.420360561386128e-06,
+      "home": 9.419401786915247e-06,
+      "home with care": 9.424136732299596e-06,
+      "nursing facility": 9.423245225533223e-06,
+      "other hospital": 9.42365878631265e-06,
+      "rehabilitation": 9.424672941748537e-06
+     },
+     "share of expected early returns that are planned": 8.37766850192219e-05
+    },
+    "product, planned C 0.1": {
+     "loss": 0.8564078629875311,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 1.037600076070972e-05,
+      "home": 1.0373088659965498e-05,
+      "home with care": 1.0398041815551638e-05,
+      "nursing facility": 1.0394931489450234e-05,
+      "other hospital": 1.0394470691861693e-05,
+      "rehabilitation": 1.0402716848914948e-05
+     },
+     "share of expected early returns that are planned": 9.231200178904928e-05,
+     "relative error of the gradient": 1.969742040369108e-06
+    },
+    "product, planned C 0.03 with free numbers and destination": {
+     "loss": 0.8546711924419822,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.036300099429840485,
+      "home": 0.002575784884483874,
+      "home with care": 0.004763283587264005,
+      "nursing facility": 0.07589809781117396,
+      "other hospital": 0.12319677089013001,
+      "rehabilitation": 0.2295507110859924
+     },
+     "share of expected early returns that are planned": 0.22752041061277262
+    },
+    "corrections in early relapse, a = 0": {
+     "loss": 0.8651407215143402,
+     "converged": true
+    },
+    "corrections in planned route only": {
+     "loss": 0.8648102720863239,
+     "converged": true,
+     "average a by destination": {
+      "died, hospice, unknown or other": 0.03625389682554662,
+      "home": 0.006365799549066061,
+      "home with care": 0.028109695146852624,
+      "nursing facility": 0.08157075219210115,
+      "other hospital": 0.12487316798230519,
+      "rehabilitation": 0.2260611831159886
+     },
+     "share of expected early returns that are planned": 0.2818964569765278
+    }
+   }
+  },
+  "scores": {
+   "two questions, a = 0": {
+    "log loss": {
+     "average": 0.8704569515899406,
+     "minus two questions, a = 0": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6777803090623717,
+     "minus two questions, a = 0": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6226423062480955,
+     "minus two questions, a = 0": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.4760465314775198,
+     "minus two questions, a = 0": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "two questions, planned C 0.01": {
+    "log loss": {
+     "average": 0.8704568998323886,
+     "minus two questions, a = 0": -5.175755206643373e-08,
+     "minus, by fold": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6777818612241486,
+     "minus two questions, a = 0": 1.5521617768410323e-06,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      -0.0,
+      1e-05,
+      -0.0
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6226405918070499,
+     "minus two questions, a = 0": -1.7144410454195125e-06,
+     "minus, by fold": [
+      -1e-05,
+      0.0,
+      1e-05,
+      -0.0,
+      -0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.47601836258695795,
+     "minus two questions, a = 0": -2.8168890561730553e-05,
+     "minus, by fold": [
+      9e-05,
+      -0.00032,
+      3e-05,
+      0.0004,
+      -0.00034
+     ]
+    }
+   },
+   "two questions, planned C 0.03": {
+    "log loss": {
+     "average": 0.870460114934124,
+     "minus two questions, a = 0": 3.1633441835543506e-06,
+     "minus, by fold": [
+      0.0,
+      -0.0,
+      0.0,
+      2e-05,
+      0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6777675206954965,
+     "minus two questions, a = 0": -1.2788366875193802e-05,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      -0.0,
+      -6e-05,
+      -0.0
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6226136700177373,
+     "minus two questions, a = 0": -2.8636230358158877e-05,
+     "minus, by fold": [
+      -0.0,
+      -0.0,
+      0.0,
+      -0.00014,
+      -0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.4759737921912688,
+     "minus two questions, a = 0": -7.273928625094462e-05,
+     "minus, by fold": [
+      4e-05,
+      -0.00018,
+      -2e-05,
+      -0.0,
+      -0.0002
+     ]
+    }
+   },
+   "two questions, planned C 0.1": {
+    "log loss": {
+     "average": 0.8704679975630387,
+     "minus two questions, a = 0": 1.104597309817823e-05,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      3e-05,
+      2e-05,
+      0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6777241325852089,
+     "minus two questions, a = 0": -5.617647716278373e-05,
+     "minus, by fold": [
+      1e-05,
+      -0.0,
+      -0.0002,
+      -9e-05,
+      -0.0
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6225813125304995,
+     "minus two questions, a = 0": -6.0993717595803075e-05,
+     "minus, by fold": [
+      -0.0,
+      -0.0,
+      -0.00013,
+      -0.00017,
+      -0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.4755081056135585,
+     "minus two questions, a = 0": -0.0005384258639613227,
+     "minus, by fold": [
+      4e-05,
+      -0.00201,
+      -0.00046,
+      -0.0,
+      -0.00026
+     ]
+    }
+   },
+   "two questions, planned C 0.3": {
+    "log loss": {
+     "average": 0.8704655619785114,
+     "minus two questions, a = 0": 8.610388570917671e-06,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      3e-05,
+      2e-05,
+      -0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6777316623613416,
+     "minus two questions, a = 0": -4.864670103013058e-05,
+     "minus, by fold": [
+      -0.0,
+      -0.0,
+      -0.00017,
+      -7e-05,
+      -0.0
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6225919677175316,
+     "minus two questions, a = 0": -5.0338530563709406e-05,
+     "minus, by fold": [
+      -1e-05,
+      0.0,
+      -9e-05,
+      -0.00016,
+      -0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.47555864161635863,
+     "minus two questions, a = 0": -0.0004878898611611726,
+     "minus, by fold": [
+      0.00014,
+      -0.00212,
+      -0.00037,
+      0.00014,
+      -0.00024
+     ]
+    }
+   },
+   "two questions, planned C 0.03 with free numbers and destination": {
+    "log loss": {
+     "average": 0.8681925773302173,
+     "minus two questions, a = 0": -0.0022643742597233006,
+     "minus, by fold": [
+      -0.00234,
+      -0.00154,
+      -0.00183,
+      -0.00242,
+      -0.00319
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6847556849891793,
+     "minus two questions, a = 0": 0.006975375926807481,
+     "minus, by fold": [
+      0.00569,
+      0.00525,
+      0.00725,
+      0.00744,
+      0.00924
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6291106030393101,
+     "minus two questions, a = 0": 0.006468296791214722,
+     "minus, by fold": [
+      0.00694,
+      0.0044,
+      0.00525,
+      0.00609,
+      0.00967
+     ]
+    },
+    "urgency": {
+     "average": 0.4783568032698874,
+     "minus two questions, a = 0": 0.002310271792367602,
+     "minus, by fold": [
+      0.00613,
+      -0.00136,
+      0.00266,
+      0.00244,
+      0.00168
+     ]
+    }
+   },
+   "product, a = 0": {
+    "log loss": {
+     "average": 0.8646967784443774,
+     "minus product, a = 0": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6815066183513716,
+     "minus product, a = 0": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6226430225005715,
+     "minus product, a = 0": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.4783970749112004,
+     "minus product, a = 0": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "product, planned C 0.03": {
+    "log loss": {
+     "average": 0.8647002293733991,
+     "minus product, a = 0": 3.4509290217199505e-06,
+     "minus, by fold": [
+      -0.0,
+      -0.0,
+      0.0,
+      2e-05,
+      0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6814972611491071,
+     "minus product, a = 0": -9.357202264403951e-06,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      -0.0,
+      -4e-05,
+      -1e-05
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6226126814739569,
+     "minus product, a = 0": -3.03410266145665e-05,
+     "minus, by fold": [
+      0.0,
+      -0.0,
+      0.0,
+      -0.00015,
+      -0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.4781885388744739,
+     "minus product, a = 0": -0.00020853603672655875,
+     "minus, by fold": [
+      2e-05,
+      -0.00012,
+      -5e-05,
+      -0.00097,
+      9e-05
+     ]
+    }
+   },
+   "product, planned C 0.1": {
+    "log loss": {
+     "average": 0.8647078947396517,
+     "minus product, a = 0": 1.1116295274438136e-05,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      3e-05,
+      2e-05,
+      0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6814573335223095,
+     "minus product, a = 0": -4.9284829062101744e-05,
+     "minus, by fold": [
+      -0.0,
+      -1e-05,
+      -0.00018,
+      -5e-05,
+      -0.0
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6225989886623349,
+     "minus product, a = 0": -4.403383823665674e-05,
+     "minus, by fold": [
+      -0.0,
+      9e-05,
+      -0.00014,
+      -0.00017,
+      -0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.4780687813172701,
+     "minus product, a = 0": -0.00032829359393026224,
+     "minus, by fold": [
+      -2e-05,
+      -0.00043,
+      -0.00057,
+      -0.00085,
+      0.00023
+     ]
+    }
+   },
+   "product, planned C 0.03 with free numbers and destination": {
+    "log loss": {
+     "average": 0.8630292178065233,
+     "minus product, a = 0": -0.001667560637853982,
+     "minus, by fold": [
+      -0.00203,
+      -0.00105,
+      -0.00151,
+      -0.0017,
+      -0.00204
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6865170612174288,
+     "minus product, a = 0": 0.005010442866057163,
+     "minus, by fold": [
+      0.00512,
+      0.00378,
+      0.00518,
+      0.00465,
+      0.00631
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6294418439116445,
+     "minus product, a = 0": 0.006798821411073019,
+     "minus, by fold": [
+      0.00749,
+      0.00554,
+      0.00608,
+      0.00594,
+      0.00894
+     ]
+    },
+    "urgency": {
+     "average": 0.4809699673739546,
+     "minus product, a = 0": 0.002572892462754195,
+     "minus, by fold": [
+      0.00445,
+      0.00121,
+      0.00177,
+      0.00239,
+      0.00305
+     ]
+    }
+   },
+   "corrections in early relapse, a = 0": {
+    "log loss": {
+     "average": 0.8691130642115029,
+     "minus two questions, a = 0": -0.0013438873784377358,
+     "minus, by fold": [
+      -0.00229,
+      -0.0012,
+      -0.00032,
+      -0.00156,
+      -0.00135
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6822367374951289,
+     "minus two questions, a = 0": 0.00445642843275722,
+     "minus, by fold": [
+      0.00756,
+      0.00224,
+      0.0038,
+      0.00406,
+      0.00462
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6279611330266545,
+     "minus two questions, a = 0": 0.005318826778559082,
+     "minus, by fold": [
+      0.00882,
+      0.00321,
+      0.0014,
+      0.00554,
+      0.00762
+     ]
+    },
+    "urgency": {
+     "average": 0.4779990785626163,
+     "minus two questions, a = 0": 0.0019525470850964676,
+     "minus, by fold": [
+      0.0076,
+      -0.00043,
+      0.00024,
+      0.00166,
+      0.0007
+     ]
+    }
+   },
+   "corrections in planned route only": {
+    "log loss": {
+     "average": 0.8676920200706499,
+     "minus two questions, a = 0": -0.002764931519290692,
+     "minus, by fold": [
+      -0.0033,
+      -0.0024,
+      -0.00167,
+      -0.00295,
+      -0.00351
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6854677891466107,
+     "minus two questions, a = 0": 0.007687480084239006,
+     "minus, by fold": [
+      0.00724,
+      0.00623,
+      0.00683,
+      0.00824,
+      0.00989
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6292132619526488,
+     "minus two questions, a = 0": 0.006570955704553527,
+     "minus, by fold": [
+      0.00697,
+      0.00457,
+      0.00386,
+      0.00734,
+      0.01011
+     ]
+    },
+    "urgency": {
+     "average": 0.480682372816685,
+     "minus two questions, a = 0": 0.004635841339165281,
+     "minus, by fold": [
+      0.00861,
+      -0.00061,
+      0.00401,
+      0.00597,
+      0.0052
+     ]
+    }
+   }
+  },
+  "slopes reproduced": {
+   "whether": {
+    "two questions, a = 0": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 507.8809014797302,
+     "by column": {
+      "earlier inpatient visits (log)": 131.82791042404082,
+      "earlier emergency visits (log)": 36.89472148353838,
+      "earlier outpatient visits (log)": 16.570543186896217,
+      "days in hospital": 11.60053514594028,
+      "number of diagnoses": 40.90483305317855,
+      "medications": 15.504430649889413,
+      "procedures": 8.399192732585679,
+      "lab tests": 14.118051021205032,
+      "age": 92.74900262809376,
+      "admitted as emergency": 4.5502302424086745,
+      "planned admission (elective)": 17.91160796254181,
+      "came from another facility": 29.77541153319026,
+      "insulin changed": 17.827544612728055,
+      "payer not recorded": 49.13924183801366,
+      "specialty not recorded": 20.10764496547953
+     },
+     "by destination": {
+      "home": 160.72428819246622,
+      "home with care": 53.93606438508706,
+      "nursing facility": 136.90900861291843,
+      "rehabilitation": 48.087865554144116,
+      "other hospital": 51.88893954486885,
+      "died, hospice, unknown or other": 56.33473519024547
+     },
+     "share of differences from home reproduced": 0.34718735661471267,
+     "weighted correlation with differences from home": 0.798609040298947
+    },
+    "two questions, planned C 0.03": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 507.5515267790071,
+     "by column": {
+      "earlier inpatient visits (log)": 131.8138962140601,
+      "earlier emergency visits (log)": 36.866201491991056,
+      "earlier outpatient visits (log)": 16.587033973505594,
+      "days in hospital": 11.588000846384679,
+      "number of diagnoses": 40.810018640463674,
+      "medications": 15.466575175246206,
+      "procedures": 8.391334126882965,
+      "lab tests": 14.114179301925294,
+      "age": 92.76011512101296,
+      "admitted as emergency": 4.48810356491349,
+      "planned admission (elective)": 17.82532168344389,
+      "came from another facility": 29.776254010748836,
+      "insulin changed": 17.854924731606967,
+      "payer not recorded": 49.166405693221435,
+      "specialty not recorded": 20.04316220359994
+     },
+     "by destination": {
+      "home": 160.73232920879823,
+      "home with care": 53.93389126153531,
+      "nursing facility": 136.90626264839483,
+      "rehabilitation": 47.74293637103172,
+      "other hospital": 51.8922296615089,
+      "died, hospice, unknown or other": 56.34387762773806
+     },
+     "share of differences from home reproduced": 0.34735047308516637,
+     "weighted correlation with differences from home": 0.7989575551661088
+    },
+    "two questions, planned C 0.1": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 507.5955825562859,
+     "by column": {
+      "earlier inpatient visits (log)": 131.80482130281507,
+      "earlier emergency visits (log)": 36.893727756026884,
+      "earlier outpatient visits (log)": 16.58735463460049,
+      "days in hospital": 11.594072485166498,
+      "number of diagnoses": 40.82250701052107,
+      "medications": 15.454721833229614,
+      "procedures": 8.392300013270232,
+      "lab tests": 14.112411252596221,
+      "age": 92.76161017145081,
+      "admitted as emergency": 4.488139762299731,
+      "planned admission (elective)": 17.82231670511178,
+      "came from another facility": 29.77461902685836,
+      "insulin changed": 17.858708564763994,
+      "payer not recorded": 49.17387804216318,
+      "specialty not recorded": 20.054393995411896
+     },
+     "by destination": {
+      "home": 160.71717057186942,
+      "home with care": 53.93228516081546,
+      "nursing facility": 136.91487107137914,
+      "rehabilitation": 47.80359295157196,
+      "other hospital": 51.890337354068414,
+      "died, hospice, unknown or other": 56.337325446581474
+     },
+     "share of differences from home reproduced": 0.34732341196250077,
+     "weighted correlation with differences from home": 0.79889463994611
+    },
+    "two questions, planned C 0.3": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 507.8724868324355,
+     "by column": {
+      "earlier inpatient visits (log)": 131.84626099392187,
+      "earlier emergency visits (log)": 36.853366314336725,
+      "earlier outpatient visits (log)": 16.584355480832645,
+      "days in hospital": 11.598758828798665,
+      "number of diagnoses": 40.92550574493927,
+      "medications": 15.507997185077992,
+      "procedures": 8.39630181060495,
+      "lab tests": 14.11920954776102,
+      "age": 92.7522203931033,
+      "admitted as emergency": 4.5510345417136415,
+      "planned admission (elective)": 17.92327477564559,
+      "came from another facility": 29.777198741068148,
+      "insulin changed": 17.8178420687953,
+      "payer not recorded": 49.146388007734004,
+      "specialty not recorded": 20.07277239810238
+     },
+     "by destination": {
+      "home": 160.7347986391939,
+      "home with care": 53.9390244694173,
+      "nursing facility": 136.9035730033877,
+      "rehabilitation": 48.06832360426219,
+      "other hospital": 51.886600472987425,
+      "died, hospice, unknown or other": 56.340166643186976
+     },
+     "share of differences from home reproduced": 0.34719847869935305,
+     "weighted correlation with differences from home": 0.7985972757152279
+    },
+    "two questions, planned C 0.03 with free numbers and destination": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 429.2182978708373,
+     "by column": {
+      "earlier inpatient visits (log)": 117.83268647542351,
+      "earlier emergency visits (log)": 26.167694661182242,
+      "earlier outpatient visits (log)": 16.466719080311627,
+      "days in hospital": 12.381685811794975,
+      "number of diagnoses": 19.602471034510806,
+      "medications": 14.52639051963037,
+      "procedures": 9.436375105982972,
+      "lab tests": 13.191536391641904,
+      "age": 88.42163374425638,
+      "admitted as emergency": 2.661641995184064,
+      "planned admission (elective)": 6.224333774375401,
+      "came from another facility": 21.682511545877343,
+      "insulin changed": 16.136962429149186,
+      "payer not recorded": 46.37889816482516,
+      "specialty not recorded": 18.10675713669136
+     },
+     "by destination": {
+      "home": 150.14955482359082,
+      "home with care": 47.27596188677547,
+      "nursing facility": 114.38636634506909,
+      "rehabilitation": 24.541882144124507,
+      "other hospital": 34.90704478047875,
+      "died, hospice, unknown or other": 57.957487890798646
+     },
+     "share of differences from home reproduced": 0.4158542966098253,
+     "weighted correlation with differences from home": 0.8510258298078278
+    },
+    "product, a = 0": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 211.61308247902025,
+     "by column": {
+      "earlier inpatient visits (log)": 8.753553645142707,
+      "earlier emergency visits (log)": 2.373944499911973,
+      "earlier outpatient visits (log)": 16.728990183290296,
+      "days in hospital": 4.532760849134632,
+      "number of diagnoses": 15.42143767964307,
+      "medications": 10.765162794792364,
+      "procedures": 2.709162728094455,
+      "lab tests": 6.346270618897698,
+      "age": 21.947724998959494,
+      "admitted as emergency": 5.560877289376223,
+      "planned admission (elective)": 8.825136605912492,
+      "came from another facility": 24.405117891709487,
+      "insulin changed": 16.08925347710058,
+      "payer not recorded": 32.71005616208407,
+      "specialty not recorded": 34.44363305497069
+     },
+     "by destination": {
+      "home": 27.31686714666408,
+      "home with care": 51.07916325092401,
+      "nursing facility": 39.08950448849905,
+      "rehabilitation": 23.72635816151182,
+      "other hospital": 41.86957113673595,
+      "died, hospice, unknown or other": 28.53161829468531
+     },
+     "share of differences from home reproduced": 0.7458386513145625,
+     "weighted correlation with differences from home": 0.902764328953814
+    },
+    "product, planned C 0.1": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 211.01531711768473,
+     "by column": {
+      "earlier inpatient visits (log)": 8.621929117788923,
+      "earlier emergency visits (log)": 2.4493920268934284,
+      "earlier outpatient visits (log)": 16.827160166351412,
+      "days in hospital": 4.6346710359756,
+      "number of diagnoses": 15.36965636554943,
+      "medications": 10.86167656849391,
+      "procedures": 2.648722184489101,
+      "lab tests": 6.34752643348736,
+      "age": 21.997081635908067,
+      "admitted as emergency": 5.629802748189146,
+      "planned admission (elective)": 8.835713584837922,
+      "came from another facility": 23.685540103940554,
+      "insulin changed": 16.089739482294792,
+      "payer not recorded": 32.8684460101175,
+      "specialty not recorded": 34.14825965336755
+     },
+     "by destination": {
+      "home": 26.446904365960812,
+      "home with care": 51.07096323035047,
+      "nursing facility": 39.231402538460166,
+      "rehabilitation": 23.72015481279657,
+      "other hospital": 42.014383144214946,
+      "died, hospice, unknown or other": 28.53150902590173
+     },
+     "share of differences from home reproduced": 0.7468182617454494,
+     "weighted correlation with differences from home": 0.9031518036358424
+    },
+    "product, planned C 0.03 with free numbers and destination": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 187.70752550926773,
+     "by column": {
+      "earlier inpatient visits (log)": 7.469815736199361,
+      "earlier emergency visits (log)": 1.5129685975396856,
+      "earlier outpatient visits (log)": 17.188302024384807,
+      "days in hospital": 3.495794037284092,
+      "number of diagnoses": 15.104423579168351,
+      "medications": 10.820680881052374,
+      "procedures": 2.3092570646090724,
+      "lab tests": 6.35662969477443,
+      "age": 20.972218642606723,
+      "admitted as emergency": 3.00477299782147,
+      "planned admission (elective)": 4.100120985996517,
+      "came from another facility": 18.89650060001199,
+      "insulin changed": 14.897486732863017,
+      "payer not recorded": 29.605954373868393,
+      "specialty not recorded": 31.972599561087453
+     },
+     "by destination": {
+      "home": 27.91574272099095,
+      "home with care": 42.89595481398986,
+      "nursing facility": 37.407706345419165,
+      "rehabilitation": 17.138025074507844,
+      "other hospital": 31.643030073904544,
+      "died, hospice, unknown or other": 30.707066480455374
+     },
+     "share of differences from home reproduced": 0.7645488973875408,
+     "weighted correlation with differences from home": 0.9154627446754506
+    },
+    "corrections in early relapse, a = 0": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 507.7008368733353,
+     "by column": {
+      "earlier inpatient visits (log)": 131.8316663869771,
+      "earlier emergency visits (log)": 36.86792521357741,
+      "earlier outpatient visits (log)": 16.56910022776172,
+      "days in hospital": 11.605640164128339,
+      "number of diagnoses": 40.89426155658327,
+      "medications": 15.505899027717447,
+      "procedures": 8.398051046834548,
+      "lab tests": 14.124854131576294,
+      "age": 92.73411999528477,
+      "admitted as emergency": 4.567098772821446,
+      "planned admission (elective)": 17.89964746551465,
+      "came from another facility": 29.773741268808696,
+      "insulin changed": 17.815076332480025,
+      "payer not recorded": 49.10296130118416,
+      "specialty not recorded": 20.0107939820854
+     },
+     "by destination": {
+      "home": 160.70533296295656,
+      "home with care": 53.937732979234134,
+      "nursing facility": 136.90726865791646,
+      "rehabilitation": 47.937002783334385,
+      "other hospital": 51.88608711477932,
+      "died, hospice, unknown or other": 56.327412375114484
+     },
+     "share of differences from home reproduced": 0.3472679968069075,
+     "weighted correlation with differences from home": 0.7987682818124949
+    },
+    "corrections in planned route only": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 409.5394394771389,
+     "by column": {
+      "earlier inpatient visits (log)": 118.81899777033502,
+      "earlier emergency visits (log)": 28.15381051148152,
+      "earlier outpatient visits (log)": 16.216882404384425,
+      "days in hospital": 11.798078510011988,
+      "number of diagnoses": 20.17087935361627,
+      "medications": 15.549365923754781,
+      "procedures": 9.337277148813499,
+      "lab tests": 13.453807226974902,
+      "age": 87.84157525541988,
+      "admitted as emergency": 2.610012198433569,
+      "planned admission (elective)": 5.039205369611582,
+      "came from another facility": 10.753474063830291,
+      "insulin changed": 17.399581304831983,
+      "payer not recorded": 46.834860201327245,
+      "specialty not recorded": 5.561632234311995
+     },
+     "by destination": {
+      "home": 153.15991314297403,
+      "home with care": 47.0001269162708,
+      "nursing facility": 117.22381987732523,
+      "rehabilitation": 14.937402364650982,
+      "other hospital": 19.401874573215984,
+      "died, hospice, unknown or other": 57.81630260270191
+     },
+     "share of differences from home reproduced": 0.4269788881803695,
+     "weighted correlation with differences from home": 0.8621210113083515
+    },
+    "saved: corrections in both questions": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 76.11825928726377,
+     "by column": {
+      "earlier inpatient visits (log)": 18.067955937719763,
+      "earlier emergency visits (log)": 6.726971756341525,
+      "earlier outpatient visits (log)": 13.62950736784963,
+      "days in hospital": 0.5020260638897177,
+      "number of diagnoses": 2.623822368575575,
+      "medications": 0.5898055821380648,
+      "procedures": 1.6969143253782755,
+      "lab tests": 0.30052439870158615,
+      "age": 4.900673339914254,
+      "admitted as emergency": 1.3843668110822391,
+      "planned admission (elective)": 1.6680749747861592,
+      "came from another facility": 12.09394798873118,
+      "insulin changed": 3.042812458862662,
+      "payer not recorded": 5.234396388565367,
+      "specialty not recorded": 3.6564595247277736
+     },
+     "by destination": {
+      "home": 24.032984571134854,
+      "home with care": 6.984784131690955,
+      "nursing facility": 9.002809975605231,
+      "rehabilitation": 7.39611787963228,
+      "other hospital": 19.903633548553564,
+      "died, hospice, unknown or other": 8.79792918064688
+     },
+     "share of differences from home reproduced": 0.8774652179347983,
+     "weighted correlation with differences from home": 0.9842099392467779
+    }
+   },
+   "when": {
+    "two questions, a = 0": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 249.7134153532172,
+     "by column": {
+      "earlier inpatient visits (log)": 25.40946651948423,
+      "earlier emergency visits (log)": 20.950521166906885,
+      "earlier outpatient visits (log)": 8.040510923108423,
+      "days in hospital": 16.797721624092425,
+      "number of diagnoses": 21.084492997544917,
+      "medications": 7.581739257065389,
+      "procedures": 9.371628940795915,
+      "lab tests": 3.170491093439695,
+      "age": 12.657255451320777,
+      "admitted as emergency": 11.746769320601505,
+      "planned admission (elective)": 25.700710513075535,
+      "came from another facility": 17.90776584587917,
+      "insulin changed": 9.198416134016771,
+      "payer not recorded": 49.448597022364375,
+      "specialty not recorded": 10.647328543521164
+     },
+     "by destination": {
+      "home": 32.41466309193625,
+      "home with care": 29.7643986884021,
+      "nursing facility": 68.65107386311007,
+      "rehabilitation": 46.54864001586035,
+      "other hospital": 53.39275201129413,
+      "died, hospice, unknown or other": 18.941887682614272
+     },
+     "share of differences from home reproduced": 0.10434641711021708,
+     "weighted correlation with differences from home": 0.5569303446172436
+    },
+    "two questions, planned C 0.03": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 249.55614782459392,
+     "by column": {
+      "earlier inpatient visits (log)": 25.403362261047544,
+      "earlier emergency visits (log)": 20.936529751801608,
+      "earlier outpatient visits (log)": 8.008110576718813,
+      "days in hospital": 16.727953580199742,
+      "number of diagnoses": 21.103923085645416,
+      "medications": 7.623385562277441,
+      "procedures": 9.300438490849652,
+      "lab tests": 3.1691893900519847,
+      "age": 12.62454856250761,
+      "admitted as emergency": 11.755311006049562,
+      "planned admission (elective)": 25.67509618692628,
+      "came from another facility": 17.909278190890113,
+      "insulin changed": 9.192629847771466,
+      "payer not recorded": 49.4422529116195,
+      "specialty not recorded": 10.684138420237213
+     },
+     "by destination": {
+      "home": 32.37394008468698,
+      "home with care": 29.649682739378576,
+      "nursing facility": 68.64497060203959,
+      "rehabilitation": 46.49841594613042,
+      "other hospital": 53.41681460225947,
+      "died, hospice, unknown or other": 18.972323850098903
+     },
+     "share of differences from home reproduced": 0.1045345845667638,
+     "weighted correlation with differences from home": 0.5577671312273632
+    },
+    "two questions, planned C 0.1": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 249.3773708587727,
+     "by column": {
+      "earlier inpatient visits (log)": 25.40943007345867,
+      "earlier emergency visits (log)": 20.917527793964123,
+      "earlier outpatient visits (log)": 7.965632853932366,
+      "days in hospital": 16.714374483824113,
+      "number of diagnoses": 21.065674748868716,
+      "medications": 7.600813058475504,
+      "procedures": 9.310590711444876,
+      "lab tests": 3.1168275866990416,
+      "age": 12.624307055103513,
+      "admitted as emergency": 11.750720573040935,
+      "planned admission (elective)": 25.698755840617757,
+      "came from another facility": 17.904933154137485,
+      "insulin changed": 9.188689384930388,
+      "payer not recorded": 49.434588671451735,
+      "specialty not recorded": 10.674504868823526
+     },
+     "by destination": {
+      "home": 32.31776381834751,
+      "home with care": 29.53793856083066,
+      "nursing facility": 68.63238856030516,
+      "rehabilitation": 46.47196464846608,
+      "other hospital": 53.3931597330475,
+      "died, hospice, unknown or other": 19.024155537775854
+     },
+     "share of differences from home reproduced": 0.10496382197463783,
+     "weighted correlation with differences from home": 0.5595430642029131
+    },
+    "two questions, planned C 0.3": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 249.4393333295127,
+     "by column": {
+      "earlier inpatient visits (log)": 25.422800074293107,
+      "earlier emergency visits (log)": 20.906851889920883,
+      "earlier outpatient visits (log)": 7.975385394691682,
+      "days in hospital": 16.7282760698184,
+      "number of diagnoses": 21.044724363955616,
+      "medications": 7.56218838541101,
+      "procedures": 9.350927807225114,
+      "lab tests": 3.0980109786624768,
+      "age": 12.619895345498087,
+      "admitted as emergency": 11.710758832845864,
+      "planned admission (elective)": 25.76423137650932,
+      "came from another facility": 17.896717391244593,
+      "insulin changed": 9.191301355076765,
+      "payer not recorded": 49.48043656055969,
+      "specialty not recorded": 10.686827503800075
+     },
+     "by destination": {
+      "home": 32.309109236218305,
+      "home with care": 29.568183164863875,
+      "nursing facility": 68.64470057246405,
+      "rehabilitation": 46.471144548284364,
+      "other hospital": 53.417927815358716,
+      "died, hospice, unknown or other": 19.028267992323354
+     },
+     "share of differences from home reproduced": 0.10514159759631922,
+     "weighted correlation with differences from home": 0.5595576060436468
+    },
+    "two questions, planned C 0.03 with free numbers and destination": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 160.1434099542352,
+     "by column": {
+      "earlier inpatient visits (log)": 3.8552525331205136,
+      "earlier emergency visits (log)": 17.380482678248057,
+      "earlier outpatient visits (log)": 8.431684047161072,
+      "days in hospital": 17.389193279110135,
+      "number of diagnoses": 10.820837114807329,
+      "medications": 8.029632409437776,
+      "procedures": 9.704467763709328,
+      "lab tests": 4.4150549229063945,
+      "age": 13.74997373504166,
+      "admitted as emergency": 5.17906916480958,
+      "planned admission (elective)": 11.392820899447313,
+      "came from another facility": 18.043585181409664,
+      "insulin changed": 8.979656540395075,
+      "payer not recorded": 12.791794537191366,
+      "specialty not recorded": 9.97990514743993
+     },
+     "by destination": {
+      "home": 15.796456481979973,
+      "home with care": 22.772589331932288,
+      "nursing facility": 35.39572923744528,
+      "rehabilitation": 26.751061300386908,
+      "other hospital": 36.16374596819553,
+      "died, hospice, unknown or other": 23.263827634295208
+     },
+     "share of differences from home reproduced": 0.5118621468933081,
+     "weighted correlation with differences from home": 0.7036024806972317
+    },
+    "product, a = 0": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 250.1924234840973,
+     "by column": {
+      "earlier inpatient visits (log)": 24.303983445263984,
+      "earlier emergency visits (log)": 21.039628246760902,
+      "earlier outpatient visits (log)": 7.997470931657425,
+      "days in hospital": 16.999753778128298,
+      "number of diagnoses": 21.36046599052117,
+      "medications": 7.565413337048434,
+      "procedures": 9.326983346215364,
+      "lab tests": 3.0904127262153422,
+      "age": 12.78359653295982,
+      "admitted as emergency": 11.619297989748906,
+      "planned admission (elective)": 25.509944579867216,
+      "came from another facility": 18.237097069594295,
+      "insulin changed": 9.259945073276203,
+      "payer not recorded": 50.517384563999464,
+      "specialty not recorded": 10.581045872840471
+     },
+     "by destination": {
+      "home": 34.721528913203066,
+      "home with care": 29.76814941618967,
+      "nursing facility": 67.32331415772146,
+      "rehabilitation": 46.24910697910576,
+      "other hospital": 53.25535872751637,
+      "died, hospice, unknown or other": 18.874965290360954
+     },
+     "share of differences from home reproduced": 0.10235989097707719,
+     "weighted correlation with differences from home": 0.5558744675946172
+    },
+    "product, planned C 0.1": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 249.8998230831568,
+     "by column": {
+      "earlier inpatient visits (log)": 24.34787439300871,
+      "earlier emergency visits (log)": 21.01457768725503,
+      "earlier outpatient visits (log)": 7.898579797615975,
+      "days in hospital": 16.949720913078995,
+      "number of diagnoses": 21.34362900136514,
+      "medications": 7.5645005251504935,
+      "procedures": 9.324815742147546,
+      "lab tests": 3.056823235573968,
+      "age": 12.795281240422705,
+      "admitted as emergency": 11.616018973666428,
+      "planned admission (elective)": 25.534030490921513,
+      "came from another facility": 18.188631917628445,
+      "insulin changed": 9.241335143040446,
+      "payer not recorded": 50.513604062743696,
+      "specialty not recorded": 10.510399959537711
+     },
+     "by destination": {
+      "home": 34.59814696032161,
+      "home with care": 29.58269117127486,
+      "nursing facility": 67.32335975470295,
+      "rehabilitation": 46.136458624898445,
+      "other hospital": 53.26512333399388,
+      "died, hospice, unknown or other": 18.994043237965062
+     },
+     "share of differences from home reproduced": 0.10283490292489646,
+     "weighted correlation with differences from home": 0.5581464588637719
+    },
+    "product, planned C 0.03 with free numbers and destination": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 159.0188562900157,
+     "by column": {
+      "earlier inpatient visits (log)": 5.891187073145349,
+      "earlier emergency visits (log)": 16.507182421299454,
+      "earlier outpatient visits (log)": 7.973478002392615,
+      "days in hospital": 21.908269221249608,
+      "number of diagnoses": 10.425484632707295,
+      "medications": 7.332036476110958,
+      "procedures": 10.521408142105404,
+      "lab tests": 3.7587548759558347,
+      "age": 11.257820808866567,
+      "admitted as emergency": 4.1860685586428055,
+      "planned admission (elective)": 9.551525321424803,
+      "came from another facility": 17.680791121603256,
+      "insulin changed": 9.131740193345427,
+      "payer not recorded": 13.460131882974041,
+      "specialty not recorded": 9.432977558192304
+     },
+     "by destination": {
+      "home": 18.029939497863985,
+      "home with care": 20.168969415313143,
+      "nursing facility": 37.50252519996993,
+      "rehabilitation": 28.867050430987696,
+      "other hospital": 33.15743985615841,
+      "died, hospice, unknown or other": 21.29293188972255
+     },
+     "share of differences from home reproduced": 0.44873874770483024,
+     "weighted correlation with differences from home": 0.6995841241841846
+    },
+    "corrections in early relapse, a = 0": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 136.77471450868703,
+     "by column": {
+      "earlier inpatient visits (log)": 27.147324092172486,
+      "earlier emergency visits (log)": 21.20236430132668,
+      "earlier outpatient visits (log)": 6.960112405140146,
+      "days in hospital": 15.849806421119013,
+      "number of diagnoses": 16.765012558319267,
+      "medications": 6.683193043004847,
+      "procedures": 10.613850173582573,
+      "lab tests": 5.046068618180667,
+      "age": 9.549271165586438,
+      "admitted as emergency": 3.1103503020375785,
+      "planned admission (elective)": 0.09998029675537123,
+      "came from another facility": 4.416647352896307,
+      "insulin changed": 7.117160426826228,
+      "payer not recorded": 1.8941729247185906,
+      "specialty not recorded": 0.31940042702084176
+     },
+     "by destination": {
+      "home": 16.52708673484745,
+      "home with care": 18.786360720982575,
+      "nursing facility": 32.82368538052552,
+      "rehabilitation": 36.23162956767982,
+      "other hospital": 21.00421153876959,
+      "died, hospice, unknown or other": 11.401740565882069
+     },
+     "share of differences from home reproduced": 0.5042637221880372,
+     "weighted correlation with differences from home": 0.7446754127704589
+    },
+    "corrections in planned route only": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 108.64000438691485,
+     "by column": {
+      "earlier inpatient visits (log)": 3.1872406194965075,
+      "earlier emergency visits (log)": 16.029470659509762,
+      "earlier outpatient visits (log)": 7.6080840360839455,
+      "days in hospital": 17.436861651688048,
+      "number of diagnoses": 9.050972662220094,
+      "medications": 7.285700486199622,
+      "procedures": 9.818673666142832,
+      "lab tests": 6.042892564371433,
+      "age": 11.656186316670885,
+      "admitted as emergency": 3.620726258746991,
+      "planned admission (elective)": 1.8341724942594668,
+      "came from another facility": 2.2857485621501255,
+      "insulin changed": 6.844266814860981,
+      "payer not recorded": 3.638322430972593,
+      "specialty not recorded": 2.300685163541552
+     },
+     "by destination": {
+      "home": 14.714258567328987,
+      "home with care": 19.334811769066867,
+      "nursing facility": 12.648484759735332,
+      "rehabilitation": 21.87918021665431,
+      "other hospital": 18.535268307070304,
+      "died, hospice, unknown or other": 21.528000767059044
+     },
+     "share of differences from home reproduced": 0.6295767847708784,
+     "weighted correlation with differences from home": 0.8010927501738527
+    },
+    "saved: corrections in both questions": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 108.31122322141451,
+     "by column": {
+      "earlier inpatient visits (log)": 16.51572784772473,
+      "earlier emergency visits (log)": 18.284360811383085,
+      "earlier outpatient visits (log)": 5.809160807875994,
+      "days in hospital": 13.262607440849115,
+      "number of diagnoses": 12.357487181989608,
+      "medications": 5.113134514947733,
+      "procedures": 6.58536482055686,
+      "lab tests": 3.940557825515133,
+      "age": 9.701290823053428,
+      "admitted as emergency": 2.955036205833652,
+      "planned admission (elective)": 0.3040790377628125,
+      "came from another facility": 5.721923346120785,
+      "insulin changed": 5.822829309913826,
+      "payer not recorded": 1.7171499896205709,
+      "specialty not recorded": 0.22051325826718857
+     },
+     "by destination": {
+      "home": 11.737449464812018,
+      "home with care": 13.374485635873686,
+      "nursing facility": 21.775104168786815,
+      "rehabilitation": 30.711894713190055,
+      "other hospital": 21.599865326114852,
+      "died, hospice, unknown or other": 9.112423912637087
+     },
+     "share of differences from home reproduced": 0.5344545547375877,
+     "weighted correlation with differences from home": 0.8241100402786493
+    }
+   }
+  },
+  "cells that truly reverse": {
+   "whether": {
+    "cells (column, destination number, difference from home)": [
+     [
+      "earlier outpatient visits (log)",
+      5,
+      -0.13272000635065778
+     ],
+     [
+      "days in hospital",
+      2,
+      -0.08294307095150216
+     ],
+     [
+      "number of diagnoses",
+      3,
+      -0.24606457430111722
+     ],
+     [
+      "medications",
+      1,
+      -0.08110252557469697
+     ],
+     [
+      "medications",
+      5,
+      -0.09503889642294806
+     ],
+     [
+      "procedures",
+      2,
+      0.058286161032448394
+     ],
+     [
+      "lab tests",
+      1,
+      -0.06586295039280515
+     ],
+     [
+      "lab tests",
+      2,
+      -0.047283960019533125
+     ],
+     [
+      "lab tests",
+      5,
+      -0.11479668804616136
+     ],
+     [
+      "age",
+      2,
+      -0.29298316319788364
+     ],
+     [
+      "age",
+      5,
+      -0.45525481628817666
+     ],
+     [
+      "planned admission (elective)",
+      3,
+      0.4021515906688645
+     ],
+     [
+      "came from another facility",
+      4,
+      0.8589027192652696
+     ],
+     [
+      "payer not recorded",
+      1,
+      -0.22739057598308932
+     ]
+    ],
+    "two questions, a = 0": 0.35971716480943317,
+    "two questions, planned C 0.03": 0.35988120906570026,
+    "two questions, planned C 0.1": 0.3598890553117964,
+    "two questions, planned C 0.3": 0.35967580287727985,
+    "two questions, planned C 0.03 with free numbers and destination": 0.40265209589881384,
+    "product, a = 0": 0.671693012356495,
+    "product, planned C 0.1": 0.6718109732268163,
+    "product, planned C 0.03 with free numbers and destination": 0.681443466650371,
+    "corrections in early relapse, a = 0": 0.3597733851368259,
+    "corrections in planned route only": 0.42655714010303203,
+    "saved: corrections in both questions": 0.8437314910625668
+   },
+   "when": {
+    "cells (column, destination number, difference from home)": [
+     [
+      "earlier emergency visits (log)",
+      3,
+      -0.4303497298969675
+     ],
+     [
+      "earlier outpatient visits (log)",
+      5,
+      0.15255622670158814
+     ],
+     [
+      "days in hospital",
+      1,
+      -0.15153120261720807
+     ],
+     [
+      "days in hospital",
+      4,
+      -0.15933214281071015
+     ],
+     [
+      "number of diagnoses",
+      2,
+      -0.14134940203183757
+     ],
+     [
+      "number of diagnoses",
+      3,
+      -0.2030656465198696
+     ],
+     [
+      "procedures",
+      1,
+      0.12408393009332389
+     ],
+     [
+      "age",
+      5,
+      0.1487260991798406
+     ],
+     [
+      "admitted as emergency",
+      2,
+      0.23529860342251482
+     ],
+     [
+      "admitted as emergency",
+      5,
+      0.32967155987831875
+     ],
+     [
+      "insulin changed",
+      2,
+      -0.17631844021578938
+     ],
+     [
+      "payer not recorded",
+      2,
+      0.4661119647798583
+     ],
+     [
+      "payer not recorded",
+      4,
+      0.5738605516277971
+     ],
+     [
+      "specialty not recorded",
+      3,
+      0.4183786002003425
+     ]
+    ],
+    "two questions, a = 0": 0.08193042093096177,
+    "two questions, planned C 0.03": 0.08235103011510587,
+    "two questions, planned C 0.1": 0.08241317724176392,
+    "two questions, planned C 0.3": 0.0821884159858117,
+    "two questions, planned C 0.03 with free numbers and destination": 0.4651730438845695,
+    "product, a = 0": 0.07633457864306574,
+    "product, planned C 0.1": 0.07666886506789529,
+    "product, planned C 0.03 with free numbers and destination": 0.4276072564140444,
+    "corrections in early relapse, a = 0": 0.5629245703962177,
+    "corrections in planned route only": 0.56672075707031,
+    "saved: corrections in both questions": 0.5714895003911149
+   }
+  },
+  "slopes": {
+   "whether": {
+    "earlier inpatient visits (log)": {
+     "data": [
+      0.5103914891815949,
+      0.38123459236806617,
+      0.27501976730244526,
+      0.2723261338158978,
+      0.3916722826308313,
+      0.3357113475080248
+     ],
+     "error": [
+      0.01083721722508287,
+      0.020500682102296774,
+      0.018450012534322824,
+      0.06044192808090122,
+      0.03894791238595487,
+      0.02861242975667715
+     ],
+     "two questions, a = 0": [
+      0.4066404549777315,
+      0.397177112236984,
+      0.3855447936118174,
+      0.3799517370834958,
+      0.37632465945974763,
+      0.3186061947313113
+     ],
+     "two questions, planned C 0.03": [
+      0.4066441545121932,
+      0.3971764839730995,
+      0.38553946009376744,
+      0.37988592298010565,
+      0.3763158496391984,
+      0.31861262441926125
+     ],
+     "two questions, planned C 0.1": [
+      0.4066505503295494,
+      0.3971787195943381,
+      0.3855494948663262,
+      0.3798141974288832,
+      0.37631894293454404,
+      0.3186168559600969
+     ],
+     "two questions, planned C 0.3": [
+      0.40663663102251574,
+      0.3971680439647249,
+      0.3855373677194756,
+      0.38023817484506905,
+      0.3763120585168496,
+      0.31860740518538977
+     ],
+     "two questions, planned C 0.03 with free numbers and destination": [
+      0.4102463608020925,
+      0.40021750746172374,
+      0.3740487638678069,
+      0.34226710122675763,
+      0.35808218870008335,
+      0.3119460447246062
+     ],
+     "product, a = 0": [
+      0.4965572895349832,
+      0.4211222720393468,
+      0.2596422575823845,
+      0.2828086279290591,
+      0.33792509010474725,
+      0.31161484593486505
+     ],
+     "product, planned C 0.1": [
+      0.4969758086587409,
+      0.42111610930006155,
+      0.25969725088431367,
+      0.2828385602013498,
+      0.33829230107913255,
+      0.3116595451981038
+     ],
+     "product, planned C 0.03 with free numbers and destination": [
+      0.4968268842151925,
+      0.41189650836501995,
+      0.2684210705335288,
+      0.310616408377128,
+      0.33767601818937376,
+      0.3041741063249623
+     ],
+     "corrections in early relapse, a = 0": [
+      0.4066395451618346,
+      0.3971768345463718,
+      0.3855462618953087,
+      0.3799658746863538,
+      0.37632135724755794,
+      0.3185986294715703
+     ],
+     "corrections in planned route only": [
+      0.4098636079690869,
+      0.39878641171877044,
+      0.37437253601033127,
+      0.34545771886449267,
+      0.3558629292520748,
+      0.31124084430149646
+     ],
+     "saved: corrections in both questions": [
+      0.4764020376410005,
+      0.34851752913226114,
+      0.2611416738212699,
+      0.2505892934407833,
+      0.3586533250192887,
+      0.2765837579338638
+     ]
+    },
+    "number of diagnoses": {
+     "data": [
+      0.13098623270954424,
+      0.16217274603758566,
+      0.020109616872597977,
+      -0.115078341591573,
+      0.042799919787655266,
+      0.1076650443520312
+     ],
+     "error": [
+      0.009850858525818709,
+      0.024791458859395887,
+      0.024505752628729692,
+      0.06131873784042939,
+      0.042625115250990636,
+      0.03074710378186796
+     ],
+     "two questions, a = 0": [
+      0.13525603028824812,
+      0.12278239447885003,
+      0.12402132281307018,
+      0.13617005090745438,
+      0.10529412004894502,
+      0.07296092986156091
+     ],
+     "two questions, planned C 0.03": [
+      0.13524904439606636,
+      0.12278194050303033,
+      0.12402480662625583,
+      0.13544218340801395,
+      0.10529376741475041,
+      0.07293786534637312
+     ],
+     "two questions, planned C 0.1": [
+      0.13525296918956983,
+      0.12278819498161707,
+      0.12402539181926887,
+      0.13553983780460543,
+      0.10529589060989043,
+      0.07294357086586913
+     ],
+     "two questions, planned C 0.3": [
+      0.13525177587068005,
+      0.12277932218855225,
+      0.12401650222541619,
+      0.13632809705921656,
+      0.10528672742227753,
+      0.07293776384824271
+     ],
+     "two questions, planned C 0.03 with free numbers and destination": [
+      0.14429575955433718,
+      0.12999413059536374,
+      0.08979912695450003,
+      0.026569325112547556,
+      0.05254668413507723,
+      0.057929199052506444
+     ],
+     "product, a = 0": [
+      0.14794248022437917,
+      0.12191283697448328,
+      0.015170106063621645,
+      0.043635089347895985,
+      0.059256454782705664,
+      0.05501449736695258
+     ],
+     "product, planned C 0.1": [
+      0.14779045493229548,
+      0.12192773856246775,
+      0.015197842965375076,
+      0.04364748597433511,
+      0.059501501954481624,
+      0.055032481282338584
+     ],
+     "product, planned C 0.03 with free numbers and destination": [
+      0.15248838941572007,
+      0.12392814089511547,
+      0.01231342196436302,
+      -0.005961667883595264,
+      0.024833250326802874,
+      0.04233438327547512
+     ],
+     "corrections in early relapse, a = 0": [
+      0.1352556543961841,
+      0.12277768365295212,
+      0.12401801746794602,
+      0.13609269905147578,
+      0.10529709328044498,
+      0.07295911857943595
+     ],
+     "corrections in planned route only": [
+      0.14398130563675926,
+      0.12736477446896108,
+      0.09016760756604171,
+      0.03349987533252444,
+      0.06581404453190297,
+      0.06285747104901017
+     ],
+     "saved: corrections in both questions": [
+      0.13738070236576652,
+      0.16883910707813227,
+      0.029059920776683637,
+      -0.048911644261917984,
+      0.04175153251295413,
+      0.07962315942230698
+     ]
+    },
+    "payer not recorded": {
+     "data": [
+      0.1717285881817755,
+      -0.05566198780131382,
+      0.05542123625299867,
+      0.1860190145539675,
+      0.5280085847205463,
+      1.3265460007210894
+     ],
+     "error": [
+      0.019836341642855065,
+      0.0448579971864432,
+      0.04154174649240466,
+      0.11492488848433677,
+      0.07830458814384571,
+      0.08633910339633903
+     ],
+     "two questions, a = 0": [
+      0.15382542298712656,
+      0.10370434000491574,
+      0.08039806643528907,
+      0.09300796188964616,
+      0.2285286385849942,
+      0.9398528829955393
+     ],
+     "two questions, planned C 0.03": [
+      0.15382145800824232,
+      0.10368316613368171,
+      0.08039621861583139,
+      0.09128243328896755,
+      0.22849102211119443,
+      0.9398335382939517
+     ],
+     "two questions, planned C 0.1": [
+      0.1538401692405879,
+      0.10370318035526409,
+      0.0804065540615445,
+      0.0907302816356922,
+      0.22850094282326877,
+      0.9398457741089211
+     ],
+     "two questions, planned C 0.3": [
+      0.1538343848448428,
+      0.10370679907447711,
+      0.08040271951239564,
+      0.09267483055937384,
+      0.22852030734667367,
+      0.9398343473013414
+     ],
+     "two questions, planned C 0.03 with free numbers and destination": [
+      0.12950219637503657,
+      0.0783872954073699,
+      0.14152363248327507,
+      0.2901009331925272,
+      0.30502922952550526,
+      0.9434058416928375
+     ],
+     "product, a = 0": [
+      0.15055049719463037,
+      0.10541194154982987,
+      0.12097076811890062,
+      0.14141404221137802,
+      0.2750629679538136,
+      1.12220241583985
+     ],
+     "product, planned C 0.1": [
+      0.14909598281667386,
+      0.105406641865625,
+      0.1210070767691458,
+      0.14142218099979098,
+      0.2751643076710817,
+      1.122148691348085
+     ],
+     "product, planned C 0.03 with free numbers and destination": [
+      0.13560619776351715,
+      0.0792328001038392,
+      0.13615098299460177,
+      0.298715694042789,
+      0.3350969022977637,
+      1.1074529495363021
+     ],
+     "corrections in early relapse, a = 0": [
+      0.15383921916869892,
+      0.10371639762215233,
+      0.08040624338851704,
+      0.09510865608171233,
+      0.22854852548030627,
+      0.9399104972867117
+     ],
+     "corrections in planned route only": [
+      0.12880532782445078,
+      0.07234063550456608,
+      0.17032913689773652,
+      0.12072996136008302,
+      0.3453375730941373,
+      0.9347339358149365
+     ],
+     "saved: corrections in both questions": [
+      0.16482811612275608,
+      -0.017085223535781874,
+      0.0676305709803125,
+      0.08996884252156613,
+      0.39891823214547567,
+      1.2459601339213686
+     ]
+    }
+   },
+   "when": {
+    "earlier inpatient visits (log)": {
+     "data": [
+      0.2421361610586765,
+      0.2116766828082743,
+      0.06894331979089743,
+      0.05456849965565458,
+      0.13071043208763988,
+      0.20004841924311295
+     ],
+     "error": [
+      0.014327640366862581,
+      0.02622469504349346,
+      0.025802762411462888,
+      0.07598003592914639,
+      0.05190570557487459,
+      0.04524334819127094
+     ],
+     "two questions, a = 0": [
+      0.21332146593948298,
+      0.20826312685243858,
+      0.1774609867173917,
+      0.1722807772975039,
+      0.1817712065827142,
+      0.22451409888484064
+     ],
+     "two questions, planned C 0.03": [
+      0.21339084720530727,
+      0.2081973972446252,
+      0.1775080381548181,
+      0.17208145710342013,
+      0.18186438153162512,
+      0.22459496848103686
+     ],
+     "two questions, planned C 0.1": [
+      0.2134685659514178,
+      0.20791910754039736,
+      0.1775931559881079,
+      0.17217691896445794,
+      0.181641482395889,
+      0.22466423107823635
+     ],
+     "two questions, planned C 0.3": [
+      0.21348796183962243,
+      0.20807925783679557,
+      0.17761115272856048,
+      0.17242529444596164,
+      0.18175595591317284,
+      0.22467089860181974
+     ],
+     "two questions, planned C 0.03 with free numbers and destination": [
+      0.24417271650419126,
+      0.2369701746641447,
+      0.07420359503216939,
+      0.005651700177707709,
+      0.061290191406296914,
+      0.16329165020761996
+     ],
+     "product, a = 0": [
+      0.2107433454305018,
+      0.20535793273367592,
+      0.17259583730087155,
+      0.16992773624434068,
+      0.17885288909391403,
+      0.2171303767509369
+     ],
+     "product, planned C 0.1": [
+      0.21092149567937668,
+      0.20517923324479695,
+      0.17279342068521258,
+      0.17094831053600731,
+      0.1785584350698827,
+      0.2172994881467517
+     ],
+     "product, planned C 0.03 with free numbers and destination": [
+      0.23269536557260911,
+      0.22904478749021612,
+      0.1119899308613005,
+      0.036134810531188326,
+      0.07582873034536612,
+      0.15350338846524608
+     ],
+     "corrections in early relapse, a = 0": [
+      0.21220448929883576,
+      0.2082623671093661,
+      0.18108254222921275,
+      0.1741526722509617,
+      0.186186561516943,
+      0.22306497321237584
+     ],
+     "corrections in planned route only": [
+      0.24354935475644468,
+      0.22194058860478852,
+      0.07714079063103882,
+      0.002750961122342025,
+      0.058235182954065635,
+      0.16778023819460988
+     ],
+     "saved: corrections in both questions": [
+      0.21994937258728586,
+      0.20893399476786417,
+      0.15611913278634162,
+      0.154599226616311,
+      0.1798114401868853,
+      0.21150710215252377
+     ]
+    },
+    "number of diagnoses": {
+     "data": [
+      0.0014603115298659052,
+      0.05820007050861878,
+      -0.13988909050197168,
+      -0.20160533499000372,
+      -0.06672405238128543,
+      0.07144381141416783
+     ],
+     "error": [
+      0.01790545960016705,
+      0.042003562668450546,
+      0.03766773400197701,
+      0.08648580475882663,
+      0.06728113080285696,
+      0.05534479906641992
+     ],
+     "two questions, a = 0": [
+      -0.013461849774491795,
+      -0.01471387577740182,
+      -0.027713652922274064,
+      -0.009728213800373423,
+      -0.003945701963573024,
+      -0.019752327107378724
+     ],
+     "two questions, planned C 0.03": [
+      -0.01342867426138994,
+      -0.015119276887741792,
+      -0.02772675836859243,
+      -0.00989439741607476,
+      -0.0038950482234968212,
+      -0.01972045342950056
+     ],
+     "two questions, planned C 0.1": [
+      -0.013383245164568984,
+      -0.014518249304413717,
+      -0.02765847435466398,
+      -0.009838604575879388,
+      -0.003708738981716892,
+      -0.01966793999517064
+     ],
+     "two questions, planned C 0.3": [
+      -0.013371471316367987,
+      -0.014337946808493613,
+      -0.027654438852320277,
+      -0.009921769268206652,
+      -0.0037382858844232916,
+      -0.019658380120150757
+     ],
+     "two questions, planned C 0.03 with free numbers and destination": [
+      0.02167269303919441,
+      0.014374844963784383,
+      -0.14236192665828584,
+      -0.2012310991595981,
+      -0.1296809679534777,
+      -0.08091050579807062
+     ],
+     "product, a = 0": [
+      -0.013309657152172959,
+      -0.01606162910243706,
+      -0.027502031345264015,
+      -0.009062118754277535,
+      -0.0031825276330570912,
+      -0.02122858151791634
+     ],
+     "product, planned C 0.1": [
+      -0.013169751397502526,
+      -0.015804572163401424,
+      -0.027342524174889374,
+      -0.009082229910718598,
+      -0.003119621977163656,
+      -0.02108926725308835
+     ],
+     "product, planned C 0.03 with free numbers and destination": [
+      0.016723585258158452,
+      0.013799517663630596,
+      -0.09883047202375402,
+      -0.16092416564597295,
+      -0.10548214060128577,
+      -0.07330370323284666
+     ],
+     "corrections in early relapse, a = 0": [
+      -0.009429841424201068,
+      -0.007075712498621861,
+      -0.05605533850458197,
+      -0.022358046954832275,
+      0.038265751361019,
+      -0.012419632836483218
+     ],
+     "corrections in planned route only": [
+      0.021648067254949936,
+      0.0033721796579705243,
+      -0.14810138427798045,
+      -0.19382149132337653,
+      -0.09710346793190423,
+      -0.062032868805276906
+     ],
+     "saved: corrections in both questions": [
+      -0.006341751859364067,
+      0.0005479361218177334,
+      -0.06941743613294324,
+      -0.038923398139094935,
+      0.020408654378375805,
+      0.0021384611577591334
+     ]
+    },
+    "payer not recorded": {
+     "data": [
+      -0.02682643662900114,
+      0.05359771235656301,
+      0.43928552815085714,
+      0.15198320892147796,
+      0.547034114998796,
+      -0.09716206769055263
+     ],
+     "error": [
+      0.03549808210042674,
+      0.07082808165416626,
+      0.06306353658469824,
+      0.16312019697432822,
+      0.11970397992132825,
+      0.17070199376254308
+     ],
+     "two questions, a = 0": [
+      0.09355212044553654,
+      0.1163859330721445,
+      0.1090851422158162,
+      0.12743608511065221,
+      0.1739196018057314,
+      -0.08083574764416597
+     ],
+     "two questions, planned C 0.03": [
+      0.09347962612983637,
+      0.11611422975069764,
+      0.1090028120940449,
+      0.12712110174265323,
+      0.17391659492567274,
+      -0.08094807167582015
+     ],
+     "two questions, planned C 0.1": [
+      0.09340919643646008,
+      0.11686381089275083,
+      0.10903271608766225,
+      0.12691966151092016,
+      0.17407108971926552,
+      -0.0812945433019324
+     ],
+     "two questions, planned C 0.3": [
+      0.09337796650695038,
+      0.11850279470042764,
+      0.10898988010634073,
+      0.127199222316749,
+      0.1740079985233285,
+      -0.08124293493935002
+     ],
+     "two questions, planned C 0.03 with free numbers and destination": [
+      0.0012809626734232517,
+      0.021948025951190497,
+      0.27809830211110437,
+      0.4047773113299273,
+      0.354534083820448,
+      0.016646127229381916
+     ],
+     "product, a = 0": [
+      0.09909442653285971,
+      0.11651594911072433,
+      0.1094108373920655,
+      0.12945483324613793,
+      0.17403709941771478,
+      -0.05707988696711139
+     ],
+     "product, planned C 0.1": [
+      0.09882851975973529,
+      0.11648213689527605,
+      0.10928052594783835,
+      0.12945684388477882,
+      0.17344370125259714,
+      -0.05795519762429333
+     ],
+     "product, planned C 0.03 with free numbers and destination": [
+      0.005935811563232829,
+      0.026093669651419803,
+      0.26870182392865355,
+      0.3896055965282593,
+      0.3429675885983297,
+      -0.03990398182829732
+     ],
+     "corrections in early relapse, a = 0": [
+      -0.033503928120233874,
+      0.02236601578678358,
+      0.47462976489093767,
+      0.2758022957997758,
+      0.45714422121696935,
+      -0.17541662843801378
+     ],
+     "corrections in planned route only": [
+      -0.0007221433782172275,
+      -0.0006473518221114352,
+      0.37156887875122974,
+      0.11499009808125141,
+      0.4313002846418439,
+      0.006921779863687909
+     ],
+     "saved: corrections in both questions": [
+      -0.02374607210375854,
+      0.0377167989344171,
+      0.454205427283587,
+      0.2375467448888828,
+      0.4099699594625664,
+      -0.11951317496207882
+     ]
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

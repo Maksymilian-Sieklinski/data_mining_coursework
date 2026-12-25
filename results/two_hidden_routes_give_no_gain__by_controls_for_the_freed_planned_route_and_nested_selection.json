@@ -1,0 +1,1610 @@
+{
+ "name": "two_hidden_routes_give_no_gain__by_controls_for_the_freed_planned_route_and_nested_selection",
+ "kind": "verification",
+ "script": "verifications/two_hidden_routes_give_no_gain__by_controls_for_the_freed_planned_route_and_nested_selection.py",
+ "conclusion": "The mixture of a planned route and a relapse gives no gain and does not explain the reversed effects.\nSEEN BEFORE THIS SCRIPT (two_hidden_routes_give_no_gain__by_a_mixture_that_contains_two_separate_questions): a planned route added to two separate questions fell to 0\nwith the usual penalty, but with numbers and destination almost unpenalised in it, ROC-AUC of <30 rose by 0.0070 (all folds), and by 0.0050 when added to\nthe product model. This script tries to destroy that rescue.\n(1) FREEDOM ALONE: the same freedom in the two questions themselves, without a route. If this gains at least half as much, the penalty mattered and not the route.\n(2) ALWAYS EARLY: the same extra route, but always LATE (classes >30 and <30 exchanged in the likelihood). If this gains at least half as much, any second hidden part does.\n(3) DESTINATION ALONE freed in the route: says what the penalty had blocked.\n(4) LOCAL OPTIMUM: the usual penalty (C 0.1), started at the solution of the freed route. A lower training loss than from the usual start means the\nroute had fallen to 0 because of its start, and not because the penalised likelihood prefers it.\n(5) HONEST SELECTION on 3 inner splits with the product model: no route, or a freed route with C 0.01, 0.03 or 0.1, by inner log loss; factors by inner urgency.\nThe rescue fails if ROC-AUC of <30 is not higher than that of the product model on all 5 folds. Urgency on all 5 folds would make it \"better\" by the project's rule.\nEXPECTED IF THE CONCLUSION HOLDS AFTER ALL: (1) or (2) gains at least half, or (5) fails. EXPECTED IF IT IS WRONG: (1) and (2) gain less than half and (5) passes.",
+ "machine": "pc",
+ "seconds": 2300.7,
+ "peak_memory_gb": 2.37,
+ "findings": {
+  "fits": {
+   "fold 1": {
+    "average a by destination": {
+     "died, hospice, unknown or other": 0.035073777342015444,
+     "home": 0.0020491952754253667,
+     "home with care": 0.003995483991039825,
+     "nursing facility": 0.08330166574540074,
+     "other hospital": 0.11710255594434438,
+     "rehabilitation": 0.2361324668264798
+    },
+    "largest weights of the route": [
+     [
+      "onehotencoder__discharge_disposition_id_28",
+      2.5885950717165915
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_22",
+      2.0229104236342446
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_15",
+      1.93651255360529
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_5",
+      1.3738447794646103
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_2",
+      1.302185866988943
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_3",
+      1.0355219087740437
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_infrequent_sklearn",
+      0.6005477917544577
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_4",
+      0.4611681371149038
+     ],
+     [
+      "onehotencoder__payer_code_?",
+      0.4282197611485207
+     ],
+     [
+      "onehotencoder__diag_1_434",
+      0.3562846430719312
+     ],
+     [
+      "onehotencoder__admission_type_id_6",
+      0.2716439016868504
+     ],
+     [
+      "onehotencoder__diag_1_296",
+      0.2648481298144068
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_8",
+      0.249815560686925
+     ],
+     [
+      "onehotencoder__diag_1_507",
+      0.2412650254745419
+     ],
+     [
+      "onehotencoder__admission_source_id_1",
+      0.24101231893479066
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_1",
+      -3.0098784265180565
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_11",
+      -2.615422134300229
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_6",
+      -2.4419893471395717
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_25",
+      -1.4225394239207543
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_23",
+      -1.1669819666918813
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_13",
+      -0.782018752688201
+     ],
+     [
+      "onehotencoder__admission_type_id_5",
+      -0.36691749909427546
+     ],
+     [
+      "onehotencoder__diag_1_410",
+      -0.28835908508048375
+     ],
+     [
+      "onehotencoder__weight_?",
+      -0.26441989317107145
+     ],
+     [
+      "onehotencoder__medical_specialty_Orthopedics-Reconstructive",
+      -0.23201653254719853
+     ]
+    ],
+    "weights of numbers in the route": {
+     "standardscaler__time_in_hospital": -0.01696303850120812,
+     "standardscaler__num_lab_procedures": -0.0016837295817813227,
+     "standardscaler__num_procedures": -0.04514765269111722,
+     "standardscaler__num_medications": 0.0464155898360039,
+     "standardscaler__number_outpatient": -0.07484858880258757,
+     "standardscaler__number_emergency": -0.1253607396767727,
+     "standardscaler__number_inpatient": 0.09303182113355442,
+     "standardscaler__number_diagnoses": -0.179035101827777
+    },
+    "average chance of the late route": 0.019175045532900507,
+    "usual penalty: training loss from the usual start, from the freed solution, average a": [
+     0.8684269609475752,
+     0.8662365153977462,
+     0.03715016393432028
+    ],
+    "nested": {
+     "inner log loss": {
+      "None": 0.8658542343737375,
+      "0.01": 0.8650391545332831,
+      "0.03": 0.8645313760716207,
+      "0.1": 0.8644530129853433
+     },
+     "chosen": "0.1",
+     "urgency without and with the route": [
+      0.4843243749710651,
+      0.4913409110449925
+     ]
+    }
+   },
+   "fold 2": {
+    "average a by destination": {
+     "died, hospice, unknown or other": 0.03332446784949435,
+     "home": 0.0020438442725221615,
+     "home with care": 0.0035979277486356764,
+     "nursing facility": 0.08351527453767744,
+     "other hospital": 0.12530357532897018,
+     "rehabilitation": 0.23733161694322338
+    },
+    "largest weights of the route": [
+     [
+      "onehotencoder__discharge_disposition_id_28",
+      2.7277421008457496
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_22",
+      2.1747784269954638
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_5",
+      1.554452999304241
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_2",
+      1.5388622230033744
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_infrequent_sklearn",
+      1.4336777318687752
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_3",
+      1.1982266286614427
+     ],
+     [
+      "onehotencoder__payer_code_?",
+      0.5237815017981421
+     ],
+     [
+      "onehotencoder__diag_1_V57",
+      0.33978011100562605
+     ],
+     [
+      "onehotencoder__diag_1_434",
+      0.3343823088229759
+     ],
+     [
+      "onehotencoder__admission_type_id_6",
+      0.30970409961494594
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_14",
+      0.2664185416307794
+     ],
+     [
+      "onehotencoder__insulin_Down",
+      0.2650947237652328
+     ],
+     [
+      "onehotencoder__admission_source_id_1",
+      0.2567201807690734
+     ],
+     [
+      "onehotencoder__admission_source_id_4",
+      0.2371913364656055
+     ],
+     [
+      "onehotencoder__weight_[100-125)",
+      0.2126743585948197
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_1",
+      -2.824524757220701
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_11",
+      -2.4963127080944454
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_6",
+      -2.3760138553195778
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_23",
+      -1.274522888456466
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_25",
+      -1.0129529216688062
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_13",
+      -0.7930274091617014
+     ],
+     [
+      "onehotencoder__admission_type_id_5",
+      -0.3829096571459008
+     ],
+     [
+      "onehotencoder__weight_?",
+      -0.2633181994764621
+     ],
+     [
+      "onehotencoder__diag_1_410",
+      -0.2603665614221998
+     ],
+     [
+      "onehotencoder__medical_specialty_Orthopedics-Reconstructive",
+      -0.26017175428975153
+     ]
+    ],
+    "weights of numbers in the route": {
+     "standardscaler__time_in_hospital": 0.01894055107076972,
+     "standardscaler__num_lab_procedures": -0.0511734116115405,
+     "standardscaler__num_procedures": -0.06568059682166727,
+     "standardscaler__num_medications": 0.06621527883976766,
+     "standardscaler__number_outpatient": -0.04201431459808363,
+     "standardscaler__number_emergency": -0.22297995858848443,
+     "standardscaler__number_inpatient": 0.0899927221520523,
+     "standardscaler__number_diagnoses": -0.1360777868636503
+    },
+    "average chance of the late route": 0.02410507326723968,
+    "usual penalty: training loss from the usual start, from the freed solution, average a": [
+     0.8682419140579253,
+     0.8658468914174382,
+     0.03628589590197507
+    ],
+    "nested": {
+     "inner log loss": {
+      "None": 0.8666696577592157,
+      "0.01": 0.8654908025129183,
+      "0.03": 0.8649509544370072,
+      "0.1": 0.86494606707969
+     },
+     "chosen": "0.1",
+     "urgency without and with the route": [
+      0.4838047700239933,
+      0.48794888937795644
+     ]
+    }
+   },
+   "fold 3": {
+    "average a by destination": {
+     "died, hospice, unknown or other": 0.034316125617815246,
+     "home": 0.0018197071228461803,
+     "home with care": 0.004191874505185685,
+     "nursing facility": 0.0876597999433019,
+     "other hospital": 0.12319800959897237,
+     "rehabilitation": 0.24029374127538677
+    },
+    "largest weights of the route": [
+     [
+      "onehotencoder__discharge_disposition_id_28",
+      2.6203908474654654
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_22",
+      2.2294384070294284
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_infrequent_sklearn",
+      1.6737621429287206
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_5",
+      1.519343218221635
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_2",
+      1.4370050614375498
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_3",
+      1.1983760835110782
+     ],
+     [
+      "onehotencoder__payer_code_?",
+      0.4857208912307032
+     ],
+     [
+      "onehotencoder__diag_1_V57",
+      0.33338969292603293
+     ],
+     [
+      "onehotencoder__admission_type_id_6",
+      0.32174556512947905
+     ],
+     [
+      "onehotencoder__diag_1_434",
+      0.28974185865098345
+     ],
+     [
+      "onehotencoder__diag_1_296",
+      0.2838378090451103
+     ],
+     [
+      "onehotencoder__insulin_Down",
+      0.25611872826444826
+     ],
+     [
+      "onehotencoder__admission_source_id_4",
+      0.23628085363279058
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_4",
+      0.22465140999291994
+     ],
+     [
+      "onehotencoder__weight_[100-125)",
+      0.22245851606785436
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_1",
+      -2.9676454534588035
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_11",
+      -2.5431305859558093
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_6",
+      -2.214613502956919
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_23",
+      -1.1520796759553982
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_25",
+      -1.1301208701111245
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_13",
+      -0.6982944081430483
+     ],
+     [
+      "onehotencoder__admission_type_id_5",
+      -0.41443904256122005
+     ],
+     [
+      "onehotencoder__diag_1_410",
+      -0.3018222416365271
+     ],
+     [
+      "onehotencoder__medical_specialty_Orthopedics-Reconstructive",
+      -0.2629471130962076
+     ],
+     [
+      "onehotencoder__diag_3_276",
+      -0.26237933883907066
+     ]
+    ],
+    "weights of numbers in the route": {
+     "standardscaler__time_in_hospital": 0.007925842369049706,
+     "standardscaler__num_lab_procedures": -0.015169458122432007,
+     "standardscaler__num_procedures": -0.09436382243321402,
+     "standardscaler__num_medications": 0.04083906022534713,
+     "standardscaler__number_outpatient": -0.07425431326809474,
+     "standardscaler__number_emergency": -0.15153172060726539,
+     "standardscaler__number_inpatient": 0.11171064178048828,
+     "standardscaler__number_diagnoses": -0.12047816572913586
+    },
+    "average chance of the late route": 0.027820778084830647,
+    "usual penalty: training loss from the usual start, from the freed solution, average a": [
+     0.8666894588698478,
+     0.8643375245673816,
+     0.037498202588463724
+    ],
+    "nested": {
+     "inner log loss": {
+      "None": 0.8650905780569184,
+      "0.01": 0.8641644369255737,
+      "0.03": 0.8637619211430918,
+      "0.1": 0.8636517456946653
+     },
+     "chosen": "0.1",
+     "urgency without and with the route": [
+      0.4731529434705793,
+      0.47445462235607755
+     ]
+    }
+   },
+   "fold 4": {
+    "average a by destination": {
+     "died, hospice, unknown or other": 0.03398940815733755,
+     "home": 0.001963081738155648,
+     "home with care": 0.0032683090585492003,
+     "nursing facility": 0.08225253655401803,
+     "other hospital": 0.12226708246373245,
+     "rehabilitation": 0.23014130982050013
+    },
+    "largest weights of the route": [
+     [
+      "onehotencoder__discharge_disposition_id_28",
+      2.6819904765322833
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_22",
+      2.1897466050049537
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_infrequent_sklearn",
+      1.7286805929100089
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_5",
+      1.6322718822671078
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_2",
+      1.4561724134368552
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_3",
+      1.166932957943579
+     ],
+     [
+      "onehotencoder__payer_code_?",
+      0.3791921153389023
+     ],
+     [
+      "onehotencoder__admission_type_id_6",
+      0.36048446218081565
+     ],
+     [
+      "onehotencoder__admission_source_id_4",
+      0.30005242755128364
+     ],
+     [
+      "onehotencoder__diag_1_V57",
+      0.27925704114695715
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_4",
+      0.2738570983826586
+     ],
+     [
+      "onehotencoder__diag_1_434",
+      0.267270708429441
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_14",
+      0.25527137762624313
+     ],
+     [
+      "onehotencoder__weight_[100-125)",
+      0.2514454406883063
+     ],
+     [
+      "onehotencoder__payer_code_UN",
+      0.2434297699688095
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_1",
+      -2.8645395736906503
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_11",
+      -2.507803247848645
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_6",
+      -2.4209637986764228
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_25",
+      -1.3141924971640278
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_23",
+      -1.0646829332163643
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_13",
+      -0.9607155278956696
+     ],
+     [
+      "onehotencoder__admission_type_id_5",
+      -0.35696736252022954
+     ],
+     [
+      "standardscaler__number_emergency",
+      -0.3407511676872465
+     ],
+     [
+      "onehotencoder__weight_?",
+      -0.3048580668458748
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_8",
+      -0.29586157897086884
+     ]
+    ],
+    "weights of numbers in the route": {
+     "standardscaler__time_in_hospital": 0.02228693398100023,
+     "standardscaler__num_lab_procedures": -0.06658419423040315,
+     "standardscaler__num_procedures": -0.03201248444898604,
+     "standardscaler__num_medications": 0.04348959751975209,
+     "standardscaler__number_outpatient": -0.03665381872953536,
+     "standardscaler__number_emergency": -0.3407511676872465,
+     "standardscaler__number_inpatient": 0.14600206854819123,
+     "standardscaler__number_diagnoses": -0.1284089394455999
+    },
+    "average chance of the late route": 0.02207528582279509,
+    "usual penalty: training loss from the usual start, from the freed solution, average a": [
+     0.8673281930982558,
+     0.8652540034940391,
+     0.03484662455839954
+    ],
+    "nested": {
+     "inner log loss": {
+      "None": 0.8648182752552745,
+      "0.01": 0.8639944607576601,
+      "0.03": 0.8634826680943587,
+      "0.1": 0.863444600450511
+     },
+     "chosen": "0.1",
+     "urgency without and with the route": [
+      0.4745193307537612,
+      0.47882579958315663
+     ]
+    }
+   },
+   "fold 5": {
+    "average a by destination": {
+     "died, hospice, unknown or other": 0.03638712224737329,
+     "home": 0.001789940791497246,
+     "home with care": 0.004836004318706959,
+     "nursing facility": 0.07915714872852733,
+     "other hospital": 0.12209957659992504,
+     "rehabilitation": 0.23188191034286237
+    },
+    "largest weights of the route": [
+     [
+      "onehotencoder__discharge_disposition_id_28",
+      2.6330964271304818
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_15",
+      2.156192231491183
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_22",
+      1.9865738738055299
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_2",
+      1.372012437313676
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_5",
+      1.24205489446032
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_3",
+      0.9601052369102491
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_infrequent_sklearn",
+      0.6397596531836502
+     ],
+     [
+      "onehotencoder__payer_code_?",
+      0.4485643185414997
+     ],
+     [
+      "onehotencoder__admission_type_id_6",
+      0.34047560783075587
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_8",
+      0.3273054295259483
+     ],
+     [
+      "onehotencoder__diag_1_434",
+      0.31588504846940996
+     ],
+     [
+      "onehotencoder__diag_1_V57",
+      0.30199975533040596
+     ],
+     [
+      "onehotencoder__admission_source_id_4",
+      0.28798698865416583
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_14",
+      0.2688456175024901
+     ],
+     [
+      "onehotencoder__weight_[100-125)",
+      0.2338405656987736
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_1",
+      -3.0956382418629573
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_11",
+      -2.614578413249514
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_6",
+      -2.2901037775913933
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_25",
+      -1.2035220215259783
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_13",
+      -1.1946289398678827
+     ],
+     [
+      "onehotencoder__discharge_disposition_id_23",
+      -1.104109028429085
+     ],
+     [
+      "onehotencoder__admission_type_id_5",
+      -0.3591969755825451
+     ],
+     [
+      "onehotencoder__medical_specialty_Orthopedics-Reconstructive",
+      -0.3576699009254245
+     ],
+     [
+      "standardscaler__number_emergency",
+      -0.2961296864645219
+     ],
+     [
+      "onehotencoder__diag_1_410",
+      -0.2791993414951083
+     ]
+    ],
+    "weights of numbers in the route": {
+     "standardscaler__time_in_hospital": 0.04177998358822459,
+     "standardscaler__num_lab_procedures": -0.07351188738295253,
+     "standardscaler__num_procedures": -0.03695637100556949,
+     "standardscaler__num_medications": 0.050778893286048406,
+     "standardscaler__number_outpatient": -0.030084308622557482,
+     "standardscaler__number_emergency": -0.2961296864645219,
+     "standardscaler__number_inpatient": 0.11029263653526705,
+     "standardscaler__number_diagnoses": -0.09294378355410735
+    },
+    "average chance of the late route": 0.021622486815732388,
+    "usual penalty: training loss from the usual start, from the freed solution, average a": [
+     0.8676473349220903,
+     0.8656396685121552,
+     0.03560610787377486
+    ],
+    "nested": {
+     "inner log loss": {
+      "None": 0.8660405041193067,
+      "0.01": 0.8651907194920424,
+      "0.03": 0.864681654098857,
+      "0.1": 0.86454245234024
+     },
+     "chosen": "0.1",
+     "urgency without and with the route": [
+      0.47645792571435636,
+      0.4761966704776963
+     ]
+    }
+   }
+  },
+  "scores": {
+   "two questions, no route": {
+    "log loss": {
+     "average": 0.8704569515899406,
+     "minus two questions, no route": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6777803090623717,
+     "minus two questions, no route": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6226423062480955,
+     "minus two questions, no route": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.4760465314775198,
+     "minus two questions, no route": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "early route, freed": {
+    "log loss": {
+     "average": 0.8681925773302173,
+     "minus two questions, no route": -0.0022643742597233006,
+     "minus, by fold": [
+      -0.00234,
+      -0.00154,
+      -0.00183,
+      -0.00242,
+      -0.00319
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6847556849891793,
+     "minus two questions, no route": 0.006975375926807481,
+     "minus, by fold": [
+      0.00569,
+      0.00525,
+      0.00725,
+      0.00744,
+      0.00924
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6291106030393101,
+     "minus two questions, no route": 0.006468296791214722,
+     "minus, by fold": [
+      0.00694,
+      0.0044,
+      0.00525,
+      0.00609,
+      0.00967
+     ]
+    },
+    "urgency": {
+     "average": 0.4783568032698874,
+     "minus two questions, no route": 0.002310271792367602,
+     "minus, by fold": [
+      0.00613,
+      -0.00136,
+      0.00266,
+      0.00244,
+      0.00168
+     ]
+    }
+   },
+   "no route, two questions freed": {
+    "log loss": {
+     "average": 0.8687162158439605,
+     "minus two questions, no route": -0.0017407357459801487,
+     "minus, by fold": [
+      -0.00245,
+      -0.00164,
+      -0.00124,
+      -0.00121,
+      -0.00217
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6791272273802089,
+     "minus two questions, no route": 0.0013469183178371757,
+     "minus, by fold": [
+      0.00169,
+      0.00163,
+      0.002,
+      -0.0004,
+      0.00181
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6230095334518068,
+     "minus two questions, no route": 0.0003672272037114066,
+     "minus, by fold": [
+      0.00146,
+      -0.00062,
+      0.00075,
+      -0.00137,
+      0.00161
+     ]
+    },
+    "urgency": {
+     "average": 0.4760945742198136,
+     "minus two questions, no route": 4.804274229390782e-05,
+     "minus, by fold": [
+      0.00126,
+      0.00013,
+      -0.00016,
+      -0.00168,
+      0.00069
+     ]
+    }
+   },
+   "late route, freed": {
+    "log loss": {
+     "average": 0.8702435662168222,
+     "minus two questions, no route": -0.0002133853731183244,
+     "minus, by fold": [
+      -0.00059,
+      -0.00015,
+      -0.00034,
+      -0.00013,
+      0.00014
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6775003766287029,
+     "minus two questions, no route": -0.00027993243366881694,
+     "minus, by fold": [
+      -0.00024,
+      0.0002,
+      -0.00056,
+      -0.00049,
+      -0.0003
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6227545151162736,
+     "minus two questions, no route": 0.00011220886817822073,
+     "minus, by fold": [
+      0.00159,
+      0.0008,
+      -0.00031,
+      -0.00162,
+      0.0001
+     ]
+    },
+    "urgency": {
+     "average": 0.47451095022683826,
+     "minus two questions, no route": -0.0015355812506814947,
+     "minus, by fold": [
+      -0.00029,
+      -0.00505,
+      -0.00081,
+      -0.00103,
+      -0.0005
+     ]
+    }
+   },
+   "early route, only destination freed": {
+    "log loss": {
+     "average": 0.8681803575503004,
+     "minus two questions, no route": -0.0022765940396400675,
+     "minus, by fold": [
+      -0.00233,
+      -0.00154,
+      -0.00183,
+      -0.00248,
+      -0.00322
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6848694691877079,
+     "minus two questions, no route": 0.007089160125336136,
+     "minus, by fold": [
+      0.00571,
+      0.00532,
+      0.00727,
+      0.00776,
+      0.00938
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6292729431611253,
+     "minus two questions, no route": 0.0066306369130299855,
+     "minus, by fold": [
+      0.00694,
+      0.00448,
+      0.00526,
+      0.00652,
+      0.00995
+     ]
+    },
+    "urgency": {
+     "average": 0.47787488355437135,
+     "minus two questions, no route": 0.0018283520768516692,
+     "minus, by fold": [
+      0.00611,
+      -0.00379,
+      0.00227,
+      0.00259,
+      0.00197
+     ]
+    }
+   },
+   "early route, usual penalty C 0.1, started at the freed solution": {
+    "log loss": {
+     "average": 0.8687894378588055,
+     "minus two questions, no route": -0.0016675137311350063,
+     "minus, by fold": [
+      -0.00166,
+      -0.0009,
+      -0.00107,
+      -0.00219,
+      -0.00253
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6832636257268027,
+     "minus two questions, no route": 0.005483316664430959,
+     "minus, by fold": [
+      0.00366,
+      0.00357,
+      0.00526,
+      0.00709,
+      0.00784
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6282796922821594,
+     "minus two questions, no route": 0.005637386034063985,
+     "minus, by fold": [
+      0.00551,
+      0.00323,
+      0.00422,
+      0.00618,
+      0.00903
+     ]
+    },
+    "urgency": {
+     "average": 0.47775640117335405,
+     "minus two questions, no route": 0.0017098696958342762,
+     "minus, by fold": [
+      0.00399,
+      -0.00425,
+      0.00179,
+      0.00384,
+      0.00318
+     ]
+    }
+   },
+   "product, no route": {
+    "log loss": {
+     "average": 0.8646967784443774,
+     "minus product, no route": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6815066183513716,
+     "minus product, no route": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6226430225005715,
+     "minus product, no route": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "urgency": {
+     "average": 0.4783970749112004,
+     "minus product, no route": 0.0,
+     "minus, by fold": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "product with a route chosen on inner splits": {
+    "log loss": {
+     "average": 0.8628449933752436,
+     "minus product, no route": -0.0018517850691339266,
+     "minus, by fold": [
+      -0.00214,
+      -0.00126,
+      -0.00168,
+      -0.00197,
+      -0.00221
+     ]
+    },
+    "ROC-AUC <30": {
+     "average": 0.6869168479688502,
+     "minus product, no route": 0.005410229617478635,
+     "minus, by fold": [
+      0.00469,
+      0.00433,
+      0.00625,
+      0.00524,
+      0.00655
+     ]
+    },
+    "<30 against >30": {
+     "average": 0.6300609939498827,
+     "minus product, no route": 0.007417971449311178,
+     "minus, by fold": [
+      0.0062,
+      0.00688,
+      0.00758,
+      0.00621,
+      0.01021
+     ]
+    },
+    "urgency": {
+     "average": 0.4820071203878046,
+     "minus product, no route": 0.0036100454766041733,
+     "minus, by fold": [
+      0.00498,
+      0.00311,
+      0.00313,
+      0.00448,
+      0.00235
+     ]
+    }
+   }
+  },
+  "saved models": {
+   "product with corrections by destination for when": {
+    "ROC-AUC <30 and urgency, by fold": [
+     [
+      0.6967836058797807,
+      0.49077887333423037
+     ],
+     [
+      0.6918233770319125,
+      0.482270517416249
+     ],
+     [
+      0.670222829004546,
+      0.47136440555183207
+     ],
+     [
+      0.6825377628647626,
+      0.4758578300013449
+     ],
+     [
+      0.6867194391289773,
+      0.4766006707150458
+     ]
+    ]
+   },
+   "corrections by destination for both questions": {
+    "ROC-AUC <30 and urgency, by fold": [
+     [
+      0.6977835784598982,
+      0.4916514361818631
+     ],
+     [
+      0.6902137693420429,
+      0.47909418258999487
+     ],
+     [
+      0.6708155244013527,
+      0.4719946014667537
+     ],
+     [
+      0.6811458674166994,
+      0.47646713533593604
+     ],
+     [
+      0.6868072389871274,
+      0.4773394244591793
+     ]
+    ]
+   }
+  },
+  "slopes reproduced": {
+   "whether": {
+    "two questions, no route": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 507.8809014797302,
+     "by column": {
+      "earlier inpatient visits (log)": 131.82791042404082,
+      "earlier emergency visits (log)": 36.89472148353838,
+      "earlier outpatient visits (log)": 16.570543186896217,
+      "days in hospital": 11.60053514594028,
+      "number of diagnoses": 40.90483305317855,
+      "medications": 15.504430649889413,
+      "procedures": 8.399192732585679,
+      "lab tests": 14.118051021205032,
+      "age": 92.74900262809376,
+      "admitted as emergency": 4.5502302424086745,
+      "planned admission (elective)": 17.91160796254181,
+      "came from another facility": 29.77541153319026,
+      "insulin changed": 17.827544612728055,
+      "payer not recorded": 49.13924183801366,
+      "specialty not recorded": 20.10764496547953
+     },
+     "by destination": {
+      "home": 160.72428819246622,
+      "home with care": 53.93606438508706,
+      "nursing facility": 136.90900861291843,
+      "rehabilitation": 48.087865554144116,
+      "other hospital": 51.88893954486885,
+      "died, hospice, unknown or other": 56.33473519024547
+     },
+     "share of differences from home reproduced": 0.34718735661471267,
+     "weighted correlation with differences from home": 0.798609040298947
+    },
+    "early route, freed": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 429.2182978708373,
+     "by column": {
+      "earlier inpatient visits (log)": 117.83268647542351,
+      "earlier emergency visits (log)": 26.167694661182242,
+      "earlier outpatient visits (log)": 16.466719080311627,
+      "days in hospital": 12.381685811794975,
+      "number of diagnoses": 19.602471034510806,
+      "medications": 14.52639051963037,
+      "procedures": 9.436375105982972,
+      "lab tests": 13.191536391641904,
+      "age": 88.42163374425638,
+      "admitted as emergency": 2.661641995184064,
+      "planned admission (elective)": 6.224333774375401,
+      "came from another facility": 21.682511545877343,
+      "insulin changed": 16.136962429149186,
+      "payer not recorded": 46.37889816482516,
+      "specialty not recorded": 18.10675713669136
+     },
+     "by destination": {
+      "home": 150.14955482359082,
+      "home with care": 47.27596188677547,
+      "nursing facility": 114.38636634506909,
+      "rehabilitation": 24.541882144124507,
+      "other hospital": 34.90704478047875,
+      "died, hospice, unknown or other": 57.957487890798646
+     },
+     "share of differences from home reproduced": 0.4158542966098253,
+     "weighted correlation with differences from home": 0.8510258298078278
+    },
+    "no route, two questions freed": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 462.7520112607802,
+     "by column": {
+      "earlier inpatient visits (log)": 126.2899702665465,
+      "earlier emergency visits (log)": 36.87085246744049,
+      "earlier outpatient visits (log)": 14.347108212403263,
+      "days in hospital": 11.53829265875266,
+      "number of diagnoses": 42.17594486454101,
+      "medications": 14.639263698252783,
+      "procedures": 7.527590339496534,
+      "lab tests": 13.754890316373372,
+      "age": 75.33335748098298,
+      "admitted as emergency": 4.705264276329834,
+      "planned admission (elective)": 17.97698981943313,
+      "came from another facility": 30.254317739398783,
+      "insulin changed": 18.029702432158803,
+      "payer not recorded": 28.672528875655246,
+      "specialty not recorded": 20.635937813014824
+     },
+     "by destination": {
+      "home": 138.4411293514232,
+      "home with care": 54.81917664774368,
+      "nursing facility": 146.28028605649294,
+      "rehabilitation": 48.459724031529035,
+      "other hospital": 51.51674928307261,
+      "died, hospice, unknown or other": 23.23494589051881
+     },
+     "share of differences from home reproduced": 0.43371776606424645,
+     "weighted correlation with differences from home": 0.7683733458321904
+    },
+    "late route, freed": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 511.44053098433943,
+     "by column": {
+      "earlier inpatient visits (log)": 133.23085854914822,
+      "earlier emergency visits (log)": 37.69021011503599,
+      "earlier outpatient visits (log)": 17.267529791974123,
+      "days in hospital": 11.999315262656648,
+      "number of diagnoses": 41.78812112320854,
+      "medications": 16.726541115191697,
+      "procedures": 5.876899101157448,
+      "lab tests": 14.031135137577191,
+      "age": 94.32367579394418,
+      "admitted as emergency": 4.331487637377423,
+      "planned admission (elective)": 17.73358126602746,
+      "came from another facility": 30.527601102927665,
+      "insulin changed": 17.707919855516636,
+      "payer not recorded": 48.60831950077929,
+      "specialty not recorded": 19.59733563181693
+     },
+     "by destination": {
+      "home": 167.09206362615436,
+      "home with care": 58.29545568882955,
+      "nursing facility": 135.0403824793297,
+      "rehabilitation": 46.03614757836006,
+      "other hospital": 48.719300234445605,
+      "died, hospice, unknown or other": 56.25718137722017
+     },
+     "share of differences from home reproduced": 0.3479781652320926,
+     "weighted correlation with differences from home": 0.7923203448393551
+    },
+    "early route, only destination freed": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 429.7564701243135,
+     "by column": {
+      "earlier inpatient visits (log)": 117.0868145453846,
+      "earlier emergency visits (log)": 27.147461018620795,
+      "earlier outpatient visits (log)": 16.48697308740647,
+      "days in hospital": 12.32452710586907,
+      "number of diagnoses": 20.05991630729962,
+      "medications": 14.564924452020321,
+      "procedures": 9.293879522598699,
+      "lab tests": 13.285956661809333,
+      "age": 88.48305486218241,
+      "admitted as emergency": 2.6545782266287996,
+      "planned admission (elective)": 6.171878351506158,
+      "came from another facility": 21.638687382824504,
+      "insulin changed": 16.081197297484522,
+      "payer not recorded": 46.21255388937247,
+      "specialty not recorded": 18.264067413305817
+     },
+     "by destination": {
+      "home": 150.1763094963188,
+      "home with care": 47.29868529612175,
+      "nursing facility": 114.67141889255672,
+      "rehabilitation": 25.07099482671256,
+      "other hospital": 34.77341840708442,
+      "died, hospice, unknown or other": 57.765643205519325
+     },
+     "share of differences from home reproduced": 0.4152512188438993,
+     "weighted correlation with differences from home": 0.8515259098949032
+    }
+   },
+   "when": {
+    "two questions, no route": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 249.7134153532172,
+     "by column": {
+      "earlier inpatient visits (log)": 25.40946651948423,
+      "earlier emergency visits (log)": 20.950521166906885,
+      "earlier outpatient visits (log)": 8.040510923108423,
+      "days in hospital": 16.797721624092425,
+      "number of diagnoses": 21.084492997544917,
+      "medications": 7.581739257065389,
+      "procedures": 9.371628940795915,
+      "lab tests": 3.170491093439695,
+      "age": 12.657255451320777,
+      "admitted as emergency": 11.746769320601505,
+      "planned admission (elective)": 25.700710513075535,
+      "came from another facility": 17.90776584587917,
+      "insulin changed": 9.198416134016771,
+      "payer not recorded": 49.448597022364375,
+      "specialty not recorded": 10.647328543521164
+     },
+     "by destination": {
+      "home": 32.41466309193625,
+      "home with care": 29.7643986884021,
+      "nursing facility": 68.65107386311007,
+      "rehabilitation": 46.54864001586035,
+      "other hospital": 53.39275201129413,
+      "died, hospice, unknown or other": 18.941887682614272
+     },
+     "share of differences from home reproduced": 0.10434641711021708,
+     "weighted correlation with differences from home": 0.5569303446172436
+    },
+    "early route, freed": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 160.1434099542352,
+     "by column": {
+      "earlier inpatient visits (log)": 3.8552525331205136,
+      "earlier emergency visits (log)": 17.380482678248057,
+      "earlier outpatient visits (log)": 8.431684047161072,
+      "days in hospital": 17.389193279110135,
+      "number of diagnoses": 10.820837114807329,
+      "medications": 8.029632409437776,
+      "procedures": 9.704467763709328,
+      "lab tests": 4.4150549229063945,
+      "age": 13.74997373504166,
+      "admitted as emergency": 5.17906916480958,
+      "planned admission (elective)": 11.392820899447313,
+      "came from another facility": 18.043585181409664,
+      "insulin changed": 8.979656540395075,
+      "payer not recorded": 12.791794537191366,
+      "specialty not recorded": 9.97990514743993
+     },
+     "by destination": {
+      "home": 15.796456481979973,
+      "home with care": 22.772589331932288,
+      "nursing facility": 35.39572923744528,
+      "rehabilitation": 26.751061300386908,
+      "other hospital": 36.16374596819553,
+      "died, hospice, unknown or other": 23.263827634295208
+     },
+     "share of differences from home reproduced": 0.5118621468933081,
+     "weighted correlation with differences from home": 0.7036024806972317
+    },
+    "no route, two questions freed": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 249.27712433524897,
+     "by column": {
+      "earlier inpatient visits (log)": 25.718185591033084,
+      "earlier emergency visits (log)": 21.331829401077563,
+      "earlier outpatient visits (log)": 8.244368868478066,
+      "days in hospital": 17.004613751892297,
+      "number of diagnoses": 21.83526717561752,
+      "medications": 7.5071783596336825,
+      "procedures": 8.90725187958874,
+      "lab tests": 3.0745196639519277,
+      "age": 12.694606720583879,
+      "admitted as emergency": 11.326993294099134,
+      "planned admission (elective)": 25.242792270507454,
+      "came from another facility": 17.769775065236416,
+      "insulin changed": 10.225964117346521,
+      "payer not recorded": 49.50237016902755,
+      "specialty not recorded": 8.89140800717515
+     },
+     "by destination": {
+      "home": 33.0849626662187,
+      "home with care": 28.82156114306683,
+      "nursing facility": 69.40445935062802,
+      "rehabilitation": 46.61724177391728,
+      "other hospital": 54.880938806576935,
+      "died, hospice, unknown or other": 16.467960594841212
+     },
+     "share of differences from home reproduced": 0.1155180751382342,
+     "weighted correlation with differences from home": 0.47380925512742605
+    },
+    "late route, freed": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 246.5346976227794,
+     "by column": {
+      "earlier inpatient visits (log)": 24.749313100512925,
+      "earlier emergency visits (log)": 20.458365485795312,
+      "earlier outpatient visits (log)": 8.23011132178469,
+      "days in hospital": 15.537781062978764,
+      "number of diagnoses": 20.001313767689247,
+      "medications": 7.438588870491564,
+      "procedures": 6.16375431683948,
+      "lab tests": 3.0860613825047416,
+      "age": 12.307158530844445,
+      "admitted as emergency": 11.791580928479018,
+      "planned admission (elective)": 25.632721274175037,
+      "came from another facility": 19.254322889943353,
+      "insulin changed": 9.461015275456205,
+      "payer not recorded": 51.8673498032417,
+      "specialty not recorded": 10.555259612042885
+     },
+     "by destination": {
+      "home": 31.309767488603608,
+      "home with care": 27.947802083444518,
+      "nursing facility": 68.68417246319733,
+      "rehabilitation": 47.62516930684299,
+      "other hospital": 52.42550249028862,
+      "died, hospice, unknown or other": 18.542283790402294
+     },
+     "share of differences from home reproduced": 0.1146833063411722,
+     "weighted correlation with differences from home": 0.53493576939975
+    },
+    "early route, only destination freed": {
+     "sum of squared distances in standard errors, 15 columns x 6 kinds of destination = 90 slopes": 158.60947405383695,
+     "by column": {
+      "earlier inpatient visits (log)": 4.381634022945504,
+      "earlier emergency visits (log)": 16.54283456691459,
+      "earlier outpatient visits (log)": 8.390070868409198,
+      "days in hospital": 17.239688521007388,
+      "number of diagnoses": 10.467601468725846,
+      "medications": 7.799928781578025,
+      "procedures": 9.753588241021005,
+      "lab tests": 4.293421101257736,
+      "age": 13.789988742606287,
+      "admitted as emergency": 5.092578231780719,
+      "planned admission (elective)": 11.453572665171052,
+      "came from another facility": 18.023750581539765,
+      "insulin changed": 8.948430396048668,
+      "payer not recorded": 12.436508768491839,
+      "specialty not recorded": 9.995877096339317
+     },
+     "by destination": {
+      "home": 15.721804631426236,
+      "home with care": 22.708463006043523,
+      "nursing facility": 33.62338710558467,
+      "rehabilitation": 27.759418341174733,
+      "other hospital": 35.58345431346061,
+      "died, hospice, unknown or other": 23.212946656147153
+     },
+     "share of differences from home reproduced": 0.5138126625379777,
+     "weighted correlation with differences from home": 0.7063016341486221
+    }
+   }
+  },
+  "cells that truly reverse": {
+   "whether": {
+    "cells (column, destination number, difference from home)": [
+     [
+      "earlier outpatient visits (log)",
+      5,
+      -0.13272000635065778
+     ],
+     [
+      "days in hospital",
+      2,
+      -0.08294307095150216
+     ],
+     [
+      "number of diagnoses",
+      3,
+      -0.24606457430111722
+     ],
+     [
+      "medications",
+      1,
+      -0.08110252557469697
+     ],
+     [
+      "medications",
+      5,
+      -0.09503889642294806
+     ],
+     [
+      "procedures",
+      2,
+      0.058286161032448394
+     ],
+     [
+      "lab tests",
+      1,
+      -0.06586295039280515
+     ],
+     [
+      "lab tests",
+      2,
+      -0.047283960019533125
+     ],
+     [
+      "lab tests",
+      5,
+      -0.11479668804616136
+     ],
+     [
+      "age",
+      2,
+      -0.29298316319788364
+     ],
+     [
+      "age",
+      5,
+      -0.45525481628817666
+     ],
+     [
+      "planned admission (elective)",
+      3,
+      0.4021515906688645
+     ],
+     [
+      "came from another facility",
+      4,
+      0.8589027192652696
+     ],
+     [
+      "payer not recorded",
+      1,
+      -0.22739057598308932
+     ]
+    ],
+    "two questions, no route": 0.35971716480943317,
+    "early route, freed": 0.40265209589881384,
+    "no route, two questions freed": 0.4304470834429535,
+    "late route, freed": 0.35796004123095554,
+    "early route, only destination freed": 0.4021240283655434
+   },
+   "when": {
+    "cells (column, destination number, difference from home)": [
+     [
+      "earlier emergency visits (log)",
+      3,
+      -0.4303497298969675
+     ],
+     [
+      "earlier outpatient visits (log)",
+      5,
+      0.15255622670158814
+     ],
+     [
+      "days in hospital",
+      1,
+      -0.15153120261720807
+     ],
+     [
+      "days in hospital",
+      4,
+      -0.15933214281071015
+     ],
+     [
+      "number of diagnoses",
+      2,
+      -0.14134940203183757
+     ],
+     [
+      "number of diagnoses",
+      3,
+      -0.2030656465198696
+     ],
+     [
+      "procedures",
+      1,
+      0.12408393009332389
+     ],
+     [
+      "age",
+      5,
+      0.1487260991798406
+     ],
+     [
+      "admitted as emergency",
+      2,
+      0.23529860342251482
+     ],
+     [
+      "admitted as emergency",
+      5,
+      0.32967155987831875
+     ],
+     [
+      "insulin changed",
+      2,
+      -0.17631844021578938
+     ],
+     [
+      "payer not recorded",
+      2,
+      0.4661119647798583
+     ],
+     [
+      "payer not recorded",
+      4,
+      0.5738605516277971
+     ],
+     [
+      "specialty not recorded",
+      3,
+      0.4183786002003425
+     ]
+    ],
+    "two questions, no route": 0.08193042093096177,
+    "early route, freed": 0.4651730438845695,
+    "no route, two questions freed": 0.1000686024787584,
+    "late route, freed": 0.08655590918152493,
+    "early route, only destination freed": 0.46020786143662007
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

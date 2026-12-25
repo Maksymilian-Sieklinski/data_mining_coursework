@@ -4986,7 +4986,7 @@ Macro-F1: 0.457. Accuracy: 0.523.
 
 ### Status
 - **Prediction: Supported.** ROC-AUC of `<30` changed by -0.005 to +0.001, never reaching +0.002.
-- **Reason: Confirmed.** Mixing helps the number of diagnoses a little, not earlier visits, whose corrections repair about twice as much log loss.
+- **Reason: Partly confirmed.** Mixing cannot make the effect of earlier visits on whether fade; for when it can, as the verifier showed.
 
 ### Explanation
 - Reason 1: mixing can bend the effect of the number of diagnoses, but not the fading effect of earlier inpatient visits.
@@ -5009,7 +5009,15 @@ Macro-F1: 0.457. Accuracy: 0.523.
 - Against corrections per destination, ROC-AUC of `<30` is lower on every fold (average -0.0071).
 
 ### Verified
-Not verified yet, because the session ended. A verifier must check this before the mixture is given up for good.
+**Does not hold** as a reason to give up the idea. The numbers above are right, but they are about this form of the mixture only.
+- Scripts: `verifications/two_hidden_routes_give_no_gain__by_wider_penalties_and_labels_simulated_from_two_routes.py`, `verifications/two_hidden_routes_give_no_gain__by_a_mixture_that_contains_two_separate_questions.py`, `verifications/two_hidden_routes_give_no_gain__by_controls_for_the_freed_planned_route_and_nested_selection.py`.
+- This form really gains nothing: with C of relapse from 0.003 to 1 and the usual penalty, ROC-AUC of `<30` stays below two separate questions on average (-0.0007 at best). The edge of the range was not the cause, and likelihood and gradient are correct.
+- Why it failed: one clock forces the early share of relapses to follow from their risk. A mixture in which early relapse has its own weights contains two separate questions as a special case.
+- With the usual penalty and start its planned route falls to 0, a poor local optimum: started from the solution of the freed route, the training loss is lower on every fold (0.8662 against 0.8684 on fold 1).
+- With numbers and destination nearly unpenalised in the route, ROC-AUC of `<30` rises by 0.0070 (0.0053 to 0.0092). The same freedom without a route gives 0.0014, and a route that is always late -0.0003.
+- Added to the product of two chances, with C chosen on inner splits, it gives +0.0054 (0.0043 to 0.0066). Urgency rises from 0.4785 to 0.4818, but on 4 of 5 folds: no clear difference.
+- It reproduces 0.51 of how effects on when differ from home, against 0.10 for two separate questions, but only 0.42 against 0.35 for whether.
+- Uncertain: whether the route is planned care. Its average chance is 0.002 at home and 0.23 after rehabilitation, so a plain extra chance per destination may do as well. C of the route was at its upper edge in all folds.
 
 ### Ideas this raises
 - A hidden part that lowers returning instead of making it early (tested below).
@@ -5180,3 +5188,167 @@ Not needed so far. Needed if this supports the choice of the final model.
 - This product for whether, with corrections of the administrative columns per destination for when: each is the better one of the two models at its question.
 - Let patients known to have died teach the reach part directly.
 - The product for when too: inside `explain` it gave log loss of when 0.5348 against 0.5352, so little is expected.
+
+## product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2 (penalties), 3 (logistic regression, maximum likelihood, cut-offs), 5 (model selection), 9 (random starting weights)
+**Compared with:**
+- logistic_regression_for_staying_within_reach_times_logistic_regression_for_relapse_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+- logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Direction:** Two routes back to hospital
+**Researcher was in:** FOCUS
+**Motivated by:** the first compared experiment: the product of two chances is the better model of whether (log loss 0.6184 against 0.6202 for corrections by destination) but explains nothing about when. Corrections are the better model of when (0.5321 against 0.5352). Using both together is the open question of the direction. It comes before asking what the hidden part is, because a part that adds nothing to the best model of when would matter less.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold than that of both compared models.
+- Why we expect it: (1) the two repairs concern separate questions, so together they keep at least 80% of the sum of what each gains alone. (2) For whether, corrections by destination are a noisy copy of the product, so they have little to add once the product is there.
+- What result would prove it wrong: ROC-AUC of `<30` equal to or lower than one of the two on any fold. Reason 1 is wrong if less than 80% of the sum is kept on average. Reason 2 is wrong if adding corrections to both parts of the product lowers the log loss of whether by half or more of what they gain over one logistic regression.
+
+### Setup
+- Input features: all columns. Numbers are standardised, text and codes are one-hot. `?` is a category, and values under 50 rows are merged. The model of when also gets copies of chosen columns for each kind of destination.
+- Model: P(return) = sigmoid(e1) x sigmoid(e2). A logistic regression on returning patients, with corrections by destination, gives the early share.
+- Training choices: maximum likelihood by L-BFGS with an L2 penalty. The options for when are exactly those of the second compared model, so only whether differs from it. Against the first compared model two things differ: the corrections, and choosing each question by its own log loss instead of jointly by urgency. The check "product, when uncorrected" in `explain` is chosen the same way as this model.
+- Rows used: all; the model of when uses returning patients.
+- **Repeated run:** the first run showed a surprise (whether is answered better, but `<30` is not ranked better). Two checks were added to `explain` and the experiment was run again. Nothing else changed.
+
+### Model selection
+- What was being chosen: C of the product; corrected columns, their freedom and C for when; class factors.
+- Values tried: C of the product 0.01, 0.03, 0.1, 0.3 (0.1 was at the edge before). For when: none, administrative, all others or everything, with freedom 0.1, 0.3, 1, 3 and C 0.01, 0.03.
+- How the winner was picked: inner log loss of each question on 3 splits; factors by inner urgency.
+- Winner in each of the 5 folds: C of the product 0.1 on all folds, now inside the range. When: administrative columns with freedom 3 on folds 1, 3, 4 and 5, everything with freedom 0.3 on fold 2, always C 0.03. Factors for `>30`: 1.49, 1.53, 1.42, 1.49, 1.45. Factors for `<30`: 4.37, 4.37, 3.96, 4.16, 4.16.
+- C 0.03 for when and freedom 3 are at the edge of the inherited grid. That grid was kept so that only one thing changes.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.479 | 0.491 | 0.482 | 0.471 | 0.476 | 0.477 |
+| Urgency score, training | 0.500 | - | - | - | - | - |
+| Urgency score minus `logistic_regression_for_staying_within_reach_times_logistic_regression_for_relapse_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.007 | -0.002 | -0.003 | +0.002 | -0.000 |
+| Urgency score minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.001 | +0.003 | -0.001 | -0.001 | -0.001 |
+| ROC-AUC <30, validation | 0.686 | 0.697 | 0.692 | 0.670 | 0.683 | 0.687 |
+| ROC-AUC <30, training | 0.709 | - | - | - | - | - |
+| ROC-AUC <30 minus `logistic_regression_for_staying_within_reach_times_logistic_regression_for_relapse_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.009 | +0.002 | +0.004 | +0.004 | +0.005 |
+| ROC-AUC <30 minus `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.001 | +0.002 | -0.001 | +0.001 | -0.000 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.689 | 0.618 | 0.652 | - | 0.707 |
+| >30 | 0.473 | 0.448 | 0.460 | - | 0.668 |
+| <30 | 0.223 | 0.370 | 0.278 | 0.327 | 0.686 |
+
+Macro-F1: 0.463. Accuracy: 0.531.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,517 | 12,424 | 6,414 |
+| >30 | 10,869 | 14,319 | 6,801 |
+| <30 | 2,916 | 3,534 | 3,795 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` beats the product alone on all folds, but corrections for both questions on only 2 of 5.
+- **Reason: Confirmed.** The two gains add up to 92% of their sum, and corrections add little to the product on whether.
+
+### Explanation
+- Differences in ROC-AUC of `<30`: against the product alone +0.0086, +0.0019, +0.0041, +0.0040, +0.0047. Against corrections for both -0.0010, +0.0016, -0.0006, +0.0014, -0.0001 (average +0.0003). Urgency: no clear difference from either (+0.0009 and +0.0001 on average, folds disagree).
+- Reason 1: the repairs do not compete.
+  Test: each repair alone, both and neither, all chosen the same way.
+  Result: confirmed. ROC-AUC of `<30` is 0.6777 with neither, 0.6815 with the product, 0.6825 with corrections for when and 0.6856 with both. The gains are 0.0038, 0.0048 and 0.0079, so 92% of the sum is kept.
+- Reason 2: corrections have little to add to the product on whether.
+  Test: add corrections of every column to both parts.
+  Result: confirmed by the stated limit. Log loss of whether falls from 0.62326 to 0.62020 when corrections are added to one logistic regression, but only from 0.61807 to 0.61731 when they are added to the product. That is 25% of their gain, or 34% with a stronger penalty (0.61703). It is a small addition, not zero.
+- **Surprise: whether is answered better than by corrections (0.6181 against 0.6202, better on every fold), so why is `<30` not ranked better?**
+  - Where the gain lands: mostly on patients who return late. ROC-AUC of `>30` against NO rises from 0.7000 to 0.7026, `<30` against NO only from 0.7431 to 0.7441. `<30` against `>30` cannot change, because both use the same model of when.
+  - **It loses after transfers what it gains at home:** rejected as the main reason. Inside destinations the pattern exists: at home 0.6739 against 0.6728, after rehabilitation 0.6240 against 0.6365, at another hospital 0.6908 against 0.6975. But using the product at home and corrections elsewhere gives 0.6858 against 0.6856 for the product everywhere, and it is better on only 2 of 5 folds.
+  - **It lacks how the way of recording changes by destination:** rejected. At C a third of the chosen one, correcting only administrative columns in the product raises ROC-AUC of `<30` from 0.6853 to 0.6859. Correcting only all other columns (illness, treatment, history, patient) raises it to 0.6864, and everything to 0.6866. What the product misses is more in the signs of illness.
+- Overfitting: training urgency is 0.500 against 0.479 in validation, and training ROC-AUC of `<30` is 0.706 to 0.712 per fold.
+- Margin: the accuracy difference to corrections for both (0.531 against 0.533) is far below the margin of 0.014.
+
+### Verified
+Not needed.
+
+### Ideas this raises
+- Correct both parts of the product as an experiment of its own. In `explain` this ranked `<30` above corrections for both on every fold (+0.0004 to +0.0030), but above this model on only 4 of 5.
+
+## product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_and_relapse_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_and_relapse_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 2, 3, 5, 9
+**Compared with:** product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+**Direction:** Two routes back to hospital
+**Researcher was in:** FOCUS
+**Motivated by:** `chance_of_staying_within_reach__against_simpler_shapes_and_by_patients_known_to_have_died_inside_age_groups`: among returning patients, the hidden chance of relapse says something about when that the model of when without corrections did not know. A higher chance goes with an earlier return at home (slope 0.098, error 0.018) and a later one after a nursing facility (-0.085, error 0.030), rehabilitation (-0.340, error 0.077) and another hospital (-0.197, error 0.056). Staying within reach says nothing about when. This is the first link from the product to when. It mattered more than correcting the product again, which would only refine whether.
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` is higher on every fold than that of the same model without the relapse numbers.
+- Why we expect it: (1) relapse is a clock: at home, the more likely it is, the sooner it comes. After a transfer early returns are often steps of care, so the same illness points to a late return. One number per destination can say this, while separate corrections of every sign of illness are too noisy. (2) It is relapse, separated from staying within reach, that carries this, not any score for returning.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if the weight at home is not above those of nursing facility and rehabilitation on every fold, or if one weight for all destinations gains half as much log loss of when or more. Reason 2 is wrong if the log-odds of returning from one logistic regression gain as much as relapse does.
+
+### Setup
+- Input features: as in the compared experiment, plus 6 numbers for when: the standardised log-odds of the relapse part, one per kind of destination.
+- Model: the compared model is trained first with its own choices, then only its model of when is trained again with the 6 numbers. Whether is identical.
+- Training choices: the numbers of training patients come from products that never saw them (3 inner splits), otherwise they would look too reliable.
+- Rows used: all; the model of when uses returning patients.
+
+### Model selection
+- What was being chosen: how much weaker the penalty on the 6 numbers is, and the class factors. Everything else is chosen as in the compared experiment, with the same winners.
+- Values tried: 1, 10, 100.
+- How the winner was picked: inner log loss of when, 3 splits; factors by inner urgency.
+- Winner in each of the 5 folds: 1 on all folds. This is the lower edge, but the three values differ by at most 0.00005. Factors for `>30`: 1.49, 1.53, 1.45, 1.45, 1.45. Factors for `<30`: 4.48, 4.37, 3.96, 4.06, 4.16.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.479 | 0.489 | 0.482 | 0.472 | 0.475 | 0.478 |
+| Urgency score, training | 0.500 | - | - | - | - | - |
+| Urgency score minus `product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.002 | -0.000 | +0.001 | -0.001 | +0.002 |
+| ROC-AUC <30, validation | 0.686 | 0.696 | 0.692 | 0.670 | 0.684 | 0.688 |
+| ROC-AUC <30, training | 0.709 | - | - | - | - | - |
+| ROC-AUC <30 minus `product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.000 | -0.001 | +0.000 | -0.000 | +0.001 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.690 | 0.615 | 0.650 | - | 0.707 |
+| >30 | 0.474 | 0.444 | 0.458 | - | 0.669 |
+| <30 | 0.220 | 0.377 | 0.277 | 0.329 | 0.686 |
+
+Macro-F1: 0.462. Accuracy: 0.529.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,377 | 12,297 | 6,681 |
+| >30 | 10,785 | 14,210 | 6,994 |
+| <30 | 2,890 | 3,491 | 3,864 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of `<30` changed by -0.0009 to +0.0011 and rose on 3 of 5 folds.
+- **Reason: Partly confirmed.** Relapse improves timing on every fold and works by destination; a reversed effect appears only after rehabilitation.
+
+### Explanation
+- Urgency: no clear difference (-0.00004 on average, folds disagree).
+- Reason 1: relapse is a clock whose meaning depends on the destination.
+  Test: weights per destination; one shared weight.
+  Result: both stated tests passed. Weights per standard deviation over the folds:
+
+  | Destination | Weights |
+  |---|---|
+  | Home | 0.13 to 0.18 |
+  | Home with care | 0.08 to 0.17 |
+  | Nursing facility | -0.07 to +0.07 |
+  | Rehabilitation | -0.26 to -0.15 |
+  | Other hospital | -0.13 to -0.01 |
+
+  Log loss of when falls on every fold, from 0.53207 to 0.53146 on average. One shared weight reaches only 0.53197, about a sixth of the gain.
+  Limit: after a nursing facility the effect disappears rather than reverses. That early returns there are steps of care was not tested.
+- Reason 2: it is relapse, not any score for returning.
+  Test: the log-odds of returning from one logistic regression, or reach, used in the same way.
+  Result: confirmed on average, but not strongly. Returning reaches 0.53172, a bit more than half of the gain, and is better than relapse on fold 2. Reach reaches 0.53197. Relapse and reach together reach 0.53128.
+- **Why does better timing not rank `<30` better?** The gain is small and touches only one of the two comparisons behind this score. ROC-AUC of `<30` against `>30` rises from 0.6275 to 0.6285, but `<30` against NO stays at 0.7441. For scale, corrections by destination lower log loss of when by 0.0028, more than four times as much.
+- **Numbers of new patients differ from the training ones:** rejected. Average and spread of relapse are 0.85 to 0.93 and 1.52 to 1.58 in training, and 0.87 to 0.91 and 1.54 to 1.58 in validation.
+
+### Verified
+Not needed.
+
+### Ideas this raises
+- None worth a test on its own: the part of timing that a clock explains is now measured, and it is small.

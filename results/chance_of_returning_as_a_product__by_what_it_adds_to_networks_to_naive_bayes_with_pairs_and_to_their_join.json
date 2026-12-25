@@ -1,0 +1,909 @@
+{
+ "name": "chance_of_returning_as_a_product__by_what_it_adds_to_networks_to_naive_bayes_with_pairs_and_to_their_join",
+ "kind": "exploration",
+ "script": "explorations/chance_of_returning_as_a_product__by_what_it_adds_to_networks_to_naive_bayes_with_pairs_and_to_their_join.py",
+ "motivated_by": "product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs:\nthe product is the best model of whether that needs no hidden layer (log loss 0.6181 against 0.6202 for corrections by destination), and chance_of_staying_within_reach__against_simpler_shapes_and_by_patients_known_to_have_died_inside_age_groups\nfound that a network with only two hidden units reaches 91% of its gain. So a full network may contain the product already. This decides whether the direction can help the best\nmodel, which matters more now than adding corrections to the product, whose small gain was already seen in the explanation.",
+ "mode": "FOCUS",
+ "question": "On whether patients return, does the product add knowledge to a network, to naive Bayes with pairs, or to the join of three models? It adds something only if the\nheld-out log loss of whether falls on every fold, and by at least twice as much as when the model with corrections by destination is added in its place (which the join already contains). It is only less\nnoise if the gain over one network at least halves over the average of 16 networks. Expected: it adds little to networks and more to naive Bayes, which has no such shape.",
+ "machine": "pc",
+ "seconds": 10.5,
+ "peak_memory_gb": 0.21,
+ "findings": {
+  "whether: alone and joined": {
+   "one logistic regression": {
+    "log loss, average": 0.6236952219851416,
+    "log loss, folds": [
+     0.6220262465823819,
+     0.6207592792382612,
+     0.6265080017366023,
+     0.6248353758279557,
+     0.6243472065405067
+    ],
+    "ROC-AUC of returning, average": 0.7010988190155228,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.6973833709069539,
+     0.6927772230391047,
+     0.6699285903279897,
+     0.6833885529006344,
+     0.685107311138058
+    ],
+    "weights, average": [
+     1.0192807834462685
+    ]
+   },
+   "one logistic regression + product": {
+    "log loss, average": 0.6179853391095538,
+    "log loss, folds": [
+     0.6180797713255562,
+     0.6142752908499342,
+     0.6198834758221506,
+     0.6192186424113769,
+     0.6184695151387509
+    ],
+    "ROC-AUC of returning, average": 0.7070991698449397,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.6990140756194858,
+     0.6960043325222762,
+     0.6738143425657672,
+     0.686564069264382,
+     0.6889820733242398
+    ],
+    "weights, average": [
+     0.11953500491695009,
+     0.8726670221036136
+    ]
+   },
+   "one logistic regression + corrections": {
+    "log loss, average": 0.6201638824917894,
+    "log loss, folds": [
+     0.6193370493876819,
+     0.617320647000882,
+     0.6227292243182357,
+     0.6212211828472988,
+     0.6202113089048488
+    ],
+    "ROC-AUC of returning, average": 0.705182527107118,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.6999165669253475,
+     0.6941612529997593,
+     0.6746081181312547,
+     0.685696862031016,
+     0.6890278662687367
+    ],
+    "weights, average": [
+     0.10576083300512507,
+     0.879360072737929
+    ]
+   },
+   "one logistic regression + one network": {
+    "log loss, average": 0.611952277869526,
+    "log loss, folds": [
+     0.6108281575879349,
+     0.6065116845009789,
+     0.6144051115477634,
+     0.615282053350404,
+     0.6127343823605488
+    ],
+    "ROC-AUC of returning, average": 0.716517101748879,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7019842535637466,
+     0.6978230743749656,
+     0.6767747765325645,
+     0.6870894195842028,
+     0.6896299653644283
+    ],
+    "weights, average": [
+     0.0917643679023871,
+     0.917752404518169
+    ]
+   },
+   "one network": {
+    "log loss, average": 0.6120635834387338,
+    "log loss, folds": [
+     0.6110423472115479,
+     0.6065542258865056,
+     0.6144954412491154,
+     0.6154183444913782,
+     0.6128075583551219
+    ],
+    "ROC-AUC of returning, average": 0.7164437981382014,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7017789935921291,
+     0.6975476148487787,
+     0.6768567873535337,
+     0.6868367963838948,
+     0.6894930672967584
+    ],
+    "weights, average": [
+     0.9921699059405995
+    ]
+   },
+   "one network + product": {
+    "log loss, average": 0.6118180345734074,
+    "log loss, folds": [
+     0.6109707719226827,
+     0.6064293002584911,
+     0.6140916834400044,
+     0.6150305557934985,
+     0.6125678614523603
+    ],
+    "ROC-AUC of returning, average": 0.7166047042247622,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7020825280987939,
+     0.6980827754833574,
+     0.6770604887350816,
+     0.6874639303186122,
+     0.6901270171281237
+    ],
+    "weights, average": [
+     0.841216506707694,
+     0.16623448830922924
+    ]
+   },
+   "one network + corrections": {
+    "log loss, average": 0.611719179266275,
+    "log loss, folds": [
+     0.6107183819459192,
+     0.6065249907018951,
+     0.6141938468299917,
+     0.6148050768681875,
+     0.6123535999853815
+    ],
+    "ROC-AUC of returning, average": 0.7167606163769105,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7024438658729508,
+     0.6979647511897755,
+     0.6774128761568512,
+     0.6876486576480725,
+     0.6902454357595301
+    ],
+    "weights, average": [
+     0.8432479607640501,
+     0.16871333808079342
+    ]
+   },
+   "one network + one logistic regression": {
+    "log loss, average": 0.611952277869526,
+    "log loss, folds": [
+     0.6108281575879349,
+     0.6065116845009789,
+     0.6144051115477634,
+     0.615282053350404,
+     0.6127343823605488
+    ],
+    "ROC-AUC of returning, average": 0.716517101748879,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7019842535637466,
+     0.6978230743749656,
+     0.6767747765325645,
+     0.6870894195842028,
+     0.6896299653644283
+    ],
+    "weights, average": [
+     0.9177524045181691,
+     0.09176436790238714
+    ]
+   },
+   "16 networks": {
+    "log loss, average": 0.611313702060259,
+    "log loss, folds": [
+     0.6103516250697766,
+     0.6064689035580023,
+     0.6140627476023627,
+     0.6128613187663748,
+     0.612823915304779
+    ],
+    "ROC-AUC of returning, average": 0.7175113105559837,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7020325975704786,
+     0.6983417616540799,
+     0.6769578998866612,
+     0.6869883582658046,
+     0.6897037328701635
+    ],
+    "weights, average": [
+     1.0094933024038855
+    ]
+   },
+   "16 networks + product": {
+    "log loss, average": 0.61123713979927,
+    "log loss, folds": [
+     0.6104277922041632,
+     0.6064489047645011,
+     0.6138929157279654,
+     0.6127141934311273,
+     0.6127018928685929
+    ],
+    "ROC-AUC of returning, average": 0.7175036657006577,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7021669130863963,
+     0.6985502255628346,
+     0.6770538302518214,
+     0.687352907327674,
+     0.6900579971848756
+    ],
+    "weights, average": [
+     0.9202160209475305,
+     0.0966893836582983
+    ]
+   },
+   "16 networks + corrections": {
+    "log loss, average": 0.611154133830986,
+    "log loss, folds": [
+     0.6102285224468142,
+     0.6064883155462211,
+     0.6138984386458826,
+     0.6125880125255746,
+     0.612567379990438
+    ],
+    "ROC-AUC of returning, average": 0.7176120177429837,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7024685018590441,
+     0.6985136743744891,
+     0.6772794052028123,
+     0.687423963245702,
+     0.6901869325686273
+    ],
+    "weights, average": [
+     0.9065211825838906,
+     0.11509615104501669
+    ]
+   },
+   "16 networks + one network": {
+    "log loss, average": 0.611196645317198,
+    "log loss, folds": [
+     0.61032980956565,
+     0.606263279380941,
+     0.6139945867047542,
+     0.6128776249304357,
+     0.6125179260042094
+    ],
+    "ROC-AUC of returning, average": 0.7175405828926326,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7020893531350384,
+     0.6982683315976236,
+     0.6770181576537216,
+     0.6873930248790213,
+     0.6898129869030977
+    ],
+    "weights, average": [
+     0.7530772275848655,
+     0.25463622031780836
+    ]
+   },
+   "16 networks + one logistic regression": {
+    "log loss, average": 0.6113037579909746,
+    "log loss, folds": [
+     0.610309864239087,
+     0.606505378875302,
+     0.6140437605575745,
+     0.6128289581953725,
+     0.6128308280875374
+    ],
+    "ROC-AUC of returning, average": 0.7174985639543588,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7020849527827229,
+     0.6983910327751259,
+     0.6769204798133166,
+     0.6870583608347725,
+     0.689749105144567
+    ],
+    "weights, average": [
+     0.9807854196423017,
+     0.03497095296371284
+    ]
+   },
+   "naive Bayes with pairs": {
+    "log loss, average": 0.613235082013367,
+    "log loss, folds": [
+     0.6107883613538728,
+     0.610078538002401,
+     0.6163433533449348,
+     0.6147497072795248,
+     0.6142154500861012
+    ],
+    "ROC-AUC of returning, average": 0.71428653386389,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7019861693633942,
+     0.6960258104414263,
+     0.6777888846233084,
+     0.6875522310655391,
+     0.6890260333490424
+    ],
+    "weights, average": [
+     1.0279529281444981
+    ]
+   },
+   "naive Bayes with pairs + product": {
+    "log loss, average": 0.612339837107202,
+    "log loss, folds": [
+     0.6107254277110238,
+     0.6088848011782274,
+     0.6150532535286835,
+     0.6137978819995026,
+     0.6132378211185726
+    ],
+    "ROC-AUC of returning, average": 0.7152467374445329,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7022841660117027,
+     0.6974054018307171,
+     0.6779572448244755,
+     0.6885140892358801,
+     0.6904229284912523
+    ],
+    "weights, average": [
+     0.7499634196967013,
+     0.2974425791312368
+    ]
+   },
+   "naive Bayes with pairs + corrections": {
+    "log loss, average": 0.6127529480191933,
+    "log loss, folds": [
+     0.6106377087982678,
+     0.6096633767301248,
+     0.6158259314312665,
+     0.6141346731031859,
+     0.6135030500331213
+    ],
+    "ROC-AUC of returning, average": 0.7150003209543506,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7026330810225199,
+     0.6966474189558572,
+     0.6780411838939906,
+     0.6882686589048685,
+     0.6902756639105565
+    ],
+    "weights, average": [
+     0.8341566237006613,
+     0.21055205533213547
+    ]
+   },
+   "naive Bayes with pairs + one network": {
+    "log loss, average": 0.6096838044397035,
+    "log loss, folds": [
+     0.6079108373005346,
+     0.6050668095402987,
+     0.6125244931745195,
+     0.6123062176819126,
+     0.6106106645012516
+    ],
+    "ROC-AUC of returning, average": 0.719039408621059,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.703488186221473,
+     0.6985570472597631,
+     0.6786732577415713,
+     0.6889015411158855,
+     0.6908459723663016
+    ],
+    "weights, average": [
+     0.4714614541468757,
+     0.5741928158695659
+    ]
+   },
+   "naive Bayes with pairs + one logistic regression": {
+    "log loss, average": 0.6130484857420597,
+    "log loss, folds": [
+     0.6106730049364555,
+     0.609851170320925,
+     0.6160877540549641,
+     0.614585141496454,
+     0.6140453579014999
+    ],
+    "ROC-AUC of returning, average": 0.7146008712205996,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7022160653211049,
+     0.6964677610773634,
+     0.6776166377961661,
+     0.6878751276960018,
+     0.689403194136003
+    ],
+    "weights, average": [
+     0.9179281285513502,
+     0.1297428128830548
+    ]
+   },
+   "join of three models": {
+    "log loss, average": 0.6092920275205448,
+    "log loss, folds": [
+     0.6075843674320699,
+     0.6056126847354115,
+     0.6124545908961317,
+     0.6111825783136582,
+     0.6096259162254527
+    ],
+    "ROC-AUC of returning, average": 0.7195009562906283,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7034147272787359,
+     0.698320194367721,
+     0.6788912703427963,
+     0.6887839572650869,
+     0.6915304026089238
+    ],
+    "weights, average": [
+     1.0104513564513415
+    ]
+   },
+   "join of three models + product": {
+    "log loss, average": 0.6092739618429743,
+    "log loss, folds": [
+     0.6074532472835292,
+     0.6055827504621633,
+     0.61258528625712,
+     0.6111863664960111,
+     0.6095621587160477
+    ],
+    "ROC-AUC of returning, average": 0.7195546834610199,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7034186187467701,
+     0.6981231098835367,
+     0.6789047982115013,
+     0.6885454790378721,
+     0.6913389676683783
+    ],
+    "weights, average": [
+     1.0878249015829382,
+     -0.08420660384548717
+    ]
+   },
+   "join of three models + corrections": {
+    "log loss, average": 0.6092812159795173,
+    "log loss, folds": [
+     0.6075289898452301,
+     0.6055413350099781,
+     0.6124642673980186,
+     0.6112477110351997,
+     0.6096237766091602
+    ],
+    "ROC-AUC of returning, average": 0.7195236668171414,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7033241458766483,
+     0.6982901074074692,
+     0.678841196138369,
+     0.6885772299881134,
+     0.6913270687142965
+    ],
+    "weights, average": [
+     1.0591731295876752,
+     -0.05384664043738043
+    ]
+   },
+   "join of three models + one network": {
+    "log loss, average": 0.6092911058225295,
+    "log loss, folds": [
+     0.607694680761249,
+     0.6054988582088116,
+     0.6123799640910074,
+     0.6112638249558564,
+     0.6096182010957233
+    ],
+    "ROC-AUC of returning, average": 0.7194860309360529,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7033857208746966,
+     0.6983755126698871,
+     0.6788164603249907,
+     0.6888381896938403,
+     0.6914673321427167
+    ],
+    "weights, average": [
+     0.8931364368374434,
+     0.1197174982215782
+    ]
+   },
+   "join of three models + one logistic regression": {
+    "log loss, average": 0.6091736623759353,
+    "log loss, folds": [
+     0.607544668810266,
+     0.6054041916080038,
+     0.6124222890227016,
+     0.6110619077059889,
+     0.6094352547327161
+    ],
+    "ROC-AUC of returning, average": 0.7196637020841512,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7033064546642777,
+     0.6981906119151513,
+     0.679142695875856,
+     0.6886544254263776,
+     0.6915068150358069
+    ],
+    "weights, average": [
+     1.104524161255017,
+     -0.11372711939515509
+    ]
+   },
+   "16 networks + naive Bayes with pairs": {
+    "log loss, average": 0.6094560585035463,
+    "log loss, folds": [
+     0.607786093765398,
+     0.6052523217964643,
+     0.6124637825802126,
+     0.6110032040741074,
+     0.6107748903015489
+    ],
+    "ROC-AUC of returning, average": 0.7194067282507417,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7034768111610655,
+     0.6988190421265106,
+     0.6785794062693749,
+     0.6885478565971793,
+     0.6908985260801637
+    ],
+    "weights, average": [
+     0.6232951372840766,
+     0.4282676415301571
+    ]
+   },
+   "16 networks + naive Bayes with pairs + product": {
+    "log loss, average": 0.6094273383126475,
+    "log loss, folds": [
+     0.6076102064286673,
+     0.6051978374435979,
+     0.6125963428610447,
+     0.6110018709433572,
+     0.6107304338865701
+    ],
+    "ROC-AUC of returning, average": 0.7194852484367631,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7034959691575415,
+     0.6986419163189289,
+     0.6785738324259217,
+     0.6882353128831933,
+     0.6906493691931752
+    ],
+    "weights, average": [
+     0.6839562486999424,
+     0.4622655396064081,
+     -0.09933507842591496
+    ]
+   },
+   "16 networks + naive Bayes with pairs + corrections": {
+    "log loss, average": 0.6094342855196497,
+    "log loss, folds": [
+     0.6076950975881507,
+     0.6051719879330579,
+     0.6124576696725672,
+     0.6110363144115327,
+     0.6108103579929403
+    ],
+    "ROC-AUC of returning, average": 0.7194410040117932,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7033975748850161,
+     0.6987933341594835,
+     0.6784879651078606,
+     0.6883579528094806,
+     0.6906079632367992
+    ],
+    "weights, average": [
+     0.6525558744700048,
+     0.45876345875449304,
+     -0.06406568371973889
+    ]
+   },
+   "16 networks + naive Bayes with pairs + one network": {
+    "log loss, average": 0.6094723853744572,
+    "log loss, folds": [
+     0.6077859418145978,
+     0.605133875835756,
+     0.6124105156051243,
+     0.6113812076627684,
+     0.6106503859540396
+    ],
+    "ROC-AUC of returning, average": 0.7193640283743605,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7035030336687419,
+     0.6988241360574048,
+     0.6786001951990106,
+     0.6888956423611486,
+     0.6909299561457437
+    ],
+    "weights, average": [
+     0.45627428754927585,
+     0.424111967654892,
+     0.16901298509596807
+    ]
+   },
+   "16 networks + naive Bayes with pairs + one logistic regression": {
+    "log loss, average": 0.6093058569598855,
+    "log loss, folds": [
+     0.6076622999060053,
+     0.6050392439290496,
+     0.6124265504522989,
+     0.6108565716119705,
+     0.6105446189001033
+    ],
+    "ROC-AUC of returning, average": 0.7196083928894657,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.7033986225879484,
+     0.6987064394435878,
+     0.6788093499084775,
+     0.6884311154256288,
+     0.6908935381347656
+    ],
+    "weights, average": [
+     0.6802805601534705,
+     0.481358302330335,
+     -0.12780230174622523
+    ]
+   },
+   "product": {
+    "log loss, average": 0.6180551728604131,
+    "log loss, folds": [
+     0.6183565259351191,
+     0.6143331793415642,
+     0.6198127856315029,
+     0.6192323977087596,
+     0.6185409756851195
+    ],
+    "ROC-AUC of returning, average": 0.7069942192097668,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.6988515319931357,
+     0.6959905699721411,
+     0.6739792379453282,
+     0.6866476449883819,
+     0.6891145844037885
+    ],
+    "weights, average": [
+     0.977135503928506
+    ]
+   },
+   "corrections": {
+    "log loss, average": 0.6201893982092688,
+    "log loss, folds": [
+     0.6194431646579845,
+     0.6174334467936058,
+     0.6227985837983995,
+     0.6211287199867639,
+     0.6201430758095902
+    ],
+    "ROC-AUC of returning, average": 0.7050271238129199,
+    "ROC-AUC <30 with when from the join, folds": [
+     0.6999289597543178,
+     0.6940426925029253,
+     0.6747544239896777,
+     0.6857395377157951,
+     0.6892130813014667
+    ],
+    "weights, average": [
+     0.9741075073496376
+    ]
+   }
+  },
+  "gain in log loss of whether from adding a model: average, folds": {
+   "one logistic regression, adding product": [
+    0.00570988287558778,
+    [
+     0.003946475256825677,
+     0.006483988388327089,
+     0.006624525914451618,
+     0.005616733416578756,
+     0.005877691401755758
+    ]
+   ],
+   "one logistic regression, adding corrections": [
+    0.003531339493352137,
+    [
+     0.002689197194700066,
+     0.00343863223737928,
+     0.003778777418366519,
+     0.003614192980656905,
+     0.004135897635657915
+    ]
+   ],
+   "one logistic regression, adding one network": [
+    0.01174294411561556,
+    [
+     0.011198088994447075,
+     0.01424759473728232,
+     0.01210289018883881,
+     0.009553322477551696,
+     0.011612824179957904
+    ]
+   ],
+   "one network, adding product": [
+    0.0002455488653264171,
+    [
+     7.157528886525544e-05,
+     0.00012492562801458273,
+     0.0004037578091109495,
+     0.0003877886978796985,
+     0.00023969690276159916
+    ]
+   ],
+   "one network, adding corrections": [
+    0.00034440417245880096,
+    [
+     0.00032396526562872285,
+     2.923518461050989e-05,
+     0.00030159441912369633,
+     0.0006132676231906942,
+     0.0004539583697403815
+    ]
+   ],
+   "one network, adding one logistic regression": [
+    0.00011130556920782019,
+    [
+     0.00021418962361308136,
+     4.25413855267287e-05,
+     9.032970135192109e-05,
+     0.00013629114097424289,
+     7.317599457312696e-05
+    ]
+   ],
+   "16 networks, adding product": [
+    7.656226098908813e-05,
+    [
+     -7.616713438662881e-05,
+     1.999879350123024e-05,
+     0.00016983187439723046,
+     0.00014712533524752214,
+     0.00012202243618608666
+    ]
+   ],
+   "16 networks, adding corrections": [
+    0.0001595682292729883,
+    [
+     0.00012310262296233443,
+     -1.9411988218753784e-05,
+     0.00016430895648011923,
+     0.0002733062408002418,
+     0.00025653531434099985
+    ]
+   ],
+   "16 networks, adding one network": [
+    0.00011705674306101699,
+    [
+     2.181550412660993e-05,
+     0.0002056241770612699,
+     6.816089760852684e-05,
+     -1.6306164060897466e-05,
+     0.00030598930056957574
+    ]
+   ],
+   "16 networks, adding one logistic regression": [
+    9.94406928440661e-06,
+    [
+     4.176083068962999e-05,
+     -3.64753172996668e-05,
+     1.8987044788199015e-05,
+     3.2360571002310046e-05,
+     -6.9127827584392065e-06
+    ]
+   ],
+   "naive Bayes with pairs, adding product": [
+    0.0008952449061649714,
+    [
+     6.293364284903902e-05,
+     0.0011937368241735635,
+     0.0012900998162513888,
+     0.0009518252800222449,
+     0.000977628967528621
+    ]
+   ],
+   "naive Bayes with pairs, adding corrections": [
+    0.00048213399417365024,
+    [
+     0.0001506525556049798,
+     0.0004151612722761433,
+     0.0005174219136683256,
+     0.0006150341763389022,
+     0.0007124000529799002
+    ]
+   ],
+   "naive Bayes with pairs, adding one network": [
+    0.003551277573663536,
+    [
+     0.0028775240533381874,
+     0.005011728462102294,
+     0.003818860170415328,
+     0.002443489597612203,
+     0.003604785584849668
+    ]
+   ],
+   "naive Bayes with pairs, adding one logistic regression": [
+    0.00018659627130723777,
+    [
+     0.00011535641741733382,
+     0.0002273676814760206,
+     0.00025559928997076486,
+     0.0001645657830707803,
+     0.00017009218460128928
+    ]
+   ],
+   "join of three models, adding product": [
+    1.8065677570544557e-05,
+    [
+     0.00013112014854066434,
+     2.9934273248266585e-05,
+     -0.0001306953609883088,
+     -3.788182352915115e-06,
+     6.375750940501579e-05
+    ]
+   ],
+   "join of three models, adding corrections": [
+    1.081154102746673e-05,
+    [
+     5.537758683982208e-05,
+     7.134972543343387e-05,
+     -9.676501886879407e-06,
+     -6.51327215415165e-05,
+     2.1396162924736117e-06
+    ]
+   ],
+   "join of three models, adding one network": [
+    9.216980152881859e-07,
+    [
+     -0.00011031332917910142,
+     0.00011382652659996939,
+     7.462680512437814e-05,
+     -8.124664219821831e-05,
+     7.715129729413128e-06
+    ]
+   ],
+   "join of three models, adding one logistic regression": [
+    0.0001183651446095224,
+    [
+     3.969862180386308e-05,
+     0.00020849312740767179,
+     3.230187343017388e-05,
+     0.00012067060766929316,
+     0.00019066149273661015
+    ]
+   ],
+   "16 networks + naive Bayes with pairs, adding product": [
+    2.8720190898789966e-05,
+    [
+     0.0001758873367307956,
+     5.4484352866368546e-05,
+     -0.0001325602808320836,
+     1.3331307501251999e-06,
+     4.4456414978744085e-05
+    ]
+   ],
+   "16 networks + naive Bayes with pairs, adding corrections": [
+    2.1772983896473085e-05,
+    [
+     9.099617724739328e-05,
+     8.033386340633442e-05,
+     6.112907645405841e-06,
+     -3.3110337425368286e-05,
+     -3.5467691391399825e-05
+    ]
+   ],
+   "16 networks + naive Bayes with pairs, adding one network": [
+    -1.632687091097651e-05,
+    [
+     1.5195080027563534e-07,
+     0.00011844596070831326,
+     5.326697508833966e-05,
+     -0.00037800358866102446,
+     0.00012450434750921335
+    ]
+   ],
+   "16 networks + naive Bayes with pairs, adding one logistic regression": [
+    0.0001502015436607218,
+    [
+     0.00012379385939276233,
+     0.00021307786741464607,
+     3.7232127913733315e-05,
+     0.0001466324621368642,
+     0.0002302714014456031
+    ]
+   ]
+  },
+  "correlation of log-odds with the product": {
+   "product": 1.0,
+   "corrections": 0.9485390627891486,
+   "one logistic regression": 0.9401033976019427,
+   "one network": 0.9505831379547869,
+   "16 networks": 0.9546005023269222,
+   "naive Bayes with pairs": 0.9248063262174345,
+   "join of three models": 0.9578557851804025
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}
