@@ -6,3 +6,4 @@ uv.lock
 .ipynb_checkpoints/
 .claude/settings.local.json
 *Zone.Identifier
+saved_models/

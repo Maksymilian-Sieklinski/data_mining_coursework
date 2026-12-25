@@ -1865,3 +1865,154 @@ Fixed before running: under a quarter of a plant worth 0.005 means the small rea
 - Take the single columns out before looking for directions.
 
 (Note: the first version asked for all 20,000 directions, did not fit on the graphics card and was cancelled. The question and motivation did not change.)
+
+## join_of_three_models_told_which_diagnosis_codes_are_alike__by_what_it_keeps_on_ways_of_recording_never_seen_folds_1_and_2
+
+**Second part of the same test:** `join_of_three_models_told_which_diagnosis_codes_are_alike__by_what_it_keeps_on_ways_of_recording_never_seen_folds_3_and_4_and_5`
+**Names used here:**
+- "A" is `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`
+- "B" is `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`
+- "C" is `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Script:** explorations/join_of_three_models_told_which_diagnosis_codes_are_alike__by_what_it_keeps_on_ways_of_recording_never_seen_folds_1_and_2.py, and the same name ending in `_folds_3_and_4_and_5.py`
+**Researcher was in:** BROAD
+**Motivated by:** C ranks `<30` better than A and B on all folds, but urgency ties. The profiles of the codes use payer, specialty and weight, the columns that define a way of recording, so C could lose its lead exactly there. This came before giving the knowledge to B, because knowledge lost on new ways would not be worth adding.
+**Question:** does C keep its lead when all patients with one way of recording are left out of training, and do the columns that define the ways cause any loss?
+- Rule 1, written before the run: the knowledge carries over if ROC-AUC of `<30` on new ways is above A's on all 5 folds and at least half of the known gain is kept.
+- Rule 2: C is favoured over B if urgency is higher on all 5 folds, or if ROC-AUC of `<30` and log loss are both better on all 5 folds. B is favoured if C's urgency is lower on all 5 folds or the knowledge is lost. Otherwise new ways do not decide.
+- Expected: it carries over. That reason is wrong if profiles without the five defining columns gain clearly more on all folds.
+
+**What was done:** 5 folds, all rows. C's parts were trained as in its own experiment, then again without each of 9 ways, keeping joining weights and cut-offs. A second version learned the profiles without payer, specialty, weight, type and source of admission. A and B were read from their saved runs on the same patients. As a check, C's networks, which are also in A, differ from A's saved run by at most 0.0004 in ROC-AUC. Time: 18 minutes on the PC and 23 on the laptop.
+**What we saw:**
+
+| C minus | Score | Known ways | Never seen | Never seen, by fold |
+|---|---|---|---|---|
+| A | ROC-AUC `<30` | +0.0021 | +0.0018 | +0.0013, +0.0005, +0.0017, +0.0026, +0.0032 |
+| A | Urgency | +0.0017 | +0.0006 | -0.0035, +0.0019, +0.0011, +0.0009, +0.0026 |
+| B | ROC-AUC `<30` | +0.0018 | +0.0015 | +0.0007, +0.0015, +0.0007, +0.0002, +0.0047 |
+| B | Urgency | +0.0019 | +0.0013 | +0.0012, +0.0020, +0.0029, -0.0007, +0.0009 |
+| B | Log loss | -0.0009 | -0.0006 | -0.0003, -0.0011, -0.0002, +0.0005, -0.0017 |
+
+- **Rule 1 is met:** the gain over A is there on all folds, and 84% of it is kept.
+- **Rule 2 does not decide:** against B, urgency and log loss are each better on 4 of 5 folds only.
+- C's urgency falls from 0.4910 to 0.4679 (0.4779 with two numbers per way repaired). It loses 0.0232.
+- Profiles without the defining columns change nothing: ROC-AUC of `<30` -0.0002 on new ways, and the folds disagree. The reason was not refuted.
+- Both told parts gain on new ways on all folds: naive Bayes +0.0017, the two questions model +0.0027.
+- C has lower recall of `<30` than B on new ways (-0.016, lower on all folds), because its cut-offs differ.
+
+**What this does not show:** performance in a real new hospital. C contains k-means groups, which differ between machines, and each fold was run on one machine only.
+**Ideas this raises:**
+- Give the same knowledge to the simpler model B.
+
+## faults_of_the_shared_preprocessing_in_the_two_kernels__by_repairing_visit_counts_and_rare_destinations_one_at_a_time
+
+**Script:** explorations/faults_of_the_shared_preprocessing_in_the_two_kernels__by_repairing_visit_counts_and_rare_destinations_one_at_a_time.py
+**Researcher was in:** FOCUS
+**Motivated by:** `logistic_regression__all_columns_one_hot_and_scaled_with_one_scale_for_each_family_of_columns__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` and `logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` found two faults. A kernel measures distance, so an extreme count makes a patient unlike everybody. Training the whole candidate with repaired kernels only makes sense if a kernel gains.
+**Question:** do logarithms of the three visit counts, or a ridge regression that hardly holds back destinations (scale 27 while the weights are learned), improve the kernel for whether, the kernel for when, or their join with naive Bayes?
+- Rule written before the run: a kernel suffers from a fault if the log loss of its question falls on all 5 folds with the repair, and by more than with a control (scale 27 for medical specialty).
+- A repair is adopted only if, joined with naive Bayes, that log loss also falls on all folds and urgency is not lower on average.
+- Expected: logarithms help whether and harm when, destinations gain nothing, and nothing is left in the join.
+
+**What was done:** 5 folds, all rows, each version at 2 widths and 3 penalties. Every version did best at the candidate's own setting. Joins use saved predictions of naive Bayes, with weights learned on the other folds. Time: 14 minutes.
+**What we saw** (change in log loss, times 100,000; negative is better):
+
+| Repair | Whether | Whether by fold | When | When by fold |
+|---|---|---|---|---|
+| Logarithms of visits | -20 | -14, +26, -11, -25, -76 | -22 | -19, -23, -13, -13, -42 |
+| Destinations hardly held back | -6 | -11, -10, +8, -8, -9 | -11 | -34, +6, -11, -4, -14 |
+| Both | -25 | -22, +16, -2, -32, -84 | -34 | -56, -16, -23, -18, -55 |
+| Control | -5 | -8, -4, -6, +2, -10 | -3 | -5, 0, -4, 0, -5 |
+
+- **The kernel for when suffers from the visit counts** by the rule. The kernel for whether does not (4 of 5 folds). This is the opposite of what I expected.
+- The gain sits with extreme patients. With 6 or more earlier inpatient visits, logarithms save 19.9 thousandths of log loss per patient for whether and 2.3 for when. With none they change less than 0.1.
+- **Destinations are hardly a fault here.** The kernel expects 1.6 of 100 patients who died to return. Freeing destinations gives 1.5, and hospice falls from 14.4 to 13.9 (observed 11.4).
+- **Nothing is adopted:**
+  - Logarithms for when, joined with naive Bayes: log loss of when -0.0001 (fold 3 practically 0), ROC-AUC of `<30` +0.0002 on all folds, urgency -0.0001 on average. That misses the rule by a hair.
+  - Logarithms for whether, joined: log loss of whether +0.00005 and urgency -0.0009.
+  - Both repairs in both kernels, joined: urgency -0.0005.
+
+**What this does not show:** the best setting was picked on the scored folds, equally for all versions. The joins are not nested.
+**Ideas this raises:** none worth a test.
+
+## candidates_for_the_final_model_told_which_diagnosis_codes_are_alike__by_new_folds_and_patients_drawn_again_seed_101
+
+**Second part of the same test:** `candidates_for_the_final_model_told_which_diagnosis_codes_are_alike__by_new_folds_and_patients_drawn_again_seed_102`
+**Names used here:**
+- "B" is `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`
+- "B told" is `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`
+- "C" is `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Script:** explorations/candidates_for_the_final_model_told_which_diagnosis_codes_are_alike__by_new_folds_and_patients_drawn_again_seed_101.py, and the same name ending in `_seed_102.py`
+**Researcher was in:** BROAD
+**Motivated by:** B told ranks `<30` better than B on all usual folds but failed its rule by 0.00015 urgency, far less than the differences between folds. C beats B in urgency on 4 of 5 folds only. New folds with unchanged models can decide this. A join of four parts would be one more variant on the same folds.
+**Question:** is C better than B in urgency, and does B told keep its better ranking without losing urgency? Rules written before the run, for the 10 new folds together:
+1. C is proposed if its urgency beats B on at least 8 of 10 folds and the interval, with patients drawn again, lies above 0 for both seeds.
+2. If not, B told is proposed if its ROC-AUC of `<30` beats B on all 10 folds and its average urgency is not lower.
+3. If neither, B stays.
+- Learned joining weights are needed only if they win at least 8 of 10 folds in urgency.
+
+**What was done:** patients dealt into 5 new folds twice (seeds 101 and 102, the same folds used for B before). All parts trained with unchanged settings, and 500 draws of patients. Time: 17 minutes on each machine.
+**What we saw:**
+
+| Model | Urgency, seeds 101 and 102 | ROC-AUC `<30`, seeds 101 and 102 |
+|---|---|---|
+| B | 0.4891, 0.4887 | 0.6924, 0.6929 |
+| B told | 0.4896, 0.4893 | 0.6939, 0.6940 |
+| C | 0.4904, 0.4897 | 0.6944, 0.6948 |
+| B, plain average | 0.4892, 0.4885 | 0.6925, 0.6930 |
+| B told, plain average | 0.4891, 0.4905 | 0.6938, 0.6941 |
+| C, plain average | 0.4896, 0.4900 | 0.6940, 0.6949 |
+
+| Difference | Urgency | Folds higher | 95% intervals, seeds 101 and 102 | ROC-AUC `<30` | Folds higher |
+|---|---|---|---|---|---|
+| C minus B | +0.0011 | 8 of 10 | -0.0005 to +0.0034; -0.0006 to +0.0032 | +0.0019 | 9 of 10 |
+| B told minus B | +0.0005 | 5 of 10 | -0.0010 to +0.0019; -0.0008 to +0.0021 | +0.0013 | 10 of 10 |
+| C minus B told | +0.0006 | 6 of 10 | -0.0009 to +0.0029; -0.0012 to +0.0027 | +0.0006 | 7 of 10 |
+
+- **Rule 1 fails:** C wins 8 folds, but both intervals contain 0.
+- **Rule 2 is met: B told is proposed.** Its log loss is also lower than B's on all 10 folds (-0.0006).
+- **Learned weights are not needed for B or B told:** they win 6 and 4 of 10 folds. The plain average costs 0.0002 log loss.
+- For C the average is worse in ROC-AUC of NO on all 10 folds (-0.0014), because the two questions model gets a third of the weight there instead of 0.02 for whether.
+
+**What this does not show:**
+- This was a second look at B told after a narrow failure, on the same patients. It reduces the luck of the folds, not of designs chosen on these patients.
+- The urgency condition of rule 2 was met by 0.0005. Test 5 later showed that k-means groups on another machine move the average urgency by about 0.001, so this condition could have failed on other machines. The ranking gain is firmer.
+
+**Ideas this raises:** none beyond those of the experiment.
+
+## naive_bayes_and_kernels_told_which_diagnosis_codes_are_alike__by_what_they_keep_on_ways_of_recording_never_seen_folds_1_and_2
+
+**Second part of the same test:** `naive_bayes_and_kernels_told_which_diagnosis_codes_are_alike__by_what_they_keep_on_ways_of_recording_never_seen_folds_3_and_4_and_5`
+**Names used here:** "B", "B told" and "C" are the same three models as in `candidates_for_the_final_model_told_which_diagnosis_codes_are_alike__by_new_folds_and_patients_drawn_again_seed_101`.
+**Script:** explorations/naive_bayes_and_kernels_told_which_diagnosis_codes_are_alike__by_what_they_keep_on_ways_of_recording_never_seen_folds_1_and_2.py, and the same name ending in `_folds_3_and_4_and_5.py`
+**Researcher was in:** FOCUS
+**Motivated by:** `candidates_for_the_final_model_told_which_diagnosis_codes_are_alike__by_new_folds_and_patients_drawn_again_seed_101` and its second part propose B told, which was never tried on new ways of recording. In C a linear model carried most of the knowledge there; here a kernel does, and kernels suffer most on new ways. This could still overturn the proposal.
+**Question:** does B told keep its gain when all patients with one way of recording are left out of training? Rules written before the run:
+1. The proposal is withdrawn in favour of B if its urgency on new ways is lower on all 5 folds, or if less than a quarter of the known gain in ROC-AUC of `<30` is left.
+2. It is withdrawn in favour of C if C has the higher urgency on all 5 folds.
+3. Otherwise it stands. The plain average may replace learned weights unless it is worse on all 5 folds.
+
+**What was done:** the same procedure, patients and 9 ways as for B and C, which were read from their saved runs.
+- **The test was run twice, with an unchanged script.** In the first run, naive Bayes with groups differed from the same model in C's run by up to 0.0022 ROC-AUC. In every fold the two runs had been on different machines.
+- I repeated the run with the machines swapped. The difference became exactly 0 on all folds, so the machine was the cause.
+- `results/` holds the second run, which matches C's machines. The first run was checked but is not kept there, because a rerun replaces the results file.
+
+**What we saw:**
+
+| On new ways | First run | Second run | Second run by fold |
+|---|---|---|---|
+| Urgency of B told | 0.4662 | 0.4654 | 0.4676, 0.4670, 0.4621, 0.4630, 0.4675 |
+| Urgency minus B | -0.0004 | -0.0012 | -0.0058, -0.0013, +0.0029, -0.0021, +0.0005 |
+| Urgency minus C | -0.0016 | -0.0024 | -0.0070, -0.0033, 0.0000, -0.0014, -0.0004 |
+| ROC-AUC `<30` minus B | +0.0014 | +0.0019 | +0.0015, +0.0011, +0.0010, +0.0036, +0.0025 |
+| The same on known ways | +0.0012 | +0.0015 | +0.0007, +0.0006, +0.0013, +0.0026, +0.0023 |
+| Plain average minus learned weights, urgency | +0.0010 | +0.0005 | +0.0005, +0.0015, +0.0009, +0.0009, -0.0013 |
+
+- **The proposal stands in both runs.** The whole gain in ranking `<30` is kept. Urgency is above B on 3 folds in the first run and 2 in the second. C is not above it on all folds: 4 of 5 in the first run, and 4 with one practically equal in the second.
+- **It is a weak pass:** in urgency, B told is the lowest of the three on average on new ways. With the level of each way repaired it is above B on all folds in the second run (+0.0010).
+- **k-means groups depend on the machine.** The kernels alone, which use the PCA places but no groups, change by less than 0.00001 in ROC-AUC between the runs. So the groups change, not the PCA. Between the runs, urgency of B told on new ways moved by -0.0024, -0.0027, +0.0011, -0.0022 and +0.0022.
+
+**What this does not show:** performance in a real new hospital. Two machines are only two samples of how much the groups can vary.
+**Ideas this raises:**
+- Measure B told with several k-means starts, or tell only the kernel for when.

@@ -16,6 +16,7 @@ import sklearn
 from common import predictions
 from common.data import CLASSES, load_training, patients_of
 from common.folds import SEED, outer_folds
+from common.models import Store
 from common.scores import all_scores, confusion
 
 QUICK_PATIENTS = 3000
@@ -65,13 +66,17 @@ def predict(script, model, X):
     return predicted, class_scores
 
 
-def run_experiment(script, X, y, splits, save):
+def run_experiment(script, X, y, splits, save, store=None):
     folds, training, seconds = [], [], []
     for number, (train, valid) in enumerate(splits, start=1):
         set_seeds()
         start = time.monotonic()
         X_train, y_train, X_valid, y_valid = X.iloc[train], y.iloc[train], X.iloc[valid], y.iloc[valid]
-        model = script.fit(X_train.copy(), y_train.copy())
+        model = store.get(number) if store else None
+        if model is None:
+            model = script.fit(X_train.copy(), y_train.copy())
+            if store:
+                store.put(number, model)
         predicted, class_scores = predict(script, model, X_valid)
         scores = all_scores(y_valid, predicted, class_scores)
         # The training score must only use rows the model was really trained on.
@@ -98,6 +103,8 @@ def run_experiment(script, X, y, splits, save):
         "seconds_per_fold": seconds,
         "explanation_missing": True,
     }
+    if store:
+        result["kept_models"] = store.notes    # if loaded, the times above are not training times
     save(result)    # so that a crash in `explain` does not lose the training
     set_seeds()
     del result["explanation_missing"]
@@ -151,7 +158,9 @@ def main():
     script = load_script(job["script"])
     set_seeds()
     if job["kind"] == "experiment":
-        result = run_experiment(script, X, y, splits, save)
+        keep_models = getattr(script, "KEEP_MODELS", False) and not job["quick"]
+        store = Store(script.NAME, job["script"], job["environment"]) if keep_models else None
+        result = run_experiment(script, X, y, splits, save, store)
     else:
         if job["quick"]:
             X, y = X[keep], y[keep]

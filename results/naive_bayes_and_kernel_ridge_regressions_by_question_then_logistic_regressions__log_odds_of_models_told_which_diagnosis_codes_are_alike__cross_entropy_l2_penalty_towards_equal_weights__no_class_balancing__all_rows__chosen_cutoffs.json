@@ -1,0 +1,2197 @@
+{
+ "name": "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "join_of_three_models_told_which_diagnosis_codes_are_alike__by_what_it_keeps_on_ways_of_recording_never_seen_folds_1_and_2 and its partner with folds 3, 4 and 5: the knowledge of which diagnosis codes are alike carries over to ways of\nrecording never seen (84% of its gain in ROC-AUC of <30 is kept, on all folds), so it is worth having in the simpler model too. That join of three told models leads naive Bayes joined with kernels in ranking <30, but not clearly in urgency.\nIf two told models rank as well, the simpler one needs no excuse. The alternative, repairing visit counts and destinations in the kernels, was tried first and gives nothing once naive Bayes is joined\n(faults_of_the_shared_preprocessing_in_the_two_kernels__by_repairing_visit_counts_and_rare_destinations_one_at_a_time), so the kernels keep their usual inputs.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of <30 is higher than that of naive Bayes joined with kernels without this knowledge on every fold; urgency shows no clear difference.\nWhy: (1) neither part can relate one diagnosis code to another: naive Bayes counts each code apart, and for the kernel two different codes are always equally far. (2) Both parts need to be told, because naive Bayes trusts the pair of group and\ndestination while the kernel compares whole patients.\nWrong if: ROC-AUC of <30 is equal or lower on any fold. Reason 1 is wrong if codes that swap places at random gain half as much or more, or if the log loss of whether falls as much as that of when. Reason 2 is wrong if telling only one part gives\nas much ROC-AUC of <30 as telling both, on average.\nWhich model each result favours, written before the run: this model takes the place of the one without the knowledge as the simpler candidate only if ROC-AUC of <30 rises on all 5 folds and urgency is not lower on average. It is preferred to the\njoin of three told models unless that one has a higher urgency or ROC-AUC of <30 on all 5 folds. If ROC-AUC of <30 does not rise on all folds, two models without the knowledge stay the simpler candidate.",
+ "compare_to": [
+  "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+  "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+  "pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "machine": "pc",
+ "seconds": 1047.6,
+ "peak_memory_gb": 5.79,
+ "scores": [
+  {
+   "precision NO": 0.7088372093023256,
+   "recall NO": 0.6175040518638574,
+   "F1 NO": 0.6600259852750108,
+   "F2 NO": 0.6338379637331559,
+   "ROC-AUC NO": 0.7237735286600462,
+   "precision >30": 0.494263340010927,
+   "recall >30": 0.4240625,
+   "F1 >30": 0.4564796905222437,
+   "F2 >30": 0.436460712103181,
+   "ROC-AUC >30": 0.685385783542977,
+   "precision <30": 0.22224846480869154,
+   "recall <30": 0.45835362883584996,
+   "F1 <30": 0.299347860664864,
+   "F2 <30": 0.3780331030049815,
+   "ROC-AUC <30": 0.7039995849899013,
+   "macro-F1": 0.4719511788207062,
+   "accuracy": 0.5321145975443383,
+   "urgency": 0.49817959293407865
+  },
+  {
+   "precision NO": 0.7046246804554962,
+   "recall NO": 0.6146361240624366,
+   "F1 NO": 0.6565612819402339,
+   "F2 NO": 0.6307468275431662,
+   "ROC-AUC NO": 0.7241742511523217,
+   "precision >30": 0.4894718674490853,
+   "recall >30": 0.4421577798565638,
+   "F1 >30": 0.4646133682830931,
+   "F2 >30": 0.4508744038155803,
+   "ROC-AUC >30": 0.6843834418003709,
+   "precision <30": 0.22019279553526128,
+   "recall <30": 0.4209505334626576,
+   "F1 <30": 0.28914057295136575,
+   "F2 <30": 0.3560295324036095,
+   "ROC-AUC <30": 0.6991214309715764,
+   "macro-F1": 0.47010507439156424,
+   "accuracy": 0.5325482499182205,
+   "urgency": 0.4924013942089789
+  },
+  {
+   "precision NO": 0.6978788233915387,
+   "recall NO": 0.6030990480048612,
+   "F1 NO": 0.6470364535231162,
+   "F2 NO": 0.6199379541526994,
+   "ROC-AUC NO": 0.7134849272863228,
+   "precision >30": 0.47287968441814593,
+   "recall >30": 0.45037570444583597,
+   "F1 >30": 0.46135343168697884,
+   "F2 >30": 0.45470350233910733,
+   "ROC-AUC >30": 0.678082593490575,
+   "precision <30": 0.21649484536082475,
+   "recall <30": 0.390984811366977,
+   "F1 <30": 0.2786799371398638,
+   "F2 <30": 0.3367088607594937,
+   "ROC-AUC <30": 0.6801225474260262,
+   "macro-F1": 0.4623566074499863,
+   "accuracy": 0.5261432552040649,
+   "urgency": 0.4816995819898629
+  },
+  {
+   "precision NO": 0.7036247334754797,
+   "recall NO": 0.601823708206687,
+   "F1 NO": 0.6487549148099607,
+   "F2 NO": 0.6197571052961062,
+   "ROC-AUC NO": 0.7164868548929133,
+   "precision >30": 0.4751740139211137,
+   "recall >30": 0.480450422270879,
+   "F1 >30": 0.4777976514503461,
+   "F2 >30": 0.4793857869604569,
+   "ROC-AUC >30": 0.6808671333437886,
+   "precision <30": 0.22088235294117647,
+   "recall <30": 0.3675966715614293,
+   "F1 <30": 0.27595076244717986,
+   "F2 <30": 0.3244901486346353,
+   "ROC-AUC <30": 0.691193568479366,
+   "macro-F1": 0.4675011095691623,
+   "accuracy": 0.5332932757961436,
+   "urgency": 0.4836809049649807
+  },
+  {
+   "precision NO": 0.6958723170060539,
+   "recall NO": 0.6403322191836321,
+   "F1 NO": 0.6669479902943348,
+   "F2 NO": 0.6507194762953661,
+   "ROC-AUC NO": 0.7186402637587899,
+   "precision >30": 0.4879507475813544,
+   "recall >30": 0.433912091349914,
+   "F1 >30": 0.4593475741016725,
+   "F2 >30": 0.44374060210512845,
+   "ROC-AUC >30": 0.681917492844677,
+   "precision <30": 0.22586109542631283,
+   "recall <30": 0.39100684261974583,
+   "F1 <30": 0.2863278453829635,
+   "F2 <30": 0.3411222923418045,
+   "ROC-AUC <30": 0.6932877519257976,
+   "macro-F1": 0.4708744699263236,
+   "accuracy": 0.5404106596767148,
+   "urgency": 0.48913928557927067
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7467134855915726,
+   "recall NO": 0.651698199224983,
+   "F1 NO": 0.6959779286467772,
+   "F2 NO": 0.668716312093601,
+   "ROC-AUC NO": 0.7742334286862067,
+   "precision >30": 0.5590691064132173,
+   "recall >30": 0.49193012622611276,
+   "F1 >30": 0.5233551605862177,
+   "F2 >30": 0.5040361330001922,
+   "ROC-AUC >30": 0.7451917870042113,
+   "precision <30": 0.2674811222297256,
+   "recall <30": 0.5318603515625,
+   "F1 <30": 0.3559495118663453,
+   "F2 <30": 0.44407525939213566,
+   "ROC-AUC <30": 0.7558434802717328,
+   "macro-F1": 0.5250942003664468,
+   "accuracy": 0.5824961782048482,
+   "urgency": 0.5544694495417102
+  },
+  {
+   "precision NO": 0.7451353328456474,
+   "recall NO": 0.6448631264402745,
+   "F1 NO": 0.691382493483927,
+   "F2 NO": 0.6626988877380537,
+   "ROC-AUC NO": 0.7710923437097918,
+   "precision >30": 0.5463029131111018,
+   "recall >30": 0.5081524926686217,
+   "F1 >30": 0.5265375577343814,
+   "F2 >30": 0.5153502684611663,
+   "ROC-AUC >30": 0.7412077224671619,
+   "precision <30": 0.269449715370019,
+   "recall <30": 0.5032384211169497,
+   "F1 <30": 0.3509758799965908,
+   "F2 <30": 0.4288243257315422,
+   "ROC-AUC <30": 0.752423027160623,
+   "macro-F1": 0.5229653104049664,
+   "accuracy": 0.5813070842491843,
+   "urgency": 0.5489147923166169
+  },
+  {
+   "precision NO": 0.7462478590298139,
+   "recall NO": 0.6510979965046478,
+   "F1 NO": 0.6954333946542582,
+   "F2 NO": 0.6681360496124675,
+   "ROC-AUC NO": 0.7734975221559189,
+   "precision >30": 0.5506111065540152,
+   "recall >30": 0.5243935783758447,
+   "F1 >30": 0.5371826420983135,
+   "F2 >30": 0.5294354266243907,
+   "ROC-AUC >30": 0.7438742876056703,
+   "precision <30": 0.28145535034931174,
+   "recall <30": 0.49597757191613845,
+   "F1 <30": 0.35911919156259653,
+   "F2 <30": 0.4303725170816322,
+   "ROC-AUC <30": 0.7577648583474733,
+   "macro-F1": 0.5305784094383895,
+   "accuracy": 0.5894713860764675,
+   "urgency": 0.5543295179447346
+  },
+  {
+   "precision NO": 0.7480351906158358,
+   "recall NO": 0.6460174749905028,
+   "F1 NO": 0.6932934701365767,
+   "F2 NO": 0.664132472401583,
+   "ROC-AUC NO": 0.7727758433938505,
+   "precision >30": 0.5409049809332862,
+   "recall >30": 0.5375659308458683,
+   "F1 >30": 0.5392302868788211,
+   "F2 >30": 0.5382304388305155,
+   "ROC-AUC >30": 0.7412335852062413,
+   "precision <30": 0.2816296835212805,
+   "recall <30": 0.47195805900999754,
+   "F1 <30": 0.3527589192144712,
+   "F2 <30": 0.41576267909694326,
+   "ROC-AUC <30": 0.7515212871011867,
+   "macro-F1": 0.5284275587432897,
+   "accuracy": 0.5886575148058186,
+   "urgency": 0.549428812037447
+  },
+  {
+   "precision NO": 0.7333297014600131,
+   "recall NO": 0.6818803505394864,
+   "F1 NO": 0.7066698165209859,
+   "F2 NO": 0.6915844636251541,
+   "ROC-AUC NO": 0.7719575238501188,
+   "precision >30": 0.5579501703765987,
+   "recall >30": 0.4925769651508048,
+   "F1 >30": 0.5232295146598054,
+   "F2 >30": 0.5043966682935807,
+   "ROC-AUC >30": 0.7403685561764874,
+   "precision <30": 0.2789232531500573,
+   "recall <30": 0.4751798999878034,
+   "F1 <30": 0.35151351107502143,
+   "F2 <30": 0.4165597468137884,
+   "ROC-AUC <30": 0.751197745532535,
+   "macro-F1": 0.5271376140852709,
+   "accuracy": 0.5926279733067674,
+   "urgency": 0.54881969266486
+  }
+ ],
+ "confusion": [
+  [
+   30377,
+   11884,
+   7094
+  ],
+  [
+   10164,
+   14273,
+   7552
+  ],
+  [
+   2725,
+   3362,
+   4158
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  93.6,
+  92.7,
+  92.2,
+  93.7,
+  94.0
+ ],
+ "kept_models": {
+  "1": "trained and kept, 549 MB",
+  "2": "trained and kept, 548 MB",
+  "3": "trained and kept, 547 MB",
+  "4": "trained and kept, 544 MB",
+  "5": "trained and kept, 546 MB"
+ },
+ "explain": {
+  "fold 1": {
+   "same settings": {
+    "neither knows (the compared model)": {
+     "log loss": 0.8487988777876987,
+     "log loss of whether": 0.6075021381198604,
+     "log loss of when, among returning": 0.5230998171552272,
+     "ROC-AUC NO": 0.7233126668943214,
+     "ROC-AUC >30": 0.6845883385744235,
+     "ROC-AUC <30": 0.703320912964743,
+     "ROC-AUC <30 against >30": 0.6516821419873355,
+     "urgency": 0.5006166333296972,
+     "accuracy": 0.5489768076398363,
+     "macro-F1": 0.48115841051204283,
+     "recall <30": 0.4179249878226985,
+     "precision <30": 0.24196277495769883,
+     "F2 <30": 0.3648579690423541,
+     "F1 >30": 0.463768115942029,
+     "F1 NO": 0.6732238150047086
+    },
+    "plain average: neither knows (the compared model)": {
+     "log loss": 0.8492120785398498,
+     "log loss of whether": 0.6078996200513237,
+     "log loss of when, among returning": 0.5231338935055295,
+     "ROC-AUC NO": 0.7232823366345822,
+     "ROC-AUC >30": 0.6846799397274634,
+     "ROC-AUC <30": 0.7033372870648561,
+     "ROC-AUC <30 against >30": 0.6516603750608865,
+     "urgency": 0.5003271546255913,
+     "accuracy": 0.5482128240109141,
+     "macro-F1": 0.48051140984017177,
+     "recall <30": 0.4203604481246956,
+     "precision <30": 0.2412636287391669,
+     "F2 <30": 0.36601917041309695,
+     "F1 >30": 0.46180993193849257,
+     "F1 NO": 0.6731523615251843
+    },
+    "both know": {
+     "log loss": 0.8483088420526531,
+     "log loss of whether": 0.6073179974913944,
+     "log loss of when, among returning": 0.5224366765154459,
+     "ROC-AUC NO": 0.7237735286600462,
+     "ROC-AUC >30": 0.685385783542977,
+     "ROC-AUC <30": 0.7039995849899013,
+     "ROC-AUC <30 against >30": 0.6524574555528495,
+     "urgency": 0.49817959293407865,
+     "accuracy": 0.5321145975443383,
+     "macro-F1": 0.4719511788207062,
+     "recall <30": 0.45835362883584996,
+     "precision <30": 0.22224846480869154,
+     "F2 <30": 0.3780331030049815,
+     "F1 >30": 0.4564796905222437,
+     "F1 NO": 0.6600259852750108
+    },
+    "plain average: both know": {
+     "log loss": 0.8487415782814666,
+     "log loss of whether": 0.6076854703872111,
+     "log loss of when, among returning": 0.5225781588976968,
+     "ROC-AUC NO": 0.723744480635705,
+     "ROC-AUC >30": 0.6854288522012579,
+     "ROC-AUC <30": 0.7038999634082268,
+     "ROC-AUC <30 against >30": 0.6523397923770092,
+     "urgency": 0.49691713844181207,
+     "accuracy": 0.5302046384720327,
+     "macro-F1": 0.47034369233888745,
+     "recall <30": 0.4593278129566488,
+     "precision <30": 0.22007001166861143,
+     "F2 <30": 0.37729054973193565,
+     "F1 >30": 0.45456842105263157,
+     "F1 NO": 0.6588924445408689
+    },
+    "only naive Bayes knows": {
+     "log loss": 0.8483791657582186,
+     "log loss of whether": 0.6073179974913945,
+     "log loss of when, among returning": 0.5225891291245182,
+     "ROC-AUC NO": 0.7237735286600462,
+     "ROC-AUC >30": 0.6851553590146751,
+     "ROC-AUC <30": 0.7041158500810145,
+     "ROC-AUC <30 against >30": 0.6526386690209449,
+     "urgency": 0.500951468037791,
+     "accuracy": 0.5466848567530695,
+     "macro-F1": 0.48076505769558553,
+     "recall <30": 0.4218217243058938,
+     "precision <30": 0.23949115044247787,
+     "F2 <30": 0.36608048698004736,
+     "F1 >30": 0.46697057604641523,
+     "F1 NO": 0.6698033410869105
+    },
+    "plain average: only naive Bayes knows": {
+     "log loss": 0.8487937003227245,
+     "log loss of whether": 0.6076854703872111,
+     "log loss of when, among returning": 0.5226911526757698,
+     "ROC-AUC NO": 0.723744480635705,
+     "ROC-AUC >30": 0.6852077437106919,
+     "ROC-AUC <30": 0.7041304580533272,
+     "ROC-AUC <30 against >30": 0.6525397284461764,
+     "urgency": 0.5019636887809277,
+     "accuracy": 0.5478854024556616,
+     "macro-F1": 0.48335675482346935,
+     "recall <30": 0.41159279103750607,
+     "precision <30": 0.24309551208285385,
+     "F2 <30": 0.36148186173853525,
+     "F1 >30": 0.47924042484711943,
+     "F1 NO": 0.6651687797571283
+    },
+    "only the kernel for when knows": {
+     "log loss": 0.848651151006503,
+     "log loss of whether": 0.6075021381198604,
+     "log loss of when, among returning": 0.5227795647873803,
+     "ROC-AUC NO": 0.7233126668943214,
+     "ROC-AUC >30": 0.6849005110062895,
+     "ROC-AUC <30": 0.7033094481012271,
+     "ROC-AUC <30 against >30": 0.6515874634680954,
+     "urgency": 0.4982217218667375,
+     "accuracy": 0.5395361527967257,
+     "macro-F1": 0.4752030201953766,
+     "recall <30": 0.4364344861178763,
+     "precision <30": 0.22915601023017904,
+     "F2 <30": 0.3695759775614585,
+     "F1 >30": 0.4585997980477954,
+     "F1 NO": 0.6664893899909589
+    },
+    "plain average: only the kernel for when knows": {
+     "log loss": 0.8491332112675493,
+     "log loss of whether": 0.6078996200513237,
+     "log loss of when, among returning": 0.5229629195596038,
+     "ROC-AUC NO": 0.7232823366345822,
+     "ROC-AUC >30": 0.6849046252620545,
+     "ROC-AUC <30": 0.703265833724875,
+     "ROC-AUC <30 against >30": 0.6515626522162689,
+     "urgency": 0.501881148422322,
+     "accuracy": 0.558362892223738,
+     "macro-F1": 0.48875405837708424,
+     "recall <30": 0.3784705309303458,
+     "precision <30": 0.25779694757796945,
+     "F2 <30": 0.346071619454837,
+     "F1 >30": 0.4873347140353672,
+     "F1 NO": 0.6722371117767618
+    },
+    "codes swapped at random in both": {
+     "log loss": 0.8490343940218563,
+     "log loss of whether": 0.6075884149356896,
+     "log loss of when, among returning": 0.5234233487228209,
+     "ROC-AUC NO": 0.7232430786610912,
+     "ROC-AUC >30": 0.6845037735849057,
+     "ROC-AUC <30": 0.7026982481449073,
+     "ROC-AUC <30 against >30": 0.650957516439357,
+     "urgency": 0.5016157882500352,
+     "accuracy": 0.5536152796725784,
+     "macro-F1": 0.48439696250182807,
+     "recall <30": 0.40477350219191427,
+     "precision <30": 0.24835624626419606,
+     "F2 <30": 0.3594912614639211,
+     "F1 >30": 0.46961417453220733,
+     "F1 NO": 0.675741928753977
+    },
+    "plain average: codes swapped at random in both": {
+     "log loss": 0.8494339523750947,
+     "log loss of whether": 0.6079822267842274,
+     "log loss of when, among returning": 0.5234358063944923,
+     "ROC-AUC NO": 0.7231957557864528,
+     "ROC-AUC >30": 0.6845857442348007,
+     "ROC-AUC <30": 0.7027182143693596,
+     "ROC-AUC <30 against >30": 0.6509000547978568,
+     "urgency": 0.4993646877908982,
+     "accuracy": 0.540518417462483,
+     "macro-F1": 0.47620635426682484,
+     "recall <30": 0.4398441305406722,
+     "precision <30": 0.23130122950819673,
+     "F2 <30": 0.37264773852756683,
+     "F1 >30": 0.45778864805600067,
+     "F1 NO": 0.6676576767891272
+    }
+   },
+   "weights of naive Bayes and kernels": {
+    "neither knows (the compared model)": {
+     "whether": [
+      0.5242685998966156,
+      0.5247532278872947
+     ],
+     "when": [
+      0.5056215610292308,
+      0.505752965776474
+     ]
+    },
+    "both know": {
+     "whether": [
+      0.5234324439817262,
+      0.5239276765203582
+     ],
+     "when": [
+      0.49016626599266255,
+      0.5239118849003163
+     ]
+    },
+    "only naive Bayes knows": {
+     "whether": [
+      0.5234324439817262,
+      0.5239276765203582
+     ],
+     "when": [
+      0.5075914258728847,
+      0.5076444239266139
+     ]
+    },
+    "only the kernel for when knows": {
+     "whether": [
+      0.5242685998966158,
+      0.524753227887295
+     ],
+     "when": [
+      0.4383588217845421,
+      0.574136622192236
+     ]
+    },
+    "codes swapped at random in both": {
+     "whether": [
+      0.506766878829543,
+      0.5404227242761834
+     ],
+     "when": [
+      0.5036700847751178,
+      0.5036417126107656
+     ]
+    }
+   },
+   "C": {
+    "whether": 1e-05,
+    "when": 0.001
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.481689070338064
+   ],
+   "inner urgency": 0.485568078438189,
+   "largest difference from the saved predictions of the compared model (should be small)": 2.9801541678864396e-08,
+   "thousandths of log loss saved per patient: rows, saved": {
+    "first diagnosis under 200 rows": [
+     4217,
+     0.4578259203642405
+    ],
+    "200 to 1,000": [
+     5422,
+     0.3162396757309161
+    ],
+    "over 1,000": [
+     8686,
+     0.614160881501395
+    ],
+    "home": [
+     10766,
+     0.12918182306104023
+    ],
+    "home with care": [
+     2285,
+     0.4339385130920791
+    ],
+    "nursing facility": [
+     2563,
+     1.2139537873252704
+    ],
+    "rehabilitation": [
+     375,
+     2.1757592924937623
+    ],
+    "another hospital": [
+     405,
+     4.491649461371031
+    ],
+    "elsewhere": [
+     1931,
+     0.4408039936636406
+    ]
+   }
+  },
+  "fold 2": {
+   "same settings": {
+    "neither knows (the compared model)": {
+     "log loss": 0.8505113674952772,
+     "log loss of whether": 0.6063279432825553,
+     "log loss of when, among returning": 0.5284110862328631,
+     "ROC-AUC NO": 0.7243194244117038,
+     "ROC-AUC >30": 0.6840133018252955,
+     "ROC-AUC <30": 0.698495085995086,
+     "ROC-AUC <30 against >30": 0.638710498403559,
+     "urgency": 0.49313476289716274,
+     "accuracy": 0.5390360920292225,
+     "macro-F1": 0.47381915275095193,
+     "recall <30": 0.3991270611057226,
+     "precision <30": 0.2247405789186237,
+     "F2 <30": 0.34550797649034426,
+     "F1 >30": 0.47419016075611925,
+     "F1 NO": 0.6597061514450245
+    },
+    "plain average: neither knows (the compared model)": {
+     "log loss": 0.8508990866071836,
+     "log loss of whether": 0.6067173178379672,
+     "log loss of when, among returning": 0.5284075038656167,
+     "ROC-AUC NO": 0.724296835261212,
+     "ROC-AUC >30": 0.6839608877670973,
+     "ROC-AUC <30": 0.6985049759661787,
+     "ROC-AUC <30 against >30": 0.6384953863956058,
+     "urgency": 0.4925858533204166,
+     "accuracy": 0.54127139897503,
+     "macro-F1": 0.4754919311580365,
+     "recall <30": 0.3816682832201746,
+     "precision <30": 0.22680115273775217,
+     "F2 <30": 0.33580815838880357,
+     "F1 >30": 0.48446716476602436,
+     "F1 NO": 0.6574822368064218
+    },
+    "both know": {
+     "log loss": 0.850141796326086,
+     "log loss of whether": 0.6063333441695289,
+     "log loss of when, among returning": 0.5275996495346353,
+     "ROC-AUC NO": 0.7241742511523217,
+     "ROC-AUC >30": 0.6843834418003709,
+     "ROC-AUC <30": 0.6991214309715764,
+     "ROC-AUC <30 against >30": 0.6409080433593222,
+     "urgency": 0.4924013942089789,
+     "accuracy": 0.5325482499182205,
+     "macro-F1": 0.47010507439156424,
+     "recall <30": 0.4209505334626576,
+     "precision <30": 0.22019279553526128,
+     "F2 <30": 0.3560295324036095,
+     "F1 >30": 0.4646133682830931,
+     "F1 NO": 0.6565612819402339
+    },
+    "plain average: both know": {
+     "log loss": 0.8505680463380362,
+     "log loss of whether": 0.6067369566102785,
+     "log loss of when, among returning": 0.5276486370677834,
+     "ROC-AUC NO": 0.7241390340807501,
+     "ROC-AUC >30": 0.6843166759626462,
+     "ROC-AUC <30": 0.6991331082868426,
+     "ROC-AUC <30 against >30": 0.6405222783454114,
+     "urgency": 0.49343573621789244,
+     "accuracy": 0.5341838403663722,
+     "macro-F1": 0.4712857062340364,
+     "recall <30": 0.4209505334626576,
+     "precision <30": 0.22148507272263332,
+     "F2 <30": 0.3567025560943536,
+     "F1 >30": 0.4653262207632335,
+     "F1 NO": 0.6582784317960902
+    },
+    "only naive Bayes knows": {
+     "log loss": 0.8503484974678036,
+     "log loss of whether": 0.6063333441695289,
+     "log loss of when, among returning": 0.5280469492445677,
+     "ROC-AUC NO": 0.7241742511523217,
+     "ROC-AUC >30": 0.6840813616759283,
+     "ROC-AUC <30": 0.6989685534666137,
+     "ROC-AUC <30 against >30": 0.6395706439931805,
+     "urgency": 0.4931108199125947,
+     "accuracy": 0.5340202813215571,
+     "macro-F1": 0.47113936973286474,
+     "recall <30": 0.4180407371483996,
+     "precision <30": 0.22017879948914432,
+     "F2 <30": 0.3543533667680671,
+     "F1 >30": 0.46779605532367624,
+     "F1 NO": 0.6571830376460407
+    },
+    "plain average: only naive Bayes knows": {
+     "log loss": 0.8507296032937585,
+     "log loss of whether": 0.6067369566102785,
+     "log loss of when, among returning": 0.5279982451000933,
+     "ROC-AUC NO": 0.7241390340807501,
+     "ROC-AUC >30": 0.6840760941284335,
+     "ROC-AUC <30": 0.6989966445592052,
+     "ROC-AUC <30 against >30": 0.6395080384597588,
+     "urgency": 0.49302256282653456,
+     "accuracy": 0.5342928797295824,
+     "macro-F1": 0.4710639852939078,
+     "recall <30": 0.4185257032007759,
+     "precision <30": 0.2207725761064211,
+     "F2 <30": 0.3549395410051822,
+     "F1 >30": 0.465807404974961,
+     "F1 NO": 0.6583207424994604
+    },
+    "only the kernel for when knows": {
+     "log loss": 0.8502756722780217,
+     "log loss of whether": 0.6063279432825552,
+     "log loss of when, among returning": 0.5279010435623932,
+     "ROC-AUC NO": 0.7243194244117038,
+     "ROC-AUC >30": 0.6843520587196392,
+     "ROC-AUC <30": 0.6987572298071814,
+     "ROC-AUC <30 against >30": 0.6401455109866662,
+     "urgency": 0.49324330438107244,
+     "accuracy": 0.5366372260386,
+     "macro-F1": 0.4714973081234936,
+     "recall <30": 0.4180407371483996,
+     "precision <30": 0.22216494845360824,
+     "F2 <30": 0.3553759894459103,
+     "F1 >30": 0.4609622107541202,
+     "F1 NO": 0.6633917129431867
+    },
+    "plain average: only the kernel for when knows": {
+     "log loss": 0.8507258165323761,
+     "log loss of whether": 0.6067173178379672,
+     "log loss of when, among returning": 0.5280325487320491,
+     "ROC-AUC NO": 0.724296835261212,
+     "ROC-AUC >30": 0.6842254545880417,
+     "ROC-AUC <30": 0.6986754290221798,
+     "ROC-AUC <30 against >30": 0.6395289069708994,
+     "urgency": 0.49466963062625263,
+     "accuracy": 0.5414894777014502,
+     "macro-F1": 0.47672735016102274,
+     "recall <30": 0.39088263821532493,
+     "precision <30": 0.2285228239296853,
+     "F2 <30": 0.3422505307855626,
+     "F1 >30": 0.4842404613318588,
+     "F1 NO": 0.6575178997613366
+    },
+    "codes swapped at random in both": {
+     "log loss": 0.850745980893695,
+     "log loss of whether": 0.6063855486052308,
+     "log loss of when, among returning": 0.5287941303722286,
+     "ROC-AUC NO": 0.7241811151927572,
+     "ROC-AUC >30": 0.6835230539248378,
+     "ROC-AUC <30": 0.6982662761518242,
+     "ROC-AUC <30 against >30": 0.6378978362378369,
+     "urgency": 0.49217053549826745,
+     "accuracy": 0.5308036201068586,
+     "macro-F1": 0.46965948775039656,
+     "recall <30": 0.41949563530552864,
+     "precision <30": 0.21684632740035095,
+     "F2 <30": 0.35343629974666996,
+     "F1 >30": 0.4697704494018752,
+     "F1 NO": 0.6533048573462571
+    },
+    "plain average: codes swapped at random in both": {
+     "log loss": 0.8511197552757606,
+     "log loss of whether": 0.6067700497591867,
+     "log loss of when, among returning": 0.528770917718853,
+     "ROC-AUC NO": 0.7241502509273151,
+     "ROC-AUC >30": 0.6834670584571769,
+     "ROC-AUC <30": 0.6982570713293312,
+     "ROC-AUC <30 against >30": 0.6377702056334698,
+     "urgency": 0.4937783650315604,
+     "accuracy": 0.5368007850834151,
+     "macro-F1": 0.47372002110157313,
+     "recall <30": 0.4034917555771096,
+     "precision <30": 0.2225789192081327,
+     "F2 <30": 0.3470715835140998,
+     "F1 >30": 0.47882606268442457,
+     "F1 NO": 0.655437448896157
+    }
+   },
+   "weights of naive Bayes and kernels": {
+    "neither knows (the compared model)": {
+     "whether": [
+      0.5160587230532915,
+      0.5158315169295798
+     ],
+     "when": [
+      0.48710590893898553,
+      0.5583809571670191
+     ]
+    },
+    "both know": {
+     "whether": [
+      0.5156889153719104,
+      0.5153870614133853
+     ],
+     "when": [
+      0.45874404699479804,
+      0.5931036653203272
+     ]
+    },
+    "only naive Bayes knows": {
+     "whether": [
+      0.5156889153719104,
+      0.5153870614133851
+     ],
+     "when": [
+      0.5248176658557181,
+      0.5248833258828232
+     ]
+    },
+    "only the kernel for when knows": {
+     "whether": [
+      0.5160587230532921,
+      0.5158315169295805
+     ],
+     "when": [
+      0.4200582578186346,
+      0.6273965812608685
+     ]
+    },
+    "codes swapped at random in both": {
+     "whether": [
+      0.5149484413652762,
+      0.514926638052586
+     ],
+     "when": [
+      0.4506798988145586,
+      0.5925267308833291
+     ]
+    }
+   },
+   "C": {
+    "whether": 1e-05,
+    "when": 0.1
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.371035772929757
+   ],
+   "inner urgency": 0.48823603419075207,
+   "largest difference from the saved predictions of the compared model (should be small)": 2.980048918743705e-08,
+   "thousandths of log loss saved per patient: rows, saved": {
+    "first diagnosis under 200 rows": [
+     4015,
+     1.4393854701784887
+    ],
+    "200 to 1,000": [
+     5689,
+     0.4341571521697523
+    ],
+    "over 1,000": [
+     8638,
+     -0.17022207873950165
+    ],
+    "home": [
+     10892,
+     0.16697451244551445
+    ],
+    "home with care": [
+     2289,
+     0.6052166162518007
+    ],
+    "nursing facility": [
+     2550,
+     -0.1303529132324335
+    ],
+    "rehabilitation": [
+     354,
+     2.7862015397710107
+    ],
+    "another hospital": [
+     349,
+     3.35511088857919
+    ],
+    "elsewhere": [
+     1908,
+     0.917084929088707
+    ]
+   }
+  },
+  "fold 3": {
+   "same settings": {
+    "neither knows (the compared model)": {
+     "log loss": 0.858778847866448,
+     "log loss of whether": 0.61341054572723,
+     "log loss of when, among returning": 0.5328005735026821,
+     "ROC-AUC NO": 0.7134326611881063,
+     "ROC-AUC >30": 0.6782705639587024,
+     "ROC-AUC <30": 0.6795962862174036,
+     "ROC-AUC <30 against >30": 0.6220254813885786,
+     "urgency": 0.4808647595062889,
+     "accuracy": 0.5328088291536907,
+     "macro-F1": 0.4632619695000773,
+     "recall <30": 0.3787359137677609,
+     "precision <30": 0.21953990343652371,
+     "F2 <30": 0.33076593923833975,
+     "F1 >30": 0.45242606474997943,
+     "F1 NO": 0.6594022745305474
+    },
+    "plain average: neither knows (the compared model)": {
+     "log loss": 0.8589136145019656,
+     "log loss of whether": 0.6135874221385514,
+     "log loss of when, among returning": 0.5327091349896275,
+     "ROC-AUC NO": 0.713367190390593,
+     "ROC-AUC >30": 0.6781100657942623,
+     "ROC-AUC <30": 0.6795077976864752,
+     "ROC-AUC <30 against >30": 0.622035298914519,
+     "urgency": 0.4801291724151822,
+     "accuracy": 0.5328634650057368,
+     "macro-F1": 0.4628523835312312,
+     "recall <30": 0.37481626653601174,
+     "precision <30": 0.2185089974293059,
+     "F2 <30": 0.32790398628375483,
+     "F1 >30": 0.45339262187088275,
+     "F1 NO": 0.6590909090909091
+    },
+    "both know": {
+     "log loss": 0.8586713749625433,
+     "log loss of whether": 0.6133682728869674,
+     "log loss of when, among returning": 0.5326589960006247,
+     "ROC-AUC NO": 0.7134849272863228,
+     "ROC-AUC >30": 0.678082593490575,
+     "ROC-AUC <30": 0.6801225474260262,
+     "ROC-AUC <30 against >30": 0.6237976982196837,
+     "urgency": 0.4816995819898629,
+     "accuracy": 0.5261432552040649,
+     "macro-F1": 0.4623566074499863,
+     "recall <30": 0.390984811366977,
+     "precision <30": 0.21649484536082475,
+     "F2 <30": 0.3367088607594937,
+     "F1 >30": 0.46135343168697884,
+     "F1 NO": 0.6470364535231162
+    },
+    "plain average: both know": {
+     "log loss": 0.858791564908809,
+     "log loss of whether": 0.6135613146168386,
+     "log loss of when, among returning": 0.5325008033092815,
+     "ROC-AUC NO": 0.7134151790793923,
+     "ROC-AUC >30": 0.6779165115245723,
+     "ROC-AUC <30": 0.6800411693116112,
+     "ROC-AUC <30 against >30": 0.6239052308085008,
+     "urgency": 0.48082342424559404,
+     "accuracy": 0.5291482270666011,
+     "macro-F1": 0.4622869480957437,
+     "recall <30": 0.384125428711416,
+     "precision <30": 0.21675421620127178,
+     "F2 <30": 0.33273915626856804,
+     "F1 >30": 0.45648631029986964,
+     "F1 NO": 0.6532448061683443
+    },
+    "only naive Bayes knows": {
+     "log loss": 0.8587720999505192,
+     "log loss of whether": 0.613368272784756,
+     "log loss of when, among returning": 0.5328777136807407,
+     "ROC-AUC NO": 0.7134849272863228,
+     "ROC-AUC >30": 0.6781406256117547,
+     "ROC-AUC <30": 0.6798349672327301,
+     "ROC-AUC <30 against >30": 0.6221578645899326,
+     "urgency": 0.47871761489589276,
+     "accuracy": 0.5291482270666011,
+     "macro-F1": 0.4623087032607607,
+     "recall <30": 0.36697697207251345,
+     "precision <30": 0.21830370154473913,
+     "F2 <30": 0.3229840448469168,
+     "F1 >30": 0.46383921506567494,
+     "F1 NO": 0.6493295847750865
+    },
+    "plain average: only naive Bayes knows": {
+     "log loss": 0.858890585618353,
+     "log loss of whether": 0.6135613146168386,
+     "log loss of when, among returning": 0.5327158200427949,
+     "ROC-AUC NO": 0.7134151790793923,
+     "ROC-AUC >30": 0.6779814150062631,
+     "ROC-AUC <30": 0.6798054710557541,
+     "ROC-AUC <30 against >30": 0.6222491369014108,
+     "urgency": 0.4795962763123489,
+     "accuracy": 0.5289843195104628,
+     "macro-F1": 0.46154223375429443,
+     "recall <30": 0.37971582557569816,
+     "precision <30": 0.21660145332588038,
+     "F2 <30": 0.330011923011412,
+     "F1 >30": 0.4548484109566772,
+     "F1 NO": 0.6539284949689574
+    },
+    "only the kernel for when knows": {
+     "log loss": 0.8586667197595038,
+     "log loss of whether": 0.6134105458245593,
+     "log loss of when, among returning": 0.5325570947361831,
+     "ROC-AUC NO": 0.7134326611881063,
+     "ROC-AUC >30": 0.6782318058066806,
+     "ROC-AUC <30": 0.6799568385666099,
+     "ROC-AUC <30 against >30": 0.623800919595383,
+     "urgency": 0.48095527520160974,
+     "accuracy": 0.5319346555209529,
+     "macro-F1": 0.46266317789213574,
+     "recall <30": 0.38265556099951004,
+     "precision <30": 0.21742761692650334,
+     "F2 <30": 0.3321708063967336,
+     "F1 >30": 0.4516449821828126,
+     "F1 NO": 0.659050037025283
+    },
+    "plain average: only the kernel for when knows": {
+     "log loss": 0.8588038196949634,
+     "log loss of whether": 0.6135874221385514,
+     "log loss of when, among returning": 0.5324707230365416,
+     "ROC-AUC NO": 0.713367190390593,
+     "ROC-AUC >30": 0.6780673529968986,
+     "ROC-AUC <30": 0.6798282786205865,
+     "ROC-AUC <30 against >30": 0.6237808243469736,
+     "urgency": 0.47963943164565676,
+     "accuracy": 0.5182756925094247,
+     "macro-F1": 0.45912367942504256,
+     "recall <30": 0.3968642822146007,
+     "precision <30": 0.21204188481675393,
+     "F2 <30": 0.3379506008010681,
+     "F1 >30": 0.46673426409796426,
+     "F1 NO": 0.634233430037938
+    },
+    "codes swapped at random in both": {
+     "log loss": 0.8585968154781896,
+     "log loss of whether": 0.6132973322964086,
+     "log loss of when, among returning": 0.5326511378189749,
+     "ROC-AUC NO": 0.7136767498743751,
+     "ROC-AUC >30": 0.6787345844377217,
+     "ROC-AUC <30": 0.6792679717735746,
+     "ROC-AUC <30 against >30": 0.6219971026026568,
+     "urgency": 0.4799826504859854,
+     "accuracy": 0.5254876249795115,
+     "macro-F1": 0.4609422102870206,
+     "recall <30": 0.3860852523272905,
+     "precision <30": 0.2143051400598314,
+     "F2 <30": 0.3327421670467021,
+     "F1 >30": 0.45974797335259654,
+     "F1 NO": 0.6474578110586575
+    },
+    "plain average: codes swapped at random in both": {
+     "log loss": 0.858760862339634,
+     "log loss of whether": 0.6134869076441338,
+     "log loss of when, among returning": 0.5325957044479463,
+     "ROC-AUC NO": 0.7136083113236988,
+     "ROC-AUC >30": 0.6785993381947005,
+     "ROC-AUC <30": 0.6791320001222028,
+     "ROC-AUC <30 against >30": 0.6220043890476907,
+     "urgency": 0.4797894837132348,
+     "accuracy": 0.5294214063268317,
+     "macro-F1": 0.4617750567039436,
+     "recall <30": 0.3787359137677609,
+     "precision <30": 0.21598211791003075,
+     "F2 <30": 0.3291322489994039,
+     "F1 >30": 0.45619458228259985,
+     "F1 NO": 0.6540416198577007
+    }
+   },
+   "weights of naive Bayes and kernels": {
+    "neither knows (the compared model)": {
+     "whether": [
+      0.5218395471393121,
+      0.5221206227600382
+     ],
+     "when": [
+      0.5081744011864433,
+      0.508201533112451
+     ]
+    },
+    "both know": {
+     "whether": [
+      0.5216814532967317,
+      0.5218818620593991
+     ],
+     "when": [
+      0.5093599926524695,
+      0.5093306118238097
+     ]
+    },
+    "only naive Bayes knows": {
+     "whether": [
+      0.5216814396164678,
+      0.5218818481178199
+     ],
+     "when": [
+      0.5112229174122771,
+      0.5110218752858472
+     ]
+    },
+    "only the kernel for when knows": {
+     "whether": [
+      0.521839560616128,
+      0.5221206365922363
+     ],
+     "when": [
+      0.5069992849796845,
+      0.507199558167679
+     ]
+    },
+    "codes swapped at random in both": {
+     "whether": [
+      0.521173224864436,
+      0.5215527304520119
+     ],
+     "when": [
+      0.5078780804652461,
+      0.5078409660785551
+     ]
+    }
+   },
+   "C": {
+    "whether": 1e-05,
+    "when": 1e-05
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.263114515168816
+   ],
+   "inner urgency": 0.48996778703109145,
+   "largest difference from the saved predictions of the compared model (should be small)": 2.9801610179625015e-08,
+   "thousandths of log loss saved per patient: rows, saved": {
+    "first diagnosis under 200 rows": [
+     3956,
+     -0.1661853753074388
+    ],
+    "200 to 1,000": [
+     5717,
+     0.09521513400381161
+    ],
+    "over 1,000": [
+     8630,
+     0.24103835269806687
+    ],
+    "home": [
+     10802,
+     0.18899750304399335
+    ],
+    "home with care": [
+     2393,
+     0.8350777429475873
+    ],
+    "nursing facility": [
+     2541,
+     -0.7927896056517197
+    ],
+    "rehabilitation": [
+     349,
+     1.690843936144024
+    ],
+    "another hospital": [
+     358,
+     1.7646035970432334
+    ],
+    "elsewhere": [
+     1860,
+     -0.6882633011191585
+    ]
+   }
+  },
+  "fold 4": {
+   "same settings": {
+    "neither knows (the compared model)": {
+     "log loss": 0.8551276189858177,
+     "log loss of whether": 0.6114076561113454,
+     "log loss of when, among returning": 0.5288350551550274,
+     "ROC-AUC NO": 0.7165106680793663,
+     "ROC-AUC >30": 0.6803232832257619,
+     "ROC-AUC <30": 0.6890396502255131,
+     "ROC-AUC <30 against >30": 0.6321774222070342,
+     "urgency": 0.48398588004847526,
+     "accuracy": 0.5335117714535423,
+     "macro-F1": 0.46638744214037064,
+     "recall <30": 0.37640724424865396,
+     "precision <30": 0.21729302062729586,
+     "F2 <30": 0.32832379813850227,
+     "F1 >30": 0.468200703100032,
+     "F1 NO": 0.6554331389068914
+    },
+    "plain average: neither knows (the compared model)": {
+     "log loss": 0.8550281433994988,
+     "log loss of whether": 0.6113864191221197,
+     "log loss of when, among returning": 0.5286652893618562,
+     "ROC-AUC NO": 0.7165226046942599,
+     "ROC-AUC >30": 0.6804351357581229,
+     "ROC-AUC <30": 0.6895098050545828,
+     "ROC-AUC <30 against >30": 0.6326870317574709,
+     "urgency": 0.4828840857002048,
+     "accuracy": 0.5325285409952477,
+     "macro-F1": 0.46538426051866516,
+     "recall <30": 0.3744493392070485,
+     "precision <30": 0.21622385528547203,
+     "F2 <30": 0.32664389410760036,
+     "F1 >30": 0.4675552717694948,
+     "F1 NO": 0.6544530912235192
+    },
+    "both know": {
+     "log loss": 0.854541160252767,
+     "log loss of whether": 0.6114525792136702,
+     "log loss of when, among returning": 0.5274650531092503,
+     "ROC-AUC NO": 0.7164868548929133,
+     "ROC-AUC >30": 0.6808671333437886,
+     "ROC-AUC <30": 0.691193568479366,
+     "ROC-AUC <30 against >30": 0.6361942815025894,
+     "urgency": 0.4836809049649807,
+     "accuracy": 0.5332932757961436,
+     "macro-F1": 0.4675011095691623,
+     "recall <30": 0.3675966715614293,
+     "precision <30": 0.22088235294117647,
+     "F2 <30": 0.3244901486346353,
+     "F1 >30": 0.4777976514503461,
+     "F1 NO": 0.6487549148099607
+    },
+    "plain average: both know": {
+     "log loss": 0.8545937744717402,
+     "log loss of whether": 0.6114130178576218,
+     "log loss of when, among returning": 0.527665060013591,
+     "ROC-AUC NO": 0.7165098154640166,
+     "ROC-AUC >30": 0.6808275123411284,
+     "ROC-AUC <30": 0.6911992565642907,
+     "ROC-AUC <30 against >30": 0.6357538753521219,
+     "urgency": 0.48472115582489916,
+     "accuracy": 0.5331294040530944,
+     "macro-F1": 0.4667422341651016,
+     "recall <30": 0.3798335780714635,
+     "precision <30": 0.2173669467787115,
+     "F2 <30": 0.3304377448475558,
+     "F1 >30": 0.4696485623003195,
+     "F1 NO": 0.6540771603268222
+    },
+    "only naive Bayes knows": {
+     "log loss": 0.8551332198546449,
+     "log loss of whether": 0.6114525863716271,
+     "log loss of when, among returning": 0.5287497163889542,
+     "ROC-AUC NO": 0.7164868548929133,
+     "ROC-AUC >30": 0.6801934318880174,
+     "ROC-AUC <30": 0.6893086755754717,
+     "ROC-AUC <30 against >30": 0.632017274515955,
+     "urgency": 0.48385176673895186,
+     "accuracy": 0.52477194515759,
+     "macro-F1": 0.4613499005050727,
+     "recall <30": 0.412139011257954,
+     "precision <30": 0.20960916106547176,
+     "F2 <30": 0.34539338748051523,
+     "F1 >30": 0.4530231790810855,
+     "F1 NO": 0.6531387336552548
+    },
+    "plain average: only naive Bayes knows": {
+     "log loss": 0.8550435790207114,
+     "log loss of whether": 0.6114130178576218,
+     "log loss of when, among returning": 0.528641067110665,
+     "ROC-AUC NO": 0.7165098154640166,
+     "ROC-AUC >30": 0.6802014269809996,
+     "ROC-AUC <30": 0.68965026162783,
+     "ROC-AUC <30 against >30": 0.6322072011037023,
+     "urgency": 0.48433288788134327,
+     "accuracy": 0.5294149778773147,
+     "macro-F1": 0.46419730391796526,
+     "recall <30": 0.3945178658835046,
+     "precision <30": 0.21305841924398625,
+     "F2 <30": 0.3370974487662066,
+     "F1 >30": 0.46136363636363636,
+     "F1 NO": 0.6545375785141867
+    },
+    "only the kernel for when knows": {
+     "log loss": 0.8544985938282535,
+     "log loss of whether": 0.6114076490400427,
+     "log loss of when, among returning": 0.5274701820834156,
+     "ROC-AUC NO": 0.7165106680793663,
+     "ROC-AUC >30": 0.6810557860304117,
+     "ROC-AUC <30": 0.6910832978806135,
+     "ROC-AUC <30 against >30": 0.6365947272827208,
+     "urgency": 0.48386622149664876,
+     "accuracy": 0.5328016605669962,
+     "macro-F1": 0.46588928601011953,
+     "recall <30": 0.37787567302985803,
+     "precision <30": 0.21546190343287747,
+     "F2 <30": 0.3283709059974479,
+     "F1 >30": 0.4686272938536742,
+     "F1 NO": 0.6546004646388244
+    },
+    "plain average: only the kernel for when knows": {
+     "log loss": 0.8545615310449178,
+     "log loss of whether": 0.6113864191221197,
+     "log loss of when, among returning": 0.5276528118964878,
+     "ROC-AUC NO": 0.7165226046942599,
+     "ROC-AUC >30": 0.6810485786313195,
+     "ROC-AUC <30": 0.6911395467204247,
+     "ROC-AUC <30 against >30": 0.636360783045657,
+     "urgency": 0.4819411173773009,
+     "accuracy": 0.5351504888840334,
+     "macro-F1": 0.46638262074951126,
+     "recall <30": 0.35976505139500736,
+     "precision <30": 0.21855486173059768,
+     "F2 <30": 0.31859557867360205,
+     "F1 >30": 0.47264113699170945,
+     "F1 NO": 0.6545866364665912
+    },
+    "codes swapped at random in both": {
+     "log loss": 0.8551676901850381,
+     "log loss of whether": 0.6114272741801388,
+     "log loss of when, among returning": 0.528879435320812,
+     "ROC-AUC NO": 0.7165596033969637,
+     "ROC-AUC >30": 0.6801808681704741,
+     "ROC-AUC <30": 0.6896669647343551,
+     "ROC-AUC <30 against >30": 0.6329140862755112,
+     "urgency": 0.4830811135591931,
+     "accuracy": 0.533020156224395,
+     "macro-F1": 0.4655530204771141,
+     "recall <30": 0.3744493392070485,
+     "precision <30": 0.21597967250141162,
+     "F2 <30": 0.3265323544476695,
+     "F1 >30": 0.4671626269898408,
+     "F1 NO": 0.655548359240069
+    },
+    "plain average: codes swapped at random in both": {
+     "log loss": 0.8550464424594056,
+     "log loss of whether": 0.6113717301935597,
+     "log loss of when, among returning": 0.5287368682530332,
+     "ROC-AUC NO": 0.7165632540316998,
+     "ROC-AUC >30": 0.6802391443900927,
+     "ROC-AUC <30": 0.6901002222506326,
+     "ROC-AUC <30 against >30": 0.6334013425153384,
+     "urgency": 0.4822104557515005,
+     "accuracy": 0.5366253345714754,
+     "macro-F1": 0.46714709441975755,
+     "recall <30": 0.3558492413117964,
+     "precision <30": 0.21897590361445782,
+     "F2 <30": 0.3163069961712496,
+     "F1 >30": 0.4744347278027259,
+     "F1 NO": 0.6558896432805259
+    }
+   },
+   "weights of naive Bayes and kernels": {
+    "neither knows (the compared model)": {
+     "whether": [
+      0.5108580203280834,
+      0.5382396815242759
+     ],
+     "when": [
+      0.41228599607521854,
+      0.5964451610551416
+     ]
+    },
+    "both know": {
+     "whether": [
+      0.5245741211676294,
+      0.5249045150384944
+     ],
+     "when": [
+      0.39550487835605097,
+      0.6204348632733255
+     ]
+    },
+    "only naive Bayes knows": {
+     "whether": [
+      0.5245741018419332,
+      0.5249044959732809
+     ],
+     "when": [
+      0.45554758918870275,
+      0.5564793500839901
+     ]
+    },
+    "only the kernel for when knows": {
+     "whether": [
+      0.510858046589858,
+      0.5382396948198371
+     ],
+     "when": [
+      0.3676333515053879,
+      0.6449688338804916
+     ]
+    },
+    "codes swapped at random in both": {
+     "whether": [
+      0.4911188926562874,
+      0.5558197570480313
+     ],
+     "when": [
+      0.4392777746564042,
+      0.570551840303774
+     ]
+    }
+   },
+   "C": {
+    "whether": 1e-05,
+    "when": 0.1
+   },
+   "factors": [
+    1.0,
+    1.5295904196633785,
+    4.263114515168816
+   ],
+   "inner urgency": 0.49079709135058,
+   "largest difference from the saved predictions of the compared model (should be small)": 2.98021325395581e-08,
+   "thousandths of log loss saved per patient: rows, saved": {
+    "first diagnosis under 200 rows": [
+     3885,
+     0.46977383030084013
+    ],
+    "200 to 1,000": [
+     5731,
+     0.925352270417638
+    ],
+    "over 1,000": [
+     8691,
+     0.4151461090181762
+    ],
+    "home": [
+     10903,
+     0.6255624910840778
+    ],
+    "home with care": [
+     2342,
+     1.2517455018047625
+    ],
+    "nursing facility": [
+     2471,
+     -0.4389950181301596
+    ],
+    "rehabilitation": [
+     341,
+     -1.6851941359508438
+    ],
+    "another hospital": [
+     368,
+     4.937636659726777
+    ],
+    "elsewhere": [
+     1882,
+     0.43919331552718915
+    ]
+   }
+  },
+  "fold 5": {
+   "same settings": {
+    "neither knows (the compared model)": {
+     "log loss": 0.8533469377831664,
+     "log loss of whether": 0.6097795733015562,
+     "log loss of when, among returning": 0.528522997794436,
+     "ROC-AUC NO": 0.7181802204743938,
+     "ROC-AUC >30": 0.6814790308538524,
+     "ROC-AUC <30": 0.6911234343410306,
+     "ROC-AUC <30 against >30": 0.6378632451580182,
+     "urgency": 0.4872328553024881,
+     "accuracy": 0.5388816076889471,
+     "macro-F1": 0.47119947986142946,
+     "recall <30": 0.37145650048875856,
+     "precision <30": 0.2259215219976219,
+     "F2 <30": 0.3290613093176308,
+     "F1 >30": 0.47488151658767774,
+     "F1 NO": 0.6577557400021559
+    },
+    "plain average: neither knows (the compared model)": {
+     "log loss": 0.8535614658711994,
+     "log loss of whether": 0.6100652260481844,
+     "log loss of when, among returning": 0.5283686625949817,
+     "ROC-AUC NO": 0.7181480306468763,
+     "ROC-AUC >30": 0.6816549537208685,
+     "ROC-AUC <30": 0.6913730719938405,
+     "ROC-AUC <30 against >30": 0.6380061342141844,
+     "urgency": 0.4884397848005905,
+     "accuracy": 0.5393730886850153,
+     "macro-F1": 0.4720728944389346,
+     "recall <30": 0.375366568914956,
+     "precision <30": 0.22688330871491877,
+     "F2 <30": 0.3319215143919094,
+     "F1 >30": 0.47545915136162126,
+     "F1 NO": 0.6579386886482409
+    },
+    "both know": {
+     "log loss": 0.8526381967177493,
+     "log loss of whether": 0.6094753595429816,
+     "log loss of when, among returning": 0.5276452037379248,
+     "ROC-AUC NO": 0.7186402637587899,
+     "ROC-AUC >30": 0.681917492844677,
+     "ROC-AUC <30": 0.6932877519257976,
+     "ROC-AUC <30 against >30": 0.6402006929928095,
+     "urgency": 0.48913928557927067,
+     "accuracy": 0.5404106596767148,
+     "macro-F1": 0.4708744699263236,
+     "recall <30": 0.39100684261974583,
+     "precision <30": 0.22586109542631283,
+     "F2 <30": 0.3411222923418045,
+     "F1 >30": 0.4593475741016725,
+     "F1 NO": 0.6669479902943348
+    },
+    "plain average: both know": {
+     "log loss": 0.8529161854044908,
+     "log loss of whether": 0.6097795129488233,
+     "log loss of when, among returning": 0.5275884282507621,
+     "ROC-AUC NO": 0.7185929271891666,
+     "ROC-AUC >30": 0.6821130749772497,
+     "ROC-AUC <30": 0.6932972170029081,
+     "ROC-AUC <30 against >30": 0.6400461832108342,
+     "urgency": 0.48932525167830915,
+     "accuracy": 0.5371887287024901,
+     "macro-F1": 0.4702441340280808,
+     "recall <30": 0.396871945259042,
+     "precision <30": 0.2245575221238938,
+     "F2 <30": 0.3440677966101695,
+     "F1 >30": 0.46207968583817394,
+     "F1 NO": 0.6618282725865842
+    },
+    "only naive Bayes knows": {
+     "log loss": 0.8529209571892464,
+     "log loss of whether": 0.6094749099864291,
+     "log loss of when, among returning": 0.5282597483562024,
+     "ROC-AUC NO": 0.7186402637587899,
+     "ROC-AUC >30": 0.6817552579709693,
+     "ROC-AUC <30": 0.6919075934437484,
+     "ROC-AUC <30 against >30": 0.6383897710701725,
+     "urgency": 0.4871499044537703,
+     "accuracy": 0.543960244648318,
+     "macro-F1": 0.4718663481096103,
+     "recall <30": 0.3680351906158358,
+     "precision <30": 0.229014598540146,
+     "F2 <30": 0.32819037656903766,
+     "F1 >30": 0.46536672921595823,
+     "F1 NO": 0.6678926075763149
+    },
+    "plain average: only naive Bayes knows": {
+     "log loss": 0.8531470534727105,
+     "log loss of whether": 0.6097795129488233,
+     "log loss of when, among returning": 0.528089394723714,
+     "ROC-AUC NO": 0.7185929271891666,
+     "ROC-AUC >30": 0.6819603941391398,
+     "ROC-AUC <30": 0.692195271692184,
+     "ROC-AUC <30 against >30": 0.6386950444790925,
+     "urgency": 0.4869188457965838,
+     "accuracy": 0.5410113586719091,
+     "macro-F1": 0.47113411080977147,
+     "recall <30": 0.36950146627565983,
+     "precision <30": 0.22614418187256954,
+     "F2 <30": 0.32792573956797083,
+     "F1 >30": 0.4704558244231851,
+     "F1 NO": 0.6623749733985954
+    },
+    "only the kernel for when knows": {
+     "log loss": 0.8530457754313463,
+     "log loss of whether": 0.6097800244698574,
+     "log loss of when, among returning": 0.527868518972246,
+     "ROC-AUC NO": 0.7181801964700482,
+     "ROC-AUC >30": 0.6816705971417922,
+     "ROC-AUC <30": 0.6925705094158587,
+     "ROC-AUC <30 against >30": 0.6397869339922897,
+     "urgency": 0.48671775841161,
+     "accuracy": 0.545653123634775,
+     "macro-F1": 0.4715923577729491,
+     "recall <30": 0.36656891495601174,
+     "precision <30": 0.22893772893772893,
+     "F2 <30": 0.32722513089005234,
+     "F1 >30": 0.46165326258187545,
+     "F1 NO": 0.6712748817629022
+    },
+    "plain average: only the kernel for when knows": {
+     "log loss": 0.8533209413744127,
+     "log loss of whether": 0.6100652260481844,
+     "log loss of when, among returning": 0.5278467423929248,
+     "ROC-AUC NO": 0.7181480306468763,
+     "ROC-AUC >30": 0.6818258764676058,
+     "ROC-AUC <30": 0.6925141095754248,
+     "ROC-AUC <30 against >30": 0.6394976390813571,
+     "urgency": 0.4882109589930324,
+     "accuracy": 0.5377348186981215,
+     "macro-F1": 0.4711118020377771,
+     "recall <30": 0.37976539589442815,
+     "precision <30": 0.22489146164978294,
+     "F2 <30": 0.333791562849042,
+     "F1 >30": 0.4739976181024216,
+     "F1 NO": 0.6568436960276338
+    },
+    "codes swapped at random in both": {
+     "log loss": 0.8533661750528566,
+     "log loss of whether": 0.6097312487275646,
+     "log loss of when, among returning": 0.5286696019515048,
+     "ROC-AUC NO": 0.7183225782462754,
+     "ROC-AUC >30": 0.68164173817987,
+     "ROC-AUC <30": 0.6908579013682475,
+     "ROC-AUC <30 against >30": 0.6374189817522494,
+     "urgency": 0.48880714622956806,
+     "accuracy": 0.543086500655308,
+     "macro-F1": 0.4744752433554165,
+     "recall <30": 0.36314760508308896,
+     "precision <30": 0.23240538004379105,
+     "F2 <30": 0.32642122836306126,
+     "F1 >30": 0.4811830060245677,
+     "F1 NO": 0.6588172043010753
+    },
+    "plain average: codes swapped at random in both": {
+     "log loss": 0.8535447535893919,
+     "log loss of whether": 0.6100054953272006,
+     "log loss of when, among returning": 0.5284620093965214,
+     "ROC-AUC NO": 0.7182932929445816,
+     "ROC-AUC >30": 0.6818785286527955,
+     "ROC-AUC <30": 0.691231847033777,
+     "ROC-AUC <30 against >30": 0.6375822070785816,
+     "urgency": 0.4902233072326137,
+     "accuracy": 0.5397007426823941,
+     "macro-F1": 0.47324440946991103,
+     "recall <30": 0.38220918866080156,
+     "precision <30": 0.2283211678832117,
+     "F2 <30": 0.33680764923766043,
+     "F1 >30": 0.4760015866719556,
+     "F1 NO": 0.6578606857882251
+    }
+   },
+   "weights of naive Bayes and kernels": {
+    "neither knows (the compared model)": {
+     "whether": [
+      0.5197968038936481,
+      0.5197669808099757
+     ],
+     "when": [
+      0.43085644901242504,
+      0.5696500731799062
+     ]
+    },
+    "both know": {
+     "whether": [
+      0.5187090361940082,
+      0.5187879060683004
+     ],
+     "when": [
+      0.4035779406749743,
+      0.5898683709857926
+     ]
+    },
+    "only naive Bayes knows": {
+     "whether": [
+      0.5187084145162383,
+      0.5187873814610736
+     ],
+     "when": [
+      0.4298993779268242,
+      0.5689942869854181
+     ]
+    },
+    "only the kernel for when knows": {
+     "whether": [
+      0.5197969394997665,
+      0.5197671167087229
+     ],
+     "when": [
+      0.40493512454580377,
+      0.5908080006828388
+     ]
+    },
+    "codes swapped at random in both": {
+     "whether": [
+      0.519226967222234,
+      0.5193193354723118
+     ],
+     "when": [
+      0.41537497503111587,
+      0.5895139044393759
+     ]
+    }
+   },
+   "C": {
+    "whether": 1e-05,
+    "when": 0.1
+   },
+   "factors": [
+    1.0,
+    1.4190675485932571,
+    4.0551999668446745
+   ],
+   "inner urgency": 0.48748292196925486,
+   "largest difference from the saved predictions of the compared model (should be small)": 2.9797537992592993e-08,
+   "thousandths of log loss saved per patient: rows, saved": {
+    "first diagnosis under 200 rows": [
+     4099,
+     0.5333453011407365
+    ],
+    "200 to 1,000": [
+     5628,
+     1.1448991966637267
+    ],
+    "over 1,000": [
+     8585,
+     0.5065569390471253
+    ],
+    "home": [
+     10824,
+     0.5586695345123087
+    ],
+    "home with care": [
+     2280,
+     1.1848767386456969
+    ],
+    "nursing facility": [
+     2482,
+     -0.18301026361051936
+    ],
+    "rehabilitation": [
+     372,
+     0.674788463780434
+    ],
+    "another hospital": [
+     413,
+     4.1944241646894
+    ],
+    "elsewhere": [
+     1941,
+     1.3914587171477342
+    ]
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.012667549055625837,
+    0.0013544567033447752,
+    0.007700548560401588,
+    0.0017972988236175658,
+    -0.007042093776114089
+   ],
+   "recall NO": [
+    -0.034238249594813586,
+    -0.00658828299209413,
+    -0.028154749848085858,
+    -0.012968591691995934,
+    0.022282994024106162
+   ],
+   "F1 NO": [
+    -0.013197829729697852,
+    -0.0031448695047906483,
+    -0.012365821007431221,
+    -0.0066782240969306406,
+    0.00919225029217896
+   ],
+   "F2 NO": [
+    -0.02633031043060352,
+    -0.005318678175092795,
+    -0.022281841012878556,
+    -0.010671353333324918,
+    0.01737714760502085
+   ],
+   "ROC-AUC NO": [
+    0.000460861765724796,
+    -0.00014517325938212533,
+    5.226609821651351e-05,
+    -2.3813186452947832e-05,
+    0.00046004328439608333
+   ],
+   "precision >30": [
+    -0.005646358381704408,
+    -0.0025650143614763254,
+    -0.004602492594547536,
+    -0.0034277502082558087,
+    0.008295410099305622
+   ],
+   "recall >30": [
+    -0.008437499999999987,
+    -0.015434985968194537,
+    0.020507201001878528,
+    0.022208320300281525,
+    -0.036289691850461436
+   ],
+   "F1 >30": [
+    -0.007288425419785305,
+    -0.009576792473026174,
+    0.008927366936999415,
+    0.009596948350314105,
+    -0.015533942486005259
+   ],
+   "F2 >30": [
+    -0.008026553850507545,
+    -0.013215915908653564,
+    0.01608739525671904,
+    0.017211517290446177,
+    -0.028321962673916123
+   ],
+   "ROC-AUC >30": [
+    0.0007974449685534957,
+    0.00037013997507540086,
+    -0.00018797046812746299,
+    0.0005438501180267119,
+    0.00043846199082453463
+   ],
+   "precision <30": [
+    -0.01971431014900729,
+    -0.004547783383362425,
+    -0.0030450580756989643,
+    0.0035893323138806166,
+    -6.042657130905793e-05
+   ],
+   "recall <30": [
+    0.04042864101315147,
+    0.021823472356934992,
+    0.012248897599216102,
+    -0.008810572687224683,
+    0.019550342130987275
+   ],
+   "F1 <30": [
+    -0.007135439924526921,
+    0.0015794268996536798,
+    0.0007223679201586175,
+    0.00042227803299138555,
+    0.005366662388508803
+   ],
+   "F2 <30": [
+    0.013175133962627372,
+    0.010521555913265257,
+    0.005942921521153943,
+    -0.0038336495038669427,
+    0.012060983024173744
+   ],
+   "ROC-AUC <30": [
+    0.0006786720251583667,
+    0.0006263449764903894,
+    0.000526261208622536,
+    0.0021539182538529156,
+    0.0021643175847669838
+   ],
+   "macro-F1": [
+    -0.009207231691336637,
+    -0.003714078359387696,
+    -0.0009053620500910076,
+    0.0011136674287916537,
+    -0.00032500993510586884
+   ],
+   "accuracy": [
+    -0.01686221009549793,
+    -0.006487842111002062,
+    -0.006665573949625747,
+    -0.00021849565739873178,
+    0.001529051987767649
+   ],
+   "urgency": [
+    -0.0024370403956185394,
+    -0.0007333686881838553,
+    0.000834822483574027,
+    -0.00030497508349458524,
+    0.0019064302767825558
+   ]
+  },
+  "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.006704959372373143,
+    -0.007169339478058645,
+    -0.003952765571353711,
+    0.007165664820122819,
+    -0.006257779191838897
+   ],
+   "recall NO": [
+    0.01590356564019446,
+    0.006588282992094019,
+    0.005468908243872805,
+    -0.017933130699088085,
+    0.01934569026638311
+   ],
+   "F1 NO": [
+    0.006383018072721569,
+    0.0007178360016747432,
+    0.0014834505693912536,
+    -0.007118135101581657,
+    0.007877847859505516
+   ],
+   "F2 NO": [
+    0.012447656543066343,
+    0.004441807915671059,
+    0.004018615475344656,
+    -0.013958163128981349,
+    0.01504014650107277
+   ],
+   "ROC-AUC NO": [
+    8.746762775035943e-05,
+    2.067582911635668e-05,
+    -0.0008460619705789041,
+    -0.00012287267967048265,
+    -0.0005294398476722861
+   ],
+   "precision >30": [
+    0.00775958661690046,
+    -0.0009759872330318831,
+    -0.0002665106167396569,
+    -0.005360275051031593,
+    0.006492644377945889
+   ],
+   "recall >30": [
+    -0.051875000000000004,
+    -0.04614904895541,
+    -0.006105197244834049,
+    0.01908038786362215,
+    -0.04332864070076642
+   ],
+   "F1 >30": [
+    -0.02468293486279699,
+    -0.02476163171690693,
+    -0.0033107384986637567,
+    0.007040450460958081,
+    -0.019992567296599317
+   ],
+   "F2 >30": [
+    -0.0415531606566194,
+    -0.03785913341680219,
+    -0.005015873350629363,
+    0.014306171636477738,
+    -0.03433768301819101
+   ],
+   "ROC-AUC >30": [
+    0.0001401991614254916,
+    0.0001981016124813495,
+    -0.0011081152738388056,
+    0.000204288410336817,
+    -0.0008226444607256633
+   ],
+   "precision <30": [
+    -0.012342395977705922,
+    -0.010816274759523292,
+    0.0018646202804389056,
+    -9.25362759579551e-05,
+    -0.004172823784294621
+   ],
+   "recall <30": [
+    0.028251339503166106,
+    0.025703200775945678,
+    -0.0014698677119058812,
+    0.001468428781204123,
+    0.02639296187683282
+   ],
+   "F1 <30": [
+    -0.004245056646464851,
+    -0.002451555850065401,
+    0.0011812362910849639,
+    0.00034280371468170534,
+    0.004232931410567964
+   ],
+   "F2 <30": [
+    0.009379128389083058,
+    0.009986733490566058,
+    4.1073267899871535e-05,
+    0.0008767541550991353,
+    0.014702409607928624
+   ],
+   "ROC-AUC <30": [
+    -0.0007321348090737478,
+    -0.0004713822366586573,
+    0.00017071025408221807,
+    0.0007064360711018791,
+    -0.0012120406838460607
+   ],
+   "macro-F1": [
+    -0.00751499114551335,
+    -0.008831783855099251,
+    -0.00021535054606247606,
+    8.837302468611696e-05,
+    -0.002627262675508668
+   ],
+   "accuracy": [
+    -0.006384720327421545,
+    -0.009704503325700609,
+    0.000655630224553394,
+    -0.0028404435461845123,
+    -0.001747487986020091
+   ],
+   "urgency": [
+    -0.0029735961336641026,
+    -0.004685687408222006,
+    -0.0005954048871241735,
+    0.0002663565048251493,
+    0.000862563390278348
+   ]
+  },
+  "pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.013095301850663654,
+    0.0010363569294780106,
+    -0.0033268588336015092,
+    0.009369510950502424,
+    -0.0036024489222402645
+   ],
+   "recall NO": [
+    -0.031300648298217215,
+    -0.0034461787958646184,
+    0.008203362365809208,
+    -0.01773049645390068,
+    0.01985212194874908
+   ],
+   "F1 NO": [
+    -0.01142804554582999,
+    -0.0015081077969916201,
+    0.003345696852248836,
+    -0.0060261109958000825,
+    0.009334335632749324
+   ],
+   "F2 NO": [
+    -0.02384060036098301,
+    -0.002732634757637853,
+    0.006439740128092564,
+    -0.013422980853661892,
+    0.015900823445625156
+   ],
+   "ROC-AUC NO": [
+    0.0037040245510450154,
+    0.0012081189496593314,
+    0.0022783753428204934,
+    0.0022877891431805075,
+    0.002753850546087455
+   ],
+   "precision >30": [
+    -0.0030609553868611306,
+    0.0008951201145108723,
+    0.007948262971761877,
+    -0.005378267607763221,
+    0.008620038919937123
+   ],
+   "recall >30": [
+    -0.011562499999999976,
+    -0.007951356407857768,
+    -0.01659361302442075,
+    0.03409446355958712,
+    -0.023150320663225366
+   ],
+   "F1 >30": [
+    -0.007954758919701987,
+    -0.003941366765190635,
+    -0.0045947095188943465,
+    0.014974331901169091,
+    -0.008584205864697936
+   ],
+   "F2 >30": [
+    -0.010248254121263012,
+    -0.006435908238910437,
+    -0.011856807971202976,
+    0.02658553311308265,
+    -0.01760839372662598
+   ],
+   "ROC-AUC >30": [
+    0.0031506158280922847,
+    0.0011698660939758465,
+    0.0024339593935440718,
+    0.002200646061277123,
+    0.0029044661927366544
+   ],
+   "precision <30": [
+    -0.015440120446076455,
+    -0.005510868830113119,
+    -0.00287837401239463,
+    0.008803701255783225,
+    0.000875554651298377
+   ],
+   "recall <30": [
+    0.051631758402338024,
+    0.008729388942773975,
+    0.013718765311122039,
+    -0.001957905041605479,
+    0.010752688172043001
+   ],
+   "F1 <30": [
+    -0.0006880717821356463,
+    -0.002554691290226563,
+    0.001252446597619139,
+    0.006452279491620361,
+    0.0036243570108704937
+   ],
+   "F2 <30": [
+    0.021956343943147827,
+    0.0022755786829503077,
+    0.006916159029152769,
+    0.002720629371082639,
+    0.006987263996159454
+   ],
+   "ROC-AUC <30": [
+    0.003702761768876961,
+    0.0017017005984028,
+    0.0032124018197604576,
+    0.0023744293556703377,
+    0.003038199608921044
+   ],
+   "macro-F1": [
+    -0.006690292082555838,
+    -0.0026680552841362726,
+    1.1446436578577135e-06,
+    0.005133500132329827,
+    0.001458162259640683
+   ],
+   "accuracy": [
+    -0.015115961800818534,
+    -0.0036528186675389707,
+    0.00016390755613837626,
+    0.0021303326596384675,
+    0.003822629969418956
+   ],
+   "urgency": [
+    0.0008578464925386164,
+    -0.0010579652930772787,
+    0.001889048787502401,
+    0.003889616758817216,
+    0.0025791312547370215
+   ]
+  },
+  "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.0018531070926887105,
+    0.0002943444403518125,
+    0.0018356579239128257,
+    0.0023759342439715336,
+    3.465990931694751e-05
+   ],
+   "recall NO": [
+    0.01681523500810378,
+    0.011250760186499065,
+    0.015191411788535558,
+    0.010131712259371817,
+    0.029069178567811216
+   ],
+   "F1 NO": [
+    0.008950008112077135,
+    0.006599495719030735,
+    0.009614690044473462,
+    0.006926142417390091,
+    0.016133798554876178
+   ],
+   "F2 NO": [
+    0.013960057728807374,
+    0.009555576186625614,
+    0.013177355440432414,
+    0.008980666206414023,
+    0.024227210126986587
+   ],
+   "ROC-AUC NO": [
+    0.003551396596415124,
+    0.006372316841810388,
+    0.006115349764849398,
+    0.005560781327099473,
+    0.004684039979861776
+   ],
+   "precision >30": [
+    0.009072448040373993,
+    0.00721914619967684,
+    0.009806145763211926,
+    0.002664576862193624,
+    0.008191358864072684
+   ],
+   "recall >30": [
+    -0.01874999999999999,
+    -0.03445587776738385,
+    -0.010958046336881633,
+    0.030184548013762913,
+    -0.027686532144533038
+   ],
+   "F1 >30": [
+    -0.0065543753220500545,
+    -0.014803239573881743,
+    -0.0008485758412520306,
+    0.016678087103425276,
+    -0.01115625242893975
+   ],
+   "F2 >30": [
+    -0.014224698666196578,
+    -0.026856491636834123,
+    -0.006977159397952459,
+    0.024840332415002386,
+    -0.02137934241462064
+   ],
+   "ROC-AUC >30": [
+    0.003852967767295712,
+    0.006600223940044003,
+    0.0058435205960820635,
+    0.005147001928090811,
+    0.004160677513410427
+   ],
+   "precision <30": [
+    -0.0004568492009703051,
+    -0.0014349149688220875,
+    0.004491511101308215,
+    0.01244179709969423,
+    0.009978067903377047
+   ],
+   "recall <30": [
+    0.009254749147588892,
+    0.039282250242483,
+    0.01714845663890252,
+    -0.028879099363680827,
+    0.022971652003910048
+   ],
+   "F1 <30": [
+    0.0015923302272731754,
+    0.008720120430432188,
+    0.008112561253338979,
+    0.0027175022009325867,
+    0.01419195814046259
+   ],
+   "F2 <30": [
+    0.004814191087883057,
+    0.02252669317994649,
+    0.012386834065623076,
+    -0.011386447815853962,
+    0.01855546574824729
+   ],
+   "ROC-AUC <30": [
+    0.004458290287710054,
+    0.005885664784791689,
+    0.004173483075491258,
+    0.006105361630984074,
+    0.005395935293247223
+   ],
+   "macro-F1": [
+    0.0013293210057668814,
+    0.0001721255251936893,
+    0.005626225152186803,
+    0.008773910573916077,
+    0.006389834755466395
+   ],
+   "accuracy": [
+    0.003547066848567537,
+    -0.0015810707665466772,
+    0.00628312298530298,
+    0.012781995957830361,
+    0.008573612931411123
+   ],
+   "urgency": [
+    0.0024032746259700644,
+    0.004774316441698623,
+    0.007050982756281465,
+    0.004072593901653765,
+    0.00784433729139461
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.7021675527261788,
+   "recall NO": 0.615479030264295,
+   "F1 NO": 0.6558653251685314,
+   "F2 NO": 0.6309998654040988,
+   "ROC-AUC NO": 0.7193119651500788,
+   "precision >30": 0.4839479306761253,
+   "recall >30": 0.44619169958463856,
+   "F1 >30": 0.4639183432088668,
+   "F2 >30": 0.4530330014646908,
+   "ROC-AUC >30": 0.6821272890044777,
+   "precision <30": 0.22113591081445336,
+   "recall <30": 0.405778497569332,
+   "F1 <30": 0.28588939571724736,
+   "F2 <30": 0.34727678742890494,
+   "ROC-AUC <30": 0.6935449767585335,
+   "macro-F1": 0.46855768803154857,
+   "accuracy": 0.5329020076278964,
+   "urgency": 0.48902015193543436
+  },
+  "training urgency": 0.5511924529010737,
+  "urgency differences": {
+   "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": -0.00014682628138807942,
+   "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": -0.001425153706781357,
+   "pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0016315356001035952,
+   "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.005229101003399706
+  }
+ },
+ "number_of_models": 106,
+ "margin": 0.014464877352394405
+}

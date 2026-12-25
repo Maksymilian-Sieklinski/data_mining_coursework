@@ -1,0 +1,1216 @@
+{
+ "name": "join_of_three_models_told_which_diagnosis_codes_are_alike__by_what_it_keeps_on_ways_of_recording_never_seen_folds_3_and_4_and_5",
+ "kind": "exploration",
+ "script": "explorations/join_of_three_models_told_which_diagnosis_codes_are_alike__by_what_it_keeps_on_ways_of_recording_never_seen_folds_3_and_4_and_5.py",
+ "motivated_by": "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs\n(C) ranks <30 better than the same join without that knowledge (A) and than naive Bayes joined with kernels (B) on all folds, but urgency ties. A and B were tried on ways of recording never seen, C was not. The profiles of the codes use payer,\nspecialty and weight, the very columns that define a way, so C could lose its lead exactly there. This comes before giving the knowledge to B, because knowledge that is lost on new ways would not be worth adding.",
+ "mode": "BROAD",
+ "question": "Does C keep its lead in ranking <30 over A and B when all patients with one way of recording are left out of training, and is any loss due to payer, specialty, weight, type and source of admission in the profiles of the codes?\nRules written before the run, for all 5 folds together (this script holds folds 3, 4 and 5, its partner folds 1 and 2):\n(1) The knowledge carries over if ROC-AUC of <30 on ways never seen is higher than that of A on all 5 folds and the average gain is at least half of the gain on the same patients with known ways. It is lost if the gain is below a quarter.\n(2) C is favoured as final model over B if on ways never seen its urgency is higher on all 5 folds, or ROC-AUC of <30 and log loss are both better on all 5 folds. If C is worse than B in urgency on all 5 folds, or the knowledge is lost, B is\nfavoured, because it is simpler. Otherwise new ways do not decide, and the ranking on known ways stands against simplicity.\nExpected: it carries over. How serious an illness is, and which care it needs, is much the same wherever it is recorded, and without payer and weight the profiles lost nothing on known ways.\nThat reason is wrong if profiles without the five columns that define the ways gain clearly more on new ways (on all folds) than the usual profiles.",
+ "machine": "laptop",
+ "seconds": 1371.1,
+ "peak_memory_gb": 2.66,
+ "findings": {
+  "fold 3": {
+   "told": {
+    "known": {
+     "urgency": 0.4822335348750728,
+     "F1 NO": 0.6577517314864145,
+     "F1 >30": 0.47257115598664334,
+     "F2 <30": 0.3163777171521605,
+     "recall <30": 0.3526238352133399,
+     "precision <30": 0.22419706891175553,
+     "ROC-AUC NO": 0.7144411345353605,
+     "ROC-AUC >30": 0.6790661998342366,
+     "ROC-AUC <30": 0.6807793300658079,
+     "log loss": 0.857472804647605,
+     "whether, ROC-AUC": 0.7144411345353605,
+     "when, ROC-AUC": 0.6253704760919121,
+     "whether, ROC-AUC inside ways": 0.7082370746278729,
+     "when, ROC-AUC inside ways": 0.6201444960110248,
+     "ROC-AUC <30 inside ways": 0.680472025653758,
+     "ROC-AUC >30 inside ways": 0.6704123277657295,
+     "NO observed over expected": 1.0126293760234641,
+     ">30 observed over expected": 0.9835916861331456,
+     "<30 observed over expected": 0.9919571005955908,
+     "log loss of when": 0.5321872641204808,
+     "log loss of whether": 0.6123647500625207
+    },
+    "never seen": {
+     "urgency": 0.4621029453971746,
+     "F1 NO": 0.6471914826663869,
+     "F1 >30": 0.40575665067597033,
+     "F2 <30": 0.3333607028491666,
+     "recall <30": 0.39823442864149095,
+     "precision <30": 0.20183942331593338,
+     "ROC-AUC NO": 0.6905976820537163,
+     "ROC-AUC >30": 0.6460477026972387,
+     "ROC-AUC <30": 0.670109787426642,
+     "log loss": 0.878040050356288,
+     "whether, ROC-AUC": 0.6905976820537162,
+     "when, ROC-AUC": 0.6020558563245271,
+     "whether, ROC-AUC inside ways": 0.6942826484886485,
+     "when, ROC-AUC inside ways": 0.6082809951174039,
+     "ROC-AUC <30 inside ways": 0.6701490397335014,
+     "ROC-AUC >30 inside ways": 0.6532692418115298,
+     "NO observed over expected": 0.995311634486163,
+     ">30 observed over expected": 1.0240909001225542,
+     "<30 observed over expected": 0.9515674427185141,
+     "log loss of when": 0.5426859351619407,
+     "log loss of whether": 0.6280966511318428
+    },
+    "never seen, two numbers per way repaired": {
+     "urgency": 0.4712475049822578,
+     "F1 NO": 0.6513771186440678,
+     "F1 >30": 0.45204131824889326,
+     "F2 <30": 0.31032407805381246,
+     "recall <30": 0.3540951446787641,
+     "precision <30": 0.20765027322404372,
+     "ROC-AUC NO": 0.7014722062016852,
+     "ROC-AUC >30": 0.6642264552316558,
+     "ROC-AUC <30": 0.6700605869153428,
+     "log loss": 0.8691971220671646,
+     "whether, ROC-AUC": 0.7014722062016852,
+     "when, ROC-AUC": 0.6149688924457734,
+     "whether, ROC-AUC inside ways": 0.6942826484886485,
+     "when, ROC-AUC inside ways": 0.6082809951174039,
+     "ROC-AUC <30 inside ways": 0.6696719669914897,
+     "ROC-AUC >30 inside ways": 0.6538098022888932,
+     "NO observed over expected": 1.0009694290016484,
+     ">30 observed over expected": 0.9980525630093287,
+     "<30 observed over expected": 1.001426998528786,
+     "log loss of when": 0.5383346890355382,
+     "log loss of whether": 0.6212577645494032
+    },
+    "factors": [
+     1.0,
+     1.4190675485932571,
+     3.9550767229205763
+    ],
+    "C": {
+     "whether": 0.1,
+     "when": 0.01
+    },
+    "weights": {
+     "whether": [
+      0.46712199551747235,
+      0.5400883747669941,
+      0.02784546510158729
+     ],
+     "when": [
+      0.43830691555700596,
+      0.16831962897450528,
+      0.41689737538564575
+     ]
+    },
+    "never seen, urgency in each way": {
+     "--TO-": 0.46329157447826347,
+     "-STO-": 0.4755968934386843,
+     "P--O-": 0.45842503506498167,
+     "P-TO-": 0.4580550171770947,
+     "PSTO-": 0.4606375738735003,
+     "payer and source empty": 0.431207126011195,
+     "payer and type empty, source filled": 0.5092261473478567,
+     "payer filled, source empty": 0.32027410091533076,
+     "weight recorded": 0.4572410012993647
+    }
+   },
+   "told without the columns that define the ways": {
+    "known": {
+     "urgency": 0.4825961443143007,
+     "F1 NO": 0.6526814049809048,
+     "F1 >30": 0.45319465081723626,
+     "F2 <30": 0.34191237714476097,
+     "recall <30": 0.4026483570377636,
+     "precision <30": 0.21324675324675324,
+     "ROC-AUC NO": 0.7145345165326532,
+     "ROC-AUC >30": 0.6792112020644132,
+     "ROC-AUC <30": 0.6805320605433558,
+     "log loss": 0.857511957572923,
+     "whether, ROC-AUC": 0.7145345165326533,
+     "when, ROC-AUC": 0.6250949318594238,
+     "whether, ROC-AUC inside ways": 0.7083196942940485,
+     "when, ROC-AUC inside ways": 0.6202272826395436,
+     "ROC-AUC <30 inside ways": 0.6804427035387612,
+     "ROC-AUC >30 inside ways": 0.67055260691433,
+     "NO observed over expected": 1.012634047153449,
+     ">30 observed over expected": 0.9836450584843311,
+     "<30 observed over expected": 0.9917653826193106,
+     "log loss of when": 0.5322857794235294,
+     "log loss of whether": 0.6123585300601022
+    },
+    "never seen": {
+     "urgency": 0.461187691888476,
+     "F1 NO": 0.6407736039530312,
+     "F1 >30": 0.38245709615908474,
+     "F2 <30": 0.3603323755533121,
+     "recall <30": 0.45512506130456104,
+     "precision <30": 0.19656852361787758,
+     "ROC-AUC NO": 0.6906657678333825,
+     "ROC-AUC >30": 0.6463709508018777,
+     "ROC-AUC <30": 0.6703906617127896,
+     "log loss": 0.87790916468123,
+     "whether, ROC-AUC": 0.6906657678333825,
+     "when, ROC-AUC": 0.6027147364034391,
+     "whether, ROC-AUC inside ways": 0.694246628036735,
+     "when, ROC-AUC inside ways": 0.6092706078686758,
+     "ROC-AUC <30 inside ways": 0.6703525697455729,
+     "ROC-AUC >30 inside ways": 0.6534907412351153,
+     "NO observed over expected": 0.9954376481304958,
+     ">30 observed over expected": 1.0240728426531336,
+     "<30 observed over expected": 0.9510590862243011,
+     "log loss of when": 0.5425202913915143,
+     "log loss of whether": 0.6280420555619048
+    },
+    "never seen, two numbers per way repaired": {
+     "urgency": 0.4689865376605449,
+     "F1 NO": 0.6437717653361907,
+     "F1 >30": 0.42852292020373517,
+     "F2 <30": 0.3346649274417088,
+     "recall <30": 0.4026483570377636,
+     "precision <30": 0.1997566909975669,
+     "ROC-AUC NO": 0.7014521639988415,
+     "ROC-AUC >30": 0.6643607574513742,
+     "ROC-AUC <30": 0.6703620644812067,
+     "log loss": 0.8691230069107856,
+     "whether, ROC-AUC": 0.7014521639988414,
+     "when, ROC-AUC": 0.6154853555418863,
+     "whether, ROC-AUC inside ways": 0.694246628036735,
+     "when, ROC-AUC inside ways": 0.6092706078686758,
+     "ROC-AUC <30 inside ways": 0.6699816491736801,
+     "ROC-AUC >30 inside ways": 0.6539720359470549,
+     "NO observed over expected": 1.000975701344612,
+     ">30 observed over expected": 0.9983749630905376,
+     "<30 observed over expected": 1.0003811393539506,
+     "log loss of when": 0.5381703027067358,
+     "log loss of whether": 0.621259360361643
+    },
+    "factors": [
+     1.0,
+     1.4190675485932571,
+     4.263114515168816
+    ],
+    "C": {
+     "whether": 0.1,
+     "when": 0.01
+    },
+    "weights": {
+     "whether": [
+      0.47992252985384853,
+      0.5386536157377386,
+      0.01765171993034041
+     ],
+     "when": [
+      0.451709883583441,
+      0.1715546080697921,
+      0.40067202226373994
+     ]
+    },
+    "never seen, urgency in each way": {
+     "--TO-": 0.46030136111640535,
+     "-STO-": 0.47448834979520244,
+     "P--O-": 0.46913659134820546,
+     "P-TO-": 0.4543256270938332,
+     "PSTO-": 0.4643948445023754,
+     "payer and source empty": 0.4329295692001242,
+     "payer and type empty, source filled": 0.5063195188753102,
+     "payer filled, source empty": 0.3246809904742947,
+     "weight recorded": 0.444735647859307
+    }
+   },
+   "parts, ROC-AUC <30 and when: known, never seen": {
+    "naive Bayes": [
+     [
+      0.6775172245530039,
+      0.6203105657585658
+     ],
+     [
+      0.66617549614236,
+      0.6043373687115032
+     ]
+    ],
+    "networks": [
+     [
+      0.6698265300378623,
+      0.6132141309585193
+     ],
+     [
+      0.6636815339892879,
+      0.588520715183539
+     ]
+    ],
+    "two questions": [
+     [
+      0.675277258908294,
+      0.6208351669679817
+     ],
+     [
+      0.661739757832127,
+      0.590513938745496
+     ]
+    ],
+    "sturdy naive Bayes": [
+     [
+      0.6766398807941897,
+      0.6198245822000115
+     ],
+     [
+      0.6664001714385933,
+      0.6041648560644146
+     ]
+    ],
+    "sturdy two questions": [
+     [
+      0.6753632919298913,
+      0.6205741331450614
+     ],
+     [
+      0.661930828364665,
+      0.5911443354278482
+     ]
+    ]
+   },
+   "networks alone, never seen, ROC-AUC <30, minus the saved run of A (should be near 0)": -0.00041107012107555185,
+   "told minus": {
+    "A": {
+     "known": {
+      "urgency": 0.0015201936762830326,
+      "F1 NO": 0.010737782053110267,
+      "F1 >30": 0.0019921754957685778,
+      "F2 <30": -0.008169376520029747,
+      "recall <30": -0.01814615007356546,
+      "precision <30": 0.007640208413331018,
+      "ROC-AUC NO": 7.503502576333698e-05,
+      "ROC-AUC >30": -0.00016253762815099382,
+      "ROC-AUC <30": 0.002658335902961384,
+      "log loss": -0.0005686967335548632,
+      "whether, ROC-AUC": 7.503502576322596e-05,
+      "when, ROC-AUC": 0.002953290607726533,
+      "whether, ROC-AUC inside ways": 4.4630221887609345e-05,
+      "when, ROC-AUC inside ways": 0.002968652778875591,
+      "ROC-AUC <30 inside ways": 0.0024322592376226915,
+      "ROC-AUC >30 inside ways": -0.00012700932357767591,
+      "NO observed over expected": 0.004959636668318668,
+      ">30 observed over expected": -0.005884845501901714,
+      "<30 observed over expected": -0.004531352107118969
+     },
+     "never seen": {
+      "urgency": 0.0011202127562986441,
+      "F1 NO": 0.015110385469010668,
+      "F1 >30": -0.0013654174630469695,
+      "F2 <30": -0.01038432973706771,
+      "recall <30": -0.025993133889161357,
+      "precision <30": 0.0064033636683961115,
+      "ROC-AUC NO": -0.00022755775238281206,
+      "ROC-AUC >30": -0.0007944823490051434,
+      "ROC-AUC <30": 0.001716708704798231,
+      "log loss": -0.00017899825252365442,
+      "whether, ROC-AUC": -0.0002275577523830341,
+      "when, ROC-AUC": 0.0020275418322055483,
+      "whether, ROC-AUC inside ways": 0.00019845722040479075,
+      "when, ROC-AUC inside ways": 0.0019563374800495303,
+      "ROC-AUC <30 inside ways": 0.0017949748637601237,
+      "ROC-AUC >30 inside ways": 7.07107185144995e-05,
+      "NO observed over expected": -0.002190286719827128,
+      ">30 observed over expected": 0.0016478375353607966,
+      "<30 observed over expected": 0.005176848566319059
+     },
+     "never seen, two numbers per way repaired": {
+      "urgency": 0.00036658291003832666,
+      "F1 NO": 0.013508069728063843,
+      "F1 >30": -0.0023432352507044563,
+      "F2 <30": -0.010065085747244296,
+      "recall <30": -0.020598332515939233,
+      "precision <30": 0.004836362950616596,
+      "ROC-AUC NO": 0.00019914759922179393,
+      "ROC-AUC >30": 0.00012064458966210001,
+      "ROC-AUC <30": 0.0017392425993050242,
+      "log loss": -0.0005606828638831107,
+      "whether, ROC-AUC": 0.00019914759922179393,
+      "when, ROC-AUC": 0.002324736517065662,
+      "whether, ROC-AUC inside ways": 0.00019845722040479075,
+      "when, ROC-AUC inside ways": 0.0019563374800495303,
+      "ROC-AUC <30 inside ways": 0.0016195084563825901,
+      "ROC-AUC >30 inside ways": 5.626890228049852e-05,
+      "NO observed over expected": -0.0001369632770364948,
+      ">30 observed over expected": -1.306784604349076e-05,
+      "<30 observed over expected": 0.0007042226021030107
+     }
+    }
+   },
+   "told without the columns that define the ways minus": {
+    "A": {
+     "known": {
+      "urgency": 0.0018828031155109226,
+      "F1 NO": 0.005667455547600508,
+      "F1 >30": -0.01738432967363851,
+      "F2 <30": 0.017365283472570714,
+      "recall <30": 0.031878371750858225,
+      "precision <30": -0.0033101072516712737,
+      "ROC-AUC NO": 0.00016841702305603334,
+      "ROC-AUC >30": -1.7535397974333122e-05,
+      "ROC-AUC <30": 0.0024110663805092525,
+      "log loss": -0.0005295438082368875,
+      "whether, ROC-AUC": 0.00016841702305603334,
+      "when, ROC-AUC": 0.0026777463752382102,
+      "whether, ROC-AUC inside ways": 0.00012724988806323,
+      "when, ROC-AUC inside ways": 0.003051439407394385,
+      "ROC-AUC <30 inside ways": 0.002402937122625959,
+      "ROC-AUC >30 inside ways": 1.3269825022921289e-05,
+      "NO observed over expected": 0.00496430779830348,
+      ">30 observed over expected": -0.005831473150716193,
+      "<30 observed over expected": -0.004723070083399228
+     },
+     "never seen": {
+      "urgency": 0.00020495924760005613,
+      "F1 NO": 0.008692506755654916,
+      "F1 >30": -0.02466497197993256,
+      "F2 <30": 0.01658734296707781,
+      "recall <30": 0.030897498773908738,
+      "precision <30": 0.0011324639703403083,
+      "ROC-AUC NO": -0.00015947197271659608,
+      "ROC-AUC >30": -0.0004712342443661255,
+      "ROC-AUC <30": 0.0019975829909458787,
+      "log loss": -0.0003098839275815779,
+      "whether, ROC-AUC": -0.0001594719727167071,
+      "when, ROC-AUC": 0.0026864219111175647,
+      "whether, ROC-AUC inside ways": 0.00016243676849125865,
+      "when, ROC-AUC inside ways": 0.0029459502313214925,
+      "ROC-AUC <30 inside ways": 0.0019985048758316415,
+      "ROC-AUC >30 inside ways": 0.0002922101421000134,
+      "NO observed over expected": -0.002064273075494283,
+      ">30 observed over expected": 0.0016297800659401673,
+      "<30 observed over expected": 0.004668492072106067
+     },
+     "never seen, two numbers per way repaired": {
+      "urgency": -0.00189438441167461,
+      "F1 NO": 0.005902716420186804,
+      "F1 >30": -0.02586163329586255,
+      "F2 <30": 0.014275763640652028,
+      "recall <30": 0.027954879843060276,
+      "precision <30": -0.0030572192758602235,
+      "ROC-AUC NO": 0.00017910539637810974,
+      "ROC-AUC >30": 0.0002549468093805407,
+      "ROC-AUC <30": 0.0020407201651689855,
+      "log loss": -0.0006347980202621173,
+      "whether, ROC-AUC": 0.00017910539637799872,
+      "when, ROC-AUC": 0.0028411996131786355,
+      "whether, ROC-AUC inside ways": 0.00016243676849125865,
+      "when, ROC-AUC inside ways": 0.0029459502313214925,
+      "ROC-AUC <30 inside ways": 0.0019291906385729973,
+      "ROC-AUC >30 inside ways": 0.00021850256044220195,
+      "NO observed over expected": -0.00013069093407303,
+      ">30 observed over expected": 0.0003093322351654937,
+      "<30 observed over expected": -0.00034163657273245107
+     }
+    }
+   },
+   "seconds: usual models, all": [
+    120.68446025400044,
+    456.15956798299885
+   ]
+  },
+  "fold 4": {
+   "told": {
+    "known": {
+     "urgency": 0.4864664751876209,
+     "F1 NO": 0.6532114063091824,
+     "F1 >30": 0.4818826463025014,
+     "F2 <30": 0.3243053729511789,
+     "recall <30": 0.3622124326970142,
+     "precision <30": 0.228606734630831,
+     "ROC-AUC NO": 0.7164604920757671,
+     "ROC-AUC >30": 0.6805506436804932,
+     "ROC-AUC <30": 0.6908230759839771,
+     "log loss": 0.8548096927723325,
+     "whether, ROC-AUC": 0.7164604920757671,
+     "when, ROC-AUC": 0.6353349788067194,
+     "whether, ROC-AUC inside ways": 0.7114809222949895,
+     "when, ROC-AUC inside ways": 0.6264348552764346,
+     "ROC-AUC <30 inside ways": 0.6897831514432788,
+     "ROC-AUC >30 inside ways": 0.672076775450138,
+     "NO observed over expected": 1.0164065761519119,
+     ">30 observed over expected": 0.980125652668582,
+     "<30 observed over expected": 0.985729314931533,
+     "log loss of when": 0.5280314030463791,
+     "log loss of whether": 0.611384820678754
+    },
+    "never seen": {
+     "urgency": 0.46437169716309395,
+     "F1 NO": 0.6426069419382231,
+     "F1 >30": 0.41540176657233513,
+     "F2 <30": 0.3351063829787234,
+     "recall <30": 0.4008810572687225,
+     "precision <30": 0.20232213438735178,
+     "ROC-AUC NO": 0.6935929219795117,
+     "ROC-AUC >30": 0.6500289762665323,
+     "ROC-AUC <30": 0.681229082297962,
+     "log loss": 0.8742199615874482,
+     "whether, ROC-AUC": 0.6935929219795117,
+     "when, ROC-AUC": 0.6154086544793816,
+     "whether, ROC-AUC inside ways": 0.6958699053532745,
+     "when, ROC-AUC inside ways": 0.619213864733574,
+     "ROC-AUC <30 inside ways": 0.6808838780206721,
+     "ROC-AUC >30 inside ways": 0.6550655825781859,
+     "NO observed over expected": 0.999689027363895,
+     ">30 observed over expected": 1.019788914517164,
+     "<30 observed over expected": 0.9440987993054362,
+     "log loss of when": 0.5381084699012927,
+     "log loss of whether": 0.626149515961531
+    },
+    "never seen, two numbers per way repaired": {
+     "urgency": 0.4694998598234137,
+     "F1 NO": 0.6442148096589388,
+     "F1 >30": 0.45461124065289055,
+     "F2 <30": 0.30967352915841156,
+     "recall <30": 0.3519334312285854,
+     "precision <30": 0.20919406459121326,
+     "ROC-AUC NO": 0.7012764291863158,
+     "ROC-AUC >30": 0.6645732617262547,
+     "ROC-AUC <30": 0.6814902928973664,
+     "log loss": 0.8672568357293495,
+     "whether, ROC-AUC": 0.7012764291863158,
+     "when, ROC-AUC": 0.6276965608626054,
+     "whether, ROC-AUC inside ways": 0.6958699053532745,
+     "when, ROC-AUC inside ways": 0.619213864733574,
+     "ROC-AUC <30 inside ways": 0.6803682771425493,
+     "ROC-AUC >30 inside ways": 0.6551856139286902,
+     "NO observed over expected": 1.0022928661488244,
+     ">30 observed over expected": 0.9958913577816861,
+     "<30 observed over expected": 1.0018685223016102,
+     "log loss of when": 0.5338929829864183,
+     "log loss of whether": 0.621129748693746
+    },
+    "factors": [
+     1.0,
+     1.4549914146182013,
+     4.0551999668446745
+    ],
+    "C": {
+     "whether": 0.1,
+     "when": 0.1
+    },
+    "weights": {
+     "whether": [
+      0.4739625726233111,
+      0.5551893118003098,
+      0.017034123271114716
+     ],
+     "when": [
+      0.35673956107928845,
+      0.17377399538174032,
+      0.49256180982444353
+     ]
+    },
+    "never seen, urgency in each way": {
+     "--TO-": 0.4980858879544585,
+     "-STO-": 0.4571885995913972,
+     "P--O-": 0.4511327588644873,
+     "P-TO-": 0.4571469147670311,
+     "PSTO-": 0.4587949772163587,
+     "payer and source empty": 0.44616636481785016,
+     "payer and type empty, source filled": 0.496336453766244,
+     "payer filled, source empty": 0.38836017158851616,
+     "weight recorded": 0.4335803360105537
+    }
+   },
+   "told without the columns that define the ways": {
+    "known": {
+     "urgency": 0.4841576166403477,
+     "F1 NO": 0.6465289982425307,
+     "F1 >30": 0.48500230733733274,
+     "F2 <30": 0.32094154434117955,
+     "recall <30": 0.36172295643661284,
+     "precision <30": 0.22119126010176593,
+     "ROC-AUC NO": 0.7166687122840547,
+     "ROC-AUC >30": 0.6808108124445771,
+     "ROC-AUC <30": 0.690698854895374,
+     "log loss": 0.8547047735581043,
+     "whether, ROC-AUC": 0.7166687122840546,
+     "when, ROC-AUC": 0.6356944283634034,
+     "whether, ROC-AUC inside ways": 0.711694147836811,
+     "when, ROC-AUC inside ways": 0.6269892751962173,
+     "ROC-AUC <30 inside ways": 0.6896028250996703,
+     "ROC-AUC >30 inside ways": 0.6723690128578279,
+     "NO observed over expected": 1.0166290325638467,
+     ">30 observed over expected": 0.9800270960969398,
+     "<30 observed over expected": 0.9850319527543941,
+     "log loss of when": 0.5283297347570213,
+     "log loss of whether": 0.6111423691926086
+    },
+    "never seen": {
+     "urgency": 0.4642345971091352,
+     "F1 NO": 0.6373885965854182,
+     "F1 >30": 0.4180216802168022,
+     "F2 <30": 0.33729351452518513,
+     "recall <30": 0.4057758198727362,
+     "precision <30": 0.20136021374787466,
+     "ROC-AUC NO": 0.6939387976121454,
+     "ROC-AUC >30": 0.65042261983296,
+     "ROC-AUC <30": 0.6815916271914633,
+     "log loss": 0.8740300111211743,
+     "whether, ROC-AUC": 0.6939387976121454,
+     "when, ROC-AUC": 0.616535705731038,
+     "whether, ROC-AUC inside ways": 0.6961527313653048,
+     "when, ROC-AUC inside ways": 0.620198520652192,
+     "ROC-AUC <30 inside ways": 0.6811450091896427,
+     "ROC-AUC >30 inside ways": 0.6553715449917706,
+     "NO observed over expected": 0.9994102803272142,
+     ">30 observed over expected": 1.0199499690395593,
+     "<30 observed over expected": 0.9448680406746414,
+     "log loss of when": 0.5379197185942823,
+     "log loss of whether": 0.6260465807040145
+    },
+    "never seen, two numbers per way repaired": {
+     "urgency": 0.4702613800718627,
+     "F1 NO": 0.6391205458680819,
+     "F1 >30": 0.4589226124265056,
+     "F2 <30": 0.31274098192100075,
+     "recall <30": 0.3573176700930005,
+     "precision <30": 0.20863103743926836,
+     "ROC-AUC NO": 0.7015646508660054,
+     "ROC-AUC >30": 0.6648968497476108,
+     "ROC-AUC <30": 0.6818379011460323,
+     "log loss": 0.8671230910179456,
+     "whether, ROC-AUC": 0.7015646508660054,
+     "when, ROC-AUC": 0.6285228966457704,
+     "whether, ROC-AUC inside ways": 0.6961527313653048,
+     "when, ROC-AUC inside ways": 0.620198520652192,
+     "ROC-AUC <30 inside ways": 0.6805010256177513,
+     "ROC-AUC >30 inside ways": 0.6554317862399631,
+     "NO observed over expected": 1.0022109042012353,
+     ">30 observed over expected": 0.9959588698603595,
+     "<30 observed over expected": 1.0020501447069616,
+     "log loss of when": 0.5337174926633547,
+     "log loss of whether": 0.6210769058173445
+    },
+    "factors": [
+     1.0,
+     1.4918246976412701,
+     4.157857842756006
+    ],
+    "C": {
+     "whether": 0.1,
+     "when": 0.01
+    },
+    "weights": {
+     "whether": [
+      0.4738058094183803,
+      0.5623161293426657,
+      0.009910618942984784
+     ],
+     "when": [
+      0.3531649594836232,
+      0.22498356660328786,
+      0.44719046686675873
+     ]
+    },
+    "never seen, urgency in each way": {
+     "--TO-": 0.49625655167546484,
+     "-STO-": 0.4617233609821922,
+     "P--O-": 0.4443582126110515,
+     "P-TO-": 0.45596262337036353,
+     "PSTO-": 0.4584891042209713,
+     "payer and source empty": 0.4396215355520543,
+     "payer and type empty, source filled": 0.49607003448467873,
+     "payer filled, source empty": 0.381387021945976,
+     "weight recorded": 0.44542557713289427
+    }
+   },
+   "parts, ROC-AUC <30 and when: known, never seen": {
+    "naive Bayes": [
+     [
+      0.6865955838966346,
+      0.6299172760615478
+     ],
+     [
+      0.6789774734315935,
+      0.6162285578461084
+     ]
+    ],
+    "networks": [
+     [
+      0.6819312702333568,
+      0.6239012820112269
+     ],
+     [
+      0.6737701856257561,
+      0.5981847108199982
+     ]
+    ],
+    "two questions": [
+     [
+      0.6854172452357975,
+      0.630410274835713
+     ],
+     [
+      0.6724076383833468,
+      0.6023957994482825
+     ]
+    ],
+    "sturdy naive Bayes": [
+     [
+      0.6863096796505258,
+      0.6295586688451118
+     ],
+     [
+      0.6796637158963423,
+      0.6188325378578338
+     ]
+    ],
+    "sturdy two questions": [
+     [
+      0.6862413204090401,
+      0.6312536105766079
+     ],
+     [
+      0.6724591637851891,
+      0.6028638343205561
+     ]
+    ]
+   },
+   "networks alone, never seen, ROC-AUC <30, minus the saved run of A (should be near 0)": 5.254928475462162e-05,
+   "told minus": {
+    "A": {
+     "known": {
+      "urgency": 0.003986847543557104,
+      "F1 NO": -0.0004234886827401141,
+      "F1 >30": 0.016852764215601057,
+      "F2 <30": -0.004468732902189576,
+      "recall <30": -0.016642192853646598,
+      "precision <30": 0.013546995814493146,
+      "ROC-AUC NO": -0.0001575626274478159,
+      "ROC-AUC >30": 4.303731196975136e-05,
+      "ROC-AUC <30": 0.0024549700812378505,
+      "log loss": -0.00032475618524951955,
+      "whether, ROC-AUC": -0.0001575626274478159,
+      "when, ROC-AUC": 0.003252735155361286,
+      "whether, ROC-AUC inside ways": -0.00021812737815418703,
+      "when, ROC-AUC inside ways": 0.00319932346578089,
+      "ROC-AUC <30 inside ways": 0.0026331948365219127,
+      "ROC-AUC >30 inside ways": 0.00012792899158586835,
+      "NO observed over expected": 0.010314978427096833,
+      ">30 observed over expected": -0.011686067179387583,
+      "<30 observed over expected": -0.010885218965713706
+     },
+     "never seen": {
+      "urgency": 0.0009455298513489918,
+      "F1 NO": 0.0015101746278635142,
+      "F1 >30": 0.01600289811406075,
+      "F2 <30": -0.014676483187877454,
+      "recall <30": -0.03279490944689184,
+      "precision <30": 0.005126496728771773,
+      "ROC-AUC NO": -0.0005609720004466912,
+      "ROC-AUC >30": -0.0007823591963703747,
+      "ROC-AUC <30": 0.002554346952120534,
+      "log loss": -0.000249791183021264,
+      "whether, ROC-AUC": -0.0005609720004465801,
+      "when, ROC-AUC": 0.0029453575412731192,
+      "whether, ROC-AUC inside ways": 0.00022019401630102298,
+      "when, ROC-AUC inside ways": 0.0038142577307566095,
+      "ROC-AUC <30 inside ways": 0.002610589010720643,
+      "ROC-AUC >30 inside ways": 0.0006557656657665278,
+      "NO observed over expected": 0.0007930760843364304,
+      ">30 observed over expected": -0.002049858133075455,
+      "<30 observed over expected": 0.002064079847943767
+     },
+     "never seen, two numbers per way repaired": {
+      "urgency": -0.0025550131895824,
+      "F1 NO": 0.0004933791668710885,
+      "F1 >30": 0.008354754366752648,
+      "F2 <30": -0.016513173102370937,
+      "recall <30": -0.03083700440528636,
+      "precision <30": 0.004213723831055977,
+      "ROC-AUC NO": 0.00021887104279716407,
+      "ROC-AUC >30": 0.0005545176956284203,
+      "ROC-AUC <30": 0.0024399129795890095,
+      "log loss": -0.0008303885405922529,
+      "whether, ROC-AUC": 0.00021887104279716407,
+      "when, ROC-AUC": 0.003525959701217274,
+      "whether, ROC-AUC inside ways": 0.00022019401630102298,
+      "when, ROC-AUC inside ways": 0.0038142577307566095,
+      "ROC-AUC <30 inside ways": 0.0027143976905665834,
+      "ROC-AUC >30 inside ways": 0.0006751358539659469,
+      "NO observed over expected": 3.315838048090214e-05,
+      ">30 observed over expected": -0.00025277177659177585,
+      "<30 observed over expected": 0.0006398324525553889
+     }
+    }
+   },
+   "told without the columns that define the ways minus": {
+    "A": {
+     "known": {
+      "urgency": 0.0016779889962839079,
+      "F1 NO": -0.007105896749391771,
+      "F1 >30": 0.019972425250432413,
+      "F2 <30": -0.007832561512188918,
+      "recall <30": -0.017131669114047954,
+      "precision <30": 0.006131521285428071,
+      "ROC-AUC NO": 5.0657580839774674e-05,
+      "ROC-AUC >30": 0.00030320607605360816,
+      "ROC-AUC <30": 0.0023307489926347458,
+      "log loss": -0.0004296753994778024,
+      "whether, ROC-AUC": 5.065758083966365e-05,
+      "when, ROC-AUC": 0.0036121847120452744,
+      "whether, ROC-AUC inside ways": -4.901836332726894e-06,
+      "when, ROC-AUC inside ways": 0.003753743385563557,
+      "ROC-AUC <30 inside ways": 0.0024528684929133737,
+      "ROC-AUC >30 inside ways": 0.0004201663992757787,
+      "NO observed over expected": 0.01053743483903169,
+      ">30 observed over expected": -0.011784623751029732,
+      "<30 observed over expected": -0.0115825811428526
+     },
+     "never seen": {
+      "urgency": 0.0008084297973902643,
+      "F1 NO": -0.00370817072494134,
+      "F1 >30": 0.018622811758527813,
+      "F2 <30": -0.012489351641415736,
+      "recall <30": -0.027900146842878115,
+      "precision <30": 0.004164576089294658,
+      "ROC-AUC NO": -0.000215096367813028,
+      "ROC-AUC >30": -0.00038871562994269304,
+      "ROC-AUC <30": 0.0029168918456218274,
+      "log loss": -0.0004397416492951667,
+      "whether, ROC-AUC": -0.00021509636781291697,
+      "when, ROC-AUC": 0.004072408792929472,
+      "whether, ROC-AUC inside ways": 0.0005030200283312469,
+      "when, ROC-AUC inside ways": 0.004798913649374681,
+      "ROC-AUC <30 inside ways": 0.002871720179691284,
+      "ROC-AUC >30 inside ways": 0.0009617280793512428,
+      "NO observed over expected": 0.0005143290476556928,
+      ">30 observed over expected": -0.001888803610680112,
+      "<30 observed over expected": 0.0028333212171489652
+     },
+     "never seen, two numbers per way repaired": {
+      "urgency": -0.001793492941133401,
+      "F1 NO": -0.00460088462398589,
+      "F1 >30": 0.012666126140367717,
+      "F2 <30": -0.013445720339781753,
+      "recall <30": -0.02545276554087128,
+      "precision <30": 0.0036506966791110818,
+      "ROC-AUC NO": 0.0005070927224867239,
+      "ROC-AUC >30": 0.0008781057169844342,
+      "ROC-AUC <30": 0.0027875212282548745,
+      "log loss": -0.0009641332519961798,
+      "whether, ROC-AUC": 0.0005070927224867239,
+      "when, ROC-AUC": 0.004352295484382318,
+      "whether, ROC-AUC inside ways": 0.0005030200283312469,
+      "when, ROC-AUC inside ways": 0.004798913649374681,
+      "ROC-AUC <30 inside ways": 0.0028471461657685326,
+      "ROC-AUC >30 inside ways": 0.0009213081652388322,
+      "NO observed over expected": -4.880356710823541e-05,
+      ">30 observed over expected": -0.00018525969791838293,
+      "<30 observed over expected": 0.0008214548579068559
+     }
+    }
+   },
+   "seconds: usual models, all": [
+    120.14664783600165,
+    453.3747760009974
+   ]
+  },
+  "fold 5": {
+   "told": {
+    "known": {
+     "urgency": 0.4880985298290015,
+     "F1 NO": 0.6604885365331048,
+     "F1 >30": 0.4792226260072681,
+     "F2 <30": 0.32458442694663164,
+     "recall <30": 0.3626588465298143,
+     "precision <30": 0.2285890326555761,
+     "ROC-AUC NO": 0.7188963152037439,
+     "ROC-AUC >30": 0.6825551086924444,
+     "ROC-AUC <30": 0.6944721086053182,
+     "log loss": 0.8521006995279073,
+     "whether, ROC-AUC": 0.7188963152037438,
+     "when, ROC-AUC": 0.641445058400224,
+     "whether, ROC-AUC inside ways": 0.7152257911235576,
+     "when, ROC-AUC inside ways": 0.6388027233183233,
+     "ROC-AUC <30 inside ways": 0.6949426553116578,
+     "ROC-AUC >30 inside ways": 0.6767881170253366,
+     "NO observed over expected": 1.0018967881203793,
+     ">30 observed over expected": 0.998024334333012,
+     "<30 observed over expected": 0.9970593596250436,
+     "log loss of when": 0.5267173176833988,
+     "log loss of whether": 0.609354469443658
+    },
+    "never seen": {
+     "urgency": 0.46798743284499394,
+     "F1 NO": 0.6454987320371935,
+     "F1 >30": 0.4149147850160049,
+     "F2 <30": 0.34354878148178336,
+     "recall <30": 0.4120234604105572,
+     "precision <30": 0.20636474908200733,
+     "ROC-AUC NO": 0.6978790560352269,
+     "ROC-AUC >30": 0.6559865519572539,
+     "ROC-AUC <30": 0.6849474927915402,
+     "log loss": 0.870126914864629,
+     "whether, ROC-AUC": 0.697879056035227,
+     "when, ROC-AUC": 0.6239876917260946,
+     "whether, ROC-AUC inside ways": 0.7004700582067802,
+     "when, ROC-AUC inside ways": 0.626583215215477,
+     "ROC-AUC <30 inside ways": 0.6858247874880623,
+     "ROC-AUC >30 inside ways": 0.6608029911208827,
+     "NO observed over expected": 0.9868318676936667,
+     ">30 observed over expected": 1.0363415064810952,
+     "<30 observed over expected": 0.9567758528174195,
+     "log loss of when": 0.5351425596555351,
+     "log loss of whether": 0.6234977751861427
+    },
+    "never seen, two numbers per way repaired": {
+     "urgency": 0.47809422922015354,
+     "F1 NO": 0.6432394442342001,
+     "F1 >30": 0.4658365261813538,
+     "F2 <30": 0.3252067172449067,
+     "recall <30": 0.3729227761485826,
+     "precision <30": 0.21511136171412462,
+     "ROC-AUC NO": 0.7042203034936411,
+     "ROC-AUC >30": 0.6672191250223306,
+     "ROC-AUC <30": 0.6840289104155429,
+     "log loss": 0.864683285469487,
+     "whether, ROC-AUC": 0.7042203034936411,
+     "when, ROC-AUC": 0.628804547962568,
+     "whether, ROC-AUC inside ways": 0.7004700582067802,
+     "when, ROC-AUC inside ways": 0.626583215215477,
+     "ROC-AUC <30 inside ways": 0.6847214659415773,
+     "ROC-AUC >30 inside ways": 0.6608745468962217,
+     "NO observed over expected": 1.0042420766128743,
+     ">30 observed over expected": 0.9955603270094949,
+     "<30 observed over expected": 0.9935937410044867,
+     "log loss of when": 0.5328653303394832,
+     "log loss of whether": 0.6191036439049801
+    },
+    "factors": [
+     1.0,
+     1.4918246976412701,
+     4.157857842756006
+    ],
+    "C": {
+     "whether": 0.1,
+     "when": 0.1
+    },
+    "weights": {
+     "whether": [
+      0.48024131132570747,
+      0.519088316241931,
+      0.03098349488010327
+     ],
+     "when": [
+      0.4018311955469127,
+      0.09122870203583201,
+      0.4988780022368326
+     ]
+    },
+    "never seen, urgency in each way": {
+     "--TO-": 0.4760760046309276,
+     "-STO-": 0.48189069434665627,
+     "P--O-": 0.42865195948129026,
+     "P-TO-": 0.4567965270214928,
+     "PSTO-": 0.47681461089012883,
+     "payer and source empty": 0.45049482527495294,
+     "payer and type empty, source filled": 0.47797252878137636,
+     "payer filled, source empty": 0.4185046512109723,
+     "weight recorded": 0.40746694454654014
+    }
+   },
+   "told without the columns that define the ways": {
+    "known": {
+     "urgency": 0.49006901027213434,
+     "F1 NO": 0.660630090012859,
+     "F1 >30": 0.47973400886637113,
+     "F2 <30": 0.3298429319371728,
+     "recall <30": 0.36950146627565983,
+     "precision <30": 0.23076923076923078,
+     "ROC-AUC NO": 0.71909505097387,
+     "ROC-AUC >30": 0.6827400418602467,
+     "ROC-AUC <30": 0.6944369160660644,
+     "log loss": 0.8519782000993923,
+     "whether, ROC-AUC": 0.71909505097387,
+     "when, ROC-AUC": 0.6416255136858511,
+     "whether, ROC-AUC inside ways": 0.7154734618942141,
+     "when, ROC-AUC inside ways": 0.6395149070006645,
+     "ROC-AUC <30 inside ways": 0.6949034457362163,
+     "ROC-AUC >30 inside ways": 0.6770355583278922,
+     "NO observed over expected": 1.0020436574852913,
+     ">30 observed over expected": 0.997873932526344,
+     "<30 observed over expected": 0.9968268056143198,
+     "log loss of when": 0.5268455333136097,
+     "log loss of whether": 0.6091728797596556
+    },
+    "never seen": {
+     "urgency": 0.46835528355233264,
+     "F1 NO": 0.6466800380027447,
+     "F1 >30": 0.4147249891728021,
+     "F2 <30": 0.34366082348145127,
+     "recall <30": 0.4120234604105572,
+     "precision <30": 0.2065670178877726,
+     "ROC-AUC NO": 0.6979816595446512,
+     "ROC-AUC >30": 0.6560694679711558,
+     "ROC-AUC <30": 0.6844794410354864,
+     "log loss": 0.8702341773142545,
+     "whether, ROC-AUC": 0.6979816595446513,
+     "when, ROC-AUC": 0.6235575046765445,
+     "whether, ROC-AUC inside ways": 0.7005863191607634,
+     "when, ROC-AUC inside ways": 0.6264813632814956,
+     "ROC-AUC <30 inside ways": 0.685372186464383,
+     "ROC-AUC >30 inside ways": 0.6609649872345996,
+     "NO observed over expected": 0.9867825876222133,
+     ">30 observed over expected": 1.0362112284990481,
+     "<30 observed over expected": 0.9573466493528717,
+     "log loss of when": 0.5353882163330097,
+     "log loss of whether": 0.6234918227663307
+    },
+    "never seen, two numbers per way repaired": {
+     "urgency": 0.47944229069818506,
+     "F1 NO": 0.6431818181818182,
+     "F1 >30": 0.4687798661994266,
+     "F2 <30": 0.3263651877133106,
+     "recall <30": 0.37390029325513197,
+     "precision <30": 0.21634615384615385,
+     "ROC-AUC NO": 0.7043170240496816,
+     "ROC-AUC >30": 0.6674263494174297,
+     "ROC-AUC <30": 0.6835128333155718,
+     "log loss": 0.8647740239347642,
+     "whether, ROC-AUC": 0.7043170240496816,
+     "when, ROC-AUC": 0.6284754464586109,
+     "whether, ROC-AUC inside ways": 0.7005863191607634,
+     "when, ROC-AUC inside ways": 0.6264813632814956,
+     "ROC-AUC <30 inside ways": 0.684274939879162,
+     "ROC-AUC >30 inside ways": 0.6609820281551475,
+     "NO observed over expected": 1.004199261262484,
+     ">30 observed over expected": 0.9954279557863921,
+     "<30 observed over expected": 0.99420830581561,
+     "log loss of when": 0.5331091435341622,
+     "log loss of whether": 0.6190820170998054
+    },
+    "factors": [
+     1.0,
+     1.4918246976412701,
+     4.157857842756006
+    ],
+    "C": {
+     "whether": 0.1,
+     "when": 0.1
+    },
+    "weights": {
+     "whether": [
+      0.47553562625156676,
+      0.5224336707747507,
+      0.03187135292218426
+     ],
+     "when": [
+      0.4119470674553791,
+      0.08852012243650309,
+      0.4926194829431702
+     ]
+    },
+    "never seen, urgency in each way": {
+     "--TO-": 0.47527889099945436,
+     "-STO-": 0.4853304420572852,
+     "P--O-": 0.42561378157451085,
+     "P-TO-": 0.4562414011439883,
+     "PSTO-": 0.4750107345160903,
+     "payer and source empty": 0.4547198862136869,
+     "payer and type empty, source filled": 0.4767833426165616,
+     "payer filled, source empty": 0.4162360867308652,
+     "weight recorded": 0.4220796325825311
+    }
+   },
+   "parts, ROC-AUC <30 and when: known, never seen": {
+    "naive Bayes": [
+     [
+      0.6881696988450297,
+      0.6347789178065936
+     ],
+     [
+      0.6779420136347498,
+      0.6170302228959219
+     ]
+    ],
+    "networks": [
+     [
+      0.6869110621721437,
+      0.6320285804469664
+     ],
+     [
+      0.6786517849409472,
+      0.6124266250457255
+     ]
+    ],
+    "two questions": [
+     [
+      0.6906025822247683,
+      0.6359321494243171
+     ],
+     [
+      0.6800864444169155,
+      0.6172108311097573
+     ]
+    ],
+    "sturdy naive Bayes": [
+     [
+      0.6884425537245218,
+      0.6350392780809834
+     ],
+     [
+      0.6776083607134895,
+      0.6168996222061546
+     ]
+    ],
+    "sturdy two questions": [
+     [
+      0.6903159328315976,
+      0.6360615266884192
+     ],
+     [
+      0.679305416483416,
+      0.6164385436585565
+     ]
+    ]
+   },
+   "networks alone, never seen, ROC-AUC <30, minus the saved run of A (should be near 0)": 0.00014446672604018218,
+   "told minus": {
+    "A": {
+     "known": {
+      "urgency": 0.002330279570030902,
+      "F1 NO": -0.002676618117009255,
+      "F1 >30": 0.0045788874514206546,
+      "F2 <30": 0.005088569375681529,
+      "recall <30": 0.008308895405669592,
+      "precision <30": -0.0006962298365175146,
+      "ROC-AUC NO": 7.622626741554672e-05,
+      "ROC-AUC >30": 3.6810719281521465e-05,
+      "ROC-AUC <30": 0.0027308629072378965,
+      "log loss": -0.0006897782823633847,
+      "whether, ROC-AUC": 7.622626741565774e-05,
+      "when, ROC-AUC": 0.003686334457661422,
+      "whether, ROC-AUC inside ways": 2.930557718272553e-05,
+      "when, ROC-AUC inside ways": 0.003579927692743845,
+      "ROC-AUC <30 inside ways": 0.0026728109874983863,
+      "ROC-AUC >30 inside ways": 7.931109744918619e-05,
+      "NO observed over expected": -0.0018617611564824,
+      ">30 observed over expected": 0.002734593262767593,
+      "<30 observed over expected": 0.00032881842929555205
+     },
+     "never seen": {
+      "urgency": 0.0026150494069722696,
+      "F1 NO": -0.006052829973045681,
+      "F1 >30": 0.0074554959247774,
+      "F2 <30": 0.006442482269184924,
+      "recall <30": 0.010263929618768375,
+      "precision <30": 0.0012749287227258876,
+      "ROC-AUC NO": 0.0006334620131336344,
+      "ROC-AUC >30": 0.0005970714420970857,
+      "ROC-AUC <30": 0.0031504685716801095,
+      "log loss": -0.0012015855261320318,
+      "whether, ROC-AUC": 0.0006334620131336344,
+      "when, ROC-AUC": 0.004950286098091783,
+      "whether, ROC-AUC inside ways": 0.0005457634009561341,
+      "when, ROC-AUC inside ways": 0.00430732178279869,
+      "ROC-AUC <30 inside ways": 0.00294490029488248,
+      "ROC-AUC >30 inside ways": 0.0007368779185850105,
+      "NO observed over expected": -0.0036568623182898774,
+      ">30 observed over expected": 0.004372028462489297,
+      "<30 observed over expected": 0.004807480461874181
+     },
+     "never seen, two numbers per way repaired": {
+      "urgency": 0.0023495661986090988,
+      "F1 NO": -0.004607292518027828,
+      "F1 >30": 0.001993717355455893,
+      "F2 <30": 0.009662273758399231,
+      "recall <30": 0.015151515151515138,
+      "precision <30": 0.0007628990494101262,
+      "ROC-AUC NO": 0.0005293697563224509,
+      "ROC-AUC >30": 0.0005992900624816055,
+      "ROC-AUC <30": 0.0030051002434383633,
+      "log loss": -0.0012149923304478616,
+      "whether, ROC-AUC": 0.0005293697563225619,
+      "when, ROC-AUC": 0.0044506696420377745,
+      "whether, ROC-AUC inside ways": 0.0005457634009561341,
+      "when, ROC-AUC inside ways": 0.00430732178279869,
+      "ROC-AUC <30 inside ways": 0.0027756111981968035,
+      "ROC-AUC >30 inside ways": 0.0007704032796630456,
+      "NO observed over expected": 0.0001986432998897225,
+      ">30 observed over expected": -0.0001234088963676383,
+      "<30 observed over expected": -0.0005546628391481789
+     }
+    }
+   },
+   "told without the columns that define the ways minus": {
+    "A": {
+     "known": {
+      "urgency": 0.0043007600131637624,
+      "F1 NO": -0.002535064637255058,
+      "F1 >30": 0.00509027031052367,
+      "F2 <30": 0.010347074366222675,
+      "recall <30": 0.015151515151515138,
+      "precision <30": 0.0014839682771371765,
+      "ROC-AUC NO": 0.0002749620375417372,
+      "ROC-AUC >30": 0.0002217438870838473,
+      "ROC-AUC <30": 0.0026956703679841265,
+      "log loss": -0.0008122777108784396,
+      "whether, ROC-AUC": 0.00027496203754195925,
+      "when, ROC-AUC": 0.003866789743288468,
+      "whether, ROC-AUC inside ways": 0.00027697634783929725,
+      "when, ROC-AUC inside ways": 0.004292111375085006,
+      "ROC-AUC <30 inside ways": 0.0026336014120569295,
+      "ROC-AUC >30 inside ways": 0.0003267524000047928,
+      "NO observed over expected": -0.001714891791570361,
+      ">30 observed over expected": 0.0025841914560996715,
+      "<30 observed over expected": 9.62644185718009e-05
+     },
+     "never seen": {
+      "urgency": 0.00298290011431096,
+      "F1 NO": -0.0048715240074945765,
+      "F1 >30": 0.007265700081574622,
+      "F2 <30": 0.006554524268852835,
+      "recall <30": 0.010263929618768375,
+      "precision <30": 0.0014771975284911532,
+      "ROC-AUC NO": 0.0007360655225578938,
+      "ROC-AUC >30": 0.0006799874559990648,
+      "ROC-AUC <30": 0.0026824168156263095,
+      "log loss": -0.001094323076506587,
+      "whether, ROC-AUC": 0.0007360655225578938,
+      "when, ROC-AUC": 0.00452009904854167,
+      "whether, ROC-AUC inside ways": 0.000662024354939339,
+      "when, ROC-AUC inside ways": 0.0042054698488173115,
+      "ROC-AUC <30 inside ways": 0.002492299271203202,
+      "ROC-AUC >30 inside ways": 0.0008988740323019329,
+      "NO observed over expected": -0.0037061423897433166,
+      ">30 observed over expected": 0.004241750480442175,
+      "<30 observed over expected": 0.005378276997326403
+     },
+     "never seen, two numbers per way repaired": {
+      "urgency": 0.0036976276766406135,
+      "F1 NO": -0.004664918570409737,
+      "F1 >30": 0.004937057373528675,
+      "F2 <30": 0.010820744226803125,
+      "recall <30": 0.016129032258064502,
+      "precision <30": 0.0019976911814393594,
+      "ROC-AUC NO": 0.0006260903123629369,
+      "ROC-AUC >30": 0.0008065144575807315,
+      "ROC-AUC <30": 0.002489023143467217,
+      "log loss": -0.0011242538651706768,
+      "whether, ROC-AUC": 0.0006260903123630479,
+      "when, ROC-AUC": 0.004121568138080622,
+      "whether, ROC-AUC inside ways": 0.000662024354939339,
+      "when, ROC-AUC inside ways": 0.0042054698488173115,
+      "ROC-AUC <30 inside ways": 0.00232908513578145,
+      "ROC-AUC >30 inside ways": 0.0008778845385888356,
+      "NO observed over expected": 0.00015582794949930978,
+      ">30 observed over expected": -0.0002557801194704723,
+      "<30 observed over expected": 5.9901971975140356e-05
+     }
+    }
+   },
+   "seconds: usual models, all": [
+    121.20579006800108,
+    456.01633637300256
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

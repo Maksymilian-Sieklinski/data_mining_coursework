@@ -40,6 +40,7 @@ LECTURES = [...]
 # Optional:
 MEMORY_GB = 3         # stopped if it uses more; the largest possible is 42
 GPU = False           # True to use the graphics card
+KEEP_MODELS = False   # True to keep the trained models until you delete them
 USES = [...]          # other experiments whose saved predictions this script loads
 
 def fit(X_train, y_train):        # returns the model, any object
@@ -59,8 +60,15 @@ def rows_used(model):             # only if fit trains on some of the rows: thei
 - In `explain`, each fold has `number`, `model`, `X_train`, `y_train`, `X_valid`, `y_valid`,
   `predicted`, `class_scores` and `scores`. It can call `fit` again, for example on fewer rows.
 - `explain` must also work with the 2 folds of a quick check.
-- Models are not kept after a run. To add a check to `explain`, run the experiment again: with the same
-  data, folds and seeds it trains the same models.
+- Models are not kept after a run unless the script sets `KEEP_MODELS = True`. To add a check to `explain`, run
+  the experiment again: with the same data, folds and seeds it trains the same models.
+- Set `KEEP_MODELS = True` if training takes more than about 10 minutes. A repeated run then loads the models
+  instead of training them, as long as **only the function `explain` changed**: put new checks and their imports
+  inside it. It trains again if anything else changed, or if it runs on the other machine. `kept_models` in the
+  results says what happened. Models trained inside `explain` are not kept, and neither is anything `fit` stores
+  outside the model it returns.
+- **Delete kept models as soon as you are done with the experiment,** and before your final report:
+  `python -m common.models --delete <name>`. `python -m common.models` lists what is still kept.
 - Return everything you want to see: text printed by a script is not kept.
 - If `fit` chooses settings, keep the chosen values and their inner scores in the model, and return them
   from `explain` for each fold. The log needs them.

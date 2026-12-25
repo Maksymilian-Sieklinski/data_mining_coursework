@@ -8214,3 +8214,93 @@ Not needed
 
 ### Ideas this raises
 - Give the components to a neural network or join this model with naive Bayes.
+
+## naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** experiments/naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.py
+**Lectures:** 1, 2, 3, 4, 5, 6, 7, 8
+**Compared with:**
+- `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`
+- `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`
+- `pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+- `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Direction:** What goes into the final model?
+**Researcher was in:** FOCUS
+**Motivated by:** `join_of_three_models_told_which_diagnosis_codes_are_alike__by_what_it_keeps_on_ways_of_recording_never_seen_folds_1_and_2` and its second part: the knowledge carries over to new ways of recording, so it is worth having in the simpler model too. The alternative, repairing visit counts and destinations in the kernels, was tried first and gives nothing in the join (`faults_of_the_shared_preprocessing_in_the_two_kernels__by_repairing_visit_counts_and_rare_destinations_one_at_a_time`).
+
+### Hypothesis
+- What we expect: ROC-AUC of `<30` higher than the same join without the knowledge on every fold; no clear difference in urgency.
+- Why we expect it: (1) neither part can relate one code to another. (2) Both parts need to be told, because naive Bayes trusts the pair of group and destination while the kernel compares whole patients.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if swapped codes gain half as much, or if log loss of whether falls as much as that of when. Reason 2 is wrong if telling one part gives as much as telling both.
+- Which model each result favours, written before the run: it replaces the join without the knowledge only if ROC-AUC of `<30` rises on all folds **and** urgency is not lower on average. It is preferred to the join of three told models unless that one has a higher urgency or ROC-AUC of `<30` on all folds.
+
+### Setup
+- Input features: naive Bayes gets all columns, chosen pairs and 20 k-means groups of diagnosis codes. The kernel for whether gets the usual weighted columns. The kernel for when also gets the evidence of pairs with the destination and the places of the diagnoses on PCA scales. Groups and places are learned from training visits, without classes. `?` is its own category.
+- Model: naive Bayes and the two kernels, joined by log odds with one logistic regression per question.
+- Training choices: widths and penalties of the join without the knowledge (0.5 and 3 for whether, 2 and 3 for when). The places make up 0.2 of the typical squared distance, the value chosen in 4 of 5 folds of the graded kernel.
+- Rows used: all
+
+### Model selection
+- What was being chosen: penalty of the joining weights, cut-offs
+- Values tried: C from 0.00001 to 1 in steps of ten
+- How the winner was picked: log loss on 5 inner splits of held-out predictions; inner urgency for the cut-offs
+- Winner in each of the 5 folds: whether 0.00001 in all; when 0.001, 0.1, 0.00001, 0.1, 0.1. Factors for `>30` are 1.49, 1.49, 1.49, 1.53, 1.42 and for `<30` 4.48, 4.37, 4.26, 4.26, 4.06.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.489 | 0.498 | 0.492 | 0.482 | 0.484 | 0.489 |
+| Urgency score, training | 0.551 | - | - | - | - | - |
+| Urgency score minus `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.002 | -0.001 | +0.001 | -0.000 | +0.002 |
+| Urgency score minus `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | -0.003 | -0.005 | -0.001 | +0.000 | +0.001 |
+| Urgency score minus `pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | -0.001 | +0.002 | +0.004 | +0.003 |
+| Urgency score minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.002 | +0.005 | +0.007 | +0.004 | +0.008 |
+| ROC-AUC <30, validation | 0.694 | 0.704 | 0.699 | 0.680 | 0.691 | 0.693 |
+| ROC-AUC <30, training | 0.754 | - | - | - | - | - |
+| ROC-AUC <30 minus `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.001 | +0.001 | +0.001 | +0.002 | +0.002 |
+| ROC-AUC <30 minus `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | -0.000 | -0.001 | -0.000 | +0.000 | +0.001 | -0.001 |
+| ROC-AUC <30 minus `pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.004 | +0.002 | +0.003 | +0.002 | +0.003 |
+| ROC-AUC <30 minus `categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.004 | +0.006 | +0.004 | +0.006 | +0.005 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.702 | 0.615 | 0.656 | - | 0.719 |
+| >30 | 0.484 | 0.446 | 0.464 | - | 0.682 |
+| <30 | 0.221 | 0.406 | 0.286 | 0.347 | 0.694 |
+
+Macro-F1: 0.469. Accuracy: 0.533.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,377 | 11,884 | 7,094 |
+| >30 | 10,164 | 14,273 | 7,552 |
+| <30 | 2,725 | 3,362 | 4,158 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of `<30` rises on all folds (+0.0005 to +0.0022, average +0.0012, to 0.6935); urgency does not change (-0.0001).
+- **Reason: Confirmed.** Swapped codes give nothing, only the question when improves, and telling both parts gives more than telling one.
+
+### Explanation
+- Reason: neither part could relate codes.
+  Test: codes swapped at random in both parts, same settings.
+  Result: true similarity +0.0012 on all folds, swapped -0.0002. Confirmed.
+- Reason: the knowledge is about when.
+  Test: log loss of each question.
+  Result: when -0.0008 on all folds, whether -0.0001 with folds disagreeing. Confirmed.
+- Reason: both parts need it.
+  Test: tell only one part.
+  Result: only naive Bayes +0.0005 (all folds), only the kernel for when +0.0008 (4 of 5 folds), both +0.0012. Confirmed on average.
+- Who gains, thousandths of log loss per patient: another hospital 3.7 (all folds), home with care 0.9 (all folds), home 0.3 (all folds), nursing facility -0.1.
+- **Why urgency does not follow:** not tested directly. Swapped codes alone move urgency by -0.0010 to +0.0016 per fold, so an effect this small cannot be seen in it.
+- **By the rule written beforehand it does not take the place of the join without the knowledge:** urgency is 0.00015 lower on average (-0.0024, -0.0007, +0.0008, -0.0003, +0.0019). It ties with the join of three told models: urgency -0.0014 and ROC-AUC of `<30` -0.0003, folds disagree in both.
+- **Joining weights are not needed:** the plain average of the two parts has urgency +0.00002 against learned weights and ROC-AUC of `<30` -0.00003. Its log loss is 0.0003 worse on all folds.
+- **Luck:** the margin is 0.0145 for 106 models. Accuracy is 0.0057 below the join without the knowledge, so the error rate gives no support for either.
+- The version without the knowledge, trained again inside `explain`, equals the saved predictions to 3e-8.
+
+### Verified
+Not verified. **Needs a verifier before it becomes the final model** (leaks with groups and graded distance, settings of the groups and scales, k-means starts).
+
+### Ideas this raises
+- Tell only the kernel for when: no k-means, so no dependence on the machine.
+- A plain average instead of joining weights, as its own experiment.
