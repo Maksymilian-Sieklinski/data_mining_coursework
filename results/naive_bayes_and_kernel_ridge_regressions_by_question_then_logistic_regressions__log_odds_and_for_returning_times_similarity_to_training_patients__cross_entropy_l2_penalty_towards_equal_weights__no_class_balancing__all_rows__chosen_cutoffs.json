@@ -1,0 +1,1293 @@
+{
+ "name": "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_and_for_returning_times_similarity_to_training_patients__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_and_for_returning_times_similarity_to_training_patients__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "naive_bayes_and_kernels_by_question__by_whether_the_better_of_the_two_changes_with_how_familiar_a_patient_is: for whether a patient returns, the best share of the kernel grew with the patient's\nsimilarity to the training patients on all 5 usual folds (0.44 to 0.65), and letting it do so lowered the log loss on all folds, by 0.00011. For when it did not, and on ways never seen neither. That look learned the\nweights on validation patients of other folds. This is the honest version, with everything learned inside the training folds. Ways never seen were the alternative, but there the balance hardly followed familiarity.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: the log loss of whether a patient returns is lower on every fold than that of the candidate, by about 0.0001, and urgency shows no clear difference.\nWhy: (1) the kernels know less about patients who resemble few others, so the balance learned on inner held-out predictions moves towards naive Bayes for them. (2) The kernels fail there because a kernel ridge\nwith few similar patients answers close to the average. (3) The gain is tiny because the two models give nearly the same log-odds, so any balance near one half costs almost nothing.\nWrong if: the log loss is not lower on every fold. Reason 1 is wrong if the share of the kernel is not lower for unfamiliar patients on every fold, or if a familiarity shuffled between patients gains as much.\nReason 2 is wrong if, among the fifth of patients least similar to others, the log-odds of the kernel do not need to be stretched (slope above 1) more than those of naive Bayes on every fold.\nReason 3 is wrong if moving the balance from one half to three quarters costs more than twice what the squared difference of the log-odds predicts, or more than 0.002 in log loss.",
+ "compare_to": [
+  "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "machine": "pc",
+ "seconds": 753.6,
+ "peak_memory_gb": 4.98,
+ "scores": [
+  {
+   "precision NO": 0.6962874769996753,
+   "recall NO": 0.6516410048622366,
+   "F1 NO": 0.6732248443304903,
+   "F2 NO": 0.6601063065651487,
+   "ROC-AUC NO": 0.7232899461624109,
+   "precision >30": 0.49882861776896736,
+   "recall >30": 0.4325,
+   "F1 >30": 0.4633023683990292,
+   "F2 >30": 0.44431602940704357,
+   "ROC-AUC >30": 0.6844410770440251,
+   "precision <30": 0.2428611817924795,
+   "recall <30": 0.4184120798830979,
+   "F1 <30": 0.3073345259391771,
+   "F2 <30": 0.36556302664056517,
+   "ROC-AUC <30": 0.7034967175167788,
+   "macro-F1": 0.4812872462228989,
+   "accuracy": 0.5489768076398363,
+   "urgency": 0.5006967464566948
+  },
+  {
+   "precision NO": 0.70330426801285,
+   "recall NO": 0.6213257652544091,
+   "F1 NO": 0.6597782800559682,
+   "F2 NO": 0.6361560813615608,
+   "ROC-AUC NO": 0.7244906786330887,
+   "precision >30": 0.49285834313560745,
+   "recall >30": 0.457280947926411,
+   "F1 >30": 0.4744035584310554,
+   "F2 >30": 0.4639794982124213,
+   "ROC-AUC >30": 0.6841275801571721,
+   "precision <30": 0.22421768707482992,
+   "recall <30": 0.39961202715809896,
+   "F1 <30": 0.2872581488582883,
+   "F2 <30": 0.34555061645559004,
+   "ROC-AUC <30": 0.6985688437313075,
+   "macro-F1": 0.47381332911510404,
+   "accuracy": 0.5390360920292225,
+   "urgency": 0.4932441516475379
+  },
+  {
+   "precision NO": 0.6931921675774135,
+   "recall NO": 0.616670042535953,
+   "F1 NO": 0.6526958945224569,
+   "F2 NO": 0.6305923777961889,
+   "ROC-AUC NO": 0.7135178008598217,
+   "precision >30": 0.4732760074186478,
+   "recall >30": 0.4394176581089543,
+   "F1 >30": 0.4557188083448332,
+   "F2 >30": 0.44579614395070355,
+   "ROC-AUC >30": 0.6784474456538447,
+   "precision <30": 0.21794871794871795,
+   "recall <30": 0.3831455169034787,
+   "F1 <30": 0.2778468644519453,
+   "F2 <30": 0.3327093260721579,
+   "ROC-AUC <30": 0.6794644120941918,
+   "macro-F1": 0.4620871891064118,
+   "accuracy": 0.5287657761022783,
+   "urgency": 0.48037467631314934
+  },
+  {
+   "precision NO": 0.7000575043128234,
+   "recall NO": 0.6167173252279635,
+   "F1 NO": 0.6557500673309992,
+   "F2 NO": 0.6317592112091334,
+   "ROC-AUC NO": 0.7165425270726389,
+   "precision >30": 0.4768474468759911,
+   "recall >30": 0.470284641851736,
+   "F1 >30": 0.4735433070866142,
+   "F2 >30": 0.471582711247726,
+   "ROC-AUC >30": 0.6802598869958592,
+   "precision <30": 0.21687840290381125,
+   "recall <30": 0.3509544787077827,
+   "F1 <30": 0.2680874929893438,
+   "F2 <30": 0.3123366440146367,
+   "ROC-AUC <30": 0.6891326458996793,
+   "macro-F1": 0.46579362246898576,
+   "accuracy": 0.5359152236849293,
+   "urgency": 0.4805433394774166
+  },
+  {
+   "precision NO": 0.694344163658243,
+   "recall NO": 0.6428643775954623,
+   "F1 NO": 0.6676133375407595,
+   "F2 NO": 0.6525404560689244,
+   "ROC-AUC NO": 0.7182617512343965,
+   "precision >30": 0.4852791878172589,
+   "recall >30": 0.44861567339277336,
+   "F1 >30": 0.46622774932943184,
+   "F2 >30": 0.4554983800266819,
+   "ROC-AUC >30": 0.6814290558984182,
+   "precision <30": 0.22784421956455075,
+   "recall <30": 0.36314760508308896,
+   "F1 <30": 0.28000753721499905,
+   "F2 <30": 0.32459589340323286,
+   "ROC-AUC <30": 0.6912568769043584,
+   "macro-F1": 0.47128287469506347,
+   "accuracy": 0.5437964176496286,
+   "urgency": 0.48614566009114135
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7363143409902178,
+   "recall NO": 0.684395815920776,
+   "F1 NO": 0.7094064214643879,
+   "F2 NO": 0.6941854072578366,
+   "ROC-AUC NO": 0.775588132214089,
+   "precision >30": 0.5662735125180866,
+   "recall >30": 0.5047090546719294,
+   "F1 >30": 0.5337217951896851,
+   "F2 >30": 0.5159272308909183,
+   "ROC-AUC >30": 0.746949449368269,
+   "precision <30": 0.2895769733972961,
+   "recall <30": 0.486328125,
+   "F1 <30": 0.36300683371298403,
+   "F2 <30": 0.4281477023599708,
+   "ROC-AUC <30": 0.7581010832081916,
+   "macro-F1": 0.5353783501223522,
+   "accuracy": 0.5994895173618694,
+   "urgency": 0.5570919730046813
+  },
+  {
+   "precision NO": 0.7447927199191102,
+   "recall NO": 0.652865354908962,
+   "F1 NO": 0.6958058944186548,
+   "F2 NO": 0.6693894719350265,
+   "ROC-AUC NO": 0.7721503191781436,
+   "precision >30": 0.5510546795003072,
+   "recall >30": 0.526060606060606,
+   "F1 >30": 0.5382676535307062,
+   "F2 >30": 0.5308763761196386,
+   "ROC-AUC >30": 0.743506964419788,
+   "precision <30": 0.2837448125483576,
+   "recall <30": 0.49297323719907127,
+   "F1 <30": 0.3601785714285714,
+   "F2 <30": 0.4296151142729345,
+   "ROC-AUC <30": 0.7549849600327345,
+   "macro-F1": 0.5314173731259775,
+   "accuracy": 0.5907272652804894,
+   "urgency": 0.5545628874074318
+  },
+  {
+   "precision NO": 0.7421120957272676,
+   "recall NO": 0.6660418935690585,
+   "F1 NO": 0.702022291930855,
+   "F2 NO": 0.6799822091664167,
+   "ROC-AUC NO": 0.7752107264287782,
+   "precision >30": 0.5581561776468112,
+   "recall >30": 0.5179094566618492,
+   "F1 >30": 0.537280168571197,
+   "F2 >30": 0.5254876782472911,
+   "ROC-AUC >30": 0.7459121236535856,
+   "precision <30": 0.2870823579484997,
+   "recall <30": 0.4932959531935641,
+   "F1 <30": 0.3629433657683512,
+   "F2 <30": 0.4313303348751945,
+   "ROC-AUC <30": 0.760152773403319,
+   "macro-F1": 0.5340819420901344,
+   "accuracy": 0.5949567448080124,
+   "urgency": 0.5568775984590821
+  },
+  {
+   "precision NO": 0.7458524027459954,
+   "recall NO": 0.660377358490566,
+   "F1 NO": 0.7005171603196991,
+   "F2 NO": 0.6758683255572836,
+   "ROC-AUC NO": 0.7750651489571874,
+   "precision >30": 0.5509662903290611,
+   "recall >30": 0.5357687048251611,
+   "F1 >30": 0.543261231281198,
+   "F2 >30": 0.5387407774084813,
+   "ROC-AUC >30": 0.7440600957881432,
+   "precision <30": 0.2889898012357627,
+   "recall <30": 0.47329919531821507,
+   "F1 <30": 0.3588629535474925,
+   "F2 <30": 0.4197573581886205,
+   "ROC-AUC <30": 0.7552617156653145,
+   "macro-F1": 0.5342137817161299,
+   "accuracy": 0.5959171419993996,
+   "urgency": 0.5545119165965059
+  },
+  {
+   "precision NO": 0.7330973355672054,
+   "recall NO": 0.6871232460361684,
+   "F1 NO": 0.7093661750862881,
+   "F2 NO": 0.6958509033826834,
+   "ROC-AUC NO": 0.7733695505336794,
+   "precision >30": 0.5591185801251822,
+   "recall >30": 0.5095327394905454,
+   "F1 >30": 0.5331752585748742,
+   "F2 >30": 0.5187335931906769,
+   "ROC-AUC >30": 0.7424364661537834,
+   "precision <30": 0.29308613364233294,
+   "recall <30": 0.46273935845834857,
+   "F1 <30": 0.3588724933787363,
+   "F2 <30": 0.41472639426335234,
+   "ROC-AUC <30": 0.7538408871029265,
+   "macro-F1": 0.5338046423466328,
+   "accuracy": 0.5999836237837247,
+   "urgency": 0.5524226093081716
+  }
+ ],
+ "confusion": [
+  [
+   31086,
+   11816,
+   6453
+  ],
+  [
+   10617,
+   14383,
+   6989
+  ],
+  [
+   2872,
+   3448,
+   3925
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  88.6,
+  89.3,
+  87.6,
+  90.0,
+  91.2
+ ],
+ "explain": {
+  "fold 1": {
+   "C": 0.01,
+   "inner log loss": {
+    "1e-05": 0.6114003704914153,
+    "0.0001": 0.6113834005129041,
+    "0.001": 0.6113029964642964,
+    "0.01": 0.6112398169454268,
+    "0.1": 0.6112417050511937,
+    "1.0": 0.6112426642584938
+   },
+   "inner log loss of the candidate's join": {
+    "1e-05": 0.6113693850470427,
+    "0.0001": 0.6113694907902762,
+    "0.001": 0.6113722275517021,
+    "0.01": 0.6113808237555584,
+    "0.1": 0.6113838160788978,
+    "1.0": 0.61138419297825
+   },
+   "factors": [
+    1.0,
+    1.4190675485932571,
+    4.0551999668446745
+   ],
+   "inner urgency": 0.48452621630944065,
+   "this model": {
+    "log loss, whether": 0.6075069034772018,
+    "ROC-AUC, whether": 0.7232899461624109,
+    "share of the kernel, unfamiliar, average, familiar": [
+     0.4278349096413699,
+     0.5488973579800382,
+     0.6670528906867181
+    ]
+   },
+   "candidate, saved run": {
+    "log loss, whether": 0.6075021382512049,
+    "ROC-AUC, whether": 0.7233126609025672
+   },
+   "candidate's join of these same models": {
+    "log loss, whether": 0.6075024691218398,
+    "ROC-AUC, whether": 0.7233129065644892,
+    "urgency": 0.500651325524122
+   },
+   "familiarity of validation minus inner held-out patients, in spreads": 0.0007734075061814028,
+   "similarity, but one balance": {
+    "log loss, whether": 0.6075023626476641,
+    "ROC-AUC, whether": 0.7233123912736282,
+    "C": 1e-05,
+    "share of the kernel, low, average, high": [
+     0.5002386597922114,
+     0.500239292091598,
+     0.5002399277502816
+    ],
+    "urgency": 0.5006527215891788
+   },
+   "similarity shuffled": {
+    "log loss, whether": 0.6075891781552362,
+    "ROC-AUC, whether": 0.7232521981109772,
+    "C": 0.0001,
+    "share of the kernel, low, average, high": [
+     0.5027481460118758,
+     0.5015808965628139,
+     0.5003773546804656
+    ],
+    "urgency": 0.500672482091251
+   },
+   "rows behind the pairs": {
+    "log loss, whether": 0.6075332126150291,
+    "ROC-AUC, whether": 0.7233959043436096,
+    "C": 0.01,
+    "share of the kernel, low, average, high": [
+     0.46162865892064836,
+     0.5294398878396628,
+     0.5930151012313336
+    ],
+    "urgency": 0.5006310701930407
+   },
+   "earlier inpatient visits": {
+    "log loss, whether": 0.6074572462693802,
+    "ROC-AUC, whether": 0.7233416669846291,
+    "C": 0.001,
+    "share of the kernel, low, average, high": [
+     0.5334334477487348,
+     0.5077985429001285,
+     0.48214669281560174
+    ],
+    "urgency": 0.502031717657236
+   },
+   "fifths of similarity, least first: slope needed by naive Bayes, by the kernel; ROC-AUC of each": [
+    [
+     1.031455671253744,
+     1.0808331784598573,
+     0.7973089212969273,
+     0.7918404434146563
+    ],
+    [
+     0.9486047876700819,
+     0.8811050875865966,
+     0.6977531992006355,
+     0.6981281266485692
+    ],
+    [
+     1.1067952169378064,
+     1.0386284767273195,
+     0.6981203617462368,
+     0.7026740377970736
+    ],
+    [
+     1.119430972929051,
+     0.9474526705023302,
+     0.6786596438683914,
+     0.6770316566894243
+    ],
+    [
+     1.2009988979406265,
+     1.0511481713285407,
+     0.6481711838279771,
+     0.6565368958418701
+    ]
+   ],
+   "4 or more earlier inpatient visits": {
+    "rows": 638,
+    "share among the fifth least similar": 1.0,
+    "ROC-AUC, whether": {
+     "naive Bayes": 0.6961338736767493,
+     "kernel": 0.6918655715980707,
+     "candidate's join": 0.704223615883631,
+     "this model": 0.70311416552383
+    },
+    "ROC-AUC, whether, after the number of visits is given back": {
+     "naive Bayes": 0.699385179592277,
+     "kernel": 0.6884293572892428
+    },
+    "ROC-AUC, whether, of the number of visits alone": 0.59389494121454
+   },
+   "kernel for whether with width 0.5 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.7019757366070872,
+    0.6656625113641617
+   ],
+   "kernel for whether with width 0.5 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.7200734466832621,
+    0.692096707089696
+   ],
+   "kernel for whether with width 0.5 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.7138872720473066,
+    0.6703237437786029
+   ],
+   "kernel for whether with width 4.0 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.7164589928656901,
+    0.6683359785506264
+   ],
+   "kernel for whether with width 4.0 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.7111821627970161,
+    0.6791531195586853
+   ],
+   "kernel for whether with width 4.0 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.7022858518289997,
+    0.6662557591259997
+   ],
+   "cost of another share of the kernel than one half": {
+    "0.0": 0.0028417904743266442,
+    "0.25": 0.000718890898093627,
+    "0.4": 0.00011863359498742732,
+    "0.6": 0.00010960533590120836,
+    "0.75": 0.0007125822425104733,
+    "1.0": 0.00295247618718375
+   },
+   "cost predicted for a quarter more or less": 0.0007127677572592828,
+   "average cost of a quarter more and a quarter less": 0.0007157365703020502,
+   "log-odds: correlation, spread of naive Bayes, spread of the difference": [
+    0.90598390678908,
+    1.0963107333966284,
+    0.46434689179363997
+   ]
+  },
+  "fold 2": {
+   "C": 0.01,
+   "inner log loss": {
+    "1e-05": 0.6132358280726942,
+    "0.0001": 0.6132130715828307,
+    "0.001": 0.6131168947863505,
+    "0.01": 0.6130547467158151,
+    "0.1": 0.6130551434695979,
+    "1.0": 0.6130557419247302
+   },
+   "inner log loss of the candidate's join": {
+    "1e-05": 0.6132235700901996,
+    "0.0001": 0.6132241778803522,
+    "0.001": 0.613229577429124,
+    "0.01": 0.6132383349151628,
+    "0.1": 0.6132407307503172,
+    "1.0": 0.6132410142699296
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.263114515168816
+   ],
+   "inner urgency": 0.4866730641134816,
+   "this model": {
+    "log loss, whether": 0.6060745295020221,
+    "ROC-AUC, whether": 0.7244906786330887,
+    "share of the kernel, unfamiliar, average, familiar": [
+     0.37865324260467004,
+     0.5071179068690997,
+     0.6248270500468602
+    ]
+   },
+   "candidate, saved run": {
+    "log loss, whether": 0.6063279432116855,
+    "ROC-AUC, whether": 0.7243194303908332
+   },
+   "candidate's join of these same models": {
+    "log loss, whether": 0.6063281956444201,
+    "ROC-AUC, whether": 0.7243193167873765,
+    "urgency": 0.49313383067400335
+   },
+   "familiarity of validation minus inner held-out patients, in spreads": -0.008539259014023285,
+   "similarity, but one balance": {
+    "log loss, whether": 0.6062954450273198,
+    "ROC-AUC, whether": 0.7243634427616039,
+    "C": 1e-05,
+    "share of the kernel, low, average, high": [
+     0.49984610354989284,
+     0.4998492121901687,
+     0.4998521977306859
+    ],
+    "urgency": 0.49305284577007025
+   },
+   "similarity shuffled": {
+    "log loss, whether": 0.6063015917088479,
+    "ROC-AUC, whether": 0.724364303756223,
+    "C": 1e-05,
+    "share of the kernel, low, average, high": [
+     0.49996772549836876,
+     0.4998910462078276,
+     0.49981355429097585
+    ],
+    "urgency": 0.49280185183152714
+   },
+   "rows behind the pairs": {
+    "log loss, whether": 0.6061227604738386,
+    "ROC-AUC, whether": 0.7244536797809858,
+    "C": 0.001,
+    "share of the kernel, low, average, high": [
+     0.4582033801360312,
+     0.48993821751817607,
+     0.5198727078278411
+    ],
+    "urgency": 0.49336718811864344
+   },
+   "earlier inpatient visits": {
+    "log loss, whether": 0.6061678850694137,
+    "ROC-AUC, whether": 0.7244013384831015,
+    "C": 0.01,
+    "share of the kernel, low, average, high": [
+     0.5784666718982976,
+     0.4984047067871655,
+     0.41660420808736376
+    ],
+    "urgency": 0.4931799902586434
+   },
+   "fifths of similarity, least first: slope needed by naive Bayes, by the kernel; ROC-AUC of each": [
+    [
+     1.0328158485459074,
+     1.1058009215827318,
+     0.8063254330918751,
+     0.8037509433371337
+    ],
+    [
+     0.886998335094335,
+     0.847987845773739,
+     0.6826781983064245,
+     0.6904266891435916
+    ],
+    [
+     1.1031152327018219,
+     1.02623295175306,
+     0.6966472169448743,
+     0.7055844618835092
+    ],
+    [
+     1.1560070675921355,
+     1.0059537376488659,
+     0.676410203352265,
+     0.6766008012742745
+    ],
+    [
+     1.3981453539502824,
+     1.1529597217216607,
+     0.6646761612628578,
+     0.66871697112519
+    ]
+   ],
+   "4 or more earlier inpatient visits": {
+    "rows": 698,
+    "share among the fifth least similar": 1.0,
+    "ROC-AUC, whether": {
+     "naive Bayes": 0.7380696364567332,
+     "kernel": 0.6989247311827957,
+     "candidate's join": 0.7290194572452637,
+     "this model": 0.7376984126984127
+    },
+    "ROC-AUC, whether, after the number of visits is given back": {
+     "naive Bayes": 0.7431515616999489,
+     "kernel": 0.7115463389656939
+    },
+    "ROC-AUC, whether, of the number of visits alone": 0.6357206861239119
+   },
+   "kernel for whether with width 0.5 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.7076311005414986,
+    0.6680171530977983
+   ],
+   "kernel for whether with width 0.5 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.7229677166719266,
+    0.6989119303635434
+   ],
+   "kernel for whether with width 0.5 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.7154638795059076,
+    0.6795442908346134
+   ],
+   "kernel for whether with width 4.0 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.7187483049168437,
+    0.7090501792114695
+   ],
+   "kernel for whether with width 4.0 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.7126922361819212,
+    0.6952444956477214
+   ],
+   "kernel for whether with width 4.0 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.702082301136312,
+    0.6813172043010753
+   ],
+   "cost of another share of the kernel than one half": {
+    "0.0": 0.003628164064507833,
+    "0.25": 0.001112539119741629,
+    "0.4": 0.000276833897061346,
+    "0.6": -5.034333131859192e-05,
+    "0.75": 0.0003083704419537536,
+    "1.0": 0.0021303809726728185
+   },
+   "cost predicted for a quarter more or less": 0.0007072740862798131,
+   "average cost of a quarter more and a quarter less": 0.0007104547808476913,
+   "log-odds: correlation, spread of naive Bayes, spread of the difference": [
+    0.9077349626197104,
+    1.1155694388227821,
+    0.4682078415965074
+   ]
+  },
+  "fold 3": {
+   "C": 0.1,
+   "inner log loss": {
+    "1e-05": 0.6101181717661325,
+    "0.0001": 0.6101041636146617,
+    "0.001": 0.6100438953192041,
+    "0.01": 0.6100038884784267,
+    "0.1": 0.6100034269258611,
+    "1.0": 0.6100037588577506
+   },
+   "inner log loss of the candidate's join": {
+    "1e-05": 0.6101010497199375,
+    "0.0001": 0.6101013735117973,
+    "0.001": 0.6101047880209147,
+    "0.01": 0.6101112027136282,
+    "0.1": 0.610113098413365,
+    "1.0": 0.6101133232927114
+   },
+   "factors": [
+    1.0,
+    1.4549914146182013,
+    4.157857842756006
+   ],
+   "inner urgency": 0.48938826099468274,
+   "this model": {
+    "log loss, whether": 0.6132961889412384,
+    "ROC-AUC, whether": 0.7135178008598217,
+    "share of the kernel, unfamiliar, average, familiar": [
+     0.4255410591531145,
+     0.5384801187454615,
+     0.6463218892036018
+    ]
+   },
+   "candidate, saved run": {
+    "log loss, whether": 0.6134105458221802,
+    "ROC-AUC, whether": 0.7134326491729113
+   },
+   "candidate's join of these same models": {
+    "log loss, whether": 0.6134112325369148,
+    "ROC-AUC, whether": 0.7134336704644856,
+    "urgency": 0.4808106341058105
+   },
+   "familiarity of validation minus inner held-out patients, in spreads": -0.0012777597229990723,
+   "similarity, but one balance": {
+    "log loss, whether": 0.6134103704477294,
+    "ROC-AUC, whether": 0.7134275186846495,
+    "C": 1e-05,
+    "share of the kernel, low, average, high": [
+     0.5001200603571809,
+     0.5001192159387268,
+     0.5001183833153819
+    ],
+    "urgency": 0.4804557131747491
+   },
+   "similarity shuffled": {
+    "log loss, whether": 0.6134080093141716,
+    "ROC-AUC, whether": 0.7134448085502434,
+    "C": 1e-05,
+    "share of the kernel, low, average, high": [
+     0.5001516089364594,
+     0.5001342659575714,
+     0.5001170058373332
+    ],
+    "urgency": 0.48031408971398043
+   },
+   "rows behind the pairs": {
+    "log loss, whether": 0.6136127232801152,
+    "ROC-AUC, whether": 0.713320331130123,
+    "C": 0.01,
+    "share of the kernel, low, average, high": [
+     0.441441190630527,
+     0.5302527761905824,
+     0.615066698151873
+    ],
+    "urgency": 0.4796207889852182
+   },
+   "earlier inpatient visits": {
+    "log loss, whether": 0.6135074253656632,
+    "ROC-AUC, whether": 0.7134267376969751,
+    "C": 0.01,
+    "share of the kernel, low, average, high": [
+     0.581766489321778,
+     0.5187441711564327,
+     0.45491037293640124
+    ],
+    "urgency": 0.4798713359837836
+   },
+   "fifths of similarity, least first: slope needed by naive Bayes, by the kernel; ROC-AUC of each": [
+    [
+     0.9316928482750714,
+     1.0200545258484222,
+     0.7879742291059866,
+     0.7888072145415415
+    ],
+    [
+     0.9339997340827062,
+     0.8825781263881567,
+     0.6925664851970468,
+     0.6953533257897648
+    ],
+    [
+     1.0151302554767707,
+     0.9319568934458616,
+     0.6853210701013488,
+     0.6901804063111673
+    ],
+    [
+     1.0558017665245987,
+     0.9208303951016652,
+     0.6666301002881045,
+     0.6690995463439344
+    ],
+    [
+     1.168441971460293,
+     0.9174982680530572,
+     0.6462734082397005,
+     0.6458968809479952
+    ]
+   ],
+   "4 or more earlier inpatient visits": {
+    "rows": 614,
+    "share among the fifth least similar": 1.0,
+    "ROC-AUC, whether": {
+     "naive Bayes": 0.7158661672435319,
+     "kernel": 0.695968264504607,
+     "candidate's join": 0.7169250707252699,
+     "this model": 0.7211448801226431
+    },
+    "ROC-AUC, whether, after the number of visits is given back": {
+     "naive Bayes": 0.7179839742070078,
+     "kernel": 0.7064150585557821
+    },
+    "ROC-AUC, whether, of the number of visits alone": 0.5869407172095522
+   },
+   "kernel for whether with width 0.5 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.6965431899520865,
+    0.6806457730785642
+   ],
+   "kernel for whether with width 0.5 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.711203668296704,
+    0.6959366554454506
+   ],
+   "kernel for whether with width 0.5 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.7053861571929217,
+    0.6635531743397657
+   ],
+   "kernel for whether with width 4.0 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.7093143029145523,
+    0.6984416733835916
+   ],
+   "kernel for whether with width 4.0 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.703764069823374,
+    0.6908159878621213
+   ],
+   "kernel for whether with width 4.0 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.6930654518375354,
+    0.6915271916931393
+   ],
+   "cost of another share of the kernel than one half": {
+    "0.0": 0.0029598354486516376,
+    "0.25": 0.000764536184665765,
+    "0.4": 0.00013409688201848624,
+    "0.6": 9.710830482179134e-05,
+    "0.75": 0.0006847310118105465,
+    "1.0": 0.0028947971812678386
+   },
+   "cost predicted for a quarter more or less": 0.0007221090636071516,
+   "average cost of a quarter more and a quarter less": 0.0007246335982381558,
+   "log-odds: correlation, spread of naive Bayes, spread of the difference": [
+    0.9072597055058259,
+    1.0948367827252596,
+    0.46114248508379696
+   ]
+  },
+  "fold 4": {
+   "C": 0.1,
+   "inner log loss": {
+    "1e-05": 0.6105545181932478,
+    "0.0001": 0.6105401751482354,
+    "0.001": 0.6104719849137739,
+    "0.01": 0.6104173014545676,
+    "0.1": 0.6104161843055577,
+    "1.0": 0.6104165304118653
+   },
+   "inner log loss of the candidate's join": {
+    "1e-05": 0.6105130637302983,
+    "0.0001": 0.6105124675463943,
+    "0.001": 0.6105104647861388,
+    "0.01": 0.6105119120648462,
+    "0.1": 0.6105130316541459,
+    "1.0": 0.6105131424269019
+   },
+   "factors": [
+    1.0,
+    1.4918246976412701,
+    4.157857842756006
+   ],
+   "inner urgency": 0.489152702731153,
+   "this model": {
+    "log loss, whether": 0.6113305853832243,
+    "ROC-AUC, whether": 0.7165425270726389,
+    "share of the kernel, unfamiliar, average, familiar": [
+     0.4385038933881665,
+     0.5560113753642076,
+     0.670929985562581
+    ]
+   },
+   "candidate, saved run": {
+    "log loss, whether": 0.6114076563925379,
+    "ROC-AUC, whether": 0.7165106740836995
+   },
+   "candidate's join of these same models": {
+    "log loss, whether": 0.6114073776678308,
+    "ROC-AUC, whether": 0.7165112565040441,
+    "urgency": 0.48398588004847526
+   },
+   "familiarity of validation minus inner held-out patients, in spreads": 0.02093023965501621,
+   "similarity, but one balance": {
+    "log loss, whether": 0.6114233400234776,
+    "ROC-AUC, whether": 0.7165013613625226,
+    "C": 0.001,
+    "share of the kernel, low, average, high": [
+     0.5143592162586242,
+     0.5144656532822661,
+     0.5145736800084937
+    ],
+    "urgency": 0.48081569604720437
+   },
+   "similarity shuffled": {
+    "log loss, whether": 0.6114188438090883,
+    "ROC-AUC, whether": 0.7165014454231908,
+    "C": 0.01,
+    "share of the kernel, low, average, high": [
+     0.545445792785104,
+     0.5300612657976288,
+     0.5148970766279111
+    ],
+    "urgency": 0.4842605798426831
+   },
+   "rows behind the pairs": {
+    "log loss, whether": 0.6112995632857997,
+    "ROC-AUC, whether": 0.7166654718043106,
+    "C": 0.01,
+    "share of the kernel, low, average, high": [
+     0.4736907923298623,
+     0.5378731696889198,
+     0.6000028828994501
+    ],
+    "urgency": 0.4849470996057537
+   },
+   "earlier inpatient visits": {
+    "log loss, whether": 0.6113127508810706,
+    "ROC-AUC, whether": 0.7166952172722096,
+    "C": 0.01,
+    "share of the kernel, low, average, high": [
+     0.5818701881334174,
+     0.5277707839248348,
+     0.47325015964022965
+    ],
+    "urgency": 0.48123529510718016
+   },
+   "fifths of similarity, least first: slope needed by naive Bayes, by the kernel; ROC-AUC of each": [
+    [
+     0.9276792562599305,
+     0.9963738566114934,
+     0.7854540615979666,
+     0.7781714152653728
+    ],
+    [
+     0.9194216915886256,
+     0.8711489303694471,
+     0.6958595149578908,
+     0.6990347013962135
+    ],
+    [
+     1.0864266329281214,
+     0.9943939609203727,
+     0.6966853240996222,
+     0.6985059398555514
+    ],
+    [
+     1.1401281227094162,
+     0.9971896066283017,
+     0.6748987807091114,
+     0.6774419843640412
+    ],
+    [
+     1.24054338158438,
+     1.0353118512588435,
+     0.6467787359358275,
+     0.6508284213057187
+    ]
+   ],
+   "4 or more earlier inpatient visits": {
+    "rows": 647,
+    "share among the fifth least similar": 1.0,
+    "ROC-AUC, whether": {
+     "naive Bayes": 0.7103727114831582,
+     "kernel": 0.6816078699353663,
+     "candidate's join": 0.7091056632783804,
+     "this model": 0.7114831582244242
+    },
+    "ROC-AUC, whether, after the number of visits is given back": {
+     "naive Bayes": 0.7112269012841319,
+     "kernel": 0.6864269240625267
+    },
+    "ROC-AUC, whether, of the number of visits alone": 0.5721078556988697
+   },
+   "kernel for whether with width 0.5 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.6977254564164048,
+    0.6454614048574927
+   ],
+   "kernel for whether with width 0.5 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.71419803300438,
+    0.6814655049685374
+   ],
+   "kernel for whether with width 0.5 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.7087163647747853,
+    0.7066142763588735
+   ],
+   "kernel for whether with width 4.0 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.7114002718041663,
+    0.7172774123743629
+   ],
+   "kernel for whether with width 4.0 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.7065622981418149,
+    0.7399063238518265
+   ],
+   "kernel for whether with width 4.0 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.6968173370084657,
+    0.6827254349249736
+   ],
+   "cost of another share of the kernel than one half": {
+    "0.0": 0.0032750311667043563,
+    "0.25": 0.0009271902687315592,
+    "0.4": 0.000201684595228957,
+    "0.6": 2.4007751205257222e-05,
+    "0.75": 0.0004865869783730048,
+    "1.0": 0.0024259669407526996
+   },
+   "cost predicted for a quarter more or less": 0.0007049853765654975,
+   "average cost of a quarter more and a quarter less": 0.000706888623552282,
+   "log-odds: correlation, spread of naive Bayes, spread of the difference": [
+    0.9113213872155358,
+    1.0879231161582856,
+    0.4486338752996734
+   ]
+  },
+  "fold 5": {
+   "C": 0.01,
+   "inner log loss": {
+    "1e-05": 0.6114611188176651,
+    "0.0001": 0.6114405067421027,
+    "0.001": 0.6113442572027703,
+    "0.01": 0.6112800113174606,
+    "0.1": 0.6112811768620082,
+    "1.0": 0.6112819720239809
+   },
+   "inner log loss of the candidate's join": {
+    "1e-05": 0.611445365310704,
+    "0.0001": 0.6114461545518409,
+    "0.001": 0.6114508385632783,
+    "0.01": 0.611457969479821,
+    "0.1": 0.611459827473007,
+    "1.0": 0.6114600436959463
+   },
+   "factors": [
+    1.0,
+    1.4190675485932571,
+    3.9550767229205763
+   ],
+   "inner urgency": 0.4865425289398999,
+   "this model": {
+    "log loss, whether": 0.6096882465635116,
+    "ROC-AUC, whether": 0.7182617512343965,
+    "share of the kernel, unfamiliar, average, familiar": [
+     0.38912928888705145,
+     0.5205245230574577,
+     0.6462579856923777
+    ]
+   },
+   "candidate, saved run": {
+    "log loss, whether": 0.6097795733142827,
+    "ROC-AUC, whether": 0.718180208472221
+   },
+   "candidate's join of these same models": {
+    "log loss, whether": 0.6097815193679649,
+    "ROC-AUC, whether": 0.7181778440441744,
+    "urgency": 0.48726947264726506
+   },
+   "familiarity of validation minus inner held-out patients, in spreads": 0.002389802325188702,
+   "similarity, but one balance": {
+    "log loss, whether": 0.6097920071823045,
+    "ROC-AUC, whether": 0.7181688784210738,
+    "C": 1e-05,
+    "share of the kernel, low, average, high": [
+     0.500008141608805,
+     0.5000081246464853,
+     0.5000081077546975
+    ],
+    "urgency": 0.48753211199051344
+   },
+   "similarity shuffled": {
+    "log loss, whether": 0.6097706190702543,
+    "ROC-AUC, whether": 0.7182167910949927,
+    "C": 1e-05,
+    "share of the kernel, low, average, high": [
+     0.49999887166266127,
+     0.499983365556966,
+     0.4999688555874623
+    ],
+    "urgency": 0.4873856609306486
+   },
+   "rows behind the pairs": {
+    "log loss, whether": 0.6096101126919542,
+    "ROC-AUC, whether": 0.7183258908459752,
+    "C": 0.01,
+    "share of the kernel, low, average, high": [
+     0.4297235983931632,
+     0.518013904615433,
+     0.6038666361313639
+    ],
+    "urgency": 0.4883558967563106
+   },
+   "earlier inpatient visits": {
+    "log loss, whether": 0.6096440563442617,
+    "ROC-AUC, whether": 0.7182646077515289,
+    "C": 0.01,
+    "share of the kernel, low, average, high": [
+     0.5795643086039377,
+     0.5047745923581605,
+     0.4288810705488769
+    ],
+    "urgency": 0.4851541866937761
+   },
+   "fifths of similarity, least first: slope needed by naive Bayes, by the kernel; ROC-AUC of each": [
+    [
+     0.9740187964327547,
+     1.0818592143627965,
+     0.7922846649908413,
+     0.791375735939815
+    ],
+    [
+     1.0053700289816438,
+     0.9634517839494996,
+     0.7093997129968352,
+     0.7083180608360463
+    ],
+    [
+     0.980589309961795,
+     0.864401384147826,
+     0.6790250214575181,
+     0.6805668007577855
+    ],
+    [
+     1.1485008210994174,
+     1.0117760482807265,
+     0.6761745620122478,
+     0.6773810828250363
+    ],
+    [
+     1.0344382037406297,
+     0.941191305739589,
+     0.6341137946351545,
+     0.6486229348918086
+    ]
+   ],
+   "4 or more earlier inpatient visits": {
+    "rows": 678,
+    "share among the fifth least similar": 1.0,
+    "ROC-AUC, whether": {
+     "naive Bayes": 0.6556773134368201,
+     "kernel": 0.6380654289184607,
+     "candidate's join": 0.6602955112718731,
+     "this model": 0.6612965657158874
+    },
+    "ROC-AUC, whether, after the number of visits is given back": {
+     "naive Bayes": 0.6531413088453171,
+     "kernel": 0.6382789871998505
+    },
+    "ROC-AUC, whether, of the number of visits alone": 0.5554851109835693
+   },
+   "kernel for whether with width 0.5 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.6997900411898967,
+    0.623510097302492
+   ],
+   "kernel for whether with width 0.5 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.7158860171409991,
+    0.6383724189479585
+   ],
+   "kernel for whether with width 0.5 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.7103704306212779,
+    0.6180376663418802
+   ],
+   "kernel for whether with width 4.0 and penalty 0.3, ROC-AUC of all, of 4 or more visits": [
+    0.713356217156129,
+    0.6633453904779703
+   ],
+   "kernel for whether with width 4.0 and penalty 3.0, ROC-AUC of all, of 4 or more visits": [
+    0.7079720004190678,
+    0.6442919875602301
+   ],
+   "kernel for whether with width 4.0 and penalty 30.0, ROC-AUC of all, of 4 or more visits": [
+    0.6995810653577481,
+    0.607646721213011
+   ],
+   "cost of another share of the kernel than one half": {
+    "0.0": 0.0035309519322896943,
+    "0.25": 0.0010303797047443997,
+    "0.4": 0.00023433807949624352,
+    "0.6": 6.7304985723604105e-06,
+    "0.75": 0.0004808588028784033,
+    "1.0": 0.002576894752804648
+   },
+   "cost predicted for a quarter more or less": 0.0007529019040508045,
+   "average cost of a quarter more and a quarter less": 0.0007556192538114015,
+   "log-odds: correlation, spread of naive Bayes, spread of the difference": [
+    0.9052045789464744,
+    1.1194885447778737,
+    0.4758248977735354
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.00011781675297550809,
+    3.404426069852917e-05,
+    0.003013892746276392,
+    -0.0017699303390387167,
+    -0.008570247123924957
+   ],
+   "recall NO": [
+    -0.00010129659643431932,
+    0.00010135819987833194,
+    -0.014583755316994074,
+    0.0019250253292806274,
+    0.02481515243593635
+   ],
+   "F1 NO": [
+    1.029325781720658e-06,
+    7.212861094363365e-05,
+    -0.00670638000809054,
+    0.00031692842410779853,
+    0.009857597538603602
+   ],
+   "F2 NO": [
+    -6.196759861076817e-05,
+    9.057564330172685e-05,
+    -0.011627417369388993,
+    0.0013307525797022768,
+    0.019198127378579177
+   ],
+   "ROC-AUC NO": [
+    -2.2720731910452763e-05,
+    0.00017125422138486446,
+    8.513967171541736e-05,
+    3.1858993272626535e-05,
+    8.153076000272375e-05
+   ],
+   "precision >30": [
+    -0.0010810806236640214,
+    0.0008214613250458469,
+    -0.004206169594045683,
+    -0.001754317253378379,
+    0.005623850335210068
+   ],
+   "recall >30": [
+    0.0,
+    -0.000311817898347333,
+    0.00954915466499684,
+    0.01204253988113857,
+    -0.02158610980760206
+   ],
+   "F1 >30": [
+    -0.0004657475429997726,
+    0.00021339767493616657,
+    0.0032927435948537642,
+    0.005342603986582206,
+    -0.008653767258245904
+   ],
+   "F2 >30": [
+    -0.00017123654664497057,
+    -0.00011082151181257549,
+    0.007180036868315254,
+    0.009408441577715254,
+    -0.016564184752362654
+   ],
+   "ROC-AUC >30": [
+    -0.000147261530398346,
+    0.00011427833187660497,
+    0.00017688169514229468,
+    -6.339622990270133e-05,
+    -4.997495543423991e-05
+   ],
+   "precision <30": [
+    0.0008984068347806795,
+    -0.0005228918437937824,
+    -0.001591185487805763,
+    -0.00041461772348461157,
+    0.001922697566928866
+   ],
+   "recall <30": [
+    0.00048709206039943,
+    0.0004849660523763566,
+    0.00440960313571781,
+    -0.02545276554087128,
+    -0.008308895405669592
+   ],
+   "F1 <30": [
+    0.0008512253497861555,
+    -0.00030299719342374853,
+    -0.0001107047677598727,
+    -0.007440991424844667,
+    -0.0009536457794556696
+   ],
+   "F2 <30": [
+    0.0007050575982110452,
+    4.2639965245783173e-05,
+    0.0019433868338181726,
+    -0.015987154123865588,
+    -0.004465415914397919
+   ],
+   "ROC-AUC <30": [
+    0.00017580455203580758,
+    7.375773622142479e-05,
+    -0.00013187412321180592,
+    9.299567416620746e-05,
+    0.00013344256332781246
+   ],
+   "macro-F1": [
+    0.00012883571085609002,
+    -5.823635847890252e-06,
+    -0.001174780393665531,
+    -0.0005938196713848876,
+    8.339483363400957e-05
+   ],
+   "accuracy": [
+    0.0,
+    0.0,
+    -0.004043053051412393,
+    0.0024034522313869378,
+    0.004914809960681499
+   ],
+   "urgency": [
+    8.01131269976274e-05,
+    0.00010938875037513895,
+    -0.0004900831931395344,
+    -0.0034425405710586388,
+    -0.0010871952113467587
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.697437116112201,
+   "recall NO": 0.629843703095205,
+   "F1 NO": 0.6618124847561349,
+   "F2 NO": 0.6422308866001912,
+   "ROC-AUC NO": 0.7192205407924714,
+   "precision >30": 0.4854179206032946,
+   "recall >30": 0.44961978425597493,
+   "F1 >30": 0.46663915831819275,
+   "F2 >30": 0.4562345525689152,
+   "ROC-AUC >30": 0.6817410091498639,
+   "precision <30": 0.2259500418568779,
+   "recall <30": 0.38305434154710943,
+   "F1 <30": 0.2841069138907507,
+   "F2 <30": 0.3361511013172366,
+   "ROC-AUC <30": 0.6923838992292632,
+   "macro-F1": 0.47085285232169277,
+   "accuracy": 0.539298063421179,
+   "urgency": 0.488200914797188
+  },
+  "training urgency": 0.5550933969551746,
+  "urgency differences": {
+   "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": -0.0009660634196344331
+  }
+ },
+ "number_of_models": 109,
+ "margin": 0.014491207231593509
+}

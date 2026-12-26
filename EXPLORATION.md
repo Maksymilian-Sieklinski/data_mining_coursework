@@ -2188,3 +2188,75 @@ Fixed before running: under a quarter of a plant worth 0.005 means the small rea
 **Ideas this raises:**
 - For small steps, compare urgency averaged over nearby cut-offs, after checking how often equal models pass that.
 - Aim new work at whether if the goal is urgency, unless a gain in when is much easier to get.
+
+## naive_bayes_and_kernels_by_question__by_whether_the_better_of_the_two_changes_with_how_familiar_a_patient_is
+
+**Script:** explorations/naive_bayes_and_kernels_by_question__by_whether_the_better_of_the_two_changes_with_how_familiar_a_patient_is.py
+
+**Researcher was in:** BROAD
+
+**Motivated by:** `kernel_ridge_and_product_models__by_who_is_ranked_better_and_what_errors_are_left`: a narrow kernel collapsed for patients with 4 or more earlier visits, who resemble few others. `two_models_joined_by_question__by_what_they_lose_on_ways_of_recording_never_seen_against_the_join_of_three`: on ways never seen the kernels lose more than naive Bayes. The present kernels are wide, so this may be gone. Looking first is cheaper than training a new join, because without a changing balance no such join can gain.
+
+**Question:** Does the best balance move towards naive Bayes for patients unfamiliar to the kernels, and towards the kernels for patients whose pairs were seldom counted?
+- Rule written before the run: go on only if, for whether or for when, on usual folds or on ways never seen, all three hold:
+  - letting the balance depend on a familiarity lowers the log loss on all 5 folds, against a join that knows the familiarity but keeps one balance;
+  - it does so by more than with the familiarity shuffled between patients;
+  - the balance moves in the expected direction.
+- Expected: nothing on usual folds, perhaps a small movement on ways never seen.
+
+**What was done:** all rows, 5 folds, 23 minutes on the PC.
+- Both models of the candidate were trained on the training folds, and again without each way of recording. All scores are for validation patients.
+- Familiarity to a kernel is the logarithm of the average similarity to its training patients. Familiarity to naive Bayes is the average log(1 + training rows behind a pair), with pairs counted by the size of their weight.
+- The joins were learned on the validation predictions of the other four folds. Controls: shuffled familiarity, and the number of earlier inpatient visits.
+- Planted check: outcomes were drawn from a model in which the kernel's share runs from 0.25 to 0.75 with familiarity.
+- Check on the models: the plain average of the two correlates 0.9995 to 0.9997 with the saved scores of the candidate.
+
+**What we saw:**
+
+*Usual folds, whether*
+
+| Balance depends on | Log loss lower by | Folds (in 0.00001) | Kernel share: unfamiliar, average, familiar |
+|---|---|---|---|
+| Similarity to training patients | 0.000111 | 2.5, 21.5, 11.8, 8.2, 11.3 | 0.44, 0.55, 0.65 |
+| The same, shuffled | 0.000027 | 11.8, -4.7, -2.8, -0.8, 10.0 | 0.63, 0.53, 0.43 |
+| Rows behind the pairs | 0.000061 | 17.2, 9.2, -11.0, 1.6, 13.5 | 0.46, 0.54, 0.61 |
+| Both familiarities | 0.000104 | 9.0, 20.5, 0.4, 6.8, 15.3 | 0.42, 0.55, 0.67 |
+| Earlier inpatient visits | 0.000051 | 12.3, 11.6, -1.8, -5.0, 8.4 | 0.59, 0.53, 0.47 (few, average, many visits) |
+
+- **The rule is met only here**, by similarity to the training patients. The share moves in the expected direction inside each of the 5 folds.
+- In the fifth of patients least similar to others, the kernel is worse by 0.0049 log loss (worse on all folds). In the most similar fifth it is better by 0.0043 (4 of 5 folds).
+- Rows behind the pairs moves the balance the opposite way from what was expected. Patients whose pairs are rare need *more* naive Bayes, not less.
+- **The collapse is smaller but not gone.** For 4 or more earlier inpatient visits (3,275 patients), the kernel's ROC-AUC for whether is lower by 0.022, on all folds (-0.004, -0.039, -0.020, -0.029, -0.018).
+
+*Usual folds, when*
+- Nothing gains on all folds: similarity -0.000015, rows behind the pairs -0.000009. The share even moves the wrong way (0.59 unfamiliar, 0.43 familiar), and the folds disagree.
+
+*Ways never seen*
+- For whether, the kernel's share for an average patient falls from 0.55 to 0.33. The kernel is worse in all five fifths of similarity (by 0.0045 to 0.0092 log loss).
+- Letting the balance follow similarity gives +0.000015 for whether and +0.000040 for when; folds disagree.
+- For when, earlier inpatient visits gain more (+0.000079, 4 of 5 folds) than either familiarity.
+- **The kernel's familiarity hardly notices a new way:** it falls by only 0.05 spreads. That of naive Bayes falls by 0.61 spreads.
+- Learned on usual folds and used on new ways, the similarity balance is worse for whether (-0.000082, worse on 4 of 5 folds) and +0.000062 for when (4 of 5 folds).
+
+*Urgency, cut-offs from the other folds*
+
+| Join | Usual folds | Ways never seen |
+|---|---|---|
+| Plain average | 0.4897 | 0.4709 |
+| Knows similarity, one balance | 0.4896 | 0.4710 |
+| Balance follows similarity | 0.4895 | 0.4709 |
+| Balance follows both familiarities | 0.4882 | 0.4713 |
+
+*Planted check*
+- Even a balance that really runs from 0.25 to 0.75 lowers log loss for whether by only 0.00012 (similarity, 4 of 5 folds) to 0.00021 (rows behind the pairs, all folds).
+- For when, the planted change was not found reliably (+0.000000 and +0.000060; folds disagree).
+
+**What this does not show:**
+- For when, the look is too weak to exclude a real change. It shows only that such a change would be worth almost nothing.
+- The joins on ways never seen were learned from the same kinds of new ways in other folds, which is kinder than a truly new way.
+- Seven versions were compared for each question, so one passing by luck is possible. The next experiment tests it honestly.
+- The spread between two shufflings of the same familiarity reaches 0.00006 to 0.0001 log loss (for when, -0.000034 and +0.000061 on almost the same patients). Differences of that size for when mean nothing.
+
+**Ideas this raises:**
+- Learn the similarity balance for whether inside the training folds (tested next).
+- On a new way, shift the whole balance towards naive Bayes. The urgencies above suggest no gain.

@@ -8304,3 +8304,114 @@ Not verified. **Needs a verifier before it becomes the final model** (leaks with
 ### Ideas this raises
 - Tell only the kernel for when: no k-means, so no dependence on the machine.
 - A plain average instead of joining weights, as its own experiment.
+
+## naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_and_for_returning_times_similarity_to_training_patients__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs
+
+"Candidate" is `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
+
+**Script:** experiments/naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_and_for_returning_times_similarity_to_training_patients__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs.py
+
+**Lectures:** 1, 2, 3, 4, 5, 6 (as saved in the script; naive Bayes, kernels, logistic regression, penalties, model selection)
+
+**Compared with:** the candidate
+
+**Direction:** Trust each model only where it knows such patients
+
+**Researcher was in:** FOCUS
+
+**Motivated by:** `naive_bayes_and_kernels_by_question__by_whether_the_better_of_the_two_changes_with_how_familiar_a_patient_is`: for whether, the best share of the kernel grew with similarity on all 5 usual folds (0.44 to 0.65), and log loss fell on all folds, by 0.00011. For when, and on ways never seen, it did not. That look learned the weights on validation patients of other folds; this is the honest version. Ways never seen were the alternative, but there the balance hardly followed familiarity.
+
+### Hypothesis
+- What we expect: the log loss of whether a patient returns is lower than the candidate's on every fold, by about 0.0001. Urgency shows no clear difference.
+- Why we expect it:
+  1. The kernels know less about patients who resemble few others, so the learned balance moves towards naive Bayes for them.
+  2. They fail there because a kernel ridge with few similar patients answers close to the average.
+  3. The gain is tiny because the two models give nearly the same log-odds.
+- What result would prove it wrong: log loss not lower on every fold.
+  - Reason 1: the kernel's share is not lower for unfamiliar patients on every fold, or a shuffled familiarity gains as much.
+  - Reason 2: in the least similar fifth, the kernel's log-odds do not need stretching (slope above 1) more than those of naive Bayes on every fold.
+  - Reason 3: moving the balance from one half to three quarters costs more than twice what the squared difference of the log-odds predicts, or more than 0.002.
+
+### Setup
+- Input features: all columns, as in the candidate.
+- Model:
+  - Naive Bayes with pairs and one RBF kernel ridge per question, unchanged from the candidate (missing values and rare values also as there).
+  - The join for *when* is that of the candidate.
+  - The join for *whether* also gets the similarity, similarity times the average log-odds, and similarity times each model's distance from that average.
+- Training choices:
+  - Similarity is the logarithm of the average kernel value to the training patients, scaled on the training folds and cut at 4 spreads.
+  - For training patients it comes from the 3-split held-out models, so nobody is compared with themselves or their own part. Validation patients differ from them by only 0.003 spreads on average.
+  - Similarity and its product with the average are practically unpenalised. Only the changing balance is pulled towards zero, so the model can choose to ignore it.
+- Rows used: all.
+
+### Model selection
+- What was being chosen: C (inverse penalty) of each join, and the two class cut-offs.
+- Values tried: C = 0.00001, 0.0001, 0.001, 0.01, 0.1, 1. Kernel width and penalty were fixed as in the candidate.
+- How the winner was picked: log loss on 5 splits of the inner held-out predictions; cut-offs by urgency on the same predictions.
+- Winner in each of the 5 folds: C for whether 0.01, 0.01, 0.1, 0.1, 0.01. Cut-off factors (>30, <30): (1.419, 4.055), (1.492, 4.263), (1.455, 4.158), (1.492, 4.158), (1.419, 3.955).
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.488 | 0.501 | 0.493 | 0.480 | 0.481 | 0.486 |
+| Urgency score, training | 0.555 | - | - | - | - | - |
+| Urgency score minus `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` | -0.001 | +0.000 | +0.000 | -0.000 | -0.003 | -0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.697 | 0.630 | 0.662 | - | 0.719 |
+| >30 | 0.485 | 0.450 | 0.467 | - | 0.682 |
+| <30 | 0.226 | 0.383 | 0.284 | 0.336 | 0.692 |
+
+Macro-F1: 0.471. Accuracy: 0.539.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 31,086 | 11,816 | 6,453 |
+| >30 | 10,617 | 14,383 | 6,989 |
+| <30 | 2,872 | 3,448 | 3,925 |
+
+The score of the hypothesis, from `explain` in the results file:
+
+| Log loss of whether | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| This model | 0.609579 | 0.607507 | 0.606075 | 0.613296 | 0.611331 | 0.609688 |
+| Candidate, saved run | 0.609686 | 0.607502 | 0.606328 | 0.613411 | 0.611408 | 0.609780 |
+
+- Log loss lower by 0.000106 (in 0.00001: -0.5, 25.3, 11.4, 7.7, 9.1).
+
+### Status
+- **Prediction: Inconclusive.** Log loss of whether fell by the expected 0.0001 on average, but on four folds only; urgency shows no clear difference.
+- **Reason: Partly confirmed.** The balance moves as expected and hardly matters; shrinking towards the average failed its test, and the kernel's weakness stays unexplained.
+
+### Explanation
+- Reason 1: for unfamiliar patients the balance belongs nearer to naive Bayes.
+  Test: learned shares, and the same join with other things in the place of similarity.
+  Result: **confirmed.** The kernel's share for patients one spread below average, average and one spread above is 0.41, 0.53, 0.65, and it rises on every fold. Log loss lower than the join of the same models by:
+
+  | In the place of similarity | Average | Folds (in 0.00001) |
+  |---|---|---|
+  | Similarity (this model) | 0.000107 | -0.4, 25.4, 11.5, 7.7, 9.3 |
+  | Similarity known, one balance | 0.000001 | 0.0, 3.3, 0.1, -1.6, -1.0 |
+  | Similarity shuffled | -0.000011 | -8.7, 2.7, 0.3, -1.1, 1.1 |
+  | Rows behind the pairs | 0.000050 | -3.1, 20.5, -20.1, 10.8, 17.1 |
+  | Earlier inpatient visits | 0.000068 | 4.5, 16.0, -9.6, 9.5, 13.7 |
+
+  - So the changing balance makes the gain, not knowing the similarity. But the plain number of earlier inpatient visits reaches 64% of it. All patients with 4 or more visits are in the least similar fifth, so similarity is partly another name for a long history.
+- Reason 3: the balance matters little because the models agree.
+  Test: cost of a wrong balance, against the cost calculated from the squared difference of the log-odds.
+  Result: **confirmed.** The log-odds correlate 0.908. A quarter more or less costs 0.00072, exactly as predicted (0.00072). A share of 0.75 costs 0.00054. Using only naive Bayes costs 0.0032, only the kernel 0.0026. The learned shift is about 0.12 per spread of similarity, so its gain has to be tiny.
+- **Reason 2, few similar patients pull the kernel's answer towards the average:** rejected by the rule written before. In the least similar fifth, the slope needed by the kernel is larger than that of naive Bayes on every fold (1.057 against 0.980), but on fold 4 it is 0.996, not above 1. The effect is small, and stretching all answers alike cannot repair a wrong order.
+- Checks added after the first run (same experiment run again; only `explain` changed): why does the kernel rank patients with 4 or more earlier visits worse? ROC-AUC of whether: naive Bayes 0.703, kernel 0.681, lower on all folds; about 655 patients per fold.
+  - **The kernel loses the effect of the number of visits:** rejected. Giving the number back raises the kernel to 0.686 and naive Bayes to 0.705, so the gap only shrinks from 0.022 to 0.019.
+  - **The penalty shrinks these patients too much:** rejected. A ten times smaller penalty makes them worse (0.657 against 0.681).
+  - **The kernel is too local for them:** not decided. An eight times wider kernel with a ten times smaller penalty gives 0.691, less than half of the gap and better on 4 of 5 folds. Over all patients it is worse on every fold (0.714 against 0.717).
+- **What the balance does for these patients:** their ROC-AUC rises from 0.704 (join of the same models) to 0.707, on 4 of 5 folds. They are only 3.6% of all rows, which hides it in every overall score.
+- **Urgency** is lower by 0.001, almost all from folds 4 and 5. Ranking there did not fall (ROC-AUC of NO and `<30` both higher), so this comes from the cut-offs, not from worse ranking.
+
+### Verified
+Not needed (the main agent may decide otherwise if the whole idea is to be given up).
+
+### Ideas this raises
+- Before learning any balance for two models, calculate from the difference of their log-odds how much it could gain.
+- A separate look at why naive Bayes ranks patients with a long history better than a kernel.
