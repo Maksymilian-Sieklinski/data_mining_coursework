@@ -1,0 +1,5087 @@
+{
+ "name": "urgency_score__by_added_knowledge_of_whether_and_when_patients_return",
+ "kind": "exploration",
+ "script": "explorations/urgency_score__by_added_knowledge_of_whether_and_when_patients_return.py",
+ "motivated_by": "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs:\n<30 is ranked better on all folds and urgency does not move. Many joined models tie at 0.489. Before another model is built, we should know how large a gain in knowledge our measure and our rule (higher on all 5 folds) can show at all.",
+ "mode": "BROAD",
+ "question": "(1) If the best model's probabilities are right, is its urgency what they allow? (2) How does urgency rise with ROC-AUC of whether (returning against NO) and of when (<30 against >30)?\n(3) How large must a true gain be before urgency is higher on all 5 folds in 50% and 80% of repetitions? (4) Which question pays more?\nKnowledge is added in two ways. Spread: log-odds are multiplied, the class shares are kept, and classes are drawn from the new chances. Evidence: classes are drawn from the model's chances (or are the real ones), and each patient\ngets a normal piece of evidence with mean plus or minus d*d/2 and variance d*d, which Bayes' rule adds to the log-odds. This leaves classes and shares untouched, so both models are scored on the same patients.\nRule written before the run: the curve is used only if real average urgency and the real ROC-AUC of both questions lie inside the central 95% of the repetitions without added knowledge.\nExpected: real urgency agrees with the simulated one; a gain of 0.001 ROC-AUC, as in the model that motivated this, is worth less than 0.001 urgency and passes the rule in fewer than 1 in 5 repetitions; whether pays more per\n0.01 ROC-AUC, because it moves patients of all three classes. This is wrong if such a gain passes in half of the repetitions, or if when pays as much. The two ways of adding knowledge should give the same curve; if not, a curve\ndepends on the way and only its range may be used.",
+ "machine": "pc",
+ "seconds": 605.6,
+ "peak_memory_gb": 1.21,
+ "findings": {
+  "device": "cuda",
+  "repetitions": [
+   200,
+   60
+  ],
+  "real classes, cut-offs chosen on the other folds": {
+   "urgency": [
+    0.5015131339961767,
+    0.4928795033676128,
+    0.4802172760675022,
+    0.4830145760827945,
+    0.48784070324470163
+   ],
+   "ROC-AUC whether": [
+    0.7233126668943214,
+    0.7243194244117039,
+    0.7134326611881062,
+    0.7165106560706993,
+    0.718180208472221
+   ],
+   "ROC-AUC when": [
+    0.6516820658792012,
+    0.6387104984035589,
+    0.6220254813885786,
+    0.6321773456546006,
+    0.6378632451580182
+   ],
+   "ROC-AUC <30": [
+    0.7033209129647431,
+    0.698495085995086,
+    0.6795962560885201,
+    0.6890396502255131,
+    0.6911234343410305
+   ],
+   "minus log loss": [
+    -0.8487988778800706,
+    -0.8505113674212499,
+    -0.8587788479487262,
+    -0.8551276190824075,
+    -0.8533469378268579
+   ]
+  },
+  "real classes, cut-offs chosen on the other folds, logarithms": [
+   [
+    0.4,
+    1.475
+   ],
+   [
+    0.42500000000000004,
+    1.5
+   ],
+   [
+    0.42500000000000004,
+    1.475
+   ],
+   [
+    0.42500000000000004,
+    1.5
+   ],
+   [
+    0.42500000000000004,
+    1.5
+   ]
+  ],
+  "real urgency as published, by fold": [
+   0.5006166333296972,
+   0.49313476289716274,
+   0.4808647595062889,
+   0.48398588004847526,
+   0.4872328553024881
+  ],
+  "real urgency if each fold chose its own cut-offs (not honest, an upper limit for cut-offs)": [
+   0.5009144044318593,
+   0.49168806669055287,
+   0.48168073877294726,
+   0.4825847867435479,
+   0.4881196889027666
+  ],
+  "calibration": {
+   "whether": {
+    "expected and real share, tenths of patients by chance": [
+     [
+      0.12990732095638588,
+      0.13462168358991156
+     ],
+     [
+      0.26410765835071026,
+      0.25799759799104705
+     ],
+     [
+      0.3309535751177297,
+      0.3209957418932198
+     ],
+     [
+      0.3843464677281887,
+      0.3786439567638389
+     ],
+     [
+      0.43217771616056677,
+      0.43094224260290426
+     ],
+     [
+      0.4802138583351757,
+      0.4876078174473196
+     ],
+     [
+      0.5313412453868097,
+      0.5376132765585763
+     ],
+     [
+      0.5911183668097191,
+      0.602358336062889
+     ],
+     [
+      0.66770716645009,
+      0.6662299377661317
+     ],
+     [
+      0.8008702403836906,
+      0.7942782266870495
+     ]
+    ],
+    "expected and real share, all": [
+     0.46127065374405424,
+     0.46112524429789603
+    ]
+   },
+   "when": {
+    "expected and real share, tenths of patients by chance": [
+     [
+      0.11975652995211207,
+      0.13517992424242425
+     ],
+     [
+      0.1573890586204708,
+      0.16785037878787878
+     ],
+     [
+      0.1776523380817595,
+      0.1728219696969697
+     ],
+     [
+      0.1953879112235999,
+      0.18773674242424243
+     ],
+     [
+      0.21262267034793444,
+      0.20743547241297655
+     ],
+     [
+      0.2317346004249069,
+      0.22969452995500828
+     ],
+     [
+      0.25416162491995187,
+      0.25124319204357093
+     ],
+     [
+      0.2839460617358152,
+      0.2604783329386692
+     ],
+     [
+      0.3317293109487821,
+      0.33506985555292446
+     ],
+     [
+      0.46656711922369637,
+      0.4783329386691925
+     ]
+    ],
+    "expected and real share, all": [
+     0.24308709378784432,
+     0.24257707060662023
+    ]
+   }
+  },
+  "best possible if the chances are right": {
+   "expected urgency of the best rule": 0.48638621835159396,
+   "gains and prices": [
+    [
+     1.0,
+     1.5232462775659157,
+     3.9003847703032855
+    ],
+    [
+     0.3272181186982304,
+     0.34898303794959723,
+     0.2698608329189632
+    ]
+   ],
+   "expected urgency of the best factors on a coarse grid": 0.4859027828810074,
+   "share of classes said by the best rule": [
+    0.47796133160591125,
+    0.31810590624809265,
+    0.20393279194831848
+   ],
+   "real urgency of that rule, learned from the chances of the other folds": [
+    0.500561583243639,
+    0.4920606736431579,
+    0.48109900550452733,
+    0.483669198477581,
+    0.487407150203377
+   ]
+  },
+  "classes drawn from the model": {
+   "without evidence": {
+    "urgency": {
+     "average": 0.48594566667697664,
+     "95% of repetitions": [
+      0.4822041651526495,
+      0.49043356750431966
+     ],
+     "each fold": [
+      0.4840321864710645,
+      0.4875289119917649,
+      0.486278517426309,
+      0.4863195034593877,
+      0.485569214036357
+     ],
+     "spread of one fold": 0.004163011538117797
+    },
+    "ROC-AUC whether": {
+     "average": 0.7173549061585196,
+     "95% of repetitions": [
+      0.714165038445281,
+      0.7202490973595443
+     ],
+     "each fold": [
+      0.7173000663754014,
+      0.7153863683513896,
+      0.7174247358154375,
+      0.7183499479836122,
+      0.7183134122667567
+     ],
+     "spread of one fold": 0.003471566758658416
+    },
+    "ROC-AUC when": {
+     "average": 0.6390882186185022,
+     "95% of repetitions": [
+      0.6331272598607731,
+      0.6447125855546373
+     ],
+     "each fold": [
+      0.6351617742544431,
+      0.6440272275278565,
+      0.6422701253694698,
+      0.6365449080117661,
+      0.6374370579289752
+     ],
+     "spread of one fold": 0.006955620262128441
+    },
+    "ROC-AUC <30": {
+     "average": 0.6959437867299723,
+     "95% of repetitions": [
+      0.6911390237779628,
+      0.7007152529817859
+     ],
+     "each fold": [
+      0.6938316048524191,
+      0.6983953978879742,
+      0.6978994633224879,
+      0.6945754674159459,
+      0.6950170001710338
+     ],
+     "spread of one fold": 0.005809812219415771
+    },
+    "minus log loss": {
+     "average": -0.8538541239273738,
+     "95% of repetitions": [
+      -0.8579099873386838,
+      -0.8503346082874343
+     ],
+     "each fold": [
+      -0.8530946493355325,
+      -0.8545353383499102,
+      -0.8528201286500809,
+      -0.8538725577068216,
+      -0.8549479455945241
+     ],
+     "spread of one fold": 0.0041004387160611805
+    }
+   },
+   "gains with evidence": {
+    "whether": {
+     "0.05": {
+      "urgency": {
+       "gain": 0.00028958732448050795,
+       "standard error": 5.3196894659447285e-05,
+       "spread of one fold's gain": 0.0012534635756674415,
+       "spread of the average gain": 0.0007523176990352322,
+       "higher on all folds": 0.13,
+       "higher on average": 0.645,
+       "lower on all folds": 0.03
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0003874103222724037,
+       "standard error": 8.741929037932423e-06,
+       "spread of one fold's gain": 0.0002770328860229253,
+       "spread of the average gain": 0.00012362954606747216,
+       "higher on all folds": 0.68,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0001466566502873733,
+       "standard error": 8.43758854369348e-06,
+       "spread of one fold's gain": 0.0002685810139430515,
+       "spread of the average gain": 0.00011932552152215173,
+       "higher on all folds": 0.185,
+       "higher on average": 0.905,
+       "lower on all folds": 0.005
+      },
+      "minus log loss": {
+       "gain": 0.0002599694150872264,
+       "standard error": 5.2959144840760695e-06,
+       "spread of one fold's gain": 0.00017349816584036397,
+       "spread of the average gain": 7.48955408854849e-05,
+       "higher on all folds": 0.73,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.1": {
+      "urgency": {
+       "gain": 0.0009610709684958878,
+       "standard error": 5.721487445010531e-05,
+       "spread of one fold's gain": 0.0014942339829113521,
+       "spread of the average gain": 0.0008091405141681281,
+       "higher on all folds": 0.235,
+       "higher on average": 0.89,
+       "lower on all folds": 0.005
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0015536553799902102,
+       "standard error": 1.726871793191542e-05,
+       "spread of one fold's gain": 0.0005479906766204006,
+       "spread of the average gain": 0.0002442165510411025,
+       "higher on all folds": 0.985,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0005843785238122237,
+       "standard error": 1.6721063342918558e-05,
+       "spread of one fold's gain": 0.000535025466282373,
+       "spread of the average gain": 0.0002364715455685503,
+       "higher on all folds": 0.5,
+       "higher on average": 0.985,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0010491885211546606,
+       "standard error": 1.0564061826897921e-05,
+       "spread of one fold's gain": 0.0003464680384858645,
+       "spread of the average gain": 0.00014939839509346936,
+       "higher on all folds": 0.995,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.15": {
+      "urgency": {
+       "gain": 0.0020996280978847043,
+       "standard error": 6.268344535649007e-05,
+       "spread of one fold's gain": 0.001750544906840792,
+       "spread of the average gain": 0.0008864777855942108,
+       "higher on all folds": 0.605,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0034788629868667906,
+       "standard error": 2.5580496822992623e-05,
+       "spread of one fold's gain": 0.0008089042007129153,
+       "spread of the average gain": 0.0003617628553931804,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0013110986391282804,
+       "standard error": 2.4923444949942202e-05,
+       "spread of one fold's gain": 0.0007991712528107695,
+       "spread of the average gain": 0.00035247073869267486,
+       "higher on all folds": 0.77,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0023650167440978846,
+       "standard error": 1.5792291385075875e-05,
+       "spread of one fold's gain": 0.000518494582601162,
+       "spread of the average gain": 0.00022333672657722092,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.2": {
+      "urgency": {
+       "gain": 0.00362726136302235,
+       "standard error": 6.709440307997983e-05,
+       "spread of one fold's gain": 0.001979339400508318,
+       "spread of the average gain": 0.0009488581479503463,
+       "higher on all folds": 0.83,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.006126682474806842,
+       "standard error": 3.349611949316275e-05,
+       "spread of one fold's gain": 0.0010571239391425967,
+       "spread of the average gain": 0.0004737066647410057,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0023178054865616838,
+       "standard error": 3.30231184949987e-05,
+       "spread of one fold's gain": 0.001059173043831042,
+       "spread of the average gain": 0.0004670174204748095,
+       "higher on all folds": 0.925,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.004203069149424049,
+       "standard error": 2.096864841505481e-05,
+       "spread of one fold's gain": 0.0006891701300804302,
+       "spread of the average gain": 0.0002965414697320362,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.25": {
+      "urgency": {
+       "gain": 0.00554911311539873,
+       "standard error": 7.202099546944886e-05,
+       "spread of one fold's gain": 0.002125848044882518,
+       "spread of the average gain": 0.0010185306856850581,
+       "higher on all folds": 0.975,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.00945312667171631,
+       "standard error": 4.094327862466657e-05,
+       "spread of one fold's gain": 0.0012902610822109913,
+       "spread of the average gain": 0.0005790253991902391,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0035966700911932636,
+       "standard error": 4.09465200227176e-05,
+       "spread of one fold's gain": 0.0013118662245507145,
+       "spread of the average gain": 0.0005790712394810872,
+       "higher on all folds": 0.975,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.006557256751488842,
+       "standard error": 2.608145167586076e-05,
+       "spread of one fold's gain": 0.0008580978988098331,
+       "spread of the average gain": 0.00036884742686380776,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.3": {
+      "urgency": {
+       "gain": 0.007907083827410162,
+       "standard error": 8.49642261689465e-05,
+       "spread of one fold's gain": 0.00234594376182795,
+       "spread of the average gain": 0.0012015756096465918,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.013406800380908971,
+       "standard error": 4.790950438614725e-05,
+       "spread of one fold's gain": 0.0015069578153690032,
+       "spread of the average gain": 0.0006775427086946272,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.005135764343548935,
+       "standard error": 4.8618181156756616e-05,
+       "spread of one fold's gain": 0.0015596641929970022,
+       "spread of the average gain": 0.0006875649116979726,
+       "higher on all folds": 0.995,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.009419841363314828,
+       "standard error": 3.111936570515284e-05,
+       "spread of one fold's gain": 0.0010248951673643306,
+       "spread of the average gain": 0.00044009429032675323,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.4": {
+      "urgency": {
+       "gain": 0.013396815741553271,
+       "standard error": 8.846824692788436e-05,
+       "spread of one fold's gain": 0.002504692120245978,
+       "spread of the average gain": 0.0012511299464478597,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.02296455020296466,
+       "standard error": 6.034621112766601e-05,
+       "spread of one fold's gain": 0.0018900642515121628,
+       "spread of the average gain": 0.0008534243021457546,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.008939656837548864,
+       "standard error": 6.311816522437142e-05,
+       "spread of one fold's gain": 0.0020264932146949,
+       "spread of the average gain": 0.000892625652924119,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.016631422466144356,
+       "standard error": 4.0927304366512025e-05,
+       "spread of one fold's gain": 0.001350653636754249,
+       "spread of the average gain": 0.000578799489064929,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.5": {
+      "urgency": {
+       "gain": 0.019958148637876014,
+       "standard error": 0.00010116418200614759,
+       "spread of one fold's gain": 0.0027463469220005803,
+       "spread of the average gain": 0.0014306775821947414,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.03432976832184046,
+       "standard error": 7.083302276881494e-05,
+       "spread of one fold's gain": 0.0022105062654708242,
+       "spread of the average gain": 0.0010017302146354034,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.013603801652871299,
+       "standard error": 7.638567574959007e-05,
+       "spread of one fold's gain": 0.0024523633394266985,
+       "spread of the average gain": 0.0010802565861610391,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.02574578191051424,
+       "standard error": 5.031106557679426e-05,
+       "spread of one fold's gain": 0.0016637576207498572,
+       "spread of the average gain": 0.000711505912761446,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.75": {
+      "urgency": {
+       "gain": 0.03990265651305431,
+       "standard error": 0.00010618385777584304,
+       "spread of one fold's gain": 0.0030772266026954996,
+       "spread of the average gain": 0.0015016665177169305,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.06773457269177496,
+       "standard error": 8.896717335821063e-05,
+       "spread of one fold's gain": 0.0027661512068371612,
+       "spread of the average gain": 0.0012581858316917977,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.02812108331517784,
+       "standard error": 0.00010357083758205737,
+       "spread of one fold's gain": 0.00331971164168866,
+       "spread of the average gain": 0.001464712831748866,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.05607211457367538,
+       "standard error": 7.146708923341936e-05,
+       "spread of one fold's gain": 0.0023767630087687046,
+       "spread of the average gain": 0.0010106972685722986,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.0": {
+      "urgency": {
+       "gain": 0.06234539336677008,
+       "standard error": 0.00010937789646553442,
+       "spread of one fold's gain": 0.003266979213808096,
+       "spread of the average gain": 0.00154683704605399,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.10385371465818201,
+       "standard error": 9.86738236682572e-05,
+       "spread of one fold's gain": 0.0030665839908658584,
+       "spread of the average gain": 0.0013954585968286063,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.04502395073155495,
+       "standard error": 0.00012312546200630176,
+       "spread of one fold's gain": 0.0039113356558275695,
+       "spread of the average gain": 0.0017412569824276519,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.09536063142222878,
+       "standard error": 8.872848257414691e-05,
+       "spread of one fold's gain": 0.0029710249883773783,
+       "spread of the average gain": 0.0012548102342514339,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.5": {
+      "urgency": {
+       "gain": 0.10796447706750166,
+       "standard error": 0.00011937475007385727,
+       "spread of one fold's gain": 0.0034899924076364853,
+       "spread of the average gain": 0.001688213905593476,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.17056621716230114,
+       "standard error": 0.0001056714252630828,
+       "spread of one fold's gain": 0.0032704974571615615,
+       "spread of the average gain": 0.001494419627623466,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.07937662599264303,
+       "standard error": 0.0001447201341813506,
+       "spread of one fold's gain": 0.004495335662389988,
+       "spread of the average gain": 0.0020466517650772017,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.19066909864225554,
+       "standard error": 0.0001105815340388826,
+       "spread of one fold's gain": 0.003766639617160718,
+       "spread of the average gain": 0.0015638590518580985,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "2.5": {
+      "urgency": {
+       "gain": 0.1818675710080464,
+       "standard error": 0.00012436342501518218,
+       "spread of one fold's gain": 0.003557266287289082,
+       "spread of the average gain": 0.0017587644231964006,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.25166445554621725,
+       "standard error": 0.00011005729072487272,
+       "spread of one fold's gain": 0.0033216606394675567,
+       "spread of the average gain": 0.0015564451318115363,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.1292045585081255,
+       "standard error": 0.00015468536886385407,
+       "spread of one fold's gain": 0.0046426855958949294,
+       "spread of the average gain": 0.002187581465479473,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.38482904806479373,
+       "standard error": 0.00011539823744361617,
+       "spread of one fold's gain": 0.004006174401473546,
+       "spread of the average gain": 0.0016319775246671272,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "perfect": {
+      "urgency": {
+       "gain": 0.25017862534241364,
+       "standard error": 0.000286879122175967,
+       "spread of one fold's gain": 0.003101533012066874,
+       "spread of the average gain": 0.0012829624370218594,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.283441745950687,
+       "standard error": 0.0003708863160528538,
+       "spread of one fold's gain": 0.003482672582091861,
+       "spread of the average gain": 0.0016586540292373054,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.1628731255560737,
+       "standard error": 0.00043375613575202967,
+       "spread of one fold's gain": 0.0041106611814388586,
+       "spread of the average gain": 0.0019398164103983306,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.6100391018968065,
+       "standard error": 0.0002244358824817391,
+       "spread of one fold's gain": 0.0023889022366037236,
+       "spread of the average gain": 0.0010037077796386457,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     }
+    },
+    "when": {
+     "0.05": {
+      "urgency": {
+       "gain": 0.0002919819514996367,
+       "standard error": 6.555333278856694e-05,
+       "spread of one fold's gain": 0.0015489289530544125,
+       "spread of the average gain": 0.0009270641228834827,
+       "higher on all folds": 0.105,
+       "higher on average": 0.64,
+       "lower on all folds": 0.04
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0007207007083394437,
+       "standard error": 2.3026647014257454e-05,
+       "spread of one fold's gain": 0.0007977789955925642,
+       "spread of the average gain": 0.0003256459650354083,
+       "higher on all folds": 0.365,
+       "higher on average": 0.985,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.00034934185133997267,
+       "standard error": 1.2080777119165633e-05,
+       "spread of one fold's gain": 0.0004100771388939707,
+       "spread of the average gain": 0.00017084798845930606,
+       "higher on all folds": 0.34,
+       "higher on average": 0.985,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.00010291814556520207,
+       "standard error": 2.8960235317481205e-06,
+       "spread of one fold's gain": 0.00010197281891197918,
+       "spread of the average gain": 4.0955957555498215e-05,
+       "higher on all folds": 0.435,
+       "higher on average": 0.99,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.1": {
+      "urgency": {
+       "gain": 0.001058415074232768,
+       "standard error": 7.301341335287787e-05,
+       "spread of one fold's gain": 0.0018929553768290402,
+       "spread of the average gain": 0.0010325655939879272,
+       "higher on all folds": 0.24,
+       "higher on average": 0.845,
+       "lower on all folds": 0.01
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0028261009039916045,
+       "standard error": 4.552733932702553e-05,
+       "spread of one fold's gain": 0.0015590681976579968,
+       "spread of the average gain": 0.0006438538073504148,
+       "higher on all folds": 0.82,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0013624558821639552,
+       "standard error": 2.4156483497865317e-05,
+       "spread of one fold's gain": 0.0008144700046830054,
+       "spread of the average gain": 0.00034162426581922997,
+       "higher on all folds": 0.785,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0004066001079406782,
+       "standard error": 5.788752678347766e-06,
+       "spread of one fold's gain": 0.00020364561669746823,
+       "spread of the average gain": 8.186532546942991e-05,
+       "higher on all folds": 0.895,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.15": {
+      "urgency": {
+       "gain": 0.002064487199823024,
+       "standard error": 8.429205603669624e-05,
+       "spread of one fold's gain": 0.002286749500838225,
+       "spread of the average gain": 0.0011920696884740874,
+       "higher on all folds": 0.39,
+       "higher on average": 0.945,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.006221124388904308,
+       "standard error": 6.700860728908497e-05,
+       "spread of one fold's gain": 0.0022648795681903667,
+       "spread of the average gain": 0.000947644812239566,
+       "higher on all folds": 0.975,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0030195952188196862,
+       "standard error": 3.613365982597633e-05,
+       "spread of one fold's gain": 0.001206371887118933,
+       "spread of the average gain": 0.0005110071178407158,
+       "higher on all folds": 0.965,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0009102074641183092,
+       "standard error": 8.675351825617169e-06,
+       "spread of one fold's gain": 0.0003048748139429431,
+       "spread of the average gain": 0.0001226880021014599,
+       "higher on all folds": 0.985,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.2": {
+      "urgency": {
+       "gain": 0.0036310797880257147,
+       "standard error": 9.507717988373461e-05,
+       "spread of one fold's gain": 0.0025734134376919023,
+       "spread of the average gain": 0.001344594372637639,
+       "higher on all folds": 0.71,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.010776507035405664,
+       "standard error": 8.646453133471412e-05,
+       "spread of one fold's gain": 0.0029004670265070803,
+       "spread of the average gain": 0.0012227931287778617,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.005296872590657194,
+       "standard error": 4.773624716727128e-05,
+       "spread of one fold's gain": 0.0015822937747930897,
+       "spread of the average gain": 0.0006750924816074929,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0016123535474952169,
+       "standard error": 1.1552886943020258e-05,
+       "spread of one fold's gain": 0.00040551930668385774,
+       "spread of the average gain": 0.00016338249399382295,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.25": {
+      "urgency": {
+       "gain": 0.005534922684720895,
+       "standard error": 0.00010357707441271426,
+       "spread of one fold's gain": 0.002782433734008724,
+       "spread of the average gain": 0.001464801033853878,
+       "higher on all folds": 0.89,
+       "higher on average": 0.995,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.01634563527406768,
+       "standard error": 0.00010396327925094876,
+       "spread of one fold's gain": 0.0034640843500063426,
+       "spread of the average gain": 0.0014702627950547312,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.008157038195014508,
+       "standard error": 5.8885311517437195e-05,
+       "spread of one fold's gain": 0.0019395669115321497,
+       "spread of the average gain": 0.000832764061725243,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.002511108896893713,
+       "standard error": 1.4418324732207112e-05,
+       "spread of one fold's gain": 0.00050544071273656,
+       "spread of the average gain": 0.00020390590382986723,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.3": {
+      "urgency": {
+       "gain": 0.007774780162863442,
+       "standard error": 0.00010867255511534702,
+       "spread of one fold's gain": 0.002904307900167438,
+       "spread of the average gain": 0.0015368620130186143,
+       "higher on all folds": 0.99,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.022784655269291767,
+       "standard error": 0.0001191239648985136,
+       "spread of one fold's gain": 0.003955275671466449,
+       "spread of the average gain": 0.0016846672676313445,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.011556803640245403,
+       "standard error": 6.945367397889799e-05,
+       "spread of one fold's gain": 0.0022756132318260255,
+       "spread of the average gain": 0.0009822232769759686,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0036040091178812734,
+       "standard error": 1.726853675804489e-05,
+       "spread of one fold's gain": 0.0006045036464564259,
+       "spread of the average gain": 0.000244213988855654,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.4": {
+      "urgency": {
+       "gain": 0.01303635858420082,
+       "standard error": 0.00011872704380319352,
+       "spread of one fold's gain": 0.003244333727121031,
+       "spread of the average gain": 0.0016790539556694082,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.03771989157104571,
+       "standard error": 0.0001447241790349248,
+       "spread of one fold's gain": 0.004759704567973349,
+       "spread of the average gain": 0.0020467089679450257,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.019791554702978,
+       "standard error": 8.899405432817172e-05,
+       "spread of one fold's gain": 0.002879808615997275,
+       "spread of the average gain": 0.001258565986014685,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.006359777470141987,
+       "standard error": 2.291035060820275e-05,
+       "spread of one fold's gain": 0.0007995294960483921,
+       "spread of the average gain": 0.0003240012854884302,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.5": {
+      "urgency": {
+       "gain": 0.019030642790064937,
+       "standard error": 0.00011857380405192383,
+       "spread of one fold's gain": 0.0034190906155843978,
+       "spread of the average gain": 0.0016768868183240054,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.05462763599007417,
+       "standard error": 0.0001640875656076551,
+       "spread of one fold's gain": 0.005360671127906169,
+       "spread of the average gain": 0.0023205486069913087,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.02961249496002167,
+       "standard error": 0.00010580211585176996,
+       "spread of one fold's gain": 0.0033900598899361547,
+       "spread of the average gain": 0.0014962678716534251,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.009849712701299047,
+       "standard error": 2.8451830324851006e-05,
+       "spread of one fold's gain": 0.0009895870691853878,
+       "spread of the average gain": 0.00040236964319742395,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.75": {
+      "urgency": {
+       "gain": 0.03613199539825356,
+       "standard error": 0.00013135006236140092,
+       "spread of one fold's gain": 0.0038129502279118086,
+       "spread of the average gain": 0.00185757039610045,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.10105950845382285,
+       "standard error": 0.00019430215130622215,
+       "spread of one fold's gain": 0.006265723102202289,
+       "spread of the average gain": 0.0027478473757552857,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.05866771939141774,
+       "standard error": 0.00013658079122547584,
+       "spread of one fold's gain": 0.004298171386023073,
+       "spread of the average gain": 0.0019315440731071617,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.021523570768941177,
+       "standard error": 4.168970157370863e-05,
+       "spread of one fold's gain": 0.0014370739677685468,
+       "spread of the average gain": 0.0005895814137682571,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.0": {
+      "urgency": {
+       "gain": 0.05476585667770353,
+       "standard error": 0.00013573226678275353,
+       "spread of one fold's gain": 0.00400927508755452,
+       "spread of the average gain": 0.0019195441253581319,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.148041351875567,
+       "standard error": 0.00020841644389283688,
+       "spread of one fold's gain": 0.006671626054729771,
+       "spread of the average gain": 0.0029474536157482116,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0903713167411589,
+       "standard error": 0.00015460784927842826,
+       "spread of one fold's gain": 0.0048040020829055955,
+       "spread of the average gain": 0.002186485172988886,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.03677856395755913,
+       "standard error": 5.373339145274471e-05,
+       "spread of one fold's gain": 0.0018360077516927204,
+       "spread of the average gain": 0.0007599049094477412,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.5": {
+      "urgency": {
+       "gain": 0.09159707689686172,
+       "standard error": 0.00014154031310020739,
+       "spread of one fold's gain": 0.004348077349382735,
+       "spread of the average gain": 0.0020016823040884756,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.23018639845004102,
+       "standard error": 0.00021584507124285183,
+       "spread of one fold's gain": 0.006855854603580677,
+       "spread of the average gain": 0.00305251027123028,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.14981633432425231,
+       "standard error": 0.0001685730664074123,
+       "spread of one fold's gain": 0.0051663696056505155,
+       "spread of the average gain": 0.002383983167641829,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.07428269604070317,
+       "standard error": 7.317422755385361e-05,
+       "spread of one fold's gain": 0.0024634654146905586,
+       "spread of the average gain": 0.001034839850228348,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "2.5": {
+      "urgency": {
+       "gain": 0.15039736367675216,
+       "standard error": 0.00014429448221519052,
+       "spread of one fold's gain": 0.004314497631821991,
+       "spread of the average gain": 0.002040632137243258,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.3254936498482445,
+       "standard error": 0.0002156290687527608,
+       "spread of one fold's gain": 0.006828486002167532,
+       "spread of the average gain": 0.0030494555347203487,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.225968063130669,
+       "standard error": 0.0001696241267793415,
+       "spread of one fold's gain": 0.005220382209423743,
+       "spread of the average gain": 0.0023988474059703805,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.15222482067117263,
+       "standard error": 9.457031937175461e-05,
+       "spread of one fold's gain": 0.003079015755555036,
+       "spread of the average gain": 0.0013374262825349042,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "perfect": {
+      "urgency": {
+       "gain": 0.20407473387697234,
+       "standard error": 0.0005275855868062062,
+       "spread of one fold's gain": 0.004727655928094971,
+       "spread of the average gain": 0.0023594344720955862,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.36159057570914016,
+       "standard error": 0.0006791965527170704,
+       "spread of one fold's gain": 0.007420120260355043,
+       "spread of the average gain": 0.003037459323917778,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.2668770795812017,
+       "standard error": 0.0005226475393628817,
+       "spread of one fold's gain": 0.0054552218415735996,
+       "spread of the average gain": 0.0023373508525768015,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.2443066614531288,
+       "standard error": 0.00037700004766631914,
+       "spread of one fold's gain": 0.0031965059514329035,
+       "spread of the average gain": 0.0016859954682051012,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     }
+    },
+    "both": {
+     "0.05": {
+      "urgency": {
+       "gain": 0.000573061348823374,
+       "standard error": 6.887291505642412e-05,
+       "spread of one fold's gain": 0.0017009566458169665,
+       "spread of the average gain": 0.0009740101055296513,
+       "higher on all folds": 0.15,
+       "higher on average": 0.7,
+       "lower on all folds": 0.03
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0003874103222724037,
+       "standard error": 8.741929037932423e-06,
+       "spread of one fold's gain": 0.0002770328860229253,
+       "spread of the average gain": 0.00012362954606747216,
+       "higher on all folds": 0.68,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0007207007083394437,
+       "standard error": 2.3026647014257454e-05,
+       "spread of one fold's gain": 0.0007977789955925642,
+       "spread of the average gain": 0.0003256459650354083,
+       "higher on all folds": 0.365,
+       "higher on average": 0.985,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0004945692471194291,
+       "standard error": 1.4401249983169671e-05,
+       "spread of one fold's gain": 0.0004904129579956135,
+       "spread of the average gain": 0.00020366443041323857,
+       "higher on all folds": 0.465,
+       "higher on average": 0.985,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.00036288756065243,
+       "standard error": 5.687320768436214e-06,
+       "spread of one fold's gain": 0.0002052108795310315,
+       "spread of the average gain": 8.043086164288667e-05,
+       "higher on all folds": 0.805,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.1": {
+      "urgency": {
+       "gain": 0.0019489934407113112,
+       "standard error": 7.853614896382734e-05,
+       "spread of one fold's gain": 0.0021419369413078807,
+       "spread of the average gain": 0.0011106688700119832,
+       "higher on all folds": 0.41,
+       "higher on average": 0.955,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0015536553799902102,
+       "standard error": 1.726871793191542e-05,
+       "spread of one fold's gain": 0.0005479906766204006,
+       "spread of the average gain": 0.0002442165510411025,
+       "higher on all folds": 0.985,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0028261009039916045,
+       "standard error": 4.552733932702553e-05,
+       "spread of one fold's gain": 0.0015590681976579968,
+       "spread of the average gain": 0.0006438538073504148,
+       "higher on all folds": 0.82,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0019394103750532072,
+       "standard error": 2.8598373155332056e-05,
+       "spread of one fold's gain": 0.0009701625987209646,
+       "spread of the average gain": 0.0004044420717807724,
+       "higher on all folds": 0.89,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0014557886290953424,
+       "standard error": 1.1347116230737022e-05,
+       "spread of one fold's gain": 0.0004097023132737492,
+       "spread of the average gain": 0.0001604724566733217,
+       "higher on all folds": 0.995,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.15": {
+      "urgency": {
+       "gain": 0.004141048524534102,
+       "standard error": 9.231849986160268e-05,
+       "spread of one fold's gain": 0.00259806856619853,
+       "spread of the average gain": 0.001305580745622172,
+       "higher on all folds": 0.76,
+       "higher on average": 0.995,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0034788629868667906,
+       "standard error": 2.5580496822992623e-05,
+       "spread of one fold's gain": 0.0008089042007129153,
+       "spread of the average gain": 0.0003617628553931804,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.006221124388904308,
+       "standard error": 6.700860728908497e-05,
+       "spread of one fold's gain": 0.0022648795681903667,
+       "spread of the average gain": 0.000947644812239566,
+       "higher on all folds": 0.975,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0043028472326152685,
+       "standard error": 4.2610604549724524e-05,
+       "spread of one fold's gain": 0.001431611973845157,
+       "spread of the average gain": 0.0006026049485513713,
+       "higher on all folds": 0.985,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0032752242082161936,
+       "standard error": 1.6968293329809302e-05,
+       "spread of one fold's gain": 0.0006130293660229323,
+       "spread of the average gain": 0.0002399679055734124,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.2": {
+      "urgency": {
+       "gain": 0.007277917000786695,
+       "standard error": 9.857867873294286e-05,
+       "spread of one fold's gain": 0.0028943940024230247,
+       "spread of the average gain": 0.00139411304424948,
+       "higher on all folds": 0.98,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.006126682474806842,
+       "standard error": 3.349611949316275e-05,
+       "spread of one fold's gain": 0.0010571239391425967,
+       "spread of the average gain": 0.0004737066647410057,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.010776507035405664,
+       "standard error": 8.646453133471412e-05,
+       "spread of one fold's gain": 0.0029004670265070803,
+       "spread of the average gain": 0.0012227931287778617,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0075323527933442,
+       "standard error": 5.594524168579284e-05,
+       "spread of one fold's gain": 0.0018670117697616375,
+       "spread of the average gain": 0.0007911851954228887,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.005815422696919269,
+       "standard error": 2.2539949614406327e-05,
+       "spread of one fold's gain": 0.0008147564788818085,
+       "spread of the average gain": 0.00031876302439899645,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.25": {
+      "urgency": {
+       "gain": 0.011117150422104923,
+       "standard error": 0.00011579314150262545,
+       "spread of one fold's gain": 0.0032209688053788875,
+       "spread of the average gain": 0.0016375623114279981,
+       "higher on all folds": 0.995,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.00945312667171631,
+       "standard error": 4.094327862466657e-05,
+       "spread of one fold's gain": 0.0012902610822109913,
+       "spread of the average gain": 0.0005790253991902391,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.01634563527406768,
+       "standard error": 0.00010396327925094876,
+       "spread of one fold's gain": 0.0034640843500063426,
+       "spread of the average gain": 0.0014702627950547312,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.011564015283006518,
+       "standard error": 6.872128797678621e-05,
+       "spread of one fold's gain": 0.0022753504651683797,
+       "spread of the average gain": 0.0009718657748051817,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.009068365648382556,
+       "standard error": 2.8051435289990247e-05,
+       "spread of one fold's gain": 0.001014460703085478,
+       "spread of the average gain": 0.0003967072023113546,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.3": {
+      "urgency": {
+       "gain": 0.015611451339726882,
+       "standard error": 0.0001142247172110029,
+       "spread of one fold's gain": 0.003376581842017857,
+       "spread of the average gain": 0.001615381442380318,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.013406800380908971,
+       "standard error": 4.790950438614725e-05,
+       "spread of one fold's gain": 0.0015069578153690032,
+       "spread of the average gain": 0.0006775427086946272,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.022784655269291767,
+       "standard error": 0.0001191239648985136,
+       "spread of one fold's gain": 0.003955275671466449,
+       "spread of the average gain": 0.0016846672676313445,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.01632310203302881,
+       "standard error": 8.064433458459366e-05,
+       "spread of one fold's gain": 0.002651954680253426,
+       "spread of the average gain": 0.00114048311698086,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.013023850481196099,
+       "standard error": 3.3492407566993464e-05,
+       "spread of one fold's gain": 0.0012117345720205125,
+       "spread of the average gain": 0.0004736541701776943,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.4": {
+      "urgency": {
+       "gain": 0.026549555251313542,
+       "standard error": 0.00012044542906856978,
+       "spread of one fold's gain": 0.0037414766632773906,
+       "spread of the average gain": 0.00170335559314618,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.02296455020296466,
+       "standard error": 6.034621112766601e-05,
+       "spread of one fold's gain": 0.0018900642515121628,
+       "spread of the average gain": 0.0008534243021457546,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.03771989157104571,
+       "standard error": 0.0001447241790349248,
+       "spread of one fold's gain": 0.004759704567973349,
+       "spread of the average gain": 0.0020467089679450257,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.027702235913823224,
+       "standard error": 0.00010197591613418841,
+       "spread of one fold's gain": 0.0033114945267417096,
+       "spread of the average gain": 0.0014421572363239057,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.022991199936286344,
+       "standard error": 4.412325029118789e-05,
+       "spread of one fold's gain": 0.0015974530593875907,
+       "spread of the average gain": 0.0006239969897778053,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.5": {
+      "urgency": {
+       "gain": 0.03932197872113479,
+       "standard error": 0.0001295531584876179,
+       "spread of one fold's gain": 0.004014753596294633,
+       "spread of the average gain": 0.001832158337814603,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.03432976832184046,
+       "standard error": 7.083302276881494e-05,
+       "spread of one fold's gain": 0.0022105062654708242,
+       "spread of the average gain": 0.0010017302146354034,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.05462763599007417,
+       "standard error": 0.0001640875656076551,
+       "spread of one fold's gain": 0.005360671127906169,
+       "spread of the average gain": 0.0023205486069913087,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.041030008073726996,
+       "standard error": 0.0001199083613789902,
+       "spread of one fold's gain": 0.0038508127686746217,
+       "spread of the average gain": 0.0016957603090410219,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.03559549461181329,
+       "standard error": 5.435750852573783e-05,
+       "spread of one fold's gain": 0.001969044130611244,
+       "spread of the average gain": 0.0007687312577390958,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.75": {
+      "urgency": {
+       "gain": 0.07729696026718225,
+       "standard error": 0.00014424773517184112,
+       "spread of one fold's gain": 0.004534956783233712,
+       "spread of the average gain": 0.002039971034216202,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.06773457269177496,
+       "standard error": 8.896717335821063e-05,
+       "spread of one fold's gain": 0.0027661512068371612,
+       "spread of the average gain": 0.0012581858316917977,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.10105950845382285,
+       "standard error": 0.00019430215130622215,
+       "spread of one fold's gain": 0.006265723102202289,
+       "spread of the average gain": 0.0027478473757552857,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.07921080097127614,
+       "standard error": 0.0001510904426082733,
+       "spread of one fold's gain": 0.004754627571315001,
+       "spread of the average gain": 0.0021367415308157383,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.07759568534261654,
+       "standard error": 7.77857306653135e-05,
+       "spread of one fold's gain": 0.0028207130304523913,
+       "spread of the average gain": 0.0011000563526598712,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.0": {
+      "urgency": {
+       "gain": 0.120233613028869,
+       "standard error": 0.0001521202692262377,
+       "spread of one fold's gain": 0.004795285062473491,
+       "spread of the average gain": 0.0021513054785159197,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.10385371465818201,
+       "standard error": 9.86738236682572e-05,
+       "spread of one fold's gain": 0.0030665839908658584,
+       "spread of the average gain": 0.0013954585968286063,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.148041351875567,
+       "standard error": 0.00020841644389283688,
+       "spread of one fold's gain": 0.006671626054729771,
+       "spread of the average gain": 0.0029474536157482116,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.11917431856389296,
+       "standard error": 0.00016789076862097125,
+       "spread of one fold's gain": 0.005218160787925573,
+       "spread of the average gain": 0.0023743340198102082,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.1321391953797879,
+       "standard error": 9.753128223735764e-05,
+       "spread of one fold's gain": 0.003540935077902055,
+       "spread of the average gain": 0.0013793006209570932,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.5": {
+      "urgency": {
+       "gain": 0.20939072060555422,
+       "standard error": 0.000161572794138872,
+       "spread of one fold's gain": 0.004998259037075696,
+       "spread of the average gain": 0.002284984367817089,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.17056621716230114,
+       "standard error": 0.0001056714252630828,
+       "spread of one fold's gain": 0.0032704974571615615,
+       "spread of the average gain": 0.001494419627623466,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.23018639845004102,
+       "standard error": 0.00021584507124285183,
+       "spread of one fold's gain": 0.006855854603580677,
+       "spread of the average gain": 0.00305251027123028,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.19023115596474288,
+       "standard error": 0.00018056862376236978,
+       "spread of one fold's gain": 0.005520409484390919,
+       "spread of the average gain": 0.0025536259666378808,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.2649517946829587,
+       "standard error": 0.00012482027100548998,
+       "spread of one fold's gain": 0.004544676529666459,
+       "spread of the average gain": 0.0017652252011504915,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "2.5": {
+      "urgency": {
+       "gain": 0.3618352599106367,
+       "standard error": 0.00015253489564183426,
+       "spread of one fold's gain": 0.004751378640664255,
+       "spread of the average gain": 0.0021571691815184674,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.25166445554621725,
+       "standard error": 0.00011005729072487272,
+       "spread of one fold's gain": 0.0033216606394675567,
+       "spread of the average gain": 0.0015564451318115363,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.3254936498482445,
+       "standard error": 0.0002156290687527608,
+       "spread of one fold's gain": 0.006828486002167532,
+       "spread of the average gain": 0.0030494555347203487,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.2729219203456115,
+       "standard error": 0.00018339605078501164,
+       "spread of one fold's gain": 0.0056375861240462845,
+       "spread of the average gain": 0.002593611823058284,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.5370538687359663,
+       "standard error": 0.0001422696225575446,
+       "spread of one fold's gain": 0.0050731644049389416,
+       "spread of the average gain": 0.002011996297345808,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "perfect": {
+      "urgency": {
+       "gain": 0.5144858210806236,
+       "standard error": 0.00038377058745618046,
+       "spread of one fold's gain": 0.00450563901961864,
+       "spread of the average gain": 0.0017162742426340952,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.283441745950687,
+       "standard error": 0.0003708863160528538,
+       "spread of one fold's gain": 0.003482672582091861,
+       "spread of the average gain": 0.0016586540292373054,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.36159057570914016,
+       "standard error": 0.0006791965527170704,
+       "spread of one fold's gain": 0.007420120260355043,
+       "spread of the average gain": 0.003037459323917778,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.3050740567137233,
+       "standard error": 0.0005382351340778316,
+       "spread of one fold's gain": 0.005748736026246142,
+       "spread of the average gain": 0.00240706069535349,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.8543457633499355,
+       "standard error": 0.0004078486972793593,
+       "spread of one fold's gain": 0.0038853707752638,
+       "spread of the average gain": 0.001823954823302762,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     }
+    }
+   },
+   "cut-offs at the edge of the search": 0,
+   "needed for higher on all folds": {
+    "whether": {
+     "urgency": {
+      "0.2": {
+       "gain in ROC-AUC whether": 0.0011649070274176083,
+       "gain in urgency": 0.000737243087157428
+      },
+      "0.5": {
+       "gain in ROC-AUC whether": 0.002932520287618031,
+       "gain in urgency": 0.001776524047652743
+      },
+      "0.8": {
+       "gain in ROC-AUC whether": 0.005773639876414836,
+       "gain in urgency": 0.0034235769276706645
+      }
+     },
+     "ROC-AUC <30": {
+      "0.2": {
+       "gain in ROC-AUC whether": 0.00044294580121134687,
+       "gain in urgency": 0.000321562736100288
+      },
+      "0.5": {
+       "gain in ROC-AUC whether": 0.00155365537999021,
+       "gain in urgency": 0.0009610709684958879
+      },
+      "0.8": {
+       "gain in ROC-AUC whether": 0.003991344178080994,
+       "gain in urgency": 0.0023952990524274747
+      }
+     },
+     "minus log loss": {
+      "0.2": {
+       "gain in ROC-AUC whether": 0.0001061398143212065,
+       "gain in urgency": 7.933899300835835e-05
+      },
+      "0.5": {
+       "gain in ROC-AUC whether": 0.0002653495358030162,
+       "gain in urgency": 0.00019834748252089586
+      },
+      "0.8": {
+       "gain in ROC-AUC whether": 0.000695475054499749,
+       "gain in urgency": 0.00046696036252230654
+      }
+     }
+    },
+    "when": {
+     "urgency": {
+      "0.2": {
+       "gain in ROC-AUC when": 0.0022022786237983717,
+       "gain in urgency": 0.0008313237786081366
+      },
+      "0.5": {
+       "gain in ROC-AUC when": 0.007787037173639149,
+       "gain in urgency": 0.002603003402017699
+      },
+      "0.8": {
+       "gain in ROC-AUC when": 0.013561071154736672,
+       "gain in urgency": 0.004583001236373305
+      }
+     },
+     "ROC-AUC <30": {
+      "0.2": {
+       "gain in ROC-AUC when": 0.00042394159314084926,
+       "gain in urgency": 0.00017175408911743336
+      },
+      "0.5": {
+       "gain in ROC-AUC when": 0.0014776985314952766,
+       "gain in urgency": 0.00056755341135874
+      },
+      "0.8": {
+       "gain in ROC-AUC when": 0.00310901952773433,
+       "gain in urgency": 0.0011422544180319562
+      }
+     },
+     "minus log loss": {
+      "0.2": {
+       "gain in ROC-AUC when": 0.000331356647512388,
+       "gain in urgency": 0.00013424457540213184
+      },
+      "0.5": {
+       "gain in ROC-AUC when": 0.0010182029098989881,
+       "gain in urgency": 0.00040028228405975306
+      },
+      "0.8": {
+       "gain in ROC-AUC when": 0.0023912899940199627,
+       "gain in urgency": 0.0009001299727987519
+      }
+     }
+    },
+    "both": {
+     "urgency": {
+      "0.2": {
+       "gain in ROC-AUC <30": 0.0007724233101836172,
+       "gain in urgency": 0.0008376636741864389
+      },
+      "0.5": {
+       "gain in ROC-AUC <30": 0.0025471512812834515,
+       "gain in urgency": 0.002512664747980029
+      },
+      "0.8": {
+       "gain in ROC-AUC <30": 0.004890030061838711,
+       "gain in urgency": 0.00471138824748912
+      }
+     },
+     "ROC-AUC <30": {
+      "0.2": {
+       "gain in ROC-AUC <30": 0.0002127179557502921,
+       "gain in urgency": 0.0002464779994939243
+      },
+      "0.5": {
+       "gain in ROC-AUC <30": 0.0006135561635375048,
+       "gain in urgency": 0.0006863734034494393
+      },
+      "0.8": {
+       "gain in ROC-AUC <30": 0.0016334440185495837,
+       "gain in urgency": 0.0016576195859585717
+      }
+     },
+     "minus log loss": {
+      "0.2": {
+       "gain in ROC-AUC <30": 0.00012287434711041718,
+       "gain in urgency": 0.00014237549039090036
+      },
+      "0.5": {
+       "gain in ROC-AUC <30": 0.00030718586777604294,
+       "gain in urgency": 0.0003559387259772509
+      },
+      "0.8": {
+       "gain in ROC-AUC <30": 0.0004914973884416687,
+       "gain in urgency": 0.0005695019615636015
+      }
+     }
+    }
+   },
+   "average with evidence": {
+    "whether": {
+     "0.05": {
+      "urgency": 0.4862352540014572,
+      "ROC-AUC whether": 0.717742316480792,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.6960904433802596,
+      "minus log loss": -0.8535941545122866
+     },
+     "0.1": {
+      "urgency": 0.48690673764547254,
+      "ROC-AUC whether": 0.7189085615385098,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.6965281652537845,
+      "minus log loss": -0.8528049354062193
+     },
+     "0.15": {
+      "urgency": 0.48804529477486136,
+      "ROC-AUC whether": 0.7208337691453864,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.6972548853691005,
+      "minus log loss": -0.851489107183276
+     },
+     "0.2": {
+      "urgency": 0.4895729280399991,
+      "ROC-AUC whether": 0.7234815886333265,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.6982615922165339,
+      "minus log loss": -0.8496510547779499
+     },
+     "0.25": {
+      "urgency": 0.49149477979237544,
+      "ROC-AUC whether": 0.726808032830236,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.6995404568211654,
+      "minus log loss": -0.847296867175885
+     },
+     "0.3": {
+      "urgency": 0.49385275050438693,
+      "ROC-AUC whether": 0.7307617065394286,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.701079551073521,
+      "minus log loss": -0.8444342825640591
+     },
+     "0.4": {
+      "urgency": 0.4993424824185299,
+      "ROC-AUC whether": 0.7403194563614843,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.7048834435675211,
+      "minus log loss": -0.8372227014612295
+     },
+     "0.5": {
+      "urgency": 0.5059038153148526,
+      "ROC-AUC whether": 0.75168467448036,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.7095475883828435,
+      "minus log loss": -0.8281083420168598
+     },
+     "0.75": {
+      "urgency": 0.5258483231900309,
+      "ROC-AUC whether": 0.7850894788502947,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.72406487004515,
+      "minus log loss": -0.7977820093536984
+     },
+     "1.0": {
+      "urgency": 0.5482910600437467,
+      "ROC-AUC whether": 0.8212086208167017,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.7409677374615272,
+      "minus log loss": -0.7584934925051451
+     },
+     "1.5": {
+      "urgency": 0.5939101437444784,
+      "ROC-AUC whether": 0.8879211233208207,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.7753204127226152,
+      "minus log loss": -0.6631850252851184
+     },
+     "2.5": {
+      "urgency": 0.6678132376850231,
+      "ROC-AUC whether": 0.9690193617047369,
+      "ROC-AUC when": 0.6390882186185022,
+      "ROC-AUC <30": 0.8251483452380977,
+      "minus log loss": -0.46902507586258024
+     },
+     "perfect": {
+      "urgency": 0.7356928042617901,
+      "ROC-AUC whether": 1.0,
+      "ROC-AUC when": 0.6384094242908599,
+      "ROC-AUC <30": 0.8577990688423501,
+      "minus log loss": -0.2443066623410985
+     }
+    },
+    "when": {
+     "0.05": {
+      "urgency": 0.48623764862847635,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.6398089193268416,
+      "ROC-AUC <30": 0.6962931285813122,
+      "minus log loss": -0.8537512057818087
+     },
+     "0.1": {
+      "urgency": 0.48700408175120946,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.6419143195224937,
+      "ROC-AUC <30": 0.6973062426121363,
+      "minus log loss": -0.8534475238194331
+     },
+     "0.15": {
+      "urgency": 0.4880101538767997,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.6453093430074064,
+      "ROC-AUC <30": 0.6989633819487919,
+      "minus log loss": -0.8529439164632556
+     },
+     "0.2": {
+      "urgency": 0.48957674646500243,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.6498647256539077,
+      "ROC-AUC <30": 0.7012406593206294,
+      "minus log loss": -0.8522417703798786
+     },
+     "0.25": {
+      "urgency": 0.49148058936169753,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.6554338538925698,
+      "ROC-AUC <30": 0.7041008249249867,
+      "minus log loss": -0.8513430150304802
+     },
+     "0.3": {
+      "urgency": 0.4937204468398401,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.6618728738877938,
+      "ROC-AUC <30": 0.7075005903702176,
+      "minus log loss": -0.8502501148094925
+     },
+     "0.4": {
+      "urgency": 0.49898202526117746,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.6768081101895478,
+      "ROC-AUC <30": 0.7157353414329503,
+      "minus log loss": -0.8474943464572318
+     },
+     "0.5": {
+      "urgency": 0.5049763094670416,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.6937158546085763,
+      "ROC-AUC <30": 0.725556281689994,
+      "minus log loss": -0.8440044112260748
+     },
+     "0.75": {
+      "urgency": 0.5220776620752302,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.7401477270723251,
+      "ROC-AUC <30": 0.7546115061213899,
+      "minus log loss": -0.8323305531584326
+     },
+     "1.0": {
+      "urgency": 0.5407115233546801,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.7871295704940692,
+      "ROC-AUC <30": 0.7863151034711311,
+      "minus log loss": -0.8170755599698147
+     },
+     "1.5": {
+      "urgency": 0.5775427435738384,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.8692746170685431,
+      "ROC-AUC <30": 0.8457601210542245,
+      "minus log loss": -0.7795714278866708
+     },
+     "2.5": {
+      "urgency": 0.6363430303537287,
+      "ROC-AUC whether": 0.7173549061585196,
+      "ROC-AUC when": 0.9645818684667465,
+      "ROC-AUC <30": 0.9219118498606412,
+      "minus log loss": -0.7016293032562012
+     },
+     "perfect": {
+      "urgency": 0.6895889127963488,
+      "ROC-AUC whether": 0.7165582540493131,
+      "ROC-AUC when": 1.0,
+      "ROC-AUC <30": 0.9618030228674787,
+      "minus log loss": -0.6100391027847762
+     }
+    },
+    "both": {
+     "0.05": {
+      "urgency": 0.48651872802580004,
+      "ROC-AUC whether": 0.717742316480792,
+      "ROC-AUC when": 0.6398089193268416,
+      "ROC-AUC <30": 0.6964383559770917,
+      "minus log loss": -0.8534912363667215
+     },
+     "0.1": {
+      "urgency": 0.48789466011768795,
+      "ROC-AUC whether": 0.7189085615385098,
+      "ROC-AUC when": 0.6419143195224937,
+      "ROC-AUC <30": 0.6978831971050253,
+      "minus log loss": -0.8523983352982785
+     },
+     "0.15": {
+      "urgency": 0.4900867152015108,
+      "ROC-AUC whether": 0.7208337691453864,
+      "ROC-AUC when": 0.6453093430074064,
+      "ROC-AUC <30": 0.7002466339625875,
+      "minus log loss": -0.8505788997191577
+     },
+     "0.2": {
+      "urgency": 0.49322358367776337,
+      "ROC-AUC whether": 0.7234815886333265,
+      "ROC-AUC when": 0.6498647256539077,
+      "ROC-AUC <30": 0.7034761395233164,
+      "minus log loss": -0.8480387012304547
+     },
+     "0.25": {
+      "urgency": 0.4970628170990816,
+      "ROC-AUC whether": 0.726808032830236,
+      "ROC-AUC when": 0.6554338538925698,
+      "ROC-AUC <30": 0.7075078020129788,
+      "minus log loss": -0.8447857582789914
+     },
+     "0.3": {
+      "urgency": 0.5015571180167037,
+      "ROC-AUC whether": 0.7307617065394286,
+      "ROC-AUC when": 0.6618728738877938,
+      "ROC-AUC <30": 0.712266888763001,
+      "minus log loss": -0.8408302734461778
+     },
+     "0.4": {
+      "urgency": 0.5124952219282902,
+      "ROC-AUC whether": 0.7403194563614843,
+      "ROC-AUC when": 0.6768081101895478,
+      "ROC-AUC <30": 0.7236460226437955,
+      "minus log loss": -0.8308629239910874
+     },
+     "0.5": {
+      "urgency": 0.5252676453981114,
+      "ROC-AUC whether": 0.75168467448036,
+      "ROC-AUC when": 0.6937158546085763,
+      "ROC-AUC <30": 0.7369737948036992,
+      "minus log loss": -0.8182586293155605
+     },
+     "0.75": {
+      "urgency": 0.5632426269441589,
+      "ROC-AUC whether": 0.7850894788502947,
+      "ROC-AUC when": 0.7401477270723251,
+      "ROC-AUC <30": 0.7751545877012483,
+      "minus log loss": -0.7762584385847573
+     },
+     "1.0": {
+      "urgency": 0.6061792797058456,
+      "ROC-AUC whether": 0.8212086208167017,
+      "ROC-AUC when": 0.7871295704940692,
+      "ROC-AUC <30": 0.8151181052938652,
+      "minus log loss": -0.7217149285475859
+     },
+     "1.5": {
+      "urgency": 0.695336387282531,
+      "ROC-AUC whether": 0.8879211233208207,
+      "ROC-AUC when": 0.8692746170685431,
+      "ROC-AUC <30": 0.8861749426947151,
+      "minus log loss": -0.5889023292444151
+     },
+     "2.5": {
+      "urgency": 0.8477809265876135,
+      "ROC-AUC whether": 0.9690193617047369,
+      "ROC-AUC when": 0.9645818684667465,
+      "ROC-AUC <30": 0.9688657070755837,
+      "minus log loss": -0.31680025519140753
+     },
+     "perfect": {
+      "urgency": 1.0,
+      "ROC-AUC whether": 1.0,
+      "ROC-AUC when": 1.0,
+      "ROC-AUC <30": 1.0,
+      "minus log loss": -8.879696590560119e-10
+     }
+    }
+   }
+  },
+  "real classes": {
+   "without evidence": {
+    "urgency": {
+     "average": 0.4890930385517575,
+     "95% of repetitions": [
+      0.4890930385517576,
+      0.4890930385517576
+     ],
+     "each fold": [
+      0.5015131339961768,
+      0.4928795033676136,
+      0.4802172760675026,
+      0.4830145760827946,
+      0.487840703244701
+     ],
+     "spread of one fold": 3.918572564906325e-16
+    },
+    "ROC-AUC whether": {
+     "average": 0.7191511234074104,
+     "95% of repetitions": [
+      0.7191511234074104,
+      0.7191511234074104
+     ],
+     "each fold": [
+      0.7233126668943222,
+      0.7243194244117036,
+      0.7134326611881072,
+      0.7165106560706985,
+      0.71818020847222
+     ],
+     "spread of one fold": 7.8371451298126515e-16
+    },
+    "ROC-AUC when": {
+     "average": 0.6364917272967915,
+     "95% of repetitions": [
+      0.6364917272967915,
+      0.6364917272967915
+     ],
+     "each fold": [
+      0.6516820658792005,
+      0.6387104984035588,
+      0.6220254813885788,
+      0.632177345654601,
+      0.6378632451580182
+     ],
+     "spread of one fold": 2.910939619644699e-16
+    },
+    "ROC-AUC <30": {
+     "average": 0.6923150679229786,
+     "95% of repetitions": [
+      0.6923150679229786,
+      0.6923150679229786
+     ],
+     "each fold": [
+      0.7033209129647423,
+      0.6984950859950849,
+      0.6795962560885204,
+      0.6890396502255126,
+      0.6911234343410302
+     ],
+     "spread of one fold": 5.821879239289398e-16
+    },
+    "minus log loss": {
+     "average": -0.8533127300318626,
+     "95% of repetitions": [
+      -0.8533127300318624,
+      -0.8533127300318624
+     ],
+     "each fold": [
+      -0.8487988778800711,
+      -0.8505113674212487,
+      -0.8587788479487268,
+      -0.8551276190824081,
+      -0.8533469378268569
+     ],
+     "spread of one fold": 8.061063562093012e-16
+    }
+   },
+   "gains with evidence": {
+    "whether": {
+     "0.05": {
+      "urgency": {
+       "gain": 0.0001404481038388794,
+       "standard error": 6.789498326921473e-05,
+       "spread of one fold's gain": 0.0008713422764351369,
+       "spread of the average gain": 0.0005259122789853997,
+       "higher on all folds": 0.03333333333333333,
+       "higher on average": 0.6333333333333333,
+       "lower on all folds": 0.03333333333333333
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0004073424087992006,
+       "standard error": 1.5395575516718403e-05,
+       "spread of one fold's gain": 0.0002558290080607249,
+       "spread of the average gain": 0.00011925361516305804,
+       "higher on all folds": 0.7833333333333333,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.00017099237080274018,
+       "standard error": 1.6703234357397925e-05,
+       "spread of one fold's gain": 0.00027634958816649105,
+       "spread of the average gain": 0.0001293826969880034,
+       "higher on all folds": 0.23333333333333334,
+       "higher on average": 0.9,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.00028760876349099223,
+       "standard error": 9.988562570844642e-06,
+       "spread of one fold's gain": 0.0001671720907231807,
+       "spread of the average gain": 7.737107297886408e-05,
+       "higher on all folds": 0.85,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.1": {
+      "urgency": {
+       "gain": 0.0007269404497997196,
+       "standard error": 8.036510964412561e-05,
+       "spread of one fold's gain": 0.001129129045123643,
+       "spread of the average gain": 0.0006225054625356632,
+       "higher on all folds": 0.11666666666666667,
+       "higher on average": 0.8666666666666667,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0015589082090720322,
+       "standard error": 3.057001615207061e-05,
+       "spread of one fold's gain": 0.0005048498810821774,
+       "spread of the average gain": 0.0002367943269005224,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0006421141936787285,
+       "standard error": 3.317795201625017e-05,
+       "spread of one fold's gain": 0.0005487531612684249,
+       "spread of the average gain": 0.0002569953112404114,
+       "higher on all folds": 0.5,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0011039420666278336,
+       "standard error": 1.997078933778897e-05,
+       "spread of one fold's gain": 0.00033370242099238555,
+       "spread of the average gain": 0.00015469306903174665,
+       "higher on all folds": 0.9833333333333333,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.15": {
+      "urgency": {
+       "gain": 0.0017476727710830915,
+       "standard error": 8.987310784364853e-05,
+       "spread of one fold's gain": 0.0013593939698892143,
+       "spread of the average gain": 0.0006961540999007079,
+       "higher on all folds": 0.3333333333333333,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0034368112142779367,
+       "standard error": 4.522492523357691e-05,
+       "spread of one fold's gain": 0.0007439849422921007,
+       "spread of the average gain": 0.0003503107645262379,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0014010484319347915,
+       "standard error": 4.9405833426490295e-05,
+       "spread of one fold's gain": 0.0008147893732144643,
+       "spread of the average gain": 0.0003826959401325893,
+       "higher on all folds": 0.7666666666666667,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.002446285265889901,
+       "standard error": 2.991942821438148e-05,
+       "spread of one fold's gain": 0.0004991796748341675,
+       "spread of the average gain": 0.00023175489440469557,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.2": {
+      "urgency": {
+       "gain": 0.00331038189821152,
+       "standard error": 9.895651240341037e-05,
+       "spread of one fold's gain": 0.0015768306458907092,
+       "spread of the average gain": 0.0007665138490743521,
+       "higher on all folds": 0.8166666666666667,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.006011477511181031,
+       "standard error": 5.8916803534922455e-05,
+       "spread of one fold's gain": 0.0009681111284563889,
+       "spread of the average gain": 0.0004563675978050579,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0024421612701170155,
+       "standard error": 6.488347076742322e-05,
+       "spread of one fold's gain": 0.0010725658767454837,
+       "spread of the average gain": 0.0005025852034527318,
+       "higher on all folds": 0.9166666666666666,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.004310189645453611,
+       "standard error": 3.9807835130695155e-05,
+       "spread of one fold's gain": 0.0006632035131005209,
+       "spread of the average gain": 0.0003083501650195058,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.25": {
+      "urgency": {
+       "gain": 0.005174751598815238,
+       "standard error": 0.00011962513355798568,
+       "spread of one fold's gain": 0.0017261756085788407,
+       "spread of the average gain": 0.0009266123001158332,
+       "higher on all folds": 0.95,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.009244098932637865,
+       "standard error": 7.179354912653521e-05,
+       "spread of one fold's gain": 0.001178158304248558,
+       "spread of the average gain": 0.0005561104402643899,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0037582733506834345,
+       "standard error": 7.946267908374141e-05,
+       "spread of one fold's gain": 0.0013184706760448882,
+       "spread of the average gain": 0.0006155152654727099,
+       "higher on all folds": 0.9666666666666667,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.006689512088254791,
+       "standard error": 4.961019421218192e-05,
+       "spread of one fold's gain": 0.0008253870013614752,
+       "spread of the average gain": 0.00038427891197179235,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.3": {
+      "urgency": {
+       "gain": 0.007291838387473589,
+       "standard error": 0.00013208769471372288,
+       "spread of one fold's gain": 0.0018433372169560356,
+       "spread of the average gain": 0.0010231468837303564,
+       "higher on all folds": 0.9833333333333333,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.013093315394223738,
+       "standard error": 8.325135508778548e-05,
+       "spread of one fold's gain": 0.0013692740492477675,
+       "spread of the average gain": 0.0006448622236083865,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.005337777369264162,
+       "standard error": 9.309659901863148e-05,
+       "spread of one fold's gain": 0.0015516477030022328,
+       "spread of the average gain": 0.000721123155175419,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.00957646909661654,
+       "standard error": 5.9301705375266464e-05,
+       "spread of one fold's gain": 0.0009853586992850834,
+       "spread of the average gain": 0.00045934903464021177,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.4": {
+      "urgency": {
+       "gain": 0.012530207956310106,
+       "standard error": 0.00016013619629994268,
+       "spread of one fold's gain": 0.0021263782173535787,
+       "spread of the average gain": 0.0012404096427893595,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.022428328481692093,
+       "standard error": 0.00010309260668810082,
+       "spread of one fold's gain": 0.0016973352122317473,
+       "spread of the average gain": 0.0007985518976402517,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.009228537837509342,
+       "standard error": 0.00011802347608811478,
+       "spread of one fold's gain": 0.0019756598850511837,
+       "spread of the average gain": 0.0009142059147015557,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.016834364838616337,
+       "standard error": 7.82589357865689e-05,
+       "spread of one fold's gain": 0.0012972686954689943,
+       "spread of the average gain": 0.000606191109986594,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.5": {
+      "urgency": {
+       "gain": 0.018854595615779506,
+       "standard error": 0.00015409537815571123,
+       "spread of one fold's gain": 0.0022899236927622427,
+       "spread of the average gain": 0.0011936176666492075,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.033576603854641736,
+       "standard error": 0.00011851388842025702,
+       "spread of one fold's gain": 0.0019546422052961238,
+       "spread of the average gain": 0.0009180046322918789,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.013990843500856756,
+       "standard error": 0.00013950862720408125,
+       "spread of one fold's gain": 0.0023437713562798183,
+       "spread of the average gain": 0.0010806291796273315,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.02599162397249098,
+       "standard error": 9.650631477319822e-05,
+       "spread of one fold's gain": 0.001596331478023378,
+       "spread of the average gain": 0.000747534699840895,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.75": {
+      "urgency": {
+       "gain": 0.03773998199927001,
+       "standard error": 0.00017212829635893158,
+       "spread of one fold's gain": 0.0025299977659157657,
+       "spread of the average gain": 0.0013333000504183936,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.06656673726970612,
+       "standard error": 0.00014117487325486248,
+       "spread of one fold's gain": 0.0023224876544043404,
+       "spread of the average gain": 0.0010935358660380506,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.028800343981661824,
+       "standard error": 0.00017902404590025613,
+       "spread of one fold's gain": 0.0030137944569825883,
+       "spread of the average gain": 0.0013867142966847285,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.056409478450227986,
+       "standard error": 0.00013808682429961616,
+       "spread of one fold's gain": 0.002273759324244652,
+       "spread of the average gain": 0.0010696159416861662,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.0": {
+      "urgency": {
+       "gain": 0.05971461772892296,
+       "standard error": 0.00017457067828339484,
+       "spread of one fold's gain": 0.0026040249030380978,
+       "spread of the average gain": 0.001352218659455442,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.10245740166118077,
+       "standard error": 0.00014625542654601753,
+       "spread of one fold's gain": 0.0023963686291341773,
+       "spread of the average gain": 0.001132889662610376,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.04604387422795782,
+       "standard error": 0.00020075664308682046,
+       "spread of one fold's gain": 0.00336422260027811,
+       "spread of the average gain": 0.001555054270631524,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.09576654194148565,
+       "standard error": 0.00017262407708665845,
+       "spread of one fold's gain": 0.002832052656294698,
+       "spread of the average gain": 0.001337140351422107,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.5": {
+      "urgency": {
+       "gain": 0.10484283976790106,
+       "standard error": 0.00016129581125695928,
+       "spread of one fold's gain": 0.0023758056097160233,
+       "spread of the average gain": 0.0012493919816224362,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.16898864178166328,
+       "standard error": 0.00012773885474944209,
+       "spread of one fold's gain": 0.002075352833850122,
+       "spread of the average gain": 0.0009894609142163948,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.08101523894408551,
+       "standard error": 0.00020469312379195568,
+       "spread of one fold's gain": 0.0033948863010895046,
+       "spread of the average gain": 0.001585546119058835,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.19114571535052322,
+       "standard error": 0.0002178496447171138,
+       "spread of one fold's gain": 0.00355737594611482,
+       "spread of the average gain": 0.0016874560919331687,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "2.5": {
+      "urgency": {
+       "gain": 0.17842361365406578,
+       "standard error": 0.00012840383341622253,
+       "spread of one fold's gain": 0.0018617419961567063,
+       "spread of the average gain": 0.0009946118168204425,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.24994204183120441,
+       "standard error": 6.13051775958314e-05,
+       "spread of one fold's gain": 0.0010295612571249767,
+       "spread of the average gain": 0.0004748678637298862,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.1314909895263315,
+       "standard error": 0.00014645561237268176,
+       "spread of one fold's gain": 0.0024326488371456617,
+       "spread of the average gain": 0.0011344402953560107,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.3852405678167206,
+       "standard error": 0.000224054821847685,
+       "spread of one fold's gain": 0.003719110277171274,
+       "spread of the average gain": 0.0017355211873071074,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "perfect": {
+      "urgency": {
+       "gain": 0.24656812052811702,
+       "standard error": 0.0,
+       "spread of one fold's gain": 4.556259157007654e-17,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.2808488765925896,
+       "standard error": 1.273513149771875e-17,
+       "spread of one fold's gain": 6.83438873551148e-17,
+       "spread of the average gain": 5.695323946259567e-17,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.1647350545426012,
+       "standard error": 6.367565748859375e-18,
+       "spread of one fold's gain": 3.41719436775574e-17,
+       "spread of the average gain": 2.8476619731297836e-17,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.6096855708129842,
+       "standard error": 5.0940525990875e-17,
+       "spread of one fold's gain": 1.366877747102296e-16,
+       "spread of the average gain": 2.278129578503827e-16,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     }
+    },
+    "when": {
+     "0.05": {
+      "urgency": {
+       "gain": 0.00018441037248829043,
+       "standard error": 9.228841131206205e-05,
+       "spread of one fold's gain": 0.0011778610676181198,
+       "spread of the average gain": 0.000714862960119113,
+       "higher on all folds": 0.08333333333333333,
+       "higher on average": 0.6666666666666666,
+       "lower on all folds": 0.06666666666666667
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.000832310410323209,
+       "standard error": 5.3726391735345686e-05,
+       "spread of one fold's gain": 0.0008646290619173556,
+       "spread of the average gain": 0.0004161628408856193,
+       "higher on all folds": 0.43333333333333335,
+       "higher on average": 0.9833333333333333,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0003932308655362482,
+       "standard error": 2.3569939042875005e-05,
+       "spread of one fold's gain": 0.00043995298308821583,
+       "spread of the average gain": 0.00018257196276835776,
+       "higher on all folds": 0.35,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.00011266426978886616,
+       "standard error": 6.945563073257603e-06,
+       "spread of one fold's gain": 0.0001120904880454647,
+       "spread of the average gain": 5.3800100225519805e-05,
+       "higher on all folds": 0.4,
+       "higher on average": 0.9833333333333333,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.1": {
+      "urgency": {
+       "gain": 0.0008968573956621828,
+       "standard error": 9.984029658758824e-05,
+       "spread of one fold's gain": 0.0014586151171380065,
+       "spread of the average gain": 0.0007733596119282769,
+       "higher on all folds": 0.23333333333333334,
+       "higher on average": 0.8166666666666667,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0031271737033166467,
+       "standard error": 0.00010466222236840695,
+       "spread of one fold's gain": 0.0016832936284501472,
+       "spread of the average gain": 0.0008107100884197951,
+       "higher on all folds": 0.8,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0014574594618787006,
+       "standard error": 4.665372533481615e-05,
+       "spread of one fold's gain": 0.0008757554990019486,
+       "spread of the average gain": 0.000361378202520556,
+       "higher on all folds": 0.75,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.00042487192644572645,
+       "standard error": 1.389785934554099e-05,
+       "spread of one fold's gain": 0.00022414987936133588,
+       "spread of the average gain": 0.00010765235558642672,
+       "higher on all folds": 0.8,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.15": {
+      "urgency": {
+       "gain": 0.001960097220141525,
+       "standard error": 0.00011078735560576201,
+       "spread of one fold's gain": 0.0017448520918438466,
+       "spread of the average gain": 0.0008581551664629504,
+       "higher on all folds": 0.5,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.006770274078300434,
+       "standard error": 0.00015113343188004346,
+       "spread of one fold's gain": 0.002425900809286097,
+       "spread of the average gain": 0.001170674529453163,
+       "higher on all folds": 0.95,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0031793473022969847,
+       "standard error": 6.884904491952261e-05,
+       "spread of one fold's gain": 0.0012974339454711568,
+       "spread of the average gain": 0.0005333024087511949,
+       "higher on all folds": 0.9666666666666667,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0009357821592253408,
+       "standard error": 2.0844626719907293e-05,
+       "spread of one fold's gain": 0.00033595246145043134,
+       "spread of the average gain": 0.00016146178428822215,
+       "higher on all folds": 0.9833333333333333,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.2": {
+      "urgency": {
+       "gain": 0.003642948906675804,
+       "standard error": 0.00013244215785656322,
+       "spread of one fold's gain": 0.001980983100619023,
+       "spread of the average gain": 0.0010258925434284863,
+       "higher on all folds": 0.6333333333333333,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.011605294730881833,
+       "standard error": 0.0001920085680646716,
+       "spread of one fold's gain": 0.0030752670436885294,
+       "spread of the average gain": 0.0014872919728872128,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.005530745245079452,
+       "standard error": 9.034634860353751e-05,
+       "spread of one fold's gain": 0.0016995117764514796,
+       "spread of the average gain": 0.000699819807064301,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0016440163477862576,
+       "standard error": 2.7773446637168686e-05,
+       "spread of one fold's gain": 0.000447271024915515,
+       "spread of the average gain": 0.00021513219258506943,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.25": {
+      "urgency": {
+       "gain": 0.005505963811849401,
+       "standard error": 0.0001530600078029109,
+       "spread of one fold's gain": 0.002293066244568693,
+       "spread of the average gain": 0.0011855977223821025,
+       "higher on all folds": 0.8666666666666667,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.017469319174126165,
+       "standard error": 0.00022715689642719862,
+       "spread of one fold's gain": 0.0036364888516058373,
+       "spread of the average gain": 0.0017595497536774067,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.008472832872262543,
+       "standard error": 0.00011000818188795501,
+       "spread of one fold's gain": 0.002074552771550721,
+       "spread of the average gain": 0.0008521197127972123,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0025476628194760387,
+       "standard error": 3.467176469508507e-05,
+       "spread of one fold's gain": 0.0005578775215512257,
+       "spread of the average gain": 0.00026856633449537354,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.3": {
+      "urgency": {
+       "gain": 0.007925757500093136,
+       "standard error": 0.00014457388195589113,
+       "spread of one fold's gain": 0.0023570656569823836,
+       "spread of the average gain": 0.0011198644742234467,
+       "higher on all folds": 0.9833333333333333,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.024201864190052217,
+       "standard error": 0.00025566423264908685,
+       "spread of one fold's gain": 0.00410390120476267,
+       "spread of the average gain": 0.001980366630541624,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.011967138591293305,
+       "standard error": 0.00012800988933988356,
+       "spread of one fold's gain": 0.0024216771594861757,
+       "spread of the average gain": 0.0009915603391264468,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.003644283785022129,
+       "standard error": 4.1526923291915465e-05,
+       "spread of one fold's gain": 0.0006675438999347651,
+       "spread of the average gain": 0.00032166616465764295,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.4": {
+      "urgency": {
+       "gain": 0.01306844894376674,
+       "standard error": 0.00016544517709233715,
+       "spread of one fold's gain": 0.0026854955887561354,
+       "spread of the average gain": 0.0012815328311779172,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.03965557793947041,
+       "standard error": 0.0002994183134701479,
+       "spread of one fold's gain": 0.004816700949336903,
+       "spread of the average gain": 0.0023192842832387896,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.020407908298570365,
+       "standard error": 0.0001595147634891085,
+       "spread of one fold's gain": 0.0030225933121604777,
+       "spread of the average gain": 0.0012355960449350644,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0064041263001258664,
+       "standard error": 5.505689373177204e-05,
+       "spread of one fold's gain": 0.0008831503270432179,
+       "spread of the average gain": 0.0004264688650341293,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.5": {
+      "urgency": {
+       "gain": 0.018980965053584205,
+       "standard error": 0.00019421411325474378,
+       "spread of one fold's gain": 0.0029015192897518093,
+       "spread of the average gain": 0.0015043760524681277,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.05696102414101457,
+       "standard error": 0.0003282279880939011,
+       "spread of one fold's gain": 0.005288377135870667,
+       "spread of the average gain": 0.0025424430632936903,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.030451102159158434,
+       "standard error": 0.00018482161998348634,
+       "spread of one fold's gain": 0.003496465161538359,
+       "spread of the average gain": 0.001431622112430237,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.00989394325268425,
+       "standard error": 6.826198926374188e-05,
+       "spread of one fold's gain": 0.0010923081458363102,
+       "spread of the average gain": 0.0005287550951949236,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.75": {
+      "urgency": {
+       "gain": 0.035767170034855925,
+       "standard error": 0.00021757450218781423,
+       "spread of one fold's gain": 0.003156014233398334,
+       "spread of the average gain": 0.0016853248470655475,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.10392351593108555,
+       "standard error": 0.0003581778646908689,
+       "spread of one fold's gain": 0.005762393152615439,
+       "spread of the average gain": 0.002774433809855738,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.06002949105904399,
+       "standard error": 0.00022582975330154496,
+       "spread of one fold's gain": 0.004206755583889603,
+       "spread of the average gain": 0.0017492697472300262,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.021551918583681592,
+       "standard error": 9.921520275639009e-05,
+       "spread of one fold's gain": 0.0015761269925763624,
+       "spread of the average gain": 0.0007685176559321821,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.0": {
+      "urgency": {
+       "gain": 0.05402827402079919,
+       "standard error": 0.00021042055693070626,
+       "spread of one fold's gain": 0.003340347727208559,
+       "spread of the average gain": 0.00162991062538463,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.15105734633577933,
+       "standard error": 0.0003543514389484939,
+       "spread of one fold's gain": 0.00564383276842016,
+       "spread of the average gain": 0.0027447944435043023,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.09216906257570733,
+       "standard error": 0.00024180470852263643,
+       "spread of one fold's gain": 0.004412983977989306,
+       "spread of the average gain": 0.0018730112182854192,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.03677411330250794,
+       "standard error": 0.00012616582406765656,
+       "spread of one fold's gain": 0.0019869385393124894,
+       "spread of the average gain": 0.0009772762709491375,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.5": {
+      "urgency": {
+       "gain": 0.09046108296006522,
+       "standard error": 0.0001883235241345114,
+       "spread of one fold's gain": 0.003227045632484626,
+       "spread of the average gain": 0.0014587477453441066,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.23317822143930078,
+       "standard error": 0.0002972034559243125,
+       "spread of one fold's gain": 0.004630044834591994,
+       "spread of the average gain": 0.002302128070460305,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.15224644078013705,
+       "standard error": 0.0002271781734410578,
+       "spread of one fold's gain": 0.004002843629617217,
+       "spread of the average gain": 0.0017597145647180738,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.07418356826922613,
+       "standard error": 0.00016459989668519506,
+       "spread of one fold's gain": 0.002540512527755731,
+       "spread of the average gain": 0.0012749853172984438,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "2.5": {
+      "urgency": {
+       "gain": 0.1486046142403517,
+       "standard error": 0.00016996165190104415,
+       "spread of one fold's gain": 0.0027674212988163596,
+       "spread of the average gain": 0.0013165172946132924,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.3282576249241409,
+       "standard error": 0.00013229016319266836,
+       "spread of one fold's gain": 0.0020971538019089707,
+       "spread of the average gain": 0.001024715197824532,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.22896726620550345,
+       "standard error": 0.00013382576960265885,
+       "spread of one fold's gain": 0.002368176099345066,
+       "spread of the average gain": 0.001036609953928977,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.15191141016135154,
+       "standard error": 0.00017444628756703364,
+       "spread of one fold's gain": 0.0026201434870252883,
+       "spread of the average gain": 0.0013512551331096626,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "perfect": {
+      "urgency": {
+       "gain": 0.20214666678175902,
+       "standard error": 0.00017267780166349076,
+       "spread of one fold's gain": 0.0015114138371413427,
+       "spread of the average gain": 0.0007722386054495832,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0,
+       "standard error": 0.0,
+       "spread of one fold's gain": 0.0,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 0.0,
+       "higher on average": 0.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.3635082727032085,
+       "standard error": 1.273513149771875e-17,
+       "spread of one fold's gain": 7.973453524763394e-17,
+       "spread of the average gain": 5.695323946259567e-17,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.26930612171972734,
+       "standard error": 7.84439262230472e-05,
+       "spread of one fold's gain": 0.0009577189262981697,
+       "spread of the average gain": 0.00035081190291342374,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.24362715833073637,
+       "standard error": 1.273513149771875e-17,
+       "spread of one fold's gain": 1.1960180287145092e-16,
+       "spread of the average gain": 5.695323946259567e-17,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     }
+    },
+    "both": {
+     "0.05": {
+      "urgency": {
+       "gain": -2.8858729942184415e-05,
+       "standard error": 9.807962426023939e-05,
+       "spread of one fold's gain": 0.001282656884440097,
+       "spread of the average gain": 0.0007597215027243762,
+       "higher on all folds": 0.06666666666666667,
+       "higher on average": 0.48333333333333334,
+       "lower on all folds": 0.016666666666666666
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0004073424087992006,
+       "standard error": 1.5395575516718403e-05,
+       "spread of one fold's gain": 0.0002558290080607249,
+       "spread of the average gain": 0.00011925361516305804,
+       "higher on all folds": 0.7833333333333333,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.000832310410323209,
+       "standard error": 5.3726391735345686e-05,
+       "spread of one fold's gain": 0.0008646290619173556,
+       "spread of the average gain": 0.0004161628408856193,
+       "higher on all folds": 0.43333333333333335,
+       "higher on average": 0.9833333333333333,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0005578004302007367,
+       "standard error": 2.9948597776441077e-05,
+       "spread of one fold's gain": 0.0005420473541935926,
+       "spread of the average gain": 0.00023198084086084155,
+       "higher on all folds": 0.45,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0004002730332798062,
+       "standard error": 1.1214009909256075e-05,
+       "spread of one fold's gain": 0.0002054747782343831,
+       "spread of the average gain": 8.686334724550745e-05,
+       "higher on all folds": 0.85,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.1": {
+      "urgency": {
+       "gain": 0.0015593588390782616,
+       "standard error": 0.00010306942975176137,
+       "spread of one fold's gain": 0.0017572960711092708,
+       "spread of the average gain": 0.0007983723698633341,
+       "higher on all folds": 0.25,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0015589082090720322,
+       "standard error": 3.057001615207061e-05,
+       "spread of one fold's gain": 0.0005048498810821774,
+       "spread of the average gain": 0.0002367943269005224,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0031271737033166467,
+       "standard error": 0.00010466222236840695,
+       "spread of one fold's gain": 0.0016832936284501472,
+       "spread of the average gain": 0.0008107100884197951,
+       "higher on all folds": 0.8,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0020801787851441973,
+       "standard error": 5.910826359579491e-05,
+       "spread of one fold's gain": 0.0010717060909759474,
+       "spread of the average gain": 0.00045785064105950365,
+       "higher on all folds": 0.8,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0015288139930735175,
+       "standard error": 2.245361930225822e-05,
+       "spread of one fold's gain": 0.0004102270382290955,
+       "spread of the average gain": 0.00017392498723945498,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.15": {
+      "urgency": {
+       "gain": 0.003934706603102396,
+       "standard error": 0.00012659454983363235,
+       "spread of one fold's gain": 0.0020961202682890823,
+       "spread of the average gain": 0.000980597166452566,
+       "higher on all folds": 0.6833333333333333,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0034368112142779367,
+       "standard error": 4.522492523357691e-05,
+       "spread of one fold's gain": 0.0007439849422921007,
+       "spread of the average gain": 0.0003503107645262379,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.006770274078300434,
+       "standard error": 0.00015113343188004346,
+       "spread of one fold's gain": 0.002425900809286097,
+       "spread of the average gain": 0.001170674529453163,
+       "higher on all folds": 0.95,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0045324367711407,
+       "standard error": 8.604666822398344e-05,
+       "spread of one fold's gain": 0.0015753203030211087,
+       "spread of the average gain": 0.0006665146260562456,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0033820674251151895,
+       "standard error": 3.369470409268115e-05,
+       "spread of one fold's gain": 0.0006137871456398572,
+       "spread of the average gain": 0.00026099805561268196,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.2": {
+      "urgency": {
+       "gain": 0.007038475791356214,
+       "standard error": 0.00014543041181530185,
+       "spread of one fold's gain": 0.0024019305563329416,
+       "spread of the average gain": 0.0011264991259855009,
+       "higher on all folds": 0.9166666666666666,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.006011477511181031,
+       "standard error": 5.8916803534922455e-05,
+       "spread of one fold's gain": 0.0009681111284563889,
+       "spread of the average gain": 0.0004563675978050579,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.011605294730881833,
+       "standard error": 0.0001920085680646716,
+       "spread of one fold's gain": 0.0030752670436885294,
+       "spread of the average gain": 0.0014872919728872128,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.007864750216104433,
+       "standard error": 0.0001108785572984478,
+       "spread of one fold's gain": 0.002043594823712072,
+       "spread of the average gain": 0.0008588616117367864,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.005954205993239826,
+       "standard error": 4.4913193559731694e-05,
+       "spread of one fold's gain": 0.0008156924130655281,
+       "spread of the average gain": 0.00034789610136366214,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.25": {
+      "urgency": {
+       "gain": 0.010770604480101986,
+       "standard error": 0.00015114533249872128,
+       "spread of one fold's gain": 0.0026714122363981287,
+       "spread of the average gain": 0.0011707667112490605,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.009244098932637865,
+       "standard error": 7.179354912653521e-05,
+       "spread of one fold's gain": 0.001178158304248558,
+       "spread of the average gain": 0.0005561104402643899,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.017469319174126165,
+       "standard error": 0.00022715689642719862,
+       "spread of one fold's gain": 0.0036364888516058373,
+       "spread of the average gain": 0.0017595497536774067,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.012012277627167816,
+       "standard error": 0.00013323423223598685,
+       "spread of one fold's gain": 0.002471501548303324,
+       "spread of the average gain": 0.0010320279251894169,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.00923717490773079,
+       "standard error": 5.6085191003010645e-05,
+       "spread of one fold's gain": 0.0010154894811647349,
+       "spread of the average gain": 0.0004344340214470446,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.3": {
+      "urgency": {
+       "gain": 0.015144595006632728,
+       "standard error": 0.000192507355927522,
+       "spread of one fold's gain": 0.0028706836068834105,
+       "spread of the average gain": 0.001491155567059433,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.013093315394223738,
+       "standard error": 8.325135508778548e-05,
+       "spread of one fold's gain": 0.0013692740492477675,
+       "spread of the average gain": 0.0006448622236083865,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.024201864190052217,
+       "standard error": 0.00025566423264908685,
+       "spread of one fold's gain": 0.00410390120476267,
+       "spread of the average gain": 0.001980366630541624,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.016896911907089963,
+       "standard error": 0.00015329274878410581,
+       "spread of one fold's gain": 0.0028555003428989184,
+       "spread of the average gain": 0.0011874005262703983,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.013220752881638632,
+       "standard error": 6.718709299784946e-05,
+       "spread of one fold's gain": 0.001212736694226573,
+       "spread of the average gain": 0.0005204289845215198,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.4": {
+      "urgency": {
+       "gain": 0.02572805791897992,
+       "standard error": 0.00017634428785586096,
+       "spread of one fold's gain": 0.003035334976521763,
+       "spread of the average gain": 0.0013659569801291128,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.022428328481692093,
+       "standard error": 0.00010309260668810082,
+       "spread of one fold's gain": 0.0016973352122317473,
+       "spread of the average gain": 0.0007985518976402517,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.03965557793947041,
+       "standard error": 0.0002994183134701479,
+       "spread of one fold's gain": 0.004816700949336903,
+       "spread of the average gain": 0.0023192842832387896,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.028551112495624836,
+       "standard error": 0.00018638869243309923,
+       "spread of one fold's gain": 0.003488377963453525,
+       "spread of the average gain": 0.0014437606034295395,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.023238491138742164,
+       "standard error": 8.908834459422989e-05,
+       "spread of one fold's gain": 0.0015978876133384324,
+       "spread of the average gain": 0.0006900753499092798,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.5": {
+      "urgency": {
+       "gain": 0.038025989569971747,
+       "standard error": 0.0002271578413819257,
+       "spread of one fold's gain": 0.003332045007692149,
+       "spread of the average gain": 0.0017595570732652484,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.033576603854641736,
+       "standard error": 0.00011851388842025702,
+       "spread of one fold's gain": 0.0019546422052961238,
+       "spread of the average gain": 0.0009180046322918789,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.05696102414101457,
+       "standard error": 0.0003282279880939011,
+       "spread of one fold's gain": 0.005288377135870667,
+       "spread of the average gain": 0.0025424430632936903,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.042163278349971696,
+       "standard error": 0.00021129904732738482,
+       "spread of one fold's gain": 0.003951168139661747,
+       "spread of the average gain": 0.0016367153827369085,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.035885567225175184,
+       "standard error": 0.00011043816835835378,
+       "spread of one fold's gain": 0.001967934808745594,
+       "spread of the average gain": 0.0008554503736751102,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "0.75": {
+      "urgency": {
+       "gain": 0.07521999141918473,
+       "standard error": 0.000193694163659083,
+       "spread of one fold's gain": 0.0035394446164885005,
+       "spread of the average gain": 0.0015003485402184048,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.06656673726970612,
+       "standard error": 0.00014117487325486248,
+       "spread of one fold's gain": 0.0023224876544043404,
+       "spread of the average gain": 0.0010935358660380506,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.10392351593108555,
+       "standard error": 0.0003581778646908689,
+       "spread of one fold's gain": 0.005762393152615439,
+       "spread of the average gain": 0.002774433809855738,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.08100622191341278,
+       "standard error": 0.0002448457288179495,
+       "spread of one fold's gain": 0.0045078671385686995,
+       "spread of the average gain": 0.0018965668602038718,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.07796139703390954,
+       "standard error": 0.0001603360426713335,
+       "spread of one fold's gain": 0.002809056647550591,
+       "spread of the average gain": 0.0012419576461257529,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.0": {
+      "urgency": {
+       "gain": 0.1178971483125009,
+       "standard error": 0.00021854017323624876,
+       "spread of one fold's gain": 0.003940175026647468,
+       "spread of the average gain": 0.0016928049028425505,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.10245740166118077,
+       "standard error": 0.00014625542654601753,
+       "spread of one fold's gain": 0.0023963686291341773,
+       "spread of the average gain": 0.001132889662610376,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.15105734633577933,
+       "standard error": 0.0003543514389484939,
+       "spread of one fold's gain": 0.00564383276842016,
+       "spread of the average gain": 0.0027447944435043023,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.12150838630308883,
+       "standard error": 0.0002476959022834067,
+       "spread of one fold's gain": 0.004483955235045807,
+       "spread of the average gain": 0.0019186442089349077,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.13254065524399353,
+       "standard error": 0.0002035912265850986,
+       "spread of one fold's gain": 0.003505322453297295,
+       "spread of the average gain": 0.0015770108599960553,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "1.5": {
+      "urgency": {
+       "gain": 0.2066118843040624,
+       "standard error": 0.00022328979894215245,
+       "spread of one fold's gain": 0.0037639048204425964,
+       "spread of the average gain": 0.0017295953453619179,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.16898864178166328,
+       "standard error": 0.00012773885474944209,
+       "spread of one fold's gain": 0.002075352833850122,
+       "spread of the average gain": 0.0009894609142163948,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.23317822143930078,
+       "standard error": 0.0002972034559243125,
+       "spread of one fold's gain": 0.004630044834591994,
+       "spread of the average gain": 0.002302128070460305,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.19328402678622866,
+       "standard error": 0.00020576295101418018,
+       "spread of one fold's gain": 0.003647591462630066,
+       "spread of the average gain": 0.0015938329650888247,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.2653292836197493,
+       "standard error": 0.00026520832077511124,
+       "spread of one fold's gain": 0.004414568744861814,
+       "spread of the average gain": 0.0020542948192752808,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "2.5": {
+      "urgency": {
+       "gain": 0.35904258608765305,
+       "standard error": 0.00021397911372207347,
+       "spread of one fold's gain": 0.0031868299423941883,
+       "spread of the average gain": 0.0016574750877636271,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.24994204183120441,
+       "standard error": 6.13051775958314e-05,
+       "spread of one fold's gain": 0.0010295612571249767,
+       "spread of the average gain": 0.0004748678637298862,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.3282576249241409,
+       "standard error": 0.00013229016319266836,
+       "spread of one fold's gain": 0.0020971538019089707,
+       "spread of the average gain": 0.001024715197824532,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.2764768069159092,
+       "standard error": 9.053901412551556e-05,
+       "spread of one fold's gain": 0.001590535988919141,
+       "spread of the average gain": 0.0007013121877803197,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.5371519779780721,
+       "standard error": 0.00028757753109858987,
+       "spread of one fold's gain": 0.004583979276856083,
+       "spread of the average gain": 0.002227565977376568,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     },
+     "perfect": {
+      "urgency": {
+       "gain": 0.5109069614482425,
+       "standard error": 0.0,
+       "spread of one fold's gain": 4.556259157007654e-17,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.2808488765925896,
+       "standard error": 1.273513149771875e-17,
+       "spread of one fold's gain": 6.83438873551148e-17,
+       "spread of the average gain": 5.695323946259567e-17,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.3635082727032085,
+       "standard error": 1.273513149771875e-17,
+       "spread of one fold's gain": 7.973453524763394e-17,
+       "spread of the average gain": 5.695323946259567e-17,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.3076849320770214,
+       "standard error": 2.54702629954375e-17,
+       "spread of one fold's gain": 5.695323946259567e-17,
+       "spread of the average gain": 1.1390647892519134e-16,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.8533127291437205,
+       "standard error": 0.0,
+       "spread of one fold's gain": 1.1390647892519134e-16,
+       "spread of the average gain": 0.0,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      }
+     }
+    }
+   },
+   "cut-offs at the edge of the search": 0,
+   "needed for higher on all folds": {
+    "whether": {
+     "urgency": {
+      "0.2": {
+       "gain in ROC-AUC whether": 0.0022811785956896877,
+       "gain in urgency": 0.001119529804139478
+      },
+      "0.5": {
+       "gain in ROC-AUC whether": 0.00432462717872728,
+       "gain in urgency": 0.0022865379873342737
+      },
+      "0.8": {
+       "gain in ROC-AUC whether": 0.005922695914736097,
+       "gain in urgency": 0.003256495376586402
+      }
+     },
+     "ROC-AUC <30": {
+      "0.2": {
+       "gain in ROC-AUC whether": 0.00034915063611360054,
+       "gain in urgency": 0.0001203840890047538
+      },
+      "0.5": {
+       "gain in ROC-AUC whether": 0.0015589082090720322,
+       "gain in urgency": 0.0007269404497997196
+      },
+      "0.8": {
+       "gain in ROC-AUC whether": 0.004008959280256403,
+       "gain in urgency": 0.00209494146600052
+      }
+     },
+     "minus log loss": {
+      "0.2": {
+       "gain in ROC-AUC whether": 9.584527265863544e-05,
+       "gain in urgency": 3.304661266797163e-05
+      },
+      "0.5": {
+       "gain in ROC-AUC whether": 0.0002396131816465886,
+       "gain in urgency": 8.261653166992907e-05
+      },
+      "0.8": {
+       "gain in ROC-AUC whether": 0.0003833810906345418,
+       "gain in urgency": 0.0001321864506718865
+      }
+     }
+    },
+    "when": {
+     "urgency": {
+      "0.2": {
+       "gain in ROC-AUC when": 0.0026172040826514384,
+       "gain in urgency": 0.0007385358349568734
+      },
+      "0.5": {
+       "gain in ROC-AUC when": 0.006770274078300434,
+       "gain in urgency": 0.001960097220141525
+      },
+      "0.8": {
+       "gain in ROC-AUC when": 0.0157938836189135,
+       "gain in urgency": 0.00497367383894266
+      }
+     },
+     "ROC-AUC <30": {
+      "0.2": {
+       "gain in ROC-AUC when": 0.0004756059487561195,
+       "gain in urgency": 0.00010537735570759455
+      },
+      "0.5": {
+       "gain in ROC-AUC when": 0.0016928841451957482,
+       "gain in urgency": 0.0004515780061785001
+      },
+      "0.8": {
+       "gain in ROC-AUC when": 0.003967889174466752,
+       "gain in urgency": 0.0011422204320804927
+      }
+     },
+     "minus log loss": {
+      "0.2": {
+       "gain in ROC-AUC when": 0.0004161552051616045,
+       "gain in urgency": 9.220518624414522e-05
+      },
+      "0.5": {
+       "gain in ROC-AUC when": 0.0014060262335715682,
+       "gain in urgency": 0.0003625221282817635
+      },
+      "0.8": {
+       "gain in ROC-AUC when": 0.0031271737033166467,
+       "gain in urgency": 0.0008968573956621828
+      }
+     }
+    },
+    "both": {
+     "urgency": {
+      "0.2": {
+       "gain in ROC-AUC <30": 0.0016649846883414355,
+       "gain in urgency": 0.0011262085929817766
+      },
+      "0.5": {
+       "gain in ROC-AUC <30": 0.003494943007834487,
+       "gain in urgency": 0.002929751779861416
+      },
+      "0.8": {
+       "gain in ROC-AUC <30": 0.006198593493622567,
+       "gain in urgency": 0.005486591197229306
+      }
+     },
+     "ROC-AUC <30": {
+      "0.2": {
+       "gain in ROC-AUC <30": 0.00024791130231143854,
+       "gain in urgency": -1.2826102196526407e-05
+      },
+      "0.5": {
+       "gain in ROC-AUC <30": 0.0007752830523355167,
+       "gain in urgency": 0.00019802949420359353
+      },
+      "0.8": {
+       "gain in ROC-AUC <30": 0.0020801787851441973,
+       "gain in urgency": 0.0015593588390782616
+      }
+     },
+     "minus log loss": {
+      "0.2": {
+       "gain in ROC-AUC <30": 0.00013124716004723217,
+       "gain in urgency": -6.7902893981610395e-06
+      },
+      "0.5": {
+       "gain in ROC-AUC <30": 0.00032811790011808044,
+       "gain in urgency": -1.6975723495402598e-05
+      },
+      "0.8": {
+       "gain in ROC-AUC <30": 0.0005249886401889287,
+       "gain in urgency": -2.7161157592644158e-05
+      }
+     }
+    }
+   },
+   "average with evidence": {
+    "whether": {
+     "0.05": {
+      "urgency": 0.48923348665559646,
+      "ROC-AUC whether": 0.7195584658162096,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.6924860602937813,
+      "minus log loss": -0.8530251212683715
+     },
+     "0.1": {
+      "urgency": 0.4898199790015572,
+      "ROC-AUC whether": 0.7207100316164824,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.6929571821166572,
+      "minus log loss": -0.8522087879652345
+     },
+     "0.15": {
+      "urgency": 0.4908407113228407,
+      "ROC-AUC whether": 0.7225879346216884,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.6937161163549134,
+      "minus log loss": -0.8508664447659726
+     },
+     "0.2": {
+      "urgency": 0.4924034204499691,
+      "ROC-AUC whether": 0.7251626009185914,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.6947572291930956,
+      "minus log loss": -0.8490025403864088
+     },
+     "0.25": {
+      "urgency": 0.4942677901505728,
+      "ROC-AUC whether": 0.7283952223400482,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.696073341273662,
+      "minus log loss": -0.8466232179436076
+     },
+     "0.3": {
+      "urgency": 0.4963848769392312,
+      "ROC-AUC whether": 0.7322444388016341,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.6976528452922427,
+      "minus log loss": -0.8437362609352459
+     },
+     "0.4": {
+      "urgency": 0.5016232465080677,
+      "ROC-AUC whether": 0.7415794518891025,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.7015436057604878,
+      "minus log loss": -0.836478365193246
+     },
+     "0.5": {
+      "urgency": 0.5079476341675371,
+      "ROC-AUC whether": 0.7527277272620522,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.7063059114238354,
+      "minus log loss": -0.8273211060593714
+     },
+     "0.75": {
+      "urgency": 0.5268330205510275,
+      "ROC-AUC whether": 0.7857178606771166,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.7211154119046403,
+      "minus log loss": -0.7969032515816344
+     },
+     "1.0": {
+      "urgency": 0.5488076562806805,
+      "ROC-AUC whether": 0.8216085250685912,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.7383589421509363,
+      "minus log loss": -0.7575461880903767
+     },
+     "1.5": {
+      "urgency": 0.5939358783196586,
+      "ROC-AUC whether": 0.8881397651890738,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.773330306867064,
+      "minus log loss": -0.6621670146813392
+     },
+     "2.5": {
+      "urgency": 0.6675166522058233,
+      "ROC-AUC whether": 0.9690931652386148,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.8238060574493101,
+      "minus log loss": -0.4680721622151417
+     },
+     "perfect": {
+      "urgency": 0.7356611590798745,
+      "ROC-AUC whether": 1.0,
+      "ROC-AUC when": 0.6364917272967915,
+      "ROC-AUC <30": 0.8570501224655799,
+      "minus log loss": -0.24362715921887823
+     }
+    },
+    "when": {
+     "0.05": {
+      "urgency": 0.48927744892424585,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.6373240377071148,
+      "ROC-AUC <30": 0.6927082987885149,
+      "minus log loss": -0.8532000657620735
+     },
+     "0.1": {
+      "urgency": 0.4899898959474197,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.6396189010001081,
+      "ROC-AUC <30": 0.6937725273848572,
+      "minus log loss": -0.8528878581054168
+     },
+     "0.15": {
+      "urgency": 0.4910531357718991,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.6432620013750919,
+      "ROC-AUC <30": 0.6954944152252754,
+      "minus log loss": -0.8523769478726371
+     },
+     "0.2": {
+      "urgency": 0.49273598745843344,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.6480970220276733,
+      "ROC-AUC <30": 0.697845813168058,
+      "minus log loss": -0.8516687136840762
+     },
+     "0.25": {
+      "urgency": 0.494599002363607,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.6539610464709177,
+      "ROC-AUC <30": 0.7007879007952412,
+      "minus log loss": -0.8507650672123863
+     },
+     "0.3": {
+      "urgency": 0.4970187960518507,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.6606935914868437,
+      "ROC-AUC <30": 0.7042822065142719,
+      "minus log loss": -0.8496684462468402
+     },
+     "0.4": {
+      "urgency": 0.5021614874955243,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.6761473052362618,
+      "ROC-AUC <30": 0.7127229762215489,
+      "minus log loss": -0.8469086037317366
+     },
+     "0.5": {
+      "urgency": 0.5080740036053418,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.6934527514378062,
+      "ROC-AUC <30": 0.722766170082137,
+      "minus log loss": -0.8434187867791781
+     },
+     "0.75": {
+      "urgency": 0.5248602085866134,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.740415243227877,
+      "ROC-AUC <30": 0.7523445589820226,
+      "minus log loss": -0.8317608114481808
+     },
+     "1.0": {
+      "urgency": 0.5431213125725568,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.7875490736325708,
+      "ROC-AUC <30": 0.7844841304986858,
+      "minus log loss": -0.8165386167293546
+     },
+     "1.5": {
+      "urgency": 0.5795541215118227,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.8696699487360923,
+      "ROC-AUC <30": 0.8445615087031156,
+      "minus log loss": -0.7791291617626364
+     },
+     "2.5": {
+      "urgency": 0.6376976527921092,
+      "ROC-AUC whether": 0.7191511234074104,
+      "ROC-AUC when": 0.9647493522209324,
+      "ROC-AUC <30": 0.921282334128482,
+      "minus log loss": -0.7014013198705108
+     },
+     "perfect": {
+      "urgency": 0.6912397053335166,
+      "ROC-AUC whether": 0.7191511234074102,
+      "ROC-AUC when": 1.0,
+      "ROC-AUC <30": 0.9616211896427059,
+      "minus log loss": -0.6096855717011259
+     }
+    },
+    "both": {
+     "0.05": {
+      "urgency": 0.48906417982181544,
+      "ROC-AUC whether": 0.7195584658162096,
+      "ROC-AUC when": 0.6373240377071148,
+      "ROC-AUC <30": 0.6928728683531793,
+      "minus log loss": -0.8529124569985825
+     },
+     "0.1": {
+      "urgency": 0.4906523973908358,
+      "ROC-AUC whether": 0.7207100316164824,
+      "ROC-AUC when": 0.6396189010001081,
+      "ROC-AUC <30": 0.6943952467081228,
+      "minus log loss": -0.851783916038789
+     },
+     "0.15": {
+      "urgency": 0.49302774515486003,
+      "ROC-AUC whether": 0.7225879346216884,
+      "ROC-AUC when": 0.6432620013750919,
+      "ROC-AUC <30": 0.6968475046941192,
+      "minus log loss": -0.8499306626067473
+     },
+     "0.2": {
+      "urgency": 0.4961315143431138,
+      "ROC-AUC whether": 0.7251626009185914,
+      "ROC-AUC when": 0.6480970220276733,
+      "ROC-AUC <30": 0.7001798181390829,
+      "minus log loss": -0.8473585240386226
+     },
+     "0.25": {
+      "urgency": 0.4998636430318595,
+      "ROC-AUC whether": 0.7283952223400482,
+      "ROC-AUC when": 0.6539610464709177,
+      "ROC-AUC <30": 0.7043273455501464,
+      "minus log loss": -0.8440755551241317
+     },
+     "0.3": {
+      "urgency": 0.5042376335583904,
+      "ROC-AUC whether": 0.7322444388016341,
+      "ROC-AUC when": 0.6606935914868437,
+      "ROC-AUC <30": 0.7092119798300686,
+      "minus log loss": -0.8400919771502238
+     },
+     "0.4": {
+      "urgency": 0.5148210964707374,
+      "ROC-AUC whether": 0.7415794518891025,
+      "ROC-AUC when": 0.6761473052362618,
+      "ROC-AUC <30": 0.7208661804186034,
+      "minus log loss": -0.8300742388931203
+     },
+     "0.5": {
+      "urgency": 0.5271190281217294,
+      "ROC-AUC whether": 0.7527277272620522,
+      "ROC-AUC when": 0.6934527514378062,
+      "ROC-AUC <30": 0.7344783462729503,
+      "minus log loss": -0.8174271628066871
+     },
+     "0.75": {
+      "urgency": 0.5643130299709422,
+      "ROC-AUC whether": 0.7857178606771166,
+      "ROC-AUC when": 0.740415243227877,
+      "ROC-AUC <30": 0.7733212898363913,
+      "minus log loss": -0.7753513329979528
+     },
+     "1.0": {
+      "urgency": 0.6069901868642584,
+      "ROC-AUC whether": 0.8216085250685912,
+      "ROC-AUC when": 0.7875490736325708,
+      "ROC-AUC <30": 0.8138234542260674,
+      "minus log loss": -0.7207720747878689
+     },
+     "1.5": {
+      "urgency": 0.69570492285582,
+      "ROC-AUC whether": 0.8881397651890738,
+      "ROC-AUC when": 0.8696699487360923,
+      "ROC-AUC <30": 0.8855990947092073,
+      "minus log loss": -0.5879834464121132
+     },
+     "2.5": {
+      "urgency": 0.8481356246394106,
+      "ROC-AUC whether": 0.9690931652386148,
+      "ROC-AUC when": 0.9647493522209324,
+      "ROC-AUC <30": 0.9687918748388877,
+      "minus log loss": -0.3161607520537903
+     },
+     "perfect": {
+      "urgency": 1.0,
+      "ROC-AUC whether": 1.0,
+      "ROC-AUC when": 1.0,
+      "ROC-AUC <30": 1.0,
+      "minus log loss": -8.88141821370929e-10
+     }
+    }
+   }
+  },
+  "real average inside 95% of the repetitions": {
+   "urgency": [
+    0.4890930385517576,
+    0.4822041651526495,
+    0.49043356750431966,
+    true
+   ],
+   "ROC-AUC whether": [
+    0.7191511234074104,
+    0.714165038445281,
+    0.7202490973595443,
+    true
+   ],
+   "ROC-AUC when": [
+    0.6364917272967915,
+    0.6331272598607731,
+    0.6447125855546373,
+    true
+   ],
+   "ROC-AUC <30": [
+    0.6923150679229786,
+    0.6911390237779628,
+    0.7007152529817859,
+    true
+   ],
+   "minus log loss": [
+    -0.8533127300318624,
+    -0.8579099873386838,
+    -0.8503346082874343,
+    true
+   ]
+  },
+  "spread log-odds": {
+   "ROC-AUC if the chances are right": {
+    "whether": 0.7175153505381444,
+    "when": 0.6392830917247584
+   },
+   "whether": {
+    "0.005": {
+     "times": 1.0323190837434595,
+     "class shares": [
+      0.5387293462559457,
+      0.3492496608950938,
+      0.11202099284896036
+     ],
+     "average": {
+      "urgency": 0.4890898057131699,
+      "ROC-AUC whether": 0.7224248385456128,
+      "ROC-AUC when": 0.6399771121962008,
+      "ROC-AUC <30": 0.698739655683885,
+      "minus log loss": -0.8503115330582693
+     }
+    },
+    "0.01": {
+     "times": 1.0653392131216606,
+     "class shares": [
+      0.5387293462559458,
+      0.34916927345841575,
+      0.11210138028563839
+     ],
+     "average": {
+      "urgency": 0.4911507753622557,
+      "ROC-AUC whether": 0.7275188594758083,
+      "ROC-AUC when": 0.6390709283273126,
+      "ROC-AUC <30": 0.7000478507848129,
+      "minus log loss": -0.8460938652219383
+     }
+    },
+    "0.02": {
+     "times": 1.133612718455879,
+     "class shares": [
+      0.5387293462559458,
+      0.3490087890468752,
+      0.11226186469717893
+     ],
+     "average": {
+      "urgency": 0.49730481786114206,
+      "ROC-AUC whether": 0.7375679316382869,
+      "ROC-AUC when": 0.6394020464491935,
+      "ROC-AUC <30": 0.7059259934055757,
+      "minus log loss": -0.8380893839003006
+     }
+    },
+    "0.05": {
+     "times": 1.3590800509891778,
+     "class shares": [
+      0.5387293462559457,
+      0.3485316412544309,
+      0.11273901248962323
+     ],
+     "average": {
+      "urgency": 0.5142195476029051,
+      "ROC-AUC whether": 0.7673934138402806,
+      "ROC-AUC when": 0.6396871749532788,
+      "ROC-AUC <30": 0.7204881657085561,
+      "minus log loss": -0.8130523552618704
+     }
+    },
+    "0.1": {
+     "times": 1.830275688295842,
+     "class shares": [
+      0.5387293462559457,
+      0.3477589071495588,
+      0.11351174659449534
+     ],
+     "average": {
+      "urgency": 0.5440898490332007,
+      "ROC-AUC whether": 0.8173926188965875,
+      "ROC-AUC when": 0.6393927687366279,
+      "ROC-AUC <30": 0.7454603670930575,
+      "minus log loss": -0.7619129180392127
+     }
+    }
+   },
+   "when": {
+    "0.005": {
+     "times": 1.0388690955560378,
+     "class shares": [
+      0.5387293462559457,
+      0.34933009872374654,
+      0.1119405550203077
+     ],
+     "average": {
+      "urgency": 0.4876303210862826,
+      "ROC-AUC whether": 0.7175316769698015,
+      "ROC-AUC when": 0.6441052107916722,
+      "ROC-AUC <30": 0.6993884539551299,
+      "minus log loss": -0.8524133914391406
+     }
+    },
+    "0.01": {
+     "times": 1.0781400210680658,
+     "class shares": [
+      0.5387293462559457,
+      0.34933009872374654,
+      0.1119405550203077
+     ],
+     "average": {
+      "urgency": 0.48962954696102434,
+      "ROC-AUC whether": 0.7176597656051077,
+      "ROC-AUC when": 0.6492072142946761,
+      "ROC-AUC <30": 0.7025575676441893,
+      "minus log loss": -0.8514587992329177
+     }
+    },
+    "0.02": {
+     "times": 1.1579821123768852,
+     "class shares": [
+      0.5387293462559457,
+      0.3493300987237466,
+      0.11194055502030766
+     ],
+     "average": {
+      "urgency": 0.4930058255897281,
+      "ROC-AUC whether": 0.7173555997494195,
+      "ROC-AUC when": 0.6589902008341961,
+      "ROC-AUC <30": 0.7086084087607406,
+      "minus log loss": -0.849748240833792
+     }
+    },
+    "0.05": {
+     "times": 1.4097704895511924,
+     "class shares": [
+      0.5387293462559457,
+      0.34933009872374654,
+      0.11194055502030767
+     ],
+     "average": {
+      "urgency": 0.5040403171414036,
+      "ROC-AUC whether": 0.7175244421745098,
+      "ROC-AUC when": 0.6892554777324239,
+      "ROC-AUC <30": 0.7279299046290209,
+      "minus log loss": -0.8432669438735247
+     }
+    },
+    "0.1": {
+     "times": 1.8853963777282843,
+     "class shares": [
+      0.5387293462559457,
+      0.34933009872374654,
+      0.11194055502030767
+     ],
+     "average": {
+      "urgency": 0.5226702079794977,
+      "ROC-AUC whether": 0.7176054730588324,
+      "ROC-AUC when": 0.7389132302871164,
+      "ROC-AUC <30": 0.7615673951698777,
+      "minus log loss": -0.8303227918208391
+     }
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

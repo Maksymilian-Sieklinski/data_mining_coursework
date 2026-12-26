@@ -1,0 +1,2608 @@
+{
+ "name": "rule_of_all_five_folds__by_how_often_it_sees_true_gains_between_models_that_differ_like_real_ones",
+ "kind": "exploration",
+ "script": "explorations/rule_of_all_five_folds__by_how_often_it_sees_true_gains_between_models_that_differ_like_real_ones.py",
+ "motivated_by": "models_already_trained__by_whether_added_knowledge_predicts_their_urgency: the curve holds for real models (slope 1.03, average error 0.0018), but three things are open. Real pairs with small gaps differ more from fold to fold\n(0.0025 to 0.003) than models that only gain evidence (0.0015 to 0.002), so the needed gain found in urgency_score__by_added_knowledge_of_whether_and_when_patients_return is too small for real comparisons. Real gaps are 0.0018 larger than\npredicted, always in the same direction. And the straight line through real models gives when more weight than whether, the opposite of the curve, although their ROC-AUCs are correlated 0.80. More models would not settle these.",
+ "mode": "FOCUS",
+ "question": "(1) Two models each get their own evidence, so that their log-odds differ as much as those of real tied models, and one truly knows more. How often is it higher on all 5 folds, and how often is one of two equal models?\n(2) Why did the told model not gain urgency? Reasons that can fail: the expected gain is smaller than chance moves the difference; cut-offs chosen anew hide it (then it appears with common cut-offs);\nthe ranking improves far from the cut-off (then F2 of <30 improves for other shares of patients called <30, but not near the share used).\n(3) If a weaker real model takes over only the best model's answer to whether, or only to when, which closes more of the gap? No evidence is needed for this.\n(4) Where do the extra 0.0018 come from: from evidence being spread evenly (then evidence for one patient in five closes the difference), or from the joined models scoring above what their own chances promise (then weaker models do not)?\nExpected: (1) a true gain of 0.001 passes in fewer than 1 in 5 repetitions, equal models in about 1 in 16, counting both directions, and 80% needs about 0.005. (2) The first reason. (3) Whether closes more. (4) No expectation.",
+ "machine": "pc",
+ "seconds": 616.1,
+ "peak_memory_gb": 1.26,
+ "findings": {
+  "models": 74,
+  "1. how often the rule sees a true gain": {
+   "the told model": {
+    "spread of the difference in log-odds, whether and when": [
+     0.03780537711549369,
+     0.07948542390747168
+    ],
+    "patients given another class with the same cut-offs, real and simulated": [
+     0.03576848748212121,
+     0.04452679906975728
+    ],
+    "spread of the real gap over the folds, urgency": 0.0006082088932637391,
+    "true advantage": {
+     "0.0": {
+      "urgency": {
+       "gain": -5.7493332432534184e-05,
+       "standard error": 7.850146664002641e-05,
+       "spread of one fold's gain": 0.0018713743657646088,
+       "spread of the average gain": 0.0011101783878850443,
+       "higher on all folds": 0.055,
+       "higher on average": 0.5,
+       "lower on all folds": 0.09
+      },
+      "ROC-AUC whether": {
+       "gain": -3.0628221620307984e-06,
+       "standard error": 6.582627771287297e-06,
+       "spread of one fold's gain": 0.0002075001857687789,
+       "spread of the average gain": 9.309241470208276e-05,
+       "higher on all folds": 0.02,
+       "higher on average": 0.44,
+       "lower on all folds": 0.04
+      },
+      "ROC-AUC when": {
+       "gain": -1.979153318341198e-05,
+       "standard error": 3.973522785176425e-05,
+       "spread of one fold's gain": 0.0012656660366255265,
+       "spread of the average gain": 0.0005619409813195015,
+       "higher on all folds": 0.035,
+       "higher on average": 0.495,
+       "lower on all folds": 0.03
+      },
+      "ROC-AUC <30": {
+       "gain": -2.220078688846816e-05,
+       "standard error": 2.1389147606778164e-05,
+       "spread of one fold's gain": 0.0006765187412664543,
+       "spread of the average gain": 0.0003024882263310571,
+       "higher on all folds": 0.045,
+       "higher on average": 0.465,
+       "lower on all folds": 0.015
+      },
+      "minus log loss": {
+       "gain": -7.97280118837862e-06,
+       "standard error": 6.471895108886247e-06,
+       "spread of one fold's gain": 0.00021024949150333082,
+       "spread of the average gain": 9.152641837243029e-05,
+       "higher on all folds": 0.02,
+       "higher on average": 0.465,
+       "lower on all folds": 0.04
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": -0.0001049825050177467,
+       "spread of one fold's gain": 0.001704388635059871,
+       "spread of the average gain": 0.0007852291688799729,
+       "higher on all folds": 0.035
+      }
+     },
+     "0.05": {
+      "urgency": {
+       "gain": 0.0004411445294110696,
+       "standard error": 7.582168294148547e-05,
+       "spread of one fold's gain": 0.0019624518456198012,
+       "spread of the average gain": 0.001072280523378015,
+       "higher on all folds": 0.1,
+       "higher on average": 0.64,
+       "lower on all folds": 0.02
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0003990629705287733,
+       "standard error": 8.695440149926943e-06,
+       "spread of one fold's gain": 0.00027655721875735286,
+       "spread of the average gain": 0.00012297209390830222,
+       "higher on all folds": 0.695,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0006768000725850677,
+       "standard error": 4.017025563677687e-05,
+       "spread of one fold's gain": 0.0012634232735183773,
+       "spread of the average gain": 0.0005680932032552412,
+       "higher on all folds": 0.195,
+       "higher on average": 0.89,
+       "lower on all folds": 0.005
+      },
+      "ROC-AUC <30": {
+       "gain": 0.00045868810472649403,
+       "standard error": 2.2484748089899228e-05,
+       "spread of one fold's gain": 0.0007051767252818691,
+       "spread of the average gain": 0.00031798235695278034,
+       "higher on all folds": 0.215,
+       "higher on average": 0.925,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.000361342404773351,
+       "standard error": 7.496777317993685e-06,
+       "spread of one fold's gain": 0.0002389326456339672,
+       "spread of the average gain": 0.00010602044157197667,
+       "higher on all folds": 0.725,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0005051238933891252,
+       "spread of one fold's gain": 0.0017182197492521191,
+       "spread of the average gain": 0.0007424767203423885,
+       "higher on all folds": 0.065
+      }
+     },
+     "0.075": {
+      "urgency": {
+       "gain": 0.0010674577352066889,
+       "standard error": 7.667724408599378e-05,
+       "spread of one fold's gain": 0.0020068829897721993,
+       "spread of the average gain": 0.001084379985118046,
+       "higher on all folds": 0.23,
+       "higher on average": 0.835,
+       "lower on all folds": 0.01
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0008923516198768876,
+       "standard error": 1.3014093370336967e-05,
+       "spread of one fold's gain": 0.0004136828064640515,
+       "spread of the average gain": 0.00018404707346320322,
+       "higher on all folds": 0.915,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0015523510941187703,
+       "standard error": 4.0347492506698203e-05,
+       "spread of one fold's gain": 0.0012553875592889428,
+       "spread of the average gain": 0.0005705997111071943,
+       "higher on all folds": 0.585,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0010597820841098968,
+       "standard error": 2.4576772914564412e-05,
+       "spread of one fold's gain": 0.000766865156179159,
+       "spread of the average gain": 0.0003475680557514073,
+       "higher on all folds": 0.645,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0008196519211943786,
+       "standard error": 9.819310590230808e-06,
+       "spread of one fold's gain": 0.0003075438120606993,
+       "spread of the average gain": 0.0001388660220985817,
+       "higher on all folds": 0.995,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0010979346443677639,
+       "spread of one fold's gain": 0.0018598683823720773,
+       "spread of the average gain": 0.0007496373881553684,
+       "higher on all folds": 0.18
+      }
+     },
+     "0.1": {
+      "urgency": {
+       "gain": 0.0018936204628099734,
+       "standard error": 8.271175772096175e-05,
+       "spread of one fold's gain": 0.0022341689379783407,
+       "spread of the average gain": 0.0011697208953670168,
+       "higher on all folds": 0.39,
+       "higher on average": 0.945,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.001578790209339293,
+       "standard error": 1.733792901499215e-05,
+       "spread of one fold's gain": 0.0005499486108517218,
+       "spread of the average gain": 0.00024519534356463895,
+       "higher on all folds": 0.985,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.002753765860479325,
+       "standard error": 4.9987589617142776e-05,
+       "spread of one fold's gain": 0.001555078401277219,
+       "spread of the average gain": 0.0007069312718690383,
+       "higher on all folds": 0.815,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.001892354464009877,
+       "standard error": 3.116331920783878e-05,
+       "spread of one fold's gain": 0.0009739121203614287,
+       "spread of the average gain": 0.00044071588672287573,
+       "higher on all folds": 0.885,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0014591176601286087,
+       "standard error": 1.2955433239510399e-05,
+       "spread of one fold's gain": 0.00040352560329058476,
+       "spread of the average gain": 0.00018321749393734809,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0019377544575632402,
+       "spread of one fold's gain": 0.002069174175024552,
+       "spread of the average gain": 0.0008365761253634659,
+       "higher on all folds": 0.38
+      }
+     },
+     "0.125": {
+      "urgency": {
+       "gain": 0.0029784236985271623,
+       "standard error": 8.94104102737817e-05,
+       "spread of one fold's gain": 0.0024462963826231946,
+       "spread of the average gain": 0.001264454148265248,
+       "higher on all folds": 0.585,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.002454922915607179,
+       "standard error": 2.1623557254594627e-05,
+       "spread of one fold's gain": 0.0006837889827846125,
+       "spread of the average gain": 0.0003058032793619885,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.004268921126855653,
+       "standard error": 6.14378887895879e-05,
+       "spread of one fold's gain": 0.0019119595242546796,
+       "spread of the average gain": 0.0008688629556980515,
+       "higher on all folds": 0.95,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0029478854214541154,
+       "standard error": 3.8711147626771446e-05,
+       "spread of one fold's gain": 0.0012078814199081374,
+       "spread of the average gain": 0.0005474582998880723,
+       "higher on all folds": 0.96,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.002278600090813221,
+       "standard error": 1.6180438641841587e-05,
+       "spread of one fold's gain": 0.0005039232716904965,
+       "spread of the average gain": 0.00022882595772438075,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0029195364913929818,
+       "spread of one fold's gain": 0.0022641314472626314,
+       "spread of the average gain": 0.0008986523180158917,
+       "higher on all folds": 0.61
+      }
+     },
+     "0.15": {
+      "urgency": {
+       "gain": 0.00430694640830971,
+       "standard error": 8.822415255329037e-05,
+       "spread of one fold's gain": 0.00260987600361979,
+       "spread of the average gain": 0.0012476779306973616,
+       "higher on all folds": 0.78,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.003517488663473293,
+       "standard error": 2.5872474313849772e-05,
+       "spread of one fold's gain": 0.0008154128310777908,
+       "spread of the average gain": 0.00036589204066795884,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.006091078139848003,
+       "standard error": 7.241388549148805e-05,
+       "spread of one fold's gain": 0.0022557175751544826,
+       "spread of the average gain": 0.001024086989661947,
+       "higher on all folds": 0.975,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.004225936534376242,
+       "standard error": 4.6010948965123e-05,
+       "spread of one fold's gain": 0.0014386251317685696,
+       "spread of the average gain": 0.0006506930804413328,
+       "higher on all folds": 0.985,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.003278876704168769,
+       "standard error": 1.9396449885545072e-05,
+       "spread of one fold's gain": 0.000604019563736895,
+       "spread of the average gain": 0.0002743072249002791,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.004114531274240201,
+       "spread of one fold's gain": 0.00244223863467839,
+       "spread of the average gain": 0.0010404403101712165,
+       "higher on all folds": 0.775
+      }
+     },
+     "0.175": {
+      "urgency": {
+       "gain": 0.005708150009199728,
+       "standard error": 9.784627938613396e-05,
+       "spread of one fold's gain": 0.0027237742490381295,
+       "spread of the average gain": 0.0013837553533561765,
+       "higher on all folds": 0.91,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0047606349018378576,
+       "standard error": 3.001631949698722e-05,
+       "spread of one fold's gain": 0.0009440127658277767,
+       "spread of the average gain": 0.00042449486125163287,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.008203404210138382,
+       "standard error": 8.285037890311402e-05,
+       "spread of one fold's gain": 0.0025822003816386983,
+       "spread of the average gain": 0.001171681294925336,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0057200691691394094,
+       "standard error": 5.318552383269837e-05,
+       "spread of one fold's gain": 0.0016636733425539993,
+       "spread of the average gain": 0.0007521568912611951,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.004459154236927411,
+       "standard error": 2.2601757124437007e-05,
+       "spread of one fold's gain": 0.0007037611607614377,
+       "spread of the average gain": 0.0003196371145884154,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0055535541112880435,
+       "spread of one fold's gain": 0.0026258366478895696,
+       "spread of the average gain": 0.001171647206965019,
+       "higher on all folds": 0.915
+      }
+     },
+     "0.2": {
+      "urgency": {
+       "gain": 0.0073844750819212395,
+       "standard error": 9.729259061789185e-05,
+       "spread of one fold's gain": 0.0028491171331489753,
+       "spread of the average gain": 0.00137592501170236,
+       "higher on all folds": 0.98,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.006179861862045449,
+       "standard error": 3.4158174318820955e-05,
+       "spread of one fold's gain": 0.00107081438771233,
+       "spread of the average gain": 0.00048306953387580953,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.010585693752079668,
+       "standard error": 9.271321989044978e-05,
+       "spread of one fold's gain": 0.002890261282967686,
+       "spread of the average gain": 0.0013111629298035309,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.007423247268075318,
+       "standard error": 6.020471542476204e-05,
+       "spread of one fold's gain": 0.0018820051582583576,
+       "spread of the average gain": 0.0008514232507251116,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0058184990019296565,
+       "standard error": 2.5794664749681306e-05,
+       "spread of one fold's gain": 0.0008030952873595441,
+       "spread of the average gain": 0.000364791647258665,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.007180459396315081,
+       "spread of one fold's gain": 0.00278544943622498,
+       "spread of the average gain": 0.0012599831299825537,
+       "higher on all folds": 0.975
+      }
+     },
+     "0.25": {
+      "urgency": {
+       "gain": 0.011200100292889176,
+       "standard error": 0.00011575338465337796,
+       "spread of one fold's gain": 0.0031292743039302304,
+       "spread of the average gain": 0.001637000064673968,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.009521992677949422,
+       "standard error": 4.2180100080996705e-05,
+       "spread of one fold's gain": 0.001312812518790034,
+       "spread of the average gain": 0.0005965166959680003,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.01609414403883011,
+       "standard error": 0.00011069300433084492,
+       "spread of one fold's gain": 0.0034541528781635716,
+       "spread of the average gain": 0.0015654354798450463,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.011420836805096628,
+       "standard error": 7.3531057816787e-05,
+       "spread of one fold's gain": 0.002299311275702441,
+       "spread of the average gain": 0.0010398861922014037,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.009069964639584552,
+       "standard error": 3.2136586472614835e-05,
+       "spread of one fold's gain": 0.001000333427139548,
+       "spread of the average gain": 0.0004544799643794765,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.011000325047779286,
+       "spread of one fold's gain": 0.003080145180987875,
+       "spread of the average gain": 0.0014176014804969655,
+       "higher on all folds": 1.0
+      }
+     },
+     "0.3": {
+      "urgency": {
+       "gain": 0.015716224603095057,
+       "standard error": 0.00011630322508415062,
+       "spread of one fold's gain": 0.0033565141282784713,
+       "spread of the average gain": 0.0016447759826173655,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.013489039151992092,
+       "standard error": 4.985085417294138e-05,
+       "spread of one fold's gain": 0.0015389319491388926,
+       "spread of the average gain": 0.000704997540672571,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.022469239897863924,
+       "standard error": 0.00012645445332389155,
+       "spread of one fold's gain": 0.003950494233453225,
+       "spread of the average gain": 0.0017883360291312295,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.01614512242702555,
+       "standard error": 8.588439691729853e-05,
+       "spread of one fold's gain": 0.0026879984758405155,
+       "spread of the average gain": 0.0012145887891667762,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.013023071813148301,
+       "standard error": 3.8409037667030225e-05,
+       "spread of one fold's gain": 0.0011953269072537875,
+       "spread of the average gain": 0.000543185819864132,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.015452673298172601,
+       "spread of one fold's gain": 0.003329803283380479,
+       "spread of the average gain": 0.001522726408229486,
+       "higher on all folds": 1.0
+      }
+     }
+    },
+    "true gain in urgency and in ROC-AUC <30 needed to pass": {
+     "urgency, 0.5": [
+      0.002505560749624798,
+      0.0024877821835938064
+     ],
+     "urgency, 0.8": [
+      0.00452251619306202,
+      0.004455803093570575
+     ],
+     "ROC-AUC <30, 0.5": [
+      0.0008562590960430499,
+      0.0008570876026899122
+     ],
+     "ROC-AUC <30, 0.8": [
+      0.001601021163450477,
+      0.0015974850794619674
+     ],
+     "minus log loss, 0.5": [
+      0.00028200478626949394,
+      0.0003052129265515061
+     ],
+     "minus log loss, 0.8": [
+      0.0006151204199098529,
+      0.0006256586545552172
+     ]
+    }
+   },
+   "the join of three models": {
+    "spread of the difference in log-odds, whether and when": [
+     0.15277733101859622,
+     0.13610970165938321
+    ],
+    "patients given another class with the same cut-offs, real and simulated": [
+     0.0720828920503554,
+     0.10616509624518226
+    ],
+    "spread of the real gap over the folds, urgency": 0.0019022508966612694,
+    "true advantage": {
+     "0.0": {
+      "urgency": {
+       "gain": -5.878097568509599e-05,
+       "standard error": 9.397322603987213e-05,
+       "spread of one fold's gain": 0.0025039656382885586,
+       "spread of the average gain": 0.0013289821076553966,
+       "higher on all folds": 0.03,
+       "higher on average": 0.48,
+       "lower on all folds": 0.035
+      },
+      "ROC-AUC whether": {
+       "gain": 8.684276746905972e-06,
+       "standard error": 2.3745238897683337e-05,
+       "spread of one fold's gain": 0.0008037339740251112,
+       "spread of the average gain": 0.00033580838890892936,
+       "higher on all folds": 0.015,
+       "higher on average": 0.555,
+       "lower on all folds": 0.01
+      },
+      "ROC-AUC when": {
+       "gain": -6.458707161996435e-05,
+       "standard error": 7.383419058966736e-05,
+       "spread of one fold's gain": 0.002217348589458671,
+       "spread of the average gain": 0.0010441731369874754,
+       "higher on all folds": 0.035,
+       "higher on average": 0.49,
+       "lower on all folds": 0.03
+      },
+      "ROC-AUC <30": {
+       "gain": -3.436625313395325e-05,
+       "standard error": 4.582271057177757e-05,
+       "spread of one fold's gain": 0.0013765242189862457,
+       "spread of the average gain": 0.0006480309875530484,
+       "higher on all folds": 0.04,
+       "higher on average": 0.48,
+       "lower on all folds": 0.05
+      },
+      "minus log loss": {
+       "gain": -5.5679448339976955e-06,
+       "standard error": 1.884125610869221e-05,
+       "spread of one fold's gain": 0.0006113183523589997,
+       "spread of the average gain": 0.0002664555992105745,
+       "higher on all folds": 0.03,
+       "higher on average": 0.505,
+       "lower on all folds": 0.025
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 1.4408927958989792e-05,
+       "spread of one fold's gain": 0.002393730753703701,
+       "spread of the average gain": 0.000994001520823843,
+       "higher on all folds": 0.03
+      }
+     },
+     "0.05": {
+      "urgency": {
+       "gain": 0.00047835473801614983,
+       "standard error": 9.511601422648951e-05,
+       "spread of one fold's gain": 0.002475537284291725,
+       "spread of the average gain": 0.0013451435731797372,
+       "higher on all folds": 0.085,
+       "higher on average": 0.595,
+       "lower on all folds": 0.03
+      },
+      "ROC-AUC whether": {
+       "gain": 0.00039876309076802597,
+       "standard error": 2.3904483500459108e-05,
+       "spread of one fold's gain": 0.0008042925166368007,
+       "spread of the average gain": 0.0003380604476787315,
+       "higher on all folds": 0.16,
+       "higher on average": 0.88,
+       "lower on all folds": 0.005
+      },
+      "ROC-AUC when": {
+       "gain": 0.0006215994085632964,
+       "standard error": 7.322019849060375e-05,
+       "spread of one fold's gain": 0.002212046029079296,
+       "spread of the average gain": 0.0010354899774506184,
+       "higher on all folds": 0.115,
+       "higher on average": 0.715,
+       "lower on all folds": 0.01
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0004360513897872579,
+       "standard error": 4.561820897868983e-05,
+       "spread of one fold's gain": 0.0013727416758753561,
+       "spread of the average gain": 0.0006451388982883326,
+       "higher on all folds": 0.085,
+       "higher on average": 0.76,
+       "lower on all folds": 0.005
+      },
+      "minus log loss": {
+       "gain": 0.0003586762549269963,
+       "standard error": 1.88026126630109e-05,
+       "spread of one fold's gain": 0.0006095129854025024,
+       "spread of the average gain": 0.00026590909836078115,
+       "higher on all folds": 0.18,
+       "higher on average": 0.91,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0005116137934756868,
+       "spread of one fold's gain": 0.0023746197601458787,
+       "spread of the average gain": 0.0010485830472427042,
+       "higher on all folds": 0.075
+      }
+     },
+     "0.075": {
+      "urgency": {
+       "gain": 0.0010448208300455613,
+       "standard error": 9.520279823384902e-05,
+       "spread of one fold's gain": 0.0025041501446975228,
+       "spread of the average gain": 0.0013463708843817863,
+       "higher on all folds": 0.175,
+       "higher on average": 0.795,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0008863425204970155,
+       "standard error": 2.409788800187331e-05,
+       "spread of one fold's gain": 0.0008049403270440527,
+       "spread of the average gain": 0.00034079560036797123,
+       "higher on all folds": 0.505,
+       "higher on average": 0.99,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0014778658340166332,
+       "standard error": 7.225536698550605e-05,
+       "spread of one fold's gain": 0.0022009452000519977,
+       "spread of the average gain": 0.0010218451994514783,
+       "higher on all folds": 0.28,
+       "higher on average": 0.93,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0010236195271015225,
+       "standard error": 4.525008741907104e-05,
+       "spread of one fold's gain": 0.0013677845412029606,
+       "spread of the average gain": 0.0006399328732661843,
+       "higher on all folds": 0.325,
+       "higher on average": 0.94,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0008140249541297131,
+       "standard error": 1.875651477206888e-05,
+       "spread of one fold's gain": 0.0006069711660272725,
+       "spread of the average gain": 0.0002652571757351111,
+       "higher on all folds": 0.645,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0011116357761467878,
+       "spread of one fold's gain": 0.0023494413318985857,
+       "spread of the average gain": 0.0010658050172171736,
+       "higher on all folds": 0.14
+      }
+     },
+     "0.1": {
+      "urgency": {
+       "gain": 0.0018388929577041685,
+       "standard error": 9.420039649486397e-05,
+       "spread of one fold's gain": 0.0024998604834760773,
+       "spread of the average gain": 0.001332194783039596,
+       "higher on all folds": 0.315,
+       "higher on average": 0.905,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.001568656401960048,
+       "standard error": 2.4461439117827744e-05,
+       "spread of one fold's gain": 0.000804946513396753,
+       "spread of the average gain": 0.00034593698955595755,
+       "higher on all folds": 0.855,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.002678124276672354,
+       "standard error": 7.078569384280318e-05,
+       "spread of one fold's gain": 0.0021856215944274556,
+       "spread of the average gain": 0.0010010608825448196,
+       "higher on all folds": 0.55,
+       "higher on average": 0.995,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0018475212003604587,
+       "standard error": 4.475940667777476e-05,
+       "spread of one fold's gain": 0.001361373369877822,
+       "spread of the average gain": 0.0006329935996748194,
+       "higher on all folds": 0.64,
+       "higher on average": 0.995,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0014516009554093824,
+       "standard error": 1.8693987265140573e-05,
+       "spread of one fold's gain": 0.0006027984681046738,
+       "spread of the average gain": 0.00026437290325191724,
+       "higher on all folds": 0.955,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0019191797433016898,
+       "spread of one fold's gain": 0.002343949979215683,
+       "spread of the average gain": 0.0010536030568997275,
+       "higher on all folds": 0.3
+      }
+     },
+     "0.125": {
+      "urgency": {
+       "gain": 0.0029248108747048484,
+       "standard error": 9.34357241537873e-05,
+       "spread of one fold's gain": 0.0024832035862098092,
+       "spread of the average gain": 0.0013213806830843738,
+       "higher on all folds": 0.55,
+       "higher on average": 0.985,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0024462772614268777,
+       "standard error": 2.5056301558013368e-05,
+       "spread of one fold's gain": 0.0008050148542493405,
+       "spread of the average gain": 0.0003543496148625262,
+       "higher on all folds": 0.985,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.004224270261454141,
+       "standard error": 6.888948333328031e-05,
+       "spread of one fold's gain": 0.002161826769006868,
+       "spread of the average gain": 0.0009742444163480031,
+       "higher on all folds": 0.84,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.002908208560277359,
+       "standard error": 4.419399142363487e-05,
+       "spread of one fold's gain": 0.0013535980755537713,
+       "spread of the average gain": 0.0006249974204670468,
+       "higher on all folds": 0.935,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.0022716118455881978,
+       "standard error": 1.8598839132570643e-05,
+       "spread of one fold's gain": 0.0005957876784315735,
+       "spread of the average gain": 0.00026302730545676854,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0029263558068877444,
+       "spread of one fold's gain": 0.002368984062557463,
+       "spread of the average gain": 0.0010771823859974424,
+       "higher on all folds": 0.585
+      }
+     },
+     "0.15": {
+      "urgency": {
+       "gain": 0.004133207676992723,
+       "standard error": 9.316837099845638e-05,
+       "spread of one fold's gain": 0.0025612974763098944,
+       "spread of the average gain": 0.0013175997385022516,
+       "higher on all folds": 0.75,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.0035179759892140657,
+       "standard error": 2.627936694712468e-05,
+       "spread of one fold's gain": 0.000802548817607774,
+       "spread of the average gain": 0.0003716463714720296,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.006076905445060561,
+       "standard error": 7.433213519357653e-05,
+       "spread of one fold's gain": 0.0023439311402390084,
+       "spread of the average gain": 0.0010512151371090638,
+       "higher on all folds": 0.985,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.0041886984316203205,
+       "standard error": 4.652935470746838e-05,
+       "spread of one fold's gain": 0.0014355740679263475,
+       "spread of the average gain": 0.000658024444757702,
+       "higher on all folds": 0.995,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.00327259812611813,
+       "standard error": 1.9213164625868893e-05,
+       "spread of one fold's gain": 0.0006013262042033546,
+       "spread of the average gain": 0.00027171517990010784,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.004101285127553081,
+       "spread of one fold's gain": 0.00245366329746977,
+       "spread of the average gain": 0.0011175370942961295,
+       "higher on all folds": 0.77
+      }
+     },
+     "0.175": {
+      "urgency": {
+       "gain": 0.0056121457651196315,
+       "standard error": 9.32275009421863e-05,
+       "spread of one fold's gain": 0.002679223506453729,
+       "spread of the average gain": 0.0013184359621859036,
+       "higher on all folds": 0.915,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.004763732191138336,
+       "standard error": 3.0402035080418877e-05,
+       "spread of one fold's gain": 0.0009108880588532982,
+       "spread of the average gain": 0.0004299497033447099,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.008192421442385701,
+       "standard error": 8.546855746107096e-05,
+       "spread of one fold's gain": 0.0026843376886321172,
+       "spread of the average gain": 0.0012087079311791074,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.005674042411667236,
+       "standard error": 5.353854302982263e-05,
+       "spread of one fold's gain": 0.0016508134721649136,
+       "spread of the average gain": 0.000757149336624707,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.004451188688977924,
+       "standard error": 2.233173299105608e-05,
+       "spread of one fold's gain": 0.0006897333291868554,
+       "spread of the average gain": 0.0003158183966724619,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0055331306608614895,
+       "spread of one fold's gain": 0.0026083732727672938,
+       "spread of the average gain": 0.001198591900111425,
+       "higher on all folds": 0.915
+      }
+     },
+     "0.2": {
+      "urgency": {
+       "gain": 0.007187629114078146,
+       "standard error": 0.00010053696559095173,
+       "spread of one fold's gain": 0.00282930739767999,
+       "spread of the average gain": 0.0014218074025856113,
+       "higher on all folds": 0.975,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.006182940641202069,
+       "standard error": 3.4408511251378214e-05,
+       "spread of one fold's gain": 0.001032507579165919,
+       "spread of the average gain": 0.00048660983272766307,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.0105805503861224,
+       "standard error": 9.613349139665692e-05,
+       "spread of one fold's gain": 0.0030065788435073024,
+       "spread of the average gain": 0.0013595328733142947,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.007373968323539081,
+       "standard error": 6.076797629694672e-05,
+       "spread of one fold's gain": 0.0018703944130641337,
+       "spread of the average gain": 0.0008593889623710882,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.005809481704860323,
+       "standard error": 2.545966093388904e-05,
+       "spread of one fold's gain": 0.0007873378483822822,
+       "spread of the average gain": 0.0003600539778612634,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.0071428281990743815,
+       "spread of one fold's gain": 0.002791106031317694,
+       "spread of the average gain": 0.0012343886716948591,
+       "higher on all folds": 0.97
+      }
+     },
+     "0.25": {
+      "urgency": {
+       "gain": 0.011060398065858193,
+       "standard error": 0.00011078016594565408,
+       "spread of one fold's gain": 0.0031252947002147714,
+       "spread of the average gain": 0.001566668131222861,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.009526533091500429,
+       "standard error": 4.209893995351814e-05,
+       "spread of one fold's gain": 0.0012662113674525972,
+       "spread of the average gain": 0.0005953689184379591,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.016099870251577126,
+       "standard error": 0.00011581700329639559,
+       "spread of one fold's gain": 0.0035989974323047116,
+       "spread of the average gain": 0.001637899768151721,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.011369008204159868,
+       "standard error": 7.463492190657181e-05,
+       "spread of one fold's gain": 0.002289655911092908,
+       "spread of the average gain": 0.0010554971878693068,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.009058921778743708,
+       "standard error": 3.165283520214979e-05,
+       "spread of one fold's gain": 0.0009813526868148775,
+       "spread of the average gain": 0.00044763868830440765,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.010960059220200286,
+       "spread of one fold's gain": 0.003043415637663776,
+       "spread of the average gain": 0.0013628419321265598,
+       "higher on all folds": 1.0
+      }
+     },
+     "0.3": {
+      "urgency": {
+       "gain": 0.015670259216069574,
+       "standard error": 0.00012185585205085491,
+       "spread of one fold's gain": 0.003417922386617361,
+       "spread of the average gain": 0.0017233019862484835,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC whether": {
+       "gain": 0.013495183035877429,
+       "standard error": 4.926078944890596e-05,
+       "spread of one fold's gain": 0.0014849372100238967,
+       "spread of the average gain": 0.0006966527653184827,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC when": {
+       "gain": 0.022489066832713036,
+       "standard error": 0.0001332721253975789,
+       "spread of one fold's gain": 0.004118926927999687,
+       "spread of the average gain": 0.0018847524722354393,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "ROC-AUC <30": {
+       "gain": 0.01609438765770889,
+       "standard error": 8.761926137715145e-05,
+       "spread of one fold's gain": 0.0026799787052638894,
+       "spread of the average gain": 0.001239123477646807,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "minus log loss": {
+       "gain": 0.01301011689379444,
+       "standard error": 3.775256058944816e-05,
+       "spread of one fold's gain": 0.0011734552319658683,
+       "spread of the average gain": 0.000533901831999096,
+       "higher on all folds": 1.0,
+       "higher on average": 1.0,
+       "lower on all folds": 0.0
+      },
+      "urgency with the same fixed cut-offs": {
+       "gain": 0.015410255449643497,
+       "spread of one fold's gain": 0.0033782710403737217,
+       "spread of the average gain": 0.0015600813566864,
+       "higher on all folds": 1.0
+      }
+     }
+    },
+    "true gain in urgency and in ROC-AUC <30 needed to pass": {
+     "urgency, 0.5": [
+      0.0026937645093855545,
+      0.002682530398592912
+     ],
+     "urgency, 0.8": [
+      0.004581370734000877,
+      0.004638802667998174
+     ],
+     "ROC-AUC <30, 0.5": [
+      0.001485972012078121,
+      0.0014813426789120425
+     ],
+     "ROC-AUC <30, 0.8": [
+      0.0024278653872638594,
+      0.0024228092599764047
+     ],
+     "minus log loss, 0.5": [
+      0.000868180865864347,
+      0.0008403993552508378
+     ],
+     "minus log loss, 0.8": [
+      0.001441856893874865,
+      0.0014355703637309908
+     ]
+    }
+   }
+  },
+  "2. the told model against the same model without the knowledge": {
+   "gain in urgency": {
+    "average": -3.0243174725308462e-05,
+    "each fold": [
+     -0.0005197315023555138,
+     -0.0006973752097029218,
+     2.1445645727091733e-05,
+     0.00022064369638086223,
+     0.0008238014963239393
+    ]
+   },
+   "gain in ROC-AUC whether": {
+    "average": 0.0001608393396294261,
+    "each fold": [
+     0.000460861765724907,
+     -0.00014517325938223635,
+     5.2254083021563424e-05,
+     -2.3801177785998107e-05,
+     0.0004600552865688945
+    ]
+   },
+   "gain in ROC-AUC when": {
+    "average": 0.0022198765960631307,
+    "each fold": [
+     0.000775389673648319,
+     0.002197469345215697,
+     0.0017722168311050668,
+     0.004016859295555397,
+     0.002337447834791173
+    ]
+   },
+   "gain in ROC-AUC <30": {
+    "average": 0.0012328992136038997,
+    "each fold": [
+     0.0006928609162982768,
+     0.0006120164340338574,
+     0.0005256887598354965,
+     0.0021596665301526485,
+     0.002174263427699219
+    ]
+   },
+   "gain in minus log loss": {
+    "average": 0.0004498841307756907,
+    "each fold": [
+     0.0004997806384960946,
+     0.00037113054256365796,
+     8.791683882614088e-05,
+     0.0005834443395623667,
+     0.0007071482944301932
+    ]
+   },
+   "gain in urgency as published": {
+    "average": -0.0001468262813880905,
+    "each fold": [
+     -0.0024370403956185394,
+     -0.0007333686881838553,
+     0.0008348224835740825,
+     -0.00030497508349452973,
+     0.0019064302767823893
+    ]
+   },
+   "gain in urgency, same fixed cut-offs": {
+    "average": -0.00023668026525787146,
+    "each fold": [
+     -0.0012366068027158672,
+     1.6917663014093254e-05,
+     -0.0013056069293072015,
+     0.0007215028673095425,
+     0.0006203918754100757
+    ]
+   },
+   "gain in urgency, average over 49 pairs of cut-offs near those": {
+    "average": 0.0009646893997284689,
+    "each fold": [
+     0.0005858088999868283,
+     0.0008151881210506362,
+     0.001290656107310384,
+     0.0011446165323474866,
+     0.0009871773379470095
+    ]
+   },
+   "gain in F2 <30 by share of patients called <30": {
+    "0.02": {
+     "average": 0.0012845471501350403,
+     "each fold": [
+      0.0,
+      0.0017413496971130371,
+      0.0005861669778823853,
+      0.0011712387204170227,
+      0.0029239803552627563
+     ]
+    },
+    "0.05": {
+     "average": 0.002847015857696533,
+     "each fold": [
+      0.0021910667419433594,
+      0.0076377540826797485,
+      0.0016521662473678589,
+      0.004952132701873779,
+      -0.00219804048538208
+     ]
+    },
+    "0.1": {
+     "average": -0.00019753873348236085,
+     "each fold": [
+      -0.003484666347503662,
+      0.00049591064453125,
+      0.0010005980730056763,
+      0.0014997124671936035,
+      -0.0004992485046386719
+     ]
+    },
+    "0.15": {
+     "average": 0.0021021485328674315,
+     "each fold": [
+      0.004562050104141235,
+      0.0013637840747833252,
+      0.0027500391006469727,
+      0.004579603672027588,
+      -0.002744734287261963
+     ]
+    },
+    "0.2": {
+     "average": 0.002864938974380493,
+     "each fold": [
+      0.0037888288497924805,
+      0.002937227487564087,
+      -0.003382951021194458,
+      0.006760746240615845,
+      0.004220843315124512
+     ]
+    },
+    "0.25": {
+     "average": 0.0016419172286987304,
+     "each fold": [
+      -0.00039082765579223633,
+      0.0031169652938842773,
+      -0.00039249658584594727,
+      -0.000784456729888916,
+      0.006660401821136475
+     ]
+    },
+    "0.3": {
+     "average": 0.0006585478782653809,
+     "each fold": [
+      0.00036472082138061523,
+      -0.0003636181354522705,
+      -0.001830965280532837,
+      0.004757016897201538,
+      0.0003655850887298584
+     ]
+    },
+    "0.4": {
+     "average": 6.642937660217285e-05,
+     "each fold": [
+      -0.0003216862678527832,
+      -0.0012833476066589355,
+      0.0006457865238189697,
+      0.0019362270832061768,
+      -0.0006448328495025635
+     ]
+    },
+    "0.5": {
+     "average": 0.0010939478874206544,
+     "each fold": [
+      0.0005755722522735596,
+      0.0017222464084625244,
+      0.0005775392055511475,
+      -0.0008658170700073242,
+      0.0034601986408233643
+     ]
+    }
+   },
+   "share of patients called <30, best model and told model": [
+    0.19251220124687463,
+    0.20530849774536244
+   ],
+   "expected gain in urgency from evidence that gives the same ROC-AUCs": {
+    "strengths": [
+     0.032684326171875,
+     0.080657958984375
+    ],
+    "average": -0.00021105144394811814,
+    "standard error": 0.0001260163363811494,
+    "spread of the average": 0.0007969972907087452
+   }
+  },
+  "3. one question answered by the best model": {
+   "each model": {
+    "categorical_naive_bayes__all_columns_as_categories__class_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares": {
+     "gap in urgency": 0.027611794454130312,
+     "closed by whether": 0.01756878015190465,
+     "closed by when": 0.007997386960631358,
+     "ROC-AUC of whether and of when behind by": [
+      0.030036948047733047,
+      0.02260276688386085
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty_towards_naive_bayes_weights__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares": {
+     "gap in urgency": 0.014929583529114897,
+     "closed by whether": 0.008300226287716672,
+     "closed by when": 0.005719577492791372,
+     "ROC-AUC of whether and of when behind by": [
+      0.01515829195113918,
+      0.01479063052687235
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_columns_and_chosen_pairs_counted_inside_patterns_of_empty_fields_plus_level_of_each_pattern__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.009660155006237781,
+     "closed by whether": 0.006406322699014666,
+     "closed by when": 0.003784917163171564,
+     "ROC-AUC of whether and of when behind by": [
+      0.008478768430800088,
+      0.005349736580610331
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_and_of_chosen_triples__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.00491130437896351,
+     "closed by whether": 0.002584701809529788,
+     "closed by when": 0.0022155676299314697,
+     "ROC-AUC of whether and of when behind by": [
+      0.004285079224498856,
+      0.004198083086571658
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_except_administrative_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01469860532947045,
+     "closed by whether": 0.012141245446033355,
+     "closed by when": 0.00271173528289973,
+     "ROC-AUC of whether and of when behind by": [
+      0.01788129542855501,
+      0.011519506828640247
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_all_codes_for_an_empty_field_merged__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.005403040073434839,
+     "closed by whether": 0.0027250362464978474,
+     "closed by when": 0.0026976516461312385,
+     "ROC-AUC of whether and of when behind by": [
+      0.004860085449291507,
+      0.00475585660796185
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_chosen_pairs_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.006166555498089432,
+     "closed by whether": 0.0035848359274587515,
+     "closed by when": 0.0030104810522718407,
+     "ROC-AUC of whether and of when behind by": [
+      0.0048645883476854165,
+      0.005068556350727537
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_kmeans_groups_of_diagnosis_codes_with_similar_patients_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.005674037698341672,
+     "closed by whether": 0.00243015285778152,
+     "closed by when": 0.0026776750857906094,
+     "ROC-AUC of whether and of when behind by": [
+      0.005095937567409536,
+      0.0038275617970545016
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_pairs_with_discharge_destination_with_one_weight_each__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.010609980595446388,
+     "closed by whether": 0.008805962043097115,
+     "closed by when": 0.0017235762836677049,
+     "ROC-AUC of whether and of when behind by": [
+      0.014637916996480893,
+      0.005393455368239453
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_ranges_of_diagnosis_codes_in_icd9_order_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.0047614121209297085,
+     "closed by whether": 0.002061238817382194,
+     "closed by when": 0.0018620102221362678,
+     "ROC-AUC of whether and of when behind by": [
+      0.0050134824858865555,
+      0.004702502198399028
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_and_of_summaries_of_drugs_visits_and_care_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.0057929026649788055,
+     "closed by whether": 0.0038705057318052737,
+     "closed by when": 0.0024806132127736303,
+     "ROC-AUC of whether and of when behind by": [
+      0.005099748698532159,
+      0.005563805776172081
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.008735584851684264,
+     "closed by whether": 0.007290776510831409,
+     "closed by when": 0.0024548205713953554,
+     "ROC-AUC of whether and of when behind by": [
+      0.011566069933696688,
+      0.008875739760712032
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_plus_one_hot_combinations_of_values_with_discharge_destination_divided_by_root_of_rows_behind_them__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.011639283092443753,
+     "closed by whether": 0.008989959396627778,
+     "closed by when": 0.003902518011688105,
+     "ROC-AUC of whether and of when behind by": [
+      0.013023906190113487,
+      0.008085961669770025
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.0062171733088297486,
+     "closed by whether": 0.004215141408989787,
+     "closed by when": 0.0025053261972236562,
+     "ROC-AUC of whether and of when behind by": [
+      0.005011967564414199,
+      0.005233511626544685
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_with_one_weight_per_column__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares": {
+     "gap in urgency": 0.018007603447205978,
+     "closed by whether": 0.012541790127005126,
+     "closed by when": 0.005257583569337076,
+     "ROC-AUC of whether and of when behind by": [
+      0.020382940559833272,
+      0.013489948828088094
+     ]
+    },
+    "gaussian_and_categorical_naive_bayes__numbers_as_normal_distributions_and_rest_as_categories__class_means_and_counts_additive_smoothing__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares": {
+     "gap in urgency": 0.029607741560640045,
+     "closed by whether": 0.019642672322363375,
+     "closed by when": 0.009100306865107644,
+     "ROC-AUC of whether and of when behind by": [
+      0.03358696666630445,
+      0.023426351824763846
+     ]
+    },
+    "logistic_regression__all_columns_as_categories__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class_after_dividing_by_class_shares": {
+     "gap in urgency": 0.015190852237654585,
+     "closed by whether": 0.008445182814016516,
+     "closed by when": 0.006146198492434663,
+     "ROC-AUC of whether and of when behind by": [
+      0.015692347011298558,
+      0.016511157327555547
+     ]
+    },
+    "logistic_regression__all_columns_except_administrative_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.025367864562931608,
+     "closed by whether": 0.018044472675644907,
+     "closed by when": 0.007128018454109086,
+     "ROC-AUC of whether and of when behind by": [
+      0.029755895713348357,
+      0.01901553991097158
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l1_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01640758166484372,
+     "closed by whether": 0.009547254248428982,
+     "closed by when": 0.006610732828931487,
+     "ROC-AUC of whether and of when behind by": [
+      0.018119000544742823,
+      0.016861191128458942
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__balanced_class_weights__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01635203296156864,
+     "closed by whether": 0.009504542642929248,
+     "closed by when": 0.005791851611094112,
+     "ROC-AUC of whether and of when behind by": [
+      0.019429122510012387,
+      0.015634023355580284
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.014679014884051544,
+     "closed by whether": 0.008703053785997061,
+     "closed by when": 0.00511540168127278,
+     "ROC-AUC of whether and of when behind by": [
+      0.018331352441340275,
+      0.015622347255949732
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__costs_derived_from_urgency_score": {
+     "gap in urgency": 0.016069367857699267,
+     "closed by whether": 0.010336269835563206,
+     "closed by when": 0.006423933257876202,
+     "ROC-AUC of whether and of when behind by": [
+      0.018320381014596054,
+      0.015183955973365193
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class": {
+     "gap in urgency": 0.01940938583588101,
+     "closed by whether": 0.011132200295512817,
+     "closed by when": 0.007107067832065761,
+     "ROC-AUC of whether and of when behind by": [
+      0.020627072080411212,
+      0.024237876492817702
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled_plus_chapter_of_first_diagnosis_by_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.014514451208466218,
+     "closed by whether": 0.009702774151352744,
+     "closed by when": 0.005474856058938471,
+     "ROC-AUC of whether and of when behind by": [
+      0.01742291697318976,
+      0.01270359265900225
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled_plus_code_of_first_diagnosis_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01463071986585951,
+     "closed by whether": 0.007479585257511967,
+     "closed by when": 0.005778620148072034,
+     "ROC-AUC of whether and of when behind by": [
+      0.01735204917253843,
+      0.01391096436708188
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.010969062884847891,
+     "closed by whether": 0.0077406235157405304,
+     "closed by when": 0.0028932545464454783,
+     "ROC-AUC of whether and of when behind by": [
+      0.013882798929882622,
+      0.010837645619440672
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_for_patients_with_and_without_earlier_inpatient_visits__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01342824221697474,
+     "closed by whether": 0.00725121549847072,
+     "closed by when": 0.004672529659818248,
+     "ROC-AUC of whether and of when behind by": [
+      0.015486506155115709,
+      0.014576368727356192
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled_plus_corrections_of_administrative_columns_for_each_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.011745624406065303,
+     "closed by whether": 0.008012551112782307,
+     "closed by when": 0.004104219495575756,
+     "ROC-AUC of whether and of when behind by": [
+      0.016926013445493826,
+      0.010571206765475271
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled_plus_diagnosis_sections_and_chapters__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.015841555108039196,
+     "closed by whether": 0.010017451624110075,
+     "closed by when": 0.005916514369230075,
+     "ROC-AUC of whether and of when behind by": [
+      0.018278039541547098,
+      0.015619061176136517
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled_plus_weights_of_earlier_visits_diagnoses_and_age_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.013601509424702818,
+     "closed by whether": 0.008842840127034114,
+     "closed by when": 0.004094533988211813,
+     "ROC-AUC of whether and of when behind by": [
+      0.015709503805770898,
+      0.013295595392010773
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled_with_one_scale_for_each_family_of_columns__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.014572672870047921,
+     "closed by whether": 0.008607409535075761,
+     "closed by when": 0.005071048337232054,
+     "ROC-AUC of whether and of when behind by": [
+      0.017329251127221768,
+      0.015552682197973256
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_numbers_as_logarithms_and_ranges__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.015126957591733613,
+     "closed by whether": 0.009394539790514333,
+     "closed by when": 0.006430206118973614,
+     "ROC-AUC of whether and of when behind by": [
+      0.015608556127535755,
+      0.016196215420489303
+     ]
+    },
+    "logistic_regression__named_values_one_hot_and_scaled_plus_one_column_for_each_pattern_of_empty_fields__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.015308561581549685,
+     "closed by whether": 0.010864141740533361,
+     "closed by when": 0.005267290521470636,
+     "ROC-AUC of whether and of when behind by": [
+      0.01638931450373393,
+      0.013411969777386967
+     ]
+    },
+    "logistic_regression__number_levels_plus_products_of_common_columns__cross_entropy_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.0073805117426983145,
+     "closed by whether": 0.0042339268973619285,
+     "closed by when": 0.002552465328012432,
+     "ROC-AUC of whether and of when behind by": [
+      0.008111801994925671,
+      0.008220221326735055
+     ]
+    },
+    "logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_surprise_of_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01281168636477289,
+     "closed by whether": 0.008511970774682376,
+     "closed by when": 0.0040495591433516555,
+     "ROC-AUC of whether and of when behind by": [
+      0.017037267272350866,
+      0.012780681955130536
+     ]
+    },
+    "logistic_regression_for_destination_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_of_destination_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.009071664768049225,
+     "closed by whether": 0.00844045008779044,
+     "closed by when": 0.001957918138546855,
+     "ROC-AUC of whether and of when behind by": [
+      0.015263466394690495,
+      0.010151859945306142
+     ]
+    },
+    "logistic_regression_for_dying_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chance_of_dying_with_a_weight_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01361489722987148,
+     "closed by whether": 0.008947853034166842,
+     "closed by when": 0.005120529178025279,
+     "ROC-AUC of whether and of when behind by": [
+      0.01721667925840533,
+      0.014062177643132312
+     ]
+    },
+    "logistic_regression_for_each_group_with_and_without_earlier_inpatient_visits__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.015560652506373118,
+     "closed by whether": 0.00904653066595229,
+     "closed by when": 0.005935199317614326,
+     "ROC-AUC of whether and of when behind by": [
+      0.017271738737562693,
+      0.017037799137055987
+     ]
+    },
+    "logistic_regression_for_next_step_of_care_and_logistic_regression_for_relapse__all_columns_one_hot_and_scaled__cross_entropy_of_the_two_hidden_routes_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01440774559450687,
+     "closed by whether": 0.009572578906937756,
+     "closed by when": 0.005039744626477438,
+     "ROC-AUC of whether and of when behind by": [
+      0.017773699212427198,
+      0.018574854688109887
+     ]
+    },
+    "logistic_regression_for_returning__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__two_chosen_cutoffs_on_one_score": {
+     "gap in urgency": 0.0914409330619003,
+     "closed by whether": 0.007680236593566092,
+     "closed by when": 0.0810198322912072,
+     "ROC-AUC of whether and of when behind by": [
+      0.01841965869190403,
+      0.1407029509807887
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.014202247160405834,
+     "closed by whether": 0.010094746424671397,
+     "closed by when": 0.0043594489749990365,
+     "ROC-AUC of whether and of when behind by": [
+      0.018052305602189865,
+      0.01406230144829208
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.00962004657440293,
+     "closed by whether": 0.006349737230232422,
+     "closed by when": 0.002683466083087882,
+     "ROC-AUC of whether and of when behind by": [
+      0.014124000796010084,
+      0.008965560363618175
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_with_one_strength_of_all_effects_per_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.015488896116135875,
+     "closed by whether": 0.008384225294011793,
+     "closed by when": 0.006616301977804817,
+     "ROC-AUC of whether and of when behind by": [
+      0.016595395952628024,
+      0.014815961806721067
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.014022857284771373,
+     "closed by whether": 0.00948990005861452,
+     "closed by when": 0.006051054472395645,
+     "ROC-AUC of whether and of when behind by": [
+      0.015882093978269028,
+      0.01474830946102057
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.009068668693791748,
+     "closed by whether": 0.006160070356891767,
+     "closed by when": 0.0021320882024767006,
+     "ROC-AUC of whether and of when behind by": [
+      0.014124005570390041,
+      0.006551235041667436
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__corrections_by_destination_administrative_products_and_evidence_of_pairs_with_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.008205541732920452,
+     "closed by whether": 0.0068360659636166,
+     "closed by when": 0.0009400140890932996,
+     "ROC-AUC of whether and of when behind by": [
+      0.0143100552890161,
+      0.00345558084674451
+     ]
+    },
+    "logistic_regression_for_staying_within_reach_times_logistic_regression_for_relapse_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.011983104791573728,
+     "closed by whether": 0.00688951737949185,
+     "closed by when": 0.005073840928535922,
+     "ROC-AUC of whether and of when behind by": [
+      0.012231080666303695,
+      0.014977840585082381
+     ]
+    },
+    "logistic_regression_then_pca_of_its_corrections__all_columns_one_hot_and_scaled_plus_corrections_for_each_discharge_destination_compressed_to_3_components__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.012673121806248444,
+     "closed by whether": 0.009534301908265808,
+     "closed by when": 0.004439353170742011,
+     "ROC-AUC of whether and of when behind by": [
+      0.015553246773120043,
+      0.011928722163119488
+     ]
+    },
+    "logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.011180235908862246,
+     "closed by whether": 0.008862842455228592,
+     "closed by when": 0.0012999235942289578,
+     "ROC-AUC of whether and of when behind by": [
+      0.017070476240566058,
+      0.00685458673575492
+     ]
+    },
+    "logistic_regressions_for_always_early_route_and_returning_and_early_return__all_columns_one_hot_and_scaled_with_only_destination_in_route__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.015690385564845966,
+     "closed by whether": 0.011890327538714584,
+     "closed by when": 0.005702961445799038,
+     "ROC-AUC of whether and of when behind by": [
+      0.018003892865007143,
+      0.011885452719436551
+     ]
+    },
+    "logistic_regressions_for_always_early_route_and_two_conditions_of_returning_and_early_return__all_columns_one_hot_and_scaled__cross_entropy_of_hidden_route_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.007952781579950075,
+     "closed by whether": 0.005265121263146022,
+     "closed by when": 0.0016559820857668273,
+     "ROC-AUC of whether and of when behind by": [
+      0.011809828148328228,
+      0.006429715481270826
+     ]
+    },
+    "logistic_regressions_for_destination_and_readmission_then_logistic_regression__all_columns_one_hot_and_scaled_plus_chances_and_risk_with_weights_for_each_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.008698784069006182,
+     "closed by whether": 0.00683495389374752,
+     "closed by when": 0.0018988333339206354,
+     "ROC-AUC of whether and of when behind by": [
+      0.013897100822081176,
+      0.009295315798715498
+     ]
+    },
+    "logistic_regressions_for_returning_then_for_early_return__corrections_by_destination_and_administrative_products_with_numbers_as_logarithms_for_returning__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.006536217614058937,
+     "closed by whether": 0.0036276192771589554,
+     "closed by when": -0.00011830021618404185,
+     "ROC-AUC of whether and of when behind by": [
+      0.011830244157573788,
+      0.00655126550366123
+     ]
+    },
+    "multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01864017690710601,
+     "closed by whether": 0.004836981068698632,
+     "closed by when": 0.0149590592739551,
+     "ROC-AUC of whether and of when behind by": [
+      0.003674237763132604,
+      0.009758830699116493
+     ]
+    },
+    "multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs__other_learning_rate_falls_to_almost_zero_at_the_end": {
+     "gap in urgency": 0.006224939882247949,
+     "closed by whether": 0.0014629872645975373,
+     "closed by when": 0.004734142345687786,
+     "ROC-AUC of whether and of when behind by": [
+      0.002707325269209071,
+      0.009069955005527075
+     ]
+    },
+    "multilayer_perceptron__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__most_probable_class": {
+     "gap in urgency": 0.023457011814971184,
+     "closed by whether": 0.014555314303217548,
+     "closed by when": 0.009921318297691772,
+     "ROC-AUC of whether and of when behind by": [
+      0.006474113508352297,
+      0.013394287308833918
+     ]
+    },
+    "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.005836532254783399,
+     "closed by whether": 0.001712477159669512,
+     "closed by when": 0.0035066669532561657,
+     "ROC-AUC of whether and of when behind by": [
+      0.0016398128470352714,
+      0.009208034370769558
+     ]
+    },
+    "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_levels_of_diagnosis_codes_in_icd9_order__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.0068943788798776825,
+     "closed by whether": 0.002840754894242392,
+     "closed by when": 0.0034825975213695235,
+     "ROC-AUC of whether and of when behind by": [
+      0.0035045565859642023,
+      0.010604084509974854
+     ]
+    },
+    "multilayer_perceptrons_for_returning_then_multilayer_perceptrons_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.009613428944029168,
+     "closed by whether": 0.005744613295967216,
+     "closed by when": 0.005807967297160943,
+     "ROC-AUC of whether and of when behind by": [
+      0.0023726027160118736,
+      0.008112938804349313
+     ]
+    },
+    "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 3.0243174725308462e-05,
+     "closed by whether": 0.0005101082698829251,
+     "closed by when": -0.0009580044688412114,
+     "ROC-AUC of whether and of when behind by": [
+      -0.0001608393396294261,
+      -0.0022198765960631307
+     ]
+    },
+    "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_three_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.0006615158174601232,
+     "closed by whether": -0.00013185361262899598,
+     "closed by when": -0.0007363862515338715,
+     "ROC-AUC of whether and of when behind by": [
+      -0.00034983288004923895,
+      -0.0003706045182263029
+     ]
+    },
+    "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": -0.0003027822147999459,
+     "closed by whether": 0.0006282153473456508,
+     "closed by when": -0.0020670866219618224,
+     "ROC-AUC of whether and of when behind by": [
+      -0.0004388903361938201,
+      -0.0025182697620652174
+     ]
+    },
+    "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.0017282471850684877,
+     "closed by whether": 0.0002116558585682493,
+     "closed by when": 0.0005272112776144366,
+     "ROC-AUC of whether and of when behind by": [
+      -0.0004019828342793685,
+      -0.00023186707127305085
+     ]
+    },
+    "naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.00323641472408166,
+     "closed by whether": 0.0003366835072157404,
+     "closed by when": 0.002899050205558429,
+     "ROC-AUC of whether and of when behind by": [
+      0.0022863739811018746,
+      0.0034403379103461694
+     ]
+    },
+    "naive_bayes_then_multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_evidence_of_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.005162304990983679,
+     "closed by whether": 0.0029421591167157145,
+     "closed by when": 0.002752367227073982,
+     "ROC-AUC of whether and of when behind by": [
+      0.0013400591932332783,
+      0.0029404693056535036
+     ]
+    },
+    "naive_bayes_with_pairs_and_perceptrons_and_logistic_regressions_by_question_averaged__evidence_of_columns_and_pairs_and_columns_one_hot_with_corrections_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 3.9456813926019854e-05,
+     "closed by whether": 4.115251002242415e-05,
+     "closed by when": -0.0009998758795958574,
+     "ROC-AUC of whether and of when behind by": [
+      0.0016351426921900948,
+      -0.0003095583618471398
+     ]
+    },
+    "pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.002773854615825322,
+     "closed by whether": 0.0003105590693231131,
+     "closed by when": 0.0024030218840508156,
+     "ROC-AUC of whether and of when behind by": [
+      0.0022859183460886444,
+      0.0005144061186591609
+     ]
+    },
+    "pca_then_logistic_regression__all_columns_one_hot_and_scaled_plus_components_of_diagnosis_codes_by_kind_of_discharge_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.01361738206024612,
+     "closed by whether": 0.008866572104084624,
+     "closed by when": 0.005828227396563146,
+     "ROC-AUC of whether and of when behind by": [
+      0.01629603094560439,
+      0.008401882743383804
+     ]
+    },
+    "pca_then_logistic_regressions_for_returning_and_for_early_return__corrections_by_destination_administrative_products_and_components_of_diagnosis_codes_by_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.007698815355907917,
+     "closed by whether": 0.007233387101461009,
+     "closed by when": 0.0009580433105231933,
+     "ROC-AUC of whether and of when behind by": [
+      0.013425405625492525,
+      0.0026687418834036025
+     ]
+    },
+    "product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_and_relapse_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.009753436969047857,
+     "closed by whether": 0.007513228656156013,
+     "closed by when": 0.0028795208941534644,
+     "ROC-AUC of whether and of when behind by": [
+      0.012156892214076254,
+      0.008029570185584678
+     ]
+    },
+    "product_of_two_logistic_regressions_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.010064966330892655,
+     "closed by whether": 0.006794656986722147,
+     "closed by when": 0.0031910502559982625,
+     "ROC-AUC of whether and of when behind by": [
+      0.01215690420015938,
+      0.00896556058139295
+     ]
+    },
+    "ridge_regression_then_kernel_pca_rbf_kernel_then_logistic_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.00558244192182592,
+     "closed by whether": 0.004023305374122344,
+     "closed by when": 0.00238396197733125,
+     "ROC-AUC of whether and of when behind by": [
+      0.0045561828521564875,
+      0.006197513690777057
+     ]
+    },
+    "ridge_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__all_columns_one_hot_and_scaled_times_root_of_ridge_weights_of_each_question__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "gap in urgency": 0.004700380856304154,
+     "closed by whether": 0.0015286642292246077,
+     "closed by when": 0.0037435648718288526,
+     "ROC-AUC of whether and of when behind by": [
+      0.0027273807804049977,
+      0.006260741369622025
+     ]
+    }
+   },
+   "models 0.005 to 0.04 behind": {
+    "models": 62,
+    "average gap": 0.012559441317550496,
+    "average closed by whether, by when": [
+     0.00805868858943039,
+     0.004481383119711168
+    ],
+    "whether closes more": 56,
+    "average ROC-AUC behind, whether and when": [
+     0.013884000909387765,
+     0.01139396928574857
+    ],
+    "urgency per 0.01 ROC-AUC, whether and when": [
+     0.005804298517426233,
+     0.003933118483403694
+    ]
+   }
+  },
+  "4. the extra urgency of the best model": {
+   "real, promised by the model's own chances, difference, spread of the promise": {
+    "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.48961798834379716,
+      0.48619608711602974,
+      0.003421901227767421,
+      0.001877058167409598
+     ],
+     "ROC-AUC whether": [
+      0.7191511234074104,
+      0.7172120007531213,
+      0.0019391226542890827,
+      0.001766527704167868
+     ],
+     "ROC-AUC when": [
+      0.6364917272967915,
+      0.6405209401048888,
+      -0.0040292128080973155,
+      0.002743993872777918
+     ],
+     "ROC-AUC <30": [
+      0.6922882013610966,
+      0.6968311139173528,
+      -0.004542912556256162,
+      0.0025009760702445994
+     ],
+     "minus log loss": [
+      -0.8533850253775068,
+      -0.8532310115289666,
+      -0.00015401384854019096,
+      0.0018172539871437314
+     ]
+    },
+    "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.48958774516907183,
+      0.4871773480399069,
+      0.0024103971291649096,
+      0.0020124693556699516
+     ],
+     "ROC-AUC whether": [
+      0.7193119627470399,
+      0.7172781075014041,
+      0.0020338552456358183,
+      0.0014443049909278107
+     ],
+     "ROC-AUC when": [
+      0.6387116038928546,
+      0.6433192586080221,
+      -0.004607654715167442,
+      0.0031853313753722203
+     ],
+     "ROC-AUC <30": [
+      0.6935211005747005,
+      0.6980554529317301,
+      -0.004534352357029592,
+      0.0026089517637611415
+     ],
+     "minus log loss": [
+      -0.852935141246731,
+      -0.852510332245366,
+      -0.00042480900136498967,
+      0.0015045753522930786
+     ]
+    },
+    "naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.48788974115872863,
+      0.4878535800193763,
+      3.6161139352342e-05,
+      0.0017277692933053898
+     ],
+     "ROC-AUC whether": [
+      0.7195531062416898,
+      0.7193867328397869,
+      0.00016637340190284178,
+      0.00144790603350601
+     ],
+     "ROC-AUC when": [
+      0.6367235943680645,
+      0.638630357801564,
+      -0.001906763433499492,
+      0.002835216257922287
+     ],
+     "ROC-AUC <30": [
+      0.692019044770068,
+      0.6941276209138361,
+      -0.002108576143768026,
+      0.0029917055401195293
+     ],
+     "minus log loss": [
+      -0.8530017561204302,
+      -0.852223769519336,
+      -0.0007779866010941827,
+      0.001729751171311229
+     ]
+    },
+    "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.47493897345974556,
+      0.4690419524060487,
+      0.0058970210536968826,
+      0.001963648743739246
+     ],
+     "ROC-AUC whether": [
+      0.7008197709660701,
+      0.6951122589640694,
+      0.005707512002000703,
+      0.001471626282508489
+     ],
+     "ROC-AUC when": [
+      0.6208693800408418,
+      0.6244199415740747,
+      -0.0035505615332328544,
+      0.0027874228040397795
+     ],
+     "ROC-AUC <30": [
+      0.6769918232169945,
+      0.668835664827758,
+      0.008156158389236445,
+      0.002947991606694238
+     ],
+     "minus log loss": [
+      -0.8710885980296821,
+      -0.8707639739757991,
+      -0.00032462405388300475,
+      0.0016709562055627592
+     ]
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.4834008150349674,
+      0.47919152502982565,
+      0.0042092900051417526,
+      0.0022284191566869626
+     ],
+     "ROC-AUC whether": [
+      0.7141391558429963,
+      0.7109201977610115,
+      0.003218958081984802,
+      0.0016529570738657877
+     ],
+     "ROC-AUC when": [
+      0.6312582156702469,
+      0.6328481898772716,
+      -0.0015899742070247802,
+      0.0032498418260768283
+     ],
+     "ROC-AUC <30": [
+      0.6873433542016587,
+      0.6899804469648927,
+      -0.0026370927632339836,
+      0.0027736267060230776
+     ],
+     "minus log loss": [
+      -0.8580371595251837,
+      -0.8581101339859121,
+      7.29744607284033e-05,
+      0.0018029600997801808
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.4754157411833913,
+      0.4701038741930942,
+      0.0053118669902971205,
+      0.0019170996069509932
+     ],
+     "ROC-AUC whether": [
+      0.7010988178052205,
+      0.6957840475956827,
+      0.005314770209537856,
+      0.0016999310992451997
+     ],
+     "ROC-AUC when": [
+      0.6224294258484995,
+      0.6246739827328099,
+      -0.002244556884310467,
+      0.0029376188440520157
+     ],
+     "ROC-AUC <30": [
+      0.6777160799399441,
+      0.675502166334262,
+      0.0022139136056821274,
+      0.0027648118397683003
+     ],
+     "minus log loss": [
+      -0.8704297441949154,
+      -0.8701468750876268,
+      -0.00028286910728858583,
+      0.0016868864185708282
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.4799979417693942,
+      0.4748575226790022,
+      0.005140419090391979,
+      0.0015179169004218406
+     ],
+     "ROC-AUC whether": [
+      0.7050271226114002,
+      0.7007973190456191,
+      0.004229803565781065,
+      0.0014109321034119135
+     ],
+     "ROC-AUC when": [
+      0.6275261669331733,
+      0.6306512973448395,
+      -0.003125130411666177,
+      0.0032500674523792115
+     ],
+     "ROC-AUC <30": [
+      0.6854672766143902,
+      0.6806424699971533,
+      0.004824806617236943,
+      0.002578872855281123
+     ],
+     "minus log loss": [
+      -0.865541718382018,
+      -0.8654744530418299,
+      -6.726534018808294e-05,
+      0.0015655487421737436
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_with_one_strength_of_all_effects_per_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.47412909222766125,
+      0.46939594468635937,
+      0.004733147541301885,
+      0.001968667078885144
+     ],
+     "ROC-AUC whether": [
+      0.7025557274547823,
+      0.696602592311974,
+      0.0059531351428083745,
+      0.0018573240582677021
+     ],
+     "ROC-AUC when": [
+      0.6216757654900704,
+      0.6211174337232122,
+      0.0005583317668582666,
+      0.0040309844455584205
+     ],
+     "ROC-AUC <30": [
+      0.6792088454222437,
+      0.6762115257571895,
+      0.002997319665054232,
+      0.0026838252853898337
+     ],
+     "minus log loss": [
+      -0.8689971255278974,
+      -0.8691473349365257,
+      0.00015020940862831011,
+      0.0017309701371602437
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.47559513105902573,
+      0.4737935539172352,
+      0.0018015771417905224,
+      0.001884483448161345
+     ],
+     "ROC-AUC whether": [
+      0.7032690294291414,
+      0.702323129652098,
+      0.0009458997770434019,
+      0.0015051328997623102
+     ],
+     "ROC-AUC when": [
+      0.6217434178357709,
+      0.622695042180415,
+      -0.0009516243446441308,
+      0.003240223741685488
+     ],
+     "ROC-AUC <30": [
+      0.6772578632194121,
+      0.6762392360882215,
+      0.001018627131190608,
+      0.0026054310867113873
+     ],
+     "minus log loss": [
+      -0.8681002133749613,
+      -0.8680260834143839,
+      -7.412996057742927e-05,
+      0.0015174640067395148
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.48054931965000536,
+      0.47579792092456874,
+      0.0047513987254366175,
+      0.002050182059150038
+     ],
+     "ROC-AUC whether": [
+      0.7050271178370203,
+      0.7009599794749403,
+      0.004067138362080058,
+      0.0015470044916776006
+     ],
+     "ROC-AUC when": [
+      0.629940492255124,
+      0.631524830069396,
+      -0.0015843378142719189,
+      0.003186262103396019
+     ],
+     "ROC-AUC <30": [
+      0.6864626876738911,
+      0.6815342129752404,
+      0.004928474698650653,
+      0.002713298614966384
+     ],
+     "minus log loss": [
+      -0.8651258128917545,
+      -0.8650276564965239,
+      -9.815639523058639e-05,
+      0.001796397103988758
+     ]
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__corrections_by_destination_administrative_products_and_evidence_of_pairs_with_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.4814124466108766,
+      0.47777777325582493,
+      0.0036346733550516874,
+      0.0020106428322888073
+     ],
+     "ROC-AUC whether": [
+      0.7048410681183943,
+      0.7012531476920356,
+      0.003587920426358693,
+      0.0015600629030704163
+     ],
+     "ROC-AUC when": [
+      0.633036146450047,
+      0.637590690390778,
+      -0.00455454394073096,
+      0.0035201913085766193
+     ],
+     "ROC-AUC <30": [
+      0.6885142499951415,
+      0.6862922618800045,
+      0.0022219881151370746,
+      0.0029422312389040003
+     ],
+     "minus log loss": [
+      -0.8642081398186404,
+      -0.8633890839308329,
+      -0.0008190558878075072,
+      0.0020255151598053806
+     ]
+    },
+    "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.4837814560890137,
+      0.4834404318622557,
+      0.00034102422675796884,
+      0.001804026386430037
+     ],
+     "ROC-AUC whether": [
+      0.7175113105603751,
+      0.7176905627999376,
+      -0.00017925223956249958,
+      0.00159637640428037
+     ],
+     "ROC-AUC when": [
+      0.6272836929260219,
+      0.6284512131187535,
+      -0.001167520192731586,
+      0.0031549670994587696
+     ],
+     "ROC-AUC <30": [
+      0.6845670866518827,
+      0.6802211571472262,
+      0.004345929504656509,
+      0.00306172663128287
+     ],
+     "minus log loss": [
+      -0.857286254922459,
+      -0.8565908916408084,
+      -0.0006953632816506516,
+      0.0017581317823375834
+     ]
+    },
+    "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_levels_of_diagnosis_codes_in_icd9_order__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.48272360946391946,
+      0.4821568597941117,
+      0.0005667496698077423,
+      0.0016817788147389999
+     ],
+     "ROC-AUC whether": [
+      0.715646566821446,
+      0.716269628451766,
+      -0.0006230616303199987,
+      0.0016624187814706854
+     ],
+     "ROC-AUC when": [
+      0.6258876427868166,
+      0.6272904777655605,
+      -0.0014028349787438277,
+      0.0029004574153922782
+     ],
+     "ROC-AUC <30": [
+      0.682579405408976,
+      0.6797398978531819,
+      0.0028395075557940963,
+      0.0026807459547796165
+     ],
+     "minus log loss": [
+      -0.8592557312297702,
+      -0.8591421350064777,
+      -0.00011359622329243368,
+      0.0018280035116189288
+     ]
+    },
+    "naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.48638157361971535,
+      0.4837070541273188,
+      0.0026745194923965543,
+      0.001735012553904783
+     ],
+     "ROC-AUC whether": [
+      0.7168647494263085,
+      0.7146113545751186,
+      0.002253394851189916,
+      0.0019750765716107163
+     ],
+     "ROC-AUC when": [
+      0.6330513893864453,
+      0.63727407874825,
+      -0.004222689361804699,
+      0.0029624918333034395
+     ],
+     "ROC-AUC <30": [
+      0.6894683547745539,
+      0.6929454839099181,
+      -0.003477129135364132,
+      0.0024413589829615618
+     ],
+     "minus log loss": [
+      -0.8566060608180939,
+      -0.8555016745807864,
+      -0.0011043862373074642,
+      0.0020538507038088075
+     ]
+    },
+    "pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.48684413372797175,
+      0.48504095958492127,
+      0.0018031741430504789,
+      0.0019427002229560032
+     ],
+     "ROC-AUC whether": [
+      0.7168652050613218,
+      0.7143286101210841,
+      0.002536594940237724,
+      0.0016869874186984841
+     ],
+     "ROC-AUC when": [
+      0.6359773211781323,
+      0.6407959496201471,
+      -0.00481862844201475,
+      0.003145224806276978
+     ],
+     "ROC-AUC <30": [
+      0.6907964415207166,
+      0.6935422689503528,
+      -0.0027458274296361385,
+      0.00232082634790105
+     ],
+     "minus log loss": [
+      -0.8561697636875497,
+      -0.8557828271875657,
+      -0.00038693649998400304,
+      0.0020320758365029576
+     ]
+    },
+    "ridge_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__all_columns_one_hot_and_scaled_times_root_of_ridge_weights_of_each_question__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "urgency": [
+      0.484917607487493,
+      0.48280394924355835,
+      0.0021136582439346685,
+      0.0018815390767196137
+     ],
+     "ROC-AUC whether": [
+      0.7164237426270054,
+      0.7139292781058773,
+      0.0024944645211281147,
+      0.0016669485414627838
+     ],
+     "ROC-AUC when": [
+      0.6302309859271695,
+      0.6338906033480791,
+      -0.003659617420909589,
+      0.003438848769089637
+     ],
+     "ROC-AUC <30": [
+      0.686024672845087,
+      0.6874997646306129,
+      -0.0014750917855259615,
+      0.0030587070531743767
+     ],
+     "minus log loss": [
+      -0.8581440915685234,
+      -0.8577108898861852,
+      -0.00043320168233829115,
+      0.0023264158729876467
+     ]
+    }
+   },
+   "form of the evidence": {
+    "logistic_regression__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.0146790148840516,
+     "predicted, evidence for a share of 1.0": 0.013908016692807668,
+     "predicted, evidence for a share of 0.2": 0.012930368777876622
+    },
+    "categorical_naive_bayes_then_logistic_regression__evidence_of_each_column_smoothed_in_proportion_to_class_sizes_and_of_chosen_pairs__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.00621717330882976,
+     "predicted, evidence for a share of 1.0": 0.004746981926670779,
+     "predicted, evidence for a share of 0.2": 0.004461128985350782
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.014202247160405856,
+     "predicted, evidence for a share of 1.0": 0.013292674902578239,
+     "predicted, evidence for a share of 0.2": 0.013124071086492994
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_plus_corrections_by_destination_chosen_for_each_question__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.009620046574402963,
+     "predicted, evidence for a share of 1.0": 0.009959625640385605,
+     "predicted, evidence for a share of 0.2": 0.009139702583458809
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_and_scaled_with_one_strength_of_all_effects_per_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.015488896116135908,
+     "predicted, evidence for a share of 1.0": 0.014158253190054038,
+     "predicted, evidence for a share of 0.2": 0.014145984103507425
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__all_columns_one_hot_numbers_as_logarithms_for_returning_and_as_they_are_for_when__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.014022857284771428,
+     "predicted, evidence for a share of 1.0": 0.0126018115222854,
+     "predicted, evidence for a share of 0.2": 0.012903378267103527
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__columns_with_corrections_by_destination_plus_products_of_administrative_columns_after_transfer__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.009068668693791804,
+     "predicted, evidence for a share of 1.0": 0.00964901567984111,
+     "predicted, evidence for a share of 0.2": 0.009392596811700571
+    },
+    "logistic_regression_for_returning_then_logistic_regression_for_early_return__corrections_by_destination_administrative_products_and_evidence_of_pairs_with_destination__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.00820554173292054,
+     "predicted, evidence for a share of 1.0": 0.008070460318845785,
+     "predicted, evidence for a share of 0.2": 0.0079248354676133
+    },
+    "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.0058365322547834775,
+     "predicted, evidence for a share of 1.0": 0.0029643990880769966,
+     "predicted, evidence for a share of 0.2": 0.003451970353781919
+    },
+    "multilayer_perceptrons_16_random_starts_averaged__all_columns_one_hot_and_scaled_plus_levels_of_diagnosis_codes_in_icd9_order__cross_entropy_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.006894378879877705,
+     "predicted, evidence for a share of 1.0": 0.00334494011838371,
+     "predicted, evidence for a share of 0.2": 0.004986270460519471
+    },
+    "naive_bayes_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__columns_one_hot_and_scaled_plus_evidence_of_pairs_with_destination_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.0032364147240818153,
+     "predicted, evidence for a share of 1.0": 0.002582497571485709,
+     "predicted, evidence for a share of 0.2": 0.0021390889857115236
+    },
+    "pca_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__one_hot_and_evidence_of_pairs_with_destination_and_components_of_diagnosis_codes_for_when__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.0027738546158254107,
+     "predicted, evidence for a share of 1.0": 0.0010534671128100692,
+     "predicted, evidence for a share of 0.2": 0.0014544120767391866
+    },
+    "ridge_then_kernel_ridge_regression_rbf_kernel_for_returning_then_for_early_return__all_columns_one_hot_and_scaled_times_root_of_ridge_weights_of_each_question__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+     "real gap": 0.004700380856304143,
+     "predicted, evidence for a share of 1.0": 0.0038858732131459295,
+     "predicted, evidence for a share of 0.2": 0.004031753458792253
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

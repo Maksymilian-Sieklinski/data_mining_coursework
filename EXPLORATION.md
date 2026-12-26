@@ -2016,3 +2016,175 @@ Fixed before running: under a quarter of a plant worth 0.005 means the small rea
 **What this does not show:** performance in a real new hospital. Two machines are only two samples of how much the groups can vary.
 **Ideas this raises:**
 - Measure B told with several k-means starts, or tell only the kernel for when.
+
+## urgency_score__by_added_knowledge_of_whether_and_when_patients_return
+
+**Script:** explorations/urgency_score__by_added_knowledge_of_whether_and_when_patients_return.py
+**Researcher was in:** BROAD
+**Motivated by:** `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` ranks `<30` better on all folds and urgency does not move. Before another model is built, we should know what our measure and rule can show.
+**Question:** (1) Is the best model's urgency what its probabilities allow? (2) How does urgency rise with ROC-AUC of whether (returning against NO) and when (`<30` against `>30`)? (3) How large must a true gain be to pass the rule in 50% and 80% of repetitions? (4) Which question pays more?
+- Rule written before the run: use the curve only if real average urgency and both real ROC-AUCs lie inside the central 95% of the repetitions without added knowledge.
+- Expected: agreement; a gain of 0.001 ROC-AUC is worth less than 0.001 urgency and passes in fewer than 1 in 5; whether pays more per 0.01 ROC-AUC.
+
+**What was done:** saved validation predictions of `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, all rows. Cut-offs were chosen again each time, on the other 4 folds.
+- **Spread (the inventor's way):** log-odds are multiplied, class shares are kept, and classes are drawn from the new chances.
+- **Evidence (added by me):** each patient gets a random piece of evidence that is right on average, and Bayes' rule adds it to the log-odds. Classes and shares stay untouched, so both models are scored on the same patients. This allows paired tests of our rule.
+- 200 repetitions with classes drawn from the model, 60 with the real classes.
+- The first run had a mistake in the "best possible rule" (its steps were too large and it never settled). I corrected that part and ran the script again; all numbers here are from the second run.
+
+**What we saw:**
+
+*The simulation agrees on average.*
+
+| Average | Real | Simulated | Central 95% |
+|---|---|---|---|
+| Urgency | 0.4891 | 0.4859 | 0.4822 to 0.4904 |
+| ROC-AUC whether | 0.7192 | 0.7174 | 0.7142 to 0.7202 |
+| ROC-AUC when | 0.6365 | 0.6391 | 0.6331 to 0.6447 |
+| ROC-AUC `<30` | 0.6923 | 0.6959 | 0.6911 to 0.7007 |
+
+- The probabilities are right on average: expected and real share returning are 0.461 and 0.461; early among the returning, 0.243 and 0.243. In tenths of patients the largest error is 0.011 for whether and 0.023 for when.
+- **It does not agree fold by fold.** Fold 1 really scores 0.5015; the simulation gives 0.484 with a spread of 0.004. Real folds differ more than independent drawn classes do.
+
+*The final class choice is close to the best possible.*
+- The best rule under these probabilities expects 0.4864; the best pair of factors on a coarse grid expects 0.4859.
+- That rule, learned from the probabilities of the other folds, scores 0.5006, 0.4921, 0.4811, 0.4837, 0.4874 on real classes. As published: 0.5006, 0.4931, 0.4809, 0.4840, 0.4872.
+
+*The curve (evidence, drawn classes).* Each cell gives the ROC-AUC gain, then the urgency gain, then the share that passes the rule.
+
+| Strength | Only whether | Only when | Both (whether / when) |
+|---|---|---|---|
+| 0.05 | +0.0004, +0.0003, 13% | +0.0007, +0.0003, 11% | +0.0004 / +0.0007, +0.0006, 15% |
+| 0.10 | +0.0016, +0.0010, 24% | +0.0028, +0.0011, 24% | +0.0016 / +0.0028, +0.0019, 41% |
+| 0.15 | +0.0035, +0.0021, 61% | +0.0062, +0.0021, 39% | +0.0035 / +0.0062, +0.0041, 76% |
+| 0.20 | +0.0061, +0.0036, 83% | +0.0108, +0.0036, 71% | +0.0061 / +0.0108, +0.0073, 98% |
+| 0.25 | +0.0095, +0.0055, 98% | +0.0163, +0.0055, 89% | +0.0095 / +0.0163, +0.0111, 99.5% |
+| 0.50 | +0.0343, +0.0200, 100% | +0.0546, +0.0190, 100% | +0.0343 / +0.0546, +0.0393, 100% |
+| 1.00 | +0.1039, +0.0623, 100% | +0.1480, +0.0548, 100% | +0.1039 / +0.1480, +0.1202, 100% |
+| perfect | +0.283, +0.250 | +0.362, +0.204 | urgency 1 |
+
+- **Both ways of adding knowledge give the same curve.** Spreading whether by 0.01 ROC-AUC lifts urgency from 0.4859 to 0.4912; spreading when by 0.01 lifts it to 0.4896.
+- Needed to pass the rule:
+
+| Knowledge added | 50% of the time | 80% of the time |
+|---|---|---|
+| Only whether, ROC-AUC (urgency) | +0.0029 (+0.0018) | +0.0058 (+0.0034) |
+| Only when, ROC-AUC (urgency) | +0.0078 (+0.0026) | +0.0136 (+0.0046) |
+| Both, ROC-AUC of `<30` (urgency) | +0.0025 (+0.0025) | +0.0049 (+0.0047) |
+
+- With the real classes the needs for both are similar: urgency +0.0029 and +0.0055.
+- **Whether pays more per point of ROC-AUC, but not in every currency.** At strength 0.25 each question brings 0.0055 urgency. Whether improves log loss by 0.0066 for that, when by only 0.0025. So per unit of log loss, when pays more.
+- ROC-AUC of `<30` and log loss see small gains much earlier: for both questions at strength 0.10 they pass in 89% and 99.5%, urgency in 41%.
+
+**What this does not show:**
+- What follows holds only if the probabilities are right. It does not say whether the columns contain more information.
+- Drawn classes are independent, while visits of one patient are not. The chance movement between folds is therefore too small.
+
+**Ideas this raises:**
+- Judge small steps by log loss or ROC-AUC, and keep urgency for the final decision.
+- Do not search for other final class rules for this model.
+
+## models_already_trained__by_whether_added_knowledge_predicts_their_urgency
+
+**Script:** explorations/models_already_trained__by_whether_added_knowledge_predicts_their_urgency.py
+**Researcher was in:** FOCUS
+**Motivated by:** `urgency_score__by_added_knowledge_of_whether_and_when_patients_return` gives a smooth curve from evenly spread artificial evidence. Real models gain knowledge about some patients and not others, so the curve had to be checked on them before using it.
+**Question:** (1) If a weaker saved model gets evidence until both its ROC-AUCs equal the best model's, does its urgency equal the best model's real urgency? (2) How large is a gap between real models before one is higher on all 5 folds, and does a gap seen on 4 folds return on the fifth?
+- Rule written before the run: the curve holds if real gaps against predicted gaps have a slope of 0.75 to 1.25 and the average error is below 0.002.
+
+**What was done:** 74 different saved models trained on all rows whose scores are chances (the best model and 73 others). Models sharing the same probabilities were kept once. Both chances were rescaled with one slope and one level learned on the other folds. Cut-offs were chosen again. 10 draws of evidence per model.
+
+**What we saw:**
+- **The curve holds by the rule.** Slope 1.03, correlation 0.99, average error 0.0018 against an average real gap of 0.0122. One very weak model (gap 0.091) supports this line strongly. For the 48 models with a predicted gap below 0.012 the slope is 1.12, the correlation 0.88 and the error 0.0018.
+- **Real gaps are 0.0018 larger than predicted on average.** The next exploration examines this.
+- Real pairs of models:
+
+| Average urgency gap | Pairs | Higher on all 5 folds | Same sign on the left-out fold |
+|---|---|---|---|
+| 0 to 0.0005 | 135 | 0% | 53% |
+| 0.001 to 0.0015 | 118 | 8% | 60% |
+| 0.002 to 0.003 | 201 | 25% | 76% |
+| 0.003 to 0.004 | 213 | 50% | 84% |
+| 0.004 to 0.005 | 206 | 70% | 90% |
+| 0.005 to 0.0075 | 446 | 87% | 93% |
+| 0.01 to 0.02 | 552 | 96% | 96% |
+
+- In the last column, pairs are grouped by the size of the gap on the other 4 folds.
+- **A straight line through the real models misleads.** It gives 0.0031 urgency per 0.01 of whether and 0.0053 per 0.01 of when, the opposite of the curve. The two ROC-AUCs are correlated 0.80 across models, so the line cannot separate them. The next exploration can.
+
+**What this does not show:** the pairs share models and patients, so they are not independent. They are grouped by the observed gap, not the true one. The best model was picked partly for its score.
+
+**Ideas this raises:**
+- For a new model, state in advance the ROC-AUC gains it needs, read from the curve.
+
+## rule_of_all_five_folds__by_how_often_it_sees_true_gains_between_models_that_differ_like_real_ones
+
+**Script:** explorations/rule_of_all_five_folds__by_how_often_it_sees_true_gains_between_models_that_differ_like_real_ones.py
+**Researcher was in:** FOCUS
+**Motivated by:** three things left open by `models_already_trained__by_whether_added_knowledge_predicts_their_urgency`. Real close pairs differ more from fold to fold than models that only gain evidence. Real gaps are 0.0018 larger than predicted. The straight line contradicts the curve about which question pays more.
+**Question:** (1) How often does the rule see a true gain, and how often does one of two equal models pass? (2) Why did the told model not gain urgency? (3) If a weaker model takes over only the best model's answer to whether, or only to when, which closes more of the gap? (4) Where do the extra 0.0018 come from?
+- Expected: (1) a true gain of 0.001 passes in fewer than 1 in 5, equal models in about 1 in 16 counting both directions, and 80% needs about 0.005. (2) The expected gain is smaller than chance. (3) Whether closes more. (4) No expectation.
+
+**What was done:** two artificial models each get their own evidence, so that their log-odds differ as much as those of a real pair, and one truly knows more (200 repetitions).
+- The told-model pair: the best model against the told model named in the first entry.
+- The three-model pair: the best model against `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_with_naive_bayes_smoothed_by_class_size__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`.
+- Parts 2 to 4 use the real classes. Part 3 uses the models of the previous exploration and no evidence.
+
+**What we saw:**
+
+*1. The rule.*
+
+| Told-model pair, true urgency gain | Urgency passes | ROC-AUC `<30` passes | Log loss passes |
+|---|---|---|---|
+| none | 5.5% (other direction 9%) | 4.5% (1.5%) | 2% (4%) |
+| +0.0004 | 10% | 22% | 73% |
+| +0.0011 | 23% | 65% | 99.5% |
+| +0.0019 | 39% | 89% | 100% |
+| +0.0030 | 59% | 96% | 100% |
+| +0.0043 | 78% | 99% | 100% |
+| +0.0057 | 91% | 100% | 100% |
+
+| Needed urgency gain | 50% | 80% |
+|---|---|---|
+| Told-model pair | 0.0025 | 0.0045 |
+| Three-model pair | 0.0027 | 0.0046 |
+
+- **The motivation was partly wrong.** Realistic disagreement hardly changes the needed gain (first exploration: 0.0025 and 0.0047).
+- For the three-model pair, equal models pass in 3% and 3.5%. So between two equal models one "wins" in about 6.5% to 14.5% of cases. The expected 1 in 16 fits this pair but is too low for the told-model pair.
+- A true gain of about 0.001 passes in 23% and 17.5%, close to the expected 1 in 5.
+- The simulated pairs disagree somewhat more than the real ones: 4.5% of patients change class against 3.6% in reality, and 10.6% against 7.2%.
+
+*2. The told model.*
+
+| Gain of the told model | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| ROC-AUC whether | +0.0002 | +0.0005 | -0.0001 | +0.0001 | -0.0000 | +0.0005 |
+| ROC-AUC when | +0.0022 | +0.0008 | +0.0022 | +0.0018 | +0.0040 | +0.0023 |
+| Urgency, cut-offs chosen again | -0.0000 | -0.0005 | -0.0007 | +0.0000 | +0.0002 | +0.0008 |
+| Urgency, same fixed cut-offs | -0.0002 | -0.0012 | +0.0000 | -0.0013 | +0.0007 | +0.0006 |
+| Urgency, average over 49 nearby pairs of cut-offs | +0.0010 | +0.0006 | +0.0008 | +0.0013 | +0.0011 | +0.0010 |
+
+- **Too small a gain: supported.** When ranks 0.0022 better, which the curve values at under 0.001 urgency. The average difference between such models moves by 0.0011 through chance alone. Evidence giving the same ROC-AUCs on the real classes changes urgency by -0.0002, so no visible gain was to be expected.
+- **Newly chosen cut-offs hide it: rejected.** With one common pair of cut-offs there is no gain either.
+- **It ranks better only far from the cut-off: not supported.** With 20% of patients called `<30`, near the 19% to 21% really used, F2 of `<30` rises by 0.0029 on average (4 of 5 folds). The gains at other shares jump about without a pattern.
+- **A small gain appears once cut-offs are averaged,** on all 5 folds. At any single pair of cut-offs, the luck of the few patients next to the border is as large as the gain. I did not measure how often equal models would show the same on all 5 folds, so this is a sign, not proof.
+
+*3. Which question.* For the 62 models that are 0.005 to 0.04 behind (average 0.0126):
+
+| Taken over from the best model | Average gap closed | Average ROC-AUC behind | Urgency per 0.01 ROC-AUC |
+|---|---|---|---|
+| Whether | 0.0081 | 0.0139 | 0.0058 |
+| When | 0.0045 | 0.0114 | 0.0039 |
+
+- Whether closes more in 56 of the 62 models. This agrees with the curve, uses real models only, and settles the contradiction with the straight line.
+
+*4. The extra 0.0018: unexplained.*
+- **Evenly spread evidence: rejected as a general reason.** Evidence for one patient in five predicts about the same gap. For the logistic regression with chosen cut-offs it is 0.0129, against 0.0139 when spread evenly and 0.0147 in reality. It helps for one of two groups of networks (0.0050 against 0.0033; real 0.0069), hardly for the other.
+- **The best model scoring above its own promise: rejected.** It does (+0.0034), but the logistic regression does so more (+0.0059).
+- Every gap is measured against the same best model, so one lucky offset of that model would shift all of them together. The size would fit, but I did not test this.
+
+**What this does not show:** the artificial advantage is spread over all patients and both questions. The chance figures assume independent visits.
+
+**Ideas this raises:**
+- For small steps, compare urgency averaged over nearby cut-offs, after checking how often equal models pass that.
+- Aim new work at whether if the goal is urgency, unless a gain in when is much easier to get.
