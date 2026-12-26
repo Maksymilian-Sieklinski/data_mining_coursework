@@ -11,6 +11,10 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 
 - Scripts with long training can set `KEEP_MODELS = True` (see `common/README.md`), so that a new check in `explain` needs no new training. The user asked that kept models are deleted when they are no longer needed: when a direction closes, run `python -m common.models` and delete what is left.
 
+## Where the work stopped on 26 December 2026
+- All directions are closed, logged and committed, including the four ideas of the inventor's second round. Nothing is running and no models are kept.
+- No idea of the second round changes the candidate below. The user wants to wrap up next: choose the final model, use the test file once **only when the user asks**, then the report.
+
 ## Before a final model is chosen
 
 - Candidate: `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`, urgency 0.489: naive Bayes and a kernel for each question.

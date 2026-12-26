@@ -1,0 +1,1457 @@
+{
+ "name": "level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_fold_5",
+ "kind": "exploration",
+ "script": "explorations/level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_fold_5.py",
+ "motivated_by": "`gain_from_the_level_read_from_medical_columns__by_one_common_shift_for_all_new_ways_and_by_new_cutoffs_folds_1_and_2` and its folds 3 to 5: the level from medical columns raises urgency on new ways on all folds, and a common shift\nexplains only 41% of it. But the repair was found and scored on the same nine ways, so it may fit only them. The main agent asked for groups it was not found on, in the candidate for the final model, the join of naive Bayes and kernels.",
+ "mode": "FOCUS",
+ "question": "Does the unchanged repair (class factors that give a group the average prediction of a logistic regression without the five administrative columns, learned without outcomes) help on groups left out of training that it was not found on?\nCOUNTING groups, where the label is an office entry: (1) the nine payer codes with at least 900 patients, together; (2) admission by physician or clinic referral (sources 1 and 2), together.\nCONTROLS, where patients really differ: (3) transferred in from a hospital, nursing or other facility (sources 4, 5, 6); (4) elective visits (type 3). Empty codes are not used, because empty fields defined the nine ways; the emergency room and\nemergency type are not used, because over half of all rows would leave the training set.\nConfirmed for a counting set if urgency rises on all 5 folds AND beats one common shift on average and on at least 4 folds. Both sets confirmed: the repair holds in general. One: partly. None: it does not carry over beyond empty fields.\nIn the controls it should not raise urgency on all 5 folds. If it does, the reason (administrative values push the level by accident, real differences of patients do not) is not supported.\nExpected: both counting sets are confirmed, but with a smaller gain (about 0.002) than on the ways (0.005), because one unknown value among known administrative values misleads the level less. The five columns left out by the medical model stay the same,\nsince payer, source and type are already among them.",
+ "machine": "pc",
+ "seconds": 476.2,
+ "peak_memory_gb": 2.84,
+ "findings": {
+  "scores, one value per fold": {
+   "counting: payers": {
+    "group known": {
+     "log loss": [
+      0.8478839139747708
+     ],
+     "urgency": [
+      0.4835581309043066
+     ],
+     "F1 NO": [
+      0.6539074960127592
+     ],
+     "F1 >30": [
+      0.49362031189586286
+     ],
+     "F2 <30": [
+      0.3031465848042978
+     ],
+     "ROC-AUC >30": [
+      0.6897943474040837
+     ],
+     "ROC-AUC <30": [
+      0.6799200164110744
+     ]
+    },
+    "never seen": {
+     "log loss": [
+      0.8578626301721284
+     ],
+     "urgency": [
+      0.4762180763567339
+     ],
+     "F1 NO": [
+      0.6549276297593805
+     ],
+     "F1 >30": [
+      0.4932502596053998
+     ],
+     "F2 <30": [
+      0.2804763397054215
+     ],
+     "ROC-AUC >30": [
+      0.6813741607025414
+     ],
+     "ROC-AUC <30": [
+      0.6690632889747716
+     ]
+    },
+    "own level from medical columns": {
+     "log loss": [
+      0.8586726572618637
+     ],
+     "urgency": [
+      0.47573929928537134
+     ],
+     "F1 NO": [
+      0.6394454467761846
+     ],
+     "F1 >30": [
+      0.46333424883273827
+     ],
+     "F2 <30": [
+      0.324438202247191
+     ],
+     "ROC-AUC >30": [
+      0.6805724016867074
+     ],
+     "ROC-AUC <30": [
+      0.6689592563860532
+     ]
+    },
+    "two numbers learned from outcomes": {
+     "log loss": [
+      0.8565630379410668
+     ],
+     "urgency": [
+      0.47742102314460705
+     ],
+     "F1 NO": [
+      0.6527376177595373
+     ],
+     "F1 >30": [
+      0.47840085859940973
+     ],
+     "F2 <30": [
+      0.3011245930748742
+     ],
+     "ROC-AUC >30": [
+      0.6823999831769126
+     ],
+     "ROC-AUC <30": [
+      0.6693217296938896
+     ]
+    },
+    "common shift of the other groups of the set": {
+     "log loss": [
+      0.8578737162485364
+     ],
+     "urgency": [
+      0.4755079269915772
+     ],
+     "F1 NO": [
+      0.6407157133339678
+     ],
+     "F1 >30": [
+      0.467574931880109
+     ],
+     "F2 <30": [
+      0.3182331357606548
+     ],
+     "ROC-AUC >30": [
+      0.6815280379322034
+     ],
+     "ROC-AUC <30": [
+      0.6688065333529988
+     ]
+    },
+    "common shift of all other groups": {
+     "log loss": [
+      0.8668900152535012
+     ],
+     "urgency": [
+      0.45855092432532696
+     ],
+     "F1 NO": [
+      0.5687876182287188
+     ],
+     "F1 >30": [
+      0.525035923510556
+     ],
+     "F2 <30": [
+      0.28182923123670617
+     ],
+     "ROC-AUC >30": [
+      0.6815715618828199
+     ],
+     "ROC-AUC <30": [
+      0.6673569948789891
+     ]
+    }
+   },
+   "counting: referrals": {
+    "group known": {
+     "log loss": [
+      0.838112104728891
+     ],
+     "urgency": [
+      0.4884828759828317
+     ],
+     "F1 NO": [
+      0.69664
+     ],
+     "F1 >30": [
+      0.4324648098233004
+     ],
+     "F2 <30": [
+      0.33634381812519465
+     ],
+     "ROC-AUC >30": [
+      0.6744237833446755
+     ],
+     "ROC-AUC <30": [
+      0.7053356070893466
+     ]
+    },
+    "never seen": {
+     "log loss": [
+      0.8717009429457557
+     ],
+     "urgency": [
+      0.41862524247289395
+     ],
+     "F1 NO": [
+      0.7278751898384648
+     ],
+     "F1 >30": [
+      0.20444444444444446
+     ],
+     "F2 <30": [
+      0.3235560931357726
+     ],
+     "ROC-AUC >30": [
+      0.6574518616961262
+     ],
+     "ROC-AUC <30": [
+      0.6791053050798096
+     ]
+    },
+    "own level from medical columns": {
+     "log loss": [
+      0.8532201631600085
+     ],
+     "urgency": [
+      0.47036141955723193
+     ],
+     "F1 NO": [
+      0.6678712220762155
+     ],
+     "F1 >30": [
+      0.3975081578166716
+     ],
+     "F2 <30": [
+      0.34570487877880873
+     ],
+     "ROC-AUC >30": [
+      0.6575330670628657
+     ],
+     "ROC-AUC <30": [
+      0.6819727640521982
+     ]
+    },
+    "two numbers learned from outcomes": {
+     "log loss": [
+      0.8529592425416731
+     ],
+     "urgency": [
+      0.4633754399375601
+     ],
+     "F1 NO": [
+      0.6779282868525897
+     ],
+     "F1 >30": [
+      0.36721728081321475
+     ],
+     "F2 <30": [
+      0.3449807521468759
+     ],
+     "ROC-AUC >30": [
+      0.656970122363275
+     ],
+     "ROC-AUC <30": [
+      0.6820025895554596
+     ]
+    },
+    "common shift of the other groups of the set": {
+     "log loss": [
+      0.8568325661145142
+     ],
+     "urgency": [
+      0.4559670179916835
+     ],
+     "F1 NO": [
+      0.7082161361954108
+     ],
+     "F1 >30": [
+      0.3587140439932318
+     ],
+     "F2 <30": [
+      0.30097087378640774
+     ],
+     "ROC-AUC >30": [
+      0.6568831272171887
+     ],
+     "ROC-AUC <30": [
+      0.6780586053594674
+     ]
+    },
+    "common shift of all other groups": {
+     "log loss": [
+      0.8619485015141399
+     ],
+     "urgency": [
+      0.43175455234875315
+     ],
+     "F1 NO": [
+      0.720801859384079
+     ],
+     "F1 >30": [
+      0.211125711782742
+     ],
+     "F2 <30": [
+      0.3633360858794385
+     ],
+     "ROC-AUC >30": [
+      0.6574656680930308
+     ],
+     "ROC-AUC <30": [
+      0.6794695271078736
+     ]
+    }
+   },
+   "control: transferred in": {
+    "group known": {
+     "log loss": [
+      0.7300028222179673
+     ],
+     "urgency": [
+      0.40770255640582853
+     ],
+     "F1 NO": [
+      0.8143783146729523
+     ],
+     "F1 >30": [
+      0.17985611510791366
+     ],
+     "F2 <30": [
+      0.22887323943661972
+     ],
+     "ROC-AUC >30": [
+      0.6951006124234471
+     ],
+     "ROC-AUC <30": [
+      0.6288766571969697
+     ]
+    },
+    "never seen": {
+     "log loss": [
+      0.7467508350077096
+     ],
+     "urgency": [
+      0.40266622495119214
+     ],
+     "F1 NO": [
+      0.7906976744186046
+     ],
+     "F1 >30": [
+      0.17763157894736842
+     ],
+     "F2 <30": [
+      0.2396694214876033
+     ],
+     "ROC-AUC >30": [
+      0.6789535923394192
+     ],
+     "ROC-AUC <30": [
+      0.6181443339646465
+     ]
+    },
+    "own level from medical columns": {
+     "log loss": [
+      0.7861958537116716
+     ],
+     "urgency": [
+      0.43312731400847476
+     ],
+     "F1 NO": [
+      0.7108603667136812
+     ],
+     "F1 >30": [
+      0.30985915492957744
+     ],
+     "F2 <30": [
+      0.2786624203821656
+     ],
+     "ROC-AUC >30": [
+      0.6699499101073904
+     ],
+     "ROC-AUC <30": [
+      0.6202355587121212
+     ]
+    },
+    "two numbers learned from outcomes": {
+     "log loss": [
+      0.7400820684455199
+     ],
+     "urgency": [
+      0.39374139629742877
+     ],
+     "F1 NO": [
+      0.8115429917550059
+     ],
+     "F1 >30": [
+      0.12830188679245283
+     ],
+     "F2 <30": [
+      0.2413793103448276
+     ],
+     "ROC-AUC >30": [
+      0.6827511945622182
+     ],
+     "ROC-AUC <30": [
+      0.6140605271464646
+     ]
+    },
+    "common shift of the other groups of the set": {
+     "log loss": [
+      0.7851767803473119
+     ],
+     "urgency": [
+      0.4280384478973525
+     ],
+     "F1 NO": [
+      0.7025495750708215
+     ],
+     "F1 >30": [
+      0.328
+     ],
+     "F2 <30": [
+      0.25356576862123614
+     ],
+     "ROC-AUC >30": [
+      0.6774489727245633
+     ],
+     "ROC-AUC <30": [
+      0.6165561868686869
+     ]
+    },
+    "common shift of all other groups": {
+     "log loss": [
+      0.7633410203009928
+     ],
+     "urgency": [
+      0.40206934496728824
+     ],
+     "F1 NO": [
+      0.7470198675496689
+     ],
+     "F1 >30": [
+      0.2084507042253521
+     ],
+     "F2 <30": [
+      0.25073746312684364
+     ],
+     "ROC-AUC >30": [
+      0.6772182323363425
+     ],
+     "ROC-AUC <30": [
+      0.6182035195707071
+     ]
+    }
+   },
+   "control: elective": {
+    "group known": {
+     "log loss": [
+      0.822106495536695
+     ],
+     "urgency": [
+      0.49570199319001446
+     ],
+     "F1 NO": [
+      0.7208394338701806
+     ],
+     "F1 >30": [
+      0.40476190476190477
+     ],
+     "F2 <30": [
+      0.361504640937958
+     ],
+     "ROC-AUC >30": [
+      0.6782827755195077
+     ],
+     "ROC-AUC <30": [
+      0.7253016008386192
+     ]
+    },
+    "never seen": {
+     "log loss": [
+      0.8446072334549948
+     ],
+     "urgency": [
+      0.45605576592038216
+     ],
+     "F1 NO": [
+      0.7333333333333333
+     ],
+     "F1 >30": [
+      0.2892347600518807
+     ],
+     "F2 <30": [
+      0.3455992043759324
+     ],
+     "ROC-AUC >30": [
+      0.6551103122744368
+     ],
+     "ROC-AUC <30": [
+      0.7077341293108044
+     ]
+    },
+    "own level from medical columns": {
+     "log loss": [
+      0.8427422840474939
+     ],
+     "urgency": [
+      0.4749676792892121
+     ],
+     "F1 NO": [
+      0.6680530283337666
+     ],
+     "F1 >30": [
+      0.388751850024667
+     ],
+     "F2 <30": [
+      0.36809815950920244
+     ],
+     "ROC-AUC >30": [
+      0.6550371031670655
+     ],
+     "ROC-AUC <30": [
+      0.7098191283335998
+     ]
+    },
+    "two numbers learned from outcomes": {
+     "log loss": [
+      0.8401498101268279
+     ],
+     "urgency": [
+      0.46906030465748233
+     ],
+     "F1 NO": [
+      0.7050602409638554
+     ],
+     "F1 >30": [
+      0.3479236812570146
+     ],
+     "F2 <30": [
+      0.35419699175157693
+     ],
+     "ROC-AUC >30": [
+      0.6551213925717687
+     ],
+     "ROC-AUC <30": [
+      0.7089334257235754
+     ]
+    },
+    "common shift of all other groups": {
+     "log loss": [
+      0.8402871061878489
+     ],
+     "urgency": [
+      0.466829491182941
+     ],
+     "F1 NO": [
+      0.6964417177914111
+     ],
+     "F1 >30": [
+      0.32950631458094143
+     ],
+     "F2 <30": [
+      0.37454044117647056
+     ],
+     "ROC-AUC >30": [
+      0.6550458091149691
+     ],
+     "ROC-AUC <30": [
+      0.708958300019544
+     ]
+    }
+   }
+  },
+  "inside each group, one value per fold": {
+   "payer_code MC": {
+    "training and validation patients": [
+     [
+      23472.0,
+      5688.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5512297962052003,
+      0.3396646922999699,
+      0.10910551149482983
+     ]
+    ],
+    "real shares": [
+     [
+      0.5124403544648943,
+      0.3697597137014315,
+      0.11779993183367417
+     ]
+    ],
+    "average, the join": [
+     [
+      0.5239061965591473,
+      0.36594239864794487,
+      0.11015140479290662
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5101291441500504,
+      0.3625533232853369,
+      0.1273175325646126
+     ]
+    ],
+    "two numbers": [
+     [
+      0.0526378594482176,
+      0.0710482926595416
+     ]
+    ],
+    "log loss, group known": [
+     0.8829195939269217
+    ],
+    "log loss, never seen": [
+     0.8946702500565248
+    ],
+    "log loss, own level from medical columns": [
+     0.8948647589834076
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.8944101899037301
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.8947222649463956
+    ],
+    "log loss, common shift of all other groups": [
+     0.9043450172177488
+    ]
+   },
+   "payer_code HM": {
+    "training and validation patients": [
+     [
+      4518.0,
+      1140.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5396093602292064,
+      0.3477362963393883,
+      0.11265434343140535
+     ]
+    ],
+    "real shares": [
+     [
+      0.5265604249667994,
+      0.37317397078353254,
+      0.10026560424966799
+     ]
+    ],
+    "average, the join": [
+     [
+      0.553067410171035,
+      0.35304648113359116,
+      0.09388610869537566
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5305326463640169,
+      0.3616159113729759,
+      0.10785144226300727
+     ]
+    ],
+    "two numbers": [
+     [
+      0.12853698506264072,
+      0.004961564197568985
+     ]
+    ],
+    "log loss, group known": [
+     0.8066832452809588
+    ],
+    "log loss, never seen": [
+     0.8210758796252448
+    ],
+    "log loss, own level from medical columns": [
+     0.820241875728978
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.8208017767880973
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.8202100558412361
+    ],
+    "log loss, common shift of all other groups": [
+     0.8236708120068464
+    ]
+   },
+   "payer_code SP": {
+    "training and validation patients": [
+     [
+      3578.0,
+      944.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5389460393979828,
+      0.34857028077877733,
+      0.11248367982323994
+     ]
+    ],
+    "real shares": [
+     [
+      0.5360536612632756,
+      0.3636109558412521,
+      0.10033538289547234
+     ]
+    ],
+    "average, the join": [
+     [
+      0.5486260667579137,
+      0.3567656225261167,
+      0.09460831071596948
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.559329214285943,
+      0.3364457059477706,
+      0.10422507976628638
+     ]
+    ],
+    "two numbers": [
+     [
+      0.05811220772433862,
+      0.035782518943042435
+     ]
+    ],
+    "log loss, group known": [
+     0.852336113842003
+    ],
+    "log loss, never seen": [
+     0.8597416597247957
+    ],
+    "log loss, own level from medical columns": [
+     0.8621746946626165
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.8578744098658228
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.8579422365939012
+    ],
+    "log loss, common shift of all other groups": [
+     0.8573443827328037
+    ]
+   },
+   "payer_code BC": {
+    "training and validation patients": [
+     [
+      3329.0,
+      838.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5345685366272088,
+      0.35254760679361813,
+      0.1128838565791731
+     ]
+    ],
+    "real shares": [
+     [
+      0.6278161610093121,
+      0.28116551516972066,
+      0.09101832382096725
+     ]
+    ],
+    "average, the join": [
+     [
+      0.5808154653373035,
+      0.3309110409165995,
+      0.08827349374609701
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5611560280009568,
+      0.33865675552651286,
+      0.10018721647253037
+     ]
+    ],
+    "two numbers": [
+     [
+      -0.2343272759017958,
+      0.19754081064700063
+     ]
+    ],
+    "log loss, group known": [
+     0.7650684341016633
+    ],
+    "log loss, never seen": [
+     0.7758174859432362
+    ],
+    "log loss, own level from medical columns": [
+     0.7797198068694792
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.7688896475087614
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.777041871745678
+    ],
+    "log loss, common shift of all other groups": [
+     0.793023152765654
+    ]
+   },
+   "payer_code MD": {
+    "training and validation patients": [
+     [
+      2562.0,
+      631.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5395036413773598,
+      0.348879304249452,
+      0.11161705437318815
+     ]
+    ],
+    "real shares": [
+     [
+      0.5195160031225605,
+      0.36104605776736926,
+      0.11943793911007025
+     ]
+    ],
+    "average, the join": [
+     [
+      0.5330375837141548,
+      0.35789672340632883,
+      0.10906569287951655
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5182266290603345,
+      0.36140246248663366,
+      0.1203709084530319
+     ]
+    ],
+    "two numbers": [
+     [
+      0.0659485371306168,
+      0.07170647887018797
+     ]
+    ],
+    "log loss, group known": [
+     0.8218751235041508
+    ],
+    "log loss, never seen": [
+     0.822383042235633
+    ],
+    "log loss, own level from medical columns": [
+     0.8251832196491888
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.8247324291662165
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.8251492759680497
+    ],
+    "log loss, common shift of all other groups": [
+     0.8358447659479988
+    ]
+   },
+   "payer_code CP": {
+    "training and validation patients": [
+     [
+      1814.0,
+      467.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5369771770006857,
+      0.3503911114842646,
+      0.11263171151504975
+     ]
+    ],
+    "real shares": [
+     [
+      0.6108048511576626,
+      0.3065049614112459,
+      0.08269018743109151
+     ]
+    ],
+    "average, the join": [
+     [
+      0.5912677341717584,
+      0.33034228449778325,
+      0.07838998133045891
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5760851165536081,
+      0.3304245756028646,
+      0.09349030784352733
+     ]
+    ],
+    "two numbers": [
+     [
+      -0.09295461581478197,
+      0.14184842943151157
+     ]
+    ],
+    "log loss, group known": [
+     0.7826522938945419
+    ],
+    "log loss, never seen": [
+     0.7841007031066386
+    ],
+    "log loss, own level from medical columns": [
+     0.7854897523770632
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.780055399937242
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.7849593212313921
+    ],
+    "log loss, common shift of all other groups": [
+     0.7994016725974497
+    ]
+   },
+   "payer_code UN": {
+    "training and validation patients": [
+     [
+      1741.0,
+      468.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.536806642809215,
+      0.35071851934690224,
+      0.1124748378438828
+     ]
+    ],
+    "real shares": [
+     [
+      0.6209075244112578,
+      0.2912119471568064,
+      0.08788052843193567
+     ]
+    ],
+    "average, the join": [
+     [
+      0.5979060358123547,
+      0.3179447092430859,
+      0.08414925494455824
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5724079409249256,
+      0.3302423345972274,
+      0.09734972447784702
+     ]
+    ],
+    "two numbers": [
+     [
+      -0.11696983566453448,
+      0.14595201130951702
+     ]
+    ],
+    "log loss, group known": [
+     0.7564075655149907
+    ],
+    "log loss, never seen": [
+     0.7567339768645394
+    ],
+    "log loss, own level from medical columns": [
+     0.7606011878060791
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.7532773133724534
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.7570898880658524
+    ],
+    "log loss, common shift of all other groups": [
+     0.7693306795483045
+    ]
+   },
+   "payer_code CM": {
+    "training and validation patients": [
+     [
+      1396.0,
+      341.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5385289575826714,
+      0.3494247436735716,
+      0.11204629874375704
+     ]
+    ],
+    "real shares": [
+     [
+      0.5530085959885387,
+      0.3431232091690544,
+      0.10386819484240688
+     ]
+    ],
+    "average, the join": [
+     [
+      0.5383303768406695,
+      0.3649070841983868,
+      0.0967625389609427
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5323479418275234,
+      0.35673146495968916,
+      0.11092059321278729
+     ]
+    ],
+    "two numbers": [
+     [
+      -0.0668943154924585,
+      0.13358927996431066
+     ]
+    ],
+    "log loss, group known": [
+     0.8368485335982394
+    ],
+    "log loss, never seen": [
+     0.8484518049695988
+    ],
+    "log loss, own level from medical columns": [
+     0.8473623314838139
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.8465698284338744
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.8481786480469937
+    ],
+    "log loss, common shift of all other groups": [
+     0.8577230450279185
+    ]
+   },
+   "payer_code OG": {
+    "training and validation patients": [
+     [
+      761.0,
+      169.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5388190192509239,
+      0.34950907385956204,
+      0.11167190688951403
+     ]
+    ],
+    "real shares": [
+     [
+      0.5374507227332457,
+      0.32982917214191854,
+      0.13272010512483573
+     ]
+    ],
+    "average, the join": [
+     [
+      0.5232535630928704,
+      0.36438579518088415,
+      0.11236064172624592
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5230087051710747,
+      0.35304082004296594,
+      0.12395047478595941
+     ]
+    ],
+    "two numbers": [
+     [
+      -0.07103101006691397,
+      0.29873132882813763
+     ]
+    ],
+    "log loss, group known": [
+     0.8853455669576826
+    ],
+    "log loss, never seen": [
+     0.898850332874037
+    ],
+    "log loss, own level from medical columns": [
+     0.8934034394410338
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.8878363400762116
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.8944856955058401
+    ],
+    "log loss, common shift of all other groups": [
+     0.9084738181056035
+    ]
+   },
+   "admission_source_id 1": {
+    "training and validation patients": [
+     [
+      21222.0,
+      5341.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5266929209489962,
+      0.3591585822687542,
+      0.11414849678224954
+     ]
+    ],
+    "real shares": [
+     [
+      0.5685138064272924,
+      0.3251342945999435,
+      0.10635189897276412
+     ]
+    ],
+    "average, the join": [
+     [
+      0.6574650992617356,
+      0.24940840436540568,
+      0.09312649637286027
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5557737507844356,
+      0.3368819228086609,
+      0.10734432640690343
+     ]
+    ],
+    "two numbers": [
+     [
+      0.42977483337564637,
+      -0.1248948269641536
+     ]
+    ],
+    "log loss, group known": [
+     0.841067064878506
+    ],
+    "log loss, never seen": [
+     0.8756918071568542
+    ],
+    "log loss, own level from medical columns": [
+     0.856941481297498
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.8564800558695188
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.8601482812910721
+    ],
+    "log loss, common shift of all other groups": [
+     0.865554587856568
+    ]
+   },
+   "admission_source_id 2": {
+    "training and validation patients": [
+     [
+      784.0,
+      198.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5379553887961597,
+      0.35011656297849447,
+      0.1119280482253459
+     ]
+    ],
+    "real shares": [
+     [
+      0.6173469387755102,
+      0.274234693877551,
+      0.10841836734693877
+     ]
+    ],
+    "average, the join": [
+     [
+      0.6270939038643915,
+      0.26358082012124906,
+      0.10932527601436026
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5787294333131507,
+      0.314277922088891,
+      0.10699264459795828
+     ]
+    ],
+    "two numbers": [
+     [
+      0.04741789725970227,
+      -0.0860588778076475
+     ]
+    ],
+    "log loss, group known": [
+     0.7584028008950827
+    ],
+    "log loss, never seen": [
+     0.7640483886453652
+    ],
+    "log loss, own level from medical columns": [
+     0.7528385461280382
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.7579861921173071
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.767391986528678
+    ],
+    "log loss, common shift of all other groups": [
+     0.7646752330550088
+    ]
+   },
+   "admission_source_id 4": {
+    "training and validation patients": [
+     [
+      2267.0,
+      570.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5340937896070976,
+      0.3537107449654978,
+      0.11219546542740459
+     ]
+    ],
+    "real shares": [
+     [
+      0.686369651521835,
+      0.2112924569916189,
+      0.1023378914865461
+     ]
+    ],
+    "average, the join": [
+     [
+      0.6496317491755766,
+      0.2505096893383765,
+      0.09985856148604728
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5686297967158145,
+      0.323492912989675,
+      0.10787729029451057
+     ]
+    ],
+    "two numbers": [
+     [
+      -0.18626642451982142,
+      0.19173032845182575
+     ]
+    ],
+    "log loss, group known": [
+     0.7127323536229856
+    ],
+    "log loss, never seen": [
+     0.7218406478225848
+    ],
+    "log loss, own level from medical columns": [
+     0.759092516946417
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.7166079006421205
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.76837793455118
+    ],
+    "log loss, common shift of all other groups": [
+     0.7412038822309945
+    ]
+   },
+   "admission_source_id 5": {
+    "training and validation patients": [
+     [
+      603.0,
+      156.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5380878993863004,
+      0.3500151360871839,
+      0.11189696452651567
+     ]
+    ],
+    "real shares": [
+     [
+      0.6252072968490879,
+      0.263681592039801,
+      0.1111111111111111
+     ]
+    ],
+    "average, the join": [
+     [
+      0.5727990060146243,
+      0.28112894874343436,
+      0.14607204524194045
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5167200684538602,
+      0.338964703464888,
+      0.14431522808125188
+     ]
+    ],
+    "two numbers": [
+     [
+      -0.24596942163953084,
+      -0.219528424930698
+     ]
+    ],
+    "log loss, group known": [
+     0.8575099082160959
+    ],
+    "log loss, never seen": [
+     0.8755612338980254
+    ],
+    "log loss, own level from medical columns": [
+     0.8766568344551916
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.8760842700026206
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.8899351573997395
+    ],
+    "log loss, common shift of all other groups": [
+     0.8827157319942114
+    ]
+   },
+   "admission_source_id 6": {
+    "training and validation patients": [
+     [
+      1638.0,
+      397.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.534457488239646,
+      0.3532154273510239,
+      0.11232708440933012
+     ]
+    ],
+    "real shares": [
+     [
+      0.7289377289377289,
+      0.17826617826617827,
+      0.0927960927960928
+     ]
+    ],
+    "average, the join": [
+     [
+      0.6894617217142228,
+      0.22546804100329448,
+      0.08507023728248422
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5841136241214445,
+      0.3176116209844719,
+      0.0982747548940837
+     ]
+    ],
+    "two numbers": [
+     [
+      -0.21504581652998045,
+      0.31535432772732125
+     ]
+    ],
+    "log loss, group known": [
+     0.7046956728059557
+    ],
+    "log loss, never seen": [
+     0.7319004180521225
+    ],
+    "log loss, own level from medical columns": [
+     0.7895635840900241
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.72034386241285
+    ],
+    "log loss, common shift of the other groups of the set": [
+     0.7681315291725423
+    ],
+    "log loss, common shift of all other groups": [
+     0.7482168733885418
+    ]
+   },
+   "admission_type_id 3": {
+    "training and validation patients": [
+     [
+      13463.0,
+      3449.0
+     ]
+    ],
+    "old shares": [
+     [
+      0.5261477246129669,
+      0.3601163607182265,
+      0.11373591466880663
+     ]
+    ],
+    "real shares": [
+     [
+      0.5950382529896754,
+      0.3012701478125232,
+      0.10369159919780138
+     ]
+    ],
+    "average, the join": [
+     [
+      0.6331853065305179,
+      0.27197404017882154,
+      0.09484065329065994
+     ]
+    ],
+    "average, medical columns": [
+     [
+      0.5570147557180959,
+      0.3336981263246534,
+      0.10928711795725064
+     ]
+    ],
+    "two numbers": [
+     [
+      0.18250607348459963,
+      -0.028885079224301655
+     ]
+    ],
+    "log loss, group known": [
+     0.822106495536695
+    ],
+    "log loss, never seen": [
+     0.8446072334549948
+    ],
+    "log loss, own level from medical columns": [
+     0.8427422840474939
+    ],
+    "log loss, two numbers learned from outcomes": [
+     0.8401498101268279
+    ],
+    "log loss, common shift of all other groups": [
+     0.8402871061878489
+    ]
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

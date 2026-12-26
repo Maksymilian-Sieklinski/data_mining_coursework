@@ -2365,3 +2365,276 @@ Both are zero in an additive model (for strengths, after subtracting the average
 **What this does not show:** What themes of the two kernels by question would add. The +0.0007 urgency is positive on all folds, but below the 0.001 that we do not read as an effect.
 
 **Ideas this raises:** none for the final model.
+
+## class_shares_of_a_new_place_by_em__on_artificial_places_with_changed_shares_changed_outcomes_or_changed_patients
+
+**Script:** explorations/class_shares_of_a_new_place_by_em__on_artificial_places_with_changed_shares_changed_outcomes_or_changed_patients.py
+**Words used here:** "never seen" means that each validation patient is predicted by models trained without any patient of that way (9 ways, group "other" left out). Shares are estimated from the way's patients in the training folds with classes hidden, and scored on the validation fold. "(5)" means the value rose on 5 of 5 folds.
+
+**Researcher was in:** BROAD
+**Motivated by:** `three_models_joined_by_question__by_what_the_join_and_its_parts_lose_on_ways_of_recording_never_seen`: two numbers per way learned from outcomes win back half of the loss. EM might find them without outcomes, but the classes overlap strongly. If it fails where its assumption holds, a result on real ways means nothing.
+**Question:** does EM with fixed class descriptions recover the shares of a place, how many patients does it need, and what does it do when its assumption is false?
+- Expected with changed shares: 3,000 patients close at least 80% of the gap, the plain average less than 25%, and 300 patients are too noisy to help.
+- Expected with relabelled outcomes: less than 10% of the gap closed.
+- Expected with other patients, or real ways that the model knows: EM overshoots and raises log loss.
+
+**What was done:**
+- Logistic regression, all columns, C = 0.03. Inside the training folds of each of the 5 folds, it was trained on two thirds. Places were drawn from half of the remaining third and scored on the other half. Validation folds were never touched.
+- 10 draws per setting. EM repeats only the M-step for the shares. The likelihood is concave in the shares, so the start does not matter.
+- One step means the plain average of the predictions.
+
+**What we saw** (3,000 patients unless stated; log loss gain is times 1000, positive is good):
+
+| Place | Gap closed, plain average | Gap closed, EM | Largest share error of EM | Gain, plain average | Gain, EM | Gain, two numbers from outcomes |
+|---|---|---|---|---|---|---|
+| Late returns halved | 0.10 | 0.97 | 0.041 | 11.7 | 57.8 (5) | 71.1 |
+| Late returns 1.4 times | 0.11 | 1.19 | 0.053 | 8.3 | 24.7 (5) | 41.1 |
+| Early returns halved | 0.06 | 1.08 | 0.043 | 1.5 | -32.2 (3) | 18.2 |
+| Early returns doubled | 0.06 | 0.77 | 0.053 | 4.4 | 34.7 (5) | 44.6 |
+| Nothing changed | - | - | 0.046 | -0.1 | -12.9 (0) | -0.3 |
+| Same patients, half of the late returns recorded as NO | -0.00 | -0.07 | 0.202 | -0.2 | -22.7 (0) | 86.0 |
+| More patients with earlier inpatient visits | 0.86 | 5.16 | 0.358 | -3.9 | -462 (0) | -0.1 |
+
+- **EM can work, but is weakly determined.** With 300 patients it raises log loss on all folds in every kind of place. With 1,000 it helps clearly on all folds only when early returns are doubled.
+- **One step is too timid.** It closes 6 to 11% of the gap, because classes that overlap this much pull the average back to the old shares.
+- **Changed outcomes are invisible to EM**, as expected.
+- **Different patients mislead it.** With more patients who had earlier visits, real shares were 0.472/0.391/0.136 (NO, `>30`, `<30`) and the untouched model already predicted 0.483/0.383/0.134. EM said 0.146/0.374/0.480.
+- **Real ways that the model knows:** the model's average is off by at most 0.04 per class in eight of nine ways (not `payer filled, source empty`). EM still gives absurd shares in most, such as 0.000/1.000/0.000 for `weight recorded` and 0.020/0.980/0.000 for `P--O-`. It raises log loss on every fold in all nine.
+- **Calibration is good, so it does not explain the failure.** Expected and observed shares in ten groups run from 0.039/0.036 to 0.271/0.259 for `<30`, and from 0.131/0.119 to 0.584/0.558 for `>30`. The largest error is 0.03 for NO, in the lowest tenth (0.208 expected, 0.238 observed).
+- **Expectations met** except one: with early returns doubled, EM closed 77%, not 80%.
+- **Urgency inside one artificial place falls even with the real shares** (by 0.027 to 0.105 at 3,000 patients). The cut-offs were chosen for the old shares. I did not test this reason, so judge these places by log loss.
+
+**What this does not show:** what happens on a way never seen. The artificial shifts are larger than most real ones.
+**Ideas this raises:**
+- Even under ideal conditions EM's error of 0.04 to 0.05 is as large as the level errors in several real ways.
+- Does EM fail in the same way when the way is new?
+
+## class_shares_of_a_new_way_of_recording_by_em__on_ways_never_seen_against_a_repair_learned_from_outcomes
+
+**Script:** explorations/class_shares_of_a_new_way_of_recording_by_em__on_ways_never_seen_against_a_repair_learned_from_outcomes.py
+**Words used here:** "never seen" means that each validation patient is predicted by models trained without any patient of that way (9 ways, group "other" left out). Shares are estimated from the way's patients in the training folds with classes hidden, and scored on the validation fold. "(5)" means the value rose on 5 of 5 folds.
+
+**Researcher was in:** FOCUS
+**Motivated by:** `class_shares_of_a_new_place_by_em__on_artificial_places_with_changed_shares_changed_outcomes_or_changed_patients`: EM works when its assumption holds, but takes different patients for different shares. That test did not cover a way never seen, where the level really is wrong.
+**Question:** do shares found by EM lower log loss or raise urgency on ways left out of training?
+- Expected: no, harm in all nine ways, less without administrative columns.
+- Expected worst: `weight recorded`, `P--O-` and `payer and type empty, source filled`. Right direction but too far only in `payer filled, source empty`.
+- If a way were only another mix of the same patients, (a) medical columns could not recognise it inside the class NO, and (b) the error of the level would point the same way as the movement of the average prediction away from the old shares.
+
+**What was done:** 5 folds, 9 ways, logistic regression (C = 0.03) with and without administrative columns, compared with one step, the real shares in EM's formula, and two numbers learned from outcomes.
+**What we saw:**
+
+| Method | All columns: urgency | Log loss | No administrative columns: urgency | Log loss |
+|---|---|---|---|---|
+| Way known | 0.4749 | 0.8705 | 0.4653 | 0.8778 |
+| Never seen, no adaptation | 0.4505 | 0.8909 | 0.4562 | 0.8865 |
+| Plain average (one step) | 0.4368 (0) | 0.9045 | 0.4549 (2) | 0.8881 |
+| EM | 0.3868 (0) | 4.5204 | 0.3920 (0) | 1.6039 |
+| Real shares in EM's formula | 0.4584 (5) | 0.8832 | 0.4632 (5) | 0.8810 |
+| Two numbers from outcomes | 0.4661 (5) | 0.8784 | 0.4652 (5) | 0.8800 |
+
+(In brackets: folds with higher urgency than no adaptation.)
+
+- **EM raises log loss on every fold in all nine ways**, with both models.
+- **My guesses about where it fails worst were mostly wrong.** All columns:
+
+| Way | Real shares | Average prediction | EM | Log loss, never seen | Log loss, EM |
+|---|---|---|---|---|---|
+| `payer and type empty, source filled` | 0.482/0.396/0.122 | 0.441/0.449/0.110 | 0.006/0.994/0.000 | 0.928 | 8.02 |
+| `payer and source empty` | 0.491/0.406/0.103 | 0.592/0.295/0.113 | 0.798/0.000/0.202 | 0.922 | 8.00 |
+| `P-TO-` | 0.507/0.380/0.113 | 0.589/0.293/0.118 | 0.716/0.000/0.284 | 0.912 | 7.49 |
+| `-STO-` | 0.560/0.328/0.112 | 0.577/0.309/0.114 | 0.774/0.000/0.226 | 0.873 | 6.22 |
+| `payer filled, source empty` | 0.681/0.210/0.110 | 0.508/0.394/0.098 | 0.270/0.730/0.000 | 0.873 | 3.22 |
+| `--TO-` | 0.556/0.321/0.124 | 0.485/0.392/0.122 | 0.095/0.735/0.170 | 0.900 | 1.90 |
+| `weight recorded` | 0.413/0.475/0.112 | 0.539/0.354/0.107 | 0.472/0.523/0.005 | 0.944 | 1.89 |
+| `P--O-` | 0.466/0.441/0.093 | 0.544/0.344/0.112 | 0.585/0.255/0.159 | 0.899 | 1.24 |
+| `PSTO-` | 0.576/0.317/0.107 | 0.556/0.341/0.104 | 0.730/0.198/0.072 | 0.859 | 0.95 |
+
+- Only `payer and type empty, source filled` was a correct guess. In `payer filled, source empty` even the direction was wrong.
+- **(a) EM's assumption is false in every way.** Inside the class NO, medical columns recognise the way with ROC-AUC 0.72 (`-STO-`, `PSTO-`) to 0.96 (`payer filled, source empty`).
+- **(b) The movement of the average prediction points the wrong way, if anywhere.** Against the error of the level, the correlation over nine ways is -0.54 for NO and -0.61 for `>30`, with slopes -1.05 and -1.24. A slope of -1 means that the movement says nothing about the real shares. This rests on nine points: 92% and 95% of random orders give a higher correlation, so it is suggestive only.
+
+**Verified:** holds for new ways of recording, in a narrower form (`em_cannot_read_the_level_of_a_new_way_of_recording__by_gentler_em_fewer_columns_and_class_descriptions_free_to_change`, `em_reads_patients_who_differ_inside_a_class_as_other_shares__by_changing_only_the_shares_or_only_the_patients`).
+- None of 228 versions of EM (few steps, softened probabilities, fewer columns, one question at a time, class descriptions that may change) finds the level clearly better than assuming the old shares. The best in hindsight adds 0.0007 urgency of 0.0082 possible.
+- EM run to its end harms (0.3882). Gentle EM beats the untouched model on all 5 folds, but only by about as much as the old shares do.
+- The reason passed a direct test: if only the patients inside the classes change, the average error of a share is 0.230; if only the shares change, 0.035.
+- Real shifts between ways are about as small as EM's own error. On specialties and payer codes left out, EM moves in the right direction but too far, without a clear gain.
+- "Real shares in EM's formula" is not the ceiling: making the average prediction equal the real shares gives 0.4668 instead of 0.4584.
+
+**Correction:** the first run printed a wrong "slope" (computed after standardising). It was fixed and run again. All other numbers I compared were identical.
+**What this does not show:** that a mix of classes never changes between ways. EM also fails where the level is right, so its failure alone cannot separate "other mix" from "other outcomes recorded", as the inventor hoped. Tests (a) and (b) speak against a mere change of mix.
+**Ideas this raises:**
+- Take the movement back instead of enlarging it.
+- Take the level from a model that sees only medical columns.
+
+## level_of_a_new_way_of_recording__from_old_shares_or_medical_columns_or_smoothed_em_on_ways_and_on_specialties
+
+**Script:** explorations/level_of_a_new_way_of_recording__from_old_shares_or_medical_columns_or_smoothed_em_on_ways_and_on_specialties.py
+**Words used here:** "never seen" means that each validation patient is predicted by models trained without any patient of that way (9 ways, group "other" left out). Shares are estimated from the way's patients in the training folds with classes hidden, and scored on the validation fold. "(5)" means the value rose on 5 of 5 folds.
+
+**Researcher was in:** FOCUS
+**Motivated by:** `class_shares_of_a_new_way_of_recording_by_em__on_ways_never_seen_against_a_repair_learned_from_outcomes`: the average prediction moves the wrong way on new ways and EM enlarges this. If the movement is an accident of unknown administrative values, it should be taken back.
+**Question:** which guess of the level that needs no outcomes is best?
+- Expected on ways: at most 0.5 of the movement is kept, medical columns win back at least a third of the outcome repair on every fold, and smoothed EM switches itself off.
+- Control, medical specialties left out in the same way: patients really differ there, so the part kept is near 1 and the old shares harm on every fold. If the old shares help there too, the reason is wrong.
+
+**What was done:** logistic regression with all columns, 5 folds, 9 ways and 9 specialties. Class factors make the way's average prediction equal to a target: the old shares, a point between the old shares and the model's own average, or the average of a model without administrative columns. The part kept and the additive smoothing of EM were chosen on the other groups' training patients.
+**What we saw:**
+
+| Method | Ways: urgency (change; folds up) | Ways: log loss | Specialties: urgency (change; folds up) | Specialties: log loss |
+|---|---|---|---|---|
+| Group known | 0.4749 | 0.8705 | 0.4687 | 0.8689 |
+| Never seen | 0.4505 | 0.8909 | 0.4576 | 0.8738 |
+| Never seen, model without administrative columns | 0.4562 (+0.0058; 5) | 0.8865 | 0.4547 (-0.0029; 1) | 0.8811 |
+| Level: old shares | 0.4584 (+0.0080; 5) | 0.8850 | 0.4540 (-0.0037; 2) | 0.8782, worse on 5 folds |
+| Level: chosen part kept | 0.4559 (+0.0055; 5) | 0.8868 | 0.4580 (+0.0003; 2) | 0.8737 |
+| **Level: medical columns** | **0.4586 (+0.0081; 5)** | 0.8849 | 0.4616 (+0.0040; 3) | 0.8739 |
+| EM, chosen smoothing | 0.4505 (+0.0000; 2) | 0.8909 | 0.4577 (+0.0001; 3) | 0.8737 |
+| Two numbers from outcomes | 0.4661 (+0.0157; 5) | 0.8784 | 0.4652 (+0.0075; 4) | 0.8716 |
+
+- **Expectations met.** On ways the part kept was -0.5 to 0.25. On specialties it was 1.0 to 1.5.
+- **EM cannot be rescued by smoothing.** On ways it chose the strongest smoothing (1,000 imagined patients per real one) for every way and fold, which is no EM at all. On specialties it mostly chose 3, with no clear gain.
+- **The reason passed this control,** but not a later one with elective visits, which overlap strongly with physician referral (`level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_folds_1_and_2`), so it is open. Nephrology shows real differences: real shares 0.426/0.415/0.158, average prediction 0.466/0.394/0.140, old shares 0.541/0.348/0.111. Forcing the old shares there raises log loss from 0.946 to 0.974.
+- On ways, old shares and medical columns tie (folds disagree). Only the medical level does no clear harm on specialties, so it is the safer choice here. It is not safe in general: it raises log loss on every fold for patients transferred in (`level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_folds_1_and_2`).
+- Using both models beats the model without administrative columns alone on all 5 folds (0.4586 against 0.4562).
+- **It is not a cure for every way.** Log loss rises in `payer filled, source empty` (0.873 to 0.903), `payer and type empty, source filled` (0.928 to 0.953) and `PSTO-` (0.859 to 0.864).
+
+**What this does not show:** independent confirmation on other ways. The idea came from the same nine ways it was scored on. Specialties are a control for the reason, not a repeat of the gain. The models used to choose the part kept had seen the tested way.
+**Ideas this raises:** try it in the best joined model.
+
+## level_of_a_new_way_of_recording__from_medical_columns_or_em_in_the_three_models_joined_by_question_folds_1_and_2
+
+**Second part of the same test:** `level_of_a_new_way_of_recording__from_medical_columns_or_em_in_the_three_models_joined_by_question_folds_3_and_4_and_5`
+
+**Scripts:** explorations/level_of_a_new_way_of_recording__from_medical_columns_or_em_in_the_three_models_joined_by_question_folds_1_and_2.py and explorations/level_of_a_new_way_of_recording__from_medical_columns_or_em_in_the_three_models_joined_by_question_folds_3_and_4_and_5.py
+**Words used here:** "never seen" means that each validation patient is predicted by models trained without any patient of that way (9 ways, group "other" left out). Shares are estimated from the way's patients in the training folds with classes hidden, and scored on the validation fold. "(5)" means the value rose on 5 of 5 folds.
+
+**Researcher was in:** FOCUS
+**Motivated by:** `level_of_a_new_way_of_recording__from_old_shares_or_medical_columns_or_smoothed_em_on_ways_and_on_specialties`: the repair wins back half of the outcome repair for logistic regression. The joined model errs in the same direction in the large ways.
+**Question:** does the repair work for the best joined model? Expected: at least +0.004 urgency on every fold, old shares nearly as good, EM and plain average harmful on every fold. Control: when the way is known, the same step lowers urgency.
+**What was done:** the three parts were trained as in the joined model, then again without each way. Joining weights and cut-offs were kept. The level came from a logistic regression without administrative columns.
+**What we saw:**
+
+| Method | Urgency | Change (folds up) | Log loss | F1 `>30` | F2 `<30` |
+|---|---|---|---|---|---|
+| Way known | 0.4891 | +0.0236 (5) | 0.8530 | 0.4755 | 0.3375 |
+| Never seen | 0.4656 | - | 0.8725 | 0.3997 | 0.3581 |
+| Plain average | 0.4532 | -0.0124 (0) | 0.8773 | 0.3489 | 0.3766 |
+| EM | 0.2926 | -0.1729 (0) | 4.2814 | 0.0412 | 0.4095 |
+| Level: old shares | 0.4698 | +0.0042 (5) | 0.8726 | 0.4396 | 0.3299 |
+| **Level: medical columns** | **0.4710** | **+0.0054 (5)** | 0.8725 | 0.4415 | 0.3339 |
+| Real shares in EM's formula | 0.4724 | +0.0068 (5) | 0.8680 | 0.4180 | 0.3574 |
+| Two numbers from outcomes | 0.4776 | +0.0120 (5) | 0.8658 | 0.4567 | 0.3320 |
+| Way known, level from medical columns | 0.4872 | -0.0019 against known (0) | 0.8564 | 0.4699 | 0.3383 |
+
+- Change by fold for the medical level: 0.0054, 0.0081, 0.0054, 0.0060, 0.0023. The average met the expectation, but fold 5 did not reach 0.004.
+- It wins back 45% of what outcomes win back, and 23% of the whole loss.
+- EM is worse here than for logistic regression. In `-STO-`, `P--O-`, `P-TO-` and `weight recorded` it removes the class `>30` completely.
+- **Warning sign:** log loss does not improve. F1 of `>30` rises while F2 of `<30` falls on all folds. The next test examines this.
+- Log loss by way improves in `P--O-` (0.883 to 0.873), `P-TO-` (0.885 to 0.881), `payer and source empty` (0.901 to 0.892) and `--TO-` (0.881 to 0.878). It worsens in `payer filled, source empty` (0.866 to 0.895), `payer and type empty, source filled` (0.897 to 0.928), `PSTO-` (0.848 to 0.852) and `weight recorded` (0.932 to 0.936).
+- **Control passed:** the step does not help when the way is known. Whether it helps when the way is new depends on the group (`level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_folds_1_and_2`).
+
+- **Against the old shares** the medical level gains only 0.0012 (+0.0002, +0.0032, +0.0023, +0.0030, -0.0026): no clear difference. Most of the repair is available without looking at the new patients at all.
+
+**What this does not show:** whether the gain is knowledge of each way or one shift that all new ways need.
+**Ideas this raises:** compare with one common shift and with new cut-offs.
+
+## gain_from_the_level_read_from_medical_columns__by_one_common_shift_for_all_new_ways_and_by_new_cutoffs_folds_1_and_2
+
+**Second part of the same test:** `gain_from_the_level_read_from_medical_columns__by_one_common_shift_for_all_new_ways_and_by_new_cutoffs_folds_3_and_4_and_5`
+
+**Scripts:** explorations/gain_from_the_level_read_from_medical_columns__by_one_common_shift_for_all_new_ways_and_by_new_cutoffs_folds_1_and_2.py and explorations/gain_from_the_level_read_from_medical_columns__by_one_common_shift_for_all_new_ways_and_by_new_cutoffs_folds_3_and_4_and_5.py
+**Words used here:** "never seen" means that each validation patient is predicted by models trained without any patient of that way (9 ways, group "other" left out). Shares are estimated from the way's patients in the training folds with classes hidden, and scored on the validation fold. "(5)" means the value rose on 5 of 5 folds.
+
+**Researcher was in:** FOCUS
+**Motivated by:** `level_of_a_new_way_of_recording__from_medical_columns_or_em_in_the_three_models_joined_by_question_folds_1_and_2`: urgency rises but log loss does not. The gain could be only another choice of cut-offs.
+**Question:** what remains if (a) every way gets the average factors of the other ways, and (b) both the untouched and the repaired model get cut-offs chosen on other ways left out?
+- Expected for the join: the common shift gives more than half of the gain, and with new cut-offs the repair no longer wins on all folds.
+- Expected for logistic regression: less than half, and the repair still wins on all folds.
+- Expected: 100 patients give 80% of the gain.
+
+**What was done:** as in the previous test, plus logistic regression with all columns. One random draw of 30, 100 and 300 patients per way.
+**What we saw:** change in urgency against never seen (folds up)
+
+| Method | Joined (0.4656) | Logistic regression (0.4504) |
+|---|---|---|
+| Own level of each way | +0.0054 (5) | +0.0085 (5) |
+| One common shift | +0.0022 (4) | -0.0009 (2) |
+| Own level without the common shift | +0.0033 (5) | +0.0067 (5) |
+| New cut-offs only | +0.0009 (3) | -0.0030 (0) |
+| Own level and new cut-offs | +0.0041 (5) | +0.0075 (5) |
+| Own level from 30 patients | +0.0040 (5) | +0.0083 (5) |
+| Own level from 100 patients | +0.0055 (5) | +0.0086 (5) |
+| Own level from 300 patients | +0.0052 (5) | +0.0082 (5) |
+
+- **My suspicion about the join was refuted.** The common shift explains 41% of its gain, not more than half. The own level beats the common shift on all folds (+0.0006 to +0.0058). With new cut-offs for both, the repaired model still wins on all folds (+0.0008 to +0.0058, average +0.0033).
+- **For logistic regression the expectations held.** The whole gain belongs to the single ways: own level minus common shift is +0.0094 urgency, and log loss is lower on all folds.
+- **For the join the evidence is weaker.** Its log loss is no better than with the common shift (folds disagree). So the repair improves its decisions, not its probabilities.
+- **100 patients without outcomes are enough,** as expected. Even 30 give most of the gain. The method needs only two averages, while EM needs thousands of patients.
+
+**What this does not show:** a real new hospital. Small differences between the runs (0.4504 or 0.4505 for logistic regression, 0.4654 in the older exploration or 0.4656 for the join) do not affect the conclusions.
+**Ideas this raises:** repeat the repair on groupings it was not found on (done in `level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_folds_1_and_2`, where it did not hold in general).
+
+## level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_folds_1_and_2
+
+**Other parts of the same test:** `level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_folds_3_and_4`, `level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_fold_5`
+
+**Scripts:**
+- explorations/level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_folds_1_and_2.py
+- explorations/level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_folds_3_and_4.py
+- explorations/level_read_from_medical_columns__by_payers_and_referrals_and_transfers_and_elective_visits_never_seen_in_the_join_with_kernels_fold_5.py
+
+**Researcher was in:** FOCUS
+**Motivated by:** `gain_from_the_level_read_from_medical_columns__by_one_common_shift_for_all_new_ways_and_by_new_cutoffs_folds_1_and_2`: the repair raised urgency on all folds, and a common shift explained only 41% of it. But it was found and scored on the same nine ways, so it might fit only them. The main agent asked for other groups, in the candidate for the final model.
+**Question:** does the unchanged repair help on groups it was not found on? Written before the run:
+- **Counting groups (the label is an office entry):** (1) the nine payer codes with at least 900 patients, together; (2) physician and clinic referral (admission sources 1 and 2), together.
+- **Controls (patients really differ):** (3) transferred in from a hospital, nursing or other facility (sources 4, 5, 6); (4) elective visits (type 3).
+- **Not used:** empty codes, because empty fields defined the nine ways; the emergency room and emergency type, because over half of all rows would leave training.
+- **Confirmed for a counting set if** urgency rises on all 5 folds and beats one common shift on average and on at least 4 folds. Both sets: general. One: partly. None: it does not carry over.
+- **The reason is not supported if** a control also rises on all 5 folds. The reason was: administrative values push the level by accident, real differences of patients do not.
+- **Expected:** both sets confirmed, with a gain of about 0.002.
+
+**What was done:** each of the 15 groups was left out of training in each of the 5 folds, and the join was trained again. Joining weights and cut-offs were kept. The level came from the group's training patients without outcomes. The medical model left out the same five administrative columns as before, because payer, source and type are already among them.
+**What we saw:** change against never seen (folds where the value rose)
+
+| Set | Urgency known | Never seen | Own level (the repair) | Common shift, other groups of the set | Common shift, all other groups | Two numbers from outcomes |
+|---|---|---|---|---|---|---|
+| Payers (counts) | 0.4878 | 0.4711 | +0.0063 (3) | +0.0063 (3) | -0.0120 (1) | +0.0090 (5) |
+| Referrals (counts) | 0.4936 | 0.4320 | +0.0440 (5) | +0.0332 (5) | +0.0154 (5) | +0.0386 (5) |
+| Transferred in (control) | 0.4394 | 0.4426 | +0.0097 (3) | +0.0070 (4) | +0.0049 (3) | -0.0230 (0) |
+| Elective (control) | 0.4885 | 0.4392 | +0.0342 (5) | - | +0.0211 (5) | +0.0285 (5) |
+
+| Set | Log loss known | Never seen | Own level (folds where it rose) | Two numbers from outcomes |
+|---|---|---|---|---|
+| Payers | 0.8506 | 0.8604 | 0.8590 (2) | 0.8577 (0) |
+| Referrals | 0.8355 | 0.8667 | 0.8487 (0) | 0.8484 (0) |
+| Transferred in | 0.7404 | 0.7549 | **0.7911 (5)** | 0.7483 (0) |
+| Elective | 0.8214 | 0.8455 | 0.8400 (2) | 0.8370 (0) |
+
+- **Payers: not confirmed.** Urgency by fold changed by +0.0097, -0.0012, +0.0150, +0.0086 and -0.0005. The repair equals the common shift of the other payers (difference 0.0000, folds disagree), so nothing was learned about the single payer.
+- **Referrals: confirmed.** The repair beats the common shift of the set on all folds (+0.0059 to +0.0169).
+  - This rests on one group. For physician referral, log loss falls on 5 folds (0.869 to 0.850). For clinic referral it falls on only 2 (0.813 to 0.814 on average).
+- **Transferred in: no reliable gain, as expected, and real harm to the probabilities.** Log loss rises on every fold in all three sources.
+- **Elective: urgency rose on all 5 folds, which I had said must not happen.** By my own rule the reason is not supported as stated.
+  - The control was also badly chosen. In the training file, 14,521 of the 16,912 elective visits come by physician referral, so it largely repeats the one group that worked. I should have checked this before the run.
+- **What separates success from harm is which average lies closer to the real shares.** This was seen afterwards and is not a planned test:
+
+| Group | Real shares (NO/`>30`/`<30`) | Join's average | Medical average | Largest error, join | Largest error, medical |
+|---|---|---|---|---|---|
+| Physician referral | 0.569/0.325/0.106 | 0.654/0.258/0.088 | 0.555/0.338/0.107 | 0.085 | 0.014 |
+| Elective | 0.594/0.302/0.104 | 0.648/0.261/0.090 | 0.556/0.335/0.109 | 0.055 | 0.038 |
+| From a hospital | 0.691/0.212/0.098 | 0.645/0.261/0.094 | 0.566/0.328/0.106 | 0.049 | 0.124 |
+| From a nursing facility | 0.614/0.275/0.111 | 0.577/0.283/0.140 | 0.519/0.338/0.143 | 0.037 | 0.095 |
+| From another facility | 0.733/0.174/0.093 | 0.704/0.219/0.077 | 0.588/0.315/0.097 | 0.045 | 0.145 |
+
+- For transfers, the join was already right that more patients have NO. The medical model does not see this, and the repair removes it.
+- Among payers the two averages are similar, so there is little to repair. The largest error is smaller for the medical average in 6 of 9 payers.
+- **Urgency flatters the repair here.** With fixed cut-offs, moving predictions from NO to `>30` raises F1 of `>30` even when the probabilities get worse. For transfers, urgency rises on average while log loss rises on all folds. For referrals and elective visits, the repair even beats the one learned from outcomes in urgency (+0.0440 against +0.0386, and +0.0342 against +0.0285), which a better level alone would not explain. Read both scores together.
+
+**What this does not show:**
+- What happens in a real new hospital.
+- That the repair works for physician referral for the reason I gave. One successful group cannot establish a reason.
+- The groups overlap between sets, so the four sets are not independent evidence.
+
+**Ideas this raises:**
+- The two averages can be compared without outcomes, but their disagreement does not say which one is right. They disagree for physician referral (repair helps) and for transfers (repair harms). Some outcomes from the new place seem necessary.

@@ -1,0 +1,1861 @@
+{
+ "name": "em_reads_patients_who_differ_inside_a_class_as_other_shares__by_changing_only_the_shares_or_only_the_patients",
+ "kind": "verification",
+ "script": "verifications/em_reads_patients_who_differ_inside_a_class_as_other_shares__by_changing_only_the_shares_or_only_the_patients.py",
+ "conclusion": "EM fails on new ways of recording because patients of different ways differ even inside the same class, and EM reads this difference as other class shares. Other reasons would give the same failure: too few patients or classes that\noverlap too much for shifts as small as the real ones (EM would then fail with old patients too), or administrative values the model never saw (EM would then work with medical columns only).\nFor every way, a model that never saw it judges four places of equal size, drawn class by class from training patients it did not see: (A) old patients, old shares; (B) old patients, shares of the way;\n(C) patients of the way, old shares; (D) patients of the way, shares of the way. C against A changes only the patients inside the classes, and B against A only the shares.\nIF THE REASON HOLDS: the error of EM is small in A and B (about 0.05, as in the artificial places of the researcher) and much larger in C and D, in most of the nine ways, also with medical columns only.\nIF IT IS WRONG: the error in B is about as large as in D (overlap or too few patients), or C and D are fine once administrative columns are removed (unseen values).\nAlso: the movement from C to D shows whether EM still answers to the shares when the patients are the wrong ones. If it moves as far as the real change, EM's error is a constant offset for each way, not a loss of the signal.",
+ "machine": "pc",
+ "seconds": 243.4,
+ "peak_memory_gb": 0.32,
+ "findings": {
+  "average over the ways": {
+   "all columns": {
+    "old patients, old shares": {
+     "error of EM, average over classes": 0.03477575405913067,
+     "error of the plain average": 0.0020623488166524808,
+     "log loss of EM minus untouched": 0.05174878826916215
+    },
+    "old patients, shares of the way": {
+     "error of EM, average over classes": 0.03500533202704335,
+     "error of the plain average": 0.04315457174597305,
+     "log loss of EM minus untouched": 0.03370806762844055
+    },
+    "patients of the way, old shares": {
+     "error of EM, average over classes": 0.22992300064606638,
+     "error of the plain average": 0.02693241012521588,
+     "log loss of EM minus untouched": 3.784056982730919
+    },
+    "patients of the way, shares of the way": {
+     "error of EM, average over classes": 0.23463334095186916,
+     "error of the plain average": 0.054532122015661155,
+     "log loss of EM minus untouched": 3.851807797837363
+    },
+    "ways where EM errs more in C than in B": 9,
+    "ways": 9,
+    "part of the change of shares that EM sees, old patients (B minus A)": 1.1217234111750727,
+    "part of the change of shares that EM sees, patients of the way (D minus C)": 0.7393127588174501
+   },
+   "medical columns": {
+    "old patients, old shares": {
+     "error of EM, average over classes": 0.03723387687950875,
+     "error of the plain average": 0.0019519676911774193,
+     "log loss of EM minus untouched": 0.05682955483268896
+    },
+    "old patients, shares of the way": {
+     "error of EM, average over classes": 0.038610374681707096,
+     "error of the plain average": 0.04365000285094714,
+     "log loss of EM minus untouched": 0.05662046068308962
+    },
+    "patients of the way, old shares": {
+     "error of EM, average over classes": 0.17711917342247316,
+     "error of the plain average": 0.017069145121561057,
+     "log loss of EM minus untouched": 2.046943484930109
+    },
+    "patients of the way, shares of the way": {
+     "error of EM, average over classes": 0.1819645453262423,
+     "error of the plain average": 0.051202181954090924,
+     "log loss of EM minus untouched": 2.0093190879071128
+    },
+    "ways where EM errs more in C than in B": 9,
+    "ways": 9,
+    "part of the change of shares that EM sees, old patients (B minus A)": 1.1136946523979048,
+    "part of the change of shares that EM sees, patients of the way (D minus C)": 0.6604520608356249
+   },
+   "earlier visits and destination": {
+    "old patients, old shares": {
+     "error of EM, average over classes": 0.044775986320048075,
+     "error of the plain average": 0.0016279129952542035,
+     "log loss of EM minus untouched": 0.09703414577393664
+    },
+    "old patients, shares of the way": {
+     "error of EM, average over classes": 0.04903997254665392,
+     "error of the plain average": 0.04518510198337565,
+     "log loss of EM minus untouched": 0.10777132956748431
+    },
+    "patients of the way, old shares": {
+     "error of EM, average over classes": 0.21102535324004357,
+     "error of the plain average": 0.012278132771546456,
+     "log loss of EM minus untouched": 2.900242077110629
+    },
+    "patients of the way, shares of the way": {
+     "error of EM, average over classes": 0.21296967251761656,
+     "error of the plain average": 0.04517041920566327,
+     "log loss of EM minus untouched": 2.9969287821984643
+    },
+    "ways where EM errs more in C than in B": 9,
+    "ways": 9,
+    "part of the change of shares that EM sees, old patients (B minus A)": 1.155576394130573,
+    "part of the change of shares that EM sees, patients of the way (D minus C)": 0.7376830946293635
+   },
+   "earlier visits": {
+    "old patients, old shares": {
+     "error of EM, average over classes": 0.07173521260991492,
+     "error of the plain average": 0.0014029460054198195,
+     "log loss of EM minus untouched": 0.38735315678428833
+    },
+    "old patients, shares of the way": {
+     "error of EM, average over classes": 0.07596413246311842,
+     "error of the plain average": 0.045694760443930706,
+     "log loss of EM minus untouched": 0.45942069807102626
+    },
+    "patients of the way, old shares": {
+     "error of EM, average over classes": 0.2586751169635518,
+     "error of the plain average": 0.008854222393574546,
+     "log loss of EM minus untouched": 5.055614086234107
+    },
+    "patients of the way, shares of the way": {
+     "error of EM, average over classes": 0.26683369074996677,
+     "error of the plain average": 0.04578347917044221,
+     "log loss of EM minus untouched": 5.461157061840161
+    },
+    "ways where EM errs more in C than in B": 9,
+    "ways": 9,
+    "part of the change of shares that EM sees, old patients (B minus A)": 1.2555405023688777,
+    "part of the change of shares that EM sees, patients of the way (D minus C)": 0.6273546005050441
+   }
+  },
+  "each way, average of folds and draws": {
+   "all columns": {
+    "--TO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.019458728885911557,
+      -0.03276330207116549,
+      0.01330457318525394
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.027591880677713107,
+      "error of the plain average": 0.0011839110099049887,
+      "shares of EM": [
+       0.5319044312080439,
+       0.3802474523545321,
+       0.08784811643742396
+      ],
+      "log loss of EM minus untouched": 0.011039976650102257
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.025269098653642463,
+      "error of the plain average": 0.021043830977178164,
+      "shares of EM": [
+       0.5512356184560515,
+       0.3532762995294954,
+       0.09548808201445301
+      ],
+      "log loss of EM minus untouched": 0.007328302185672447
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.2947315236186925,
+      "error of the plain average": 0.03142200770322742,
+      "shares of EM": [
+       0.09415271457196138,
+       0.6404551538429226,
+       0.26539213158511604
+      ],
+      "log loss of EM minus untouched": 0.700597728619694
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.29519274775906745,
+      "error of the plain average": 0.043761595639594135,
+      "shares of EM": [
+       0.11288862279750787,
+       0.6161291105047042,
+       0.27098226669778797
+      ],
+      "log loss of EM minus untouched": 0.6453408546156448
+     }
+    },
+    "-STO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.025682468414097426,
+      -0.025677838975312305,
+      -4.6294387851003595e-06
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.026802247900903506,
+      "error of the plain average": 0.0016804976474621793,
+      "shares of EM": [
+       0.5293942224817468,
+       0.377344978952697,
+       0.09326079856555601
+      ],
+      "log loss of EM minus untouched": 0.009808594870853095
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.027339977657306412,
+      "error of the plain average": 0.01641102753371827,
+      "shares of EM": [
+       0.55332450225603,
+       0.35465997805876914,
+       0.09201551968520084
+      ],
+      "log loss of EM minus untouched": 0.009285072447489443
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.23599998923333262,
+      "error of the plain average": 0.027955967153495388,
+      "shares of EM": [
+       0.7976785927645327,
+       3.084880017856532e-17,
+       0.20232140723546743
+      ],
+      "log loss of EM minus untouched": 6.65855877557315
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.21889999999999998,
+      "error of the plain average": 0.012354156273246448,
+      "shares of EM": [
+       0.8101514950957849,
+       1.2157459656776237e-17,
+       0.18984850490421482
+      ],
+      "log loss of EM minus untouched": 6.149372148650879
+     }
+    },
+    "P--O-": {
+     "patients in a place": 944.4,
+     "needed movement": [
+      -0.07390286037922042,
+      0.09365061673339588,
+      -0.01974775635417547
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.043430836939176466,
+      "error of the plain average": 0.0029206449895402956,
+      "shares of EM": [
+       0.5618354060035391,
+       0.3244386789252106,
+       0.11372591507125022
+      ],
+      "log loss of EM minus untouched": 0.0960847836649593
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.04977635016169826,
+      "error of the plain average": 0.0577590616072019,
+      "shares of EM": [
+       0.4615166144455158,
+       0.4695194762180347,
+       0.06896390933644968
+      ],
+      "log loss of EM minus untouched": 0.10203989162828538
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.12693544570427087,
+      "error of the plain average": 0.007358782791417254,
+      "shares of EM": [
+       0.593076636299531,
+       0.27316717832096615,
+       0.13375618537950293
+      ],
+      "log loss of EM minus untouched": 1.36889314948126
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.12632186327798547,
+      "error of the plain average": 0.06099593977927578,
+      "shares of EM": [
+       0.5051321868877684,
+       0.3600392383029282,
+       0.13482857480930338
+      ],
+      "log loss of EM minus untouched": 1.0305371886346064
+     }
+    },
+    "P-TO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      -0.04481365012627834,
+      0.043805708680985066,
+      0.0010079414452932838
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.025136561378986143,
+      "error of the plain average": 0.0013918683329866926,
+      "shares of EM": [
+       0.5523008548738684,
+       0.3540541447209371,
+       0.09364500040519445
+      ],
+      "log loss of EM minus untouched": 0.009951550874822442
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.032591971833895006,
+      "error of the plain average": 0.027602299026238585,
+      "shares of EM": [
+       0.5129537452860816,
+       0.39293590833447034,
+       0.09411034637944811
+      ],
+      "log loss of EM minus untouched": 0.014271676986783381
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.2241111361173627,
+      "error of the plain average": 0.028903920624320536,
+      "shares of EM": [
+       0.7504154090533902,
+       1.5637888026931534e-17,
+       0.24958459094660984
+      ],
+      "log loss of EM minus untouched": 6.325485873852448
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.25333343969167327,
+      "error of the plain average": 0.056674123420215015,
+      "shares of EM": [
+       0.7278958219743222,
+       1.836556827537818e-17,
+       0.2721041780256778
+      ],
+      "log loss of EM minus untouched": 7.192895209496215
+     }
+    },
+    "PSTO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.04994542756605136,
+      -0.04270159892772187,
+      -0.007243828638329508
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.023603171959335274,
+      "error of the plain average": 0.0014617745818577318,
+      "shares of EM": [
+       0.5288520045628432,
+       0.36979144935229447,
+       0.10135654608486253
+      ],
+      "log loss of EM minus untouched": 0.009062724816413207
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.018976850376659114,
+      "error of the plain average": 0.02897260781808309,
+      "shares of EM": [
+       0.5831655450091425,
+       0.3173388156131437,
+       0.09949563937771376
+      ],
+      "log loss of EM minus untouched": 0.0002737423257956025
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.13972521993091372,
+      "error of the plain average": 0.015014465260313324,
+      "shares of EM": [
+       0.7025061872141913,
+       0.17620277976840515,
+       0.12129103301740347
+      ],
+      "log loss of EM minus untouched": 0.22322550940737249
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.13300211820343635,
+      "error of the plain average": 0.01542146414201239,
+      "shares of EM": [
+       0.741947087328837,
+       0.14222670972109092,
+       0.11582620295007225
+      ],
+      "log loss of EM minus untouched": 0.25891635852863715
+     }
+    },
+    "payer and source empty": {
+     "patients in a place": 2796.4,
+     "needed movement": [
+      -0.05059518196515848,
+      0.05977868371494678,
+      -0.009183501749788357
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.033171583250552555,
+      "error of the plain average": 0.0018413110710286977,
+      "shares of EM": [
+       0.5364784863842119,
+       0.37217301343292897,
+       0.09134850018285913
+      ],
+      "log loss of EM minus untouched": 0.025009928689314044
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.0280816841437911,
+      "error of the plain average": 0.036247450585025855,
+      "shares of EM": [
+       0.4839651168752876,
+       0.43559783002541075,
+       0.08043705309930166
+      ],
+      "log loss of EM minus untouched": 0.0046652775274429355
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.23085638385666704,
+      "error of the plain average": 0.03206376481276269,
+      "shares of EM": [
+       0.7607247546597844,
+       2.3697831922501624e-17,
+       0.23927524534021546
+      ],
+      "log loss of EM minus untouched": 6.505940466188653
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.270715386353954,
+      "error of the plain average": 0.0695865062743263,
+      "shares of EM": [
+       0.7390178380685057,
+       2.497299773912006e-17,
+       0.26098216193149437
+      ],
+      "log loss of EM minus untouched": 7.691573714550835
+     }
+    },
+    "payer and type empty, source filled": {
+     "patients in a place": 1484.6,
+     "needed movement": [
+      -0.058320670878263536,
+      0.04855192661050085,
+      0.009768744267762646
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.03760282151551208,
+      "error of the plain average": 0.0027229021024993256,
+      "shares of EM": [
+       0.5445184888841084,
+       0.35211631678382316,
+       0.10336519433206856
+      ],
+      "log loss of EM minus untouched": 0.0170523821582783
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.03555789149942477,
+      "error of the plain average": 0.03490743103897126,
+      "shares of EM": [
+       0.48669857609946926,
+       0.40567038263570127,
+       0.10763104126482974
+      ],
+      "log loss of EM minus untouched": 0.09221107690043223
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.4172037715429107,
+      "error of the plain average": 0.05699919835422038,
+      "shares of EM": [
+       0.026403076487694358,
+       0.9735969235123056,
+       8.638834476215599e-18
+      ],
+      "log loss of EM minus untouched": 8.670800826098441
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.39082057007162085,
+      "error of the plain average": 0.02607641126909511,
+      "shares of EM": [
+       0.017632072007939616,
+       0.9823679279920603,
+       6.51176828036055e-18
+      ],
+      "log loss of EM minus untouched": 8.164341554465619
+     }
+    },
+    "payer filled, source empty": {
+     "patients in a place": 709.8,
+     "needed movement": [
+      0.14419811170799654,
+      -0.14208846116642465,
+      -0.0021096505415718362
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.05656232554480616,
+      "error of the plain average": 0.0033687064677887647,
+      "shares of EM": [
+       0.5372362274324136,
+       0.3651200704107003,
+       0.097643702156886
+      ],
+      "log loss of EM minus untouched": 0.26768565960381296
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.05476111547566858,
+      "error of the plain average": 0.08619876794493017,
+      "shares of EM": [
+       0.6860603668537935,
+       0.1942307341780337,
+       0.11970889896817266
+      ],
+      "log loss of EM minus untouched": 0.07840150520143788
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.3287911452006822,
+      "error of the plain average": 0.03709246508510056,
+      "shares of EM": [
+       0.15515865757213634,
+       0.8448413424278638,
+       1.183361023300073e-17
+      ],
+      "log loss of EM minus untouched": 2.506581440217573
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.35377839310474135,
+      "error of the plain average": 0.12284738319024183,
+      "shares of EM": [
+       0.2599079287821741,
+       0.7400920712176939,
+       1.3211798378026541e-13
+      ],
+      "log loss of EM minus untouched": 2.4106958263198934
+     }
+    },
+    "weight recorded": {
+     "patients in a place": 1551.4,
+     "needed movement": [
+      -0.13019859250368773,
+      0.13002711755316557,
+      0.00017147495052213246
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.03908035736519079,
+      "error of the plain average": 0.0019895231468036487,
+      "shares of EM": [
+       0.5395288602578378,
+       0.3700201076550872,
+       0.09045103208707497
+      ],
+      "log loss of EM minus untouched": 0.020043493093903672
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.04269304844130443,
+      "error of the plain average": 0.07924866918241011,
+      "shares of EM": [
+       0.40424892571371696,
+       0.5066666851083871,
+       0.08908438917789609
+      ],
+      "log loss of EM minus untouched": -0.005103936547374418
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.07095239060976516,
+      "error of the plain average": 0.005581119342085395,
+      "shares of EM": [
+       0.5693520521961836,
+       0.4211688636955281,
+       0.0094790841082884
+      ],
+      "log loss of EM minus untouched": 1.0964290751396732
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.06963555010434373,
+      "error of the plain average": 0.08307151815294338,
+      "shares of EM": [
+       0.4515794260675186,
+       0.5408639266556667,
+       0.007556647276814632
+      ],
+      "log loss of EM minus untouched": 1.1225973252739383
+     }
+    }
+   },
+   "medical columns": {
+    "--TO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.019458728885911557,
+      -0.03276330207116549,
+      0.01330457318525394
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.031719578834349005,
+      "error of the plain average": 0.001402720097678305,
+      "shares of EM": [
+       0.5202550485386065,
+       0.39653557706437453,
+       0.08320937439701898
+      ],
+      "log loss of EM minus untouched": 0.013000543477960615
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.024513556390661703,
+      "error of the plain average": 0.02134618195346654,
+      "shares of EM": [
+       0.5461425747775661,
+       0.34549815749561574,
+       0.10835926772681813
+      ],
+      "log loss of EM minus untouched": 0.004622447012978414
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.20884671560623405,
+      "error of the plain average": 0.008922274312614907,
+      "shares of EM": [
+       0.7062280270732879,
+       0.040179926590648944,
+       0.25359204633606325
+      ],
+      "log loss of EM minus untouched": 2.920659836748436
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.20101400710467907,
+      "error of the plain average": 0.012234706129740217,
+      "shares of EM": [
+       0.7302716916126769,
+       0.0191951683877426,
+       0.25053313999958077
+      ],
+      "log loss of EM minus untouched": 2.9850505289432308
+     }
+    },
+    "-STO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.025682468414097426,
+      -0.025677838975312305,
+      -4.6294387851003595e-06
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.024759910178337577,
+      "error of the plain average": 0.0014455191592334686,
+      "shares of EM": [
+       0.5356064140437702,
+       0.3712325522775904,
+       0.09316103367863939
+      ],
+      "log loss of EM minus untouched": 0.010218423859530945
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.03624537978805428,
+      "error of the plain average": 0.01666657059274199,
+      "shares of EM": [
+       0.5494603413053047,
+       0.3596182189077542,
+       0.09092143978694109
+      ],
+      "log loss of EM minus untouched": 0.012164272202829292
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.18416408781163113,
+      "error of the plain average": 0.015147581098455966,
+      "shares of EM": [
+       0.7803549948195009,
+       0.08277990054942734,
+       0.13686510463107177
+      ],
+      "log loss of EM minus untouched": 0.61321444877632
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.16860239415689932,
+      "error of the plain average": 0.005982524871293698,
+      "shares of EM": [
+       0.7906435721345811,
+       0.08327003866935773,
+       0.12608638919606105
+      ],
+      "log loss of EM minus untouched": 0.5324238484022791
+     }
+    },
+    "P--O-": {
+     "patients in a place": 944.4,
+     "needed movement": [
+      -0.07390286037922042,
+      0.09365061673339588,
+      -0.01974775635417547
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.057279513608293496,
+      "error of the plain average": 0.0034588715234666035,
+      "shares of EM": [
+       0.5323905318282134,
+       0.3733247844676791,
+       0.09428468370410753
+      ],
+      "log loss of EM minus untouched": 0.047022998437230255
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.053830720824265516,
+      "error of the plain average": 0.059023076789704476,
+      "shares of EM": [
+       0.4735516158296684,
+       0.4569101600936829,
+       0.06953822407664878
+      ],
+      "log loss of EM minus untouched": 0.07432586327931437
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.08132071695378756,
+      "error of the plain average": 0.004586099899768832,
+      "shares of EM": [
+       0.5541248349359915,
+       0.4446538560788633,
+       0.0012213089851450755
+      ],
+      "log loss of EM minus untouched": 1.827123657501673
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.07174126620065169,
+      "error of the plain average": 0.05693979316588172,
+      "shares of EM": [
+       0.47004443829903875,
+       0.5285113649136138,
+       0.0014441967873474759
+      ],
+      "log loss of EM minus untouched": 1.5312030078079308
+     }
+    },
+    "P-TO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      -0.04481365012627834,
+      0.043805708680985066,
+      0.0010079414452932838
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.03272801927795322,
+      "error of the plain average": 0.0014936871924906684,
+      "shares of EM": [
+       0.5441448820213904,
+       0.37138508823622457,
+       0.08447002974238504
+      ],
+      "log loss of EM minus untouched": 0.017294729933350125
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.027118602895376032,
+      "error of the plain average": 0.027892687740581745,
+      "shares of EM": [
+       0.5089073105944144,
+       0.3991009882844508,
+       0.09199170112113465
+      ],
+      "log loss of EM minus untouched": 0.007518652989522791
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.195100278989393,
+      "error of the plain average": 0.011917948117599992,
+      "shares of EM": [
+       0.34775464867938277,
+       0.6288171226601333,
+       0.023428228660483788
+      ],
+      "log loss of EM minus untouched": 0.8962874152689531
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.18967629820565057,
+      "error of the plain average": 0.016845136029473764,
+      "shares of EM": [
+       0.3044900412895189,
+       0.6645146068459857,
+       0.03099535186449526
+      ],
+      "log loss of EM minus untouched": 0.542450190267436
+     }
+    },
+    "PSTO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.04994542756605136,
+      -0.04270159892772187,
+      -0.007243828638329508
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.024372715925441275,
+      "error of the plain average": 0.0014261036878073536,
+      "shares of EM": [
+       0.5187371339327533,
+       0.38214872880689027,
+       0.0991141372603564
+      ],
+      "log loss of EM minus untouched": 0.008334373468373952
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.019232872918782996,
+      "error of the plain average": 0.029802858244560484,
+      "shares of EM": [
+       0.5758417569758868,
+       0.32547150144076115,
+       0.09868674158335215
+      ],
+      "log loss of EM minus untouched": -0.00018215744779238432
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.10015314703856974,
+      "error of the plain average": 0.004864738859922564,
+      "shares of EM": [
+       0.5020108393034061,
+       0.23896308766181634,
+       0.2590260730347776
+      ],
+      "log loss of EM minus untouched": 0.09822018927717979
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.10076139160951265,
+      "error of the plain average": 0.03439449128291242,
+      "shares of EM": [
+       0.5510895887324591,
+       0.1956066227386025,
+       0.25330378852893853
+      ],
+      "log loss of EM minus untouched": 0.10593993490696278
+     }
+    },
+    "payer and source empty": {
+     "patients in a place": 2796.4,
+     "needed movement": [
+      -0.05059518196515848,
+      0.05977868371494678,
+      -0.009183501749788357
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.030698043787487143,
+      "error of the plain average": 0.001790842968768345,
+      "shares of EM": [
+       0.5487862752211106,
+       0.35145585793116363,
+       0.09975786684772585
+      ],
+      "log loss of EM minus untouched": 0.013393090046575129
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.03198121647809183,
+      "error of the plain average": 0.03663668512910757,
+      "shares of EM": [
+       0.4775423699283871,
+       0.4259731440124883,
+       0.09648448605912473
+      ],
+      "log loss of EM minus untouched": 0.004641062064762533
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.0701571245656769,
+      "error of the plain average": 0.001850037462119772,
+      "shares of EM": [
+       0.5204333258833033,
+       0.449635101861316,
+       0.029931572255380755
+      ],
+      "log loss of EM minus untouched": 0.6231926810039173
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.06505172743855314,
+      "error of the plain average": 0.03610293362232966,
+      "shares of EM": [
+       0.47780976235832595,
+       0.5011106880223508,
+       0.021079549619323183
+      ],
+      "log loss of EM minus untouched": 0.7048084923519221
+     }
+    },
+    "payer and type empty, source filled": {
+     "patients in a place": 1484.6,
+     "needed movement": [
+      -0.058320670878263536,
+      0.04855192661050085,
+      0.009768744267762646
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.03653968817139782,
+      "error of the plain average": 0.0017881031540847316,
+      "shares of EM": [
+       0.5338484594606056,
+       0.38724873018229483,
+       0.07890281035709965
+      ],
+      "log loss of EM minus untouched": 0.09912093781164141
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.040467159951341536,
+      "error of the plain average": 0.03494273989281362,
+      "shares of EM": [
+       0.47494978562209567,
+       0.43541500949654155,
+       0.08963520488136266
+      ],
+      "log loss of EM minus untouched": 0.09901963087885254
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.2558144077193315,
+      "error of the plain average": 0.0419871172701376,
+      "shares of EM": [
+       0.9241336446241464,
+       7.614429893584686e-18,
+       0.07586635537585398
+      ],
+      "log loss of EM minus untouched": 6.556446317181716
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.28139729495917026,
+      "error of the plain average": 0.07718057541403621,
+      "shares of EM": [
+       0.9032375551135103,
+       1.0221692381373029e-17,
+       0.0967624448864894
+      ],
+      "log loss of EM minus untouched": 7.503958694115254
+     }
+    },
+    "payer filled, source empty": {
+     "patients in a place": 709.8,
+     "needed movement": [
+      0.14419811170799654,
+      -0.14208846116642465,
+      -0.0021096505415718362
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.04916778460602003,
+      "error of the plain average": 0.002771328711129033,
+      "shares of EM": [
+       0.531885441270334,
+       0.3882232618344074,
+       0.0798912968952585
+      ],
+      "log loss of EM minus untouched": 0.18817347375062152
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.05804076357538844,
+      "error of the plain average": 0.08715435189048215,
+      "shares of EM": [
+       0.6897396275092094,
+       0.20576221647434978,
+       0.10449815601644084
+      ],
+      "log loss of EM minus untouched": 0.22798741517505333
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.3816257774832378,
+      "error of the plain average": 0.05776189740744621,
+      "shares of EM": [
+       0.03232826351220117,
+       0.903191478390525,
+       0.06448025809727369
+      ],
+      "log loss of EM minus untouched": 2.963414907516898
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.44718560835821336,
+      "error of the plain average": 0.1421216144217563,
+      "shares of EM": [
+       0.09126924755577581,
+       0.8763014146670299,
+       0.032429337777194
+      ],
+      "log loss of EM minus untouched": 2.2256461603925017
+     }
+    },
+    "weight recorded": {
+     "patients in a place": 1551.4,
+     "needed movement": [
+      -0.13019859250368773,
+      0.13002711755316557,
+      0.00017147495052213246
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.047839637526299154,
+      "error of the plain average": 0.0019905327259382662,
+      "shares of EM": [
+       0.5345027140978842,
+       0.3936264885219444,
+       0.07187079738017145
+      ],
+      "log loss of EM minus untouched": 0.11490742270891673
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.056063099313401546,
+      "error of the plain average": 0.07938487342506563,
+      "shares of EM": [
+       0.389220638488853,
+       0.5488708173084107,
+       0.061908544202736115
+      ],
+      "log loss of EM minus untouched": 0.07948695999228576
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.11689030463439674,
+      "error of the plain average": 0.006584611665983683,
+      "shares of EM": [
+       0.47954265595380446,
+       0.520249592519567,
+       0.0002077515266286111
+      ],
+      "log loss of EM minus untouched": 1.923931911095888
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.11225091990285022,
+      "error of the plain average": 0.07901786264939428,
+      "shares of EM": [
+       0.3563652017244059,
+       0.643634798275594,
+       7.216385973075685e-18
+      ],
+      "log loss of EM minus untouched": 1.9523909339764949
+     }
+    }
+   },
+   "earlier visits and destination": {
+    "--TO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.019458728885911557,
+      -0.03276330207116549,
+      0.01330457318525394
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.037300805878299,
+      "error of the plain average": 0.0010842907757355304,
+      "shares of EM": [
+       0.5461020472613982,
+       0.35296924631064874,
+       0.10092870642795311
+      ],
+      "log loss of EM minus untouched": 0.0160296433987427
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.03945330070387978,
+      "error of the plain average": 0.021355820924489143,
+      "shares of EM": [
+       0.5513568655027676,
+       0.34411761341338454,
+       0.10452552108384765
+      ],
+      "log loss of EM minus untouched": 0.01531139441687706
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.23563333333333333,
+      "error of the plain average": 0.014704628286362242,
+      "shares of EM": [
+       0.7856453680443543,
+       1.708122406268286e-17,
+       0.21435463195564597
+      ],
+      "log loss of EM minus untouched": 6.656462426888319
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.21381078602984074,
+      "error of the plain average": 0.009331584496572424,
+      "shares of EM": [
+       0.7886655501223668,
+       1.2326569784695558e-17,
+       0.21133444987763308
+      ],
+      "log loss of EM minus untouched": 6.001103617515531
+     }
+    },
+    "-STO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.025682468414097426,
+      -0.025677838975312305,
+      -4.6294387851003595e-06
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.032522029904549894,
+      "error of the plain average": 0.0013900652735974626,
+      "shares of EM": [
+       0.5416872795666291,
+       0.3586578007486728,
+       0.09965491968469799
+      ],
+      "log loss of EM minus untouched": 0.01053070170423903
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.036250623972388894,
+      "error of the plain average": 0.01640612537170121,
+      "shares of EM": [
+       0.5647821136870173,
+       0.33932812817340957,
+       0.09588975813957322
+      ],
+      "log loss of EM minus untouched": 0.019832786930764828
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.2262306096140011,
+      "error of the plain average": 0.009267230391516666,
+      "shares of EM": [
+       0.8033612950689204,
+       0.014654069428997291,
+       0.18198463550208246
+      ],
+      "log loss of EM minus untouched": 4.2631900121035535
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.21525255753595549,
+      "error of the plain average": 0.009777515747630684,
+      "shares of EM": [
+       0.8153265768630553,
+       0.005471163696066749,
+       0.17920225944087828
+      ],
+      "log loss of EM minus untouched": 5.457117373600305
+     }
+    },
+    "P--O-": {
+     "patients in a place": 944.4,
+     "needed movement": [
+      -0.07390286037922042,
+      0.09365061673339588,
+      -0.01974775635417547
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.057003042079656056,
+      "error of the plain average": 0.002653991124826751,
+      "shares of EM": [
+       0.5601677710152629,
+       0.3331333175935191,
+       0.10669891139121798
+      ],
+      "log loss of EM minus untouched": 0.11588862551786082
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.06435599557130108,
+      "error of the plain average": 0.06039420954779558,
+      "shares of EM": [
+       0.4658437646947797,
+       0.4635294740197925,
+       0.07062676128542793
+      ],
+      "log loss of EM minus untouched": 0.4397937442202417
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.22852903292316865,
+      "error of the plain average": 0.008749129222867032,
+      "shares of EM": [
+       0.30996831718297957,
+       0.6900316828170204,
+       1.2934820880901499e-17
+      ],
+      "log loss of EM minus untouched": 2.149334082274063
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.2263345468949295,
+      "error of the plain average": 0.051088447561235345,
+      "shares of EM": [
+       0.2193641197566278,
+       0.780635880243372,
+       1.2013208663749112e-17
+      ],
+      "log loss of EM minus untouched": 1.7941161129939533
+     }
+    },
+    "P-TO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      -0.04481365012627834,
+      0.043805708680985066,
+      0.0010079414452932838
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.03855726248349451,
+      "error of the plain average": 0.001147169815039945,
+      "shares of EM": [
+       0.5404758873200456,
+       0.3788101561466533,
+       0.0807139565333011
+      ],
+      "log loss of EM minus untouched": 0.10006865872572027
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.04369893945679196,
+      "error of the plain average": 0.028652591256738497,
+      "shares of EM": [
+       0.49421258675800883,
+       0.42755339697934663,
+       0.07823401626264438
+      ],
+      "log loss of EM minus untouched": 0.028752306814103838
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.229352148856582,
+      "error of the plain average": 0.009106258218418962,
+      "shares of EM": [
+       0.3147353608745275,
+       0.6801949274609168,
+       0.005069711664555439
+      ],
+      "log loss of EM minus untouched": 1.7041029213336305
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.24077091463896644,
+      "error of the plain average": 0.019513452430045285,
+      "shares of EM": [
+       0.25543317552914696,
+       0.7411565314959597,
+       0.0034102929748934256
+      ],
+      "log loss of EM minus untouched": 1.7573869222887128
+     }
+    },
+    "PSTO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.04994542756605136,
+      -0.04270159892772187,
+      -0.007243828638329508
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.038609971531475155,
+      "error of the plain average": 0.001359593770284727,
+      "shares of EM": [
+       0.5194364618153923,
+       0.3807254609234396,
+       0.09983807726116833
+      ],
+      "log loss of EM minus untouched": 0.019288952346932762
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.030354115917771214,
+      "error of the plain average": 0.03064222036138016,
+      "shares of EM": [
+       0.5850920733390691,
+       0.30627420251998083,
+       0.10863372414094999
+      ],
+      "log loss of EM minus untouched": 0.004707350199314253
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.07764383987016467,
+      "error of the plain average": 0.005431755126057646,
+      "shares of EM": [
+       0.4516135981970767,
+       0.3318333251925774,
+       0.21655307661034606
+      ],
+      "log loss of EM minus untouched": 0.04732054824688399
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.07469221088739124,
+      "error of the plain average": 0.03577007872215645,
+      "shares of EM": [
+       0.5175297505928875,
+       0.2774396566312164,
+       0.20503059277589616
+      ],
+      "log loss of EM minus untouched": 0.04417949641910585
+     }
+    },
+    "payer and source empty": {
+     "patients in a place": 2796.4,
+     "needed movement": [
+      -0.05059518196515848,
+      0.05977868371494678,
+      -0.009183501749788357
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.03318245678268293,
+      "error of the plain average": 0.0013500327674236042,
+      "shares of EM": [
+       0.5490818939198348,
+       0.3506083829983512,
+       0.10030972308181398
+      ],
+      "log loss of EM minus untouched": 0.024949673635954593
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.034877229168763006,
+      "error of the plain average": 0.03833663598629629,
+      "shares of EM": [
+       0.4877885911778819,
+       0.4307675889840477,
+       0.0814438198380704
+      ],
+      "log loss of EM minus untouched": 0.0812683126249736
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.16064082203523106,
+      "error of the plain average": 0.005330943994768252,
+      "shares of EM": [
+       0.4127541911621527,
+       0.5872458088378473,
+       1.3271461844014298e-17
+      ],
+      "log loss of EM minus untouched": 2.04167740788395
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.15368908604171636,
+      "error of the plain average": 0.03289985302930729,
+      "shares of EM": [
+       0.3633932914064944,
+       0.6366067085935054,
+       9.550499747238241e-18
+      ],
+      "log loss of EM minus untouched": 1.8584831086221982
+     }
+    },
+    "payer and type empty, source filled": {
+     "patients in a place": 1484.6,
+     "needed movement": [
+      -0.058320670878263536,
+      0.04855192661050085,
+      0.009768744267762646
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.05288421951667685,
+      "error of the plain average": 0.0018931565098987873,
+      "shares of EM": [
+       0.5441455697948154,
+       0.370036516209449,
+       0.08581791399573559
+      ],
+      "log loss of EM minus untouched": 0.04648131042482628
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.05840672263994989,
+      "error of the plain average": 0.036217382310707674,
+      "shares of EM": [
+       0.47749145303000246,
+       0.41494440808583705,
+       0.10756413888416054
+      ],
+      "log loss of EM minus untouched": 0.1919514536682801
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.23186084413195968,
+      "error of the plain average": 0.020908195771281415,
+      "shares of EM": [
+       0.8447317023820767,
+       2.4033577320121957e-17,
+       0.15526829761792313
+      ],
+      "log loss of EM minus untouched": 6.520800263538189
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.264091381923086,
+      "error of the plain average": 0.05751666003269075,
+      "shares of EM": [
+       0.816747827850075,
+       2.7992677078224336e-17,
+       0.1832521721499247
+      ],
+      "log loss of EM minus untouched": 7.478438324976447
+     }
+    },
+    "payer filled, source empty": {
+     "patients in a place": 709.8,
+     "needed movement": [
+      0.14419811170799654,
+      -0.14208846116642465,
+      -0.0021096505415718362
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.06592949037417396,
+      "error of the plain average": 0.0022381858058823996,
+      "shares of EM": [
+       0.5252945207309032,
+       0.3938132626581292,
+       0.08089221661096753
+      ],
+      "log loss of EM minus untouched": 0.363696992211192
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.07458651452011009,
+      "error of the plain average": 0.09116118432765384,
+      "shares of EM": [
+       0.6718181567439543,
+       0.20460548476328064,
+       0.12357635849276512
+      ],
+      "log loss of EM minus untouched": 0.03961514485227892
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.2737314731835634,
+      "error of the plain average": 0.026839758152548274,
+      "shares of EM": [
+       0.12588849615669606,
+       0.5432443554195526,
+       0.33086714842375137
+      ],
+      "log loss of EM minus untouched": 0.5625318994066886
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.30315299171846755,
+      "error of the plain average": 0.11510378940388347,
+      "shares of EM": [
+       0.22949626865217834,
+       0.5130314662423998,
+       0.25747226510542187
+      ],
+      "log loss of EM minus untouched": 0.45274351001771856
+     }
+    },
+    "weight recorded": {
+     "patients in a place": 1551.4,
+     "needed movement": [
+      -0.13019859250368773,
+      0.13002711755316557,
+      0.00017147495052213246
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.04699459832942433,
+      "error of the plain average": 0.0015347311145986254,
+      "shares of EM": [
+       0.5384152120245317,
+       0.35495956508191256,
+       0.10662522289355594
+      ],
+      "log loss of EM minus untouched": 0.17637275399996127
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.05937631096892936,
+      "error of the plain average": 0.08349974776361843,
+      "shares of EM": [
+       0.41089919783120343,
+       0.5044672069401431,
+       0.08463359522865346
+      ],
+      "log loss of EM minus untouched": 0.14870947238052457
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.23560607521238808,
+      "error of the plain average": 0.010165295780097623,
+      "shares of EM": [
+       0.301441510896783,
+       0.6985584891032173,
+       7.20067477341962e-18
+      ],
+      "log loss of EM minus untouched": 2.156759132320385
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.22493257698819596,
+      "error of the plain average": 0.0755323914274477,
+      "shares of EM": [
+       0.18734271609638717,
+       0.8126572839036128,
+       3.4101612960492417e-18
+      ],
+      "log loss of EM minus untouched": 2.1287905733522052
+     }
+    }
+   },
+   "earlier visits": {
+    "--TO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.019458728885911557,
+      -0.03276330207116549,
+      0.01330457318525394
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.05008849706610166,
+      "error of the plain average": 0.000970606633012809,
+      "shares of EM": [
+       0.5220383845378248,
+       0.396149452947123,
+       0.08181216251505226
+      ],
+      "log loss of EM minus untouched": 0.10620662130656527
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.0659828220336447,
+      "error of the plain average": 0.02186756405560701,
+      "shares of EM": [
+       0.5247223284065956,
+       0.38928615728868726,
+       0.08599151430471708
+      ],
+      "log loss of EM minus untouched": 0.1275549482645716
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.23563333333333336,
+      "error of the plain average": 0.00982669166253439,
+      "shares of EM": [
+       0.8256253961439248,
+       1.9316861647842177e-17,
+       0.17437460385607498
+      ],
+      "log loss of EM minus untouched": 6.644569259200037
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.21381078602984074,
+      "error of the plain average": 0.014531025984692351,
+      "shares of EM": [
+       0.8274808101075776,
+       2.3802320384862588e-17,
+       0.17251918989242257
+      ],
+      "log loss of EM minus untouched": 5.9906796571707766
+     }
+    },
+    "-STO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.025682468414097426,
+      -0.025677838975312305,
+      -4.6294387851003595e-06
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.04661802013567854,
+      "error of the plain average": 0.0010281098887517772,
+      "shares of EM": [
+       0.5123215744076688,
+       0.3953903808283093,
+       0.09228804476402203
+      ],
+      "log loss of EM minus untouched": 0.18147145065845321
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.04498688174923992,
+      "error of the plain average": 0.016778293351880757,
+      "shares of EM": [
+       0.5634177014769429,
+       0.3272997996997169,
+       0.10928249882334024
+      ],
+      "log loss of EM minus untouched": 0.03202126491582263
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.23599998923333262,
+      "error of the plain average": 0.007621005599851168,
+      "shares of EM": [
+       0.7736890250839871,
+       3.752551620947366e-17,
+       0.2263109749160131
+      ],
+      "log loss of EM minus untouched": 6.66633482105486
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.21889999999999998,
+      "error of the plain average": 0.010143433095349796,
+      "shares of EM": [
+       0.7851124979086626,
+       3.1614691604637397e-17,
+       0.21488750209133728
+      ],
+      "log loss of EM minus untouched": 6.152151347948474
+     }
+    },
+    "P--O-": {
+     "patients in a place": 944.4,
+     "needed movement": [
+      -0.07390286037922042,
+      0.09365061673339588,
+      -0.01974775635417547
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.09880717909510262,
+      "error of the plain average": 0.002225333891544282,
+      "shares of EM": [
+       0.5259721404442703,
+       0.35796304687866437,
+       0.11606481267706537
+      ],
+      "log loss of EM minus untouched": 0.7483734509119228
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.10644282487770598,
+      "error of the plain average": 0.06099578968809083,
+      "shares of EM": [
+       0.46388955887484346,
+       0.44301635884356616,
+       0.09309408228159054
+      ],
+      "log loss of EM minus untouched": 0.7085996653487779
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.2552551302963637,
+      "error of the plain average": 0.007894307070044302,
+      "shares of EM": [
+       0.26987917112318693,
+       0.7301208288768132,
+       5.550462126014509e-18
+      ],
+      "log loss of EM minus untouched": 2.212515523719092
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.2571296206410091,
+      "error of the plain average": 0.05308375608537613,
+      "shares of EM": [
+       0.17317150913750837,
+       0.8268284908624914,
+       4.624450492057869e-18
+      ],
+      "log loss of EM minus untouched": 1.9061961809616177
+     }
+    },
+    "P-TO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      -0.04481365012627834,
+      0.043805708680985066,
+      0.0010079414452932838
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.05497188607768951,
+      "error of the plain average": 0.0009416681975465204,
+      "shares of EM": [
+       0.5252570623399155,
+       0.3986636521584267,
+       0.07607928550165775
+      ],
+      "log loss of EM minus untouched": 0.18914700670921927
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.055183473198156606,
+      "error of the plain average": 0.02889674886892976,
+      "shares of EM": [
+       0.4850290337776083,
+       0.44380414057834744,
+       0.07116682564404428
+      ],
+      "log loss of EM minus untouched": 0.27305627637020674
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.3143145378011714,
+      "error of the plain average": 0.008293401535808176,
+      "shares of EM": [
+       0.19236148912219886,
+       0.8076385108778009,
+       1.1832645764217679e-17
+      ],
+      "log loss of EM minus untouched": 2.3699821137043475
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.32052596789644233,
+      "error of the plain average": 0.021335524139148375,
+      "shares of EM": [
+       0.13921088861782652,
+       0.8607891113821734,
+       1.839317994659876e-17
+      ],
+      "log loss of EM minus untouched": 2.457541053385899
+     }
+    },
+    "PSTO-": {
+     "patients in a place": 4000.0,
+     "needed movement": [
+      0.04994542756605136,
+      -0.04270159892772187,
+      -0.007243828638329508
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.05697382918985185,
+      "error of the plain average": 0.0011497513493702136,
+      "shares of EM": [
+       0.5220353509346228,
+       0.3608629899394259,
+       0.11710165912595119
+      ],
+      "log loss of EM minus untouched": 0.12576822671689444
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.054089132558064495,
+      "error of the plain average": 0.031832557234378986,
+      "shares of EM": [
+       0.5841689074945176,
+       0.27348707148390794,
+       0.1423440210215746
+      ],
+      "log loss of EM minus untouched": 0.03165318974617428
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.21952832951146883,
+      "error of the plain average": 0.0029697035269262134,
+      "shares of EM": [
+       0.5768395912192809,
+       0.030618184395939982,
+       0.39254222438477926
+      ],
+      "log loss of EM minus untouched": 4.7921567195099195
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.18552497523938413,
+      "error of the plain average": 0.033982573879023266,
+      "shares of EM": [
+       0.6142551104188934,
+       0.04121221218364763,
+       0.34453267739745896
+      ],
+      "log loss of EM minus untouched": 3.556142293829033
+     }
+    },
+    "payer and source empty": {
+     "patients in a place": 2796.4,
+     "needed movement": [
+      -0.05059518196515848,
+      0.05977868371494678,
+      -0.009183501749788357
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.05559738523438274,
+      "error of the plain average": 0.0010739045548361097,
+      "shares of EM": [
+       0.5304239196942097,
+       0.38148171176782425,
+       0.08809436853796618
+      ],
+      "log loss of EM minus untouched": 0.19992203019290994
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.06610353519125012,
+      "error of the plain average": 0.038599321777530005,
+      "shares of EM": [
+       0.4638082889539911,
+       0.46409258620574884,
+       0.07209912484026006
+      ],
+      "log loss of EM minus untouched": 0.19551673459517782
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.09739276919757707,
+      "error of the plain average": 0.002452309241776367,
+      "shares of EM": [
+       0.5076348396010866,
+       0.49236516039891337,
+       8.892535085114421e-18
+      ],
+      "log loss of EM minus untouched": 1.987144389770709
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.08764637956466348,
+      "error of the plain average": 0.03834048215254615,
+      "shares of EM": [
+       0.4632115578842154,
+       0.5367884421157846,
+       5.2616801021296545e-18
+      ],
+      "log loss of EM minus untouched": 1.8040859155031945
+     }
+    },
+    "payer and type empty, source filled": {
+     "patients in a place": 1484.6,
+     "needed movement": [
+      -0.058320670878263536,
+      0.04855192661050085,
+      0.009768744267762646
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.0834661156642667,
+      "error of the plain average": 0.001609842713335277,
+      "shares of EM": [
+       0.5077763870952472,
+       0.40265239380591583,
+       0.08957121909883706
+      ],
+      "log loss of EM minus untouched": 0.4868070169899974
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.09463159276902147,
+      "error of the plain average": 0.036379831701054084,
+      "shares of EM": [
+       0.456828775295198,
+       0.448109707802039,
+       0.09506151690276303
+      ],
+      "log loss of EM minus untouched": 0.655434507526152
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.23186084413195968,
+      "error of the plain average": 0.010856679611629661,
+      "shares of EM": [
+       0.8105645722993121,
+       8.871145463183739e-18,
+       0.18943542770068786
+      ],
+      "log loss of EM minus untouched": 6.53589954615199
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.264091381923086,
+      "error of the plain average": 0.04795953447486328,
+      "shares of EM": [
+       0.7819732336679718,
+       8.038935592506389e-18,
+       0.21802676633202786
+      ],
+      "log loss of EM minus untouched": 7.499930705541548
+     }
+    },
+    "payer filled, source empty": {
+     "patients in a place": 709.8,
+     "needed movement": [
+      0.14419811170799654,
+      -0.14208846116642465,
+      -0.0021096505415718362
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.1074972737400438,
+      "error of the plain average": 0.0018390934384760376,
+      "shares of EM": [
+       0.5186852154008126,
+       0.37684198805204894,
+       0.10447279654713845
+      ],
+      "log loss of EM minus untouched": 0.8952359914833328
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.10353638008143996,
+      "error of the plain average": 0.09204420724566437,
+      "shares of EM": [
+       0.689933862431534,
+       0.17657110319235134,
+       0.1334950343761147
+      ],
+      "log loss of EM minus untouched": 1.531585550571893
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.42918157876407653,
+      "error of the plain average": 0.022772760946000226,
+      "shares of EM": [
+       1.0385428614637614e-17,
+       0.9954269927729552,
+       0.004573007227044767
+      ],
+      "log loss of EM minus untouched": 11.920392123877026
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.5258613745254049,
+      "error of the plain average": 0.1147428881787799,
+      "shares of EM": [
+       1.2280554719835967e-17,
+       0.9982165433486891,
+       0.0017834566513108524
+      ],
+      "log loss of EM minus untouched": 15.253101150586303
+     }
+    },
+    "weight recorded": {
+     "patients in a place": 1551.4,
+     "needed movement": [
+      -0.13019859250368773,
+      0.13002711755316557,
+      0.00017147495052213246
+     ],
+     "old patients, old shares": {
+      "error of EM, average over classes": 0.09159672728611679,
+      "error of the plain average": 0.0017882033819053495,
+      "shares of EM": [
+       0.5355175164127095,
+       0.38352526798819425,
+       0.08095721559909626
+      ],
+      "log loss of EM minus untouched": 0.5532466160893001
+     },
+     "old patients, shares of the way": {
+      "error of EM, average over classes": 0.09272054970954252,
+      "error of the plain average": 0.08385853007224058,
+      "shares of EM": [
+       0.36050204460618296,
+       0.5774872906749284,
+       0.06201066471888865
+      ],
+      "log loss of EM minus untouched": 0.579364145300461
+     },
+     "patients of the way, old shares": {
+      "error of EM, average over classes": 0.30890954040268304,
+      "error of the plain average": 0.007001142347600417,
+      "shares of EM": [
+       0.19148631311134065,
+       0.8085136868886593,
+       3.3335713050145524e-18
+      ],
+      "log loss of EM minus untouched": 2.371532279118983
+     },
+     "patients of the way, shares of the way": {
+      "error of EM, average over classes": 0.3280127309298701,
+      "error of the plain average": 0.07793209454420062,
+      "shares of EM": [
+       0.03272248518387606,
+       0.9672775148161239,
+       4.910006084186145e-18
+      ],
+      "log loss of EM minus untouched": 4.530585251634605
+     }
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}
