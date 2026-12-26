@@ -1,0 +1,653 @@
+{
+ "name": "groups_of_patients_a_kernel_treats_alike__by_whether_kmeans_finds_real_groups_or_cuts_a_gradual_change",
+ "kind": "exploration",
+ "script": "explorations/groups_of_patients_a_kernel_treats_alike__by_whether_kmeans_finds_real_groups_or_cuts_a_gradual_change.py",
+ "motivated_by": "Weights that follow the themes of strengths gradually beat groups made of the same themes on all folds. That fits a gradual change, but it does not show that groups do not\nexist: k-means could also have found the wrong ones. This was more useful than one more model with groups, because if no groups exist, no better way of finding them can help.",
+ "mode": "FOCUS",
+ "question": "Do patients form separate groups by what matters for them? Fixed before running: groups count as real if (1) k-means removes clearly more variation (at least 0.05 more of the total) than on\nartificial patients drawn from one normal distribution with the same averages, spreads and correlations, for some number of groups from 2 to 20, and (2) kernels trained on two separate halves of the\npatients put the same new patients into the same groups (adjusted Rand index of at least 0.5). And in plain words: which patients are in the groups, and what matters for them?",
+ "machine": "pc",
+ "seconds": 80.4,
+ "peak_memory_gb": 2.72,
+ "findings": {
+  "new patients": 18312,
+  "strength": {
+   "2 groups": {
+    "variation left inside the groups": 0.7748222856790113,
+    "one normal distribution": 0.788680577590594,
+    "independent themes with their real shapes": 0.7752405143952847,
+    "same groups with another start": 0.9997815123151328,
+    "sizes": [
+     0.5621450415028396,
+     0.43785495849716033
+    ],
+    "same groups from two kernels": 0.6253717106319814,
+    "same groups from two halves of patients, one kernel": 0.9726587349920809
+   },
+   "3 groups": {
+    "variation left inside the groups": 0.7116070302783625,
+    "one normal distribution": 0.731510350988042,
+    "independent themes with their real shapes": 0.7222558840112855,
+    "same groups with another start": 0.9975488911892836,
+    "sizes": [
+     0.37270642201834864,
+     0.3266164263870686,
+     0.3006771515945828
+    ],
+    "same groups from two kernels": 0.26343879045790963,
+    "same groups from two halves of patients, one kernel": 0.9264361725104928
+   },
+   "5 groups": {
+    "variation left inside the groups": 0.6275726516162137,
+    "one normal distribution": 0.663690011212941,
+    "independent themes with their real shapes": 0.6515876745030199,
+    "same groups with another start": 0.9001158240737148,
+    "sizes": [
+     0.26277850589777196,
+     0.257699868938401,
+     0.2406618610747051,
+     0.14029051987767585,
+     0.09856924421144604
+    ],
+    "same groups from two kernels": 0.23023273459581106,
+    "same groups from two halves of patients, one kernel": 0.8716144618562706
+   },
+   "10 groups": {
+    "variation left inside the groups": 0.5291403017107945,
+    "one normal distribution": 0.5908117579396535,
+    "independent themes with their real shapes": 0.5783151520617319,
+    "same groups with another start": 0.6250918409494441,
+    "sizes": [
+     0.1394167758846658,
+     0.13876146788990826,
+     0.1359217999126256,
+     0.10353866317169069,
+     0.10173656618610748,
+     0.10168195718654434,
+     0.1006443861948449,
+     0.09316295325469637,
+     0.07088248143294015,
+     0.014252948885976408
+    ],
+    "same groups from two kernels": 0.29407640560552023,
+    "same groups from two halves of patients, one kernel": 0.5514144828338219
+   },
+   "20 groups": {
+    "variation left inside the groups": 0.4525803452126779,
+    "one normal distribution": 0.5323406860238533,
+    "independent themes with their real shapes": 0.5189486846559793,
+    "same groups with another start": 0.6351277048844313,
+    "sizes": [
+     0.08901266928789865,
+     0.07579729139362167,
+     0.06935342944517256,
+     0.06476627348186981,
+     0.05859545653123635,
+     0.057230231542158144,
+     0.05673875054609,
+     0.05662953254696374,
+     0.055100480559196155,
+     0.05444517256443862,
+     0.054117518567059854,
+     0.05258846657929227,
+     0.05105941459152468,
+     0.04707295762341634,
+     0.04221275666229795,
+     0.03292922673656619,
+     0.026266928789864568,
+     0.023372651813018785,
+     0.023099606815203146,
+     0.009611183923110528
+    ],
+    "same groups from two kernels": 0.2730080558141689,
+    "same groups from two halves of patients, one kernel": 0.4529061601402335
+   },
+   "patients per tenth of the range of the first theme (1st to 99th percentile)": [
+    449,
+    831,
+    1355,
+    1961,
+    2405,
+    2765,
+    2809,
+    2582,
+    1806,
+    981
+   ]
+  },
+  "effect": {
+   "2 groups": {
+    "variation left inside the groups": 0.9093562484553634,
+    "one normal distribution": 0.8863640811514065,
+    "independent themes with their real shapes": 0.9150805128171515,
+    "same groups with another start": 0.9797874329088877,
+    "sizes": [
+     0.525611620795107,
+     0.47438837920489296
+    ],
+    "same groups from two kernels": 0.287842914639699,
+    "same groups from two halves of patients, one kernel": 0.9099393048285425
+   },
+   "3 groups": {
+    "variation left inside the groups": 0.870552095341521,
+    "one normal distribution": 0.8499258145931657,
+    "independent themes with their real shapes": 0.8745745719131895,
+    "same groups with another start": 0.3619506487937122,
+    "sizes": [
+     0.5064438619484491,
+     0.46543250327653996,
+     0.02812363477501092
+    ],
+    "same groups from two kernels": 0.2718927269699464,
+    "same groups from two halves of patients, one kernel": 0.8711378356939524
+   },
+   "5 groups": {
+    "variation left inside the groups": 0.8107261511272668,
+    "one normal distribution": 0.7993999030494071,
+    "independent themes with their real shapes": 0.819842230494679,
+    "same groups with another start": 0.7620518517852936,
+    "sizes": [
+     0.4036697247706422,
+     0.36123853211009177,
+     0.20216251638269986,
+     0.03145478374836173,
+     0.001474442988204456
+    ],
+    "same groups from two kernels": 0.2822806589734468,
+    "same groups from two halves of patients, one kernel": 0.41916389996471465
+   },
+   "10 groups": {
+    "variation left inside the groups": 0.7286757697492474,
+    "one normal distribution": 0.7468491226890258,
+    "independent themes with their real shapes": 0.7446411533359146,
+    "same groups with another start": 0.5798178238347489,
+    "sizes": [
+     0.19664700742682395,
+     0.18015508955875928,
+     0.17365661861074705,
+     0.1659021406727829,
+     0.13783311489733507,
+     0.09349060725207514,
+     0.023645696810834425,
+     0.016000436871996506,
+     0.01152249890782001,
+     0.0011467889908256881
+    ],
+    "same groups from two kernels": 0.17076314537428366,
+    "same groups from two halves of patients, one kernel": 0.48569727761807413
+   },
+   "20 groups": {
+    "variation left inside the groups": 0.6576088042320729,
+    "one normal distribution": 0.6998485715666855,
+    "independent themes with their real shapes": 0.6783113116903104,
+    "same groups with another start": 0.6210463891094321,
+    "sizes": [
+     0.11298602009611183,
+     0.11265836609873307,
+     0.10539536915683705,
+     0.09622105723023154,
+     0.09043250327653997,
+     0.0721384884228921,
+     0.0655307994757536,
+     0.06372870249017037,
+     0.06154434250764526,
+     0.045434687636522496,
+     0.03920926168632591,
+     0.03298383573612931,
+     0.03036260375709917,
+     0.018730886850152905,
+     0.014471384884228921,
+     0.013324595893403233,
+     0.01010266491917868,
+     0.008846657929226736,
+     0.0049148099606815205,
+     0.000982961992136304
+    ],
+    "same groups from two kernels": 0.14880886033015467,
+    "same groups from two halves of patients, one kernel": 0.36774695653080003
+   },
+   "patients per tenth of the range of the first theme (1st to 99th percentile)": [
+    98,
+    195,
+    465,
+    2108,
+    4381,
+    5441,
+    3539,
+    1136,
+    396,
+    185
+   ]
+  },
+  "look-alikes": {
+   "2 groups": {
+    "variation left inside the groups": 0.9285992420388964,
+    "one normal distribution": 0.9294054389028599,
+    "independent themes with their real shapes": 0.9290521431279256,
+    "same groups with another start": 0.9967198655573739,
+    "sizes": [
+     0.6034840541721276,
+     0.3965159458278724
+    ],
+    "same groups from two halves of patients": 0.9458212996875425
+   },
+   "3 groups": {
+    "variation left inside the groups": 0.8802380622246498,
+    "one normal distribution": 0.8937950052042973,
+    "independent themes with their real shapes": 0.8881653571235891,
+    "same groups with another start": 0.9953233575787346,
+    "sizes": [
+     0.5749781564001748,
+     0.3268894713848842,
+     0.09813237221494102
+    ],
+    "same groups from two halves of patients": 0.8104382403308752
+   },
+   "5 groups": {
+    "variation left inside the groups": 0.8187717998074213,
+    "one normal distribution": 0.856022153996296,
+    "independent themes with their real shapes": 0.8458655844818955,
+    "same groups with another start": 0.9935780891117324,
+    "sizes": [
+     0.36036478811708167,
+     0.27058759283529926,
+     0.18594364351245085,
+     0.09436435124508519,
+     0.088739624290083
+    ],
+    "same groups from two halves of patients": 0.5510166284968443
+   },
+   "10 groups": {
+    "variation left inside the groups": 0.7487077504773657,
+    "one normal distribution": 0.8123652089710879,
+    "independent themes with their real shapes": 0.798741380398158,
+    "same groups with another start": 0.5809339784799734,
+    "sizes": [
+     0.1472258628221931,
+     0.12003058103975535,
+     0.11533420707732635,
+     0.11500655307994757,
+     0.11173001310615989,
+     0.0990607252075142,
+     0.08393403232852774,
+     0.07836391437308869,
+     0.06656837046745304,
+     0.06274574049803408
+    ],
+    "same groups from two halves of patients": 0.5439329368757062
+   },
+   "20 groups": {
+    "variation left inside the groups": 0.6980669648659619,
+    "one normal distribution": 0.7727315323944143,
+    "independent themes with their real shapes": 0.7561606458413067,
+    "same groups with another start": 0.4733439704484265,
+    "sizes": [
+     0.09250764525993883,
+     0.07219309742245522,
+     0.07148318042813456,
+     0.06798820445609437,
+     0.057667103538663174,
+     0.05733944954128441,
+     0.05701179554390563,
+     0.05575578855395369,
+     0.05111402359108781,
+     0.050185670598514635,
+     0.049584971603320226,
+     0.04319571865443425,
+     0.04204892966360856,
+     0.040519877675840976,
+     0.0386085626911315,
+     0.03778942769768458,
+     0.034567496723460024,
+     0.03298383573612931,
+     0.032055482743556137,
+     0.015399737876802096
+    ],
+    "same groups from two halves of patients": 0.47218605827835747
+   },
+   "patients per tenth of the range of the first theme (1st to 99th percentile)": [
+    294,
+    497,
+    889,
+    1490,
+    2382,
+    3162,
+    3537,
+    2990,
+    1909,
+    794
+   ]
+  },
+  "5 groups by strengths, described": {
+   "group 1": {
+    "patients": 0.25404106596767145,
+    "class shares": [
+     0.4896818572656922,
+     0.4002579535683577,
+     0.11006018916595013
+    ],
+    "mean of numbers": {
+     "number_inpatient": 0.5477214101461737,
+     "number_emergency": 0.1298366294067068,
+     "number_outpatient": 0.23667239896818573,
+     "number_diagnoses": 7.906921754084265,
+     "num_medications": 14.478073946689596,
+     "time_in_hospital": 3.9825881341358556
+    },
+    "over 70 years": 0.4266981943250215,
+    "destination": {
+     "home": 0.7809544282029235,
+     "home with care": 0.08920894239036974,
+     "nursing facility": 0.026655202063628546,
+     "rehabilitation": 0.0010748065348237317,
+     "other hospital": 0.03503869303525366,
+     "died, hospice, unknown or other": 0.06706792777300086
+    },
+    "admission type empty or unknown": 0.06384350816852967,
+    "columns whose strength differs most: strength divided by the usual one for NO, >30, <30": {
+     "num_medications": [
+      1.7700862884521484,
+      1.6221728324890137,
+      1.4864815473556519
+     ],
+     "discharge_disposition_id": [
+      1.0584299564361572,
+      1.08408522605896,
+      1.00990891456604
+     ],
+     "number_inpatient": [
+      1.0477696657180786,
+      1.0491338968276978,
+      1.0675874948501587
+     ],
+     "admission_type_id": [
+      1.194319725036621,
+      1.1539844274520874,
+      1.0338953733444214
+     ],
+     "medical_specialty": [
+      1.1755613088607788,
+      1.1998237371444702,
+      0.9999030232429504
+     ],
+     "metformin": [
+      1.3622279167175293,
+      1.4520511627197266,
+      1.1706019639968872
+     ]
+    }
+   },
+   "group 3": {
+    "patients": 0.22706422018348624,
+    "class shares": [
+     0.7193362193362194,
+     0.23232323232323232,
+     0.048340548340548344
+    ],
+    "mean of numbers": {
+     "number_inpatient": 0.11183261183261184,
+     "number_emergency": 0.027417027417027416,
+     "number_outpatient": 0.10582010582010581,
+     "number_diagnoses": 5.4935064935064934,
+     "num_medications": 12.63107263107263,
+     "time_in_hospital": 2.9232804232804233
+    },
+    "over 70 years": 0.13516113516113515,
+    "destination": {
+     "home": 0.9143819143819144,
+     "home with care": 0.02765752765752766,
+     "nursing facility": 0.0026455026455026454,
+     "rehabilitation": 0.0,
+     "other hospital": 0.006734006734006734,
+     "died, hospice, unknown or other": 0.04858104858104858
+    },
+    "admission type empty or unknown": 0.08152958152958154,
+    "columns whose strength differs most: strength divided by the usual one for NO, >30, <30": {
+     "number_inpatient": [
+      1.3918014764785767,
+      1.5037224292755127,
+      1.1770378351211548
+     ],
+     "number_emergency": [
+      1.3490626811981201,
+      1.3458657264709473,
+      1.3256789445877075
+     ],
+     "discharge_disposition_id": [
+      0.8674370646476746,
+      0.7997230887413025,
+      1.1733062267303467
+     ],
+     "number_diagnoses": [
+      1.7922005653381348,
+      1.6331226825714111,
+      0.11459207534790039
+     ],
+     "age": [
+      1.5765676498413086,
+      1.2501424551010132,
+      1.1058276891708374
+     ],
+     "payer_code": [
+      1.0877659320831299,
+      1.2793498039245605,
+      0.5196716785430908
+     ]
+    }
+   },
+   "group 0": {
+    "patients": 0.22340541721275667,
+    "class shares": [
+     0.4954778782693718,
+     0.3625030554876558,
+     0.1420190662429724
+    ],
+    "mean of numbers": {
+     "number_inpatient": 0.528232705939868,
+     "number_emergency": 0.20239550232217063,
+     "number_outpatient": 0.4316792960156441,
+     "number_diagnoses": 8.400879980444879,
+     "num_medications": 18.03862136396969,
+     "time_in_hospital": 5.9916890735761426
+    },
+    "over 70 years": 0.7831825959423124,
+    "destination": {
+     "home": 0.10241994622341725,
+     "home with care": 0.1625519432901491,
+     "nursing facility": 0.48692251283304816,
+     "rehabilitation": 0.07455389880224884,
+     "other hospital": 0.059398680029332684,
+     "died, hospice, unknown or other": 0.11415301882180395
+    },
+    "admission type empty or unknown": 0.11415301882180395,
+    "columns whose strength differs most: strength divided by the usual one for NO, >30, <30": {
+     "number_inpatient": [
+      0.6370635628700256,
+      0.5951573848724365,
+      0.7255744338035583
+     ],
+     "payer_code": [
+      0.9492575526237488,
+      0.6520617604255676,
+      1.7471176385879517
+     ],
+     "number_diagnoses": [
+      0.21350347995758057,
+      0.6206598281860352,
+      2.188293218612671
+     ],
+     "number_emergency": [
+      0.7650367021560669,
+      0.8396711945533752,
+      0.4864218831062317
+     ],
+     "discharge_disposition_id": [
+      1.0702731609344482,
+      1.1164627075195312,
+      0.9137367606163025
+     ],
+     "num_procedures": [
+      0.11164242029190063,
+      0.320991575717926,
+      3.2267346382141113
+     ]
+    }
+   },
+   "group 4": {
+    "patients": 0.21084534731323723,
+    "class shares": [
+     0.562030562030562,
+     0.3423983423983424,
+     0.09557109557109557
+    ],
+    "mean of numbers": {
+     "number_inpatient": 0.25226625226625227,
+     "number_emergency": 0.08184408184408185,
+     "number_outpatient": 0.2981092981092981,
+     "number_diagnoses": 7.507122507122507,
+     "num_medications": 19.037814037814037,
+     "time_in_hospital": 4.645687645687645
+    },
+    "over 70 years": 0.44340844340844343,
+    "destination": {
+     "home": 0.5964775964775965,
+     "home with care": 0.2255892255892256,
+     "nursing facility": 0.06734006734006734,
+     "rehabilitation": 0.007511007511007511,
+     "other hospital": 0.040145040145040146,
+     "died, hospice, unknown or other": 0.06293706293706294
+    },
+    "admission type empty or unknown": 0.15047915047915048,
+    "columns whose strength differs most: strength divided by the usual one for NO, >30, <30": {
+     "number_diagnoses": [
+      1.9613665342330933,
+      1.6906688213348389,
+      0.4999070167541504
+     ],
+     "num_medications": [
+      -0.09505617618560791,
+      0.3350358009338379,
+      0.35940414667129517
+     ],
+     "admission_source_id": [
+      1.189752459526062,
+      1.1927534341812134,
+      0.9376343488693237
+     ],
+     "payer_code": [
+      1.228332281112671,
+      1.2205810546875,
+      0.9653514623641968
+     ],
+     "admission_type_id": [
+      0.7974879741668701,
+      0.8594743013381958,
+      0.938907265663147
+     ],
+     "discharge_disposition_id": [
+      0.9484757781028748,
+      0.9231542944908142,
+      1.0497722625732422
+     ]
+    }
+   },
+   "group 2": {
+    "patients": 0.08464394932284841,
+    "class shares": [
+     0.2625806451612903,
+     0.49032258064516127,
+     0.2470967741935484
+    ],
+    "mean of numbers": {
+     "number_inpatient": 3.6025806451612903,
+     "number_emergency": 1.4696774193548388,
+     "number_outpatient": 1.5883870967741935,
+     "number_diagnoses": 8.12516129032258,
+     "num_medications": 17.593548387096774,
+     "time_in_hospital": 4.941935483870968
+    },
+    "over 70 years": 0.4316129032258065,
+    "destination": {
+     "home": 0.47419354838709676,
+     "home with care": 0.19161290322580646,
+     "nursing facility": 0.1703225806451613,
+     "rehabilitation": 0.013548387096774193,
+     "other hospital": 0.04774193548387097,
+     "died, hospice, unknown or other": 0.10258064516129033
+    },
+    "admission type empty or unknown": 0.12774193548387097,
+    "columns whose strength differs most: strength divided by the usual one for NO, >30, <30": {
+     "number_inpatient": [
+      0.739616870880127,
+      0.6313724517822266,
+      0.9315115809440613
+     ],
+     "number_diagnoses": [
+      -0.7772946357727051,
+      -0.7170029878616333,
+      1.5090007781982422
+     ],
+     "discharge_disposition_id": [
+      1.1093153953552246,
+      1.152099609375,
+      0.5860213041305542
+     ],
+     "number_emergency": [
+      0.4110627770423889,
+      0.2795238494873047,
+      0.9642877578735352
+     ],
+     "age": [
+      -0.2677788734436035,
+      0.33102279901504517,
+      0.6895222067832947
+     ],
+     "diag_1": [
+      0.6116567850112915,
+      0.5705621242523193,
+      0.8191877603530884
+     ]
+    }
+   }
+  },
+  "all patients": {
+   "class shares": [
+    0.5391546526867628,
+    0.3491153342070773,
+    0.11173001310615989
+   ],
+   "mean of numbers": {
+    "number_inpatient": 0.6406727828746177,
+    "number_emergency": 0.22608125819134994,
+    "number_outpatient": 0.3778942769768458,
+    "number_diagnoses": 7.40345128877239,
+    "num_medications": 16.0792376583661,
+    "time_in_hospital": 4.411915683704675
+   },
+   "over 70 years": 0.4440803844473569,
+   "destination": {
+    "home": 0.5948012232415902,
+    "home with care": 0.12904106596767148,
+    "nursing facility": 0.14476845784185233,
+    "rehabilitation": 0.019659239842726082,
+    "other hospital": 0.036205766710353866,
+    "died, hospice, unknown or other": 0.07552424639580603
+   }
+  },
+  "what the 5 groups share with columns (normalised mutual information)": {
+   "discharge_disposition_id": 0.19029366219398752,
+   "number_inpatient": 0.17645370091055998,
+   "admission_source_id": 0.16705246742147603,
+   "admission_type_id": 0.10897194174805634,
+   "number_diagnoses": 0.10370781770343739,
+   "age": 0.07928258860476764,
+   "diag_1": 0.07134100731616742,
+   "diag_3": 0.06473153559489804
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

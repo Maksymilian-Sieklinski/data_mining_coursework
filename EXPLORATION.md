@@ -2260,3 +2260,108 @@ Fixed before running: under a quarter of a plant worth 0.005 means the small rea
 **Ideas this raises:**
 - Learn the similarity balance for whether inside the training folds (tested next).
 - On a new way, shift the whole balance towards naive Bayes. The urgencies above suggest no gain.
+
+## combinations_a_kernel_learned__by_pca_of_the_effect_and_strength_of_each_column_in_two_halves_of_patients
+
+**Script:** `explorations/combinations_a_kernel_learned__by_pca_of_the_effect_and_strength_of_each_column_in_two_halves_of_patients.py`
+
+**Question:** If PCA is given the effect or the strength of each column instead of the patients, do the combinations form a few real themes? Fixed before running:
+- "A few" means the first 5 components hold at least half of the variation two kernels agree on.
+- A theme "matches" if its scores for the same new patients correlate by at least 0.8 with those of one theme found with the other kernel.
+- Themes are real only if the kernels agree on clearly more than two kernels trained on simulated additive classes.
+
+**The two tables:** The RBF kernel is a product over the original columns, so the prediction with column j set to any other value can be calculated exactly.
+- **Effect:** the prediction minus the average prediction when column j takes the values of other training patients, minus the same number averaged over training patients with the same value of j.
+- **Strength (my improvement):** how strongly column j moves this patient's prediction along the column's usual curve, *whatever value the patient has*. An effect is roughly strength times how unusual the patient's value is, so two patients who need the same weight but have opposite values get opposite effects.
+
+Both are zero in an additive model (for strengths, after subtracting the average). Units are the spread of each class.
+
+**Leakage:** tables of training patients come from kernels trained on 3 inner splits that never saw them. Tables of validation patients come from a kernel trained on all training patients.
+
+**Two limits that apply to all four experiments:**
+- Kernel width 1.0 and penalty 3 were fixed. They had won on inner splits in all 5 folds of `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+- When settings are chosen on inner splits, the tables are not calculated again inside each split. Inner scores are therefore slightly optimistic. They only make the choice and are not reported as results.
+
+**What was done:** Two kernels were trained on separate patients (36,667 and 36,610 rows) and both read on 18,312 new patients. All columns were used. The same was repeated with classes simulated from an additive model. The calculation was checked by brute force for 5 columns: the largest difference was 0.0002, while average effects are 0.017 to 0.099.
+
+**What we saw:**
+
+| | Effects | Strengths |
+|---|---|---|
+| Variation both kernels agree on, real classes | 0.0282 | 0.0149 |
+| The same, simulated additive classes | 0.0026 | 0.0012 |
+| Share of agreed variation in the first 1 / 3 / 5 / 10 themes | 26 / 44 / 56 / 76% | 54 / 76 / 92 / 100% |
+| First theme found separately: correlation of scores | 0.77 | 0.92 |
+| Themes 2 to 5 found separately: correlation | 0.31 to 0.58 | 0.37 to 0.64 |
+
+- The combinations are real: 11 and 13 times the agreement of the simulated classes.
+- Both tables pass the rule for "a few". Only the first theme of strengths passes the rule for "matching".
+- First theme of effects: earlier inpatient visits (61%) and discharge destination (29%). Second: payer, destination, inpatient visits and admission source.
+- First theme of strengths: how much earlier inpatient visits count (63%). Single columns explain it partly, most of all the destination (40%) and the number of diagnoses (29%). In the fifth of patients where the history counts least, 42% are NO; where it counts most, 73%.
+
+**What this does not show:** Whether themes help prediction. Later themes may be real as a set and still swap places between kernels, so failing the matching rule does not mean they are noise. Each kernel had 40% of the rows.
+
+**Ideas this raises:**
+- Groups made of effects, and groups made of strengths, each with their own weights.
+
+## groups_of_patients_a_kernel_treats_alike__by_whether_kmeans_finds_real_groups_or_cuts_a_gradual_change
+
+**Script:** `explorations/groups_of_patients_a_kernel_treats_alike__by_whether_kmeans_finds_real_groups_or_cuts_a_gradual_change.py`
+
+**Question:** Do patients form separate groups by what matters for them? Fixed before running, groups are real if:
+1. k-means removes at least 0.05 more of the variation than on artificial patients from one normal distribution with the same averages, spreads and correlations;
+2. kernels from two separate halves put the same new patients into the same groups (adjusted Rand index of at least 0.5).
+
+**What was done:** k-means with 2, 3, 5, 10 and 20 groups on strengths, effects and look-alike components of 18,312 new patients. Two kernels were trained on separate halves of the others.
+
+**What we saw (strengths):**
+
+| Groups | Variation left, real | Variation left, one normal distribution | Same groups from two kernels | Same groups, another start |
+|---|---|---|---|---|
+| 2 | 0.775 | 0.789 | 0.63 | 1.00 |
+| 3 | 0.712 | 0.732 | 0.26 | 1.00 |
+| 5 | 0.628 | 0.664 | 0.23 | 0.90 |
+| 10 | 0.529 | 0.591 | 0.29 | 0.63 |
+| 20 | 0.453 | 0.532 | 0.27 | 0.64 |
+
+- **No number of groups passes both rules.** With 2 groups the kernels agree, but the groups are hardly tighter than in one cloud. With 10 or 20 they are tighter, but the kernels disagree.
+- The first theme has one hump and no gap. Patients per tenth of its range: 449, 831, 1,355, 1,961, 2,405, 2,765, 2,809, 2,582, 1,806, 981.
+- Effects pass at no number either: agreement between kernels is 0.15 to 0.29, and the advantage over one normal distribution is at most 0.042.
+- The 5 groups by strengths, described. They are useful as a picture, not as real types:
+
+| Share of patients | Who they are | NO / >30 / <30 | What matters for them |
+|---|---|---|---|
+| 23% | Healthier: 91% home, 14% over 70, 0.1 inpatient visits | 72 / 23 / 5% | An earlier inpatient visit counts 1.4 to 1.5 times as much as usual (NO, >30) |
+| 22% | Old and transferred: 78% over 70, 49% to a nursing facility | 50 / 36 / 14% | Earlier inpatient visits count 0.6 to 0.7 times |
+| 8% | Frequent visitors: 3.6 inpatient visits | 26 / 49 / 25% | One more inpatient visit counts 0.6 to 0.7 times (NO, >30); emergency visits 0.3 to 0.4 times |
+| 25% | Mostly home, average history | 49 / 40 / 11% | Number of medications counts 1.5 to 1.8 times |
+| 21% | Mixed, many medications | 56 / 34 / 10% | Number of diagnoses counts 1.7 to 2 times for NO and >30; medications hardly count |
+
+**What this does not show:** That no groups exist for any other method or table. At 10 and 20 groups, look-alikes also beat one normal distribution by 0.06 to 0.08, so passing rule 1 there says little.
+
+**Ideas this raises:**
+- Use the themes gradually rather than as groups. This was already tested in `ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+
+## themes_of_what_a_kernel_says_about_patients__by_what_they_add_to_the_best_joined_models_and_to_naive_bayes
+
+**Script:** `explorations/themes_of_what_a_kernel_says_about_patients__by_what_they_add_to_the_best_joined_models_and_to_naive_bayes.py`
+
+**Question:** Do the best joined models gain from the themes of effects? A useful gain was fixed beforehand as higher ROC-AUC of <30 *and* lower log loss on all 5 folds. Expected: no gain.
+
+**What was done:** Saved validation predictions of all rows were joined by logistic regression for whether and for when. Weights and cut-offs were learned on the other four folds.
+
+**What we saw:**
+
+| Change | ROC-AUC NO | >30 | <30 | <30 against >30 | Log loss | Urgency |
+|---|---|---|---|---|---|---|
+| Join of naive Bayes and kernels, adding the themes model | +0.0002 | +0.0003 | +0.0002 (4 of 5 folds) | +0.0007 (5 of 5) | -0.0001 (4 of 5) | +0.0002, folds disagree |
+| The same join told which codes are alike, adding the themes model | +0.0002 | +0.0003 | +0.0001 | +0.0005 (5 of 5) | -0.0001 (4 of 5) | +0.0007 (5 of 5) |
+| Kernel alone, adding the themes model | +0.0009 | +0.0015 | +0.0016 (5 of 5) | +0.0034 (5 of 5) | -0.0010 (5 of 5) | +0.0003, folds disagree |
+| Naive Bayes with pairs and kernel, adding the themes model | +0.0005 | +0.0008 | +0.0004 (5 of 5) | +0.0014 (5 of 5) | -0.0005 (4 of 5) | +0.0014 (5 of 5) |
+
+- The rule for a useful gain is not met in either join, as expected.
+- The kernel alone gains 0.0016 for <30. Once naive Bayes with pairs is there, it gains 0.0004. This fits naive Bayes already having learned how far to trust each pair.
+
+**What this does not show:** What themes of the two kernels by question would add. The +0.0007 urgency is positive on all folds, but below the 0.001 that we do not read as an effect.
+
+**Ideas this raises:** none for the final model.

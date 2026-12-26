@@ -8415,3 +8415,376 @@ Not needed (the main agent may decide otherwise if the whole idea is to be given
 ### Ideas this raises
 - Before learning any balance for two models, calculate from the difference of their log-odds how much it could gain.
 - A separate look at why naive Bayes ranks patients with a long history better than a kernel.
+
+## ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+
+**Lectures:** 1, 2, 3, 5, 6, 7, 8
+
+**Compared with:** `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` (look-alikes); `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Direction:** Patients grouped by what matters for them
+
+**Researcher was in:** FOCUS
+
+**Names used here:** look-alikes: `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; groups by effects: `ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; groups by strengths: `ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; themes of strengths: `ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; additive model: `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; the kernel: `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. Effects and strengths are defined in `combinations_a_kernel_learned__by_pca_of_the_effect_and_strength_of_each_column_in_two_halves_of_patients`. "Gain" means ROC-AUC minus the additive model with penalty 300, for NO / >30 / <30, averaged over 5 folds. "Over the kernel's score" means the additive model already has the kernel's three scores as columns.
+
+**Motivated by:** `combinations_a_kernel_learned__by_pca_of_the_effect_and_strength_of_each_column_in_two_halves_of_patients` showed that the effects are real, so groups made of them are not noise. Only the grouping changes against the earlier clustering experiment, so this tests our explanation of why clusters failed.
+
+### Hypothesis
+- What we expect: ROC-AUC of NO higher on every fold than with groups of look-alikes.
+- Why we expect it:
+  1. Look-alike groups say what single columns already say; effects hold only what single columns cannot say.
+  2. An effect mixes strength with the patient's own value, so the groups should help mostly through their levels and hardly through separate weights.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if as many groups cut from the kernel's own score, or by destination, gain as much, or if nothing is gained over the kernel's score. Reason 2 is wrong if levels alone give less than half of the gain.
+
+### Setup
+- Input features: as in the look-alike experiment (additive columns with number levels, 60 principal components), plus groups. The kernel sees all columns one-hot and scaled, times the root of the ridge weights. Missing values stay a category of their own.
+- Model: RBF kernel ridge, then the table of effects (47 columns x 3 classes), then k-means, then ridge regression with a level and 60 component weights per group.
+- Training choices: additive columns have penalty 300, as before.
+- Rows used: all
+
+### Model selection
+- What was being chosen: number of groups, penalty of the group columns, class factors.
+- Values tried: 2, 5, 10, 20, 50 groups; penalties 100 to 30,000.
+- How the winner was picked: urgency on 3 inner splits.
+- Winner in each of the 5 folds: 5, 50, 10, 10, 10 groups; penalty 3,000 in all. Factors for >30: 1.45, 1.53, 1.49, 1.49, 1.45; for <30: 4.16, 4.26, 4.16, 4.06, 4.16. Fold 2 is at the edge (50), where inner urgency was almost flat (0.4785 to 0.4789).
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.482 | 0.490 | 0.485 | 0.476 | 0.478 | 0.480 |
+| Urgency score, training | 0.501 | - | - | - | - | - |
+| Urgency score minus `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.004 | +0.003 | +0.007 | +0.004 | +0.003 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.005 | +0.003 | +0.007 | +0.006 | +0.005 |
+| ROC-AUC NO, validation | 0.710 | 0.711 | 0.712 | 0.706 | 0.709 | 0.711 |
+| ROC-AUC NO, training | 0.721 | - | - | - | - | - |
+| ROC-AUC NO minus `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.002 | +0.005 | +0.006 | +0.005 | +0.006 |
+| ROC-AUC NO minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.004 | +0.008 | +0.008 | +0.007 | +0.009 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.693 | 0.610 | 0.649 | - | 0.710 |
+| >30 | 0.479 | 0.445 | 0.461 | - | 0.672 |
+| <30 | 0.217 | 0.389 | 0.278 | 0.335 | 0.681 |
+
+Macro-F1: 0.463. Accuracy: 0.528.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,118 | 12,110 | 7,127 |
+| >30 | 10,505 | 14,238 | 7,246 |
+| <30 | 2,868 | 3,393 | 3,984 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of NO is higher than with look-alikes on all 5 folds, on average by 0.005; urgency by 0.004.
+- **Reason: Partly confirmed.** Levels carry the whole gain, as expected; but groups cut from the kernel's own score do as well.
+
+### Explanation
+
+| 20 groups by | Levels only | Levels and weights | Levels and weights, over the kernel's score |
+|---|---|---|---|
+| Effects | 0.0082 / 0.0085 / 0.0066 | 0.0075 / 0.0078 / 0.0060 | 0.0004 / 0.0007 / 0.0011 |
+| The kernel's score | 0.0088 / 0.0092 / 0.0057 | 0.0055 / 0.0057 / 0.0028 | -0.0003 / -0.0004 / -0.0004 |
+| Look-alikes | 0.0000 / 0.0003 / -0.0002 | 0.0028 / 0.0028 / 0.0012 | 0.0001 / -0.0000 / -0.0007 |
+| Kind of destination (6 groups) | 0.0005 / 0.0001 / 0.0006 | 0.0038 / 0.0030 / 0.0046 | 0.0001 / 0.0001 / 0.0003 |
+
+- **Effect groups hold something the kernel's prediction does not:** rejected for the most part.
+  Test: equally many groups cut from the kernel's score, and the gain over the kernel's score.
+  Result: score groups gain as much for NO and >30 (0.0088 against 0.0082 for NO). Over the score almost nothing is left, except a small gain for <30 on all folds (0.0011 with weights, 0.0014 with levels only).
+- Reason: the groups help through levels, not weights.
+  Test: levels only against levels and weights.
+  Result: levels alone give 109% of the gain for NO; the added weights only cost. Confirmed.
+- Groups handed to the wrong patients lose 0.0001 to 0.0013 for NO.
+- **Random starts of k-means:** over 4 starts, the gain for NO varies by at most 0.0008 within a fold and never falls below 0.0047. Groups from different starts agree only partly (adjusted Rand index 0.41 to 0.95), so the gain is stable and the groups are not.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Group by strength, which does not depend on the patient's own value.
+
+## ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+
+**Lectures:** 1, 2, 3, 5, 6, 7, 8
+
+**Compared with:** the look-alike experiment (as above); the experiment with groups by effects; the additive ridge regression with number levels
+
+**Direction:** Patients grouped by what matters for them
+
+**Researcher was in:** FOCUS
+
+**Names used here:** look-alikes: `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; groups by effects: `ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; groups by strengths: `ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; themes of strengths: `ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; additive model: `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; the kernel: `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. Effects and strengths are defined in `combinations_a_kernel_learned__by_pca_of_the_effect_and_strength_of_each_column_in_two_halves_of_patients`. "Gain" means ROC-AUC minus the additive model with penalty 300, for NO / >30 / <30, averaged over 5 folds. "Over the kernel's score" means the additive model already has the kernel's three scores as columns.
+
+**Motivated by:** Groups by effects only passed on the kernel's prediction, so they never tested whether patients who need the same weights can be grouped. Strengths test exactly that.
+
+### Hypothesis
+- What we expect: ROC-AUC of NO higher on every fold than with look-alikes. A control of `ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` already pointed this way (0.0063 against 0.0028); the script says so. The uncertain part was the reason.
+- Why we expect it:
+  1. Patients of one group need similar weights, so separate weights work better there.
+  2. The rest of the gap to the kernel is lost because each group learns from its own patients only.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if, with 20 groups, the step from levels to weights gains no more than in look-alikes on any fold, or if weights fitted without noise do not reproduce at least 0.10 more of what the kernel changes. Reason 2 is wrong if fitting without noise gains less than half of what is missing.
+
+### Setup
+As the experiment with groups by effects. The one change is that k-means gets strengths.
+- Rows used: all
+
+### Model selection
+- What was being chosen, values tried, how the winner was picked: as in the experiment with groups by effects.
+- Winner in each of the 5 folds: 2, 20, 5, 10, 5 groups; penalty 300, 1,000, 10,000, 1,000, 3,000. Factors for >30: 1.49, 1.49, 1.45, 1.42, 1.45; for <30: 4.16, 4.06, 4.06, 3.86, 4.06. The choice jumps because inner urgency is nearly flat. Fold 1 is at the lower edge (2 groups), and no smaller grouping exists.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.479 | 0.486 | 0.485 | 0.470 | 0.476 | 0.477 |
+| Urgency score, training | 0.500 | - | - | - | - | - |
+| Urgency score minus `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.000 | +0.002 | +0.002 | +0.003 | -0.001 |
+| Urgency score minus `ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.003 | -0.004 | -0.000 | -0.006 | -0.002 | -0.003 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.001 | +0.003 | +0.002 | +0.004 | +0.002 |
+| ROC-AUC NO, validation | 0.707 | 0.708 | 0.713 | 0.702 | 0.707 | 0.705 |
+| ROC-AUC NO, training | 0.718 | - | - | - | - | - |
+| ROC-AUC NO minus `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | -0.001 | +0.007 | +0.002 | +0.003 | -0.000 |
+| ROC-AUC NO minus `ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | -0.003 | -0.003 | +0.002 | -0.004 | -0.002 | -0.006 |
+| ROC-AUC NO minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.001 | +0.009 | +0.004 | +0.005 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.688 | 0.618 | 0.651 | - | 0.707 |
+| >30 | 0.476 | 0.436 | 0.455 | - | 0.668 |
+| <30 | 0.216 | 0.379 | 0.276 | 0.330 | 0.677 |
+
+Macro-F1: 0.461. Accuracy: 0.528.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,510 | 11,926 | 6,919 |
+| >30 | 10,886 | 13,949 | 7,154 |
+| <30 | 2,951 | 3,406 | 3,888 |
+
+### Status
+- **Prediction: Inconclusive.** ROC-AUC of NO is 0.002 higher on average, but slightly lower on folds 1 and 5.
+- **Reason: Rejected.** Separate weights gain no more than among look-alikes, and learning without noise hardly helps: few groups are too coarse.
+
+### Explanation
+- **Patients of a group need the same weights:** rejected.
+  Test: the step from levels to levels and weights, with 20 groups.
+  Result: 0.0029 for NO against 0.0028 in look-alikes, and lower on fold 2. Strength groups are ahead only through their levels (0.0034 against 0.0000), which again carry part of the prediction.
+  Test: fit the weights to a finished score instead of the classes, and see how much of its change comes back (NO).
+
+| 20 groups, share reproduced | Levels | Levels and weights | Added by weights |
+|---|---|---|---|
+| Aim: the kernel. Strengths | 0.24 | 0.50 | 0.26 |
+| Aim: the kernel. Look-alikes | 0.02 | 0.32 | 0.30 |
+| Aim: products of 60 components. Strengths | 0.18 | 0.51 | 0.33 |
+| Aim: products of 60 components. Look-alikes | 0.04 | 0.53 | 0.49 |
+
+  Result: strength groups reproduce 0.18 more of the kernel in total, which passes that line, but the lead comes from levels. Their weights add no more than those of look-alikes. For a target that does not come from the kernel, they have no lead at all.
+- **Each group has too few patients to learn from:** rejected. Fitting without noise raises the gain for NO only from 0.0063 to 0.0070, far below half of the missing 0.0059.
+- Reason (found instead): 20 groups cannot express the combinations. Even without noise they reproduce only half of what the kernel changes. `ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` tests whether the cutting is the cause.
+- **Random starts:** within a fold, the gain for NO varies by up to 0.0024 over 4 starts, as large as the average lead over look-alikes.
+- Urgency: +0.001 over look-alikes, folds disagree; -0.003 against groups by effects on all folds.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Let weights change gradually along the themes instead of jumping between groups.
+
+## ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+
+**Lectures:** 1, 2, 3, 5, 6, 8
+
+**Compared with:** the experiment with groups by strengths; the experiment with groups by effects; the additive ridge regression with number levels; `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`
+
+**Direction:** Patients grouped by what matters for them
+
+**Researcher was in:** FOCUS
+
+**Names used here:** look-alikes: `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; groups by effects: `ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; groups by strengths: `ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; themes of strengths: `ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; additive model: `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; the kernel: `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. Effects and strengths are defined in `combinations_a_kernel_learned__by_pca_of_the_effect_and_strength_of_each_column_in_two_halves_of_patients`. "Gain" means ROC-AUC minus the additive model with penalty 300, for NO / >30 / <30, averaged over 5 folds. "Over the kernel's score" means the additive model already has the kernel's three scores as columns.
+
+**Motivated by:** Groups by strengths failed neither for lack of patients nor because strengths are noise. The remaining suspect was the cutting. Replacing k-means by PCA changes only that.
+
+### Hypothesis
+- What we expect: ROC-AUC of NO higher on every fold than with groups made of the same strengths.
+- Why we expect it:
+  1. Strengths change gradually, and a group replaces them by one value for all its patients.
+  2. Few themes are enough.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if 20 groups of the same 5 themes gain as much, or if themes without noise do not reproduce at least 0.10 more. Reason 2 is wrong if 5 themes give less than 80% of the gain of 20. The themes are nothing special if the patients' own components gain as much in their place. They only pass on the prediction if they give over half of the gain without products.
+
+### Setup
+- Input features: additive columns with number levels, plus d themes of strengths and all their products with 60 components.
+- Model: RBF kernel ridge, then the table of strengths, then PCA, then ridge regression. All themes are divided by the spread of the first, so important themes count more.
+- Training choices: additive columns have penalty 300.
+- Rows used: all
+
+### Model selection
+- What was being chosen: number of themes, penalty, class factors.
+- Values tried: 1, 2, 3, 5, 10, 20 themes; penalties 100 to 30,000.
+- How the winner was picked: urgency on 3 inner splits.
+- Winner in each of the 5 folds: 20, 10, 20, 10, 20 themes; penalty 3,000 in all. Factors for >30: 1.45, 1.49, 1.49, 1.42, 1.53; for <30: 3.86, 4.06, 4.16, 4.16, 4.06. Three folds chose the edge (20). I did not extend the range, because inner urgency from 5 to 20 themes differs by at most 0.0011.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.484 | 0.492 | 0.493 | 0.474 | 0.477 | 0.482 |
+| Urgency score, training | 0.505 | - | - | - | - | - |
+| Urgency score minus `ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.005 | +0.006 | +0.008 | +0.004 | +0.002 | +0.005 |
+| Urgency score minus `ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.003 | +0.008 | -0.002 | -0.000 | +0.002 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.007 | +0.011 | +0.006 | +0.005 | +0.007 |
+| Urgency score minus `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | -0.001 | +0.006 | -0.002 | +0.000 | -0.000 |
+| ROC-AUC NO, validation | 0.714 | 0.717 | 0.718 | 0.710 | 0.711 | 0.713 |
+| ROC-AUC NO, training | 0.725 | - | - | - | - | - |
+| ROC-AUC NO minus `ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.007 | +0.009 | +0.004 | +0.008 | +0.005 | +0.008 |
+| ROC-AUC NO minus `ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.004 | +0.006 | +0.006 | +0.003 | +0.003 | +0.002 |
+| ROC-AUC NO minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.011 | +0.010 | +0.014 | +0.011 | +0.010 | +0.011 |
+| ROC-AUC NO minus `pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.000 | +0.006 | +0.001 | +0.001 | +0.001 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.697 | 0.610 | 0.650 | - | 0.714 |
+| >30 | 0.480 | 0.460 | 0.469 | - | 0.676 |
+| <30 | 0.221 | 0.380 | 0.279 | 0.332 | 0.681 |
+
+Macro-F1: 0.466. Accuracy: 0.532.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,103 | 12,404 | 6,848 |
+| >30 | 10,330 | 14,722 | 6,937 |
+| <30 | 2,785 | 3,567 | 3,893 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of NO is higher than with groups of the same strengths on all 5 folds, on average by 0.007.
+- **Reason: Partly confirmed.** Gradual change beats cutting; but five themes give 78% of the gain of twenty for NO, just below the 80% required.
+
+### Explanation
+- Reason: strengths change gradually, and cutting loses that.
+  Test: the same 5 themes, used gradually or cut into 20 groups (penalty 3,000).
+  Result: gain 0.0091 / 0.0091 / 0.0050 against 0.0055 / 0.0051 / 0.0033, although the gradual version has 305 extra columns and the groups 1,220. Without noise it reproduces 0.59 / 0.56 / 0.43 of what the kernel changes, against 0.48 / 0.43 / 0.28. Confirmed.
+- **Five themes are enough:** rejected, narrowly.
+  Test: gain with 5 against 20 themes. Result: 0.0091 against 0.0117 for NO, 78%.
+- Reason: themes of strengths are better than any directions.
+  Test: put other numbers in their place.
+  Result: the first 5 components of the patients gain 0.0061 / 0.0054 / 0.0021, and 5 random directions of the strengths 0.0082 / 0.0078 / 0.0029. Themes of the wrong patients lose on all folds. Confirmed, but the lead over random directions is small.
+- **The themes only pass on the kernel's prediction:** rejected by the rule. Five themes without products give 0.0035 of 0.0089 for NO at penalty 300 (39%). But over the kernel's score, 5 themes with products add only 0.0005 / 0.0007 / -0.0007, so they hold little the kernel does not know.
+- Against products of components: ROC-AUC of NO +0.002 and >30 +0.002 on all folds, urgency +0.001, no clear difference.
+- Surprise in a control: 5 themes of *effects* without any product gained 0.0114 / 0.0118 / 0.0086. This led to `ridge_then_rbf_kernel_then_pca_of_effects_of_columns_then_ridge_regression__number_levels_plus_effect_themes__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Themes of effects as the only extra inputs.
+
+## ridge_then_rbf_kernel_then_pca_of_effects_of_columns_then_ridge_regression__number_levels_plus_effect_themes__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs
+
+**Script:** `experiments/ridge_then_rbf_kernel_then_pca_of_effects_of_columns_then_ridge_regression__number_levels_plus_effect_themes__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py`
+
+**Lectures:** 1, 2, 3, 5, 6, 8
+
+**Compared with:** `ridge_then_kernel_pca_rbf_kernel_after_removing_number_levels_then_ridge_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; the kernel ridge experiment on all rows with chosen cut-offs; the additive ridge regression with number levels; the experiment with themes of strengths
+
+**Direction:** Patients grouped by what matters for them
+
+**Researcher was in:** FOCUS
+
+**Names used here:** look-alikes: `kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; groups by effects: `ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; groups by strengths: `ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; themes of strengths: `ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; additive model: `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`; the kernel: `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. Effects and strengths are defined in `combinations_a_kernel_learned__by_pca_of_the_effect_and_strength_of_each_column_in_two_halves_of_patients`. "Gain" means ROC-AUC minus the additive model with penalty 300, for NO / >30 / <30, averaged over 5 folds. "Over the kernel's score" means the additive model already has the kernel's three scores as columns.
+
+**Motivated by:** the last control in `ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`. Kernel PCA needed hundreds of directions of the same kernel.
+
+**What is novel:** PCA of what a kernel says about patients, not of the patients. It follows from our finding that variance is not importance: here, large variation means a large change of the prediction.
+
+### Hypothesis
+- What we expect: ROC-AUC of >30 higher on every fold than with 1,000 components of kernel PCA after removing single columns.
+- Why we expect it:
+  1. Effects are ordered by how much they change a prediction, so a handful of themes holds what matters.
+  2. The kernel trusts all combinations equally (one penalty), while themes let each kind of combination get its own weight.
+- What result would prove it wrong: equal or lower on any fold. Reason 1 is wrong if 5 themes give less than 90% of the gain of 50. Reason 2 is wrong if themes do not raise >30 on every fold over the kernel's score, or if none of the six columns with the largest effects gets, on all folds, more than 1.25 or less than 0.8 times the kernel's weight.
+
+### Setup
+- Input features: additive columns with number levels, plus d themes of effects. No products, and no raw kernel score among the inputs.
+- Model: RBF kernel ridge, then the table of effects, then PCA, then ridge regression. The kernel is still needed to calculate the themes of a new patient.
+- Rows used: all
+
+### Model selection
+- What was being chosen: number of themes, penalty, class factors.
+- Values tried: 1, 2, 3, 5, 10, 20, 50 themes; penalties 30 to 30,000.
+- How the winner was picked: urgency on 3 inner splits.
+- Winner in each of the 5 folds: 50, 20, 20, 50, 50 themes; penalty 30, 10,000, 1,000, 3,000, 300. Factors for >30: 1.45, 1.45, 1.49, 1.49, 1.49; for <30: 3.86, 3.96, 4.26, 4.16, 4.16. 50 is the edge, but 50 themes hold 99% of the variation, so a wider range cannot add much. The penalty hardly matters for so few columns.
+
+### Results
+| Score | Average | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
+|---|---|---|---|---|---|---|
+| Urgency score, validation | 0.486 | 0.499 | 0.490 | 0.479 | 0.483 | 0.481 |
+| Urgency score, training | 0.499 | - | - | - | - | - |
+| Urgency score minus `ridge_then_kernel_pca_rbf_kernel_after_removing_number_levels_then_ridge_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.006 | +0.001 | +0.004 | +0.003 | +0.001 |
+| Urgency score minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.003 | -0.000 | +0.002 | +0.003 | +0.001 |
+| Urgency score minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.010 | +0.014 | +0.008 | +0.011 | +0.011 | +0.006 |
+| Urgency score minus `ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.006 | -0.003 | +0.005 | +0.006 | -0.001 |
+| ROC-AUC >30, validation | 0.678 | 0.681 | 0.677 | 0.675 | 0.677 | 0.680 |
+| ROC-AUC >30, training | 0.688 | - | - | - | - | - |
+| ROC-AUC >30 minus `ridge_then_kernel_pca_rbf_kernel_after_removing_number_levels_then_ridge_regression__number_levels_plus_components_of_columns_times_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.003 | +0.003 | +0.002 | +0.003 | +0.003 | +0.003 |
+| ROC-AUC >30 minus `ridge_regression_then_kernel_ridge_regression_rbf_kernel__all_columns_one_hot_and_scaled_then_multiplied_by_square_root_of_ridge_weights__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.001 | +0.002 | -0.001 | +0.000 | +0.000 | +0.002 |
+| ROC-AUC >30 minus `ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.014 | +0.015 | +0.015 | +0.012 | +0.013 | +0.014 |
+| ROC-AUC >30 minus `ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs` | +0.002 | +0.004 | +0.001 | +0.002 | +0.004 | +0.003 |
+
+| Class | Precision | Recall | F1 | F2 | ROC-AUC |
+|---|---|---|---|---|---|
+| NO | 0.698 | 0.614 | 0.653 | - | 0.715 |
+| >30 | 0.482 | 0.464 | 0.473 | - | 0.678 |
+| <30 | 0.225 | 0.380 | 0.282 | 0.334 | 0.685 |
+
+Macro-F1: 0.469. Accuracy: 0.535.
+
+| Really is \ Predicted as | NO | >30 | <30 |
+|---|---|---|---|
+| NO | 30,300 | 12,363 | 6,692 |
+| >30 | 10,338 | 14,831 | 6,820 |
+| <30 | 2,776 | 3,573 | 3,896 |
+
+### Status
+- **Prediction: Supported.** ROC-AUC of >30 is higher than with kernel PCA components on all 5 folds, on average by 0.003.
+- **Reason: Partly confirmed.** The kernel's equal trust is confirmed; five themes give 87% of the gain of fifty, just below the 90% required.
+
+### Explanation
+
+| Themes | Gain | Gain over the kernel's score |
+|---|---|---|
+| 1 | 0.0078 / 0.0057 / 0.0052 | 0.0001 / -0.0000 / 0.0005 |
+| 2 | 0.0109 / 0.0114 / 0.0052 | 0.0010 / 0.0015 / 0.0007 |
+| 3 | 0.0111 / 0.0116 / 0.0074 | 0.0010 / 0.0016 / 0.0014 |
+| 5 | 0.0114 / 0.0118 / 0.0086 | 0.0011 / 0.0017 / 0.0016 |
+| 20 | 0.0128 / 0.0136 / 0.0086 | 0.0015 / 0.0025 / 0.0013 |
+| 50 | 0.0135 / 0.0142 / 0.0089 | 0.0018 / 0.0028 / 0.0012 |
+
+- **Five themes are enough:** rejected, narrowly. They give 87% of the average gain of 50. Two give 75% and three 82%, so the gain is concentrated but has a tail.
+- Reason: the kernel trusts all combinations equally, and should not.
+  Test: gain over the kernel's score; weight of each column's effects fitted to the classes, divided by the weight fitted to the kernel's score.
+  Result: the themes raise >30 on all folds. The ratios lie beyond the limits on all 5 folds for:
+  - destination, for <30: 2.2 to 2.4 (the kernel trusts it too little);
+  - payer, for NO and >30: 1.4 to 1.8 (too little);
+  - earlier inpatient visits: 0.6 to 0.8 for NO, 0.2 to 0.6 for >30, about 0 or below for <30 (too much).
+
+  Confirmed.
+- What the themes are:
+  - Theme 1 is the same in every fold: earlier inpatient visits (49 to 61%) and destination (27 to 40%). The pair of these two explains 36 to 43% of it on validation patients, and age with inpatient visits 14 to 19%.
+  - Theme 2: payer (39 to 48%), admission source (16 to 28%) and specialty (16 to 23%), so the way of recording.
+  - Themes 3 to 5 mix destination and inpatient visits, and change order between folds.
+- The table matters at least as much as the PCA: 20 random directions of the effects gain 0.0117 / 0.0115 / 0.0079. With 5 numbers PCA clearly matters (0.0114 against 0.0060 for NO).
+- Other scores:
+  - Against kernel PCA: urgency +0.0030, on all folds.
+  - Against the kernel: urgency +0.0017 on average, but -0.0003 on fold 2, so no clear difference. ROC-AUC differences are 0.0007 or less on average and the folds disagree.
+  - Error rate against the kernel: lower by 0.0014, far below the margin of 0.0145, so any lead there may be luck.
+- Limit of the comparison with kernel PCA: the themes come from a kernel that has seen the classes, while kernel PCA never sees them. That few themes are enough shows how compact the kernel's answers are, not that kernel PCA searched badly.
+- Overfitting is small: training urgency 0.499 against 0.486 on validation.
+
+### Verified
+Not needed
+
+### Ideas this raises
+- Give the kernel for when a separate penalty for combinations with the destination.

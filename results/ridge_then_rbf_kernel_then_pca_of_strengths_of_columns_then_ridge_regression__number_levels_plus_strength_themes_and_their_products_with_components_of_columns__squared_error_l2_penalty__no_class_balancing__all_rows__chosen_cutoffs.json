@@ -1,0 +1,3425 @@
+{
+ "name": "ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/ridge_then_rbf_kernel_then_pca_of_strengths_of_columns_then_ridge_regression__number_levels_plus_strength_themes_and_their_products_with_components_of_columns__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "In `ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs`\nseparate weights gained the same in groups made of strengths as in groups of look-alikes (0.0029 and 0.0028 for NO beyond levels). Fitting without noise hardly helped\n(0.0070 against 0.0063), so the groups do not fail for lack of patients: 20 groups can express only half of what the kernel changes. The strengths themselves are\nreal and lie along few themes. So the suspect is the cutting into groups. Replacing k-means by PCA changes only that. More useful than more or other groups.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of NO is higher on every fold than with groups made of the same strengths.\nWhy: (1) strengths change gradually from patient to patient. A group replaces them by one value for all its patients, and all columns must share the same few cuts.\nWeights that follow the themes keep the differences inside a group. (2) Few themes are enough, because 5 themes held 92% of the variation two kernels agreed on.\nWrong if: ROC-AUC of NO is equal or lower on any fold. Reason 1 is wrong if, for the same 5 themes, 20 k-means groups gain at least as much as the themes on average, or if themes fitted\nwithout noise do not reproduce at least 0.10 more of what the kernel changes than those groups. Reason 2 is wrong if 5 themes give less than 80% of the gain of 20 themes.\nThemes of strengths are nothing special if as many principal components of the patients' own columns in their place gain as much on average, and only pass on the kernel's\nprediction if the themes without products give more than half of the gain.",
+ "compare_to": [
+  "ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  1,
+  2,
+  3,
+  5,
+  6,
+  8
+ ],
+ "machine": "laptop",
+ "seconds": 842.1,
+ "peak_memory_gb": 8.26,
+ "scores": [
+  {
+   "precision NO": 0.6951327433628318,
+   "recall NO": 0.6365478119935171,
+   "F1 NO": 0.6645516074450084,
+   "F2 NO": 0.6474612594790636,
+   "ROC-AUC NO": 0.7171901007209087,
+   "precision >30": 0.48854961832061067,
+   "recall >30": 0.47,
+   "F1 >30": 0.4790953253165565,
+   "F2 >30": 0.47359637245331737,
+   "ROC-AUC >30": 0.6776033936058701,
+   "precision <30": 0.2420076726342711,
+   "recall <30": 0.3687286897223575,
+   "F1 <30": 0.29222157884578265,
+   "F2 <30": 0.33377425044091713,
+   "ROC-AUC <30": 0.6906973199399781,
+   "macro-F1": 0.4786228372024492,
+   "accuracy": 0.5483765347885402,
+   "urgency": 0.4924737277341607
+  },
+  {
+   "precision NO": 0.7007510109763143,
+   "recall NO": 0.6147374822623151,
+   "F1 NO": 0.6549322390799632,
+   "F2 NO": 0.6302084415719362,
+   "ROC-AUC NO": 0.7177041635882124,
+   "precision >30": 0.4861558274307791,
+   "recall >30": 0.47084502650452137,
+   "F1 >30": 0.4783779502613654,
+   "F2 >30": 0.47382954688088363,
+   "ROC-AUC >30": 0.676084610249586,
+   "precision <30": 0.2339568345323741,
+   "recall <30": 0.39427740058195926,
+   "F1 <30": 0.2936608271627235,
+   "F2 <30": 0.3467542437942506,
+   "ROC-AUC <30": 0.6876615163351342,
+   "macro-F1": 0.4756570055013507,
+   "accuracy": 0.5396358085268782,
+   "urgency": 0.4933548110451931
+  },
+  {
+   "precision NO": 0.695169946332737,
+   "recall NO": 0.5903382621024914,
+   "F1 NO": 0.6384796538693247,
+   "F2 NO": 0.6086965602222176,
+   "ROC-AUC NO": 0.709510949603394,
+   "precision >30": 0.4721369730253594,
+   "recall >30": 0.45757670632435815,
+   "F1 >30": 0.464742825343827,
+   "F2 >30": 0.4604164697728633,
+   "ROC-AUC >30": 0.6737701906979909,
+   "precision <30": 0.20364904749127985,
+   "recall <30": 0.3718765311121999,
+   "F1 <30": 0.2631761442441054,
+   "F2 <30": 0.3191489361702128,
+   "ROC-AUC <30": 0.6639650900242001,
+   "macro-F1": 0.4554662078190857,
+   "accuracy": 0.5196415888105775,
+   "urgency": 0.4741238051277881
+  },
+  {
+   "precision NO": 0.6893182073458385,
+   "recall NO": 0.6217831813576494,
+   "F1 NO": 0.6538113247749427,
+   "F2 NO": 0.6342103631440795,
+   "ROC-AUC NO": 0.711400331847501,
+   "precision >30": 0.482178760738439,
+   "recall >30": 0.41257428839537064,
+   "F1 >30": 0.44466919511167297,
+   "F2 >30": 0.42483975907495086,
+   "ROC-AUC >30": 0.673393926948376,
+   "precision <30": 0.20493262140859395,
+   "recall <30": 0.3945178658835046,
+   "F1 <30": 0.2697456492637216,
+   "F2 <30": 0.3329202808756712,
+   "ROC-AUC <30": 0.6793417663857174,
+   "macro-F1": 0.4560753897167791,
+   "accuracy": 0.5233517233844978,
+   "urgency": 0.4771336002540956
+  },
+  {
+   "precision NO": 0.7028536733454767,
+   "recall NO": 0.5862453155069381,
+   "F1 NO": 0.6392754583609455,
+   "F2 NO": 0.6063653697068745,
+   "ROC-AUC NO": 0.7131005768760353,
+   "precision >30": 0.47027919543680574,
+   "recall >30": 0.4900672610667918,
+   "F1 >30": 0.47996936039831484,
+   "F2 >30": 0.4859775392442762,
+   "ROC-AUC >30": 0.6769882141653093,
+   "precision <30": 0.22196193265007322,
+   "recall <30": 0.3704789833822092,
+   "F1 <30": 0.277604834279436,
+   "F2 <30": 0.326752306233296,
+   "ROC-AUC <30": 0.6846271763217064,
+   "macro-F1": 0.4656165510128987,
+   "accuracy": 0.5285605067715159,
+   "urgency": 0.48199904166418545
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.7005443126308444,
+   "recall NO": 0.6356406554719752,
+   "F1 NO": 0.6665161735804961,
+   "F2 NO": 0.6476411174822071,
+   "ROC-AUC NO": 0.7243933687917967,
+   "precision >30": 0.502095591198517,
+   "recall >30": 0.486888897573176,
+   "F1 >30": 0.4943753348014999,
+   "F2 >30": 0.4898560981363529,
+   "ROC-AUC >30": 0.691698656321973,
+   "precision <30": 0.251009900990099,
+   "recall <30": 0.3868408203125,
+   "F1 <30": 0.30446269875582455,
+   "F2 <30": 0.34906263080210603,
+   "ROC-AUC <30": 0.7116292630362809,
+   "macro-F1": 0.4884514023792735,
+   "accuracy": 0.5558664555579821,
+   "urgency": 0.5033180463947007
+  },
+  {
+   "precision NO": 0.706198359171995,
+   "recall NO": 0.6125250069639646,
+   "F1 NO": 0.6560347165717385,
+   "F2 NO": 0.6292174582611455,
+   "ROC-AUC NO": 0.7225524400239483,
+   "precision >30": 0.49366936933338657,
+   "recall >30": 0.48328445747800586,
+   "F1 >30": 0.48842171816960406,
+   "F2 >30": 0.48532633877034953,
+   "ROC-AUC >30": 0.6901318991931997,
+   "precision <30": 0.2429257110108174,
+   "recall <30": 0.4143956983991201,
+   "F1 <30": 0.3062957275765513,
+   "F2 <30": 0.36313208112912554,
+   "ROC-AUC <30": 0.7091665422157438,
+   "macro-F1": 0.4835840541059646,
+   "accuracy": 0.5452646524772345,
+   "urgency": 0.502529505290156
+  },
+  {
+   "precision NO": 0.7113493661888401,
+   "recall NO": 0.6083432537169778,
+   "F1 NO": 0.6558263362686872,
+   "F2 NO": 0.6264867910354326,
+   "ROC-AUC NO": 0.7269101115894573,
+   "precision >30": 0.49758787043418334,
+   "recall >30": 0.47943439709386354,
+   "F1 >30": 0.4883424842842365,
+   "F2 >30": 0.48295834612145966,
+   "ROC-AUC >30": 0.6932499126575401,
+   "precision <30": 0.24368899360484686,
+   "recall <30": 0.44124817162359825,
+   "F1 <30": 0.3139771889500846,
+   "F2 <30": 0.37968576283274946,
+   "ROC-AUC <30": 0.7180098369995405,
+   "macro-F1": 0.4860486698343361,
+   "accuracy": 0.5446060639139808,
+   "urgency": 0.5079515277952243
+  },
+  {
+   "precision NO": 0.7002557113552702,
+   "recall NO": 0.6311257439534,
+   "F1 NO": 0.6638959931798807,
+   "F2 NO": 0.643837810744754,
+   "ROC-AUC NO": 0.7240665546003352,
+   "precision >30": 0.5062497117291638,
+   "recall >30": 0.4288337565930846,
+   "F1 >30": 0.4643370843556984,
+   "F2 >30": 0.44236303108954467,
+   "ROC-AUC >30": 0.6905065485032055,
+   "precision <30": 0.23485700012489072,
+   "recall <30": 0.4585466959278225,
+   "F1 <30": 0.31062107697390157,
+   "F2 <30": 0.38517471631641476,
+   "ROC-AUC <30": 0.7110203306882292,
+   "macro-F1": 0.4796180515031602,
+   "accuracy": 0.541156081984662,
+   "urgency": 0.5044692646173313
+  },
+  {
+   "precision NO": 0.7105443290378263,
+   "recall NO": 0.6047059419482296,
+   "F1 NO": 0.6533667200306501,
+   "F2 NO": 0.6232737601094351,
+   "ROC-AUC NO": 0.7252537208454757,
+   "precision >30": 0.49480138629698744,
+   "recall >30": 0.507579309267073,
+   "F1 >30": 0.5011089040171254,
+   "F2 >30": 0.5049711989179189,
+   "ROC-AUC >30": 0.6914001684090293,
+   "precision <30": 0.24979506669647514,
+   "recall <30": 0.4088303451640444,
+   "F1 <30": 0.3101119437505782,
+   "F2 <30": 0.36265281834902086,
+   "ROC-AUC <30": 0.7128712360070296,
+   "macro-F1": 0.48819585593278453,
+   "accuracy": 0.5488625353112163,
+   "urgency": 0.5057094807989321
+  }
+ ],
+ "confusion": [
+  [
+   30103,
+   12404,
+   6848
+  ],
+  [
+   10330,
+   14722,
+   6937
+  ],
+  [
+   2785,
+   3567,
+   3893
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  134.1,
+  147.5,
+  132.2,
+  155.4,
+  136.7
+ ],
+ "kept_models": {
+  "1": "trained and kept, 107 MB",
+  "2": "trained and kept, 107 MB",
+  "3": "trained and kept, 107 MB",
+  "4": "trained and kept, 107 MB",
+  "5": "trained and kept, 107 MB"
+ },
+ "explain": {
+  "fold 1": {
+   "chosen themes": 20,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.4549914146182013,
+    3.857425530696974
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by themes": {
+    "1": [
+     0.47362500289228066,
+     0.7035441435846796,
+     0.6649759701290763,
+     0.6727127851829032,
+     10000.0
+    ],
+    "2": [
+     0.4747882758560984,
+     0.7042457708033163,
+     0.6658212574666909,
+     0.6728678586766148,
+     3000.0
+    ],
+    "3": [
+     0.4751417849918367,
+     0.7052604485216172,
+     0.6673487721059024,
+     0.672283533723342,
+     3000.0
+    ],
+    "5": [
+     0.476672356581689,
+     0.7064476185729835,
+     0.6685615646291054,
+     0.6724918403935016,
+     3000.0
+    ],
+    "10": [
+     0.4769158187495803,
+     0.7075696906989253,
+     0.669595430145069,
+     0.6721056133164274,
+     3000.0
+    ],
+    "20": [
+     0.4772742178183191,
+     0.7077283996000576,
+     0.6696947124488529,
+     0.6718917201360849,
+     3000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.5033180463947007,
+    "F1 NO": 0.6665161735804961,
+    "F1 >30": 0.4943753348014999,
+    "F2 <30": 0.34906263080210603,
+    "recall <30": 0.3868408203125,
+    "precision <30": 0.251009900990099,
+    "ROC-AUC NO": 0.7243933687917967,
+    "ROC-AUC >30": 0.691698656321973,
+    "ROC-AUC <30": 0.7116292630362809
+   },
+   "pairs": {
+    "<30 against NO": 0.7490090400181257,
+    "<30 against >30": 0.6371731155625913,
+    ">30 against NO": 0.7131755216774716
+   },
+   "additive": {
+    "NO": 0.7063428925619993,
+    ">30": 0.6669918632075472,
+    "<30": 0.6854961035029916
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7179866924577332,
+    ">30": 0.6776652253668763,
+    "<30": 0.6942756744692397
+   },
+   "kernel alone": {
+    "NO": 0.7187613483824468,
+    ">30": 0.678955522798742,
+    "<30": 0.6949448572992685
+   },
+   "variation of the strengths held by 1, 2, 3, 5, 10, 20 themes": [
+    0.37466095687214,
+    0.47462281793093675,
+    0.5545550926468299,
+    0.6815448875986568,
+    0.8309159037280455,
+    0.9294848667283454
+   ],
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "1 themes and products, penalty 300": [
+     0.0035411866472656595,
+     0.002300917190775631,
+     0.0023595467409616155
+    ],
+    "1 themes and products, penalty 1000": [
+     0.00363350759591452,
+     0.0026010613207546607,
+     0.0024194454143182664
+    ],
+    "1 themes and products, penalty 3000": [
+     0.0035957235939557686,
+     0.00290372117400417,
+     0.00243201784950553
+    ],
+    "1 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     -0.0006991418465838173,
+     -0.00036526467505249016,
+     -0.0010130389324014555
+    ],
+    "2 themes and products, penalty 300": [
+     0.005104782838695532,
+     0.004207651991614214,
+     0.003403986826961747
+    ],
+    "2 themes and products, penalty 1000": [
+     0.005234576218085318,
+     0.004436451781970607,
+     0.003693003164422226
+    ],
+    "2 themes and products, penalty 3000": [
+     0.005042480578567599,
+     0.004460442872117332,
+     0.00367249812131909
+    ],
+    "2 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     -0.0005731352558460134,
+     -0.0003632468553460555,
+     -0.0005689026922253149
+    ],
+    "3 themes and products, penalty 300": [
+     0.0066373896774249985,
+     0.00693577044025151,
+     0.001595442025268734
+    ],
+    "3 themes and products, penalty 1000": [
+     0.006768704962380467,
+     0.007318107966456933,
+     0.002329043618447546
+    ],
+    "3 themes and products, penalty 3000": [
+     0.006379384741753369,
+     0.007043579664570254,
+     0.0027491425599204256
+    ],
+    "3 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     -0.0001663430799838661,
+     0.0006603118448638146,
+     -0.0013051385099197566
+    ],
+    "5 themes and products, penalty 300": [
+     0.007524157314896529,
+     0.007987748951781892,
+     0.0009100647013438046
+    ],
+    "5 themes and products, penalty 1000": [
+     0.007974281857102583,
+     0.00865972222222211,
+     0.002801378034686719
+    ],
+    "5 themes and products, penalty 3000": [
+     0.007873165013293937,
+     0.008523571802934837,
+     0.0038916476403815237
+    ],
+    "5 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     7.78928045463978e-06,
+     0.0009547038784066819,
+     -0.001203062309946712
+    ],
+    "10 themes and products, penalty 300": [
+     0.009759237415542521,
+     0.009107520964360627,
+     3.9184089667188005e-05
+    ],
+    "10 themes and products, penalty 1000": [
+     0.010332336720863422,
+     0.010150458595387768,
+     0.0026133003911585906
+    ],
+    "10 themes and products, penalty 3000": [
+     0.0101346208159101,
+     0.010131787211740018,
+     0.004203713442352153
+    ],
+    "10 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0004964288186313226,
+     0.0009033280922431386,
+     -0.0018762563454876036
+    ],
+    "20 themes and products, penalty 300": [
+     0.010243814544374508,
+     0.009196960167714763,
+     0.0006237424571376993
+    ],
+    "20 themes and products, penalty 1000": [
+     0.011126352003383744,
+     0.01057615303983217,
+     0.0037192556064680193
+    ],
+    "20 themes and products, penalty 3000": [
+     0.010847208158909383,
+     0.010611530398322855,
+     0.0052012164369864555
+    ],
+    "20 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0005667240788564953,
+     0.0009275681341719411,
+     -0.0015595507162456945
+    ],
+    "5 themes only, penalty 300": [
+     0.003476990992811513,
+     0.0037703223270438846,
+     0.002642695942001172
+    ],
+    "5 themes only, penalty 1000": [
+     0.003263181236088264,
+     0.0033309879454925806,
+     0.0024547979046900537
+    ],
+    "5 themes only, penalty 3000": [
+     0.0025694918858226723,
+     0.0024081629979035846,
+     0.0019876720687430627
+    ],
+    "5 themes only, over the additive model with the kernel's score, penalty 3000": [
+     -6.275763344698593e-05,
+     9.51519916142507e-05,
+     7.950568537495872e-05
+    ],
+    "20 themes only, penalty 300": [
+     0.006688379505631392,
+     0.006759643605869892,
+     0.0052067842297122136
+    ],
+    "20 themes only, penalty 1000": [
+     0.005715750030533928,
+     0.005564072327043923,
+     0.004270826298756747
+    ],
+    "20 themes only, penalty 3000": [
+     0.004020814587131771,
+     0.0037277253668762667,
+     0.002987450075458753
+    ],
+    "20 themes only, over the additive model with the kernel's score, penalty 3000": [
+     -3.8622847546188055e-05,
+     0.0001740566037736757,
+     0.0003973787550272112
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 300": [
+     0.0036779783955558365,
+     0.002636582809224297,
+     -0.0006276039908020836
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 1000": [
+     0.004805842238358338,
+     0.00429711740041927,
+     0.0026646677692094833
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 3000": [
+     0.004657318635352459,
+     0.004475301362683259,
+     0.0031818438709498853
+    ],
+    "20 groups of the same 5 themes: levels and weights, over the additive model with the kernel's score, penalty 3000": [
+     -0.0001372710886260453,
+     -0.00033127620545070346,
+     0.0004496441641629323
+    ],
+    "20 groups of the same 5 themes: levels, penalty 300": [
+     0.0029435930507921704,
+     0.0033183045073374995,
+     0.0005889587197862589
+    ],
+    "20 groups of the same 5 themes: levels, penalty 1000": [
+     0.0028873784129271884,
+     0.003253498427672863,
+     0.000726177869544764
+    ],
+    "20 groups of the same 5 themes: levels, penalty 3000": [
+     0.0023904822374686274,
+     0.002681289308176016,
+     0.0006823240182366463
+    ],
+    "20 groups of the same 5 themes: levels, over the additive model with the kernel's score, penalty 3000": [
+     -3.024637518045381e-05,
+     8.621593291391338e-05,
+     -9.273667669107422e-05
+    ],
+    "5 themes of effects and products, penalty 300": [
+     0.009403710688580036,
+     0.009455123165618473,
+     0.006878708569036718
+    ],
+    "5 themes of effects and products, penalty 1000": [
+     0.0099462160969771,
+     0.01006970649895178,
+     0.0088440196637678
+    ],
+    "5 themes of effects and products, penalty 3000": [
+     0.010507415778464924,
+     0.010686504192871982,
+     0.010452722614721965
+    ],
+    "5 themes of effects and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0006751748298008398,
+     0.0014116483228510113,
+     0.0038496796543515677
+    ],
+    "5 themes of effects only, penalty 300": [
+     0.01095742048558701,
+     0.01120842505241093,
+     0.010022056840817806
+    ],
+    "5 themes of effects only, penalty 1000": [
+     0.010985090406463338,
+     0.011222589098532354,
+     0.010057708674884647
+    ],
+    "5 themes of effects only, penalty 3000": [
+     0.011040370330673954,
+     0.01121882861635215,
+     0.010057080053125222
+    ],
+    "5 themes of effects only, over the additive model with the kernel's score, penalty 3000": [
+     0.0011705970337269056,
+     0.001975642033542946,
+     0.0031626858744739916
+    ],
+    "first 5 components of the patients in place of themes, penalty 300": [
+     0.005495193558586187,
+     0.0037457154088049727,
+     -0.0028620250672803937
+    ],
+    "first 5 components of the patients in place of themes, penalty 1000": [
+     0.005728836021697714,
+     0.004192243186582734,
+     -0.0015350344676303695
+    ],
+    "first 5 components of the patients in place of themes, penalty 3000": [
+     0.005712778120452899,
+     0.004406931341718878,
+     -5.04693469659534e-05
+    ],
+    "first 5 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.00020549320189955367,
+     -0.0005121331236896953,
+     -0.003953462113385653
+    ],
+    "first 20 components of the patients in place of themes, penalty 300": [
+     0.007508159331193753,
+     0.006518736897274557,
+     -0.0038967664175646455
+    ],
+    "first 20 components of the patients in place of themes, penalty 1000": [
+     0.00893843899176694,
+     0.008389072327044,
+     -0.0014259536251957083
+    ],
+    "first 20 components of the patients in place of themes, penalty 3000": [
+     0.009053121167074796,
+     0.008679612159328998,
+     0.00027479751195114144
+    ],
+    "first 20 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.0006159403478209757,
+     0.0001532232704402059,
+     -0.005246267663074011
+    ],
+    "the kernel's 3 scores in place of themes, penalty 300": [
+     0.01084859824588269,
+     0.009578380503144523,
+     0.005962178043882438
+    ],
+    "the kernel's 3 scores in place of themes, penalty 1000": [
+     0.010822617999689643,
+     0.009686006289308158,
+     0.0062840323846773405
+    ],
+    "the kernel's 3 scores in place of themes, penalty 3000": [
+     0.01070695317669379,
+     0.009758647798742026,
+     0.0065532920382721516
+    ],
+    "the kernel's 3 scores in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     -0.0006965773757879878,
+     -0.0006422038784068551,
+     -0.0017868423838102165
+    ],
+    "5 random directions of the strengths, penalty 300": [
+     0.0065371236627123075,
+     0.003958857442347918,
+     -0.0006552034794753414
+    ],
+    "5 random directions of the strengths, penalty 1000": [
+     0.00686424947478681,
+     0.004649502096435998,
+     0.0005739316663004868
+    ],
+    "5 random directions of the strengths, penalty 3000": [
+     0.007135496187231083,
+     0.005428066037735824,
+     0.0020929811806211784
+    ],
+    "5 random directions of the strengths, over the additive model with the kernel's score, penalty 3000": [
+     -0.00010138048099306296,
+     -0.0012241876310273847,
+     -0.002980654973583463
+    ],
+    "5 themes of the wrong patients, penalty 300": [
+     -0.0037726960458832615,
+     -0.003651284067086036,
+     -0.006473786352896749
+    ],
+    "5 themes of the wrong patients, penalty 1000": [
+     -0.002484061454498754,
+     -0.002412382075471675,
+     -0.004356348792399434
+    ],
+    "5 themes of the wrong patients, penalty 3000": [
+     -0.0013229673429265842,
+     -0.0013236897274634396,
+     -0.002377148150223385
+    ],
+    "5 themes of the wrong patients, over the additive model with the kernel's score, penalty 3000": [
+     -0.0010589227190254125,
+     -0.001043998951782088,
+     -0.0019328921725695336
+    ]
+   },
+   "share of what the kernel changes that is reproduced without noise": {
+    "1 themes and products": [
+     0.452203895497892,
+     0.32501669915817155,
+     0.23767091827262843
+    ],
+    "2 themes and products": [
+     0.5138153513849912,
+     0.4102630870932824,
+     0.2652544696034054
+    ],
+    "3 themes and products": [
+     0.549194127406998,
+     0.46066383764098784,
+     0.3235885741586142
+    ],
+    "5 themes and products": [
+     0.6001767574016905,
+     0.560201531064151,
+     0.4255485944679044
+    ],
+    "10 themes and products": [
+     0.6691829600747692,
+     0.6705935829104335,
+     0.5265625776642353
+    ],
+    "20 themes and products": [
+     0.7359382671971787,
+     0.7304606765548296,
+     0.6943777091639687
+    ],
+    "5 themes only": [
+     0.32118320506100806,
+     0.24677263861138643,
+     0.14617811549694815
+    ],
+    "20 themes only": [
+     0.5247055245772487,
+     0.4840201131596601,
+     0.44240545665641107
+    ],
+    "20 groups of the same 5 themes: levels and weights": [
+     0.47147296374133385,
+     0.41313803179881226,
+     0.30261741425561073
+    ],
+    "20 groups of the same 5 themes: levels": [
+     0.2736405845669104,
+     0.20696874875230187,
+     0.10647270722877644
+    ],
+    "5 themes of effects and products": [
+     0.6716633161184443,
+     0.6714157338062554,
+     0.5921538193542571
+    ],
+    "5 themes of effects only": [
+     0.6472671958909604,
+     0.6510778717787802,
+     0.5712419982066133
+    ],
+    "first 5 components of the patients in place of themes": [
+     0.39473435943679047,
+     0.34784079637917287,
+     0.26742177073319917
+    ],
+    "first 20 components of the patients in place of themes": [
+     0.575580292716059,
+     0.5589641147081408,
+     0.4110944995657855
+    ],
+    "the kernel's 3 scores in place of themes": [
+     0.999996842231757,
+     0.9999968889894494,
+     0.9999963100667663
+    ],
+    "5 random directions of the strengths": [
+     0.542383128864155,
+     0.496024060898437,
+     0.34219119228142547
+    ],
+    "5 themes of the wrong patients": [
+     -0.004385214320985931,
+     -0.003536159352251156,
+     -0.0064768350731416735
+    ]
+   }
+  },
+  "fold 2": {
+   "chosen themes": 10,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.4918246976412701,
+    4.0551999668446745
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by themes": {
+    "1": [
+     0.4785944587352627,
+     0.7039264524197086,
+     0.6661941973311601,
+     0.6747815279640283,
+     3000.0
+    ],
+    "2": [
+     0.4781155337313973,
+     0.7045336307413468,
+     0.666950461585251,
+     0.6752519227761477,
+     10000.0
+    ],
+    "3": [
+     0.47943183787798666,
+     0.705119721642874,
+     0.6680968936150039,
+     0.6753476988990574,
+     3000.0
+    ],
+    "5": [
+     0.4793608750316447,
+     0.7057088146380756,
+     0.6687432154915873,
+     0.6760249647273854,
+     10000.0
+    ],
+    "10": [
+     0.48014322776095836,
+     0.7066489748080397,
+     0.6697439549859853,
+     0.6765139351450893,
+     3000.0
+    ],
+    "20": [
+     0.479836889560884,
+     0.7064430943444574,
+     0.6692847327378992,
+     0.676287406668006,
+     3000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.502529505290156,
+    "F1 NO": 0.6560347165717385,
+    "F1 >30": 0.48842171816960406,
+    "F2 <30": 0.36313208112912554,
+    "recall <30": 0.4143956983991201,
+    "precision <30": 0.2429257110108174,
+    "ROC-AUC NO": 0.7225524400239483,
+    "ROC-AUC >30": 0.6901318991931997,
+    "ROC-AUC <30": 0.7091665422157438
+   },
+   "pairs": {
+    "<30 against NO": 0.7501167929597047,
+    "<30 against >30": 0.6290354483418154,
+    ">30 against NO": 0.7134186657493544
+   },
+   "additive": {
+    "NO": 0.7038343773530863,
+    ">30": 0.6615345199771544,
+    "<30": 0.6851415695741593
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7186887348516368,
+    ">30": 0.6755473204051249,
+    "<30": 0.6924682805987364
+   },
+   "kernel alone": {
+    "NO": 0.721028523603737,
+    ">30": 0.6781940408169838,
+    "<30": 0.6915775129463296
+   },
+   "variation of the strengths held by 1, 2, 3, 5, 10, 20 themes": [
+    0.35830960120888156,
+    0.46226082556893905,
+    0.5391168638750967,
+    0.6673529738073734,
+    0.8286860636518093,
+    0.9330882373451465
+   ],
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "1 themes and products, penalty 300": [
+     0.007683468147551942,
+     0.00609174222133535,
+     0.0020561905261226032
+    ],
+    "1 themes and products, penalty 1000": [
+     0.007654278038313644,
+     0.006192740582356859,
+     0.0022230093156377917
+    ],
+    "1 themes and products, penalty 3000": [
+     0.007373235044738746,
+     0.006111649106780748,
+     0.0024252175197859716
+    ],
+    "1 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.00015819580299558655,
+     0.00013427671318422263,
+     -0.0012661546124203005
+    ],
+    "2 themes and products, penalty 300": [
+     0.009509255070325628,
+     0.00809172413129644,
+     0.0008169652325812349
+    ],
+    "2 themes and products, penalty 1000": [
+     0.009423574147469416,
+     0.008171547735639328,
+     0.0015905873689578964
+    ],
+    "2 themes and products, penalty 3000": [
+     0.008975809112518385,
+     0.00794912129465275,
+     0.002285387627288693
+    ],
+    "2 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.00033448445125039417,
+     0.00037476705153483003,
+     -0.0018270530030956023
+    ],
+    "3 themes and products, penalty 300": [
+     0.011615403365934251,
+     0.01110439531482621,
+     0.0002518963721679368
+    ],
+    "3 themes and products, penalty 1000": [
+     0.01149173105551149,
+     0.011211876811225818,
+     0.001466545683325493
+    ],
+    "3 themes and products, penalty 3000": [
+     0.01073026502275376,
+     0.010591587148919723,
+     0.0023920622853698115
+    ],
+    "3 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0008387522580780571,
+     0.001416682717655049,
+     -0.0022474959308130815
+    ],
+    "5 themes and products, penalty 300": [
+     0.012452601050394252,
+     0.013243307156105666,
+     -0.00029702681254573093
+    ],
+    "5 themes and products, penalty 1000": [
+     0.01258821966115653,
+     0.013563647240474208,
+     0.0018142139141169578
+    ],
+    "5 themes and products, penalty 3000": [
+     0.01197541869929164,
+     0.012790650984171092,
+     0.0032379824935596657
+    ],
+    "5 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.001062921773759884,
+     0.002137108065710547,
+     -0.0018879120721991827
+    ],
+    "10 themes and products, penalty 300": [
+     0.013659607882004043,
+     0.013802203094881338,
+     -0.0029381555084755373
+    ],
+    "10 themes and products, penalty 1000": [
+     0.014282477697608598,
+     0.014909930427591922,
+     0.00026387157812968187
+    ],
+    "10 themes and products, penalty 3000": [
+     0.013869786235126136,
+     0.014550090272431593,
+     0.0025199467609748893
+    ],
+    "10 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0014667162918454713,
+     0.0024027336244886177,
+     -0.0030349997736029977
+    ],
+    "20 themes and products, penalty 300": [
+     0.014014887744956517,
+     0.014998380784655985,
+     -0.003535456142148674
+    ],
+    "20 themes and products, penalty 1000": [
+     0.014924564434780518,
+     0.015983778149616823,
+     0.0001664613206805443
+    ],
+    "20 themes and products, penalty 3000": [
+     0.014456530151505498,
+     0.01528000504848015,
+     0.0027929040053191745
+    ],
+    "20 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.00152717724731799,
+     0.0027688869941401295,
+     -0.003320349270882761
+    ],
+    "5 themes only, penalty 300": [
+     0.005231068474232381,
+     0.004571616896054342,
+     0.0024594749497756085
+    ],
+    "5 themes only, penalty 1000": [
+     0.004607265914457148,
+     0.003959222019571773,
+     0.0021932202460815953
+    ],
+    "5 themes only, penalty 3000": [
+     0.0033951409481675077,
+     0.0028263856081085503,
+     0.0017188888915368183
+    ],
+    "5 themes only, over the additive model with the kernel's score, penalty 3000": [
+     3.0457684649598527e-05,
+     6.169435279090862e-06,
+     6.076970189616837e-06
+    ],
+    "20 themes only, penalty 300": [
+     0.008071561472097977,
+     0.007477277133333238,
+     0.003166369570346328
+    ],
+    "20 themes only, penalty 1000": [
+     0.006773839290762473,
+     0.006303659709007481,
+     0.002941998298448434
+    ],
+    "20 themes only, penalty 3000": [
+     0.004748887571035643,
+     0.0043935398065556575,
+     0.0022463043680308603
+    ],
+    "20 themes only, over the additive model with the kernel's score, penalty 3000": [
+     8.937602476299933e-05,
+     0.0001474651881770983,
+     0.0001518944656674348
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 300": [
+     0.009231572347416672,
+     0.008204394750165989,
+     0.0002200816458818311
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 1000": [
+     0.00974824086841053,
+     0.009198902488833705,
+     0.002611697095208254
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 3000": [
+     0.008455995569513042,
+     0.008129289718144528,
+     0.0030412852672794255
+    ],
+    "20 groups of the same 5 themes: levels and weights, over the additive model with the kernel's score, penalty 3000": [
+     0.0009948553658188919,
+     0.001066214352950623,
+     -9.58910149017056e-05
+    ],
+    "20 groups of the same 5 themes: levels, penalty 300": [
+     0.005747162998813615,
+     0.004609365474627092,
+     0.001266124823350867
+    ],
+    "20 groups of the same 5 themes: levels, penalty 1000": [
+     0.005065506383940432,
+     0.004061801951925514,
+     0.0015020840433060956
+    ],
+    "20 groups of the same 5 themes: levels, penalty 3000": [
+     0.003740615039069528,
+     0.003005730568840681,
+     0.0013266860017587812
+    ],
+    "20 groups of the same 5 themes: levels, over the additive model with the kernel's score, penalty 3000": [
+     0.00030064257941742056,
+     0.0002096823744671683,
+     -0.0003187132551826233
+    ],
+    "5 themes of effects and products, penalty 300": [
+     0.014000035587777626,
+     0.013397059417099011,
+     0.004831936027377304
+    ],
+    "5 themes of effects and products, penalty 1000": [
+     0.014443244526202825,
+     0.014231710813681464,
+     0.0056043963900413996
+    ],
+    "5 themes of effects and products, penalty 3000": [
+     0.014710523564131273,
+     0.014875554125083013,
+     0.006348110300583576
+    ],
+    "5 themes of effects and products, over the additive model with the kernel's score, penalty 3000": [
+     0.002030655809078019,
+     0.0026969973881330045,
+     0.00015514147424922076
+    ],
+    "5 themes of effects only, penalty 300": [
+     0.014662236115911775,
+     0.015392767163212029,
+     0.005236054544977886
+    ],
+    "5 themes of effects only, penalty 1000": [
+     0.014622044408763135,
+     0.0153379219292471,
+     0.005406030975866005
+    ],
+    "5 themes of effects only, penalty 3000": [
+     0.014483232942955282,
+     0.015145924397857669,
+     0.005801063827252095
+    ],
+    "5 themes of effects only, over the additive model with the kernel's score, penalty 3000": [
+     0.0019197788353554346,
+     0.0032152299515835203,
+     -0.0005356074706219793
+    ],
+    "first 5 components of the patients in place of themes, penalty 300": [
+     0.006211179307199721,
+     0.005936343034822489,
+     -0.001147147279543126
+    ],
+    "first 5 components of the patients in place of themes, penalty 1000": [
+     0.006532186801009976,
+     0.00636041328524084,
+     0.00021102576873666123
+    ],
+    "first 5 components of the patients in place of themes, penalty 3000": [
+     0.006489914356865412,
+     0.006485043720382722,
+     0.001831670308876876
+    ],
+    "first 5 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     -0.00034829623993126724,
+     -0.00035820630047822544,
+     -0.0016112311941604007
+    ],
+    "first 20 components of the patients in place of themes, penalty 300": [
+     0.01166190903362252,
+     0.010345319500413619,
+     -0.009694137749423848
+    ],
+    "first 20 components of the patients in place of themes, penalty 1000": [
+     0.012527376041408966,
+     0.011955424470740716,
+     -0.004275029372022732
+    ],
+    "first 20 components of the patients in place of themes, penalty 3000": [
+     0.011856457942756693,
+     0.01184378644803008,
+     3.5240469285047205e-05
+    ],
+    "first 20 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.0011346354505732403,
+     0.0008801248400913675,
+     -0.004831757292959926
+    ],
+    "the kernel's 3 scores in place of themes, penalty 300": [
+     0.014646965419681801,
+     0.01461706524355555,
+     0.006103690984874288
+    ],
+    "the kernel's 3 scores in place of themes, penalty 1000": [
+     0.014660346711053207,
+     0.014558952300226746,
+     0.006411441862460232
+    ],
+    "the kernel's 3 scores in place of themes, penalty 3000": [
+     0.014480482543477669,
+     0.014200157812062963,
+     0.006759616507434174
+    ],
+    "the kernel's 3 scores in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     7.170171855486185e-05,
+     0.0007264379332853066,
+     -0.00044233789384129363
+    ],
+    "5 random directions of the strengths, penalty 300": [
+     0.0092254497190144,
+     0.009124137298586077,
+     -0.003401405329145457
+    ],
+    "5 random directions of the strengths, penalty 1000": [
+     0.009719182300017004,
+     0.009712690967549231,
+     -0.001970427794870111
+    ],
+    "5 random directions of the strengths, penalty 3000": [
+     0.010154690119904886,
+     0.010240582879879723,
+     -0.00015966941282163916
+    ],
+    "5 random directions of the strengths, over the additive model with the kernel's score, penalty 3000": [
+     4.8263531702286144e-05,
+     0.00031745142929084924,
+     -0.003994237602385042
+    ],
+    "5 themes of the wrong patients, penalty 300": [
+     -0.002692378006868168,
+     -0.0032809762639867124,
+     -0.010942835967084341
+    ],
+    "5 themes of the wrong patients, penalty 1000": [
+     -0.0018830311066831973,
+     -0.002322008132361386,
+     -0.00792213494686822
+    ],
+    "5 themes of the wrong patients, penalty 3000": [
+     -0.0010665092513393315,
+     -0.0013468713748033823,
+     -0.004774949537316164
+    ],
+    "5 themes of the wrong patients, over the additive model with the kernel's score, penalty 3000": [
+     -0.0007321204661577818,
+     -0.0012404747579123354,
+     -0.003735579111427745
+    ]
+   },
+   "share of what the kernel changes that is reproduced without noise": {
+    "1 themes and products": [
+     0.42548277840549,
+     0.3021188468426814,
+     0.19616832864045097
+    ],
+    "2 themes and products": [
+     0.4802770017666753,
+     0.3855017545783389,
+     0.21903870307874684
+    ],
+    "3 themes and products": [
+     0.5335818687105466,
+     0.45287376973044824,
+     0.28147765186182694
+    ],
+    "5 themes and products": [
+     0.5879315080458078,
+     0.5609419468009113,
+     0.44458319782125244
+    ],
+    "10 themes and products": [
+     0.6956443604721751,
+     0.6977493656142825,
+     0.5446312685027697
+    ],
+    "20 themes and products": [
+     0.7271446005457446,
+     0.7418211409825908,
+     0.6360099468582632
+    ],
+    "5 themes only": [
+     0.27682972997181743,
+     0.2452575837305907,
+     0.09973021884655953
+    ],
+    "20 themes only": [
+     0.48548035960280944,
+     0.47314486731277006,
+     0.2532852205206565
+    ],
+    "20 groups of the same 5 themes: levels and weights": [
+     0.4735063464099233,
+     0.4324857248310713,
+     0.29606041567050234
+    ],
+    "20 groups of the same 5 themes: levels": [
+     0.2518506542403687,
+     0.1945641188009981,
+     0.097387784548021
+    ],
+    "5 themes of effects and products": [
+     0.6533733609478178,
+     0.6654834332186075,
+     0.6205769885287498
+    ],
+    "5 themes of effects only": [
+     0.6295943148223808,
+     0.6450512242284203,
+     0.5975061578061391
+    ],
+    "first 5 components of the patients in place of themes": [
+     0.3900172855795734,
+     0.35629840579507566,
+     0.23479661132468999
+    ],
+    "first 20 components of the patients in place of themes": [
+     0.5613689555347476,
+     0.5644343885329219,
+     0.40763144851844035
+    ],
+    "the kernel's 3 scores in place of themes": [
+     0.9999966283481599,
+     0.9999966601333133,
+     0.9999963252533857
+    ],
+    "5 random directions of the strengths": [
+     0.5237896674926161,
+     0.49402999529905056,
+     0.38754960811463623
+    ],
+    "5 themes of the wrong patients": [
+     -0.005817030134247503,
+     -0.005144266050484347,
+     -0.006427150999958053
+    ]
+   }
+  },
+  "fold 3": {
+   "chosen themes": 20,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.4918246976412701,
+    4.157857842756006
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by themes": {
+    "1": [
+     0.4779190385928011,
+     0.7053025578992141,
+     0.6656407273332786,
+     0.6785318917554723,
+     3000.0
+    ],
+    "2": [
+     0.47911848330532036,
+     0.7062376083866544,
+     0.6668180808789232,
+     0.6774088270535835,
+     1000.0
+    ],
+    "3": [
+     0.4803529623344179,
+     0.706915057511052,
+     0.6683066746587459,
+     0.6762489112673384,
+     1000.0
+    ],
+    "5": [
+     0.48115466926728506,
+     0.7083182259046448,
+     0.6697101886645872,
+     0.6755033903821682,
+     1000.0
+    ],
+    "10": [
+     0.4813188246649211,
+     0.7089111280991858,
+     0.6700083823613682,
+     0.6797772246693968,
+     10000.0
+    ],
+    "20": [
+     0.4823406794666391,
+     0.7104535983883568,
+     0.6715972805616255,
+     0.6772351441247483,
+     3000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.5079515277952243,
+    "F1 NO": 0.6558263362686872,
+    "F1 >30": 0.4883424842842365,
+    "F2 <30": 0.37968576283274946,
+    "recall <30": 0.44124817162359825,
+    "precision <30": 0.24368899360484686,
+    "ROC-AUC NO": 0.7269101115894573,
+    "ROC-AUC >30": 0.6932499126575401,
+    "ROC-AUC <30": 0.7180098369995405
+   },
+   "pairs": {
+    "<30 against NO": 0.7263659790975304,
+    "<30 against >30": 0.6133977935724044,
+    ">30 against NO": 0.7083781159199527
+   },
+   "additive": {
+    "NO": 0.698021887984596,
+    ">30": 0.6634397242416606,
+    "<30": 0.658499770809583
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7099224820470759,
+    ">30": 0.6746682236495148,
+    "<30": 0.6673471475871192
+   },
+   "kernel alone": {
+    "NO": 0.7106943441809798,
+    ">30": 0.6752422121734232,
+    "<30": 0.6678385195486138
+   },
+   "variation of the strengths held by 1, 2, 3, 5, 10, 20 themes": [
+    0.3510559333703085,
+    0.44700098399239346,
+    0.5314984557233648,
+    0.6626192804522808,
+    0.824255579582506,
+    0.931756009498384
+   ],
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "1 themes and products, penalty 300": [
+     0.007689977114177404,
+     0.0064998340625559425,
+     0.002171358507140342
+    ],
+    "1 themes and products, penalty 1000": [
+     0.0075436200239760165,
+     0.006416615711740348,
+     0.0024487852666867926
+    ],
+    "1 themes and products, penalty 3000": [
+     0.007132904613553648,
+     0.006141524800881593,
+     0.0028141281083743364
+    ],
+    "1 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0006261478566345069,
+     0.00037306363615596805,
+     -0.0009349293848265328
+    ],
+    "2 themes and products, penalty 300": [
+     0.008284188582522445,
+     0.006360107639928114,
+     0.0014570930652890723
+    ],
+    "2 themes and products, penalty 1000": [
+     0.008324271273016826,
+     0.006714659331609751,
+     0.002012940837538335
+    ],
+    "2 themes and products, penalty 3000": [
+     0.00809832553118639,
+     0.006832523528825907,
+     0.0026576688162018858
+    ],
+    "2 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.000669763014456648,
+     0.0001045681803192311,
+     -0.0015152418105023324
+    ],
+    "3 themes and products, penalty 300": [
+     0.00902518968808852,
+     0.008047834654307473,
+     0.00276076985564222
+    ],
+    "3 themes and products, penalty 1000": [
+     0.009156563830134634,
+     0.008229774616747565,
+     0.0034317099629770365
+    ],
+    "3 themes and products, penalty 3000": [
+     0.008936337321120535,
+     0.008014161046296597,
+     0.003717181134425984
+    ],
+    "3 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0008894368245011552,
+     0.00016537249474535276,
+     -0.0011910851526005795
+    ],
+    "5 themes and products, penalty 300": [
+     0.009475891667445446,
+     0.008179191943769926,
+     -0.0006330379718537671
+    ],
+    "5 themes and products, penalty 1000": [
+     0.009853949777878568,
+     0.008612481806660521,
+     0.000614990770619106
+    ],
+    "5 themes and products, penalty 3000": [
+     0.00975036678185004,
+     0.008568061022936724,
+     0.0018930278810880274
+    ],
+    "5 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0009111002210723251,
+     -4.572148102899298e-06,
+     -0.0034713294448192045
+    ],
+    "10 themes and products, penalty 300": [
+     0.01065308039681756,
+     0.009183198879771148,
+     0.0016968587204226893
+    ],
+    "10 themes and products, penalty 1000": [
+     0.011130960747247065,
+     0.010158262016143893,
+     0.0030238251377447956
+    ],
+    "10 themes and products, penalty 3000": [
+     0.010982969590526692,
+     0.010236540344871314,
+     0.00403437802023221
+    ],
+    "10 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0011662909475141925,
+     0.0005561203589083963,
+     -0.002746940698101774
+    ],
+    "20 themes and products, penalty 300": [
+     0.00967104246451067,
+     0.007420110251833423,
+     0.0018165607746882806
+    ],
+    "20 themes and products, penalty 1000": [
+     0.01117949011982089,
+     0.009603783951812717,
+     0.004299482066414728
+    ],
+    "20 themes and products, penalty 3000": [
+     0.011489061618798035,
+     0.01033046645633029,
+     0.005465319214617126
+    ],
+    "20 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0012176318757164406,
+     0.0004515915936590398,
+     -0.0021079974650760613
+    ],
+    "5 themes only, penalty 300": [
+     0.003540181082926197,
+     0.004855319103091671,
+     0.0010264910618749123
+    ],
+    "5 themes only, penalty 1000": [
+     0.0035914258895684004,
+     0.0044767373571564795,
+     0.0012602008114190877
+    ],
+    "5 themes only, penalty 3000": [
+     0.0030535897161273473,
+     0.0034236980742584633,
+     0.0013214227027523728
+    ],
+    "5 themes only, over the additive model with the kernel's score, penalty 3000": [
+     -3.701881577133914e-05,
+     6.206559666144251e-05,
+     -0.0002456106585383422
+    ],
+    "20 themes only, penalty 300": [
+     0.005332824145389825,
+     0.006870585347947045,
+     0.002474635848755624
+    ],
+    "20 themes only, penalty 1000": [
+     0.005191609558645172,
+     0.006189414110752689,
+     0.0023424905655919925
+    ],
+    "20 themes only, penalty 3000": [
+     0.004095607501836018,
+     0.004534204529001773,
+     0.0018930881388550258
+    ],
+    "20 themes only, over the additive model with the kernel's score, penalty 3000": [
+     -4.5849984090629015e-05,
+     8.358622480109101e-05,
+     -0.0002939675166043765
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 300": [
+     0.00458728129611663,
+     0.0019035507985362132,
+     -0.004409422362416704
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 1000": [
+     0.005982365586674421,
+     0.0044857502697961404,
+     0.0004001417021649578
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 3000": [
+     0.005817336883454982,
+     0.005248090274173722,
+     0.002534381424796117
+    ],
+    "20 groups of the same 5 themes: levels and weights, over the additive model with the kernel's score, penalty 3000": [
+     8.691792057435865e-05,
+     -0.00028656069618571145,
+     -0.0012055771455786735
+    ],
+    "20 groups of the same 5 themes: levels, penalty 300": [
+     0.003364771251233356,
+     0.0038826340092666944,
+     0.0021463214049266544
+    ],
+    "20 groups of the same 5 themes: levels, penalty 1000": [
+     0.003111731244695215,
+     0.003572962943790725,
+     0.0020814539186860825
+    ],
+    "20 groups of the same 5 themes: levels, penalty 3000": [
+     0.0024558698108445576,
+     0.002778525934196252,
+     0.0016716107160242855
+    ],
+    "20 groups of the same 5 themes: levels, over the additive model with the kernel's score, penalty 3000": [
+     -7.693329353586353e-05,
+     4.5248500191052976e-05,
+     0.0002780594661004887
+    ],
+    "5 themes of effects and products, penalty 300": [
+     0.01054491961149695,
+     0.009916713329729876,
+     0.004657142042802209
+    ],
+    "5 themes of effects and products, penalty 1000": [
+     0.011009511156264695,
+     0.01057755952923689,
+     0.006607203900413028
+    ],
+    "5 themes of effects and products, penalty 3000": [
+     0.01140375373435265,
+     0.011151285286012835,
+     0.008186770877252503
+    ],
+    "5 themes of effects and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0012947694275670107,
+     0.001303995032650218,
+     0.0014655291526777248
+    ],
+    "5 themes of effects only, penalty 300": [
+     0.010240214266491687,
+     0.010422119632094495,
+     0.00920347005198019
+    ],
+    "5 themes of effects only, penalty 1000": [
+     0.010312786044245237,
+     0.010495221448314496,
+     0.009280539736050475
+    ],
+    "5 themes of effects only, penalty 3000": [
+     0.01045478161866431,
+     0.010645327172670416,
+     0.009463994507866058
+    ],
+    "5 themes of effects only, over the additive model with the kernel's score, penalty 3000": [
+     0.0005127124007121564,
+     0.0011767237720957668,
+     0.0023423097922909974
+    ],
+    "first 5 components of the patients in place of themes, penalty 300": [
+     0.0063965654036446384,
+     0.0037647303969806645,
+     -0.0008900674772501782
+    ],
+    "first 5 components of the patients in place of themes, penalty 1000": [
+     0.006635872042306645,
+     0.004420413222336994,
+     0.0003116230423531041
+    ],
+    "first 5 components of the patients in place of themes, penalty 3000": [
+     0.006536842805179854,
+     0.004775726938702429,
+     0.0014537788881007208
+    ],
+    "first 5 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.0007878243204512136,
+     -0.0007891422518775393,
+     -0.0024107324867880253
+    ],
+    "first 20 components of the patients in place of themes, penalty 300": [
+     0.007875900241488543,
+     0.005311023002371962,
+     -0.0026922869033779717
+    ],
+    "first 20 components of the patients in place of themes, penalty 1000": [
+     0.008867718542519332,
+     0.006707656587532473,
+     0.0008138112730351477
+    ],
+    "first 20 components of the patients in place of themes, penalty 3000": [
+     0.009037325035030963,
+     0.007179284175033329,
+     0.0029587166204358972
+    ],
+    "first 20 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.0006714932025356779,
+     -0.0011084700094674549,
+     -0.002610035051340387
+    ],
+    "the kernel's 3 scores in place of themes, penalty 300": [
+     0.01228675041433791,
+     0.011291129953850176,
+     0.009637175330397763
+    ],
+    "the kernel's 3 scores in place of themes, penalty 1000": [
+     0.012351776649636381,
+     0.011343683380320546,
+     0.009656066140371289
+    ],
+    "the kernel's 3 scores in place of themes, penalty 3000": [
+     0.01229983496168463,
+     0.011300523878831847,
+     0.009499576719315228
+    ],
+    "the kernel's 3 scores in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.0006147814821718667,
+     0.00030367997485836185,
+     0.000993891609895381
+    ],
+    "5 random directions of the strengths, penalty 300": [
+     0.007261659443091317,
+     0.006126928086679473,
+     -0.0009474027426081832
+    ],
+    "5 random directions of the strengths, penalty 1000": [
+     0.007588989400267088,
+     0.006683035307231244,
+     0.00043135522550230565
+    ],
+    "5 random directions of the strengths, penalty 3000": [
+     0.007780283319739678,
+     0.007136663346165917,
+     0.001982842082891678
+    ],
+    "5 random directions of the strengths, over the additive model with the kernel's score, penalty 3000": [
+     0.00013098965580626842,
+     -0.00023773856299480478,
+     -0.002824733475376817
+    ],
+    "5 themes of the wrong patients, penalty 300": [
+     -0.002573005946824636,
+     -0.002705989067310677,
+     -0.005790922058928283
+    ],
+    "5 themes of the wrong patients, penalty 1000": [
+     -0.001828388267565928,
+     -0.0017885113479928494,
+     -0.003927932674720025
+    ],
+    "5 themes of the wrong patients, penalty 3000": [
+     -0.0010622393588808343,
+     -0.000893933784259171,
+     -0.0020682574676998966
+    ],
+    "5 themes of the wrong patients, over the additive model with the kernel's score, penalty 3000": [
+     -0.0007014230532614851,
+     -0.0005954565986213689,
+     -0.0017496143954839338
+    ]
+   },
+   "share of what the kernel changes that is reproduced without noise": {
+    "1 themes and products": [
+     0.44062257868201593,
+     0.3304429735889517,
+     0.2067094974316579
+    ],
+    "2 themes and products": [
+     0.4939576516111809,
+     0.40441715491499586,
+     0.23806552523008562
+    ],
+    "3 themes and products": [
+     0.5651254299925879,
+     0.5170071074947586,
+     0.3491816865415157
+    ],
+    "5 themes and products": [
+     0.5893554013318558,
+     0.5431611143390042,
+     0.42608727006238023
+    ],
+    "10 themes and products": [
+     0.683224643940736,
+     0.6794837951244552,
+     0.5237192317729822
+    ],
+    "20 themes and products": [
+     0.7503215815574498,
+     0.7361264919435093,
+     0.6769195214969549
+    ],
+    "5 themes only": [
+     0.3455461613330909,
+     0.2806207411577212,
+     0.13044349677535616
+    ],
+    "20 themes only": [
+     0.5447382353655009,
+     0.48220475779955063,
+     0.371066066077568
+    ],
+    "20 groups of the same 5 themes: levels and weights": [
+     0.4899580858356325,
+     0.4421249075849113,
+     0.282952952683295
+    ],
+    "20 groups of the same 5 themes: levels": [
+     0.25768412915352645,
+     0.20457399211398797,
+     0.09679349391732195
+    ],
+    "5 themes of effects and products": [
+     0.6485381738394278,
+     0.6701311074784848,
+     0.574477645182861
+    ],
+    "5 themes of effects only": [
+     0.6183287615985966,
+     0.6494060325501394,
+     0.5510161737717424
+    ],
+    "first 5 components of the patients in place of themes": [
+     0.3959457328201891,
+     0.3623407246620076,
+     0.24377319869168734
+    ],
+    "first 20 components of the patients in place of themes": [
+     0.5654317840039247,
+     0.5778190671934698,
+     0.3952755607298516
+    ],
+    "the kernel's 3 scores in place of themes": [
+     0.9999961146570271,
+     0.9999962855419773,
+     0.99999625156786
+    ],
+    "5 random directions of the strengths": [
+     0.5007193883094543,
+     0.4207216537031051,
+     0.3900858500225227
+    ],
+    "5 themes of the wrong patients": [
+     -0.00512830987139945,
+     -0.004166759947691556,
+     -0.006133578996646127
+    ]
+   }
+  },
+  "fold 4": {
+   "chosen themes": 10,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.4190675485932571,
+    4.157857842756006
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by themes": {
+    "1": [
+     0.47933816610510677,
+     0.705306663605187,
+     0.6664135693095393,
+     0.6770560012271581,
+     3000.0
+    ],
+    "2": [
+     0.4790304980533005,
+     0.7057162944985211,
+     0.6668394056340714,
+     0.6764963670095906,
+     3000.0
+    ],
+    "3": [
+     0.4800419430670269,
+     0.7065480211164312,
+     0.6682329599506006,
+     0.6761505637388574,
+     3000.0
+    ],
+    "5": [
+     0.4811370261884738,
+     0.7077750224152833,
+     0.669591920811128,
+     0.6768392721160098,
+     3000.0
+    ],
+    "10": [
+     0.48135651588139544,
+     0.7091797303634593,
+     0.6709387830153595,
+     0.6768623525195931,
+     3000.0
+    ],
+    "20": [
+     0.4806266416010126,
+     0.7094973632486935,
+     0.6711269500157988,
+     0.6769160781538436,
+     3000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.5044692646173313,
+    "F1 NO": 0.6638959931798807,
+    "F1 >30": 0.4643370843556984,
+    "F2 <30": 0.38517471631641476,
+    "recall <30": 0.4585466959278225,
+    "precision <30": 0.23485700012489072,
+    "ROC-AUC NO": 0.7240665546003352,
+    "ROC-AUC >30": 0.6905065485032055,
+    "ROC-AUC <30": 0.7110203306882292
+   },
+   "pairs": {
+    "<30 against NO": 0.7408294614124589,
+    "<30 against >30": 0.6227314643209776,
+    ">30 against NO": 0.7084972011818325
+   },
+   "additive": {
+    "NO": 0.7010753521031199,
+    ">30": 0.6636230306044546,
+    "<30": 0.6701018185258939
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7124333053651482,
+    ">30": 0.6746004376794842,
+    "<30": 0.6794588988012045
+   },
+   "kernel alone": {
+    "NO": 0.7133131984015504,
+    ">30": 0.6765730135390664,
+    "<30": 0.6816409113792756
+   },
+   "variation of the strengths held by 1, 2, 3, 5, 10, 20 themes": [
+    0.360636526799248,
+    0.4630957457343799,
+    0.5439341975483967,
+    0.6696304907287486,
+    0.8293563777014993,
+    0.9315086881633519
+   ],
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "1 themes and products, penalty 300": [
+     0.005418910936401011,
+     0.002618347002841581,
+     0.006619365876642913
+    ],
+    "1 themes and products, penalty 1000": [
+     0.005398027864670363,
+     0.0027834870268521605,
+     0.006672274095149144
+    ],
+    "1 themes and products, penalty 3000": [
+     0.005219687152611674,
+     0.003027357055154889,
+     0.006505664369523045
+    ],
+    "1 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.00025628896887452957,
+     -0.0006921072363310632,
+     0.0007832402654296411
+    ],
+    "2 themes and products, penalty 300": [
+     0.006272883265310059,
+     0.0036903064893294424,
+     0.007499092915980832
+    ],
+    "2 themes and products, penalty 1000": [
+     0.0064091215912347455,
+     0.00397354808389383,
+     0.00773438100032775
+    ],
+    "2 themes and products, penalty 3000": [
+     0.006232774317880718,
+     0.004134565843214033,
+     0.0074984007151700505
+    ],
+    "2 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0005494805711176998,
+     -0.0006037279818879027,
+     0.0009309198036606681
+    ],
+    "3 themes and products, penalty 300": [
+     0.00793926592700478,
+     0.00599360219268763,
+     0.006803310718230038
+    ],
+    "3 themes and products, penalty 1000": [
+     0.00799113135932461,
+     0.006054333391596445,
+     0.007266964878814397
+    ],
+    "3 themes and products, penalty 3000": [
+     0.00759913244586885,
+     0.005857029200416308,
+     0.007248847274980097
+    ],
+    "3 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0008151963435050202,
+     -0.00013352724256376902,
+     0.0004781301862393228
+    ],
+    "5 themes and products, penalty 300": [
+     0.00861367265983215,
+     0.007911256095798791,
+     0.007622184277579547
+    ],
+    "5 themes and products, penalty 1000": [
+     0.008889932041753146,
+     0.008100040064736858,
+     0.008892703818227932
+    ],
+    "5 themes and products, penalty 3000": [
+     0.008633282812871679,
+     0.007822404225021895,
+     0.00917957591083407
+    ],
+    "5 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0008927723316471958,
+     5.538800868920557e-05,
+     0.001738477384535586
+    ],
+    "10 themes and products, penalty 300": [
+     0.010053595881219346,
+     0.009708419090223463,
+     0.006919690741531315
+    ],
+    "10 themes and products, penalty 1000": [
+     0.010579071127214013,
+     0.010159597022107336,
+     0.008905253719887374
+    ],
+    "10 themes and products, penalty 3000": [
+     0.010324979744381069,
+     0.009770896343921365,
+     0.009239947859823516
+    ],
+    "10 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0011279500641202533,
+     0.00037374762251007887,
+     0.001286921690299092
+    ],
+    "20 themes and products, penalty 300": [
+     0.010603472738344832,
+     0.011293193555477088,
+     0.004380908836791986
+    ],
+    "20 themes and products, penalty 1000": [
+     0.011376446609046686,
+     0.011715856968547822,
+     0.008284740836404958
+    ],
+    "20 themes and products, penalty 3000": [
+     0.011062852281748747,
+     0.011053012560225395,
+     0.009626466773518416
+    ],
+    "20 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0013974125405787907,
+     0.0012701826538725758,
+     0.0012334115580440175
+    ],
+    "5 themes only, penalty 300": [
+     0.0034568028437482745,
+     0.002717740843511396,
+     0.003969169737028766
+    ],
+    "5 themes only, penalty 1000": [
+     0.0032359514508811804,
+     0.0025984577321225277,
+     0.003557250063140782
+    ],
+    "5 themes only, penalty 3000": [
+     0.0025745140783005604,
+     0.002069455643919804,
+     0.0027744311373353314
+    ],
+    "5 themes only, over the additive model with the kernel's score, penalty 3000": [
+     -2.2612319763304356e-05,
+     3.418591482029498e-05,
+     0.0002643304227192278
+    ],
+    "20 themes only, penalty 300": [
+     0.006559217918756355,
+     0.0059919874202134515,
+     0.0064612431348728405
+    ],
+    "20 themes only, penalty 1000": [
+     0.005546647126163817,
+     0.004989581304201018,
+     0.005353180114984757
+    ],
+    "20 themes only, penalty 3000": [
+     0.003989507307213702,
+     0.003487147106901456,
+     0.003802108576091201
+    ],
+    "20 themes only, over the additive model with the kernel's score, penalty 3000": [
+     -9.835098187083169e-06,
+     -1.8248241782092833e-06,
+     0.0004737362158742098
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 300": [
+     0.002407605617125941,
+     -0.0003751129585859436,
+     -0.001743864512585791
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 1000": [
+     0.003961395018012404,
+     0.0018961236034547024,
+     0.002744154875778393
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 3000": [
+     0.004207644741362593,
+     0.0028723257693976656,
+     0.004082690670023981
+    ],
+    "20 groups of the same 5 themes: levels and weights, over the additive model with the kernel's score, penalty 3000": [
+     -0.00027723208393970467,
+     -0.0013315046231986427,
+     -0.0005824418388801211
+    ],
+    "20 groups of the same 5 themes: levels, penalty 300": [
+     0.0017514880839799574,
+     0.000398861929365224,
+     0.004498522783278114
+    ],
+    "20 groups of the same 5 themes: levels, penalty 1000": [
+     0.0020672319626521274,
+     0.001041252553014349,
+     0.003756904853567722
+    ],
+    "20 groups of the same 5 themes: levels, penalty 3000": [
+     0.0018937787780196613,
+     0.0013448429064003564,
+     0.002545523338724154
+    ],
+    "20 groups of the same 5 themes: levels, over the additive model with the kernel's score, penalty 3000": [
+     -0.00010092083658608253,
+     -0.0003029470700426362,
+     0.00023363282153809894
+    ],
+    "5 themes of effects and products, penalty 300": [
+     0.011159281876916172,
+     0.009921280235728247,
+     0.004548933059727589
+    ],
+    "5 themes of effects and products, penalty 1000": [
+     0.011489664320533333,
+     0.010504042431914495,
+     0.006592038992454308
+    ],
+    "5 themes of effects and products, penalty 3000": [
+     0.011635233380635435,
+     0.011028108305074058,
+     0.008537303845338129
+    ],
+    "5 themes of effects and products, over the additive model with the kernel's score, penalty 3000": [
+     0.002093867185825271,
+     0.0011060009907614132,
+     0.0009493985557441631
+    ],
+    "5 themes of effects only, penalty 300": [
+     0.010276392678123636,
+     0.01056717609718727,
+     0.008893396019038824
+    ],
+    "5 themes of effects only, penalty 1000": [
+     0.010303808464645181,
+     0.010597213490854296,
+     0.00897077203142771
+    ],
+    "5 themes of effects only, penalty 3000": [
+     0.010364824501138958,
+     0.010651616882180859,
+     0.00911110822192518
+    ],
+    "5 themes of effects only, over the additive model with the kernel's score, penalty 3000": [
+     0.0009074349139260862,
+     0.0010278092439607311,
+     0.0014928664793992796
+    ],
+    "first 5 components of the patients in place of themes, penalty 300": [
+     0.0057408272698571405,
+     0.004907188523320949,
+     0.0011280465563431319
+    ],
+    "first 5 components of the patients in place of themes, penalty 1000": [
+     0.005998569287426148,
+     0.005389966108420019,
+     0.0021664982511998554
+    ],
+    "first 5 components of the patients in place of themes, penalty 3000": [
+     0.005946475690435271,
+     0.005706921001470744,
+     0.003187073107721705
+    ],
+    "first 5 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.0003149152806564137,
+     -0.00033910221958732834,
+     -0.0012042789326095482
+    ],
+    "first 20 components of the patients in place of themes, penalty 300": [
+     0.007573433898713344,
+     0.006726065612642884,
+     -0.003689490513718807
+    ],
+    "first 20 components of the patients in place of themes, penalty 1000": [
+     0.008416226158743378,
+     0.007894570113565091,
+     0.00022656033499146577
+    ],
+    "first 20 components of the patients in place of themes, penalty 3000": [
+     0.008280264032157092,
+     0.008009888499041495,
+     0.0028043161549557993
+    ],
+    "first 20 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     7.554652343699786e-05,
+     -0.0007269626909575111,
+     -0.0033209688211086608
+    ],
+    "the kernel's 3 scores in place of themes, penalty 300": [
+     0.011676026822077912,
+     0.009522877794465368,
+     0.008870673775027371
+    ],
+    "the kernel's 3 scores in place of themes, penalty 1000": [
+     0.011622312055056372,
+     0.009604220316825618,
+     0.009137652618240621
+    ],
+    "the kernel's 3 scores in place of themes, penalty 3000": [
+     0.011452953825835221,
+     0.009644957219163142,
+     0.009317715116148984
+    ],
+    "the kernel's 3 scores in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.00031585195667416244,
+     -0.0009540810958690304,
+     0.00020317598585650742
+    ],
+    "5 random directions of the strengths, penalty 300": [
+     0.008494198432893008,
+     0.006979886840420835,
+     0.0049020156646849555
+    ],
+    "5 random directions of the strengths, penalty 1000": [
+     0.008815994679680195,
+     0.007417030692833504,
+     0.00576552112849682
+    ],
+    "5 random directions of the strengths, penalty 3000": [
+     0.008948798526872803,
+     0.0077329615838276355,
+     0.006709863608752253
+    ],
+    "5 random directions of the strengths, over the additive model with the kernel's score, penalty 3000": [
+     0.0008840300221476527,
+     0.0001124301745470957,
+     -0.00047512061749610535
+    ],
+    "5 themes of the wrong patients, penalty 300": [
+     -0.0033550654178133854,
+     -0.0028317726623012796,
+     -0.01008049031412428
+    ],
+    "5 themes of the wrong patients, penalty 1000": [
+     -0.0023305580103272217,
+     -0.001863736256349946,
+     -0.007412387240487761
+    ],
+    "5 themes of the wrong patients, penalty 3000": [
+     -0.001344574406240584,
+     -0.0008840944937547057,
+     -0.004534065790135822
+    ],
+    "5 themes of the wrong patients, over the additive model with the kernel's score, penalty 3000": [
+     -0.0010241951821469142,
+     -0.0005195235050613478,
+     -0.004096083250931359
+    ]
+   },
+   "share of what the kernel changes that is reproduced without noise": {
+    "1 themes and products": [
+     0.4328656310605993,
+     0.33684963920037025,
+     0.18522671580377492
+    ],
+    "2 themes and products": [
+     0.47812852845361475,
+     0.4128385625794123,
+     0.24257077608277677
+    ],
+    "3 themes and products": [
+     0.5245282460885736,
+     0.46963589438013165,
+     0.3052742844889822
+    ],
+    "5 themes and products": [
+     0.5809605722570745,
+     0.5683475788704526,
+     0.41359085532662754
+    ],
+    "10 themes and products": [
+     0.6944031138106606,
+     0.7111527232932723,
+     0.4974851702442542
+    ],
+    "20 themes and products": [
+     0.7658200549305022,
+     0.7502564936227127,
+     0.6637029399954251
+    ],
+    "5 themes only": [
+     0.3366551315859354,
+     0.2948263489122719,
+     0.1025399346557605
+    ],
+    "20 themes only": [
+     0.5904637321583968,
+     0.5479337879717254,
+     0.35211402391871993
+    ],
+    "20 groups of the same 5 themes: levels and weights": [
+     0.4616316093343621,
+     0.4309854269784489,
+     0.28199251302695805
+    ],
+    "20 groups of the same 5 themes: levels": [
+     0.2538371501594445,
+     0.22694488102564458,
+     0.0879639681457669
+    ],
+    "5 themes of effects and products": [
+     0.6614106646922437,
+     0.67449522023735,
+     0.5791606155504322
+    ],
+    "5 themes of effects only": [
+     0.6397017200244117,
+     0.6626767803733757,
+     0.5517072249717556
+    ],
+    "first 5 components of the patients in place of themes": [
+     0.37703139504147976,
+     0.3339551939312053,
+     0.23645002943620075
+    ],
+    "first 20 components of the patients in place of themes": [
+     0.5695420721912116,
+     0.5722627263335219,
+     0.4064146933017906
+    ],
+    "the kernel's 3 scores in place of themes": [
+     0.9999966953014887,
+     0.9999966923862725,
+     0.9999958342218788
+    ],
+    "5 random directions of the strengths": [
+     0.48625877094534686,
+     0.46395231051850905,
+     0.31972223963825963
+    ],
+    "5 themes of the wrong patients": [
+     -0.003743153378675146,
+     -0.0046859577298516975,
+     -0.0064087715391516475
+    ]
+   }
+  },
+  "fold 5": {
+   "chosen themes": 20,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.5295904196633785,
+    4.0551999668446745
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by themes": {
+    "1": [
+     0.4783699038573186,
+     0.7048535375845413,
+     0.6652870715761383,
+     0.6733722960632667,
+     3000.0
+    ],
+    "2": [
+     0.47978082253607673,
+     0.7063129736029204,
+     0.6671719906044992,
+     0.67363425010012,
+     3000.0
+    ],
+    "3": [
+     0.4798589375038444,
+     0.7064360184315874,
+     0.6671975542753712,
+     0.6741665000264011,
+     10000.0
+    ],
+    "5": [
+     0.48139993225575156,
+     0.7077994418906973,
+     0.668792097566392,
+     0.6737122485769664,
+     3000.0
+    ],
+    "10": [
+     0.481498798760618,
+     0.7084827124968595,
+     0.6692694038061638,
+     0.6733852539533361,
+     3000.0
+    ],
+    "20": [
+     0.4820203949679078,
+     0.7085379739231271,
+     0.6692947970471008,
+     0.6732912820751213,
+     3000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.5057094807989321,
+    "F1 NO": 0.6533667200306501,
+    "F1 >30": 0.5011089040171254,
+    "F2 <30": 0.36265281834902086,
+    "recall <30": 0.4088303451640444,
+    "precision <30": 0.24979506669647514,
+    "ROC-AUC NO": 0.7252537208454757,
+    "ROC-AUC >30": 0.6914001684090293,
+    "ROC-AUC <30": 0.7128712360070296
+   },
+   "pairs": {
+    "<30 against NO": 0.7436994304698012,
+    "<30 against >30": 0.633935898547394,
+    ">30 against NO": 0.7112743226430699
+   },
+   "additive": {
+    "NO": 0.7025426255067513,
+    ">30": 0.6658686815917764,
+    "<30": 0.6769881078968311
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7139257742664701,
+    ">30": 0.6772281543203,
+    "<30": 0.6856053845291241
+   },
+   "kernel alone": {
+    "NO": 0.71512101664837,
+    ">30": 0.6776986118314369,
+    "<30": 0.6870028956525428
+   },
+   "variation of the strengths held by 1, 2, 3, 5, 10, 20 themes": [
+    0.3654071805912809,
+    0.47089481251635223,
+    0.5538254383114277,
+    0.6716548056245617,
+    0.824001203704943,
+    0.9287233439815031
+   ],
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "1 themes and products, penalty 300": [
+     0.005584094922208349,
+     0.004022813304682349,
+     0.005683583493818922
+    ],
+    "1 themes and products, penalty 1000": [
+     0.005468958078294506,
+     0.004085058896495464,
+     0.005609004695759978
+    ],
+    "1 themes and products, penalty 3000": [
+     0.005114221858268375,
+     0.00406973044377823,
+     0.005360989627597568
+    ],
+    "1 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     7.261314559336984e-05,
+     -0.0003196271112400062,
+     0.0010897759258677864
+    ],
+    "2 themes and products, penalty 300": [
+     0.00542194556733766,
+     0.004116437604069767,
+     0.0038691131877790497
+    ],
+    "2 themes and products, penalty 1000": [
+     0.0056108717697817,
+     0.0044907641938420895,
+     0.004506368284167173
+    ],
+    "2 themes and products, penalty 3000": [
+     0.005539170789323089,
+     0.0046623168769927,
+     0.00493782556109279
+    ],
+    "2 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     -0.00033511266745689383,
+     -0.0008847981868119748,
+     0.00023906080473712343
+    ],
+    "3 themes and products, penalty 300": [
+     0.006779859398626131,
+     0.006081497997189267,
+     0.004997680905868607
+    ],
+    "3 themes and products, penalty 1000": [
+     0.00687671693332681,
+     0.006243391655339936,
+     0.005657652187322282
+    ],
+    "3 themes and products, penalty 3000": [
+     0.006594017754598114,
+     0.006019659239309472,
+     0.005915012141139764
+    ],
+    "3 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     -0.00018222899000741588,
+     -0.0004908517025087322,
+     0.0008448257398175896
+    ],
+    "5 themes and products, penalty 300": [
+     0.006555418766791776,
+     0.007167245899760366,
+     0.004401531287217986
+    ],
+    "5 themes and products, penalty 1000": [
+     0.007082014099504486,
+     0.00769546070576721,
+     0.00600281199928987
+    ],
+    "5 themes and products, penalty 3000": [
+     0.0071852687923210645,
+     0.007609658116841556,
+     0.006912781507919519
+    ],
+    "5 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     -0.0001656779936812791,
+     0.0001585077499305365,
+     0.0010885139155863977
+    ],
+    "10 themes and products, penalty 300": [
+     0.00970249650115651,
+     0.010179877424085437,
+     0.0043496987220884575
+    ],
+    "10 themes and products, penalty 1000": [
+     0.010170533232654266,
+     0.01082476170325719,
+     0.006705361103809371
+    ],
+    "10 themes and products, penalty 3000": [
+     0.009798633905487741,
+     0.010311153547827412,
+     0.007879661670668447
+    ],
+    "10 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0007727718995336197,
+     0.0011063389490723052,
+     0.0011559413220506576
+    ],
+    "20 themes and products, penalty 300": [
+     0.010298896471021446,
+     0.010445671219361463,
+     0.0017841520114220133
+    ],
+    "20 themes and products, penalty 1000": [
+     0.01094168483885638,
+     0.011537770980763806,
+     0.005732711751202713
+    ],
+    "20 themes and products, penalty 3000": [
+     0.010557951369284058,
+     0.011119532573532931,
+     0.007639068424875384
+    ],
+    "20 themes and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0009861225236771354,
+     0.0014769646624178678,
+     0.0006004164153161629
+    ],
+    "5 themes only, penalty 300": [
+     0.0019682363216306786,
+     0.0012002519693158353,
+     0.00240788556908067
+    ],
+    "5 themes only, penalty 1000": [
+     0.002187071938755447,
+     0.0015753003612278826,
+     0.002205633397551532
+    ],
+    "5 themes only, penalty 3000": [
+     0.002015548886908247,
+     0.0015607855763773992,
+     0.001748575340631553
+    ],
+    "5 themes only, over the additive model with the kernel's score, penalty 3000": [
+     -1.137805983841833e-05,
+     -1.255935723487589e-05,
+     3.458509128362319e-05
+    ],
+    "20 themes only, penalty 300": [
+     0.005521983677837072,
+     0.0046266860986300395,
+     0.004070133396890552
+    ],
+    "20 themes only, penalty 1000": [
+     0.004849970019172201,
+     0.004108904614464115,
+     0.003579331588874579
+    ],
+    "20 themes only, penalty 3000": [
+     0.003574823171687669,
+     0.003020177637606314,
+     0.002635678424876664
+    ],
+    "20 themes only, over the additive model with the kernel's score, penalty 3000": [
+     -4.500814809504927e-05,
+     -7.710159222051871e-05,
+     0.0002505991844530264
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 300": [
+     0.0034405668664632127,
+     0.002769305461114313,
+     -0.0016152229208951097
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 1000": [
+     0.0046202364291221265,
+     0.004606265659907405,
+     0.0023817138796732307
+    ],
+    "20 groups of the same 5 themes: levels and weights, penalty 3000": [
+     0.004554428515520792,
+     0.004648812615138054,
+     0.0034903598640345646
+    ],
+    "20 groups of the same 5 themes: levels and weights, over the additive model with the kernel's score, penalty 3000": [
+     -9.589736087456391e-05,
+     9.888689317161248e-05,
+     0.00018013694374052758
+    ],
+    "20 groups of the same 5 themes: levels, penalty 300": [
+     0.002575594275285198,
+     0.0019765436089821398,
+     0.002630179665793264
+    ],
+    "20 groups of the same 5 themes: levels, penalty 1000": [
+     0.0025766504664939127,
+     0.0021568104125129217,
+     0.0023377238070066975
+    ],
+    "20 groups of the same 5 themes: levels, penalty 3000": [
+     0.0021067053895168497,
+     0.0018864102072166933,
+     0.0017241764751907418
+    ],
+    "20 groups of the same 5 themes: levels, over the additive model with the kernel's score, penalty 3000": [
+     8.324707071671877e-05,
+     -1.837314538011281e-05,
+     0.0004557960466387012
+    ],
+    "5 themes of effects and products, penalty 300": [
+     0.0106979207087734,
+     0.01044116979874321,
+     -0.001378656088857011
+    ],
+    "5 themes of effects and products, penalty 1000": [
+     0.011238702609765672,
+     0.011228065368029116,
+     0.0014821108840694652
+    ],
+    "5 themes of effects and products, penalty 3000": [
+     0.011601408272547964,
+     0.011929827655827951,
+     0.004905944777555127
+    ],
+    "5 themes of effects and products, over the additive model with the kernel's score, penalty 3000": [
+     0.0017886118031263942,
+     0.0017817620206008744,
+     -0.001830335578149045
+    ],
+    "5 themes of effects only, penalty 300": [
+     0.010944289310359623,
+     0.011203327240142169,
+     0.009598459578231355
+    ],
+    "5 themes of effects only, penalty 1000": [
+     0.010960072167624846,
+     0.011241530258857768,
+     0.009581933253117514
+    ],
+    "5 themes of effects only, penalty 3000": [
+     0.010970586071019861,
+     0.011303723355970074,
+     0.00956495621004605
+    ],
+    "5 themes of effects only, over the additive model with the kernel's score, penalty 3000": [
+     0.0011664791747239,
+     0.0012580092641861773,
+     0.0025383834417520568
+    ],
+    "first 5 components of the patients in place of themes, penalty 300": [
+     0.005599349683869326,
+     0.005108928670160773,
+     0.001624026945001189
+    ],
+    "first 5 components of the patients in place of themes, penalty 1000": [
+     0.0059153908987068515,
+     0.005560304357452472,
+     0.0028323416937307
+    ],
+    "first 5 components of the patients in place of themes, penalty 3000": [
+     0.005862989412151132,
+     0.005670753208538493,
+     0.003948169117550693
+    ],
+    "first 5 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.0005632019598299509,
+     0.0004493152702742531,
+     -6.610530045580987e-06
+    ],
+    "first 20 components of the patients in place of themes, penalty 300": [
+     0.008302371028041433,
+     0.008315160652092923,
+     -0.006453950627032801
+    ],
+    "first 20 components of the patients in place of themes, penalty 1000": [
+     0.009475667436930069,
+     0.009807598127655637,
+     -0.0013870694907331949
+    ],
+    "first 20 components of the patients in place of themes, penalty 3000": [
+     0.009344003601035933,
+     0.009767216578845161,
+     0.0024563227255959275
+    ],
+    "first 20 components of the patients in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.0012490661259351166,
+     0.0010746977679922942,
+     -0.00291476298425275
+    ],
+    "the kernel's 3 scores in place of themes, penalty 300": [
+     0.01127546526512968,
+     0.010438912526596567,
+     0.0061880871277474325
+    ],
+    "the kernel's 3 scores in place of themes, penalty 1000": [
+     0.011376343527726873,
+     0.010515187327275188,
+     0.007000911892571904
+    ],
+    "the kernel's 3 scores in place of themes, penalty 3000": [
+     0.011352195156002276,
+     0.010551933618035747,
+     0.0077027098004953665
+    ],
+    "the kernel's 3 scores in place of themes, over the additive model with the kernel's score, penalty 3000": [
+     0.00019043847622002286,
+     -0.0004640400339288586,
+     -0.000568145009548604
+    ],
+    "5 random directions of the strengths, penalty 300": [
+     0.006859121747964658,
+     0.007967685101926358,
+     0.0026449031190763916
+    ],
+    "5 random directions of the strengths, penalty 1000": [
+     0.006957659586861009,
+     0.008250920261638206,
+     0.003286815634360285
+    ],
+    "5 random directions of the strengths, penalty 3000": [
+     0.006936079680120999,
+     0.008292745414728908,
+     0.003950873425296542
+    ],
+    "5 random directions of the strengths, over the additive model with the kernel's score, penalty 3000": [
+     -0.00018119680314443443,
+     0.000922279403387849,
+     -0.0016083720079389519
+    ],
+    "5 themes of the wrong patients, penalty 300": [
+     -0.0037723069233561723,
+     -0.004874986034768991,
+     -0.00924383468915313
+    ],
+    "5 themes of the wrong patients, penalty 1000": [
+     -0.002910310871038879,
+     -0.0034884959896739343,
+     -0.007067317671665574
+    ],
+    "5 themes of the wrong patients, penalty 3000": [
+     -0.002050379192447549,
+     -0.0021510753664193416,
+     -0.004539901700216342
+    ],
+    "5 themes of the wrong patients, over the additive model with the kernel's score, penalty 3000": [
+     -0.0015726807118252584,
+     -0.0017410786272588075,
+     -0.00372605530802117
+    ]
+   },
+   "share of what the kernel changes that is reproduced without noise": {
+    "1 themes and products": [
+     0.43483197918311567,
+     0.33602516010395256,
+     0.1828305123200359
+    ],
+    "2 themes and products": [
+     0.5008474641694579,
+     0.43504185643565263,
+     0.2271738991601463
+    ],
+    "3 themes and products": [
+     0.5454054253532643,
+     0.47824786606584724,
+     0.25821086415564276
+    ],
+    "5 themes and products": [
+     0.5858420349543417,
+     0.5701166933729321,
+     0.4260297987600603
+    ],
+    "10 themes and products": [
+     0.6946201713251741,
+     0.7063740217592887,
+     0.5183275696446177
+    ],
+    "20 themes and products": [
+     0.7675858237557884,
+     0.7709407739665844,
+     0.6291280067855565
+    ],
+    "5 themes only": [
+     0.29669091800182157,
+     0.2620868349035983,
+     0.11091137680017327
+    ],
+    "20 themes only": [
+     0.5494310027083112,
+     0.5249719771827135,
+     0.27795507986250856
+    ],
+    "20 groups of the same 5 themes: levels and weights": [
+     0.48210460565652247,
+     0.4362907951588463,
+     0.26006794938627065
+    ],
+    "20 groups of the same 5 themes: levels": [
+     0.2566741673928542,
+     0.20789670685406214,
+     0.08546524059597849
+    ],
+    "5 themes of effects and products": [
+     0.6630653032291504,
+     0.6712960324548072,
+     0.5684785573446469
+    ],
+    "5 themes of effects only": [
+     0.6350204516970998,
+     0.6576689131754448,
+     0.5376319574606381
+    ],
+    "first 5 components of the patients in place of themes": [
+     0.3971800184471189,
+     0.3369155952800724,
+     0.2107704219759775
+    ],
+    "first 20 components of the patients in place of themes": [
+     0.5789498187916355,
+     0.5712005103784386,
+     0.354589901847593
+    ],
+    "the kernel's 3 scores in place of themes": [
+     0.9999966813125366,
+     0.9999968437121923,
+     0.9999962787502865
+    ],
+    "5 random directions of the strengths": [
+     0.5068898163154978,
+     0.46544171072141427,
+     0.40084714509363994
+    ],
+    "5 themes of the wrong patients": [
+     -0.006566738397185912,
+     -0.006330733981287251,
+     -0.007800940880673624
+    ]
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.004041606714748958,
+    0.004988689465489804,
+    0.01447328450399965,
+    0.004214154771906342,
+    0.015246981641823587
+   ],
+   "recall NO": [
+    0.021272285251215606,
+    0.002331238597202523,
+    -0.027141989062183458,
+    -0.011955420466058797,
+    -0.025726729464195297
+   ],
+   "F1 NO": [
+    0.013568273218546811,
+    0.003503667651391762,
+    -0.009069600020537805,
+    -0.004609727856636159,
+    -0.008312966076353567
+   ],
+   "F2 NO": [
+    0.01838323060403002,
+    0.002768049447652743,
+    -0.020469848462487117,
+    -0.009175771396138566,
+    -0.019372528758296648
+   ],
+   "ROC-AUC NO": [
+    0.008969248591842005,
+    0.004386229462528091,
+    0.007748214764305206,
+    0.00466145226332737,
+    0.007867100228356905
+   ],
+   "precision >30": [
+    0.009005340744225376,
+    0.005053335270356618,
+    -0.0010649633508508227,
+    0.006167794323086062,
+    -0.0015748241879145475
+   ],
+   "recall >30": [
+    0.035937499999999956,
+    0.016370439663236702,
+    0.029117094552285505,
+    -0.021895527056615627,
+    0.06131706554043487
+   ],
+   "F1 >30": [
+    0.023424038512652623,
+    0.010968345515113498,
+    0.015022154952765543,
+    -0.009623527701082546,
+    0.030698749023130467
+   ],
+   "F2 >30": [
+    0.031141048017933715,
+    0.014267825298036385,
+    0.02369831812619494,
+    -0.017347939893596176,
+    0.04924830818089393
+   ],
+   "ROC-AUC >30": [
+    0.008711294549266335,
+    0.006042086109840472,
+    0.00730617442324577,
+    0.005282511533611034,
+    0.008370923148321996
+   ],
+   "precision <30": [
+    0.01732159195032773,
+    0.01278428660239353,
+    -0.0021342203357835876,
+    -0.011469653359439586,
+    0.008022212520902072
+   ],
+   "recall <30": [
+    -0.0409157330735509,
+    0.008244422890397674,
+    0.01273885350318471,
+    0.040626529613313755,
+    -0.01808406647116323
+   ],
+   "F1 <30": [
+    0.002021440819557685,
+    0.012438428293265802,
+    0.0015305972157277359,
+    0.001172098000720101,
+    0.0016589821447605124
+   ],
+   "F2 <30": [
+    -0.017961425008685528,
+    0.01080421425090633,
+    0.006595635812034373,
+    0.01892740325906389,
+    -0.007281307212082144
+   ],
+   "ROC-AUC <30": [
+    0.005799484745684924,
+    0.0020589013314521454,
+    0.0034434300986702082,
+    0.0038176078551188652,
+    0.00439182582719666
+   ],
+   "macro-F1": [
+    0.013004584183585688,
+    0.008970147153257002,
+    0.0024943840493184544,
+    -0.004353719185666183,
+    0.0080149216971791
+   ],
+   "accuracy": [
+    0.01942701227830823,
+    0.007905353832733608,
+    -0.0030596077145822465,
+    -0.009559185011197902,
+    0.005515508955875825
+   ],
+   "urgency": [
+    0.006343628907504617,
+    0.008425409139137197,
+    0.004182730248087352,
+    0.0015647159004484323,
+    0.005034825244898289
+   ]
+  },
+  "ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    6.192183308673105e-05,
+    0.005815793072898479,
+    0.004746011944380735,
+    -0.0018902069676404176,
+    0.011905200933255977
+   ],
+   "recall NO": [
+    0.015194489465154004,
+    0.0167241029799311,
+    -0.0149888596313551,
+    0.009219858156028327,
+    -0.027651169857186186
+   ],
+   "F1 NO": [
+    0.008403562304076684,
+    0.012090661394192903,
+    -0.006601561391589406,
+    0.004297439616216869,
+    -0.010872034264423291
+   ],
+   "F2 NO": [
+    0.012642473645023133,
+    0.015035567567682206,
+    -0.011929361319534704,
+    0.007383067231001794,
+    -0.021535343039686072
+   ],
+   "ROC-AUC NO": [
+    0.006142362929275613,
+    0.006017001104082209,
+    0.003369024630260564,
+    0.0025348014168785626,
+    0.0020301915377552993
+   ],
+   "precision >30": [
+    0.0009625492011250403,
+    0.01069024038624472,
+    -0.006568593708376369,
+    0.0066232051828834515,
+    -0.006838111243888612
+   ],
+   "recall >30": [
+    0.04343749999999996,
+    0.013096351730589373,
+    0.01064495929868503,
+    -0.05598999061620269,
+    0.06444548725168153
+   ],
+   "F1 >30": [
+    0.024057405489904315,
+    0.011938995618423154,
+    0.00246950928165085,
+    -0.02736483671438661,
+    0.030068566747521175
+   ],
+   "F2 >30": [
+    0.036082349567968464,
+    0.012643910237360001,
+    0.0074719336642201095,
+    -0.04510628183356963,
+    0.05096554883660237
+   ],
+   "ROC-AUC >30": [
+    0.004805843815513744,
+    0.006878920336278016,
+    0.0018610744915915634,
+    0.0008923652795980175,
+    0.002356802099977129
+   ],
+   "precision <30": [
+    0.01924427863273301,
+    0.009045221804606901,
+    -0.0019457379514143391,
+    -0.013165538100608498,
+    0.008253306118929105
+   ],
+   "recall <30": [
+    -0.05455431076473455,
+    -0.006789524733268659,
+    0.0009799118079373281,
+    0.04650024473813019,
+    -0.030303030303030276
+   ],
+   "F1 <30": [
+    0.0003169768975125886,
+    0.005457307385758892,
+    -0.0013704222420032885,
+    0.0015955455488432246,
+    -0.0011645010936729427
+   ],
+   "F2 <30": [
+    -0.024931272550909822,
+    3.719685235936687e-06,
+    -0.0003682004159766272,
+    0.0219510716384424,
+    -0.014317488292949765
+   ],
+   "ROC-AUC <30": [
+    0.0013423469312003888,
+    -0.0014873384538758305,
+    -0.0023769580083506936,
+    0.0021373957214526618,
+    0.0037343184705782573
+   ],
+   "macro-F1": [
+    0.010925981563831177,
+    0.009828988132791594,
+    -0.0018341581173139665,
+    -0.007157283849775542,
+    0.006010677129808295
+   ],
+   "accuracy": [
+    0.01724420190995901,
+    0.012812125177188993,
+    -0.004261596459596784,
+    -0.009395313268148797,
+    0.00420489296636084
+   ],
+   "urgency": [
+    0.0025098984143571146,
+    0.008011125565950683,
+    -0.0015000841753051164,
+    -0.0003721084865757618,
+    0.0016263480633826877
+   ]
+  },
+  "ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.0046767350844175715,
+    0.012471994395410912,
+    0.004662639691415893,
+    0.001570711422241966,
+    0.011617457442981038
+   ],
+   "recall NO": [
+    0.041227714748784505,
+    0.004662477194405046,
+    0.0017216933360340025,
+    0.023505572441742673,
+    -0.016914818191026026
+   ],
+   "F1 NO": [
+    0.021201853750427158,
+    0.00811046700968221,
+    0.0029758541864205457,
+    0.013911021350582087,
+    -0.004926185948877171
+   ],
+   "F2 NO": [
+    0.03381635282576201,
+    0.005947411473821718,
+    0.0021805833474655145,
+    0.019950803372099313,
+    -0.012567425936171217
+   ],
+   "ROC-AUC NO": [
+    0.010411667546416092,
+    0.013869857984677658,
+    0.011488508919828444,
+    0.009737539777208037,
+    0.01055779534103729
+   ],
+   "precision >30": [
+    0.012399415343614717,
+    0.011739533342353892,
+    0.007994778280382586,
+    0.01104875719610815,
+    0.00022081345181823586
+   ],
+   "recall >30": [
+    0.030156249999999996,
+    0.024165887121920804,
+    -0.012523481527864755,
+    -0.0034407256803253294,
+    0.049272641952135154
+   ],
+   "F1 >30": [
+    0.021817872425068552,
+    0.01824786112621729,
+    -0.0023593678432938803,
+    0.0028087299953938882,
+    0.02501295096983569
+   ],
+   "F2 >30": [
+    0.02694113000599574,
+    0.02186551469915149,
+    -0.008479913963318042,
+    -0.001141920509957206,
+    0.03962533599404655
+   ],
+   "ROC-AUC >30": [
+    0.011476008909853341,
+    0.014549763501495394,
+    0.010330729223462565,
+    0.009418836559845767,
+    0.01111988691276522
+   ],
+   "precision <30": [
+    0.026067448474868832,
+    0.008549302210845156,
+    -0.0009762452487669937,
+    0.004687222635587823,
+    0.012615633352396294
+   ],
+   "recall <30": [
+    -0.053580126643935744,
+    0.005334626576139645,
+    0.029397354238118567,
+    -0.004894762604013725,
+    -0.008308895405669592
+   ],
+   "F1 <30": [
+    0.0064602077185578755,
+    0.008251574493684355,
+    0.00699142736670022,
+    0.0029918081391710483,
+    0.007945822449234197
+   ],
+   "F2 <30": [
+    -0.02076897357151436,
+    0.0070964426761750965,
+    0.01733546466762209,
+    -0.0002225296085289763,
+    0.0007385084880494608
+   ],
+   "ROC-AUC <30": [
+    0.007309314474201689,
+    0.0025196786593488785,
+    0.0054649275391313035,
+    0.011701052795299538,
+    0.007638828041964696
+   ],
+   "macro-F1": [
+    0.0164933112980179,
+    0.011536634209861285,
+    0.0025359712366089804,
+    0.00657051982838236,
+    0.009344195823397516
+   ],
+   "accuracy": [
+    0.026739427012278272,
+    0.011558172500272579,
+    -0.00016390755613826524,
+    0.010924782869940475,
+    0.007153778942769695
+   ],
+   "urgency": [
+    0.00741691753466045,
+    0.01115159027069157,
+    0.005983983670249549,
+    0.005499073912482333,
+    0.006941757836335993
+   ]
+  },
+  "pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.002716555883174654,
+    0.00638011193176502,
+    0.003450928628567995,
+    -0.000542404164952881,
+    0.006060670430024784
+   ],
+   "recall NO": [
+    -0.009927066450567179,
+    0.0033448205959862864,
+    -0.02298966983998374,
+    0.0,
+    -0.018940544920490243
+   ],
+   "F1 NO": [
+    -0.004105734479660228,
+    0.004686995723093723,
+    -0.011689437332564778,
+    -0.00024388144907938614,
+    -0.008491237215810798
+   ],
+   "F2 NO": [
+    -0.007707614353191783,
+    0.003845541528323393,
+    -0.018855200363055213,
+    -9.177014515482362e-05,
+    -0.01516291373082701
+   ],
+   "ROC-AUC NO": [
+    0.0001211173193140791,
+    0.005915535279876538,
+    0.0012020481678112205,
+    0.0006222530925019676,
+    0.0009466473772545836
+   ],
+   "precision >30": [
+    -0.007436718143949528,
+    0.004764101621535566,
+    -0.004269408166916011,
+    0.0030999414066193443,
+    -0.0037373174335196824
+   ],
+   "recall >30": [
+    0.016249999999999987,
+    0.03726223885251012,
+    0.013462742642454562,
+    -0.04942133249921804,
+    0.03206632254027847
+   ],
+   "F1 >30": [
+    0.005166316748625055,
+    0.022139741746887542,
+    0.005049071799307858,
+    -0.025712970493422582,
+    0.014098238679937758
+   ],
+   "F2 >30": [
+    0.01198454603462401,
+    0.03146006258094408,
+    0.010199057769181619,
+    -0.04047433581510018,
+    0.024860653673077104
+   ],
+   "ROC-AUC >30": [
+    0.00045386530398339175,
+    0.006344597571919519,
+    0.00219229246192032,
+    0.000107598985355839,
+    0.0011893068241393134
+   ],
+   "precision <30": [
+    0.0034586409711908628,
+    0.01167730900375108,
+    -0.00397689183518829,
+    -0.010783865494333633,
+    0.002299011301758608
+   ],
+   "recall <30": [
+    -0.009254749147588892,
+    -0.023763336566440363,
+    0.006369426751592355,
+    0.05188448360254527,
+    -0.011730205278592365
+   ],
+   "F1 <30": [
+    -0.000277478824778965,
+    0.0034251369270332788,
+    -0.0016445870303000154,
+    0.004995271048895578,
+    -0.001381965577859745
+   ],
+   "F2 <30": [
+    -0.004647031722187944,
+    -0.008680359537433346,
+    0.0018911323086834853,
+    0.026359888478368954,
+    -0.006183661069156354
+   ],
+   "ROC-AUC <30": [
+    0.003196092630828873,
+    -0.0014356246291260533,
+    0.0003129185843450122,
+    0.0061291974154306095,
+    0.002458726554703694
+   ],
+   "macro-F1": [
+    0.0002610344813952503,
+    0.0100839581323382,
+    -0.0027616508545189045,
+    -0.006987193631202093,
+    0.0014083452954223863
+   ],
+   "accuracy": [
+    -0.0007094133697135296,
+    0.012157888997928246,
+    -0.006993389061902389,
+    -0.011471022013437415,
+    -0.000327653997378774
+   ],
+   "urgency": [
+    -0.001195483151074317,
+    0.006048792644182621,
+    -0.0015830777415245523,
+    0.00013434551195562472,
+    -0.0001922198683431131
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6966451162726397,
+   "recall NO": 0.6099304106445822,
+   "F1 NO": 0.6502100567060369,
+   "F2 NO": 0.6253883988248343,
+   "ROC-AUC NO": 0.7137812245272104,
+   "precision >30": 0.47986007499039884,
+   "recall >30": 0.4602126564582084,
+   "F1 >30": 0.4693709312863474,
+   "F2 >30": 0.46373193748525826,
+   "ROC-AUC >30": 0.6755680671334264,
+   "precision <30": 0.22130162174331844,
+   "recall <30": 0.37997589413644606,
+   "F1 <30": 0.2792818067591538,
+   "F2 <30": 0.33187000350286955,
+   "ROC-AUC <30": 0.6812585738013472,
+   "macro-F1": 0.4662875982505127,
+   "accuracy": 0.5319132324564019,
+   "urgency": 0.4838169971650846
+  },
+  "training urgency": 0.5047955649792689,
+  "urgency differences": {
+   "ridge_then_rbf_kernel_then_kmeans_of_strengths_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0051102618880151775,
+   "ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0020550358763619216,
+   "ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.007398664644883979,
+   "pca_then_ridge_regression__number_levels_plus_products_of_components__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.0006424714790392527
+  }
+ },
+ "number_of_models": 110,
+ "margin": 0.01449981267256154
+}

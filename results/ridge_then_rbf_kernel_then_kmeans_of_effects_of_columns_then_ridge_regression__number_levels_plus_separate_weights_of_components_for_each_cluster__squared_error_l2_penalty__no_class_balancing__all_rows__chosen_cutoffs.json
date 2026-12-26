@@ -1,0 +1,2146 @@
+{
+ "name": "ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+ "kind": "experiment",
+ "script": "experiments/ridge_then_rbf_kernel_then_kmeans_of_effects_of_columns_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs.py",
+ "motivated_by": "In `combinations_a_kernel_learned__by_pca_of_the_effect_and_strength_of_each_column_in_two_halves_of_patients` two kernels trained on different patients\nagreed on ten times more variation of the effects than two kernels trained on simulated additive classes, so the effects beyond an additive model are real, and\n5 themes held 56% of it. So groups made of them are not groups of noise, and the inventor's idea can get a fair test. This was more useful now than another table of\neffects, because it changes only the groups of the earlier clustering experiment, and so tests our explanation of why clusters failed.",
+ "mode": "FOCUS",
+ "hypothesis": "Prediction: ROC-AUC of NO is higher on every fold than with the same number of choices for groups of look-alike patients.\nWhy: (1) groups of look-alikes say what kind of patient someone is, which single columns already say; the effects hold only what single columns cannot say.\n(2) But an effect is the strength of a column times how unusual the patient's own value is, so patients who need the same weights and have opposite values land in\ndifferent groups. So the groups should help mostly through their levels (they carry the kernel's prediction) and hardly through separate weights.\nWrong if: ROC-AUC of NO is equal or lower on any fold. Reason 1 is wrong if as many groups cut from the kernel's own score, or by destination, gain as much\non average, or if nothing is gained once the kernel's score is a column of the model. Reason 2 is wrong if the levels alone give less than half of the gain of levels and weights.",
+ "compare_to": [
+  "kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs",
+  "ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs"
+ ],
+ "lectures": [
+  1,
+  2,
+  3,
+  5,
+  6,
+  7,
+  8
+ ],
+ "machine": "laptop",
+ "seconds": 956.0,
+ "peak_memory_gb": 7.77,
+ "scores": [
+  {
+   "precision NO": 0.6950708215297451,
+   "recall NO": 0.6213533225283631,
+   "F1 NO": 0.6561480451409317,
+   "F2 NO": 0.6348187858340405,
+   "ROC-AUC NO": 0.7110477377916331,
+   "precision >30": 0.4875870691194856,
+   "recall >30": 0.4265625,
+   "F1 >30": 0.4550379198266522,
+   "F2 >30": 0.4375140228853489,
+   "ROC-AUC >30": 0.6727975497903563,
+   "precision <30": 0.22276339400153808,
+   "recall <30": 0.42328300048709205,
+   "F1 <30": 0.29190460194827006,
+   "F2 <30": 0.35870552299182695,
+   "ROC-AUC <30": 0.6893549730087777,
+   "macro-F1": 0.467696855638618,
+   "accuracy": 0.5311323328785812,
+   "urgency": 0.4899638293198036
+  },
+  {
+   "precision NO": 0.6949352179034158,
+   "recall NO": 0.598013379282384,
+   "F1 NO": 0.6428415776857703,
+   "F2 NO": 0.615172874004254,
+   "ROC-AUC NO": 0.7116871624841302,
+   "precision >30": 0.4754655870445344,
+   "recall >30": 0.457748674773932,
+   "F1 >30": 0.46643895464294227,
+   "F2 >30": 0.46118563664352363,
+   "ROC-AUC >30": 0.669205689913308,
+   "precision <30": 0.2249116127277672,
+   "recall <30": 0.4010669253152279,
+   "F1 <30": 0.2882035197769646,
+   "F2 <30": 0.3467505241090147,
+   "ROC-AUC <30": 0.68914885478901,
+   "macro-F1": 0.4658280173685591,
+   "accuracy": 0.5268236833496892,
+   "urgency": 0.4853436854792424
+  },
+  {
+   "precision NO": 0.6904239343883563,
+   "recall NO": 0.6053271217338465,
+   "F1 NO": 0.6450812152609141,
+   "F2 NO": 0.6206259215417523,
+   "ROC-AUC NO": 0.7061419249731334,
+   "precision >30": 0.47870556673373577,
+   "recall >30": 0.4469317470256731,
+   "F1 >30": 0.46227331606217614,
+   "F2 >30": 0.4529445361086432,
+   "ROC-AUC >30": 0.6719091162063994,
+   "precision <30": 0.2055947854426942,
+   "recall <30": 0.3708966193042626,
+   "F1 <30": 0.2645465664861087,
+   "F2 <30": 0.3195171365861894,
+   "ROC-AUC <30": 0.6663420480325508,
+   "macro-F1": 0.45730036593639967,
+   "accuracy": 0.5239031852701743,
+   "urgency": 0.47562388930309324
+  },
+  {
+   "precision NO": 0.6912084143134789,
+   "recall NO": 0.6125633232016211,
+   "F1 NO": 0.6495138851587259,
+   "F2 NO": 0.6268272959130777,
+   "ROC-AUC NO": 0.7088655304306224,
+   "precision >30": 0.47555555555555556,
+   "recall >30": 0.4685642790115733,
+   "F1 >30": 0.4720340318260596,
+   "F2 >30": 0.4699460409085205,
+   "ROC-AUC >30": 0.672501561668778,
+   "precision <30": 0.21809815950920244,
+   "recall <30": 0.34801762114537443,
+   "F1 <30": 0.26815010371487835,
+   "F2 <30": 0.3109692092372288,
+   "ROC-AUC <30": 0.6772043706642648,
+   "macro-F1": 0.4632326735665546,
+   "accuracy": 0.5327470366526466,
+   "urgency": 0.4775057087406714
+  },
+  {
+   "precision NO": 0.6909484724122207,
+   "recall NO": 0.6138964853641243,
+   "F1 NO": 0.6501474926253688,
+   "F2 NO": 0.6279007127465606,
+   "ROC-AUC NO": 0.71107038533828,
+   "precision >30": 0.47711730668069435,
+   "recall >30": 0.4256217738151103,
+   "F1 >30": 0.44990079365079366,
+   "F2 >30": 0.43501199040767385,
+   "ROC-AUC >30": 0.6746314120653322,
+   "precision <30": 0.2137086265311441,
+   "recall <30": 0.40078201368523947,
+   "F1 <30": 0.27876933537310894,
+   "F2 <30": 0.34106979452624575,
+   "ROC-AUC <30": 0.6808928578511282,
+   "macro-F1": 0.45960587388309043,
+   "accuracy": 0.524355613805155,
+   "urgency": 0.48037269360080276
+  }
+ ],
+ "training_scores": [
+  {
+   "precision NO": 0.6974472555867904,
+   "recall NO": 0.6220905199706203,
+   "F1 NO": 0.6576171352074967,
+   "F2 NO": 0.6358303693003847,
+   "ROC-AUC NO": 0.7181627124887744,
+   "precision >30": 0.4978014656895403,
+   "recall >30": 0.4380007034272539,
+   "F1 >30": 0.46599035423249624,
+   "F2 >30": 0.44878314420481935,
+   "ROC-AUC >30": 0.6840919514630687,
+   "precision <30": 0.228624774658769,
+   "recall <30": 0.4334716796875,
+   "F1 <30": 0.29935929860057325,
+   "F2 <30": 0.3675983436853002,
+   "ROC-AUC <30": 0.7032064246052689,
+   "macro-F1": 0.4743222626801887,
+   "accuracy": 0.5367028827254859,
+   "urgency": 0.49706861104176436
+  },
+  {
+   "precision NO": 0.7081790443463578,
+   "recall NO": 0.6053837777608955,
+   "F1 NO": 0.6527591950413675,
+   "F2 NO": 0.6234840621136803,
+   "ROC-AUC NO": 0.7220082426570142,
+   "precision >30": 0.4971423971665459,
+   "recall >30": 0.48297165200391007,
+   "F1 >30": 0.4899545824160568,
+   "F2 >30": 0.4857408019127617,
+   "ROC-AUC >30": 0.6900467080606365,
+   "precision <30": 0.24221524173723027,
+   "recall <30": 0.433459611389466,
+   "F1 <30": 0.31077233101152146,
+   "F2 <30": 0.37434566024991556,
+   "ROC-AUC <30": 0.7131964362665,
+   "macro-F1": 0.48449536948964855,
+   "accuracy": 0.5434352260160825,
+   "urgency": 0.5056864792357799
+  },
+  {
+   "precision NO": 0.7017559034685581,
+   "recall NO": 0.6164737468655809,
+   "F1 NO": 0.656356183593118,
+   "F2 NO": 0.631830618824861,
+   "ROC-AUC NO": 0.7225462459422245,
+   "precision >30": 0.49508568548387094,
+   "recall >30": 0.4604117026678645,
+   "F1 >30": 0.47711955311785303,
+   "F2 >30": 0.4669524292460305,
+   "ROC-AUC >30": 0.6875980260171972,
+   "precision <30": 0.23812098681987157,
+   "recall <30": 0.4294246708922477,
+   "F1 <30": 0.30636114613678855,
+   "F2 <30": 0.36997752620192814,
+   "ROC-AUC <30": 0.7131820115735628,
+   "macro-F1": 0.4799456276159199,
+   "accuracy": 0.5410173839478208,
+   "urgency": 0.501151087637633
+  },
+  {
+   "precision NO": 0.7016168404123948,
+   "recall NO": 0.6187412941623401,
+   "F1 NO": 0.6575781228972088,
+   "F2 NO": 0.6337122135701724,
+   "ROC-AUC NO": 0.7213138516628657,
+   "precision >30": 0.49465679407644586,
+   "recall >30": 0.4828677476069545,
+   "F1 >30": 0.48869118228548836,
+   "F2 >30": 0.4851803870765124,
+   "ROC-AUC >30": 0.6877789065642125,
+   "precision <30": 0.24740279014544375,
+   "recall <30": 0.4064862228724701,
+   "F1 <30": 0.30759295137927856,
+   "F2 <30": 0.3601676605306369,
+   "ROC-AUC <30": 0.7090844824451799,
+   "macro-F1": 0.4846207521873252,
+   "accuracy": 0.5475287246527114,
+   "urgency": 0.502145655237778
+  },
+  {
+   "precision NO": 0.6987141611097043,
+   "recall NO": 0.6289701636188643,
+   "F1 NO": 0.6620103168361703,
+   "F2 NO": 0.6417824044162114,
+   "ROC-AUC NO": 0.721204409951002,
+   "precision >30": 0.5014861807373231,
+   "recall >30": 0.44163150492264414,
+   "F1 >30": 0.46965951347196544,
+   "F2 >30": 0.4524314588753252,
+   "ROC-AUC >30": 0.6874586648003016,
+   "precision <30": 0.23520895031260283,
+   "recall <30": 0.4359068179046225,
+   "F1 <30": 0.3055484312216808,
+   "F2 <30": 0.3723614844450001,
+   "ROC-AUC <30": 0.7088006162333217,
+   "macro-F1": 0.47907275384327214,
+   "accuracy": 0.5419299370880358,
+   "urgency": 0.5013437715843786
+  }
+ ],
+ "confusion": [
+  [
+   30118,
+   12110,
+   7127
+  ],
+  [
+   10505,
+   14238,
+   7246
+  ],
+  [
+   2868,
+   3393,
+   3984
+  ]
+ ],
+ "validation_rows": [
+  18325,
+  18342,
+  18303,
+  18307,
+  18312
+ ],
+ "seconds_per_fold": [
+  145.0,
+  156.5,
+  140.3,
+  159.5,
+  147.0
+ ],
+ "kept_models": {
+  "1": "trained and kept, 108 MB",
+  "2": "trained and kept, 108 MB",
+  "3": "trained and kept, 108 MB",
+  "4": "trained and kept, 108 MB",
+  "5": "trained and kept, 108 MB"
+ },
+ "explain": {
+  "fold 1": {
+   "chosen k": 5,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.4549914146182013,
+    4.157857842756006
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by k": {
+    "2": [
+     0.47500648332418977,
+     0.7046566196409243,
+     0.6662271624112213,
+     0.6708074100251453,
+     1000.0
+    ],
+    "5": [
+     0.47654781879751384,
+     0.7064831710402826,
+     0.6687042058888087,
+     0.6725802997244879,
+     3000.0
+    ],
+    "10": [
+     0.4750554327831776,
+     0.7062130175738015,
+     0.6675994754972944,
+     0.6736158357371209,
+     3000.0
+    ],
+    "20": [
+     0.47567804283089316,
+     0.706168175685177,
+     0.6672273348970105,
+     0.6722271583694072,
+     1000.0
+    ],
+    "50": [
+     0.4754331454550959,
+     0.7059481641008112,
+     0.6674672780605146,
+     0.6733058800942369,
+     3000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.49706861104176436,
+    "F1 NO": 0.6576171352074967,
+    "F1 >30": 0.46599035423249624,
+    "F2 <30": 0.3675983436853002,
+    "recall <30": 0.4334716796875,
+    "precision <30": 0.228624774658769,
+    "ROC-AUC NO": 0.7181627124887744,
+    "ROC-AUC >30": 0.6840919514630687,
+    "ROC-AUC <30": 0.7032064246052689
+   },
+   "pairs": {
+    "<30 against NO": 0.7451110700157338,
+    "<30 against >30": 0.6394636659766195,
+    ">30 against NO": 0.7071071274817666
+   },
+   "largest and smallest group": [
+    0.381961126883599,
+    0.026738916794059837
+   ],
+   "additive": {
+    "NO": 0.7063428925619993,
+    ">30": 0.6669918632075472,
+    "<30": 0.6854961035029916
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7179866924577332,
+    ">30": 0.6776652253668763,
+    "<30": 0.6942756744692397
+   },
+   "kernel alone": {
+    "NO": 0.7187613483824468,
+    ">30": 0.678955522798742,
+    "<30": 0.6949448572992685
+   },
+   "groups against other groups (1 same, 0 chance)": {
+    "destination": 0.03563667559345065,
+    "look-alikes": 0.03556105355658859,
+    "the kernel's score": 0.08759552247580502
+   },
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "5 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0047048452296337695,
+      0.005805686582809111,
+      0.0038588695057860667
+     ],
+     "over the additive model: levels only": [
+      0.005023127212515188,
+      0.005530607966456991,
+      0.002561094850761725
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.0005449500441089272,
+      0.000498781446540919,
+      0.00026515864497411723
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.0001012366788923913,
+      0.0002866090146750322,
+      -0.00013778790277896302
+     ]
+    },
+    "5 groups by effects, handed to the wrong patients": {
+     "over the additive model: levels and weights, penalty 3000": [
+      -0.000487393253303936,
+      -0.00014882075471700507,
+      -0.0014895641603694942
+     ]
+    },
+    "5 groups by effects, other start 1": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.00545123804980574,
+      0.006110023584905533,
+      0.004744687367839839
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.4359756864312098
+    },
+    "5 groups by effects, other start 2": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005118252302127924,
+      0.006149410377358389,
+      0.0037182977066444467
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.4834384539042444
+    },
+    "5 groups by effects, other start 3": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005491922060795296,
+      0.006176650943396256,
+      0.004615191285410658
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.4368151275283403
+    },
+    "5 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0039392308620015415,
+      0.004512473794549221,
+      0.0028751662554883373
+     ],
+     "over the additive model: levels only": [
+      -0.00026965290582825485,
+      0.0004704402515722794,
+      0.0006098529096928429
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00013963183977927507,
+      0.0005477070230607284,
+      -0.00020690636193942957
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.0004089372238638145,
+      -0.00018021488469610603,
+      -8.92942241993433e-05
+     ]
+    },
+    "5 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0012439600721004807,
+      0.0016816430817609973,
+      -0.001211413999035349
+     ],
+     "over the additive model: levels only": [
+      -0.0002685624065645875,
+      -5.255503144663276e-05,
+      -0.0005607904780923212
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.00015046493136505745,
+      -5.424528301889442e-05,
+      -0.0023692754110467007
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -3.98211983851926e-05,
+      -3.1315513626672953e-06,
+      -0.0004560501192346633
+     ]
+    },
+    "5 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.004856208924128302,
+      0.005421501572326903,
+      0.002375651431749115
+     ],
+     "over the additive model: levels only": [
+      0.005567370229628943,
+      0.006077948113207499,
+      0.005179094937930673
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.0003633040239087171,
+      -0.0002613600628931234,
+      -0.0014837568926878708
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -1.6117818786742788e-05,
+      0.000275393081760944,
+      0.0001092305142821326
+     ]
+    },
+    "20 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.007131745349104546,
+      0.007498833857442322,
+      0.007427345693114984
+     ],
+     "over the additive model: levels only": [
+      0.007905868007694772,
+      0.007808411949685401,
+      0.00850288758901896
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00017443194814836804,
+      0.0007613862683437667,
+      0.002217897304517713
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0007135100731454624,
+      0.0009764544025157029,
+      0.003089316734845249
+     ]
+    },
+    "20 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005499483654590409,
+      0.006188849580712752,
+      0.0014764229721622169
+     ],
+     "over the additive model: levels only": [
+      0.002697355920361244,
+      0.003709014675052358,
+      0.0006171568958491802
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00010652140609312966,
+      0.0004529743186582058,
+      -0.0015570362292082196
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -2.9874886420366842e-05,
+      0.00023153825995803068,
+      -0.00038513559790420704
+     ]
+    },
+    "20 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.002581367542638713,
+      0.0023671776729560223,
+      0.0005054418288991114
+     ],
+     "over the additive model: levels only": [
+      5.303900814135343e-05,
+      8.484014675047558e-05,
+      -0.0003032351629698171
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -7.385436221740704e-05,
+      -0.0004919418238994444,
+      -0.0013999406581058915
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -1.9772788846239564e-06,
+      -8.913784067077213e-05,
+      -0.00035879335274990876
+     ]
+    },
+    "20 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005286009436102135,
+      0.005830529350104863,
+      0.001964502866754758
+     ],
+     "over the additive model: levels only": [
+      0.008484479726875604,
+      0.009167832809224286,
+      0.0063206121841984375
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.00014111779481962294,
+      -0.0001827306079665858,
+      -0.0009135370882047411
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      2.3164121720986586e-05,
+      0.00035454664570233607,
+      0.0005514210204410341
+     ]
+    },
+    "6 groups by kind of destination": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0035463635228906165,
+      0.0029693265199161045,
+      0.004767227948068498
+     ],
+     "over the additive model: levels only": [
+      0.0009124363124463075,
+      0.00044156184486365824,
+      0.00037223388465279506
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0002407127330625869,
+      0.00023250786163520054,
+      0.000995916473051195
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      4.193029586230246e-05,
+      5.072064989508629e-05,
+      -0.0004079455874584914
+     ]
+    }
+   }
+  },
+  "fold 2": {
+   "chosen k": 50,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.5295904196633785,
+    4.263114515168816
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by k": {
+    "2": [
+     0.4784829268389232,
+     0.7051746655082155,
+     0.6681717731641945,
+     0.6727733359604386,
+     3000.0
+    ],
+    "5": [
+     0.4786311873053167,
+     0.7053607390549107,
+     0.6681721078067346,
+     0.6747464484306105,
+     3000.0
+    ],
+    "10": [
+     0.4784921444961934,
+     0.7062181608630742,
+     0.6692205223802862,
+     0.6760934409082152,
+     3000.0
+    ],
+    "20": [
+     0.4787705929475298,
+     0.7060039034929293,
+     0.6693982758035234,
+     0.6764195038284079,
+     3000.0
+    ],
+    "50": [
+     0.4788769794918288,
+     0.7055338957972626,
+     0.668877362859304,
+     0.6751341395379056,
+     3000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.5056864792357799,
+    "F1 NO": 0.6527591950413675,
+    "F1 >30": 0.4899545824160568,
+    "F2 <30": 0.37434566024991556,
+    "recall <30": 0.433459611389466,
+    "precision <30": 0.24221524173723027,
+    "ROC-AUC NO": 0.7220082426570142,
+    "ROC-AUC >30": 0.6900467080606365,
+    "ROC-AUC <30": 0.7131964362665
+   },
+   "pairs": {
+    "<30 against NO": 0.7491993095451898,
+    "<30 against >30": 0.6288107337943157,
+    ">30 against NO": 0.7063700989580933
+   },
+   "largest and smallest group": [
+    0.050568623970947614,
+    0.0002457438529905662
+   ],
+   "additive": {
+    "NO": 0.7038343773530863,
+    ">30": 0.6615345199771544,
+    "<30": 0.6851415695741593
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7186887348516368,
+    ">30": 0.6755473204051249,
+    "<30": 0.6924682805987364
+   },
+   "kernel alone": {
+    "NO": 0.721028523603737,
+    ">30": 0.6781940408169838,
+    "<30": 0.6915775129463296
+   },
+   "groups against other groups (1 same, 0 chance)": {
+    "destination": 0.02663934643262463,
+    "look-alikes": 0.02218331677602614,
+    "the kernel's score": 0.02444809095853252
+   },
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "20 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0087750538671717,
+      0.009309769332134454,
+      0.004008804457398152
+     ],
+     "over the additive model: levels only": [
+      0.009961671867871447,
+      0.010434802453636594,
+      0.00484733697633799
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0008442052239988618,
+      0.001527039798294938,
+      0.0001905308888819901
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0007530235021874221,
+      0.0016112552040231654,
+      9.222695934618663e-05
+     ]
+    },
+    "20 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.00826669633590349,
+      0.007656099260566873,
+      0.0022295033328011415
+     ],
+     "over the additive model: levels only": [
+      0.00557999850186941,
+      0.004832733015910473,
+      0.001466396737977771
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0008831532722531898,
+      0.0006348767169067626,
+      -0.0010002871666304758
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.00039493344846430745,
+      0.00025264621718457114,
+      -0.0007816949742264212
+     ]
+    },
+    "20 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0028896892737386715,
+      0.0026934421203448355,
+      0.0003022994778572041
+     ],
+     "over the additive model: levels only": [
+      -0.00033344408275226556,
+      4.2532505081238625e-05,
+      -0.00033953581480250516
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      4.429338984768272e-05,
+      -0.00020250648470399035,
+      -0.0012975225026631287
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.00037211709105877677,
+      -0.00017733205176384548,
+      -0.00029598419511123186
+     ]
+    },
+    "20 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.00622134382700823,
+      0.005853447783677246,
+      0.003101816656617795
+     ],
+     "over the additive model: levels only": [
+      0.011143410899063011,
+      0.010874596921514379,
+      0.004419744671927073
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.0005852969670890884,
+      -0.000740410658525481,
+      0.00022895878860962338
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0004073939539236404,
+      0.0005753521231327552,
+      7.542592411646787e-05
+     ]
+    },
+    "50 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.007852785131043927,
+      0.007671169936153577,
+      0.00400728521485072
+     ],
+     "over the additive model: levels only": [
+      0.01028960319340999,
+      0.010689749138213522,
+      0.003401524485423635
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0005907977660440933,
+      0.0005718622095319814,
+      0.00018373898102319597
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0009219339048870401,
+      0.0014872783107542364,
+      -0.0007581020311377973
+     ]
+    },
+    "50 groups by effects, handed to the wrong patients": {
+     "over the additive model: levels and weights, penalty 3000": [
+      -0.001207640619315331,
+      -0.0013190174201848093,
+      -0.0032487661367390785
+     ]
+    },
+    "50 groups by effects, other start 1": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.00806545080195431,
+      0.00812726373833883,
+      0.0030370552194024514
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.48382764504195247
+    },
+    "50 groups by effects, other start 2": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.007750577894805155,
+      0.007783762129998428,
+      0.0038774942387939104
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.4079576374724219
+    },
+    "50 groups by effects, other start 3": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0075582532217700615,
+      0.00767924771370132,
+      0.0032503747464950328
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.48908029711652695
+    },
+    "50 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0069269528338536945,
+      0.006913701834748043,
+      0.002570647757359712
+     ],
+     "over the additive model: levels only": [
+      0.005038193721301987,
+      0.005007346333483653,
+      0.0030538264655626257
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0005750367812117352,
+      0.000702426804878753,
+      -0.00016795077415832083
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -9.042835151962247e-05,
+      0.00019891200440347312,
+      0.0002432873310661554
+     ]
+    },
+    "50 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0023120695086696896,
+      0.0023495353160433163,
+      -0.0009048429877722697
+     ],
+     "over the additive model: levels only": [
+      0.0008396252109555968,
+      0.001202634683477477,
+      -0.001293322243855699
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.00018272219138049106,
+      -0.00036560439447830273,
+      -0.0020903287998341735
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      2.5686339468977692e-05,
+      0.0001543012361664431,
+      -0.0012649034714989904
+     ]
+    },
+    "50 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.004499091507177755,
+      0.003959222019571884,
+      0.0014144446006716382
+     ],
+     "over the additive model: levels only": [
+      0.00952216998961164,
+      0.008984109416921293,
+      0.003973861878808549
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -2.4024141523804055e-05,
+      -0.0005425573919559668,
+      -8.57329421829478e-05
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0004137916222736182,
+      3.875503305661443e-05,
+      -1.1111322944512558e-05
+     ]
+    },
+    "6 groups by kind of destination": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0037245670560308586,
+      0.003167717457431274,
+      0.0025777971340532613
+     ],
+     "over the additive model: levels only": [
+      0.0007971973094492713,
+      0.0002265698964599716,
+      0.0013009780347316147
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.0004176541398007716,
+      -0.000264135483308392,
+      -0.0009868522962607207
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -6.780332625133667e-06,
+      -7.564093635725744e-05,
+      0.00021227690965819335
+     ]
+    }
+   }
+  },
+  "fold 3": {
+   "chosen k": 10,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.4918246976412701,
+    4.157857842756006
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by k": {
+    "2": [
+     0.47823836291914734,
+     0.7074472676259485,
+     0.6676609632115128,
+     0.6779360058258126,
+     3000.0
+    ],
+    "5": [
+     0.48085480774706335,
+     0.7089480582365092,
+     0.6693505713094454,
+     0.6789644312644569,
+     3000.0
+    ],
+    "10": [
+     0.48224609186352657,
+     0.7090544332758961,
+     0.6705750355764297,
+     0.6798948143894262,
+     3000.0
+    ],
+    "20": [
+     0.48188653416164207,
+     0.7085712732825256,
+     0.6695595321623258,
+     0.6818261906582358,
+     3000.0
+    ],
+    "50": [
+     0.48088799733273674,
+     0.7082055885737171,
+     0.6689976955253952,
+     0.680215622594313,
+     3000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.501151087637633,
+    "F1 NO": 0.656356183593118,
+    "F1 >30": 0.47711955311785303,
+    "F2 <30": 0.36997752620192814,
+    "recall <30": 0.4294246708922477,
+    "precision <30": 0.23812098681987157,
+    "ROC-AUC NO": 0.7225462459422245,
+    "ROC-AUC >30": 0.6875980260171972,
+    "ROC-AUC <30": 0.7131820115735628
+   },
+   "pairs": {
+    "<30 against NO": 0.7253623485411531,
+    "<30 against >30": 0.6184937798303224,
+    ">30 against NO": 0.7051583673763434
+   },
+   "largest and smallest group": [
+    0.18358213028409245,
+    0.008910296646016974
+   ],
+   "additive": {
+    "NO": 0.698021887984596,
+    ">30": 0.6634397242416606,
+    "<30": 0.658499770809583
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7099224820470759,
+    ">30": 0.6746682236495148,
+    "<30": 0.6673471475871192
+   },
+   "kernel alone": {
+    "NO": 0.7106943441809798,
+    ">30": 0.6752422121734232,
+    "<30": 0.6678385195486138
+   },
+   "groups against other groups (1 same, 0 chance)": {
+    "destination": 0.047374246975828566,
+    "look-alikes": 0.015608105841878129,
+    "the kernel's score": 0.06636923442349528
+   },
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "10 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.008120036988537471,
+      0.008469391964738726,
+      0.00784227722296782
+     ],
+     "over the additive model: levels only": [
+      0.006751530309302534,
+      0.007487759650057213,
+      0.008669043915920827
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0006215580521474751,
+      0.0010053864634461673,
+      0.0022603592290887375
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.00016149623589167827,
+      0.0006539485622828467,
+      0.0026590848737277906
+     ]
+    },
+    "10 groups by effects, handed to the wrong patients": {
+     "over the additive model: levels and weights, penalty 3000": [
+      -0.001250313206095588,
+      -0.001183608270963421,
+      -0.0016801974478304338
+     ]
+    },
+    "10 groups by effects, other start 1": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0073040370358292694,
+      0.007311456042606079,
+      0.008163631894701262
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.5123458555255249
+    },
+    "10 groups by effects, other start 2": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.008028252913991119,
+      0.008033960549719277,
+      0.008575553990326612
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.8586111698251291
+    },
+    "10 groups by effects, other start 3": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.007642925610587548,
+      0.008295505814905235,
+      0.006855194740750248
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.45739766160259826
+    },
+    "10 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005745702290910648,
+      0.004081798357232436,
+      0.002561376904439139
+     ],
+     "over the additive model: levels only": [
+      0.0018144866869597154,
+      0.0016976464736256913,
+      0.0013730937380068697
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00031812631781169554,
+      -0.0008166539706345732,
+      -0.0011338101450095728
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.0004692053796450102,
+      -0.0005210146700261875,
+      -1.2654131082534548e-05
+     ]
+    },
+    "10 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0019346987128577853,
+      0.001497247120137879,
+      0.00016206326450907138
+     ],
+     "over the additive model: levels only": [
+      -0.0002725767135958179,
+      -0.00017513429371218692,
+      0.00023316742964041293
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.000286418218226836,
+      -0.0009372115309576046,
+      -0.001461401495633896
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -7.003657161031018e-05,
+      3.63669711174186e-05,
+      0.00023940410853129368
+     ]
+    },
+    "10 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.00659747147911105,
+      0.0069310874801709055,
+      0.0019909467525612845
+     ],
+     "over the additive model: levels only": [
+      0.008219594894243731,
+      0.008272001294916342,
+      0.0052842446246004204
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00013419771286915516,
+      0.00017019427162401346,
+      -0.0018737453956285677
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      8.953723308269268e-05,
+      0.0006086080935956417,
+      -0.00012506499553388561
+     ]
+    },
+    "20 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.006596293990001834,
+      0.005945658180426916,
+      0.006230894145120347
+     ],
+     "over the additive model: levels only": [
+      0.006871321803376018,
+      0.006256301484292681,
+      0.00688511272209591
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.00025079316507459204,
+      -0.0005121200025961503,
+      0.0006737119646197387
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.00014915663063463924,
+      -0.00014584889681157343,
+      0.0008461094361796873
+     ]
+    },
+    "20 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0065444484236100164,
+      0.005422409989775612,
+      0.0033148400237632547
+     ],
+     "over the additive model: levels only": [
+      0.0034692433716915216,
+      0.003985244574449931,
+      0.0014938804320795418
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0005355292560025315,
+      -0.0004064876153908603,
+      -0.0005672666191071096
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      1.435815801587026e-05,
+      0.00020355255907600345,
+      -0.0007053171634426869
+     ]
+    },
+    "20 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.002881508093447227,
+      0.0024556639586761353,
+      0.000581818869852313
+     ],
+     "over the additive model: levels only": [
+      2.6421413788058068e-05,
+      -7.478352586720582e-05,
+      -0.0002990894268045663
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0002955737968109995,
+      -0.0001297281332417466,
+      -0.0011422763612816134
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.00014680165241609533,
+      -0.00032008978227371365,
+      -0.00023843998425820967
+     ]
+    },
+    "20 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005832295801220355,
+      0.005103318722604833,
+      0.003209599833592147
+     ],
+     "over the additive model: levels only": [
+      0.008521092182186107,
+      0.008944553770169672,
+      0.006691384000996448
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00013321246687980626,
+      -0.0005477512257429096,
+      1.6088823805326946e-05
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      2.2648642560518795e-05,
+      0.0002404319261014587,
+      0.0011871985266254104
+     ]
+    },
+    "6 groups by kind of destination": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.004494980568185536,
+      0.003004348007738966,
+      0.005958318135822371
+     ],
+     "over the additive model: levels only": [
+      0.0006551645525411098,
+      4.758712766894657e-05,
+      0.0010654477082796543
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0003978351213905773,
+      0.00034509207491706384,
+      0.0008039892570043117
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      1.971693498237226e-05,
+      -5.17125716467115e-05,
+      -4.0071415095099816e-05
+     ]
+    }
+   }
+  },
+  "fold 4": {
+   "chosen k": 10,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.4918246976412701,
+    4.0551999668446745
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by k": {
+    "2": [
+     0.4795509866213809,
+     0.7068536447804631,
+     0.6683841968411643,
+     0.6749477787134833,
+     3000.0
+    ],
+    "5": [
+     0.4815516475566726,
+     0.7074180616910906,
+     0.6690887151895156,
+     0.673313519406348,
+     300.0
+    ],
+    "10": [
+     0.48276048213708145,
+     0.7081414385465103,
+     0.670421390332569,
+     0.6788982464438569,
+     3000.0
+    ],
+    "20": [
+     0.4803652304963523,
+     0.7076314520484165,
+     0.6695999934095218,
+     0.6783143815493455,
+     3000.0
+    ],
+    "50": [
+     0.4813218023286738,
+     0.7082242246891266,
+     0.6694278650964021,
+     0.6765832463696699,
+     1000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.502145655237778,
+    "F1 NO": 0.6575781228972088,
+    "F1 >30": 0.48869118228548836,
+    "F2 <30": 0.3601676605306369,
+    "recall <30": 0.4064862228724701,
+    "precision <30": 0.24740279014544375,
+    "ROC-AUC NO": 0.7213138516628657,
+    "ROC-AUC >30": 0.6877789065642125,
+    "ROC-AUC <30": 0.7090844824451799
+   },
+   "pairs": {
+    "<30 against NO": 0.7370015785237456,
+    "<30 against >30": 0.625806192816289,
+    ">30 against NO": 0.7065339878222967
+   },
+   "largest and smallest group": [
+    0.1821456837968396,
+    0.007914631150896537
+   ],
+   "additive": {
+    "NO": 0.7010753521031199,
+    ">30": 0.6636230306044546,
+    "<30": 0.6701018185258939
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7124333053651482,
+    ">30": 0.6746004376794842,
+    "<30": 0.6794588988012045
+   },
+   "kernel alone": {
+    "NO": 0.7133131984015504,
+    ">30": 0.6765730135390664,
+    "<30": 0.6816409113792756
+   },
+   "groups against other groups (1 same, 0 chance)": {
+    "destination": 0.05136922188026365,
+    "look-alikes": 0.025090533803720644,
+    "the kernel's score": 0.06592278220528584
+   },
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "10 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.007790178327502506,
+      0.008878531064323347,
+      0.0071025521383708545
+     ],
+     "over the additive model: levels only": [
+      0.007158402362152705,
+      0.007898232890153012,
+      0.005006146743201212
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0009643439863419312,
+      0.0013951896741943859,
+      0.0026987103877553764
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0005567217972554106,
+      0.0008993888834495367,
+      0.0013243005340901615
+     ]
+    },
+    "10 groups by effects, handed to the wrong patients": {
+     "over the additive model: levels and weights, penalty 3000": [
+      -0.0012040009515668082,
+      -0.0008642446077299359,
+      -0.0011356908609508887
+     ]
+    },
+    "10 groups by effects, other start 1": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0075529831389911095,
+      0.007571786285729409,
+      0.007327607688990767
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.6571070179157746
+    },
+    "10 groups by effects, other start 2": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.007736727751152639,
+      0.008693436128436094,
+      0.0066658938094134035
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.9471417296841032
+    },
+    "10 groups by effects, other start 3": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0077764043865737875,
+      0.007479166612512578,
+      0.0066413959198433625
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.6715369712529848
+    },
+    "10 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0052130583684857346,
+      0.004338946151171363,
+      0.005521023763795596
+     ],
+     "over the additive model: levels only": [
+      0.0018560475466353754,
+      0.000601824388320793,
+      0.002032301580938589
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0005157242084756763,
+      -7.703646242884776e-05,
+      0.0006218972851042004
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -7.008257999963075e-05,
+      -0.0005079969178063415,
+      -0.00019535110712398662
+     ]
+    },
+    "10 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0029781253726438583,
+      0.0029753036172661673,
+      0.002394322605063559
+     ],
+     "over the additive model: levels only": [
+      -0.00034487690455953235,
+      -0.00020465600081887025,
+      -8.944438304914204e-05
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00046880634691670586,
+      2.0847631618470253e-05,
+      0.0003017995535726792
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      7.763603147659115e-05,
+      -2.9709187879367605e-05,
+      0.00030532074900224693
+     ]
+    },
+    "10 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.006073551403519062,
+      0.005839896858311655,
+      0.004078477273783299
+     ],
+     "over the additive model: levels only": [
+      0.0070936035955869725,
+      0.0073892907396788665,
+      0.0047034744146932095
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.00013380056654488381,
+      -0.0006009710532735024,
+      3.3045064800840684e-05
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0001067690573640645,
+      0.00027885676524419534,
+      -0.00046711516463904257
+     ]
+    },
+    "20 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.006427254678246452,
+      0.006664533591612676,
+      0.006770747184428161
+     ],
+     "over the additive model: levels only": [
+      0.0073982754833819,
+      0.007737175746138303,
+      0.00690048969294943
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -6.081188915674218e-05,
+      -5.483662296612568e-05,
+      0.0016325104690858572
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0004830366171872935,
+      0.0005306956300661358,
+      0.001940178681707816
+     ]
+    },
+    "20 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005635571304521747,
+      0.005664910660677869,
+      0.004312982870257054
+     ],
+     "over the additive model: levels only": [
+      0.002812585899495401,
+      0.002037698451926695,
+      0.003995262698032742
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0003519740266945126,
+      0.00016210740253452816,
+      -9.453055422525836e-05
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -1.3485732923257387e-05,
+      -0.0003689952027078336,
+      0.0004095120188933876
+     ]
+    },
+    "20 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0027947890551568433,
+      0.0030782158239771595,
+      0.002176038584115969
+     ],
+     "over the additive model: levels only": [
+      0.00037643568115985904,
+      0.001038062392760386,
+      -1.905057014472966e-05
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00013441300855654426,
+      8.799853572971639e-05,
+      0.00020431962197897668
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0002097193586555468,
+      0.00022795861172741905,
+      0.0003491701655914392
+     ]
+    },
+    "20 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005148595844592929,
+      0.005864262855971525,
+      0.0015754490457139392
+     ],
+     "over the additive model: levels only": [
+      0.007980359585119778,
+      0.008902450702112152,
+      0.00506239558301258
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.0003675492676574743,
+      -0.0003416622247294221,
+      -0.0017606278104858042
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.00018771948090379187,
+      0.0003091829800040413,
+      -0.0007138396102103206
+     ]
+    },
+    "6 groups by kind of destination": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.003755746597434273,
+      0.003304546534998787,
+      0.0035994141212336572
+     ],
+     "over the additive model: levels only": [
+      -1.4050140267229949e-05,
+      9.580983347068361e-05,
+      -0.000485022098661414
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00023920063588289686,
+      0.0003608556991793188,
+      -0.0005490356258301965
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -6.637190192904097e-05,
+      4.31918816279353e-06,
+      -0.0006354102487613478
+     ]
+    }
+   }
+  },
+  "fold 5": {
+   "chosen k": 10,
+   "chosen penalty": 3000.0,
+   "chosen factors": [
+    1.0,
+    1.4549914146182013,
+    4.157857842756006
+   ],
+   "inner: urgency, ROC-AUC NO, >30, <30, best penalty by k": {
+    "2": [
+     0.4792807942430195,
+     0.706164866085492,
+     0.6673742458717092,
+     0.6734520468726577,
+     10000.0
+    ],
+    "5": [
+     0.48053542941261074,
+     0.7063933157049871,
+     0.6676078389432132,
+     0.6731129452241724,
+     1000.0
+    ],
+    "10": [
+     0.4812536034007604,
+     0.7076497050474303,
+     0.6684756902952336,
+     0.6765639889379875,
+     3000.0
+    ],
+    "20": [
+     0.48112083246483445,
+     0.7069838938592694,
+     0.6682368491288567,
+     0.6761839689189657,
+     3000.0
+    ],
+    "50": [
+     0.4802873030450945,
+     0.7067382973465544,
+     0.6677529354516056,
+     0.6741258515338181,
+     1000.0
+    ]
+   },
+   "training": {
+    "urgency": 0.5013437715843786,
+    "F1 NO": 0.6620103168361703,
+    "F1 >30": 0.46965951347196544,
+    "F2 <30": 0.3723614844450001,
+    "recall <30": 0.4359068179046225,
+    "precision <30": 0.23520895031260283,
+    "ROC-AUC NO": 0.721204409951002,
+    "ROC-AUC >30": 0.6874586648003016,
+    "ROC-AUC <30": 0.7088006162333217
+   },
+   "pairs": {
+    "<30 against NO": 0.7409496995023505,
+    "<30 against >30": 0.6286432695584843,
+    ">30 against NO": 0.7087625545824114
+   },
+   "largest and smallest group": [
+    0.15300844739822864,
+    0.015693873930428374
+   ],
+   "additive": {
+    "NO": 0.7025426255067513,
+    ">30": 0.6658686815917764,
+    "<30": 0.6769881078968311
+   },
+   "additive with the kernel's score": {
+    "NO": 0.7139257742664701,
+    ">30": 0.6772281543203,
+    "<30": 0.6856053845291241
+   },
+   "kernel alone": {
+    "NO": 0.71512101664837,
+    ">30": 0.6776986118314369,
+    "<30": 0.6870028956525428
+   },
+   "groups against other groups (1 same, 0 chance)": {
+    "destination": 0.025243814851988563,
+    "look-alikes": 0.021040281785894503,
+    "the kernel's score": 0.06123407178674472
+   },
+   "gain in ROC-AUC (NO, >30, <30)": {
+    "10 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.008527759831528758,
+      0.008762730473555802,
+      0.0039047499542971265
+     ],
+     "over the additive model: levels only": [
+      0.007903502818536134,
+      0.007953419666906103,
+      0.0056340946620691
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.001202173636706605,
+      0.0009701676944540161,
+      -0.0009173011874075154
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0006946857631318082,
+      0.0005984920870866217,
+      0.00034020191443362435
+     ]
+    },
+    "10 groups by effects, handed to the wrong patients": {
+     "over the additive model: levels and weights, penalty 3000": [
+      -0.00011316848757036979,
+      -0.0002643239436455058,
+      -0.0015002597938307272
+     ]
+    },
+    "10 groups by effects, other start 1": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.008219844087694161,
+      0.008934676866964475,
+      0.005158286738110807
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.48850775865830026
+    },
+    "10 groups by effects, other start 2": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.007847860745317847,
+      0.009184315417981037,
+      0.0037572750385542752
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.5232186759501181
+    },
+    "10 groups by effects, other start 3": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.008117045477445073,
+      0.008643619996790752,
+      0.004944646426185195
+     ],
+     "same groups as the first start (1 same, 0 chance)": 0.48828057242990436
+    },
+    "10 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005609095448203538,
+      0.004939029570094511,
+      0.004302283192943679
+     ],
+     "over the additive model: levels only": [
+      0.002602671177179161,
+      0.0015079365360586294,
+      0.0038276771835391576
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      1.6875054992371297e-05,
+      -0.000169216668952199,
+      -0.0006290820774227379
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.00015840467694905325,
+      -0.0004990277522030073,
+      0.0007598503808686763
+     ]
+    },
+    "10 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0025644082502119803,
+      0.0030192852276879067,
+      0.0020778698804899687
+     ],
+     "over the additive model: levels only": [
+      -0.00015943686381214572,
+      0.00032259306185145054,
+      -6.114740292106902e-05
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -9.39530088769347e-05,
+      0.00020672413287847746,
+      -0.00017710210949228866
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      2.6500797598472126e-05,
+      0.00022222319337428242,
+      -0.0001533342491922829
+     ]
+    },
+    "10 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005833296036581226,
+      0.005484711987888136,
+      0.005227426872814189
+     ],
+     "over the additive model: levels only": [
+      0.007459950519602243,
+      0.006949038551019249,
+      0.005074182767213498
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -9.776969983532613e-05,
+      -0.00026818230417524624,
+      0.0010708457716466224
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.00017146304098314413,
+      -0.00023353580145824004,
+      0.00018419340535924533
+     ]
+    },
+    "20 groups by effects": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.008423184899701508,
+      0.009387640518964235,
+      0.005483044050529018
+     ],
+     "over the additive model: levels only": [
+      0.008841964713923844,
+      0.010065294615289155,
+      0.00572057241421009
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0014605804176365256,
+      0.0016682422295013488,
+      0.0008882148552071811
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      0.0011653389683056181,
+      0.0017090831069468404,
+      0.000931453731277565
+     ]
+    },
+    "20 groups by strengths": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.005481452340205917,
+      0.0050445832903041055,
+      0.0035216997860231247
+     ],
+     "over the additive model: levels only": [
+      0.0024355169162404433,
+      0.0018243352231820387,
+      0.0029987167158309624
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.0002669043192904397,
+      -8.989717560914379e-06,
+      -0.000408440613221539
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -6.814833730228731e-05,
+      -0.0002820671526126972,
+      0.00011186819708852713
+     ]
+    },
+    "20 groups by look-alikes": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0028243033005722618,
+      0.003404058262976295,
+      0.0023807523480302573
+     ],
+     "over the additive model: levels only": [
+      2.675284322772864e-05,
+      0.00037645262516605715,
+      -0.00011736695617192705
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      0.00011639707206045902,
+      0.0006046995854900317,
+      0.0002880388228017061
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.00011035997912922646,
+      5.2717803566082466e-05,
+      -0.00039035179918789353
+     ]
+    },
+    "20 groups by the kernel's score": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.00497294428194095,
+      0.005912780027897413,
+      0.004383322281728885
+     ],
+     "over the additive model: levels only": [
+      0.007842771824040029,
+      0.007946398500635943,
+      0.006180454970331373
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      -0.00044292818594704464,
+      3.32947641641379e-05,
+      0.00020426537840667613
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -0.0001562082793220565,
+      -0.00024222367448800686,
+      -0.0008394772200532863
+     ]
+    },
+    "6 groups by kind of destination": {
+     "over the additive model: levels and weights, penalty 3000": [
+      0.0036347860271231935,
+      0.0023909236556831637,
+      0.006064950981717776
+     ],
+     "over the additive model: levels only": [
+      0.000312344545607135,
+      -6.50934293472405e-05,
+      0.0007264371562749616
+     ],
+     "over the additive model with the kernel's score: levels and weights, penalty 3000": [
+      6.076700101476096e-05,
+      -0.00036714793939851553,
+      0.0011546192160416524
+     ],
+     "over the additive model with the kernel's score: levels only": [
+      -6.709214609379455e-05,
+      -2.4685633185916878e-05,
+      -0.00016514305968251541
+     ]
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ },
+ "differences": {
+  "kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    0.005343817911720783,
+    0.0028662523861744393,
+    0.010669602297985525,
+    -0.002222242620827708,
+    -0.0056659551508849715
+   ],
+   "recall NO": [
+    -0.01590356564019446,
+    -0.012264342185282828,
+    -0.022382013368442366,
+    0.0254305977710233,
+    0.024106148080623835
+   ],
+   "F1 NO": [
+    -0.006306543391685571,
+    -0.005763399153613458,
+    -0.007614656685168475,
+    0.013644021769248726,
+    0.011380489553846185
+   ],
+   "F2 NO": [
+    -0.012283602612543465,
+    -0.009879031983620723,
+    -0.016844765914535986,
+    0.021124597165246506,
+    0.019449478707564527
+   ],
+   "ROC-AUC NO": [
+    0.002030461694859209,
+    0.004963095857305255,
+    0.006185338275679686,
+    0.0054572185837963305,
+    0.005703456530956497
+   ],
+   "precision >30": [
+    -0.0006398306307819346,
+    0.00027352558486731793,
+    0.005441265256906691,
+    0.004117152252045564,
+    0.007560889072328714
+   ],
+   "recall >30": [
+    -0.0010937500000000044,
+    -0.005144995322731549,
+    0.010488415779586702,
+    0.040037535189239915,
+    -0.009854528390426998
+   ],
+   "F1 >30": [
+    -0.0009007774913554756,
+    -0.002523294606781301,
+    0.008164675293383883,
+    0.023074503725125595,
+    -0.0019739020154943
+   ],
+   "F2 >30": [
+    -0.0010234378593796944,
+    -0.004116519825884568,
+    0.009602615808417425,
+    0.03347350363312862,
+    -0.006878743219830008
+   ],
+   "ROC-AUC >30": [
+    0.0038300969601676726,
+    0.004977727815808741,
+    0.006972144844600847,
+    0.005869172814551904,
+    0.005358672210579507
+   ],
+   "precision <30": [
+    0.0004176463639616601,
+    -0.0019593360052911346,
+    -0.0017519055105541526,
+    0.019209807648400135,
+    0.005706638459573532
+   ],
+   "recall <30": [
+    0.03360935216755967,
+    0.027643064985450994,
+    0.03625673689367953,
+    -0.05482134116495352,
+    -0.008308895405669647
+   ],
+   "F1 <30": [
+    0.008768873758569107,
+    0.005945455260835564,
+    0.008501580544215515,
+    0.001850152250713999,
+    0.0029867983055636427
+   ],
+   "F2 <30": [
+    0.020009502670065737,
+    0.016051331530419932,
+    0.02147210254883558,
+    -0.02331186306171512,
+    -0.0017382002312902878
+   ],
+   "ROC-AUC <30": [
+    0.005832053339693832,
+    0.0037049857369935157,
+    0.007680213958458748,
+    0.007344401082577945,
+    0.0015239976062668692
+   ],
+   "macro-F1": [
+    0.0005205176251760757,
+    -0.0007804128331863613,
+    0.0030171997174769927,
+    0.012856225915029384,
+    0.004131128614638491
+   ],
+   "accuracy": [
+    -0.005184174624829452,
+    -0.00528840911569084,
+    -0.0043708681636890345,
+    0.02157644616813248,
+    0.008628221930974234
+   ],
+   "urgency": [
+    0.004267393929008212,
+    0.002588212590008354,
+    0.007340707052350293,
+    0.004468887477552974,
+    0.002556129102353921
+   ]
+  },
+  "ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": {
+   "precision NO": [
+    -0.0047386569175043025,
+    0.006656201322512434,
+    -8.337225296484174e-05,
+    0.0034609183898823837,
+    -0.00028774349027493873
+   ],
+   "recall NO": [
+    0.0260332252836305,
+    -0.012061625785526053,
+    0.016710552967389103,
+    0.014285714285714346,
+    0.01073635166616016
+   ],
+   "F1 NO": [
+    0.012798291446350474,
+    -0.0039801943845106935,
+    0.009577415578009951,
+    0.009613581734365217,
+    0.005945848315546121
+   ],
+   "F2 NO": [
+    0.021173879180738875,
+    -0.009088156093860489,
+    0.014109944667000218,
+    0.012567736141097519,
+    0.008967917103514855
+   ],
+   "ROC-AUC NO": [
+    0.004269304617140479,
+    0.007852856880595449,
+    0.00811948428956788,
+    0.007202738360329475,
+    0.008527603803281991
+   ],
+   "precision >30": [
+    0.011436866142489677,
+    0.0010492929561091713,
+    0.014563371988758955,
+    0.004425552013224698,
+    0.0070589246957068474
+   ],
+   "recall >30": [
+    -0.013281249999999967,
+    0.011069535391331431,
+    -0.023168440826549785,
+    0.05254926493587736,
+    -0.015172845299546378
+   ],
+   "F1 >30": [
+    -0.0022395330648357636,
+    0.006308865507794137,
+    -0.00482887712494473,
+    0.030173566709780497,
+    -0.005055615777685485
+   ],
+   "F2 >30": [
+    -0.009141219561972724,
+    0.009221604461791488,
+    -0.01595184762753815,
+    0.04396436132361242,
+    -0.011340212842555819
+   ],
+   "ROC-AUC >30": [
+    0.006670165094339597,
+    0.007670843165217378,
+    0.008469654731871001,
+    0.00852647128024775,
+    0.008763084812788091
+   ],
+   "precision <30": [
+    0.006823169842135823,
+    -0.0004959195937617455,
+    0.0009694927026473454,
+    0.01785276073619632,
+    0.004362327233467189
+   ],
+   "recall <30": [
+    0.0009741841207988045,
+    0.012124151309408304,
+    0.02841744243018124,
+    -0.05139500734214392,
+    0.021994134897360684
+   ],
+   "F1 <30": [
+    0.006143230821045287,
+    0.0027942671079254633,
+    0.008361849608703509,
+    0.0013962625903278236,
+    0.00911032354290714
+   ],
+   "F2 <30": [
+    0.004162298979395462,
+    0.00709272299093916,
+    0.01770366508359872,
+    -0.022173601246971375,
+    0.015055996780999226
+   ],
+   "ROC-AUC <30": [
+    0.0059669675430013,
+    0.004007017113224709,
+    0.007841885547481997,
+    0.009563657073846876,
+    0.0039045095713864386
+   ],
+   "macro-F1": [
+    0.005567329734186721,
+    0.001707646077069691,
+    0.004370129353922947,
+    0.013727803678157902,
+    0.0033335186935892214
+   ],
+   "accuracy": [
+    0.00949522510231926,
+    -0.0012539526769164144,
+    0.0040976889034585184,
+    0.020320096138089272,
+    0.002948885976408855
+   ],
+   "urgency": [
+    0.004907019120303335,
+    0.0031404647047408862,
+    0.007484067845554665,
+    0.005871182399058095,
+    0.005315409772953306
+   ]
+  }
+ },
+ "averages": {
+  "validation": {
+   "precision NO": 0.6925173721094433,
+   "recall NO": 0.6102307264220678,
+   "F1 NO": 0.6487464431743422,
+   "F2 NO": 0.625069118007937,
+   "ROC-AUC NO": 0.7097625482035598,
+   "precision >30": 0.4788862170268011,
+   "recall >30": 0.4450857949252578,
+   "F1 >30": 0.46113700320172474,
+   "F2 >30": 0.451320445390742,
+   "ROC-AUC >30": 0.6722090659288348,
+   "precision <30": 0.21701531564246918,
+   "recall <30": 0.3888092359874393,
+   "F1 <30": 0.27831482545986613,
+   "F2 <30": 0.3354024374901011,
+   "ROC-AUC <30": 0.6805886208691463,
+   "macro-F1": 0.4627327572786443,
+   "accuracy": 0.5277923703912493,
+   "urgency": 0.4817619612887227
+  },
+  "training urgency": 0.5014791209474667,
+  "urgency differences": {
+   "kmeans_then_ridge_regression__number_levels_plus_separate_weights_of_components_for_each_cluster__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.004244266030254751,
+   "ridge_regression__all_columns_one_hot_and_scaled_plus_number_levels__squared_error_l2_penalty__no_class_balancing__all_rows__chosen_cutoffs": 0.005343628768522057
+  }
+ },
+ "number_of_models": 107,
+ "margin": 0.014473741225131296
+}
