@@ -1,8 +1,8 @@
 # The final model on the test file
 
-**Used once, on 27 December 2026, when the user asked for it.** It cannot be used again to choose or improve anything.
+**Used for the final model on 27 December 2026, when the user asked for it,** and once more afterwards for one contender (see the note at the end). It cannot be used again to choose or improve anything.
 
-**Model:** `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`. Trained on all 91,589 training rows, with the settings verified before. No other model was scored on the test file.
+**Model:** `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`. Trained on all 91,589 training rows, with the settings verified before. No other model had been scored on the test file when this one was chosen and tested.
 **Script:** `final/final_model_on_the_test_file.py`. Expectations and checks were written in it before the test file was opened. **Numbers:** `final/result_on_the_test_file.json`. **Predictions:** `final/predictions_test.csv`.
 **Rehearsal:** the same script, with fold 1 in the place of the test file, gave urgency 0.5006, as saved for that fold (`final/rehearsal_on_fold_1.json`).
 
@@ -60,3 +60,13 @@ The test file was not split by patient: 4,476 of its rows belong to patients wit
 - **These two rows are not a fair comparison of new and known patients.** A patient with several visits is more likely to be in both files, and having several visits means having returned. So the division selects by the outcome itself: among new patients 76% are NO, against 54% in the whole file. That changes every score that depends on class shares, such as urgency.
 - The overlap could have raised the result on all rows, but that result is not above cross-validation, where no patient is shared. How much it helped, if at all, cannot be told from this.
 - For patients never seen before, cross-validation remains the better estimate, because its folds keep patients apart without selecting by outcome.
+
+## Note: the closest contender was scored afterwards
+After the result above, the user asked to score `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` too. It did better than the final model, by more than the 0.001 seen in cross-validation:
+
+| Score | Contender | Final model | Difference | 95% interval |
+|---|---|---|---|---|
+| Urgency score | 0.489 | 0.484 | +0.005 | -0.001 to +0.011 |
+| ROC-AUC `<30` | 0.682 | 0.675 | +0.007 | +0.002 to +0.012 |
+
+It ranks `<30` better, as on all 5 folds; its lead in urgency is not clear. **The final model stays the same,** because it is simpler: it does not combine three different methods. The test file was not used to choose between them. The run was made outside the project, so its script and predictions are not kept here.

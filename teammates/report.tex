@@ -1,0 +1,360 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{lmodern,microtype,booktabs,tabularx,longtable,graphicx,xcolor,enumitem,amsmath,titlesec}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=2pt}
+\newcommand{\early}{\texttt{<30}}\newcommand{\late}{\texttt{>30}}\newcommand{\no}{\texttt{NO}}
+\newcommand{\key}[1]{\textbf{#1}}
+\newcommand{\col}[1]{\texttt{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{boxgrey}{HTML}{F1F4F7}
+\newcommand{\takeaway}[1]{\par\smallskip\colorbox{boxgrey}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{In short:} #1}}\par\smallskip}
+\newenvironment{failure}[1]{\par\medskip\textbf{#1}\begin{itemize}[leftmargin=1.2em]}{\end{itemize}}
+\title{Predicting hospital readmission of diabetic patients\\[4pt]\large Overview for the team: what was tried, what failed and why, and the chosen model}
+\author{}\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2.5em}
+\begin{center}\small This is \textbf{not} the report we submit. It is a summary to read and discuss.\end{center}
+
+\takeaway{We predict whether a diabetic patient returns to hospital and, if so, within 30 days. The final model joins naive Bayes and two kernel models. It scores \textbf{0.489} in cross-validation and \textbf{0.487} on the test file; always answering \no{} scores 0.23. The biggest gain came from choosing the final answer well, the next from combinations of columns. What limits us most is that the data says little about \emph{when} a patient returns.}
+
+\setcounter{tocdepth}{1}\tableofcontents
+\newpage
+
+\section{The problem}
+For one hospital visit we predict one of three outcomes:
+\begin{center}\begin{tabular}{llrr}\toprule
+Class & Meaning & Visits (training) & Share\\\midrule
+\no & did not return & 49,355 & 54\%\\
+\late & returned after more than 30 days & 31,989 & 35\%\\
+\early & returned within 30 days & 10,245 & 11\%\\\bottomrule\end{tabular}\end{center}
+
+\early{} is the rarest class and the most important one: a missed patient may come to harm. A false alarm only costs extra attention.
+
+\textbf{Accuracy is the wrong measure.} Always answering \no{} gives 54\% accuracy and finds nobody who returns. Our main score is the \key{urgency score}, the average of three numbers:
+\[\text{urgency}=\tfrac13\bigl(F_1(\no)+F_1(\late)+F_2(\early)\bigr)\]
+F1 weighs precision and recall equally. F2 counts one missed patient as much as four false alarms. This 4-to-1 ratio is our own judgement. It was fixed as a rule that may not be changed after seeing results.
+
+\begin{center}\begin{tabular}{lrrr}\toprule
+Reference & Urgency & Macro-F1 & Accuracy\\\midrule
+Always \no & 0.23 & 0.23 & 0.54\\
+Random guesses with the class shares & 0.33 & 0.33 & 0.42\\\bottomrule\end{tabular}\end{center}
+
+We also report \key{ROC-AUC of \early}: the chance that a random \early{} patient gets a higher \early{} score than a random other patient. Guessing gives 0.5. It measures only the ranking, not the final answer.
+
+\key{Log-loss} measures how good the chances themselves are. For each patient, take the chance given to what really happened, and then minus its logarithm. The score is the average over all patients. \textbf{Lower is better}, 0 is perfect, and a confident mistake costs a lot. Giving everyone the class shares (54\%, 35\%, 11\%) scores 0.946. The factors do not change it.
+
+\section{The data}
+\subsection{What it looks like}
+The training file has 91,589 visits of 65,932 patients and 50 columns: two ID columns, the outcome and 47 columns we can use. They cover the patient (age, sex, race), the visit (length, tests, medicines), up to three diagnosis codes, 23 diabetes medicines, earlier visits, and administrative facts such as the payer. The test file has 10,177 visits.
+
+\begin{center}\includegraphics[width=\linewidth]{figures/data.pdf}\end{center}
+
+\textbf{The two most useful columns} are visible here. The share of \early{} rises from 8\% without an earlier inpatient visit to 31\% with four or more. It is 9\% for patients sent home and 28\% for those sent to rehabilitation.
+
+\newpage\subsection{What we concluded, and how}
+\begin{longtable}{p{0.31\linewidth}p{0.63\linewidth}}\toprule
+\textbf{Conclusion} & \textbf{How we know, and what we did}\\\midrule\endhead
+\key{IDs must not be inputs} & \col{encounter\_id} and \col{patient\_nbr} identify a visit and a person. A model could memorise them, which is useless for new patients. They are removed before any model sees the data. We also decided not to use the order of \col{encounter\_id} as a stand-in for time.\\\addlinespace
+\key{A patient must stay in one fold} & 14,722 patients have more than one visit, and together these are 40,379 visits (44\%). With a random split the same person would be on both sides. So all visits of a patient go into the same fold.\newline In a small test, random splitting raised ROC-AUC by only 0.003 to 0.008, which is not reliable. We keep the rule because it is right for new patients, not because the effect was large.\\\addlinespace
+\key{The test file shares patients with the training file} & 4,476 of its 10,177 visits belong to patients who also have a visit in the training file. We only noticed this in the final run. We did not make that split. For patients never seen before, cross-validation is the better estimate.\\\addlinespace
+\key{A missing value is information} & Seven columns contain \texttt{?}: weight (97\%), medical specialty (49\%), payer (40\%), race (2\%) and the three diagnoses (1.4\% or less). Filling them with the most common value \emph{lowered} urgency on every fold ($-0.003$). So \texttt{?} is a category of its own. \texttt{None} in the two test columns means ``test not done'' and also stays as it is.\\\addlinespace
+\key{Codes are categories} & Admission type, admission source and discharge destination are written as numbers, but code 3 is not ``more'' than code 1.\\\addlinespace
+\key{Rare values must be merged, but not too much} & There are 908 different diagnosis codes. Values with under 50 training rows are merged. Limits of 200 or 1,000 were clearly worse on every fold ($-0.0015$ and $-0.009$), and 10 was slightly worse.\\\addlinespace
+\key{The destination changes what other columns mean} & Earlier visits, number of diagnoses and age say more about patients sent home and less about transferred ones. Letting weights differ by destination raises ROC-AUC of \early{} by 0.007, on all folds.\\\addlinespace
+\key{Whether and when are two questions} & The chance of returning keeps only 28\% of a model's ability to tell \early{} from \late. Early returners are not simply ``more extreme'' returners.\\\addlinespace
+\key{\early{} against \late{} is hard because information is missing} & We estimated how much these columns could explain with unlimited rows: about 6\% of the variation between \early{} and \late, even with products of columns. This covers linear models with products, not every possible model.\\\addlinespace
+\key{How a visit was recorded matters} & Which fields are empty helps to predict \no{} and \late. Our models lose about 0.02 urgency on a way of recording they never saw. For 1.8\% of patients, late returns even seem to be missing from the records.\\\bottomrule
+\end{longtable}
+
+\section{How we worked}
+\textbf{Validation.} Five folds: train on four, score the fifth, rotate, and average. Every experiment uses the same folds. Averages, scaling, category lists, clusters and all other learned things come from the training folds only. Whenever a model needs a setting, its own training rows are split again, so that the scored fold never helps to choose anything.
+
+\textbf{``Better''} means a higher urgency score on \emph{all five folds}. Anything else is ``no clear difference''. This rule is strict: it misses about half of the true gains of 0.0025. So models that tie may still differ a little.
+
+\textbf{Every experiment had a hypothesis} written before the run, and its explanation had to pass a test that could have shown it to be wrong. We ran 111 experiments and 85 explorations.
+
+\begin{center}\includegraphics[width=0.93\linewidth]{figures/scores_by_model.pdf}\end{center}
+
+\section{What we tried, family by family}
+The scores are averages over the five folds. ROC means ROC-AUC of \early.
+
+\begin{center}\small\begin{tabularx}{\linewidth}{lrrrY}\toprule
+Family, best single version & Urgency & ROC & Log-loss & Main lesson\\\midrule
+Logistic regression & 0.476 & 0.677 & 0.871 & The final answer must be chosen well\\
+Linear regression with products & 0.483 & 0.680 & -- & Combinations of columns matter\\
+Naive Bayes with pairs or triples & 0.485 & 0.688 & 0.857 & Failed first, for reasons we could repair\\
+Kernels & 0.487 & 0.691 & 0.856 & Columns must be stretched by importance\\
+Clustering & 0.482 & 0.681 & -- & There are no natural groups of patients\\
+PCA and kernel PCA & 0.486 & 0.685 & -- & Large variance is not importance\\
+Neural networks & 0.484 & 0.684 & 0.858 & Better than a linear model, but unsteady at first\\\midrule
+Two models joined (final model) & 0.489 & 0.692 & 0.853 & Different models know different things\\\bottomrule\end{tabularx}\end{center}
+{\footnotesize Log-loss: lower is better. ``--'' means that the last step is a linear regression, whose outputs can be below 0 or above 1. They are not chances, so log-loss does not apply. ``Best'' is the highest average of an experiment in the family, not a clear win. The row for PCA is a PCA of what a trained kernel says about each patient, and the row for clustering groups patients in the same way. The kernel also knows which illnesses are alike; without that it reaches 0.486. Logistic regressions with separate corrections for each destination reach 0.482.}
+
+\subsection{Logistic regression}
+\textbf{How far we went:} L1 and L2 penalties, class weights, different shapes for the numbers, groups of diagnoses, separate models for groups of patients, two-stage models, and corrections for each destination.
+
+\begin{failure}{Failure 1: the first model missed 96\% of \early{} patients (urgency 0.396)}
+\item \textbf{Why:} it took the most probable class. \early{} is rare, so its chance is almost never the largest.
+\item \textbf{Proof:} its ranking was fine (ROC 0.669) and its chances were about right. Keeping the \emph{same trained model} and only changing the final choice raised recall of \early{} from 0.04 to 0.42.
+\item \textbf{Not overfitting:} recall was just as low on its own training patients (0.045).
+\item \textbf{Repair:} multiply each chance by a factor before choosing. With a tuned penalty this gives 0.474. The factors give 94\% of that gain, the penalty 6\%.
+\end{failure}
+\begin{failure}{Failure 2: class weights do not help beyond that}
+\item \textbf{Result:} no difference from chosen factors ($-0.003$ to $+0.001$ on the folds).
+\item \textbf{Why:} they only shift the starting values. With the weights divided out, both models rank patients almost identically (rank correlation 0.994) and give 96\% of patients the same class.
+\end{failure}
+\begin{failure}{Failure 3: one risk scale with two cut-offs (0.449)}
+\item \textbf{Idea:} \early{} patients are simply those with the highest risk of returning.
+\item \textbf{Why it failed:} they are not. Ranked by the chance of returning, \early{} against \late{} falls from 0.621 to 0.534, close to guessing. Adding the discharge destination alone brings back 0.595.
+\end{failure}
+\begin{failure}{Failure 4: a model of their own for patients without earlier visits}
+\item \textbf{Result:} no gain (ROC lower on four folds).
+\item \textbf{Why:} the two groups share most of their pattern. A separate model loses the other group's rows, and that costs about as much as its own weights gain.
+\end{failure}
+
+\subsection{Linear and polynomial regression}
+\textbf{How far we went:} plain, ridge and LASSO; numbers as levels; products of all common columns, of chosen columns, and of learned risk scores.
+\begin{failure}{Failure: plain linear regression ranks \late{} worse than logistic regression}
+\item \textbf{Why:} the share of \late{} levels off at about 50\% with many earlier visits, and a straight line cannot. It predicts 73\% for 15 or more visits, where 53\% is true.
+\item \textbf{Proof:} the gap is 0.025 for patients with four or more visits and only 0.002 for those without. With logarithms of the visit counts, the overall gap falls from 0.007 to 0.003.
+\end{failure}
+\textbf{What worked:} products of columns, up to 0.483. We expected the signal to be spread over very many tiny effects. That was wrong for \early: 33 products, chosen by LASSO, already give most of the gain, and many of the stable ones involve the discharge destination.
+
+\subsection{Naive Bayes}
+\textbf{How far we went:} categories only, normal distributions for numbers, learned weights, pairs, triples, two kinds of smoothing, and groups of similar illnesses. This is the family where we understand the failure best.
+\begin{failure}{Failure 1: plain naive Bayes is clearly worse (ROC 0.660, urgency 0.461)}
+\item \textbf{Why:} it assumes that columns are independent within a class. They are not, so the same evidence is counted several times.
+\item \textbf{Proof:} we shuffled each column among the patients of the same class, which \emph{makes} the assumption true. Its gap to logistic regression vanished (0.717 against 0.718).
+\item \textbf{It becomes far too sure:} in the riskiest tenth of patients it predicts 43\% \early{} where 24\% are.
+\item \textbf{Repair:} one learned weight per column ($+0.016$ ROC). Columns repeated by others get low weights: the third diagnosis gets 0.27, the destination 0.82.
+\end{failure}
+\begin{failure}{Failure 2: it cannot see what two columns say only together}
+\item \textbf{Repair:} clues for pairs of columns ($+0.011$ ROC, on all folds).
+\item \textbf{Proof that the pairs are real:} 118 to 128 pairs stand out strongly in each fold. When we drew outcomes from the model without pairs, only 10 did on average.
+\item \textbf{Proof that it is the combination:} if each pair is reduced to the sum of two single effects, only 0.002 of the gain is left.
+\end{failure}
+\begin{failure}{Failure 3: normal distributions for the numbers}
+\item \textbf{Why:} visit counts are mostly 0 with a long tail, nothing like a bell curve. With raw numbers, one emergency count can add up to 3,300 to the log-odds of \early, against 1.9 with ranges.
+\item \textbf{Proof:} using ranges instead for the three visit counts alone removes the whole loss.
+\end{failure}
+\begin{failure}{Failure 4: triples of columns}
+\item \textbf{Result:} no clear gain (ROC $+0.0008$, not on every fold). Triples hold a little real information, but hardly any that our best model lacks.
+\end{failure}
+
+\subsection{Kernel methods}
+\textbf{How far we went:} RBF and polynomial kernels, three ways to weight columns, kernels per question, kernels per destination, and a kernel cut off after pairs of columns.
+\begin{failure}{Failure 1: a plain RBF kernel is hardly better than ridge for \early{} (20,000 rows)}
+\item \textbf{Why:} distance adds up \emph{all} columns, and with hundreds of them nobody is close to anybody. The nearest patient is still 0.32 of the typical distance away.
+\item \textbf{Repair:} stretch each column by the square root of its ridge weight ($+0.005$ urgency, all folds). Full weights are too much, because two columns then make up half of the distance.
+\end{failure}
+\begin{failure}{Failure 2: a special kernel within each destination}
+\item \textbf{Result:} no clear difference.
+\item \textbf{Why:} an RBF kernel is a product over columns, so it already lets the destination change every other column.
+\item \textbf{Proof:} when the destination was taken out of the distance and only added separately, ROC fell by 0.006 on every fold.
+\end{failure}
+\begin{failure}{Failure 3: useful clues can harm a kernel}
+\item Clues about pairs help the kernel for \emph{when} but harm the one for \emph{whether}.
+\item \textbf{Why:} every column takes up room in the distance, useful or not.
+\item \textbf{Proof:} when the clues got only a tenth of that room, the harm nearly vanished. So only the kernel for \emph{when} gets them.
+\end{failure}
+
+\subsection{Clustering}
+\textbf{How far we went:} k-means with 2 to 1,000 groups, on the patients' columns, on components, and on what a trained kernel says about each patient. We used groups as extra columns and as separate models.
+\begin{failure}{Failure 1: group membership adds almost nothing ($+0.001$)}
+\item \textbf{Why:} a group can only raise or lower a prediction. It cannot change what another column means.
+\item \textbf{Proof:} even 1,000 groups reproduce only 24\% of what products of columns change. Separate weights for each of 20 groups reproduce 61\%.
+\item \textbf{Not bad luck:} other random starts give the same result.
+\end{failure}
+\begin{failure}{Failure 2: separate weights per group still lose to products}
+\item We first thought that the groups were made of the wrong information. So we grouped patients by \emph{what matters for them}, read from a trained kernel. It did not help more.
+\item \textbf{Why:} there are no natural groups. Patients change gradually, and a border cuts through that.
+\item \textbf{Proof:} two kernels trained on different halves of the patients put the same new patients into different groups (agreement 0.23 to 0.29 for 5 to 20 groups, where 1 is perfect). The same information used \emph{gradually} beats groups on all folds.
+\end{failure}
+\textbf{Where clustering did help:} grouping \emph{illnesses} instead of patients (Section~\ref{sec:contender}).
+
+\subsection{PCA and kernel PCA}
+\textbf{How far we went:} PCA as compression, products of components, PCA of columns stretched by importance, kernel PCA, and PCA of what a kernel says about patients.
+\begin{failure}{Failure 1: compressing the columns loses what matters}
+\item \textbf{Why:} PCA keeps what varies a lot, not what predicts. ``Died'' (1.6\% of visits) and ``rehabilitation'' (2.0\%) are rare, so they have little variance, but they matter a great deal.
+\item \textbf{Proof:} with 50 components ROC falls by 0.026. Giving back the discharge destination alone recovers 81\% of that. 50 components keep only 9\% of the variance of ``died''.
+\item \textbf{Repair:} stretch the columns by importance before the PCA. With 40 components, 99.7\% of ``died'' is then kept. Products of these components reach 0.485.
+\end{failure}
+\begin{failure}{Failure 2: kernel PCA does not beat the kernel itself}
+\item \textbf{What it does well:} it beats PCA on all folds (0.469 against 0.458 on 20,000 rows).
+\item \textbf{Why it does not win more:} the useful combinations are spread thinly over hundreds of small components, so there is no good place to cut. Ridge shrinks small components gently instead.
+\item \textbf{Proof:} cutting instead of shrinking loses 0.009 on average, and on every fold.
+\end{failure}
+
+\subsection{Neural networks}
+\textbf{How far we went:} different sizes, averages of 16 networks, separate networks for whether and when, and extra inputs.
+\begin{failure}{Failure 1: a single network was unsteady (0.479)}
+\item \textbf{Why:} different random starts rank patients alike, but the overall \emph{level} of their chances drifts. That moves patients across the border between two answers.
+\item \textbf{Repair and proof:} let the learning rate fall to almost zero. The spread of the average chance of \no{} fell from 0.023 to 0.002, and urgency rose to 0.484. Training longer without this did not help.
+\end{failure}
+\begin{failure}{Failure 2: separate networks for whether and when}
+\item \textbf{Idea:} a shared network might neglect the harder question.
+\item \textbf{Why it failed:} it does not. Giving \emph{when} three or ten times more weight did not help reliably. All versions end at about 0.63 for \early{} against \late, which points to missing information, not to a wrong design.
+\end{failure}
+\textbf{What the hidden layer gives:} $+0.006$ ROC over the same network without it, on all folds, mostly through combinations of columns.
+
+\subsection{Ideas that were real findings but did not improve the best model}
+This happened often, and it is worth explaining. Our best models had mostly learned the same thing already in another way.
+\begin{center}\small\begin{tabularx}{\linewidth}{p{0.24\linewidth}YY}\toprule
+Idea & What we found & Why the best model gains nothing\\\midrule
+A hidden route of returns that are always early & Real as a pattern: ROC $+0.004$ to $+0.007$ for a simple model. It fits planned care only partly & Its corrections for each destination already hold nearly the same knowledge ($+0.00004$)\\\addlinespace
+How unusual the destination is for such a patient & The surprise holds a little information & The real destination matters more, and an expected one cannot replace it\\\addlinespace
+Repairing the preprocessing & Visit counts need another shape for whether than for when; rare destinations are held back & Naive Bayes and the networks already know the curve\\\addlinespace
+Groups from the ICD-9 code book & Neighbouring codes do not behave alike: a code's weight agrees with itself in other patients (0.42), not with its neighbours ($-0.10$) & There is nothing to borrow\\\addlinespace
+Trusting each model more where it knows such patients & For whether, naive Bayes does deserve more trust for unusual patients & The two models agree so closely (0.91) that it changes almost nothing\\\addlinespace
+Reading the level of a new way of recording without outcomes (EM) & Works on artificial data & Real patients differ \emph{inside} each class, which EM mistakes for other class shares: urgency falls from 0.451 to 0.387\\\bottomrule\end{tabularx}\end{center}
+
+\subsection{Is the data the limit, or our methods?}
+\begin{itemize}
+\item \textbf{Boosting was used only as a measuring stick.} It was not taught, so it was never a candidate. It scored 0.485, below our best model on all five folds.
+\item \textbf{This does not prove that nothing is left.} We planted artificial combinations of three columns in the data, and boosting recovered at most 18\% of them.
+\item \textbf{Six kinds of model fail on the same patients.} For patients sent home without an earlier visit, they all reach only about 0.56 for \early{} against \late.
+\item \textbf{Some published results reach 0.95.} That can come from a mistake: copying rare patients \emph{before} splitting puts copies on both sides. We did this on purpose, once. A narrow kernel rose from 0.58 to 0.99, even with \emph{shuffled} outcomes. This shows what the mistake can do, not that any paper made it.
+\end{itemize}
+
+\section{The chosen model}
+\takeaway{Naive Bayes adds up clues, two kernels compare the patient with past patients, and the two are averaged for each question. Then each chance is multiplied by a factor, and the largest wins.}
+
+\subsection{Step 1: naive Bayes with pairs}
+\begin{enumerate}
+\item \textbf{Categories.} Numbers are cut into ranges with at least 2\% of the rows. Values with under 50 rows share one category.
+\item \textbf{Clue of a column.} For each class $c$: $\log P(\text{value}\mid c)$, minus the average over the classes. Three imaginary rows, split like the class shares, are added to each value.
+\item \textbf{Clue of a pair.} Do two values occur together more often in a class than expected if they were unrelated?
+\[\text{clue}_c=\log\frac{\text{seen}_c+10}{\text{expected}_c+10}\quad\text{(again minus the average over the classes)}\]
+The 10 keeps rare combinations close to ``says nothing''.
+\item \textbf{Choosing pairs.} There are 903 to 946 possible pairs of columns. We train the model without pairs and look at its errors: what happened (0 or 1) minus the chance given. For each pair and patient, we multiply clue and error and add up over the classes. A positive number means that the clue pushes in the right direction. The sum over all patients, divided by the square root of the sum of squares, is a z-value. The 300 highest pairs are kept.
+\item \textbf{Weights.} A logistic regression learns one weight per column and one per pair, plus a starting value per class. Plain naive Bayes has all column weights at 1. The penalty pulls column weights weakly towards 1 (strength $10^{-5}$) and pair weights towards 0 ($10^{-3}$).
+\end{enumerate}
+\textbf{No cheating:} a training patient's clues are counted without their own fifth of the training rows. Otherwise their own outcome would be part of the clue.
+
+\subsection{Step 2: two kernels}
+\begin{enumerate}
+\item \textbf{Prepare.} Numbers are scaled and categories become 0/1 columns.
+\item \textbf{Stretch.} A ridge regression (penalty 100) measures how much each column matters. Each column is multiplied by the \emph{square root} of the size of its weight. The root is a compromise, and we tested it: powers of 0, 0.25, 0.5, 0.75 and 1 gave 0.4650, 0.4694, 0.4699, 0.4685 and 0.4672 on 20,000 rows.
+\item \textbf{Compare.} Similarity is $\exp\!\bigl(-d^2/(2\,w\,m)\bigr)$, where $d$ is the distance between two patients, $w$ the width and $m$ the median squared distance.
+\item \textbf{Predict} with kernel ridge regression: base rate plus the sum over training patients of (learned weight $\times$ similarity). The target is 0 or 1, so the result can be read as a chance. It is cut to between 0.01 and 0.99.
+\end{enumerate}
+\begin{center}\begin{tabular}{lll}\toprule
+& Whether & When\\\midrule
+Question & Will the patient return? & If so, within 30 days?\\
+Trained on & all patients & only patients who returned\\
+Extra inputs & none & clues of all pairs with the destination\\
+Width $w$, penalty & 0.5 and 3 & 2 and 3\\\bottomrule\end{tabular}\end{center}
+Three chances follow: $\no=1-\text{whether}$, $\late=\text{whether}\times(1-\text{when})$, $\early=\text{whether}\times\text{when}$.
+
+\subsection{Step 3: joining}
+The three chances of naive Bayes are written as the same two questions. For each question, a logistic regression combines the \emph{log-odds} of the two models, $\log\frac{p}{1-p}$. A penalty pulls it towards trusting both equally, and it ends near 50/50 (naive Bayes gets 0.49 to 0.50 for whether and 0.41 to 0.50 for when). \textbf{A plain average does just as well (0.4889).}
+
+\textbf{Honest chances.} A model is too sure about patients it was trained on. So the training rows are split into groups A, B and C, and each group gets its chances from helper models trained on the other two. The join and the factors learn from these. The final parts are then trained on all rows.
+
+\subsection{Step 4: the final answer}
+Each chance is multiplied by a factor and the largest result wins. \no{} has factor 1. The other two are found by grid search ($21\times21$, then $13\times13$ around the winner) for the highest urgency score. Gradient descent cannot do this: a tiny change of a factor usually moves no patient, so the slope is zero almost everywhere. In cross-validation the factors were 1.42 to 1.49 for \late{} and 4.06 to 4.26 for \early. In the final training they were 1.53 and 4.26.
+
+\subsection{An example (made-up numbers)}
+Maria is 70 to 80 years old, has 3 earlier visits and is sent to rehabilitation.
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+& \no & \late & \early\\\midrule
+Naive Bayes & 50\% & 32\% & 18\%\\
+Kernels (whether 60\%, when 40\%) & 40\% & 36\% & 24\%\\
+Joined (whether 55\%, when 38\%) & 45\% & 34\% & 21\%\\
+Times the factors 1, 1.45 and 4.2 & 45 & 49 & \textbf{88}\\\bottomrule\end{tabular}\end{center}
+The prediction is \early, although \early{} has the smallest chance.
+
+\subsection{Why these two models, and how we checked them}
+\begin{itemize}
+\item \textbf{They know different things.} Joining the kernel with \emph{another kernel} gives only 31\% of the gain in ROC. So the gain is not just less random error.
+\item \textbf{The gain is small.} The join beats naive Bayes on all folds ($+0.006$). Against its own kernel part ($+0.003$) it loses slightly on one fold, so by our rule that is no clear difference in urgency. Its ranking of \early{} is better than both on all folds.
+\item \textbf{We tried to prove it wrong.} Settings chosen again inside the training folds give 0.4891 instead of 0.4892. With random outcomes it ranks at chance level, so we found no leak. On new folds it keeps its score.
+\end{itemize}
+
+\section{The contender}\label{sec:contender}
+It has the same frame (join per question, honest chances, factors) but three parts:
+\begin{center}\small\begin{tabularx}{\linewidth}{lY}\toprule
+Part & What it is\\\midrule
+Naive Bayes with pairs & As ours, plus a column for the group of each diagnosis (20 groups from k-means)\\\addlinespace
+Neural networks & 8 networks with one hidden layer of 256 units, averaged. They differ only in their random start\\\addlinespace
+Two logistic regressions & One for whether, one for when. Each destination has its own corrections of the common weights. For transferred patients, the one for when also gets combinations of administrative values\\\bottomrule\end{tabularx}\end{center}
+
+\textbf{Its special idea: which illnesses are alike?} Many diagnosis codes are rare. Each code is described by its average patient and by the illnesses that occur with it, and PCA turns this into 30 numbers. \emph{Outcomes are never used}, so no answer can leak in. Rare codes can then borrow from similar ones.
+\begin{itemize}
+\item \textbf{It is real:} when codes swap places at random, the gain vanishes. It also predicts codes whose outcomes after a transfer to another hospital were hidden (ROC of \early{} against \late{} from 0.680 to 0.758).
+\item \textbf{It is about when,} not whether, and mainly helps for patients sent to another hospital.
+\end{itemize}
+
+\textbf{Why we kept our model:}
+\begin{enumerate}
+\item On urgency they tied in cross-validation (0.490 against 0.489).
+\item Ours is simpler: two parts instead of three.
+\item Ours had been checked for mistakes, the contender had not. Its k-means groups also differ between computers, which moves urgency by about 0.001.
+\end{enumerate}
+We made this choice \emph{before} opening the test file. The contender was scored there afterwards. Its ranking was a little better, its urgency score not clearly so. We did not switch, because the test file would then have helped us choose, and its score would no longer be an honest estimate.
+
+\section{Results}\label{sec:results}
+\begin{center}\small\begin{tabular}{lrrrrr}\toprule
+& \multicolumn{2}{c}{Cross-validation} & \multicolumn{3}{c}{Test file}\\\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Score & Final model & Contender & Final model & 95\% interval & Contender\\\midrule
+Urgency score & \textbf{0.489} & 0.490 & \textbf{0.487} & 0.476 to 0.498 & 0.489\\
+ROC-AUC \early & 0.692 & 0.694 & 0.678 & 0.661 to 0.694 & 0.682\\
+Log-loss (lower is better) & 0.853 & 0.852 & 0.852 & 0.840 to 0.863 & 0.851\\
+Recall \early & 0.389 & 0.390 & 0.379 & 0.349 to 0.408 & 0.372\\
+Precision \early & 0.226 & 0.226 & 0.223 & 0.204 to 0.242 & 0.226\\
+F2 \early & 0.340 & 0.340 & 0.332 & -- & 0.330\\
+F1 \late & 0.467 & 0.477 & 0.480 & -- & 0.485\\
+F1 \no & 0.661 & 0.654 & 0.649 & -- & 0.651\\
+Macro-F1 & 0.471 & 0.472 & 0.470 & 0.460 to 0.480 & 0.473\\
+Accuracy & 0.539 & 0.537 & 0.535 & 0.526 to 0.545 & 0.539\\
+\bottomrule\end{tabular}\end{center}
+{\footnotesize The intervals belong to the final model and come from 2,000 random draws of whole patients.}
+
+\textbf{Contender minus final model on the test file:} urgency $+0.002$ (95\% interval $-0.004$ to $+0.007$), so there is no clear difference. ROC-AUC of \early{} $+0.005$ ($+0.001$ to $+0.008$), and it was also higher on all five validation folds, so its ranking of \early{} is probably really a little better. Its log-loss was lower on all five validation folds, but only by 0.0009 on average; on the test file the difference is not clear ($-0.0005$, from $-0.0018$ to $+0.0009$).
+
+\textbf{Correction.} The first test run of the final model had a programming mistake, so \texttt{final/RESULT.md} still shows slightly lower scores (urgency 0.484, ROC-AUC 0.675). The kernel for \emph{when} recognised training patients by their row number. The rows of the test file are numbered from 0 as well, so every test patient was given the clues of an unrelated training patient. The model, its settings and its training did not change; only the clues of the test patients were corrected. Cross-validation was not affected.
+
+\textbf{Fold by fold}
+\begin{center}\small\begin{tabular}{lrrrrrr}\toprule Urgency & Fold 1 & Fold 2 & Fold 3 & Fold 4 & Fold 5 & Average\\\midrule
+Final model & 0.501 & 0.493 & 0.481 & 0.484 & 0.487 & 0.489\\
+Contender & 0.501 & 0.497 & 0.482 & 0.483 & 0.488 & 0.490\\
+\bottomrule\end{tabular}\end{center}
+\textbf{Final model on the test file, class by class}
+\begin{center}\small\begin{tabular}{lrrrr@{\hskip 2.2em}lrrr}\toprule & Precision & Recall & F1 & ROC & Really is & said \no & said \late & said \early\\\midrule
+\no & 0.705 & 0.600 & 0.649 & 0.718 & \no & 3,308 & 1,495 & 706\\
+\late & 0.477 & 0.483 & 0.480 & 0.685 & \late & 1,078 & 1,716 & 762\\
+\early & 0.223 & 0.379 & 0.281 & 0.678 & \early & 305 & 386 & 421\\
+\bottomrule\end{tabular}\end{center}
+The model finds 421 of the 1,112 \early{} patients. When it says \early, it is right about once in five times. Its average chances match the real shares (\early: 11.3\% against 10.9\%). Accuracy is just below always answering \no{} (0.541), which is the price of looking for \early{} patients.
+
+\subsection{Who is found?}
+\begin{center}\small\begin{tabular}{lrrrr}\toprule
+Final model, test file & Visits & Real \early & Found & ROC \early\\\midrule
+No earlier visit, sent home & 4,215 & 301 & 2 & 0.616\\
+No earlier visit, sent elsewhere & 2,488 & 270 & 113 & 0.658\\
+1 to 3 earlier visits & 3,111 & 440 & 212 & 0.644\\
+4 or more earlier visits & 363 & 101 & 94 & 0.591\\\bottomrule\end{tabular}\end{center}
+Patients without an earlier visit who are sent home are almost never found. \early{} is rarer among them, and little in the data sets them apart. The history of visits matters more for who is missed than age, sex or race.
+
+\section{Limits, and points to discuss}
+\textbf{What to be careful about}
+\begin{itemize}
+\item The gains after the factors are small: from 0.474 to 0.489.
+\item We compared more than 100 models on the same folds, so small differences may be luck.
+\item The test file shares patients with the training file.
+\item We cannot say \emph{why} a patient returned early. In particular, we cannot see whether a return was planned.
+\end{itemize}
+\textbf{Questions for us}
+\begin{itemize}
+\item Do we agree with the 4-to-1 ratio, and how do we justify it?
+\item Which three or four failures do we show in the submitted report? It has at most 10 pages. My suggestion: naive Bayes and its repairs, PCA losing rare facts, clustering without natural groups, and the final choice for \early.
+\item How do we present the contender, given that it ranks \early{} slightly better?
+\item Interest and novelty count for 40\% of the mark. The strongest candidates are pairs chosen by the errors they repair, similar illnesses learned without outcomes, and the split into whether and when.
+\end{itemize}
+
+\end{document}

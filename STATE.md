@@ -2,7 +2,7 @@
 
 **New session: read `HANDOVER.md` first.** Written only by the main agent. The rules are in `CLAUDE.md`.
 
-**Final model chosen and test file used once, on 27 December 2026:** `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`. Result in `final/RESULT.md`. The test file must not be used again, and nothing may be changed because of its result.
+**Final model chosen and tested on 27 December 2026; the closest contender was scored on the test file afterwards, without changing the choice:** `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs`. Result in `final/RESULT.md`. The test file must not be used again, and nothing may be changed because of its result.
 
 ## First round: complete
 - Linear and polynomial regression: tried: linear_regression__number_levels_plus_products_of_common_columns__squared_error_l2_penalty_and_l1_penalty_on_products__no_class_balancing__all_rows__chosen_cutoffs

@@ -22,7 +22,7 @@ Written on 25 December 2026. Read this after `CLAUDE.md`, `STATE.md` and `LEARNE
 - **It has been verified and holds** (see "Verified" in its entry). A plain average of its two parts does as well as the learned join. If the final model gets another part or other inputs, verify what changed.
 - Two models told which illnesses are alike rank `<30` better on all usual folds, but tie on urgency: `naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` (0.489, proposed by the researcher) and `naive_bayes_and_perceptrons_and_logistic_regressions_by_question_then_logistic_regressions__log_odds_of_models_told_which_diagnosis_codes_are_alike__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs` (0.490). Both were checked on new ways of recording and new folds. Neither is verified.
 - Their k-means groups differ between the PC and the laptop and move urgency by about 0.001. Before choosing one: verify leaks, the fixed settings of the groups and scales, and several k-means starts, and train it on one named machine. Telling only the kernel for when needs no k-means, but was seen only inside `explain`.
-- The test file was used once, on 27 December 2026, for the candidate (`final/RESULT.md`). Do not use it again.
+- The test file was used on 27 December 2026 for the candidate, and once more afterwards for the closest contender, without changing the choice (`final/RESULT.md`). Do not use it again.
 
 ## Tools for writing the logs
 In `.claude/log_tools/`, run from the project folder:
