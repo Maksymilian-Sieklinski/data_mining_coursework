@@ -2686,3 +2686,233 @@ At a cut-off of 0.5:
 - Report: compare papers by how they validated before comparing their models.
 - Report: the shuffled outcomes are the shortest demonstration of why balancing must come after the split.
 - Does a neural network memorise as much? The paper's network has an accuracy of only 0.694.
+
+## errors_of_the_candidate_model_for_early_returns__by_age_sex_and_race
+
+**Script:** explorations/errors_of_the_candidate_model_for_early_returns__by_age_sex_and_race.py
+**Question:** For groups of age, sex and race: how many real `<30` does the candidate find, how many false alarms does it raise, how well does it rank, and are its chances right?
+**What was done:**
+- Saved validation predictions of the candidate, all rows.
+- Groups were fixed after seeing row counts only: at least 1,500 rows, otherwise joined with a neighbour. So ages 0 to 30 are one group, and Asian and Other are one group. `?` in race is "missing". 3 rows of unknown sex were left out of the comparison by sex.
+- Rule fixed before the run: a gap to all other patients is **real** if it has the same sign on all 5 folds and fewer than 0.05/15 of 2,000 shuffles reach it. Shuffles were made within fold and within `<30` / not `<30`.
+- Expected: recall rises with age because `<30` becomes more common; ROC-AUC falls with age; no real gap in ROC-AUC by sex or race.
+
+**What we saw:** "[low, high]" is a 95% interval from the 5 folds, here and in the four explorations that follow; 5 folds make it wide and rough. "Candidate" is the model named in the script. Scores are pooled over the validation folds; * = real by the rule.
+
+| Group | Rows | Real `<30` | Missed | Base rate | Mean chance | Recall | Precision | False alarm rate | ROC-AUC |
+|---|---|---|---|---|---|---|---|---|---|
+| Everybody | 91,589 | 10,245 | 6,262 | 0.112 | 0.112 | 0.389 | 0.226 | 0.168 | 0.692 |
+| 0-30 | 2,240 | 246 | 115 | 0.110 | 0.103 | 0.533* | 0.333 | 0.131* | 0.794* |
+| 30-40 | 3,399 | 383 | 209 | 0.113 | 0.108 | 0.454 | 0.260 | 0.164 | 0.749* |
+| 40-50 | 8,770 | 929 | 566 | 0.106 | 0.105 | 0.391 | 0.257 | 0.134* | 0.720* |
+| 50-60 | 15,529 | 1,507 | 974 | 0.097 | 0.099 | 0.354* | 0.246 | 0.116* | 0.709 |
+| 60-70 | 20,204 | 2,252 | 1,395 | 0.111 | 0.111 | 0.381 | 0.236 | 0.155* | 0.691 |
+| 70-80 | 23,452 | 2,770 | 1,681 | 0.118 | 0.118 | 0.393 | 0.214 | 0.193* | 0.673* |
+| 80-90 | 15,466 | 1,877 | 1,130 | 0.121 | 0.123 | 0.398 | 0.200 | 0.220* | 0.655* |
+| 90-100 | 2,529 | 281 | 192 | 0.111 | 0.114 | 0.317 | 0.164 | 0.202* | 0.624* |
+| Female | 49,217 | 5,563 | 3,338 | 0.113 | 0.114 | 0.400 | 0.230 | 0.171 | 0.695 |
+| Male | 42,369 | 4,682 | 2,924 | 0.111 | 0.110 | 0.375 | 0.221 | 0.164 | 0.689 |
+| AfricanAmerican | 17,242 | 1,939 | 1,166 | 0.112 | 0.115 | 0.399 | 0.215 | 0.184* | 0.688 |
+| Asian or Other | 1,964 | 191 | 115 | 0.097 | 0.095 | 0.398 | 0.230 | 0.143 | 0.700 |
+| Caucasian | 68,478 | 7,749 | 4,743 | 0.113 | 0.113 | 0.388 | 0.229 | 0.166 | 0.692 |
+| Hispanic | 1,846 | 197 | 109 | 0.107 | 0.104 | 0.447 | 0.245 | 0.164 | 0.751 |
+| Race missing | 2,059 | 169 | 129 | 0.082 | 0.078 | 0.237* | 0.167 | 0.105* | 0.666 |
+
+- Gaps in recall to all others, over folds: 0-30 +0.129 [-0.011, +0.269], 50-60 -0.041 [-0.060, -0.022], race missing -0.149 [-0.236, -0.061], 90-100 -0.073 [-0.182, +0.036].
+- **Chances are right:** observed minus mean chance is at most 0.007 in any group, and every interval contains 0.
+- **The expectation about recall was wrong.** Recall does not rise with age, and the base rate hardly changes with age (0.097 to 0.121). ROC-AUC falls at every step, as expected.
+- Sex: recall differs by 0.025 (1.3% of shuffles), not real by the rule. ROC-AUC does not differ (31% of shuffles).
+- Hispanic patients: ROC-AUC is 0.06 higher (0.15% of shuffles), but the folds disagree, so uncertain.
+- Described only, not tested: below 50 years recall is 0.472 for women and 0.375 for men.
+
+**What this does not show:**
+- Why the gaps exist, or that race, sex or age causes them.
+- Shuffles treat visits as independent, so they are too optimistic; the sign rule over folds is the safeguard.
+- With 15 groups and 3 scores, some gaps near the threshold are luck.
+- Asian or Other, Hispanic and race missing each have fewer than 200 `<30`.
+
+**Ideas this raises:**
+- Why does ranking fall with age?
+- Do the gaps in recall belong to the group or to the kind of visit?
+
+## ranking_of_early_returns_by_age__by_mix_of_patients_strength_of_signals_and_own_models
+
+**Script:** explorations/ranking_of_early_returns_by_age__by_mix_of_patients_strength_of_signals_and_own_models.py
+**Question:** Is the reason (1) chances that lie closer together, which the model knows, (2) another mix of patients, (3) weaker signals, or (4) a model that serves the old badly? Expected: 1 and 3 hold, 2 explains a part, 4 fails.
+**What was done:**
+- Slope = change of ROC-AUC per ten years, a straight line through the 8 age groups, on each fold.
+- (1) The ROC-AUC the chances themselves expect. (2) Rows weighted so that every age group has the same mix of earlier inpatient visits, then also destination, then also empty payer and specialty.
+- (3) and (4) used a new logistic regression for `<30` against all others, with the usual one-hot and scaled columns. It was trained on 4 folds, with the penalty chosen on inner splits. For (3), its log-odds were split by family of columns. For (4), it was trained on one age band only.
+
+**What we saw:**
+
+| Version | Slope per ten years | Part of its own reference |
+|---|---|---|
+| As it is | -0.0211 [-0.0274, -0.0148] | |
+| Expected by the chances | -0.0177 [-0.0203, -0.0152] | 84% |
+| Without patients who died or went to hospice | -0.0244 [-0.0309, -0.0179] | 116% |
+| Same mix of earlier inpatient visits | -0.0170 [-0.0231, -0.0109] | 81% |
+| Same mix, also of destination | -0.0196 [-0.0243, -0.0150] | 89% of -0.0219 |
+| Same mix, also of way of recording | -0.0148 [-0.0216, -0.0080] | 77% of -0.0191 |
+
+(The last two use only cells that all ages share, 98% and 86% of rows. Their reference is the slope on those rows with their own mix.)
+
+- **Reason 1 holds** (needed 70%). The exception is above 90 years: 0.625 observed, 0.662 expected.
+- **Reason 2 is rejected as the main reason:** more than half of the slope remains.
+- **Reason 3 holds.** The table shows how far real `<30` patients lie above the others in log-odds. Earlier visits separate less at 70 to 100 than below 50 on all 5 folds.
+
+| Family | Below 50 | 50-70 | 70-100 | 70-100 minus below 50 |
+|---|---|---|---|---|
+| Earlier visits | 0.398 | 0.171 | 0.099 | -0.299 [-0.396, -0.203] |
+| Diagnoses | 0.126 | 0.101 | 0.045 | -0.081 [-0.101, -0.062] |
+| Drugs, tests and stay | 0.037 | 0.023 | 0.019 | -0.018 [-0.022, -0.014] |
+| Way of recording | 0.020 | 0.019 | 0.015 | -0.005 [-0.030, +0.021] |
+| Discharge destination | 0.056 | 0.119 | 0.153 | +0.097 [+0.075, +0.119] |
+| All | 0.644 | 0.438 | 0.331 | -0.313 [-0.400, -0.227] |
+
+- The raw shares agree. From 0 to 4+ earlier inpatient visits, the share of `<30` rises from 0.063 to 0.378 below 50, but only from 0.098 to 0.267 at 70 to 100. An old patient without earlier visits is already at more risk, and one with many is at less.
+- **Reason 4 is rejected.** ROC-AUC on each band:
+
+| Band | Trained on all | Trained on the band only | Difference | Candidate |
+|---|---|---|---|---|
+| Below 50 | 0.720 | 0.711 | -0.008 [-0.019, +0.002] | 0.740 |
+| 50-70 | 0.681 | 0.675 | -0.006 [-0.013, +0.001] | 0.700 |
+| 70-100 | 0.644 | 0.638 | -0.006 [-0.008, -0.004], lower on all folds | 0.664 |
+
+- Averaging the common and the own model helps only below 50 (+0.0044 [+0.0016, +0.0073], all folds).
+- Chosen C: all rows 0.1 on every fold; below 50 0.01 on every fold; 50-70 0.03, 0.1, 0.1, 0.1, 0.1; 70-100 0.1, 0.03, 0.1, 0.1, 0.1.
+
+**What this does not show:**
+- That nothing could rank the old better. Only one kind of own model, a linear one, was tried.
+- Why earlier visits say less about the old. Death after discharge would fit, but it is not recorded.
+- The families are read from a logistic regression, not from the candidate itself.
+- The script was run twice. In the first run C ended at 0.1, the winner on most folds, so 0.3 and 1 were added. The choices and the results reported here did not change.
+
+**Ideas this raises:**
+- Is the best number of earlier visits to act on different for young and old patients?
+- Would a small correction by age for patients below 50 help the candidate, as it helps logistic regression?
+
+## recall_and_false_alarms_by_age_sex_and_race__compared_with_patients_of_equal_history_destination_and_recording
+
+**Script:** explorations/recall_and_false_alarms_by_age_sex_and_race__compared_with_patients_of_equal_history_destination_and_recording.py
+**Question:** Does the gap vanish (1) if the classes were as common in the group as in the others, (2) against others with the same mix of earlier inpatient visits, destination and empty fields? (3) Does the group say anything about `<30` beyond the chances?
+**What was done:**
+- (1) Bayes' rule on the chances: same patients, same cut-offs, class shares of the others.
+- (2) All other patients weighted to the group's mix.
+- (3) One level per group added to the log-odds, learned on the other folds, judged by log loss on the scored fold.
+- Rule fixed before the run: **explained** if less than half remains and the interval contains 0; **unexplained** if more than half remains and the interval excludes 0; anything else is undecided.
+- Expected: missing race and 50 to 60 are explained by base rate or kind of visit, the high recall below 30 is not explained by the base rate, and check 3 finds nothing.
+
+**What we saw:** gap to all others
+
+| Gap | As it is | Same class shares | Same visits | + destination | + way of recording |
+|---|---|---|---|---|---|
+| Recall, 0-30 | +0.129 [-0.011, +0.269] | +0.094 [-0.049, +0.237] | -0.061 [-0.193, +0.072] | +0.022 [-0.125, +0.170] | +0.010 [-0.135, +0.155] |
+| Recall, 50-60 | -0.041 [-0.060, -0.022] | +0.043 [-0.009, +0.096] | -0.060 [-0.081, -0.040] | -0.012 [-0.033, +0.008] | -0.017 [-0.038, +0.003] |
+| Recall, race missing | -0.149 [-0.236, -0.061] | -0.053 [-0.168, +0.062] | -0.077 [-0.167, +0.013] | -0.120 [-0.213, -0.027] | -0.091 [-0.179, -0.002] |
+| Recall, 90-100 | -0.073 [-0.182, +0.036] | -0.154 [-0.237, -0.070] | -0.024 [-0.130, +0.083] | -0.129 [-0.240, -0.018] | -0.098 [-0.211, +0.015] |
+| False alarms, 80-90 | +0.062 [+0.049, +0.076] | +0.010 [-0.005, +0.025] | +0.058 [+0.044, +0.072] | -0.018 [-0.034, -0.003] | -0.015 [-0.031, +0.001] |
+| False alarms, race missing | -0.064 [-0.106, -0.023] | -0.005 [-0.034, +0.024] | -0.018 [-0.061, +0.024] | -0.019 [-0.062, +0.024] | -0.011 [-0.053, +0.031] |
+| False alarms, AfricanAmerican | +0.020 [+0.005, +0.036] | +0.014 [-0.004, +0.031] | +0.010 [-0.006, +0.027] | +0.027 [+0.010, +0.044] | +0.021 [+0.005, +0.038] |
+
+- **50 to 60 years: explained** by visits with destination. Equal class shares also remove the gap, but turn it to +0.043, so they correct too much.
+- **Race missing: explained by the class shares, by the rule fixed beforehand, though the interval is wide** (NO 0.678, `>30` 0.239, `<30` 0.082), with 36% of the gap left. It is **not** explained by the kind of visit, with 61% left after all three. These patients are recorded as returning less than their history and destination suggest.
+- **Below 30: explained by the kind of visit,** not clearly by the class shares (73% left, interval contains 0). They have more earlier visits, which raises recall, and other destinations, which lowers it.
+- **False alarms among the old** (80-90) come mostly from destination.
+- **False alarms among African American patients** remain at an equal kind of visit. Recall against equal visits is not lower either (+0.023 [-0.010, +0.056]), so they are called `<30` somewhat more often in general. Their chances are nearly right (0.115 expected, 0.112 observed).
+- **Check 3 finds nothing.** Change in log loss per patient from group levels (positive = better): age -0.00013, sex -0.00001, race -0.00004, none better on all folds.
+
+**What this does not show:**
+- Cause. Equal class shares explain a gap by arithmetic; they do not say why a group returns less.
+- For missing race, whether these patients truly return less or are followed less well.
+- The mix uses 4 levels of visits, 5 kinds of destination and 2 empty fields. Finer differences stay in the remaining gap.
+- The chances of the other folds come from models that saw the scored fold, so check 3 is slightly generous, and it still found nothing.
+- Cut-offs were recovered from the saved classes and reproduce 99.99% of them.
+
+**Ideas this raises:**
+- Do patients with missing race lack mainly `>30`, as the 1.8% found earlier by their pattern of empty fields do?
+
+## equal_recall_for_groups_of_age_sex_and_race__by_what_cutoffs_for_each_group_cost
+
+**Script:** explorations/equal_recall_for_groups_of_age_sex_and_race__by_what_cutoffs_for_each_group_cost.py
+**Question:** What does it cost to find the same share of `<30` in every group?
+**What was done:**
+- One factor for `<30` per group, learned on four folds and scored on the fifth. The factor for `>30` stayed as it is.
+- (a) Equal recall, as many called as now. (b) Only groups below the overall recall are raised to it. (c) Equal false alarm rate, as many called as now. (d) Best urgency. (e) One factor for everybody with as many calls as (b). Also (a) with 20 random groupings of the same sizes.
+- Rule fixed before the run: a repair works if the range of recall falls by more than half; it has a clear price if urgency falls on all 5 folds.
+- Expected: (a) works and costs less than 0.003 urgency; (b) finds fewer than (e) for the same alarms; (d) gains nothing clear.
+
+**What we saw:**
+
+| Groups | Rule | Range of recall | Urgency minus now (average; folds) | `<30` found minus now | False alarms minus now |
+|---|---|---|---|---|---|
+| Age | now | 0.216 | | (3,982 found) | (13,641) |
+| Age | a | 0.010 | -0.0009; -0.0027, -0.0011, +0.0006, -0.0023, +0.0010 | -31 | +30 |
+| Age | b | 0.148 | -0.0002; -0.0026, +0.0003, -0.0003, +0.0002, +0.0014 | +124 | +701 |
+| Age | c | 0.305 | -0.0025; -0.0069, -0.0006, +0.0002, -0.0043, -0.0009 | -44 | +60 |
+| Age | d | 0.251 | -0.0029; -0.0038, -0.0026, -0.0026, -0.0050, -0.0006 | -11 | +470 |
+| Age | e | 0.205 | +0.0002; -0.0012, +0.0002, +0.0013, -0.0003, +0.0008 | +128 | +697 |
+| Sex | now | 0.025 | | | |
+| Sex | a | 0.000 | -0.0010; -0.0008, -0.0011, -0.0000, -0.0043, +0.0012 | -22 | +56 |
+| Race | now | 0.210 | | | |
+| Race | a | 0.021 | -0.0007; +0.0002, -0.0011, +0.0003, -0.0039, +0.0008 | -20 | +41 |
+| Race | b | 0.054 | -0.0002; -0.0011, -0.0003, -0.0003, -0.0003, +0.0008 | +66 | +420 |
+| Race | c | 0.125 | -0.0008; -0.0016, -0.0002, +0.0001, -0.0033, +0.0010 | -23 | +22 |
+| Race | d | 0.379 | -0.0020; -0.0034, -0.0014, -0.0014, -0.0049, +0.0010 | +87 | +824 |
+| Race | e | 0.219 | +0.0001; -0.0002, +0.0005, +0.0001, -0.0005, +0.0007 | +76 | +410 |
+
+- **(a) works for age, sex and race and has no clear price.** The 20 random groupings cost the same on average: -0.0008 (age), -0.0007 (sex), -0.0007 (race). So the small average loss is about what learning several factors costs anyway.
+- **The price falls inside the groups.** Under (a):
+  - Race missing: recall 0.237 to 0.396, 27 more found for 180 more false alarms, false alarm rate 0.105 to 0.201.
+  - 90 to 100: recall 0.317 to 0.377, 17 more for 133 false alarms.
+  - 50 to 60: recall 0.354 to 0.388, 51 more for 243 false alarms.
+  - Below 30: recall falls from 0.533 to 0.382, losing 37 found patients.
+- **(b) against (e) was only partly as expected.** For race, targeting finds 10 fewer patients with 10 more false alarms. For age it is practically equal (124 against 128).
+- **(c) and (d) make things worse.** Equal false alarm rates widen the range of recall by age. Factors chosen for urgency lower it on all 5 folds for age, which is overfitting to small groups.
+- Equal recall and equal false alarm rates cannot both be reached by cut-offs here, because ranking and class shares differ between groups.
+
+**What this does not show:**
+- That equal recall is the right aim. That is a clinical and ethical judgement.
+- An honest score of a new model. The chances used to learn the factors come from models that saw the scored fold, so this is an exploration and not a result.
+- Recovered cut-offs differ from the original ones for a few rows (3,982 found here, 3,983 in the first exploration). Urgency per fold agrees within 0.0002.
+
+**Ideas this raises:**
+- If a hospital wants more `<30` found, one lower cut-off for everybody buys about as much as raising the weak groups.
+
+## early_returns_of_patients_below_50_years__by_sex_and_earlier_visits_and_with_frequent_visitors_left_out
+
+**Script:** explorations/early_returns_of_patients_below_50_years__by_sex_and_earlier_visits_and_with_frequent_visitors_left_out.py
+**Question:** (1) Does the better ranking of the young rest on frequent visitors? (2) Is the gap in recall between women and men below 50 real, and is it the mix of visits? (3) Which young `<30` patients are missed?
+**What was done:** patient numbers may not be used, so frequent visitors are recognised by their row (4 or more earlier inpatient visits). Rules fixed before the run: (1) yes if less than half of the slope remains without them; (2) real if the sign is the same on all 5 folds and the interval excludes 0.
+**What we saw:**
+
+| Rows kept | ROC-AUC 0-30 | 40-50 | 60-70 | 80-90 | 90-100 | Slope per ten years | Part left |
+|---|---|---|---|---|---|---|---|
+| All | 0.785 | 0.721 | 0.690 | 0.655 | 0.625 | -0.0211 [-0.0274, -0.0148] | |
+| Fewer than 4 earlier inpatient visits | 0.729 | 0.691 | 0.679 | 0.649 | 0.620 | -0.0148 [-0.0212, -0.0084] | 70% |
+| Fewer than 2 | 0.703 | 0.669 | 0.666 | 0.643 | 0.607 | -0.0116 [-0.0216, -0.0015] | 55% |
+| None | 0.661 | 0.652 | 0.654 | 0.641 | 0.610 | -0.0075 [-0.0196, +0.0046] | 35% |
+
+- **(1) No, not mainly.** 70% remains without frequent visitors. Without any earlier inpatient visit the fall is no longer clear, which again points to earlier visits.
+- **(2) Not real by the rule.** Women minus men: +0.091 [+0.009, +0.172], but fold 4 is -0.006. Men with the women's mix of earlier inpatient visits: +0.027 [-0.066, +0.119], so the number of visits may explain much of the gap, but the interval is too wide to say how much.
+- **(3) The missed are the first-time patients:**
+
+| Age | Kind of visit | Rows | Share `<30` | Real `<30` | Missed | Recall | Part of the missed |
+|---|---|---|---|---|---|---|---|
+| Below 30 | No earlier visit, sent home | 1,344 | 0.042 | 57 | 56 | 0.018 | 49% |
+| Below 30 | 1 to 3, sent home | 424 | 0.172 | 73 | 45 | 0.384 | 39% |
+| Below 30 | 4 or more | 191 | 0.471 | 90 | 2 | 0.978 | 2% |
+| Below 50 | No earlier visit, sent home | 7,953 | 0.056 | 443 | 425 | 0.041 | 48% |
+| Below 50 | 4 or more | 868 | 0.378 | 328 | 12 | 0.963 | 1% |
+| 50 and older | No earlier visit, sent home | 30,034 | 0.068 | 2,050 | 2,017 | 0.016 | 38% |
+| 50 and older | 4 or more | 2,407 | 0.286 | 688 | 45 | 0.935 | 1% |
+
+- So the high recall of the young hides a split: nearly everyone with 4 or more visits is found, almost nobody without one who is sent home.
+
+**What this does not show:**
+- How many different patients stand behind the 191 rows below 30 with 4 or more visits. Without patient numbers, one person with many rows cannot be excluded, only made less important by leaving such rows out.
+- Leaving out patients by the strongest column lowers ROC-AUC for everybody, so the parts left are rough.
+- The question about sex came from looking at the same data.
+- The script was run twice. An empty cell crashed the quick check, so a guard was added; no number changed by more than 1e-13.
+
+**Ideas this raises:** none beyond those above.

@@ -1,0 +1,444 @@
+{
+ "name": "early_returns_of_patients_below_50_years__by_sex_and_earlier_visits_and_with_frequent_visitors_left_out",
+ "kind": "exploration",
+ "script": "explorations/early_returns_of_patients_below_50_years__by_sex_and_earlier_visits_and_with_frequent_visitors_left_out.py",
+ "motivated_by": "ranking_of_early_returns_by_age__by_mix_of_patients_strength_of_signals_and_own_models: the young are ranked better because earlier inpatient visits separate their <30 patients far better. A young person with many visits\nfills many rows, so a few patients could make this. The first exploration also showed recall 0.47 for women below 50 and 0.38 for men, seen by chance and not tested. Both must be checked before saying that young patients are served well.\nThe main alternative, pricing further repairs, was dropped because equal recall already turned out to cost no more than random groups do.",
+ "mode": "FOCUS",
+ "question": "Patient numbers must not be used, so frequent visitors are recognised by their own row: rows with 4 or more earlier inpatient visits.\n(1) Does ROC-AUC of <30 still fall with age when these rows are left out, or when only patients without any earlier inpatient visit are kept? The better ranking of the young rests on frequent visitors if less than half of the slope remains without them.\n(2) Is the gap in recall between women and men below 50 real (same sign on all 5 folds, 95% interval over folds without 0), and does half of it remain when men are given the women's mix of earlier visits and destination?\n(3) Where are the missed <30 patients below 50 and below 30: with or without earlier inpatient visits, at home or elsewhere?\nExpected: (1) more than half of the slope remains among all rows with fewer than 4 visits, less among those with none; (2) the gap comes from the mix; (3) most missed young patients had no earlier inpatient visit and were sent home.",
+ "machine": "pc",
+ "seconds": 2.0,
+ "peak_memory_gb": 0.24,
+ "findings": {
+  "ROC-AUC by age, all rows": {
+   "by age": [
+    0.7851761378550475,
+    0.7522828463673819,
+    0.7209456018194638,
+    0.7084813092439518,
+    0.6900708519684284,
+    0.6729572547419369,
+    0.6551492902340588,
+    0.6245461012026867
+   ],
+   "slope per ten years": {
+    "average": -0.02110063733025294,
+    "low": -0.027429167681886236,
+    "high": -0.014772106978619647,
+    "folds": [
+     -0.019856937893125086,
+     -0.025862661787283102,
+     -0.016715280642813208,
+     -0.016051795879528496,
+     -0.027016510448514816
+    ]
+   },
+   "real <30 by age": [
+    246,
+    383,
+    929,
+    1507,
+    2252,
+    2770,
+    1877,
+    281
+   ]
+  },
+  "ROC-AUC by age, fewer than 4 earlier inpatient visits": {
+   "by age": [
+    0.729041919950895,
+    0.7268063126493948,
+    0.6913295337221539,
+    0.6884365520345114,
+    0.6788153236125924,
+    0.6629524753310163,
+    0.6493909698003639,
+    0.6197661976253619
+   ],
+   "slope per ten years": {
+    "average": -0.014842371120466883,
+    "low": -0.021244536354684727,
+    "high": -0.008440205886249039,
+    "folds": [
+     -0.014624903010637121,
+     -0.022101517767921647,
+     -0.01001059621351924,
+     -0.010006072410568383,
+     -0.017468766199688023
+    ]
+   },
+   "real <30 by age": [
+    156,
+    308,
+    766,
+    1322,
+    2059,
+    2572,
+    1778,
+    268
+   ]
+  },
+  "ROC-AUC by age, fewer than 2": {
+   "by age": [
+    0.7028353967537196,
+    0.6944468555073857,
+    0.6687839207583373,
+    0.6726035595337944,
+    0.6661286758199314,
+    0.6573108729445668,
+    0.6428111004728992,
+    0.6068999517765634
+   ],
+   "slope per ten years": {
+    "average": -0.011555010918663117,
+    "low": -0.021598401975423197,
+    "high": -0.0015116198619030373,
+    "folds": [
+     -0.012040915458409848,
+     -0.024006659443226216,
+     -0.007322510511425106,
+     -0.002167279986694445,
+     -0.012237689193559968
+    ]
+   },
+   "real <30 by age": [
+    112,
+    214,
+    588,
+    1055,
+    1655,
+    2111,
+    1452,
+    225
+   ]
+  },
+  "ROC-AUC by age, none": {
+   "by age": [
+    0.6612056847387193,
+    0.6987991124830208,
+    0.6519394058509614,
+    0.6589894589761247,
+    0.6537642089384518,
+    0.6586099013706495,
+    0.6409872217143064,
+    0.6101615909353153
+   ],
+   "slope per ten years": {
+    "average": -0.007518831832690605,
+    "low": -0.019615383463382246,
+    "high": 0.004577719798001037,
+    "folds": [
+     -0.008588687324411103,
+     -0.022488672555301983,
+     -0.008599354244312898,
+     0.0028858907570117305,
+     -0.0008033357964387699
+    ]
+   },
+   "real <30 by age": [
+    69,
+    144,
+    406,
+    720,
+    1142,
+    1478,
+    1010,
+    166
+   ]
+  },
+  "recall of women minus men below 50": {
+   "as it is": {
+    "average": 0.09083848132383772,
+    "low": 0.009253363679880333,
+    "high": 0.1724235989677951,
+    "folds": [
+     0.12365094048720321,
+     0.11901008827238335,
+     0.05626496408619314,
+     -0.0056146572104018855,
+     0.16088107098381077
+    ]
+   },
+   "ROC-AUC": {
+    "average": 0.023626059288058165,
+    "low": -0.01889231174157696,
+    "high": 0.06614443031769329,
+    "folds": [
+     0.030368252858043898,
+     0.016829722889192045,
+     -0.00425119436351773,
+     -0.0038387984687049403,
+     0.07902231352527755
+    ]
+   },
+   "fewer than 4 earlier inpatient visits": {
+    "average": 0.05485579775743203,
+    "low": 0.011293862008910902,
+    "high": 0.09841773350595316,
+    "folds": [
+     0.1086715184408536,
+     0.03690140845070422,
+     0.016648635653323696,
+     0.044984255510571336,
+     0.06707317073170732
+    ]
+   },
+   "men with the women's mix of earlier inpatient visits": {
+    "average": 0.026772318221820322,
+    "low": -0.06570484104659938,
+    "high": 0.11924947749024004,
+    "folds": [
+     0.07110648895808791,
+     0.04841708633933417,
+     -0.011244335120042637,
+     -0.08187936978018506,
+     0.10746172071190724
+    ],
+    "share of women compared": 1.0
+   },
+   "men with the women's mix of and destination": {
+    "average": 0.02733706185046152,
+    "low": -0.06998098513915317,
+    "high": 0.1246551088400762,
+    "folds": [
+     0.0774866117612561,
+     0.04480834782813825,
+     -0.016344806304129877,
+     -0.08353870503141053,
+     0.11427386099845366
+    ],
+    "share of women compared": 0.9988439306358381
+   },
+   "men with the women's mix of and way of recording": {
+    "average": 0.03285839998843369,
+    "low": -0.05413540705445502,
+    "high": 0.1198522070313224,
+    "folds": [
+     0.049485321109527636,
+     0.06677701676046643,
+     -0.05028631895787361,
+     -0.024224102124843494,
+     0.12254008315489151
+    ],
+    "share of women compared": 0.8208092485549133
+   }
+  },
+  "where the <30 patients are": {
+   "below 30": {
+    "none, sent home": {
+     "rows": 1344,
+     "share <30": 0.04241071428571429,
+     "real <30": 57,
+     "missed": 56,
+     "recall": 0.017543859649122806,
+     "part of the missed": 0.48695652173913045
+    },
+    "none, elsewhere": {
+     "rows": 197,
+     "share <30": 0.06091370558375635,
+     "real <30": 12,
+     "missed": 7,
+     "recall": 0.4166666666666667,
+     "part of the missed": 0.06086956521739131
+    },
+    "1 to 3, sent home": {
+     "rows": 424,
+     "share <30": 0.1721698113207547,
+     "real <30": 73,
+     "missed": 45,
+     "recall": 0.3835616438356164,
+     "part of the missed": 0.391304347826087
+    },
+    "1 to 3, elsewhere": {
+     "rows": 84,
+     "share <30": 0.16666666666666666,
+     "real <30": 14,
+     "missed": 5,
+     "recall": 0.6428571428571429,
+     "part of the missed": 0.043478260869565216
+    },
+    "4 or more": {
+     "rows": 191,
+     "share <30": 0.4712041884816754,
+     "real <30": 90,
+     "missed": 2,
+     "recall": 0.9777777777777777,
+     "part of the missed": 0.017391304347826087
+    }
+   },
+   "women below 50": {
+    "none, sent home": {
+     "rows": 4296,
+     "share <30": 0.05307262569832402,
+     "real <30": 228,
+     "missed": 219,
+     "recall": 0.039473684210526314,
+     "part of the missed": 0.47921225382932164
+    },
+    "none, elsewhere": {
+     "rows": 873,
+     "share <30": 0.10652920962199312,
+     "real <30": 93,
+     "missed": 59,
+     "recall": 0.3655913978494624,
+     "part of the missed": 0.12910284463894967
+    },
+    "1 to 3, sent home": {
+     "rows": 1538,
+     "share <30": 0.1508452535760728,
+     "real <30": 232,
+     "missed": 137,
+     "recall": 0.40948275862068967,
+     "part of the missed": 0.29978118161925604
+    },
+    "1 to 3, elsewhere": {
+     "rows": 491,
+     "share <30": 0.21181262729124237,
+     "real <30": 104,
+     "missed": 37,
+     "recall": 0.6442307692307693,
+     "part of the missed": 0.08096280087527352
+    },
+    "4 or more": {
+     "rows": 536,
+     "share <30": 0.3880597014925373,
+     "real <30": 208,
+     "missed": 5,
+     "recall": 0.9759615384615384,
+     "part of the missed": 0.010940919037199124
+    }
+   },
+   "men below 50": {
+    "none, sent home": {
+     "rows": 3657,
+     "share <30": 0.0587913590374624,
+     "real <30": 215,
+     "missed": 206,
+     "recall": 0.04186046511627907,
+     "part of the missed": 0.47575057736720555
+    },
+    "none, elsewhere": {
+     "rows": 947,
+     "share <30": 0.08764519535374868,
+     "real <30": 83,
+     "missed": 58,
+     "recall": 0.30120481927710846,
+     "part of the missed": 0.13394919168591224
+    },
+    "1 to 3, sent home": {
+     "rows": 1305,
+     "share <30": 0.15632183908045977,
+     "real <30": 204,
+     "missed": 134,
+     "recall": 0.3431372549019608,
+     "part of the missed": 0.3094688221709007
+    },
+    "1 to 3, elsewhere": {
+     "rows": 434,
+     "share <30": 0.16359447004608296,
+     "real <30": 71,
+     "missed": 28,
+     "recall": 0.6056338028169014,
+     "part of the missed": 0.06466512702078522
+    },
+    "4 or more": {
+     "rows": 332,
+     "share <30": 0.3614457831325301,
+     "real <30": 120,
+     "missed": 7,
+     "recall": 0.9416666666666667,
+     "part of the missed": 0.016166281755196306
+    }
+   },
+   "below 50": {
+    "none, sent home": {
+     "rows": 7953,
+     "share <30": 0.05570225072299761,
+     "real <30": 443,
+     "missed": 425,
+     "recall": 0.040632054176072234,
+     "part of the missed": 0.47752808988764045
+    },
+    "none, elsewhere": {
+     "rows": 1820,
+     "share <30": 0.0967032967032967,
+     "real <30": 176,
+     "missed": 117,
+     "recall": 0.3352272727272727,
+     "part of the missed": 0.13146067415730336
+    },
+    "1 to 3, sent home": {
+     "rows": 2843,
+     "share <30": 0.15335912768202603,
+     "real <30": 436,
+     "missed": 271,
+     "recall": 0.37844036697247707,
+     "part of the missed": 0.3044943820224719
+    },
+    "1 to 3, elsewhere": {
+     "rows": 925,
+     "share <30": 0.1891891891891892,
+     "real <30": 175,
+     "missed": 65,
+     "recall": 0.6285714285714286,
+     "part of the missed": 0.07303370786516854
+    },
+    "4 or more": {
+     "rows": 868,
+     "share <30": 0.3778801843317972,
+     "real <30": 328,
+     "missed": 12,
+     "recall": 0.9634146341463414,
+     "part of the missed": 0.01348314606741573
+    }
+   },
+   "50 and older": {
+    "none, sent home": {
+     "rows": 30034,
+     "share <30": 0.06825597655989878,
+     "real <30": 2050,
+     "missed": 2017,
+     "recall": 0.016097560975609757,
+     "part of the missed": 0.37546537602382724
+    },
+    "none, elsewhere": {
+     "rows": 21120,
+     "share <30": 0.11676136363636364,
+     "real <30": 2466,
+     "missed": 1416,
+     "recall": 0.4257907542579075,
+     "part of the missed": 0.26358897989575575
+    },
+    "1 to 3, sent home": {
+     "rows": 11607,
+     "share <30": 0.132333936417679,
+     "real <30": 1536,
+     "missed": 1181,
+     "recall": 0.23111979166666666,
+     "part of the missed": 0.21984363365599405
+    },
+    "1 to 3, elsewhere": {
+     "rows": 12012,
+     "share <30": 0.1620879120879121,
+     "real <30": 1947,
+     "missed": 713,
+     "recall": 0.6337955829481253,
+     "part of the missed": 0.1327252419955324
+    },
+    "4 or more": {
+     "rows": 2407,
+     "share <30": 0.2858329871208974,
+     "real <30": 688,
+     "missed": 45,
+     "recall": 0.934593023255814,
+     "part of the missed": 0.008376768428890544
+    }
+   }
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}

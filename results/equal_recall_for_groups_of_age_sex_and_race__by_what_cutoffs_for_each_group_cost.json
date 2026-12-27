@@ -1,0 +1,1529 @@
+{
+ "name": "equal_recall_for_groups_of_age_sex_and_race__by_what_cutoffs_for_each_group_cost",
+ "kind": "exploration",
+ "script": "explorations/equal_recall_for_groups_of_age_sex_and_race__by_what_cutoffs_for_each_group_cost.py",
+ "motivated_by": "recall_and_false_alarms_by_age_sex_and_race__compared_with_patients_of_equal_history_destination_and_recording: the gaps at 50 to 60 years and with missing race shrink by more than half when the classes are made as common as in the\nothers, and levels for the groups add nothing to the chances. So the chances need no repair, and only the cut-offs can make recall equal. The alternative, models for each age, was ruled out: a model trained on the old alone ranks them worse.",
+ "mode": "FOCUS",
+ "question": "Each rule learns one factor for <30 per group on four folds and is scored on the fifth. The factor for >30 stays that of the candidate, so only the choice of <30 changes.\nRules: (a) equal recall in all groups, as many patients called <30 as now; (b) only groups below the overall recall are raised to it; (c) equal false alarm rate, as many called as now; (d) the factors with the best urgency score.\nBeside them: (e) one factor for everybody that calls as many as (b), to compare what the same alarms buy; and rule (a) with 20 random groupings of the same sizes, to see what the freedom alone costs.\nRule written before the run: a repair works if the range of recall between groups, pooled over the scored folds, falls by more than half. It has a clear price if the urgency score falls on all 5 folds.\nExpected: (a) works for age and race and costs less than 0.003 urgency, because the gaps are small or in small groups; (b) buys fewer found patients than (e) with the same alarms, because the chances are right in every group; (d) gains nothing clear.\nReason to doubt: the smallest group has 169 <30 patients, so its factor may not carry over to the next fold.",
+ "machine": "pc",
+ "seconds": 14.8,
+ "peak_memory_gb": 0.21,
+ "findings": {
+  "now": {
+   "urgency by fold": [
+    0.5006166333296972,
+    0.4932300720779998,
+    0.4808647595062889,
+    0.4840910081671652,
+    0.4872358622118052
+   ],
+   "same by the shared code": [
+    0.5006166333296972,
+    0.49313476289716274,
+    0.4808647595062889,
+    0.48398588004847526,
+    0.4872328553024881
+   ],
+   "recall": 0.3886774036115178,
+   "found": 3982,
+   "false alarms": 13641
+  },
+  "age": {
+   "now": {
+    "groups": {
+     "0-30": {
+      "recall": 0.532520325203252,
+      "false alarm rate": 0.13139418254764293,
+      "precision": 0.3333333333333333,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "30-40": {
+      "recall": 0.45430809399477806,
+      "false alarm rate": 0.16445623342175067,
+      "precision": 0.25970149253731345,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "40-50": {
+      "recall": 0.3907427341227126,
+      "false alarm rate": 0.13391149088126514,
+      "precision": 0.25690021231422505,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "50-60": {
+      "recall": 0.3536828135368281,
+      "false alarm rate": 0.11610326629582085,
+      "precision": 0.24664507172605277,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "60-70": {
+      "recall": 0.380550621669627,
+      "false alarm rate": 0.1544674688057041,
+      "precision": 0.23608815426997246,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "70-80": {
+      "recall": 0.3927797833935018,
+      "false alarm rate": 0.19301808335750895,
+      "precision": 0.2141732283464567,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "80-90": {
+      "recall": 0.3979754928076718,
+      "false alarm rate": 0.21966296269041136,
+      "precision": 0.20016077170418006,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "90-100": {
+      "recall": 0.3167259786476868,
+      "false alarm rate": 0.20240213523131673,
+      "precision": 0.1636029411764706,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     }
+    },
+    "range of recall": 0.21579434655556518
+   },
+   "a: equal recall, as many called": {
+    "urgency minus now": {
+     "average": -0.0009044720667145345,
+     "low": -0.0029850901425985702,
+     "high": 0.0011761460091695014,
+     "folds": [
+      -0.0027438654620371428,
+      -0.001096170266867147,
+      0.0005560009091098994,
+      -0.0022803626602022065,
+      0.0010420371464239242
+     ]
+    },
+    "folds lower": 3,
+    "found <30 minus now": -31,
+    "false alarms minus now": 30,
+    "recall": 0.3856515373352855,
+    "precision": 0.22420837589376916,
+    "called": 0.19240301782965202,
+    "groups": {
+     "0-30": {
+      "recall": 0.3821138211382114,
+      "false alarm rate": 0.062186559679037114,
+      "precision": 0.43119266055045874,
+      "found minus now": -37,
+      "false alarms minus now": -138
+     },
+     "30-40": {
+      "recall": 0.3785900783289817,
+      "false alarm rate": 0.133289124668435,
+      "precision": 0.26508226691042047,
+      "found minus now": -29,
+      "false alarms minus now": -94
+     },
+     "40-50": {
+      "recall": 0.38751345532831,
+      "false alarm rate": 0.13034051779109807,
+      "precision": 0.26049204052098407,
+      "found minus now": -3,
+      "false alarms minus now": -28
+     },
+     "50-60": {
+      "recall": 0.38752488387524886,
+      "false alarm rate": 0.13343317643702754,
+      "precision": 0.23788187372708758,
+      "found minus now": 51,
+      "false alarms minus now": 243
+     },
+     "60-70": {
+      "recall": 0.38410301953818826,
+      "false alarm rate": 0.16059491978609625,
+      "precision": 0.2307897545357524,
+      "found minus now": 8,
+      "false alarms minus now": 110
+     },
+     "70-80": {
+      "recall": 0.3862815884476534,
+      "false alarm rate": 0.18997195629049415,
+      "precision": 0.21404280856171234,
+      "found minus now": -18,
+      "false alarms minus now": -63
+     },
+     "80-90": {
+      "recall": 0.3873201917954182,
+      "false alarm rate": 0.20987563470454043,
+      "precision": 0.2031293657446214,
+      "found minus now": -20,
+      "false alarms minus now": -133
+     },
+     "90-100": {
+      "recall": 0.37722419928825623,
+      "false alarm rate": 0.2615658362989324,
+      "precision": 0.15273775216138327,
+      "found minus now": 17,
+      "false alarms minus now": 133
+     }
+    },
+    "log factor minus common, by fold": {
+     "0-30": [
+      -0.4102885944300342,
+      -0.2433221807320487,
+      -0.3890391346281876,
+      -0.33354416152186284,
+      -0.34547850946073466
+     ],
+     "30-40": [
+      -0.06833289351674088,
+      -0.17423240553105557,
+      -0.1153691518050104,
+      -0.09693336406491038,
+      -0.07115672744176549
+     ],
+     "40-50": [
+      -0.004699569670860049,
+      -0.028923980847914033,
+      0.01601368252691482,
+      -0.062471132456340506,
+      0.01761219004254344
+     ],
+     "50-60": [
+      0.06381406293811387,
+      0.01576873604862916,
+      0.09746827495470312,
+      0.014695309499102915,
+      0.053884175255186184
+     ],
+     "60-70": [
+      0.04728120870690855,
+      -0.004772197374349529,
+      0.04743671684808226,
+      -0.022887633025443055,
+      0.004849048171877923
+     ],
+     "70-80": [
+      0.0357051108408355,
+      -0.04866098257887663,
+      0.022374014051411928,
+      -0.043729877239370385,
+      -0.01109163805613611
+     ],
+     "80-90": [
+      0.013736352359693393,
+      -0.04896347594578554,
+      0.008084715866107928,
+      -0.0415766685167156,
+      -0.01329806017190216
+     ],
+     "90-100": [
+      0.11388788241036663,
+      0.031140499275373656,
+      0.11885644723304867,
+      0.07522057351923905,
+      0.045911414355385594
+     ]
+    },
+    "range of recall": 0.010300684586992626
+   },
+   "b: low groups raised to the overall recall": {
+    "urgency minus now": {
+     "average": -0.0001740625551654773,
+     "low": -0.002004106956306824,
+     "high": 0.0016559818459758694,
+     "folds": [
+      -0.0025704373017553794,
+      0.0003358122507856054,
+      -0.0002828070594130816,
+      0.0002374784956331033,
+      0.0014096408389223658
+     ]
+    },
+    "folds lower": 2,
+    "found <30 minus now": 124,
+    "false alarms minus now": 701,
+    "recall": 0.400780868716447,
+    "precision": 0.22257155247181265,
+    "called": 0.20142156809223816,
+    "groups": {
+     "0-30": {
+      "recall": 0.532520325203252,
+      "false alarm rate": 0.13139418254764293,
+      "precision": 0.3333333333333333,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "30-40": {
+      "recall": 0.45430809399477806,
+      "false alarm rate": 0.16445623342175067,
+      "precision": 0.25970149253731345,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "40-50": {
+      "recall": 0.3982777179763186,
+      "false alarm rate": 0.13544190791990818,
+      "precision": 0.25837988826815644,
+      "found minus now": 7,
+      "false alarms minus now": 12
+     },
+     "50-60": {
+      "recall": 0.39084273390842733,
+      "false alarm rate": 0.13692768506632436,
+      "precision": 0.23475488242327622,
+      "found minus now": 56,
+      "false alarms minus now": 292
+     },
+     "60-70": {
+      "recall": 0.39209591474245115,
+      "false alarm rate": 0.16443850267379678,
+      "precision": 0.2302477183833116,
+      "found minus now": 26,
+      "false alarms minus now": 179
+     },
+     "70-80": {
+      "recall": 0.39855595667870036,
+      "false alarm rate": 0.19678947877381298,
+      "precision": 0.2133745651333591,
+      "found minus now": 16,
+      "false alarms minus now": 78
+     },
+     "80-90": {
+      "recall": 0.3979754928076718,
+      "false alarm rate": 0.21966296269041136,
+      "precision": 0.20016077170418006,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "90-100": {
+      "recall": 0.38434163701067614,
+      "false alarm rate": 0.2646797153024911,
+      "precision": 0.15362731152204837,
+      "found minus now": 19,
+      "false alarms minus now": 140
+     }
+    },
+    "log factor minus common, by fold": {
+     "0-30": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "30-40": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "40-50": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.02172952214515589
+     ],
+     "50-60": [
+      0.07361411736105694,
+      0.025449923163205046,
+      0.10838052449669044,
+      0.02174194127431517,
+      0.06034073364830528
+     ],
+     "60-70": [
+      0.04821545523388204,
+      0.0,
+      0.05202159156135222,
+      0.0,
+      0.010348000699724524
+     ],
+     "70-80": [
+      0.039990812110451746,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "80-90": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "90-100": [
+      0.11611744796786816,
+      0.04022077183841133,
+      0.12159147322242525,
+      0.07962055805992785,
+      0.05541368707262051
+     ]
+    },
+    "range of recall": 0.14817868819257585
+   },
+   "c: equal false alarm rate, as many called": {
+    "urgency minus now": {
+     "average": -0.002498269878998827,
+     "low": -0.006209967646976983,
+     "high": 0.001213427888979329,
+     "folds": [
+      -0.006861448184269092,
+      -0.0005694171490712163,
+      0.0002032338099141051,
+      -0.0043146166282382326,
+      -0.0009491012433296975
+     ]
+    },
+    "folds lower": 4,
+    "found <30 minus now": -44,
+    "false alarms minus now": 60,
+    "recall": 0.3843826256710591,
+    "precision": 0.22325528658087193,
+    "called": 0.19258862963893045,
+    "groups": {
+     "0-30": {
+      "recall": 0.5650406504065041,
+      "false alarm rate": 0.1670010030090271,
+      "precision": 0.2944915254237288,
+      "found minus now": 8,
+      "false alarms minus now": 71
+     },
+     "30-40": {
+      "recall": 0.45691906005221933,
+      "false alarm rate": 0.16744031830238726,
+      "precision": 0.25735294117647056,
+      "found minus now": 1,
+      "false alarms minus now": 9
+     },
+     "40-50": {
+      "recall": 0.4564047362755651,
+      "false alarm rate": 0.16860094375717383,
+      "precision": 0.24284077892325315,
+      "found minus now": 61,
+      "false alarms minus now": 272
+     },
+     "50-60": {
+      "recall": 0.42866622428666223,
+      "false alarm rate": 0.16944801026957637,
+      "precision": 0.21376571806750497,
+      "found minus now": 113,
+      "false alarms minus now": 748
+     },
+     "60-70": {
+      "recall": 0.391651865008881,
+      "false alarm rate": 0.16783645276292336,
+      "precision": 0.22644415917843388,
+      "found minus now": 25,
+      "false alarms minus now": 240
+     },
+     "70-80": {
+      "recall": 0.3548736462093863,
+      "false alarm rate": 0.16806885214195919,
+      "precision": 0.22045301637138373,
+      "found minus now": -105,
+      "false alarms minus now": -516
+     },
+     "80-90": {
+      "recall": 0.32818327117741075,
+      "false alarm rate": 0.16859224372654352,
+      "precision": 0.21190230478156175,
+      "found minus now": -131,
+      "false alarms minus now": -694
+     },
+     "90-100": {
+      "recall": 0.2597864768683274,
+      "false alarm rate": 0.17126334519572953,
+      "precision": 0.15938864628820962,
+      "found minus now": -16,
+      "false alarms minus now": -70
+     }
+    },
+    "log factor minus common, by fold": {
+     "0-30": [
+      0.12337471084484197,
+      0.10257925411990398,
+      0.13849782035814906,
+      0.08914007572370508,
+      0.09857983257733216
+     ],
+     "30-40": [
+      0.020947651521688204,
+      -0.026967111930462417,
+      0.042451035089071665,
+      -0.01607831718935593,
+      0.004714312900141238
+     ],
+     "40-50": [
+      0.1229788776200289,
+      0.06753333921331595,
+      0.11985889545817896,
+      0.05140335301626808,
+      0.0997365800292127
+     ],
+     "50-60": [
+      0.18246339545941703,
+      0.09991130485184119,
+      0.15986005439986584,
+      0.10016678229302967,
+      0.1405475381336354
+     ],
+     "60-70": [
+      0.06066805496618266,
+      0.0005050698936950315,
+      0.062362183745125366,
+      -0.004076428587947101,
+      0.0259202709911992
+     ],
+     "70-80": [
+      -0.02629516706417201,
+      -0.08701249330979421,
+      -0.02168800566359841,
+      -0.08629362775597826,
+      -0.056288351532202574
+     ],
+     "80-90": [
+      -0.05237499298996173,
+      -0.11748889120626327,
+      -0.056084532663144504,
+      -0.1090627760364904,
+      -0.08139570700393772
+     ],
+     "90-100": [
+      -0.03723683609193329,
+      -0.08153004780467743,
+      -0.026118793418074215,
+      -0.06433546546257252,
+      -0.07862542054421673
+     ]
+    },
+    "range of recall": 0.3052541735381767
+   },
+   "d: best urgency": {
+    "urgency minus now": {
+     "average": -0.002891213356455591,
+     "low": -0.004904158265905288,
+     "high": -0.0008782684470058934,
+     "folds": [
+      -0.003773092256508792,
+      -0.002560359210248442,
+      -0.002566134695190847,
+      -0.0049574289957330375,
+      -0.0005990516245968358
+     ]
+    },
+    "folds lower": 5,
+    "found <30 minus now": -11,
+    "false alarms minus now": 470,
+    "recall": 0.38760370912640313,
+    "precision": 0.21961066253732994,
+    "called": 0.19742545502189127,
+    "groups": {
+     "0-30": {
+      "recall": 0.4796747967479675,
+      "false alarm rate": 0.09628886659979939,
+      "precision": 0.38064516129032255,
+      "found minus now": -13,
+      "false alarms minus now": -70
+     },
+     "30-40": {
+      "recall": 0.44386422976501305,
+      "false alarm rate": 0.1843501326259947,
+      "precision": 0.23415977961432508,
+      "found minus now": -4,
+      "false alarms minus now": 60
+     },
+     "40-50": {
+      "recall": 0.41980624327233584,
+      "false alarm rate": 0.15418951664328528,
+      "precision": 0.24390243902439024,
+      "found minus now": 27,
+      "false alarms minus now": 159
+     },
+     "50-60": {
+      "recall": 0.3045786330457863,
+      "false alarm rate": 0.10055626872058195,
+      "precision": 0.24558587479935795,
+      "found minus now": -74,
+      "false alarms minus now": -218
+     },
+     "60-70": {
+      "recall": 0.3339253996447602,
+      "false alarm rate": 0.12377450980392157,
+      "precision": 0.2528581035642233,
+      "found minus now": -105,
+      "false alarms minus now": -551
+     },
+     "70-80": {
+      "recall": 0.3877256317689531,
+      "false alarm rate": 0.19161589788221642,
+      "precision": 0.21322215604526504,
+      "found minus now": -14,
+      "false alarms minus now": -29
+     },
+     "80-90": {
+      "recall": 0.49973361747469364,
+      "false alarm rate": 0.3035543454264479,
+      "precision": 0.18526565277503457,
+      "found minus now": 191,
+      "false alarms minus now": 1140
+     },
+     "90-100": {
+      "recall": 0.2491103202846975,
+      "false alarm rate": 0.19306049822064056,
+      "precision": 0.1388888888888889,
+      "found minus now": -19,
+      "false alarms minus now": -21
+     }
+    },
+    "log factor minus common, by fold": {
+     "0-30": [
+      -0.0999999999999992,
+      -0.1999999999999993,
+      -0.0999999999999992,
+      -0.14999999999999925,
+      -0.14999999999999925
+     ],
+     "30-40": [
+      -0.24999999999999933,
+      -0.049999999999999156,
+      -0.14999999999999925,
+      0.2500000000000011,
+      0.2500000000000011
+     ],
+     "40-50": [
+      0.15000000000000102,
+      0.10000000000000098,
+      -0.1999999999999993,
+      0.05000000000000093,
+      0.05000000000000093
+     ],
+     "50-60": [
+      0.10000000000000098,
+      -0.1999999999999993,
+      8.881784197001252e-16,
+      -0.14999999999999925,
+      -0.1999999999999993
+     ],
+     "60-70": [
+      -0.049999999999999156,
+      -0.0999999999999992,
+      -0.049999999999999156,
+      -0.0999999999999992,
+      -0.0999999999999992
+     ],
+     "70-80": [
+      0.05000000000000093,
+      8.881784197001252e-16,
+      0.05000000000000093,
+      -0.14999999999999925,
+      8.881784197001252e-16
+     ],
+     "80-90": [
+      0.15000000000000102,
+      0.10000000000000098,
+      0.15000000000000102,
+      0.15000000000000102,
+      8.881784197001252e-16
+     ],
+     "90-100": [
+      -0.39999999999999947,
+      -0.7499999999999998,
+      0.20000000000000107,
+      -0.14999999999999925,
+      0.20000000000000107
+     ]
+    },
+    "range of recall": 0.2506232971899961
+   },
+   "e: one factor, as many called as b": {
+    "urgency minus now": {
+     "average": 0.00015639706142297482,
+     "low": -0.001032324638956193,
+     "high": 0.0013451187618021424,
+     "folds": [
+      -0.0011641823000245188,
+      0.00017563453040414512,
+      0.0012782846093728484,
+      -0.000323221364823878,
+      0.0008154698321862774
+     ]
+    },
+    "folds lower": 2,
+    "found <30 minus now": 128,
+    "false alarms minus now": 697,
+    "recall": 0.4011713030746706,
+    "precision": 0.22278837814397226,
+    "called": 0.20142156809223816,
+    "groups": {
+     "0-30": {
+      "recall": 0.532520325203252,
+      "false alarm rate": 0.13691073219658978,
+      "precision": 0.32425742574257427,
+      "found minus now": 0,
+      "false alarms minus now": 11
+     },
+     "30-40": {
+      "recall": 0.4699738903394256,
+      "false alarm rate": 0.17307692307692307,
+      "precision": 0.2564102564102564,
+      "found minus now": 6,
+      "false alarms minus now": 26
+     },
+     "40-50": {
+      "recall": 0.40796555435952636,
+      "false alarm rate": 0.14105343706159928,
+      "precision": 0.25521885521885523,
+      "found minus now": 16,
+      "false alarms minus now": 56
+     },
+     "50-60": {
+      "recall": 0.36562707365627073,
+      "false alarm rate": 0.12223648552274996,
+      "precision": 0.24326710816777042,
+      "found minus now": 18,
+      "false alarms minus now": 86
+     },
+     "60-70": {
+      "recall": 0.3885435168738899,
+      "false alarm rate": 0.16226604278074866,
+      "precision": 0.23099260823653642,
+      "found minus now": 18,
+      "false alarms minus now": 140
+     },
+     "70-80": {
+      "recall": 0.4068592057761733,
+      "false alarm rate": 0.20176965477226574,
+      "precision": 0.21264150943396226,
+      "found minus now": 39,
+      "false alarms minus now": 181
+     },
+     "80-90": {
+      "recall": 0.4128929142248269,
+      "false alarm rate": 0.23209949223636764,
+      "precision": 0.19725120895902265,
+      "found minus now": 28,
+      "false alarms minus now": 169
+     },
+     "90-100": {
+      "recall": 0.3274021352313167,
+      "false alarm rate": 0.2148576512455516,
+      "precision": 0.16,
+      "found minus now": 3,
+      "false alarms minus now": 28
+     }
+    },
+    "range of recall": 0.20511818997193526
+   },
+   "a with 20 random groupings: urgency, found, range of recall (average, lowest, highest)": [
+    [
+     -0.0007938124248378332,
+     -16.3,
+     0.013125783881415123
+    ],
+    [
+     -0.0012504122002652495,
+     -30.0,
+     0.005875077303648724
+    ],
+    [
+     -0.00022746041703389786,
+     -6.0,
+     0.031084647889069228
+    ]
+   ]
+  },
+  "sex": {
+   "now": {
+    "groups": {
+     "Female": {
+      "recall": 0.3999640481754449,
+      "false alarm rate": 0.17068309891418884,
+      "precision": 0.22995039272426623,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "Male": {
+      "recall": 0.37526697992310976,
+      "false alarm rate": 0.16424761854220288,
+      "precision": 0.22108971939096514,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     }
+    },
+    "range of recall": 0.02469706825233514
+   },
+   "a: equal recall, as many called": {
+    "urgency minus now": {
+     "average": -0.0010111903715847026,
+     "low": -0.003536198812811987,
+     "high": 0.0015138180696425817,
+     "folds": [
+      -0.0007971542576527546,
+      -0.0011039854562088225,
+      -4.324244250669684e-05,
+      -0.004290962347661964,
+      0.001179392646106725
+     ]
+    },
+    "folds lower": 4,
+    "found <30 minus now": -22,
+    "false alarms minus now": 56,
+    "recall": 0.38653001464128844,
+    "precision": 0.22427365917199976,
+    "called": 0.1927851597899311,
+    "groups": {
+     "Female": {
+      "recall": 0.38630235484450837,
+      "false alarm rate": 0.16495624685023136,
+      "precision": 0.22983957219251336,
+      "found minus now": -76,
+      "false alarms minus now": -250
+     },
+     "Male": {
+      "recall": 0.3868005126014524,
+      "false alarm rate": 0.1723671292488126,
+      "precision": 0.2180089081497532,
+      "found minus now": 54,
+      "false alarms minus now": 306
+     }
+    },
+    "log factor minus common, by fold": {
+     "Female": [
+      0.013662896863746665,
+      -0.04545000885661987,
+      0.01383240201749869,
+      -0.05069580044397459,
+      -0.01060234019770201
+     ],
+     "Male": [
+      0.04907695929445399,
+      -0.016831691790832437,
+      0.04848684948845183,
+      -0.009938080782097458,
+      0.009829848456566648
+     ]
+    },
+    "range of recall": 0.0004981577569440065
+   },
+   "b: low groups raised to the overall recall": {
+    "urgency minus now": {
+     "average": 0.00011976988946863499,
+     "low": -0.000459333007069605,
+     "high": 0.0006988727860068749,
+     "folds": [
+      -0.00026004278340785447,
+      0.0,
+      -7.335663500990242e-05,
+      0.0,
+      0.0009322488657609318
+     ]
+    },
+    "folds lower": 2,
+    "found <30 minus now": 75,
+    "false alarms minus now": 410,
+    "recall": 0.3959980478282089,
+    "precision": 0.2240446211619174,
+    "called": 0.19770933190667,
+    "groups": {
+     "Female": {
+      "recall": 0.3999640481754449,
+      "false alarm rate": 0.17068309891418884,
+      "precision": 0.22995039272426623,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "Male": {
+      "recall": 0.3912857753096967,
+      "false alarm rate": 0.1751267015151113,
+      "precision": 0.21726755218216318,
+      "found minus now": 75,
+      "false alarms minus now": 410
+     }
+    },
+    "log factor minus common, by fold": {
+     "Female": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Male": [
+      0.05009044737175872,
+      0.0,
+      0.04939360535075621,
+      0.0,
+      0.0132946155962812
+     ]
+    },
+    "range of recall": 0.008678272865748182
+   },
+   "c: equal false alarm rate, as many called": {
+    "urgency minus now": {
+     "average": -0.0005509212256539997,
+     "low": -0.002661563378929605,
+     "high": 0.001559720927621606,
+     "folds": [
+      -0.0004478011779665003,
+      -0.0008382452600522727,
+      0.0011287122338086708,
+      -0.0032388872899125065,
+      0.0006416153658526103
+     ]
+    },
+    "folds lower": 3,
+    "found <30 minus now": -13,
+    "false alarms minus now": 25,
+    "recall": 0.3874084919472914,
+    "precision": 0.22506379359228806,
+    "called": 0.1925449562720414,
+    "groups": {
+     "Female": {
+      "recall": 0.3934927197555276,
+      "false alarm rate": 0.1681403765977917,
+      "precision": 0.2297198027075244,
+      "found minus now": -36,
+      "false alarms minus now": -111
+     },
+     "Male": {
+      "recall": 0.38017941050832976,
+      "false alarm rate": 0.16785628996736274,
+      "precision": 0.21959042684431285,
+      "found minus now": 23,
+      "false alarms minus now": 136
+     }
+    },
+    "log factor minus common, by fold": {
+     "Female": [
+      0.021842624196775295,
+      -0.03753615718387682,
+      0.021763587333726298,
+      -0.03917984376580863,
+      -0.007998190750941436
+     ],
+     "Male": [
+      0.03896774874521158,
+      -0.02366919567710224,
+      0.03903138580370458,
+      -0.022687879152905932,
+      0.00719762474971164
+     ]
+    },
+    "range of recall": 0.013313309247197813
+   },
+   "d: best urgency": {
+    "urgency minus now": {
+     "average": -0.0015698870738507398,
+     "low": -0.003909717843030489,
+     "high": 0.0007699436953290098,
+     "folds": [
+      -0.0038415219162905023,
+      0.0,
+      -0.0006359955925707705,
+      -0.003371917860392426,
+      0.0
+     ]
+    },
+    "folds lower": 3,
+    "found <30 minus now": 54,
+    "false alarms minus now": 566,
+    "recall": 0.39394826744753536,
+    "precision": 0.2212355423998246,
+    "called": 0.199183308039175,
+    "groups": {
+     "Female": {
+      "recall": 0.41021031817364734,
+      "false alarm rate": 0.18314472900536033,
+      "precision": 0.222049236158412,
+      "found minus now": 57,
+      "false alarms minus now": 544
+     },
+     "Male": {
+      "recall": 0.3746262281076463,
+      "false alarm rate": 0.1648313742139199,
+      "precision": 0.22018578960582474,
+      "found minus now": -3,
+      "false alarms minus now": 22
+     }
+    },
+    "log factor minus common, by fold": {
+     "Female": [
+      0.10000000000000098,
+      8.881784197001252e-16,
+      0.05000000000000093,
+      -0.049999999999999156,
+      8.881784197001252e-16
+     ],
+     "Male": [
+      -0.049999999999999156,
+      8.881784197001252e-16,
+      0.05000000000000093,
+      8.881784197001252e-16,
+      8.881784197001252e-16
+     ]
+    },
+    "range of recall": 0.03558409006600105
+   },
+   "e: one factor, as many called as b": {
+    "urgency minus now": {
+     "average": 0.0003311256350253977,
+     "low": -0.00041135662398605763,
+     "high": 0.001073607894036853,
+     "folds": [
+      -0.00022363866929175913,
+      0.0,
+      0.001225231938994098,
+      0.0,
+      0.0006540349054246497
+     ]
+    },
+    "folds lower": 1,
+    "found <30 minus now": 80,
+    "false alarms minus now": 405,
+    "recall": 0.3964860907759883,
+    "precision": 0.22432074221338635,
+    "called": 0.19770933190667,
+    "groups": {
+     "Female": {
+      "recall": 0.4076936904547906,
+      "false alarm rate": 0.1759288954047739,
+      "precision": 0.22798552472858866,
+      "found minus now": 43,
+      "false alarms minus now": 229
+     },
+     "Male": {
+      "recall": 0.38316958564715936,
+      "false alarm rate": 0.16891766391593918,
+      "precision": 0.21985294117647058,
+      "found minus now": 37,
+      "false alarms minus now": 176
+     }
+    },
+    "range of recall": 0.02452410480763123
+   },
+   "a with 20 random groupings: urgency, found, range of recall (average, lowest, highest)": [
+    [
+     -0.0007009628993308925,
+     -14.8,
+     0.0009603489663189441
+    ],
+    [
+     -0.0014409181699995277,
+     -38.0,
+     0.0
+    ],
+    [
+     -0.0003957864469942285,
+     -6.0,
+     0.0023750818825389874
+    ]
+   ]
+  },
+  "race": {
+   "now": {
+    "groups": {
+     "AfricanAmerican": {
+      "recall": 0.39865910263022175,
+      "false alarm rate": 0.1844082859570019,
+      "precision": 0.21502086230876216,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "Asian or Other": {
+      "recall": 0.39790575916230364,
+      "false alarm rate": 0.14326001128031585,
+      "precision": 0.23030303030303031,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "Caucasian": {
+      "recall": 0.3877919731578268,
+      "false alarm rate": 0.1662303018327323,
+      "precision": 0.22938931297709925,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "Hispanic": {
+      "recall": 0.4467005076142132,
+      "false alarm rate": 0.1643420254699818,
+      "precision": 0.24512534818941503,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "missing": {
+      "recall": 0.23668639053254437,
+      "false alarm rate": 0.1052910052910053,
+      "precision": 0.16736401673640167,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     }
+    },
+    "range of recall": 0.21001411708166884
+   },
+   "a: equal recall, as many called": {
+    "urgency minus now": {
+     "average": -0.0007201845437927234,
+     "low": -0.0030659842126273935,
+     "high": 0.0016256151250419464,
+     "folds": [
+      0.00024559974849691635,
+      -0.00106484477994917,
+      0.00029353878308052694,
+      -0.0038684816878608586,
+      0.000793265217268968
+     ]
+    },
+    "folds lower": 2,
+    "found <30 minus now": -20,
+    "false alarms minus now": 41,
+    "recall": 0.3867252318204002,
+    "precision": 0.22455225572432555,
+    "called": 0.19264322134754175,
+    "groups": {
+     "AfricanAmerican": {
+      "recall": 0.3888602372356885,
+      "false alarm rate": 0.1791805528327779,
+      "precision": 0.21567505720823799,
+      "found minus now": -19,
+      "false alarms minus now": -80
+     },
+     "Asian or Other": {
+      "recall": 0.3769633507853403,
+      "false alarm rate": 0.13479977439368301,
+      "precision": 0.2315112540192926,
+      "found minus now": -4,
+      "false alarms minus now": -15
+     },
+     "Caucasian": {
+      "recall": 0.38650148406245965,
+      "false alarm rate": 0.16655963378287145,
+      "precision": 0.2284515636918383,
+      "found minus now": -10,
+      "false alarms minus now": 20
+     },
+     "Hispanic": {
+      "recall": 0.3756345177664975,
+      "false alarm rate": 0.1255306246209824,
+      "precision": 0.26334519572953735,
+      "found minus now": -14,
+      "false alarms minus now": -64
+     },
+     "missing": {
+      "recall": 0.39644970414201186,
+      "false alarm rate": 0.20052910052910053,
+      "precision": 0.15022421524663676,
+      "found minus now": 27,
+      "false alarms minus now": 180
+     }
+    },
+    "log factor minus common, by fold": {
+     "AfricanAmerican": [
+      0.011777474313702907,
+      -0.049326792350661286,
+      0.027264920235049006,
+      -0.05104204686731184,
+      -0.0214293874835918
+     ],
+     "Asian or Other": [
+      0.053897560924587085,
+      -0.039165301821383336,
+      -0.0173456727313146,
+      -0.09579759512132058,
+      0.017405222682013832
+     ],
+     "Caucasian": [
+      0.03073439773367581,
+      -0.030424261940797726,
+      0.02944735646889196,
+      -0.028566545036633695,
+      -0.002282236061986742
+     ],
+     "Hispanic": [
+      -0.12256149375596781,
+      -0.17473442612691814,
+      -0.07654725570333909,
+      -0.19474345502295853,
+      -0.038179726258640745
+     ],
+     "missing": [
+      0.3303689012880118,
+      0.2838340927866041,
+      0.3070799330927225,
+      0.24074057535486215,
+      0.2867388154845303
+     ]
+    },
+    "range of recall": 0.020815186375514383
+   },
+   "b: low groups raised to the overall recall": {
+    "urgency minus now": {
+     "average": -0.00024535634843000367,
+     "low": -0.0011162653868814101,
+     "high": 0.0006255526900214029,
+     "folds": [
+      -0.0011311632672337812,
+      -0.00032422284214822517,
+      -0.00026179343417609413,
+      -0.0003447471794839063,
+      0.0008351449808919886
+     ]
+    },
+    "folds lower": 4,
+    "found <30 minus now": 66,
+    "false alarms minus now": 420,
+    "recall": 0.395119570522206,
+    "precision": 0.2235352587111381,
+    "called": 0.19772025024839227,
+    "groups": {
+     "AfricanAmerican": {
+      "recall": 0.39865910263022175,
+      "false alarm rate": 0.1844082859570019,
+      "precision": 0.21502086230876216,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "Asian or Other": {
+      "recall": 0.39790575916230364,
+      "false alarm rate": 0.14946418499717992,
+      "precision": 0.22287390029325513,
+      "found minus now": 0,
+      "false alarms minus now": 11
+     },
+     "Caucasian": {
+      "recall": 0.392695831720222,
+      "false alarm rate": 0.16996821946681157,
+      "precision": 0.22768424990647212,
+      "found minus now": 38,
+      "false alarms minus now": 227
+     },
+     "Hispanic": {
+      "recall": 0.4467005076142132,
+      "false alarm rate": 0.1643420254699818,
+      "precision": 0.24512534818941503,
+      "found minus now": 0,
+      "false alarms minus now": 0
+     },
+     "missing": {
+      "recall": 0.40236686390532544,
+      "false alarm rate": 0.2015873015873016,
+      "precision": 0.1514476614699332,
+      "found minus now": 28,
+      "false alarms minus now": 182
+     }
+    },
+    "log factor minus common, by fold": {
+     "AfricanAmerican": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "Asian or Other": [
+      0.05771364557214098,
+      0.0,
+      0.0,
+      0.0,
+      0.022942266429188063
+     ],
+     "Caucasian": [
+      0.033872040605817055,
+      0.0,
+      0.0,
+      0.0,
+      0.003778468830959447
+     ],
+     "Hispanic": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "missing": [
+      0.3328581149430878,
+      0.2866435304662813,
+      0.3080609449801117,
+      0.24123251607268648,
+      0.29199172492073644
+     ]
+    },
+    "range of recall": 0.054004675893991216
+   },
+   "c: equal false alarm rate, as many called": {
+    "urgency minus now": {
+     "average": -0.0007785280809486262,
+     "low": -0.0028454069526505513,
+     "high": 0.0012883507907532992,
+     "folds": [
+      -0.0015660781516252942,
+      -0.0001802105489393524,
+      0.00013205885119293992,
+      -0.003262836251053336,
+      0.000984425695681912
+     ]
+    },
+    "folds lower": 3,
+    "found <30 minus now": -23,
+    "false alarms minus now": 22,
+    "recall": 0.38643240605173257,
+    "precision": 0.22466235387583702,
+    "called": 0.19240301782965202,
+    "groups": {
+     "AfricanAmerican": {
+      "recall": 0.37287261474987105,
+      "false alarm rate": 0.16767953995948506,
+      "precision": 0.2198236546062633,
+      "found minus now": -50,
+      "false alarms minus now": -256
+     },
+     "Asian or Other": {
+      "recall": 0.418848167539267,
+      "false alarm rate": 0.16751269035532995,
+      "precision": 0.21220159151193635,
+      "found minus now": 4,
+      "false alarms minus now": 43
+     },
+     "Caucasian": {
+      "recall": 0.38817911988643694,
+      "false alarm rate": 0.16792636137594888,
+      "precision": 0.22777525367257306,
+      "found minus now": 3,
+      "false alarms minus now": 103
+     },
+     "Hispanic": {
+      "recall": 0.4619289340101523,
+      "false alarm rate": 0.17283201940570042,
+      "precision": 0.24202127659574468,
+      "found minus now": 3,
+      "false alarms minus now": 14
+     },
+     "missing": {
+      "recall": 0.33727810650887574,
+      "false alarm rate": 0.16772486772486772,
+      "precision": 0.15240641711229946,
+      "found minus now": 17,
+      "false alarms minus now": 118
+     }
+    },
+    "log factor minus common, by fold": {
+     "AfricanAmerican": [
+      -0.016328849619861696,
+      -0.06436451885605332,
+      -0.007655508105812947,
+      -0.07517771503645787,
+      -0.03482362808540329
+     ],
+     "Asian or Other": [
+      0.060411841355952456,
+      0.04319727661280326,
+      0.11310810925614101,
+      0.030292992595983614,
+      0.0443159181299535
+     ],
+     "Caucasian": [
+      0.03602840977195454,
+      -0.02957374846027694,
+      0.03302373584736551,
+      -0.028260847163559255,
+      0.0019249421226827934
+     ],
+     "Hispanic": [
+      0.022844986160052372,
+      -0.03964385125429892,
+      0.05341619269537334,
+      -0.037498679333286766,
+      -0.014242731659381391
+     ],
+     "missing": [
+      0.22165906156342086,
+      0.147794237087842,
+      0.2005311062214319,
+      0.19843596713057132,
+      0.18081533097646263
+     ]
+    },
+    "range of recall": 0.12465082750127654
+   },
+   "d: best urgency": {
+    "urgency minus now": {
+     "average": -0.002023432737572395,
+     "low": -0.004827263256176339,
+     "high": 0.0007803977810315493,
+     "folds": [
+      -0.003445902090790265,
+      -0.001367167374741074,
+      -0.001411400393530382,
+      -0.004909660512940006,
+      0.0010169666841397529
+     ]
+    },
+    "folds lower": 4,
+    "found <30 minus now": 87,
+    "false alarms minus now": 824,
+    "recall": 0.39716935090287947,
+    "precision": 0.21954246250134887,
+    "called": 0.20236054548035246,
+    "groups": {
+     "AfricanAmerican": {
+      "recall": 0.4718927282104177,
+      "false alarm rate": 0.23472521727765797,
+      "precision": 0.2030175282893277,
+      "found minus now": 142,
+      "false alarms minus now": 770
+     },
+     "Asian or Other": {
+      "recall": 0.3298429319371728,
+      "false alarm rate": 0.12069937958262832,
+      "precision": 0.22743682310469315,
+      "found minus now": -13,
+      "false alarms minus now": -40
+     },
+     "Caucasian": {
+      "recall": 0.38366240805265195,
+      "false alarm rate": 0.16815689374104628,
+      "precision": 0.2254835039817975,
+      "found minus now": -32,
+      "false alarms minus now": 117
+     },
+     "Hispanic": {
+      "recall": 0.49746192893401014,
+      "false alarm rate": 0.19830200121285627,
+      "precision": 0.23058823529411765,
+      "found minus now": 10,
+      "false alarms minus now": 56
+     },
+     "missing": {
+      "recall": 0.11834319526627218,
+      "false alarm rate": 0.06349206349206349,
+      "precision": 0.14285714285714285,
+      "found minus now": -20,
+      "false alarms minus now": -79
+     }
+    },
+    "log factor minus common, by fold": {
+     "AfricanAmerican": [
+      0.15000000000000102,
+      0.10000000000000098,
+      0.05000000000000093,
+      0.10000000000000098,
+      0.05000000000000093
+     ],
+     "Asian or Other": [
+      -0.24999999999999933,
+      -0.049999999999999156,
+      8.881784197001252e-16,
+      -0.049999999999999156,
+      8.881784197001252e-16
+     ],
+     "Caucasian": [
+      0.05000000000000093,
+      -0.049999999999999156,
+      0.05000000000000093,
+      -0.049999999999999156,
+      8.881784197001252e-16
+     ],
+     "Hispanic": [
+      0.15000000000000102,
+      0.10000000000000098,
+      0.15000000000000102,
+      -0.1999999999999993,
+      0.10000000000000098
+     ],
+     "missing": [
+      -0.24999999999999933,
+      -0.5499999999999996,
+      -0.24999999999999933,
+      0.10000000000000098,
+      -0.2999999999999994
+     ]
+    },
+    "range of recall": 0.37911873366773796
+   },
+   "e: one factor, as many called as b": {
+    "urgency minus now": {
+     "average": 9.921258538275746e-05,
+     "low": -0.0005098260670538831,
+     "high": 0.000708251237819398,
+     "folds": [
+      -0.0002240505347554933,
+      0.0005016046351042913,
+      5.98581717324298e-05,
+      -0.0005097074535504453,
+      0.0006683581083830048
+     ]
+    },
+    "folds lower": 2,
+    "found <30 minus now": 76,
+    "false alarms minus now": 410,
+    "recall": 0.3960956564177648,
+    "precision": 0.2240874703186261,
+    "called": 0.19772025024839227,
+    "groups": {
+     "AfricanAmerican": {
+      "recall": 0.40897369778236203,
+      "false alarm rate": 0.1899627524014899,
+      "precision": 0.21432432432432433,
+      "found minus now": 20,
+      "false alarms minus now": 85
+     },
+     "Asian or Other": {
+      "recall": 0.39790575916230364,
+      "false alarm rate": 0.14720812182741116,
+      "precision": 0.22551928783382788,
+      "found minus now": 0,
+      "false alarms minus now": 7
+     },
+     "Caucasian": {
+      "recall": 0.39450251645373596,
+      "false alarm rate": 0.17128554726736814,
+      "precision": 0.22713425960323946,
+      "found minus now": 52,
+      "false alarms minus now": 307
+     },
+     "Hispanic": {
+      "recall": 0.4619289340101523,
+      "false alarm rate": 0.16858702243784113,
+      "precision": 0.24661246612466126,
+      "found minus now": 3,
+      "false alarms minus now": 7
+     },
+     "missing": {
+      "recall": 0.24260355029585798,
+      "false alarm rate": 0.10740740740740741,
+      "precision": 0.1680327868852459,
+      "found minus now": 1,
+      "false alarms minus now": 4
+     }
+    },
+    "range of recall": 0.2193253837142943
+   },
+   "a with 20 random groupings: urgency, found, range of recall (average, lowest, highest)": [
+    [
+     -0.0007217072053040485,
+     -14.4,
+     0.01398233319510552
+    ],
+    [
+     -0.0012767791590409861,
+     -31.0,
+     0.003591208030460369
+    ],
+    [
+     -0.00038929401694813847,
+     -2.0,
+     0.02846739490235023
+    ]
+   ]
+  }
+ },
+ "warnings": {},
+ "versions": {
+  "numpy": "2.5.5",
+  "pandas": "2.3.3",
+  "sklearn": "1.10.0"
+ }
+}
