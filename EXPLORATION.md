@@ -2638,3 +2638,51 @@ Both are zero in an additive model (for strengths, after subtracting the average
 
 **Ideas this raises:**
 - The two averages can be compared without outcomes, but their disagreement does not say which one is right. They disagree for physician referral (repair helps) and for transfers (repair harms). Some outcomes from the new place seem necessary.
+
+## repeated_early_return_rows__by_what_scores_become_when_copies_are_made_before_the_split_deliberately_wrong
+
+**Script:** explorations/repeated_early_return_rows__by_what_scores_become_when_copies_are_made_before_the_split_deliberately_wrong.py
+**Warning:** two setups are **deliberately wrong validation**, allowed by the user on 27 December 2026 for this exploration only. No score here may be compared with our models: the task is `<30` against the rest, on a sample, with fixed settings.
+**Question:** Can repeating `<30` rows before the split produce ROC-AUC near 0.95 from data where honest validation gives under 0.70, only for models that can memorise rows, and only through the copies? This follows Albahli 2025 (`papers/paper_ideas.md`, section 4), who reports 0.96 for a random forest but 0.60 for logistic regression on scores that imply balanced test rows.
+**What was done:**
+- Rows: 16,000 random patients of the training file (22,271 visits, 2,498 of them `<30`), 5 folds. All columns, scaled and one-hot, learned from the training part; values under 50 rows merged, `?` its own category.
+- Balancing as in the paper: cut the majority to 5:1, then repeat random `<30` rows until the classes are equal.
+- Models with fixed settings: logistic regression (L2 penalty, C = 0.03); a loose one (every value its own column, C = 10); kernel ridge regression (penalty 1) with an RBF kernel of five widths, σ² from 0.03 (narrowest) to 8 (widest) times the median squared distance.
+- Setups: (1) no repeating; (2) repeated in training only; (3) as 2, with the scored rows balanced on their own; (4) visits split at random, so patients are on both sides, then repeated in training only; (5) WRONG ON PURPOSE: repeated before a random split; (6) WRONG ON PURPOSE: as 5, but copies of a random half of the scored `<30` rows are taken out of training. Setups 2 and 5 were repeated with shuffled outcomes, where nothing can be learned.
+- Seven predictions with numbers were written in the script before the run.
+
+**What we saw:** ROC-AUC, average of 5 folds:
+
+| Model | 1. No repeating | 2. Repeated in training only | 3. Scored rows balanced alone | 4. Patients on both sides | 5. WRONG: repeated before split | 2, outcomes shuffled | 5 (WRONG), outcomes shuffled |
+|---|---|---|---|---|---|---|---|
+| Logistic regression | 0.658 | 0.658 | 0.656 | 0.662 | 0.695 | 0.506 | 0.573 |
+| Loose logistic regression | 0.613 | 0.607 | 0.606 | 0.615 | 0.756 | 0.502 | 0.675 |
+| RBF width 8 (widest) | 0.663 | 0.661 | 0.659 | 0.666 | 0.699 | 0.501 | 0.584 |
+| RBF width 2 | 0.664 | 0.660 | 0.659 | 0.664 | 0.749 | 0.501 | 0.668 |
+| RBF width 0.5 | 0.646 | 0.641 | 0.641 | 0.646 | 0.887 | 0.503 | 0.873 |
+| RBF width 0.125 | 0.632 | 0.633 | 0.631 | 0.640 | 0.991 | 0.503 | 0.991 |
+| RBF width 0.03 (narrowest) | 0.606 | 0.575 | 0.574 | 0.578 | 0.993 | 0.499 | 0.992 |
+
+At a cut-off of 0.5:
+
+| Model and setup | Accuracy | Precision | Recall |
+|---|---|---|---|
+| Logistic regression, 2 | 0.663 | 0.178 | 0.555 |
+| Logistic regression, 3 | 0.614 | 0.629 | 0.557 |
+| Logistic regression, 5 (WRONG) | 0.635 | 0.645 | 0.602 |
+| Narrowest kernel, 2 | 0.878 | 0.269 | 0.052 |
+| Narrowest kernel, 5 (WRONG) | 0.963 | 0.945 | 0.986 |
+
+- **The copies are the cause.** In setup 5, 98.5% of the scored `<30` rows have a copy in training. In setup 6, with the same trained model and the same other rows, ROC-AUC of `<30` rows with and without a copy is 1.000 and 0.581 for the narrowest kernel, 0.998 and 0.636 for width 0.125, and 0.708 and 0.648 for logistic regression. The direction is the same on all folds for every model, and without copies each is back near its honest score. The narrowest kernel finds 100% of the rows with a copy and 0.25% of the others.
+- **Nothing needs to be learned:** with shuffled outcomes the two narrowest kernels still reach 0.99.
+- **Balanced scored rows are a separate effect:** they change average ROC-AUC by at most 0.0024, but lift the precision of logistic regression from 0.178 to 0.629.
+- **Patients on both sides** add only 0.003 to 0.008 on average here, although 33% of scored rows have their patient in training. The folds differ from those of setup 2, so this small gain is not reliable.
+- **The mistake reverses the choice of model:** on all 5 folds the narrowest kernel is first in setup 5 and last in setups 1 and 2.
+- **Why:** a narrow kernel (L6) gives weight almost only to nearly identical rows, so it works like a lookup table: a copied `<30` row finds itself, and rows of the other class are never copied. A wide kernel or a penalised linear model shares its weights among many patients. A linear model is not fully protected: with rare values and a weak penalty it rises from 0.607 to 0.756. L5 p31 warns that similar points must stay on one side of the split.
+- **Predictions:** all held on average, except that the precision of the two narrowest kernels started at 0.269 and 0.254, not below 0.25. One single fold of setup 3 moved ROC-AUC by 0.013, above the 0.01 predicted.
+
+**What this does not show:** It shows what the mistake can produce, not that any paper made it. The narrowest kernel's accuracy, precision and recall resemble the paper's random forest (0.963, 0.961, 0.966), which is not proof. Trees, nearest neighbours and SMOTE were not used, as they were not taught, so nothing direct follows for Hu 2020. Our logistic regression reaches 0.695 in the wrong setup against their 0.60, unexplained; they coded categories as whole numbers. The loose logistic regression differs in two things, columns and penalty. One sample, one seed. The small effect of mixed patients is no reason to relax our rule on patients.
+**Ideas this raises:**
+- Report: compare papers by how they validated before comparing their models.
+- Report: the shuffled outcomes are the shortest demonstration of why balancing must come after the split.
+- Does a neural network memorise as much? The paper's network has an accuracy of only 0.694.
