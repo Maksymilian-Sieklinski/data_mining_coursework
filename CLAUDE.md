@@ -20,7 +20,8 @@ the brief marks the reasoning, including why methods fail.
    user says so.
    Read `NOTES.md` for them; open a PDF only if the notes are not enough, then improve the notes.
 2. **Never use `Dataset/diabetic_data_test.csv`** for exploring, training, choosing or comparing.
-   It is used once, for the final model, and only when the user asks for it.
+   It was used on 27 December 2026 for the final model and one contender (also in their notebooks), and again on 28 December only to
+   correct a mistake in that run (`final/RESULT.md`). Do not use it again unless the user asks for it.
    Never change either data file.
 3. **Never invent a number.** Every number in the logs comes from a script that was run.
 4. **No agent uses the web or outside data,** including the main agent. Work only with the files in this
@@ -40,9 +41,12 @@ the brief marks the reasoning, including why methods fail.
 | `LEARNED.md` | What we concluded, in at most 15 sentences |
 | `experiments/<name>.py` | One script per experiment |
 | `explorations/<name>.py` | One script per exploration |
-| `verifications/<name>.py` | Scripts written by verifiers |
+| `verifications/<name>.py` | Scripts written by verifiers. Their answers are in the entries they check, in `EXPERIMENTS.md` and `EXPLORATION.md` |
 | `results/<name>.json` | Scores saved by `common/`, never edited by hand |
 | `common/` | Shared code that knows nothing about any method |
+| `final/` | The final model on the test file: script, scores, predictions and `RESULT.md` |
+| `teammates/` | Report and notebooks for the team |
+| `papers/` | Published papers, with summaries in `paper_ideas.md` |
 | `.claude/agents/` | Instructions for each subagent |
 
 Do not store graphs. Write findings as numbers.

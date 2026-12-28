@@ -15,7 +15,11 @@ SECOND RESULT: the same for patients who have no visit in the training file, bec
 for this and for the draws, never by the model.
 CHECKS OF WHAT WE LEARNED, fixed beforehand: (1) <30 patients without earlier inpatient visits who are sent home are almost never found, those with 4 or
 more visits almost always; (2) ROC-AUC of <30 is higher below 50 years than from 70; (3) the average chance of each class is close to its share.
-No other model is scored on the test file."""
+No other model is scored on the test file.
+
+CORRECTED after the first run (28 December 2026): the kernel for when recognises training rows by their row number, to give them evidence counted without
+themselves. The test file is numbered from 0 like the training file, so in the first run every test patient got the evidence of an unrelated training patient.
+Now the scored rows get numbers that no training row has. The model, its settings and everything above are unchanged."""
 import hashlib
 import json
 import sys
@@ -38,6 +42,7 @@ from common.worker import plain, predict, set_seeds
 MODEL = "naive_bayes_and_kernel_ridge_regressions_by_question_then_logistic_regression_for_each_question__log_odds_of_the_two_models__cross_entropy_l2_penalty_towards_equal_weights__no_class_balancing__all_rows__chosen_cutoffs"
 IDS = ["encounter_id", "patient_nbr", "readmitted"]
 DRAWS = 2000
+FIRST_ROW = 1_000_000    # scored rows are numbered from here, so that none can be taken for a training row
 
 
 def read(path):
@@ -90,12 +95,15 @@ def main():
     print(f"trained on {len(X_train)} rows in {time.monotonic() - start:.0f} s", flush=True)
 
     table = read(path)
+    table.index += FIRST_ROW
+    if table.index.isin(X_train.index).any():
+        sys.exit("a scored row has the number of a training row")
     V, real, patients = table.drop(columns=IDS), table["readmitted"].to_numpy(), table["patient_nbr"].to_numpy()
     if set(real) != set(CLASSES):
         sys.exit("unexpected classes")
     predicted, scores = predict(script, model, V)
     name = "test" if real_run else "rehearsal"
-    pd.DataFrame({"row": V.index, "real": real, "predicted": predicted, **{f"score {c}": scores[:, i] for i, c in enumerate(CLASSES)}}).to_csv(ROOT / f"final/predictions_{name}.csv", index=False)
+    pd.DataFrame({"row": V.index - FIRST_ROW, "real": real, "predicted": predicted, **{f"score {c}": scores[:, i] for i, c in enumerate(CLASSES)}}).to_csv(ROOT / f"final/predictions_{name}.csv", index=False)
 
     new = ~np.isin(patients, patients_of(X_train))
     result = {"model": MODEL, "scored file": path.name, "sha256": digest, "training rows": len(X_train), "device": torch.cuda.get_device_name() if torch.cuda.is_available() else "cpu",
