@@ -1,0 +1,19 @@
+\section{Conclusion}
+
+We asked whether a diabetic patient returns to hospital, and how soon. We started from logistic regression and repaired one weakness after another.
+
+\begin{itemize}
+  \item \textbf{A decision rule can hide what a model knows.} Logistic regression seemed blind to early returns, but its probabilities were fine. Changing only the rule helped the final answers more than any better model.
+  \item \textbf{Much of the evidence lies in combinations of columns.} The number of earlier visits means something different for a patient sent home than for one sent to rehabilitation. Naive Bayes failed at first, because it counts the same fact several times and looks at one column at a time. With both problems repaired, it is as good as neural networks, and we can still look at every piece of its evidence.
+  \item \textbf{Whether and when are two different questions.} The same evidence helps one and harms the other. The patients who return early are not simply those with the highest risk.
+  \item \textbf{Different kinds of model complete each other.} Counting and comparing patients work better together than either alone. Two models of the same kind do not.
+\end{itemize}
+
+\paragraph{How useful is the model?}
+On the test file, log-loss is 0.852, exactly as in cross-validation, and macro-F1 is 0.475. It sorts patients well by their risk of returning: in cross-validation, 17\% of the tenth with the lowest risk return, against 80\% of the tenth with the highest. For early returns it is an aid, not a decision: about three of four early warnings are wrong, and about three of four early returns are missed. It should not be used to decide that a patient is safe.
+
+\paragraph{Limits.}
+The data is from 1999 to 2008 and from US hospitals, and care has changed since. It names no hospitals, so we could not test the model on a new one. Several columns, such as the payer or whether the weight was recorded, may describe the habits of a hospital more than the patient. They helped here, but may not help elsewhere.
+
+\paragraph{What we would do next.}
+Better models of the same data are unlikely to find many more early returns. We would rather look for new information about the time after the visit, such as planned appointments, support at home and whether medication is taken, and test the model on hospitals it has never seen.

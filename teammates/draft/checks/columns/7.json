@@ -1,0 +1,10 @@
+{
+ "name": "missing values filled with the most common value",
+ "log-loss of each fold": [
+  0.8587701678859462,
+  0.8584675683911418,
+  0.8579440697038306,
+  0.8577019989868115,
+  0.8557884874027905
+ ]
+}

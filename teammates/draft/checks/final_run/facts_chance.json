@@ -1,0 +1,21 @@
+{
+ "pairs": 703,
+ "above 3": 181,
+ "above 3 on made-up outcomes": [
+  5,
+  9,
+  12,
+  10,
+  7
+ ],
+ "strongest": {
+  "inpatient visits x discharge": 18.0,
+  "discharge x diagnosis 1": 15.2,
+  "discharge x payer": 15.1,
+  "number of diagnoses x discharge": 15.0,
+  "age x inpatient visits": 14.1,
+  "payer x specialty": 13.0,
+  "admission type x specialty": 12.8,
+  "emergency visits x discharge": 12.7
+ }
+}

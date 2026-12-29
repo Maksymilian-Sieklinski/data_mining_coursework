@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amsfonts}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx,tabularx}
+
+% Class names, written the same way everywhere
+\newcommand{\no}{\texttt{NO}}
+\newcommand{\late}{\texttt{>30}}
+\newcommand{\early}{\texttt{<30}}
+% Anything still open is printed in red, so that it cannot be forgotten
+\newcommand{\open}[1]{\textcolor{red}{[#1]}}
+
+\title{Predicting Hospital Readmission of Diabetic Patients}
+\author{
+ Group Name: \open{group name}\\
+  \open{department}\\
+  University College London\\
+  London, WC1E 6BT\\
+}
+
+\usepackage{tikz}
+
+\begin{document}
+\maketitle
+\input{sections/1_introduction}
+\input{sections/2_data}
+\input{sections/3_methodology}
+\input{sections/4_validation}
+\input{sections/5_results}
+\input{sections/6_test}
+\input{sections/7_conclusion}
+\input{sections/8_references}
+\end{document}

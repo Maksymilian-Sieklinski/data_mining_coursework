@@ -1,0 +1,119 @@
+\section{Model Training \& Validation}
+\label{sec:validation}
+
+Every number in this report should answer one question: how well would the model do for a patient it has never seen? This section explains how we made sure of that, when we call one model better than another, and how we chose the settings.
+
+\subsection{Testing on new patients}
+
+\paragraph{Five folds.}
+A model must not be judged on the patients it learned from, because it may simply remember them. We therefore split the training file into five equal parts, called \emph{folds}. We train on four and predict the fifth, and repeat this until every fold has been predicted once (Figure~\ref{fig:folds}). So every one of the 91,589 visits gets a prediction from a model that was not trained on it. Each model still learns from 80\% of the data. All folds have the same class shares, and all models use the same folds.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[font=\small, x=1.55cm, y=0.52cm]
+    \foreach \round in {1,...,5} {
+      \node[anchor=east] at (0.85,-\round) {Round \round};
+      \foreach \fold in {1,...,5} {
+        \ifnum\fold=\round
+          \draw[fill=black!65] (\fold,-\round-0.38) rectangle +(0.94,0.76);
+          \node[text=white] at (\fold+0.47,-\round) {predict};
+        \else
+          \draw[fill=black!8] (\fold,-\round-0.38) rectangle +(0.94,0.76);
+          \node at (\fold+0.47,-\round) {train};
+        \fi
+      }
+    }
+  \end{tikzpicture}
+  \caption{Five-fold cross-validation. Each column is one fifth of the patients. A score in this report is the average of the five dark parts.}
+  \label{fig:folds}
+\end{figure}
+
+\paragraph{All visits of a patient stay together.}
+14,722 patients have more than one visit. If one visit were used for training and another for testing, the model could recognise the patient instead of learning about the illness. This is a real danger for kernels, which look for similar patients: nobody is more similar to a patient than the same patient. We therefore divide \emph{patients} into folds, not visits. No patient is ever on both sides.
+
+Does this matter in practice? We also tested the final model on folds made from single visits, where 40\% of the scored visits share a patient with the training data. Log-loss is almost the same: 0.8515 instead of 0.8520 (both with a sample of 5,000 patients for the kernels, to save time). So the choice hardly changes the score, and we use the stricter one.
+
+\subsection{Nothing is learned from the patients we test on}
+
+Splitting the patients is not enough. If \emph{any} step before the model looks at the test patients, information leaks into training, and the score looks too good. Everything below is therefore calculated again in every round, from the four training folds only, and then applied to the fifth:
+\begin{itemize}
+  \item the scale of the numbers, the limits of the ranges, and which rare values are merged;
+  \item the counts of naive Bayes, the choice of the 300 pairs, and all weights;
+  \item the importance of the columns and the 10,000 patients used for comparison by the kernels.
+\end{itemize}
+The factors are chosen on the predictions for the other four folds, as explained in Section~\ref{sec:factors}.
+
+\paragraph{The same problem inside the training folds.}
+Some steps learn from the result of an earlier step. The weights of naive Bayes, for example, are learned from evidence that was counted on the same patients. A patient's evidence would then contain a little of their own outcome, and the model would trust it too much. The solution is the same idea again, one level deeper: we split the training folds by patient once more, and calculate each patient's evidence only from \emph{other} patients. We do this for the evidence of columns and pairs (five parts) and for the regression that joins the two models.
+
+\subsection{When is one model better than another?}
+\label{sec:better}
+
+\paragraph{The problem.}
+The differences between our models are small. Some patients are simply harder to predict: the log-loss of the same logistic regression lies between 0.865 and 0.875, depending on the fold. This is more than most of the improvements we want to measure.
+
+\paragraph{Our rule.}
+We compare two models on the \emph{same} patients, fold by fold. A hard fold is hard for both, so this difference cancels out. We say that a model is \emph{better} only if its log-loss is better in \emph{all five folds}. Otherwise we write \emph{no clear difference} and keep the simpler model.
+
+If two models were equally good and each fold were a coin toss, one of them would win all five only once in 32 times ($0.5^5 \approx 3\%$). This is only a guide, because the training data of the folds overlaps. It also means that among the many comparisons we made, a few small ``improvements'' may still be luck. We therefore always give the size of a difference, and do not build conclusions on the smallest ones.
+
+\paragraph{Which score for which question.}
+\begin{itemize}
+  \item \textbf{Log-loss compares models.} It judges all three probabilities at once and does not depend on the decision rule. It also punishes a model that is wrong and very sure of it, which matters for advice about patients.
+  \item \textbf{AUC shows what a model is good at.} We calculate it separately for \early, for \emph{whether} and for \emph{when}, because one total score would hide that the second question is much harder.
+  \item \textbf{Macro-F1 judges the final answers,} and only here do the factors play a role. It gives the three classes the same importance. This is our choice, not a medical fact: a hospital might value \early{} even more.
+\end{itemize}
+
+\subsection{How the models are trained}
+
+Training means searching for the weights that make a \emph{loss} as small as possible on the training patients.
+\begin{itemize}
+  \item \textbf{Logistic regression, and the weights of naive Bayes,} minimise the log-loss itself, so they are trained for exactly what we measure. There is no formula for the best weights. They are improved step by step until nothing changes any more.
+  \item \textbf{The kernels} minimise the squared error, because then the best weights can be calculated directly. Section~\ref{sec:kernels} explains why this still gives usable probabilities.
+  \item \textbf{A penalty on large weights} is added in every model except the small regression that joins the two, which has only three weights per question. Without it, a model could give a huge weight to a detail that a few training patients share by chance.
+\end{itemize}
+
+\subsection{How we chose the settings}
+\label{sec:settings}
+
+A setting is a number that training does not find by itself, such as the strength of a penalty. We must not choose it by the scores on the test folds, because the best of many tries always looks a little too good. So we choose it \emph{inside} the training folds: we split them by patient into three parts, train on two and score the third. For each setting we changed one value at a time and kept all others fixed.
+
+\begin{table}[tbp]
+  \centering
+  \caption{The main settings. The numbers in brackets show how much worse log-loss gets if we use this value instead of ours, averaged over all inner splits. A minus means better.}
+  \label{tab:settings}
+  \setlength{\extrarowheight}{1pt}
+  \begin{tabularx}{\linewidth}{llrX}
+    \toprule
+    Model & Setting & Our value & Other values\\
+    \midrule
+    Logistic regression & penalty ($C$, small is strong) & 0.03 & 0.01 (0.0007), 0.1 (0.0018)\\
+    \midrule
+    Naive Bayes & number of ranges & 50 & 10 (0.0009), 20 (0.0007), 100 (0.0002)\\
+    & number of pairs & 300 & 100 (0.0005), 200 (0.0001), 400 (0.0000), 600 (0.0003)\\
+    & average patients added to each value & 3 & 1 (0.0002), 10 ($-0.0002$), 30 ($-0.0003$)\\
+    & patients added to each pair & 10 & 3 (0.0001), 30 (0.0006)\\
+    & penalty on column weights & $10^{-5}$ & $10^{-6}$ (0.0000), $10^{-4}$ (0.0000), $10^{-3}$ (0.0007)\\
+    & penalty on pair weights & $10^{-3}$ & $10^{-4}$ (0.0010), $10^{-2}$ (0.0031)\\
+    \midrule
+    Kernels & width for \emph{whether} & 0.5 & 0.25 (0.0011), 1 (0.0007)\\
+    & penalty for \emph{whether} & 3 & 1 (0.0028), 10 (0.0011)\\
+    & width for \emph{when} & 2 & 1 (0.0002), 4 (0.0002)\\
+    & penalty for \emph{when} & 3 & 1 (0.0005), 10 (0.0003)\\
+    & penalty when measuring importance & 100 & 10 (0.0007), 1,000 (0.0004)\\
+    \midrule
+    Both & merge values rarer than & 20 & 5 ($-0.0001$), 10 ($-0.0001$), 50 (0.0002), 100 (0.0007), 200 (0.0022)\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+No other value in the table changes log-loss by more than 0.0031, while the step from logistic regression to our final model is 0.0174. So our result does not depend on a lucky choice of settings. The merge limits 5 and 10 look slightly better on average, but the folds disagree, so by our rule there is no clear difference.
+
+The two \emph{widths} show again that whether and when are different questions. For \emph{when}, a larger width is best, so this model also uses less similar patients. A likely reason is that only returning patients can teach it about timing, less than half of all patients.
+
+\subsection{What this cannot guarantee}
+
+\begin{itemize}
+  \item \textbf{We looked at the same folds many times.} The settings were chosen inside the training folds, but we use one value for all five rounds, so each choice has seen most patients. We also decided which models to keep after seeing their scores on the folds. Our cross-validation scores may therefore be slightly too good. The test file is the final check (Section~\ref{sec:test}).
+  \item \textbf{All patients come from the same hospitals and years.} Our folds test new \emph{patients}, not new hospitals. The data does not name the hospitals, so we cannot test how well the model would work in another one.
+\end{itemize}

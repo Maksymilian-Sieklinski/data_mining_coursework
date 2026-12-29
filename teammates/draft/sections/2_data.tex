@@ -1,0 +1,149 @@
+\section{Data Transformation \& Exploration}
+\label{sec:data}
+
+This section shows what we learned from the data and which decisions followed. Everything here uses only the training file.
+
+\subsection{What the data contains}
+
+Each row is one hospital visit. It describes the patient (age, sex, race), the visit (length, tests, medication), up to three diagnoses, the diabetes treatment, the number of visits in the year before, and administrative facts such as who pays and where the patient goes next. Three things need a decision before any model can be trained.
+
+\paragraph{Patients who died.}
+None of the 1,484 patients who died returned. A death is known when the visit ends, so there is nothing to predict: we leave these visits out of training and always answer \no. Patients sent to a hospice might seem to be a similar case, but 11\% of them do return, so we treat them like everyone else.
+
+\paragraph{Missing values.}
+The medical specialty is missing for 49\% of visits and the payer for 40\%. Filling a gap with the most common value would invent an answer: half of all patients would be given the specialty ``internal medicine'', which is recorded for only 14\%. An empty field can also carry information of its own. Of the patients whose race is missing, 32\% return, against 46\% of the others. We therefore treat ``missing'' as a value like any other. To check this, we filled the gaps with the most common value. The log-loss of our final model got worse by 0.0025, in all five folds.
+
+Two columns look incomplete but are not. The HbA1c test was not done in 83\% of visits and the glucose test in 95\%. Not doing a test is a fact about the visit, so ``not tested'' is also a value of its own.
+
+\paragraph{Weight.}
+Weight is missing for 97\% of visits, too many to use its value. Whether it was recorded still says something: 59\% of patients with a recorded weight return, against 46\% of the others. We keep only this yes/no fact. It probably does not describe the patient's health. It may instead reflect the habits of a hospital, which we cannot check because the data does not name the hospitals. We keep the column because removing it makes log-loss worse by 0.0010, in all five folds.
+
+\subsection{Who returns, and when?}
+\label{sec:whether-when}
+
+Predicting the three classes means answering two questions: \emph{whether} a patient returns and, if so, \emph{when}. Figure~\ref{fig:whether-when} asks both questions of two important columns.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/whether_when.pdf}
+  \caption{Share of patients who return (left), and share of those returns that happen within 30 days (right). Patients who died are left out, and small groups of other destinations are not shown. Thin lines are 95\% confidence intervals.}
+  \label{fig:whether-when}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Earlier visits say a lot about whether, and something about when.} Of the patients without an inpatient visit in the year before, 39\% return. With four or more, 81\% do, and more of their returns are early.
+  \item \textbf{The destination says little about whether, but a lot about when.} Between 45\% and 55\% of patients return, wherever they are sent. But 52\% of the returns after rehabilitation happen within 30 days, against 21\% after going home.
+\end{itemize}
+
+Figure~\ref{fig:whether-when} looks at one column at a time. Table~\ref{tab:combination} looks at both together. For patients sent home, more earlier visits mean far more early returns: the share of \early{} rises from 7\% to 33\%. After rehabilitation the share is high from the start and rises much less clearly. So the same number of earlier visits means something different depending on where the patient is sent.
+
+\begin{table}[h]
+  \centering
+  \caption{Share of all patients who return within 30 days, by destination and earlier inpatient visits. The groups after rehabilitation with three or more earlier visits have fewer than 50 patients each.}
+  \label{tab:combination}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    & \multicolumn{5}{c}{Earlier inpatient visits}\\
+    \cmidrule(l){2-6}
+    Sent to & 0 & 1 & 2 & 3 & 4 or more\\
+    \midrule
+    Home & 7\% & 12\% & 17\% & 20\% & 33\%\\
+    Rehabilitation & 27\% & 26\% & 35\% & 30\% & 40\%\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{What it means.} The two questions seem to depend on different evidence, and some of that evidence lies in combinations of columns. These observations lead to two of our hypotheses, which we test in Section~\ref{sec:methodology}.
+
+\subsection{Can we use a patient's other visits?}
+\label{sec:leakage}
+
+\paragraph{Why it is tempting.}
+14,722 patients have more than one visit in the data. If we knew how a patient's previous visit ended, this could be strong evidence for the current one.
+
+\paragraph{Why it is dangerous.}
+The outcome of a visit describes what happened \emph{after} it: \early{} means that the patient was back in hospital within 30 days. This return can itself be another row in the data. If the model is told about it, it is told the answer. This is \emph{leakage}: using information that nobody has on the day the patient leaves \cite{kaufman}. We may therefore only use visits that happened \emph{before} the current one.
+
+\paragraph{The problem: we do not know the order.}
+The data has no dates. The only hint is the visit number, so we assumed that a higher number means a later visit and checked whether this can be true. It cannot always be: 408 visits follow a visit labelled \no, although \no{} means that the patient never came back. Table~\ref{tab:order} shows one of them.
+
+\begin{table}[h]
+  \centering
+  \caption{Two visits of one patient, one of the 408 cases. If the visit numbers gave the order, the patient would have come back after a visit labelled \no, and the number of inpatient visits in the past year would have fallen from 1 to 0.}
+  \label{tab:order}
+  \begin{tabular}{rlc}
+    \toprule
+    Visit number & Outcome & Inpatient visits in the past year\\
+    \midrule
+    298367690 & \no & 1\\
+    376632146 & \early & 0\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Can we repair the order?}
+In this example both contradictions disappear if we swap the two visits. In 86\% of the 408 cases the number of past inpatient visits falls in the same way, so a reversed order is a plausible explanation for many of them. We still cannot use it as a repair, for two reasons:
+\begin{itemize}
+  \item \textbf{It does not explain every case.} In 42 of the 408, both visits are labelled \no, which is impossible in either order.
+  \item \textbf{We only notice the problem because we know the outcomes.} The label \no{} is what reveals these cases. For a new patient the outcome is exactly what we want to predict, so we could not tell whether the order is wrong.
+\end{itemize}
+So all we can say is that the visit number is not a reliable order. That is enough to make it dangerous: 90\% of these 408 visits ended in a return, and the ``previous'' visit may be that return.
+
+\paragraph{Hypothesis: a patient's other visits are safe to use. Rejected.}
+To see how much this matters, we gave the final model the outcome of the previous visit and the number of past inpatient visits recorded there. Log-loss got better by 0.0043. We then ignored every \no{} visit that has another visit after it, and the gain shrank to 0.0013. So 70\% of the gain came from visits in an impossible order.
+
+We cannot simply remove these cases and keep the rest, because other mistakes are harder to see. For example, 138 visits follow a visit labelled \early{} but record no inpatient visit in the past year, although the previous one should count. More cases may leave no trace at all.
+
+\textbf{Decision.} We use only the current visit. The number of inpatient, emergency and outpatient visits in the year before remains, because the hospital recorded it at the time. The two ID columns are never inputs: they say who a patient is, not how ill they are, and a model that recognises patients would learn nothing about new ones. The patient number is used only to keep all visits of a patient together when we test our models (Section~\ref{sec:validation}).
+
+\subsection{From raw data to model inputs}
+\label{sec:inputs}
+
+The raw data has 47 columns besides the two IDs and the outcome. We leave out 21, change some and create twelve new ones, which gives 38 inputs. Our starting point is to keep every original column, because the hospital knows all of them when the patient leaves. We tested each new column and each group of columns that we left out: a new column stays only if the final model gets worse without it, and original columns are left out only if the model does not need them. We measured this as the change in log-loss inside the training folds (Section~\ref{sec:validation}). The effects are small, but consistent: whenever we say below that a column makes the model better or worse, this was true in every one of the five folds.
+
+\paragraph{New columns.} All are calculated from the three diagnosis codes.
+\begin{itemize}
+  \item \textbf{Group of the main diagnosis} (one column with nine values): circulatory, respiratory, digestive, genitourinary, musculoskeletal, injury, cancer, diabetes and other. There are more than 900 different codes, and a model cannot know that codes 427 and 428 are both heart disease. The group tells it. We keep the exact code as well, because illnesses in one group can behave differently: 61\% of patients with heart failure (428) return, but only 42\% of those with chronic heart disease (414). \emph{Without the group, log-loss gets worse by 0.0003.}
+  \item \textbf{Complications} (one yes/no column): whether diabetes has already caused damage. It gathers five kinds of code: damage to the kidneys (250.4), eyes (250.5), nerves (250.6) or circulation (250.7), and other damage (250.8). These codes can appear in any of the three diagnosis columns. The answer is yes for 9\% of visits. Of these patients 57\% return, against 45\% of the others. \emph{Without it, log-loss gets worse by 0.0002.}
+  \item \textbf{Ten disease columns.} The group above describes only the main diagnosis. These yes/no columns say whether a disease, such as heart failure, an infection or a mental illness, appears in \emph{any} of the three diagnoses. \emph{With them, log-loss gets better by 0.0005.} We also tried a simpler version, the group of the second and of the third diagnosis as two extra columns. It made no clear difference: log-loss got better in three folds and worse in two.
+\end{itemize}
+
+\paragraph{Changed columns.}
+\begin{itemize}
+  \item \textbf{Age} is given in ten-year ranges. We use the middle of each range as a number, so that a model knows that 75 is closer to 65 than to 25. The choice hardly matters: with ten separate categories, log-loss gets worse by less than 0.0001.
+  \item \textbf{Weight} becomes ``recorded'' or ``not recorded'', as explained above.
+  \item \textbf{Admission type, admission source and discharge destination} are written as numbers, but the numbers are only labels: destination 6 is not ``twice'' destination 3. We treat them as categories.
+\end{itemize}
+
+\paragraph{Columns we leave out.}
+\begin{itemize}
+  \item \textbf{21 of the 23 diabetes drugs.} We keep insulin and metformin, the two most used: \emph{without them, log-loss gets worse by 0.0004.} Of the others, 16 are used in fewer than 2\% of visits, but together the 21 appear in 38\% of visits, so we did not want to drop them without a test. We tried two ways of using them:
+  \begin{itemize}
+    \item one column for each of the 21 drugs: \emph{log-loss gets worse by 0.0002};
+    \item a summary, meaning how many diabetes drugs a patient takes and how many doses went up or down: \open{being tested again}.
+  \end{itemize}
+  Both tests support leaving them out.
+\end{itemize}
+
+\paragraph{New columns that did not help.}
+We tested other columns that seemed sensible and rejected them, because they made the final model worse:
+\begin{itemize}
+  \item the total number of earlier visits (inpatient, emergency and outpatient together): \open{being tested again};
+  \item laboratory tests per day and medications per day, as a measure of how intensive the stay was: \open{being tested again};
+  \item other forms of the same numbers, namely logarithms of the three visit counts, whether there was any such visit, and the square of age: \open{being tested again}.
+\end{itemize}
+All of these are calculated from numbers that the model already has, so they add nothing new. \open{The first test of these columns and of the drug summary had a mistake. They are being tested again.}
+
+\paragraph{Merging rare values.}
+A model learns from each value of a column by looking at the patients who have it. For a rare value there are too few of them. Among the main diagnoses that occur exactly ten times, the share of \early{} ranges from 0\% to 30\%. Most of that spread is chance, but a model would take it for a real difference between illnesses. We therefore merge all values of a column that occur fewer than 20 times into one value, ``rare''. In each diagnosis column this affects more than 400 codes, but only about 3\% of the visits. We chose the limit by testing six values in the final model. \emph{Compared with 20, log-loss gets worse by 0.0002 with 50, by 0.0007 with 100 and by 0.0022 with 200.} Limits of 5 and 10 make no clear difference: log-loss is 0.0001 better on average, but not in all five folds. We therefore keep 20.
+
+\paragraph{Two forms of the same inputs.}
+Naive Bayes counts how often each value occurs in each class, so every input must be a category. A number such as 43 laboratory tests is too exact for this, because few patients have exactly 43. We therefore cut each number into ranges:
+\begin{enumerate}
+  \item sort all training patients by the number, for example from the fewest to the most laboratory tests;
+  \item cut this list into 50 parts of equal size, each with about 2\% of the patients;
+  \item patients with the same number always stay in the same range, so common values get a range of their own and there are fewer than 50 ranges.
+\end{enumerate}
+The ranges are therefore narrow where there are many patients and wide where there are few. Laboratory tests get 48 ranges, such as 2--6, 7--9 and 10--13. Earlier inpatient visits get only five: 0, 1, 2, 3, and 4 or more, because 67\% of patients have none. \emph{We also tried 10, 20 and 100 parts. Naive Bayes gets worse by 0.0009 with 10, by 0.0007 with 20 and by 0.0001 with 100.}
+
+The other models calculate with numbers, so for them each category value becomes its own yes/no column, and all numbers are brought to the same scale.

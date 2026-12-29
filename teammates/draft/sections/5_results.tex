@@ -1,0 +1,103 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{How good are the models?}
+
+Table~\ref{tab:results} compares all models on patients they were not trained on. Every model uses the same 38 inputs and its own factors.
+
+\begin{table}[h]
+  \centering
+  \caption{Results of five-fold cross-validation. Lower is better for log-loss, higher for all other scores. ``Found'' is the share of \early{} patients that we answer \early.}
+  \label{tab:results}
+  \setlength{\extrarowheight}{2pt}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & & \multicolumn{3}{c}{AUC} & \multicolumn{2}{c}{Final answers}\\
+    \cmidrule(lr){3-5}\cmidrule(l){6-7}
+    Model & Log-loss & \early & Whether & When & Macro-F1 & \early{} found\\
+    \midrule
+    Same class shares for everyone & 0.946 & 0.500 & 0.500 & 0.500 & 0.233 & 0\%\\
+    Logistic regression & 0.869 & 0.678 & 0.702 & 0.621 & 0.465 & 24\%\\
+    Five neural networks & 0.857 & 0.687 & 0.716 & 0.632 & 0.475 & 24\%\\
+    Naive Bayes, repaired & 0.856 & 0.691 & 0.716 & 0.635 & 0.480 & 26\%\\
+    Kernels & 0.855 & 0.692 & 0.718 & 0.636 & 0.482 & 25\%\\
+    \textbf{Final model} & \textbf{0.852} & \textbf{0.695} & \textbf{0.720} & \textbf{0.640} & \textbf{0.483} & 26\%\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Reading columns together is what matters.} All models that can do this score between 0.852 and 0.857. Logistic regression, which cannot, stays at 0.869.
+  \item \textbf{Joining the two models helps.} The final model has a better log-loss than logistic regression, naive Bayes and the kernels alone, each time in all five folds. Against the kernels, the better of the two, it gains 0.0030.
+  \item \textbf{The gains are real but small.} Log-loss is 2\% better than that of logistic regression and 10\% better than using no model.
+  \item \textbf{The biggest step for the final answers was the decision rule.} With the most probable class, logistic regression reaches a macro-F1 of 0.396. Factors raise it to 0.465, and all better models together add another 0.018.
+\end{itemize}
+
+\subsection{What we learned from our hypotheses}
+
+\begin{table}[h]
+  \centering
+  \caption{All hypotheses, in the order in which they appear in this report.}
+  \label{tab:hypotheses}
+  \begin{tabularx}{\linewidth}{rXlX}
+    \toprule
+    & Hypothesis & Result & What we did\\
+    \midrule
+    1 & A patient's other visits are safe to use & Rejected & use only the current visit\\
+    2 & We miss \early{} because of the decision rule & Supported & a factor for each class\\
+    3 & Logistic regression is too simple & Supported & models that read columns together\\
+    4 & Naive Bayes counts the same fact several times & Supported & one weight per column\\
+    5 & Some evidence exists only in pairs of columns & Supported & evidence for 300 pairs\\
+    6 & Unimportant columns disturb the similarity & Partly & stretch columns by importance\\
+    7 & \early{} patients are those with the highest risk & Rejected & ask two questions\\
+    8 & Whether and when need different evidence & Supported & one kernel model for each\\
+    9 & Naive Bayes and kernels know different things & Supported & join them\\
+    10 & Groups of patients help prediction & Partly & not used: pairs know it already\\
+    11 & A few summary columns are enough & Rejected & keep all columns\\
+    12 & Similar illnesses can share evidence & Partly & not used: hardly any gain\\
+    13 & A neural network finds what our models miss & Rejected & not used\\
+    14 & We miss \early{} because our models are too weak & Probably not & see Section~\ref{sec:limit}\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Whom do we find, and whom do we miss?}
+
+Our factors find 26\% of all \early{} patients. This average hides large differences:
+
+\begin{table}[h]
+  \centering
+  \caption{\early{} patients by earlier inpatient visits and destination.}
+  \label{tab:found}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Earlier inpatient visits & \early{} patients & Found & AUC \emph{whether} & AUC \emph{when}\\
+    \midrule
+    None, sent home & 2,493 & 0.4\% & 0.68 & 0.57\\
+    None, sent elsewhere & 2,642 & 26\% & 0.68 & 0.66\\
+    1 to 3 & 4,094 & 26\% & 0.68 & 0.61\\
+    4 or more & 1,016 & 87\% & 0.70 & 0.63\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We find almost everyone with four or more earlier visits, and almost nobody who has none and goes home. For this last group the model still tells fairly well \emph{whether} they return. But \emph{when} is close to guessing. In our data, those who return early look almost the same as those who return later.
+
+\paragraph{Are some groups treated worse?}
+The \early{} patients of both sexes are found about equally often (women 27\%, men 25\%), and so are Caucasian and African American patients (26\% each). Two groups stand out:
+\begin{itemize}
+  \item \textbf{Older patients} are harder to rank: the AUC for \early{} is 0.75 up to the age of 50, 0.70 between 50 and 70, and 0.66 above 70.
+  \item \textbf{Patients whose race is not recorded} are found least often (11\%). They return less often (Section~\ref{sec:data}), so the model rarely gives them a high risk. If the reason is that their returns are recorded badly, the model would repeat this mistake.
+\end{itemize}
+
+\subsection{Is the data the limit, or our models?}
+\label{sec:limit}
+
+\paragraph{Hypothesis: we miss \early{} patients because our models are too weak. Probably not.}
+Three observations speak against it:
+\begin{itemize}
+  \item \textbf{Very different models stop at the same point.} Naive Bayes counts, kernels compare patients, and neural networks learn combinations by themselves. Their log-loss is 0.856, 0.855 and 0.857.
+  \item \textbf{All of them find \emph{when} much harder than \emph{whether}.} Their AUC for \emph{when} is 0.63 to 0.64, against 0.72 for \emph{whether}.
+  \item \textbf{The probabilities are honest.} For the tenth of patients with the highest risk, the final model predicts 29\% \early, and 29\% are. For the tenth with the lowest risk it predicts 3\%, and 3\% are. The model knows how unsure it is.
+\end{itemize}
+This does not prove that no better model exists. But what decides the timing of a return is probably not in our data: how well patients follow their treatment at home, who helps them, or whether the return was planned.

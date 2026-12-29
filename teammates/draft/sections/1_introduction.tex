@@ -1,0 +1,44 @@
+\section{Introduction}
+
+\paragraph{The problem.}
+When a diabetic patient leaves hospital, will they come back, and how soon? For each hospital visit we predict one of three outcomes: the patient does not return (\no), returns after more than 30 days (\late), or returns within 30 days (\early). The data \cite{data} covers 130 US hospitals between 1999 and 2008, with 91,589 visits for training and 10,177 for testing. It describes each visit up to the day the patient leaves, but not what happens afterwards.
+
+The classes are uneven: 54\% of visits are \no, 35\% are \late{} and only 11\% are \early, which makes \early{} the hardest class to find.
+
+\paragraph{How we measure success.}
+Accuracy is misleading here: always answering \no{} is 54\% accurate, yet it finds none of the patients who return. We therefore use log-loss to compare the predicted probabilities of our models, macro-F1 to judge the final answers, and AUC to see how well patients are ranked by risk.
+
+\paragraph{Our approach: diagnose and repair.}
+We start from a simple model and ask why it falls short. We state each possible reason as a hypothesis and test it with an experiment that could prove it wrong. When a test shows a weakness, we \emph{repair} the model: we change the part that causes the weakness and check that the result improves. Not every weakness can be repaired. Where the data itself seems to be the limit, we show the evidence for that instead.
+
+We tested 14 hypotheses in this way. The following sections present them one at a time, each with its test and its result, including those that turned out to be wrong. Section~\ref{sec:results} summarises them all.
+
+\paragraph{The main idea.}
+Much of the useful information lies in \emph{combinations} of columns. The number of earlier hospital visits, for example, says much more about an early return for a patient sent home than for one sent to rehabilitation. A simple model gives each column one fixed effect and cannot see this. We capture combinations in two different ways:
+\begin{itemize}
+  \item \textbf{Naive Bayes} normally looks at one column at a time. We repair it so that it also looks at two columns together, for example where the patient was sent \emph{and} how many earlier visits they had.
+  \item \textbf{Kernel models} compare whole patients. Two patients are only similar if their columns match \emph{together}, so combinations are taken into account without us having to list them.
+\end{itemize}
+Our final model joins the two.
+
+\paragraph{The main result.}
+On patients that the model was not trained on, joining the two models works better than either one alone, which suggests that they learn different things. We predict moderately well \emph{whether} a patient returns (AUC 0.72), but less well \emph{when} (AUC 0.64).
+
+\begin{table}[h]
+  \centering
+  \caption{Main results in cross-validation. A lower log-loss and a higher macro-F1 are better.}
+  \label{tab:main}
+  \begin{tabular}{lrr}
+    \toprule
+    Model & Log-loss & Macro-F1\\
+    \midrule
+    Same class shares for everyone & 0.946 & 0.233\\
+    Logistic regression, most probable class & 0.869 & 0.396\\
+    Logistic regression, our decision rule & 0.869 & 0.465\\
+    Final model & \textbf{0.852} & \textbf{0.483}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The story in short.}
+Logistic regression finds almost no early returns, but the cause is its decision rule, which we can repair. What remains is that it cannot read columns together. Naive Bayes can, once it stops counting the same fact several times and gets evidence for pairs of columns. Kernels can too, once we ask them \emph{whether} and \emph{when} separately. Joined, the two are better than any single model we tried. What stays hard is \emph{when} a patient returns, and our tests suggest that the reason is the data, not the model.

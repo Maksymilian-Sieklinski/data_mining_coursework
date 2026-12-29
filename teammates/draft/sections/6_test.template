@@ -1,0 +1,45 @@
+\section{Final Predictions on Test Set}
+\label{sec:test}
+
+\paragraph{What we did.}
+We fixed the inputs, the models, the settings and the way to choose the factors before we looked at any result of this model on the test file. We then trained the final model once more on the whole training file and predicted the 10,177 test visits. The factors come from the training file only: we predicted every training patient with a model that was not trained on them, and chose the factors with the best macro-F1 (<<F2>> for \late{} and <<F3>> for \early).
+
+As a check, we predicted the test visits a second time in a different order. No probability changed by more than <<ORDER>>, so no prediction depends on the position of a visit in the file.
+
+\begin{table}[h]
+  \centering
+  \caption{Results on the test file. The intervals come from drawing the test patients again 1,000 times: 95\% of the results lie in this range.}
+  \label{tab:test}
+  \setlength{\extrarowheight}{2pt}
+  \begin{tabular}{lrrrr}
+    \toprule
+    & Logistic regression & \multicolumn{3}{c}{Final model}\\
+    \cmidrule(lr){2-2}\cmidrule(l){3-5}
+    Score & Test & \textbf{Test} & 95\% interval & Cross-validation\\
+    \midrule
+<<ROWS>>
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{itemize}
+<<BULLETS>>
+\end{itemize}
+
+\begin{table}[h]
+  \centering
+  \caption{What happens to the test patients of each class. Each row adds up to 100\%.}
+  \label{tab:confusion}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{Most probable class} & \multicolumn{3}{c}{With our factors}\\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    True class & \no & \late & \early & \no & \late & \early\\
+    \midrule
+<<CONF>>
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Patients we already know.}
+<<SHARED>>\% of the test visits belong to patients who also have a visit in the training file. We never use this link, but the model has learned from these patients. For the other test patients, who are completely new, log-loss is <<LLNEW>> and the AUC for \early{} is <<AUCNEW>>; for the known ones they are <<LLOLD>> and <<AUCOLD>>. <<SHAREDTEXT>>

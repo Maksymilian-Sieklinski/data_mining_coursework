@@ -1,0 +1,10 @@
+{
+ "name": "intensity of the stay: medications and tests per day",
+ "log-loss of each fold": [
+  0.856466589574865,
+  0.8561425665362922,
+  0.8554305720638223,
+  0.8552147664759809,
+  0.8532808098983334
+ ]
+}

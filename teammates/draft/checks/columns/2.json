@@ -1,0 +1,11 @@
+{
+ "name": "ten disease flags",
+ "log-loss of each fold": [
+  0.8559943921950529,
+  0.8554439699344285,
+  0.8549177342236157,
+  0.8548809971929472,
+  0.8526577688269797
+ ],
+ "note": "Run on the PC on 29 December 2026. The connection was lost before the file was copied, so these are the printed changes (5 decimals) added to the baseline, which was 0.85525 on both machines."
+}

@@ -1,0 +1,57 @@
+\section{Final Predictions on Test Set}
+\label{sec:test}
+
+\paragraph{What we did.}
+We fixed the inputs, the models, the settings and the way to choose the factors before we looked at any result of this model on the test file. We then trained the final model once more on the whole training file and predicted the 10,177 test visits. The factors come from the training file only: we predicted every training patient with a model that was not trained on them, and chose the factors with the best macro-F1 (1.3 for \late{} and 3 for \early).
+
+As a check, we predicted the test visits a second time in a different order. No probability changed by more than 0.00001, so no prediction depends on the position of a visit in the file.
+
+\begin{table}[h]
+  \centering
+  \caption{Results on the test file. The intervals come from drawing the test patients again 1,000 times: 95\% of the results lie in this range.}
+  \label{tab:test}
+  \setlength{\extrarowheight}{2pt}
+  \begin{tabular}{lrrrr}
+    \toprule
+    & Logistic regression & \multicolumn{3}{c}{Final model}\\
+    \cmidrule(lr){2-2}\cmidrule(l){3-5}
+    Score & Test & \textbf{Test} & 95\% interval & Cross-validation\\
+    \midrule
+    Log-loss & 0.867 & \textbf{0.852} & 0.840 to 0.863 & 0.852\\
+    AUC \early & 0.665 & \textbf{0.678} & 0.662 to 0.695 & 0.695\\
+    AUC \emph{whether} & 0.700 & \textbf{0.717} & 0.708 to 0.727 & 0.720\\
+    AUC \emph{when} & 0.623 & \textbf{0.629} & 0.611 to 0.648 & 0.640\\
+    Macro-F1 & 0.463 & \textbf{0.475} & 0.465 to 0.487 & 0.483\\
+    \early{} patients found & 24\% & \textbf{25\%} & 22\% to 27\% & 26\%\\
+    \early{} answers that are right & 24\% & \textbf{26\%} & 23\% to 28\% & 28\%\\
+    Accuracy & 55\% & \textbf{57\%} & 56\% to 58\% & 58\%\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{The model does about as well as cross-validation promised.} Log-loss is the same, 0.852. Macro-F1 is slightly lower (0.475 instead of 0.483), but cross-validation still lies inside the interval.
+  \item \textbf{It ranks \early{} patients a little worse than expected.} The AUC is 0.678 instead of 0.695, which lies just outside the interval. This may be chance, or cross-validation was slightly too good because we made many choices on the same folds.
+  \item \textbf{It is better than logistic regression, but the gain in the final answers is small.} Log-loss is 0.015 better (95\% interval: 0.011 to 0.018), so the probabilities are clearly better. Macro-F1 is 0.012 higher (0.004 to 0.021). Both models find about a quarter of the \early{} patients.
+  \item \textbf{Most \early{} patients are still missed.} We find 274 of 1,112. Without the factors, we would find only 4\%.
+\end{itemize}
+
+\begin{table}[h]
+  \centering
+  \caption{What happens to the test patients of each class. Each row adds up to 100\%.}
+  \label{tab:confusion}
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    & \multicolumn{3}{c}{Most probable class} & \multicolumn{3}{c}{With our factors}\\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    True class & \no & \late & \early & \no & \late & \early\\
+    \midrule
+    \no & 83\% & 17\% & 0\% & 70\% & 24\% & 6\%\\
+    \late & 56\% & 43\% & 1\% & 40\% & 48\% & 12\%\\
+    \early & 55\% & 41\% & 4\% & 37\% & 39\% & 25\%\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Patients we already know.}
+44\% of the test visits belong to patients who also have a visit in the training file. We never use this link, but the model has learned from these patients. For the other test patients, who are completely new, log-loss is 0.662 and the AUC for \early{} is 0.709; for the known ones they are 1.094 and 0.570. The two groups cannot be compared directly, because they are very different patients: 74\% of the known ones return, but only 24\% of the new ones. A patient with several visits is, after all, one who came back. What we can say is that the good result does not come from recognising known patients: the model ranks the new ones well too.

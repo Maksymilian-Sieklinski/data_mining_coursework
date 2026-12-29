@@ -1,0 +1,3 @@
+# Saved predictions, 74 MB. The scripts create them again.
+final_run/*.npy
+final_run/folds/

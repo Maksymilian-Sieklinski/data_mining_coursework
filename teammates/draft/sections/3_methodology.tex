@@ -1,0 +1,329 @@
+\section{Methodology Overview}
+\label{sec:methodology}
+
+This section follows the path to our final model. We start with a simple model, find out what is wrong with it, repair it and repeat. Every step has the same parts: how the model works, its problem, a hypothesis about the cause, a test, and the repair. Table~\ref{tab:steps} shows the whole path. All scores are for patients the model was not trained on; Section~\ref{sec:validation} explains how we made sure of that.
+
+\begin{table}[h]
+  \centering
+  \caption{The path to the final model. Read it from top to bottom: each repair leads to the next line. A lower log-loss is better. Factors change the final answers but not the probabilities, so they do not change log-loss.}
+  \label{tab:steps}
+  \setlength{\extrarowheight}{2pt}
+  \begin{tabularx}{\linewidth}{lrXX}
+    \toprule
+    Model & Log-loss & Problem we found & Repair\\
+    \midrule
+    \textbf{No model} (class shares for all) & 0.946 & ignores the patient & use the columns\\[8pt]
+    \midrule
+    \textbf{Logistic regression} & 0.869 & almost never answers \early & a factor for each class\\
+    \quad with factors & 0.869 & cannot see combinations & models that can (below)\\[8pt]
+    \midrule
+    \textbf{Naive Bayes} & 0.997 & counts the same fact several times & one weight per column\\
+    \quad with column weights & 0.870 & cannot see combinations & evidence for pairs of columns\\
+    \quad with weights and pairs & 0.856 & sees only exact matches & add a model based on similarity\\[8pt]
+    \midrule
+    \textbf{Kernels} & 0.857 & unimportant columns disturb it & stretch columns by importance\\
+    \quad with stretched columns & 0.855 & knows different things than naive Bayes & join the two\\[8pt]
+    \midrule
+    \textbf{Final model:} both joined & \textbf{0.852} & the timing of returns stays hard & none found (Section~\ref{sec:limit})\\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---------------------------------------------------------------------------
+\subsection{Logistic regression: a simple start}
+\label{sec:logistic}
+
+\paragraph{How it works.}
+Logistic regression gives every column value a weight for each class. For one patient it adds up the weights that apply and turns the three totals into probabilities. We start here because it is easy to understand, and any more complicated model has to beat it.
+
+It reaches a log-loss of 0.869, against 0.946 for giving everyone the same class shares. We found two separate problems: the way it chooses its final answer, and what it can learn at all.
+
+% ---------------------------------------------------------------------------
+\subsection{From probabilities to answers}
+\label{sec:factors}
+
+\paragraph{The problem.}
+Logistic regression gives three probabilities for each patient, but we must name one class. So we need a \emph{decision rule}: a way to turn probabilities into an answer. The usual rule is to answer the most probable class. With it, we find only 3\% of the \early{} patients.
+
+\paragraph{Hypothesis: we miss \early{} patients because of the decision rule, not because the probabilities are wrong. Supported.}
+Only 11\% of patients are \early, so this class is rarely the most probable one, even for a patient whose risk is far above average. If a patient has a 25\% chance of returning early, more than twice the average, the usual rule still ignores it as long as another class has more. The probabilities themselves are good: for the tenth of patients with the highest risk, logistic regression predicts 28\% \early, and 27\% are. So we can keep the model and change only the rule.
+
+\paragraph{Repair: a factor for each class.}
+We multiply each probability by a factor that depends only on the class \cite{elkan}. The largest result wins:
+\begin{equation}
+  \text{answer} \;=\; \text{the class with the largest}\;\; (\text{factor} \times \text{probability})
+  \label{eq:factors}
+\end{equation}
+
+Table~\ref{tab:patient} shows a real patient for whom this changes the answer, with the factors 1 for \no, 1.5 for \late{} and 3.5 for \early.
+
+\begin{table}[h]
+  \centering
+  \caption{One patient from the validation data: a woman aged 60 to 70 with a broken hip, no earlier inpatient visit, sent to rehabilitation. The patient did return within 30 days.}
+  \label{tab:patient}
+  \begin{tabular}{lrrrl}
+    \toprule
+    & \no & \late & \early & Answer\\
+    \midrule
+    Probability & \textbf{0.62} & 0.13 & 0.25 & \no\\
+    Factor & 1 & 1.5 & 3.5 & \\
+    Factor $\times$ probability & 0.62 & 0.19 & \textbf{0.88} & \early\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The products are no longer probabilities; they only decide the answer. In words, a factor of 3.5 means that \early{} wins against \no{} even if it is up to 3.5 times less probable. For the patient above, \no{} has a probability of 62\%, so \early{} needs only more than $62\% / 3.5 = 18\%$ to win against it. It has 25\%.
+
+\paragraph{How we choose the factors.}
+\begin{enumerate}
+  \item Fix the factor of \no{} at 1. Only the ratios matter: doubling all three factors changes no answer.
+  \item Try every value from 0.4 to 4.0 in steps of 0.1 for the other two, which gives 1,369 combinations.
+  \item Keep the combination with the highest macro-F1. This score gives each class the same importance, so the rare \early{} counts as much as the common \no.
+\end{enumerate}
+We try all combinations because macro-F1 cannot be improved step by step: a tiny change of a factor usually changes no answer at all, so nothing shows which way to go. 
+
+The factors for one fold are always chosen on the other four. If we chose them on the same patients that we then score, they would be fitted to the luck of exactly these patients, and the score would look better than it is for new ones. All five choices are almost the same, 1.4 or 1.5 for \late{} and 3.4 or 3.5 for \early, so they do not depend much on which patients we use.
+
+\paragraph{What it gains, and what it costs.}
+We now find 24\% of the \early{} patients instead of 3\%, and macro-F1 rises from 0.396 to 0.465. This is the largest gain in the final answers of any step in this report: everything that follows adds another 0.018. The cost is more false alarms: 25\% of our \early{} answers are right, against 39\% before, and accuracy falls from 59\% to 55\%. The factors do not make the model know more. They only change which mistakes it makes, and a hospital with other priorities could change them without training anything again.
+
+\paragraph{Could we solve this during training instead?}
+There is another common way to help a rare class: tell the model \emph{while it is trained} that a mistake on an \early{} patient is worse than one on a \no{} patient. Each patient then counts in proportion to how rare their class is, so an \early{} patient counts almost five times as much as a \no{} patient. The model behaves as if all three classes were equally common.
+
+We tested this on logistic regression. The final answers are about as good as with factors (macro-F1 0.466 against 0.465). But the probabilities are now wrong: the average predicted risk of \early{} is 30\%, although only 11\% of patients are \early. A hospital could no longer read ``30\%'' as ``3 of 10 such patients return early''. With factors we get equally good answers and keep honest probabilities, so we use factors.
+
+\paragraph{What this means for the next steps.}
+The rule is now repaired, and every later model uses it, with its own factors. To do better, we need better \emph{probabilities}. From here on we therefore compare models by log-loss, which does not depend on the rule.
+
+% ---------------------------------------------------------------------------
+\subsection{Why logistic regression is not enough}
+\label{sec:too-simple}
+
+\paragraph{The problem.}
+Its probabilities are honest, but not very informative: its log-loss is only 8\% better than giving everyone the same class shares. There are two opposite explanations. The model may be \emph{overfitted}: it has memorised its training patients and fails on new ones. Or it may be \emph{too simple} to describe the pattern at all.
+
+\paragraph{Hypothesis: logistic regression is too simple. Supported.}
+We tested this in two ways.
+\begin{itemize}
+  \item \textbf{Does it do well on its own training patients?} An overfitted model would. Ours does not: even on patients it was trained on, its log-loss is 0.858. Our final model reaches 0.852 on the same patients \emph{without having been trained on them}, in all five folds.
+  \item \textbf{Does it improve with more patients?} We trained the same model four times: on one eighth of the training patients, on a quarter, on half, and on all of them. An overfitted model needs more data. For ours, the last doubling, from half to all, makes log-loss on new patients better by only 0.002 (from 0.871 to 0.869). It has almost reached the best it can do.
+\end{itemize}
+
+\paragraph{What it cannot see.}
+Each weight is the same for everyone. ``Four earlier visits'' adds the same amount for a patient sent home as for one sent to rehabilitation, although Table~\ref{tab:combination} shows that it means much less after rehabilitation. We need models that can read columns \emph{together}. We try two very different ones: naive Bayes, which counts, and kernels, which compare patients.
+
+% ---------------------------------------------------------------------------
+\subsection{Naive Bayes: counting evidence}
+\label{sec:naive-bayes}
+
+\paragraph{How it works.}
+Naive Bayes asks how common each value is among the patients of each class. For example, 4.9\% of \early{} patients were sent to rehabilitation, but only 1.4\% of \late{} patients and 1.8\% of \no{} patients. Being sent there is therefore evidence for \early. The model starts with the class shares and multiplies them by the evidence of every column. With logarithms, this becomes a sum:
+\begin{equation}
+  \text{score}(c) \;=\; \underbrace{\ln P(c)}_{\text{class share}} \;+\; \sum_{\text{columns } j} \underbrace{\ln P(\text{value in column } j \mid c)}_{\text{evidence of column } j}
+  \label{eq:nb}
+\end{equation}
+To get probabilities, we undo the logarithm ($e^{\text{score}}$) for each class and divide the three results by their sum, so that they add up to 1.
+
+If only a few patients have a value, their counts are unreliable: when none of 20 patients returned early, the true risk is hardly 0\%. We therefore add three average patients, with the usual class shares, to the counts of every value. This changes rare values a little and common ones hardly at all.
+
+We chose naive Bayes because the evidence of every column is a simple count that we can look at and change. This lets us see exactly where the model goes wrong, and later add evidence that logistic regression does not have.
+
+\paragraph{The problem.}
+Basic naive Bayes has a log-loss of 0.997. This is worse than ignoring the patient completely (0.946), because it is far too sure of itself: for the tenth of patients it considers most at risk, it predicts 46\% \early, but only 23\% are.
+
+\paragraph{Hypothesis: it counts the same fact several times. Supported.}
+Adding up evidence is only correct if the columns are unrelated within each class. Ours are not. If a patient's insulin dose was lowered, then ``medication changed'' and ``on diabetes medication'' must both be \emph{yes}, so one fact is counted three times.
+
+Our own new columns show the same effect. The ten disease columns repeat facts that are already in the diagnosis codes. They made our final model better, but basic naive Bayes much worse: without them its log-loss is 0.975, with them 0.997.
+
+To test this, we made the assumption true. We shuffled every column among the patients of the same class. Each column keeps its own link with the outcome, but no longer has any link with the other columns. If repeated facts are the problem, naive Bayes should now be as good as a logistic regression that sees the same categories. It nearly is: its log-loss was worse by 0.130 before the shuffle and by only 0.0015 after it.
+
+\paragraph{Repair 1: one weight per column.}
+Basic naive Bayes counts every column fully, as if each had the weight 1. We let a logistic regression learn these weights instead \cite{zaidi}, so that repeated facts can count less. This is what happens: ``on diabetes medication'' keeps a weight of 0.80, while ``insulin'' falls to 0.14 and ``medication changed'' to about zero ($-0.09$). \emph{Log-loss gets better by 0.127, from 0.997 to 0.870.}
+
+Do we really need one weight per column, or is it enough to make the model less sure of everything? We tested a single weight shared by all columns. It cures most of the exaggeration, but log-loss reaches only 0.881, and patients are hardly ranked better than before (AUC for \early{} 0.658, against 0.656 before and 0.677 with one weight per column). So what matters is the \emph{balance} between the columns.
+
+\paragraph{The remaining problem.}
+The model is now about as good as logistic regression (0.869), and it has the same blind spot: it still adds up one column at a time.
+
+\paragraph{Hypothesis: some evidence exists only in pairs of columns. Supported.}
+If two columns are unrelated within a class, we can calculate how many patients should have both values. Any clear difference from this number is evidence that neither column gives alone. Table~\ref{tab:pairs} shows an example. Many \early{} patients who went to rehabilitation had \emph{no} earlier visit, and few had many. For the other classes the numbers are close to what we expect.
+
+\begin{table}[h]
+  \centering
+  \caption{Patients sent to rehabilitation, by earlier inpatient visits: how many we saw, and how many we would expect if the two columns were unrelated within the class.}
+  \label{tab:pairs}
+  \begin{tabular}{lrrcrrc}
+    \toprule
+    & \multicolumn{3}{c}{No earlier visit} & \multicolumn{3}{c}{Four or more}\\
+    \cmidrule(lr){2-4}\cmidrule(l){5-7}
+    Class & Seen & Expected & Evidence & Seen & Expected & Evidence\\
+    \midrule
+    \no    & 641 & 639 & $\phantom{-}0.00$ & 15 & 11 & $\phantom{-}0.18$\\
+    \late  & 295 & 261 & $\phantom{-}0.12$ & 14 & 23 & $-0.31$\\
+    \early & 346 & 250 & $\phantom{-}0.31$ & 19 & 49 & $-0.72$\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Repair 2: evidence for pairs of columns.}
+This relaxes the assumption that columns are unrelated \cite{friedman}. For each pair of values and each class we add
+\begin{equation}
+  \text{evidence of a pair} \;=\; \ln\frac{\text{seen} + 10}{\text{expected} + 10}.
+  \label{eq:pair}
+\end{equation}
+It is zero when we see exactly what we expect, positive when we see more, and negative when we see fewer. The 10 makes us careful with rare combinations. If we expect 1 patient and see 3, the evidence is only 0.17 instead of 1.10, because such a difference is easily chance.
+
+The model must also decide \emph{which} pairs to use, since 38 columns form 703 pairs:
+\begin{enumerate}
+  \item Train the model without pairs and look at its errors: for each patient, what happened minus what was predicted.
+  \item For each pair, check whether its evidence pushes the predictions towards what really happened. The \emph{score} of a pair is the total push over all patients, divided by how much this total would vary by chance. A pair that is useless scores around 0, and by chance alone a score above 3 is rare.
+  \item Keep the 300 pairs with the highest scores, and learn one weight for each, as for the columns.
+\end{enumerate}
+We chose 300 by testing: \emph{log-loss gets worse by 0.0005 with 100 pairs, by 0.0001 with 200 and by 0.0003 with 600. With 400 there is no clear difference.}
+
+\emph{With these pairs, log-loss gets better by 0.0147, from 0.870 to 0.856,} and naive Bayes now clearly beats logistic regression.
+
+\paragraph{Are the pairs real, or luck?}
+With 703 candidates, some will look useful by chance. We checked this in two ways.
+\begin{itemize}
+  \item \textbf{How many pairs would score well if there were nothing to find?} We replaced the outcome of every patient by a random one, drawn with the probabilities of the model \emph{without} pairs. A patient for whom it predicts 60\% \no, 30\% \late{} and 10\% \early{} gets \no{} with a chance of 60\%, and so on. These outcomes depend only on single columns, so no pair can carry extra information. We repeated this five times, and only 5 to 12 pairs scored above 3. With the real outcomes, 181 do.
+  \item \textbf{Is it important which pairs we take?} We drew 300 pairs at random, five times. Our chosen pairs are better every time, by 0.004 to 0.005, in all five folds. But random pairs already bring about two thirds of the gain. So useful evidence is spread over many pairs, and choosing them carefully adds the last third.
+\end{itemize}
+The pair with the highest score is the one from Table~\ref{tab:pairs}: earlier inpatient visits with the destination. Of the five pairs with the highest scores, four include the destination.
+
+\paragraph{Avoiding leakage.}
+If a training patient's own outcome were part of the counts, their evidence would partly contain the answer. We therefore count the evidence of every training patient from the \emph{other} four fifths of the training patients.
+
+\paragraph{What it still cannot do.}
+Naive Bayes treats every range of a number as a separate category and does not know that some ranges are neighbours. The number of laboratory tests goes from 1 to 132 and no value is common, so its 48 ranges are narrow: 10 to 13 is one range and 14 to 17 the next. Patients with 13 and with 14 tests are almost the same, but for naive Bayes they are as different as patients with 13 and with 80. It also looks at two columns at most, never at the whole patient. Our second model works the other way round.
+
+% ---------------------------------------------------------------------------
+\subsection{Kernels: comparing whole patients}
+\label{sec:kernels}
+
+\paragraph{How it works.}
+A kernel model predicts from similar patients. First, a \emph{kernel} measures how similar two patients $x$ and $x'$ are, from 1 (identical) down to 0 (nothing in common):
+\begin{equation}
+  \text{similarity}(x, x') \;=\; \exp\!\left(-\,\frac{\text{distance}(x, x')^2}{2\,h\,m}\right)
+  \label{eq:kernel}
+\end{equation}
+The distance adds up the differences in all columns. It is divided by $m$, the typical (median) squared distance between two patients, so that ``far'' has the same meaning in every dataset. The \emph{width} $h$ decides how quickly similarity fades: with a small $h$ only very similar patients count, with a large $h$ distant ones count too.
+
+The prediction is then the average outcome, corrected by the training patients:
+\begin{equation}
+  \text{prediction}(x) \;=\; \text{average outcome} \;+\; \sum_{\text{training patients } i} \alpha_i \cdot \text{similarity}(x, x_i)
+  \label{eq:ridge}
+\end{equation}
+The method, \emph{kernel ridge regression}, learns one number $\alpha_i$ per training patient. It makes the squared error small, and a penalty keeps the $\alpha_i$ small, so that no single patient has too much influence.
+
+\paragraph{Why it can read combinations.}
+The exponential of a sum is a product, so the similarity of two patients is the similarity in the first column \emph{times} that in the second, and so on. Two patients are only similar if their columns match together. 
+
+\emph{Does the model really use this?} The kernel can be written as a sum of parts: one part that looks at single columns, one that looks at two columns together, one for three, and so on.\footnote{With $t$ for the agreement of two patients, added up over all columns, the kernel contains $e^{t} = 1 + t + t^2/2 + \dots$ The term $t$ reads columns one at a time, $t^2$ multiplies two of them, and so on.} We trained the model again and stopped this sum early. With single columns only, log-loss is 0.870, no better than logistic regression (0.869). With pairs as well, it is 0.859, and with the complete kernel 0.855. So the kernel gets its advantage from combinations, and most of it from pairs. The shorter versions were not at a disadvantage because of our settings: we tried three penalties for each, and these are their best results.
+
+\paragraph{A necessary shortcut.}
+Comparing all 73,000 training patients with each other would need over 20\,GB of memory. We compare every patient with a random sample of 10,000 instead (the \emph{Nyström approximation} \cite{williams}). All training patients are still used to learn from. \emph{With a sample of 5,000, log-loss gets worse by 0.0006 in all five folds.} To save time, we use 5,000 for the comparisons between kernel versions below, and 10,000 for the final model.
+
+\paragraph{Hypothesis: unimportant columns disturb the similarity. Partly supported.}
+After every category has become its own yes/no column, there are roughly 1,000 columns, and most say little about the outcome. A distance treats them all alike, so two patients can seem very different because of details that do not matter.
+
+As a repair, we \emph{stretch} the columns, so that differences in important columns count more. We first measure the importance of each column with a \emph{ridge regression}. This is a linear regression that predicts the outcome from all columns at once, with a penalty that keeps its weights small. All columns are on the same scale, so a large weight, positive or negative, means that the column matters. This size is the importance. We then multiply each column by its importance raised to a power. With power 0 nothing changes; with power 1 the most important columns dominate. \emph{A power of 0.5 is best: log-loss gets better by 0.0021 in all five folds. With 0.25 the gain is 0.0019, with 0.75 it is 0.0015, and with 1 there is no clear difference.} The hypothesis is only partly supported, because the plain kernel already works well (0.857).
+
+\subsubsection*{One question or two?}
+
+The three classes can be read in two ways: as one scale of risk, from \no{} to \late{} to \early, or as the two questions from Section~\ref{sec:whether-when}, whether and when.
+
+\paragraph{Hypothesis: \early{} patients are simply those with the highest risk of returning. Rejected.}
+If this were true, the risk of returning would also tell us who returns early. We tested it with logistic regression. We took only the patients who returned and ranked them by their predicted risk of returning. The AUC for telling \early{} from \late{} is 0.534, close to guessing (0.5). If we use all three probabilities of the same model, it is 0.621. Adding only the destination to the risk already brings it from 0.534 to 0.597. So \emph{when} is a question of its own, and the destination is a large part of its answer.
+
+\paragraph{Repair: one kernel model per question.}
+The first model predicts \emph{whether} a patient returns and learns from all patients. The second predicts \emph{when}, that is, whether a return happens within 30 days, and learns only from patients who returned. Together they give the three classes:
+\begin{equation}
+  P(\no) = 1 - p, \qquad P(\late) = p\,(1-q), \qquad P(\early) = p\,q,
+  \label{eq:whether-when}
+\end{equation}
+where $p$ is the probability of returning and $q$ the probability that a return is early. For example, if $p = 60\%$ and $q = 25\%$, then $P(\early) = 15\%$, $P(\late) = 45\%$ and $P(\no) = 40\%$.
+
+\paragraph{Hypothesis: the two questions need different evidence. Supported.}
+Figure~\ref{fig:whether-when} suggested that the destination matters mainly for \emph{when}. We gave the evidence of all pairs that include the destination (Equation~\ref{eq:pair}) to one model at a time:
+
+\begin{center}
+  \begin{tabular}{lcl}
+    \toprule
+    Pair evidence given to & Log-loss & Change\\
+    \midrule
+    neither model & 0.8567 & \\
+    only \emph{when} & \textbf{0.8553} & better in all five folds\\
+    only \emph{whether} & 0.8590 & worse in all five folds\\
+    both & 0.8576 & no clear difference\\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+The same evidence helps one question and harms the other. Why does it harm \emph{whether}? Our explanation is that every column takes up room in the distance, useful or not, and so pushes the useful ones aside. If this is right, the harm should disappear when the same evidence counts for less. \emph{It does: counting only a tenth as much, log-loss is 0.8565 instead of 0.8590, about the same as without the evidence (0.8567).} But it does not help either. We therefore give it only to \emph{when}.
+
+\paragraph{Is squared error a problem?}
+The outcomes are 0 or 1, and for such outcomes the prediction with the smallest squared error is the probability itself: if 3 of 10 similar patients return, the best single prediction is 0.3. The one weakness is that a prediction can fall below 0 or above 1. This happens for 0.18\% of patients for \emph{whether} and 0.01\% for \emph{when}, so we simply limit all predictions to between 0.01 and 0.99.
+
+% ---------------------------------------------------------------------------
+\subsection{Joining the two models}
+\label{sec:joining}
+
+\paragraph{Hypothesis: the two models know different things. Supported.}
+Naive Bayes counts exact combinations of values. The kernels compare whole patients. If they make different mistakes, both together should be better than either alone. We first test this with a plain average. \emph{Its log-loss is 0.8517, better by 0.0030 than the kernels, the better of the two, in all five folds.}
+
+But does averaging \emph{any} two models help? To check this, we trained our kernels a second time with other settings: the similarity fades more slowly, the columns are stretched more strongly, and there is no pair evidence. This is a different model, but still one that compares patients. The average of the two kernel versions is no better than our kernels alone (no clear difference, on average worse by 0.0004). So the gain comes from joining two different \emph{kinds} of model.
+
+\paragraph{How we join them.}
+We do not decide ourselves how much to trust each model. For each of the two questions, whether and when, a small logistic regression learns one weight for each model. The three probabilities of naive Bayes are first rewritten as the same two questions, by reversing Equation~\ref{eq:whether-when}. The regression learns only from predictions for patients that the two models were not trained on, because both look too good on their own training patients.
+
+The learned weights turned out to be nearly equal: naive Bayes gets 45 to 50\% of the weight for \emph{whether} and 46 to 52\% for \emph{when}. So the result is practically an average, and there is no clear difference in log-loss between the two (less than 0.0001). This tells us that both models are equally important for both questions.
+
+The final model then gets its own factors, chosen as in Section~\ref{sec:factors}: 1.3 or 1.4 for \late{} and 3.0 or 3.1 for \early. It finds 26\% of the \early{} patients, and its macro-F1 is 0.483. Figure~\ref{fig:model} shows the complete model.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      font=\small, >=stealth,
+      box/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, minimum height=1.1cm},
+    ]
+    \node[box] (x) at (0,0) {Patient};
+    \node[box] (nb) at (3.4,1.3) {Naive Bayes\\columns and 300 pairs};
+    \node[box] (wh) at (3.4,-0.3) {Kernel: \emph{whether}};
+    \node[box] (we) at (3.4,-1.7) {Kernel: \emph{when}};
+    \node[box] (jp) at (7.4,0.75) {Join: \emph{whether}\\$p$};
+    \node[box] (jq) at (7.4,-1.15) {Join: \emph{when}\\$q$};
+    \node[box] (three) at (10.4,-0.2) {\no: $1-p$\\\late: $p(1-q)$\\\early: $p\,q$};
+    \node[box] (ans) at (13.6,-0.2) {Times factors,\\largest wins};
+    \draw[->] (x) -- (nb.west); \draw[->] (x) -- (wh.west); \draw[->] (x) -- (we.west);
+    \draw[->] (nb) -- (jp); \draw[->] (nb) -- (jq); \draw[->] (wh) -- (jp); \draw[->] (we) -- (jq);
+    \draw[->] (jp) -- (three); \draw[->] (jq) -- (three); \draw[->] (three) -- (ans);
+  \end{tikzpicture}
+  \caption{The final model.}
+  \label{fig:model}
+\end{figure}
+
+% ---------------------------------------------------------------------------
+\subsection{What did not help}
+\label{sec:failed}
+
+\paragraph{Hypothesis: there are groups of patients that help prediction. Partly supported, not used.}
+If patients fall into types, knowing the type should help. We looked for groups with k-means and added each patient's group as a new column.
+\begin{itemize}
+  \item \textbf{On the ordinary columns, the groups are not real.} We formed them separately on two halves of the patients and gave both sets of groups to the same new patients. The two hardly agree (0.01 to 0.22 for 2 to 20 groups, where 1 is perfect and 0 is chance). Adding eight such groups to logistic regression makes no clear difference.
+  \item \textbf{On columns stretched by importance, they are.} The two halves now agree much better (0.57 to 0.91). With two groups, almost the whole difference between them (96\%) is the number of earlier inpatient visits. Twenty such groups make logistic regression better by 0.0014 in all five folds.
+  \item \textbf{But our model already knows most of it.} The gain of logistic regression is only a tenth of what pairs bring to naive Bayes. Added to naive Bayes with pairs, the same twenty groups make no clear difference: four folds get better and one gets worse.
+\end{itemize}
+A group is a rough way to describe a combination of columns. Pairs do the same more precisely.
+
+\paragraph{Hypothesis: a few summary columns are enough, and remove noise. Rejected.}
+PCA replaces the columns by a smaller number of new ones that keep as much of the \emph{variation} between patients as possible. \emph{With 50 of them, logistic regression gets worse by 0.014.} The reason is that variation is not importance. Only 2\% of patients go to rehabilitation, so this column varies little and PCA mostly drops it, although it says a lot about \early. As a check, we gave the destination back to the model: 79\% of the lost AUC for \early{} returned.
+
+\paragraph{Hypothesis: similar illnesses can share evidence. Partly supported.}
+Most diagnosis codes are rare, so it would help if they could learn from similar ones. The obvious choice is the neighbours in the official code book, such as the different kinds of heart disease. To see whether neighbours behave alike, we learned the effect of each code on \early{} separately on two halves of the patients. A code agrees with itself in the other half (correlation 0.27) better than with its neighbours (0.13). So neighbours share only a little.
+
+We then called two illnesses similar if the \emph{patients} who have them are similar, without looking at outcomes. We gave the resulting groups of illnesses to naive Bayes, and the similarities to the kernel for \emph{when}. \emph{There is no clear difference: log-loss gets better by 0.0001 on average, but only in three of five folds.} As a check, we repeated this with the similarities given to the wrong illnesses. The real ones are better than these in all five folds (by 0.0003). So the similarities do contain something true, but too little to make the model more complicated.
+
+\paragraph{Hypothesis: a neural network finds combinations that our models miss. Rejected.}
+Neural networks can learn combinations by themselves. The average of five networks reaches a log-loss of 0.857, about the same as naive Bayes with pairs (0.856). Added to our final model as a third member, they make no clear difference: log-loss gets better by 0.0002 on average, but only in three of five folds. They mostly learn what the other two already know, so we leave them out.
