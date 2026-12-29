@@ -1,0 +1,10 @@
+{
+ "name": "curves: logs of visit counts, any-visit flags, age squared",
+ "log-loss of each fold": [
+  0.8564252678729588,
+  0.8562371553767686,
+  0.8554873938170834,
+  0.8553572324741371,
+  0.8535432922139626
+ ]
+}

@@ -120,19 +120,19 @@ The raw data has 47 columns besides the two IDs and the outcome. We leave out 21
   \item \textbf{21 of the 23 diabetes drugs.} We keep insulin and metformin, the two most used: \emph{without them, log-loss gets worse by 0.0004.} Of the others, 16 are used in fewer than 2\% of visits, but together the 21 appear in 38\% of visits, so we did not want to drop them without a test. We tried two ways of using them:
   \begin{itemize}
     \item one column for each of the 21 drugs: \emph{log-loss gets worse by 0.0002};
-    \item a summary, meaning how many diabetes drugs a patient takes and how many doses went up or down: \open{being tested again}.
+    \item a summary, meaning how many diabetes drugs a patient takes and how many doses went up or down: \emph{log-loss gets worse by 0.0002}.
   \end{itemize}
   Both tests support leaving them out.
 \end{itemize}
 
-\paragraph{New columns that did not help.}
-We tested other columns that seemed sensible and rejected them, because they made the final model worse:
+\paragraph{New columns that hardly helped.}
+We tested other columns that seemed sensible, and left them out because they change the final model by almost nothing:
 \begin{itemize}
-  \item the total number of earlier visits (inpatient, emergency and outpatient together): \open{being tested again};
-  \item laboratory tests per day and medications per day, as a measure of how intensive the stay was: \open{being tested again};
-  \item other forms of the same numbers, namely logarithms of the three visit counts, whether there was any such visit, and the square of age: \open{being tested again}.
+  \item the total number of earlier visits (inpatient, emergency and outpatient together): \emph{log-loss gets better by 0.0001, in all five folds};
+  \item laboratory tests per day and medications per day, as a measure of how intensive the stay was: \emph{worse by 0.0001};
+  \item other forms of the same numbers, namely logarithms of the three visit counts, whether there was any such visit, and the square of age: \emph{no clear difference, worse by 0.0002 on average}.
 \end{itemize}
-All of these are calculated from numbers that the model already has, so they add nothing new. \open{The first test of these columns and of the drug summary had a mistake. They are being tested again.}
+All of these are calculated from numbers that the model already has, so they add little that is new. The total number of visits does help, but less than any column that we tested and kept (0.0004 or more), so we prefer the simpler model.
 
 \paragraph{Merging rare values.}
 A model learns from each value of a column by looking at the patients who have it. For a rare value there are too few of them. Among the main diagnoses that occur exactly ten times, the share of \early{} ranges from 0\% to 30\%. Most of that spread is chance, but a model would take it for a real difference between illnesses. We therefore merge all values of a column that occur fewer than 20 times into one value, ``rare''. In each diagnosis column this affects more than 400 codes, but only about 3\% of the visits. We chose the limit by testing six values in the final model. \emph{Compared with 20, log-loss gets worse by 0.0002 with 50, by 0.0007 with 100 and by 0.0022 with 200.} Limits of 5 and 10 make no clear difference: log-loss is 0.0001 better on average, but not in all five folds. We therefore keep 20.

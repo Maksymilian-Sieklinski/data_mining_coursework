@@ -1,0 +1,10 @@
+{
+ "name": "drug summary: number of drugs, doses up, doses down",
+ "log-loss of each fold": [
+  0.8566679620392659,
+  0.8561653568000009,
+  0.8556702759703881,
+  0.8553385561484661,
+  0.8534104848115621
+ ]
+}
