@@ -110,48 +110,41 @@ We tested this in two ways.
 \end{itemize}
 
 \paragraph{What it cannot see.}
-Each weight is the same for everyone. ``Four earlier visits'' adds the same amount for a patient sent home as for one sent to rehabilitation, although Table~\ref{tab:combination} shows that it means much less after rehabilitation. We need models that can read columns \emph{together}. We try two very different ones: naive Bayes, which counts, and kernels, which compare patients.
+Each weight is the same for everyone. ``Four earlier visits'' adds the same amount for a patient sent home as for one sent to rehabilitation, although Table~\ref{tab:combination} shows that it means much less after rehabilitation. We need models that can read columns \emph{together}. We try two very different ones: naive Bayes, which we extend with pairs of columns, and kernels, which compare whole patients.
 
 % ---------------------------------------------------------------------------
 \subsection{Naive Bayes: counting evidence}
 \label{sec:naive-bayes}
 
-\paragraph{How it works.}
-Naive Bayes asks how common each value is among the patients of each class. For example, 4.9\% of \early{} patients were sent to rehabilitation, but only 1.4\% of \late{} patients and 1.8\% of \no{} patients. Being sent there is therefore evidence for \early. The model starts with the class shares and multiplies them by the evidence of every column. With logarithms, this becomes a sum:
+Naive Bayes does not read combinations either, but it rests on one explicit assumption: the columns are independent within each class. We can test this assumption, and repair the model by adding evidence where it fails. With both repairs below, the score of class $c$ is
 \begin{equation}
-  \text{score}(c) \;=\; \underbrace{\ln P(c)}_{\text{class share}} \;+\; \sum_{\text{columns } j} \underbrace{\ln P(\text{value in column } j \mid c)}_{\text{evidence of column } j}
+  \text{score}(c) \;=\; b_c \;+\; \sum_{\text{columns } j} w_j \, \underbrace{\ln P(\text{value in column } j \mid c)}_{\text{evidence of column } j} \;+\; \sum_{\text{pairs } (j,k)} v_{jk} \cdot \text{evidence of pair } (j,k) \text{ for } c.
   \label{eq:nb}
 \end{equation}
-To get probabilities, we undo the logarithm ($e^{\text{score}}$) for each class and divide the three results by their sum, so that they add up to 1.
-
-If only a few patients have a value, their counts are unreliable: when none of 20 patients returned early, the true risk is hardly 0\%. We therefore add three average patients, with the usual class shares, to the counts of every value. This changes rare values a little and common ones hardly at all.
-
-We chose naive Bayes because the evidence of every column is a simple count that we can look at and change. This lets us see exactly where the model goes wrong, and later add evidence that logistic regression does not have.
+Basic naive Bayes is the case where $b_c$ is the logarithm of the class share, every $w_j = 1$ and every $v_{jk} = 0$. We smooth the counts with a Dirichlet prior worth three patients, centred on the class shares, so that rare values do not give overconfident evidence.
 
 \paragraph{The problem.}
-Basic naive Bayes has a log-loss of 0.997. This is worse than ignoring the patient completely (0.946), because it is far too sure of itself: for the tenth of patients it considers most at risk, it predicts 46\% \early, but only 23\% are.
+Basic naive Bayes has a log-loss of 0.997, worse than ignoring the patient (0.946), because it is far too sure of itself: for the tenth of patients it considers most at risk, it predicts 46\% \early, but only 23\% are.
 
 \paragraph{Hypothesis: it counts the same fact several times. Supported.}
-Adding up evidence is only correct if the columns are unrelated within each class. Ours are not. If a patient's insulin dose was lowered, then ``medication changed'' and ``on diabetes medication'' must both be \emph{yes}, so one fact is counted three times.
+Our columns are not independent. If a patient's insulin dose was lowered, then ``medication changed'' and ``on diabetes medication'' must both be \emph{yes}, so one fact is counted three times.
 
-Our own new columns show the same effect. The ten disease columns repeat facts that are already in the diagnosis codes. They made our final model better, but basic naive Bayes much worse: without them its log-loss is 0.975, with them 0.997.
-
-To test this, we made the assumption true. We shuffled every column among the patients of the same class. Each column keeps its own link with the outcome, but no longer has any link with the other columns. If repeated facts are the problem, naive Bayes should now be as good as a logistic regression that sees the same categories. It nearly is: its log-loss was worse by 0.130 before the shuffle and by only 0.0015 after it.
+To test whether this is the cause, we made the assumption true: we shuffled every column among the patients of the same class. Each column keeps its link with the outcome, but loses its links with the other columns. Naive Bayes should now be as good as a logistic regression that sees the same categories. It nearly is: its log-loss was worse by 0.130 before the shuffle and by only 0.0015 after it.
 
 \paragraph{Repair 1: one weight per column.}
-Basic naive Bayes counts every column fully, as if each had the weight 1. We let a logistic regression learn these weights instead \cite{zaidi}, so that repeated facts can count less. This is what happens: ``on diabetes medication'' keeps a weight of 0.80, while ``insulin'' falls to 0.14 and ``medication changed'' to about zero ($-0.09$). \emph{Log-loss gets better by 0.127, from 0.997 to 0.870.}
-
-Do we really need one weight per column, or is it enough to make the model less sure of everything? We tested a single weight shared by all columns. It cures most of the exaggeration, but log-loss reaches only 0.881, and patients are hardly ranked better than before (AUC for \early{} 0.658, against 0.656 before and 0.677 with one weight per column). So what matters is the \emph{balance} between the columns.
-
-\paragraph{The remaining problem.}
-The model is now about as good as logistic regression (0.869), and it has the same blind spot: it still adds up one column at a time.
+A logistic regression learns the weights $w_j$ \cite{zaidi}, so that repeated facts can count less. In our example, ``on diabetes medication'' keeps a weight of 0.80, while ``insulin'' falls to 0.14 and ``medication changed'' to about zero ($-0.09$). \emph{Log-loss gets better by 0.127, from 0.997 to 0.870.} One weight shared by all columns reaches only 0.881, so the balance between the columns matters, not just the overall confidence.
 
 \paragraph{Hypothesis: some evidence exists only in pairs of columns. Supported.}
-If two columns are unrelated within a class, we can calculate how many patients should have both values. Any clear difference from this number is evidence that neither column gives alone. Table~\ref{tab:pairs} shows an example. Many \early{} patients who went to rehabilitation had \emph{no} earlier visit, and few had many. For the other classes the numbers are close to what we expect.
+The model is now about as good as logistic regression (0.869), but it still cannot see combinations of columns. If two columns were independent within a class, we could calculate how many patients should have both values. We measure the difference from this expected number by
+\begin{equation}
+  \text{evidence of a pair} \;=\; \ln\frac{\text{seen} + 10}{\text{expected} + 10}.
+  \label{eq:pair}
+\end{equation}
+The 10 is again a prior: it adds ten patients who behave exactly as expected, so that a rare combination gives little evidence. We chose 10 because it beat 3 and 30 in all five folds. Table~\ref{tab:pairs} shows an example: among \early{} patients sent to rehabilitation, 346 had no earlier visit, against 250 expected, and only 19 had four or more, against 49 expected.
 
 \begin{table}[h]
   \centering
-  \caption{Patients sent to rehabilitation, by earlier inpatient visits: how many we saw, and how many we would expect if the two columns were unrelated within the class.}
+  \caption{Patients sent to rehabilitation, by earlier inpatient visits: how many we saw, how many we would expect if the two columns were independent within the class, and the evidence from Equation~\ref{eq:pair}.}
   \label{tab:pairs}
   \begin{tabular}{lrrcrrc}
     \toprule
@@ -167,36 +160,18 @@ If two columns are unrelated within a class, we can calculate how many patients 
 \end{table}
 
 \paragraph{Repair 2: evidence for pairs of columns.}
-This relaxes the assumption that columns are unrelated \cite{friedman}. For each pair of values and each class we add
-\begin{equation}
-  \text{evidence of a pair} \;=\; \ln\frac{\text{seen} + 10}{\text{expected} + 10}.
-  \label{eq:pair}
-\end{equation}
-It is zero when we see exactly what we expect, positive when we see more, and negative when we see fewer. The 10 makes us careful with rare combinations. If we expect 1 patient and see 3, the evidence is only 0.17 instead of 1.10, because such a difference is easily chance.
-
-The model must also decide \emph{which} pairs to use, since 38 columns form 703 pairs:
-\begin{enumerate}
-  \item Train the model without pairs and look at its errors: for each patient, what happened minus what was predicted.
-  \item For each pair, check whether its evidence pushes the predictions towards what really happened. The \emph{score} of a pair is the total push over all patients, divided by how much this total would vary by chance. A pair that is useless scores around 0, and by chance alone a score above 3 is rare.
-  \item Keep the 300 pairs with the highest scores, and learn one weight for each, as for the columns.
-\end{enumerate}
-We chose 300 by testing: \emph{log-loss gets worse by 0.0005 with 100 pairs, by 0.0001 with 200 and by 0.0003 with 600. With 400 there is no clear difference.}
-
-\emph{With these pairs, log-loss gets better by 0.0147, from 0.870 to 0.856,} and naive Bayes now clearly beats logistic regression.
+We add this evidence to the model \cite{friedman}, but not for all 703 pairs. For each pair we calculate how fast log-loss would fall if its weight $v_{jk}$ in Equation~\ref{eq:nb} moved away from zero, divided by the standard error (a $z$-value). We keep the 300 pairs with the highest values and learn their weights. \emph{Log-loss gets better by 0.0147, from 0.870 to 0.856,} and naive Bayes now clearly beats logistic regression.
 
 \paragraph{Are the pairs real, or luck?}
-With 703 candidates, some will look useful by chance. We checked this in two ways.
-\begin{itemize}
-  \item \textbf{How many pairs would score well if there were nothing to find?} We replaced the outcome of every patient by a random one, drawn with the probabilities of the model \emph{without} pairs. A patient for whom it predicts 60\% \no, 30\% \late{} and 10\% \early{} gets \no{} with a chance of 60\%, and so on. These outcomes depend only on single columns, so no pair can carry extra information. We repeated this five times, and only 5 to 12 pairs scored above 3. With the real outcomes, 181 do.
-  \item \textbf{Is it important which pairs we take?} We drew 300 pairs at random, five times. Our chosen pairs are better every time, by 0.004 to 0.005, in all five folds. But random pairs already bring about two thirds of the gain. So useful evidence is spread over many pairs, and choosing them carefully adds the last third.
-\end{itemize}
-The pair with the highest score is the one from Table~\ref{tab:pairs}: earlier inpatient visits with the destination. Of the five pairs with the highest scores, four include the destination.
-
-\paragraph{Avoiding leakage.}
-If a training patient's own outcome were part of the counts, their evidence would partly contain the answer. We therefore count the evidence of every training patient from the \emph{other} four fifths of the training patients.
+We drew random outcomes from the model \emph{without} pairs, so that any pair that looks useful is luck. In five repeats, only 5 to 12 pairs had $z > 3$; with the real outcomes, 181 do. Useful evidence is widespread: 300 random pairs already give about two thirds of the gain, and choosing the best pairs adds the rest, in all five folds. The strongest pair is the one in Table~\ref{tab:pairs}, and four of the five strongest include the destination.
 
 \paragraph{What it still cannot do.}
-Naive Bayes treats every range of a number as a separate category and does not know that some ranges are neighbours. The number of laboratory tests goes from 1 to 132 and no value is common, so its 48 ranges are narrow: 10 to 13 is one range and 14 to 17 the next. Patients with 13 and with 14 tests are almost the same, but for naive Bayes they are as different as patients with 13 and with 80. It also looks at two columns at most, never at the whole patient. Our second model works the other way round.
+Two limits remain:
+\begin{itemize}
+  \item \textbf{It does not know which values are close.} Each range of a number is a separate category. One range of laboratory tests ends at 13 and the next starts at 14, so patients with 13 and 14 tests are as different as patients with 13 and 80.
+  \item \textbf{It sees at most two columns at a time,} never the whole patient.
+\end{itemize}
+Our second model compares whole patients, which fixes both issues.
 
 % ---------------------------------------------------------------------------
 \subsection{Kernels: comparing whole patients}
@@ -271,9 +246,24 @@ The outcomes are 0 or 1, and for such outcomes the prediction with the smallest 
 \label{sec:joining}
 
 \paragraph{Hypothesis: the two models know different things. Supported.}
-Naive Bayes counts exact combinations of values. The kernels compare whole patients. If they make different mistakes, both together should be better than either alone. We first test this with a plain average. \emph{Its log-loss is 0.8517, better by 0.0030 than the kernels, the better of the two, in all five folds.}
+Each model is strong where the other is weak. Naive Bayes learns exactly what each value and each pair of values means, but it does not know that 13 and 14 laboratory tests are almost the same, and it sees at most two columns at a time. The kernels know which values are close and compare whole patients, but they blur exact values into one overall similarity. So they should make different mistakes, which partly cancel out when we combine them. The simplest way to combine them is to average the probabilities that the two models give to each patient. \emph{This average has a log-loss of 0.8517, better by 0.0030 than the kernels, the better of the two, in all five folds.}
 
-But does averaging \emph{any} two models help? To check this, we trained our kernels a second time with other settings: the similarity fades more slowly, the columns are stretched more strongly, and there is no pair evidence. This is a different model, but still one that compares patients. The average of the two kernel versions is no better than our kernels alone (no clear difference, on average worse by 0.0004). So the gain comes from joining two different \emph{kinds} of model.
+\paragraph{Does averaging any two models help?}
+If it did, the gain would say nothing about what the models know. We therefore took six versions of naive Bayes (with different pairs of columns) and eight versions of the kernels (with different settings), and averaged every two of them. For each combination we measured the gain over the better of its two models:
+
+\begin{center}
+  \begin{tabular}{lrrr}
+    \toprule
+    Averaged models & Combinations & Average gain & Largest gain\\
+    \midrule
+    two versions of naive Bayes & 15 & 0.0002 & 0.0012\\
+    two versions of the kernels & 28 & 0.0004 & 0.0017\\
+    naive Bayes with kernels & 48 & \textbf{0.0023} & \textbf{0.0035}\\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+Two models of the same kind gain little, while a naive Bayes with a kernel model gains about six times as much on average. So the gain comes mainly from joining two different \emph{kinds} of model.
 
 \paragraph{How we join them.}
 We do not decide ourselves how much to trust each model. For each of the two questions, whether and when, a small logistic regression learns one weight for each model. The three probabilities of naive Bayes are first rewritten as the same two questions, by reversing Equation~\ref{eq:whether-when}. The regression learns only from predictions for patients that the two models were not trained on, because both look too good on their own training patients.
