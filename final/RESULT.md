@@ -1,5 +1,7 @@
 # The final model on the test file
 
+**This is Max's solo model.** The combined model for the submission is in `teammates/draft/`.
+
 **Used for the final model on 27 December 2026, when the user asked for it,** and once more afterwards for one contender (see the note at the end). It cannot be used again to choose or improve anything.
 
 **Corrected on 28 December 2026.** The first run had a mistake: the kernel for when recognises training patients by their row number, and the test file is numbered from 0 like the training file. So every test patient got the evidence of an unrelated training patient. The script now gives the test rows numbers that no training row has, and was run again; the model and its settings did not change. All scores of the final model below are the corrected ones. The first run gave urgency 0.484 and ROC-AUC of `<30` 0.675. Cross-validation was not affected.
