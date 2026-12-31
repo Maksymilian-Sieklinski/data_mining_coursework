@@ -177,69 +177,48 @@ Our second model compares whole patients, which fixes both issues.
 \subsection{Kernels: comparing whole patients}
 \label{sec:kernels}
 
-\paragraph{How it works.}
-A kernel model predicts from similar patients. First, a \emph{kernel} measures how similar two patients $x$ and $x'$ are, from 1 (identical) down to 0 (nothing in common):
-\begin{equation}
-  \text{similarity}(x, x') \;=\; \exp\!\left(-\,\frac{\text{distance}(x, x')^2}{2\,h\,m}\right)
-  \label{eq:kernel}
-\end{equation}
-The distance adds up the differences in all columns. It is divided by $m$, the typical (median) squared distance between two patients, so that ``far'' has the same meaning in every dataset. The \emph{width} $h$ decides how quickly similarity fades: with a small $h$ only very similar patients count, with a large $h$ distant ones count too.
+Kernels compare whole patients and know which values are close, so they address both limits of naive Bayes. We use kernel ridge regression with an RBF kernel, whose width is relative to the median distance between patients. With 0/1 outcomes, squared error is smallest at the true probability, so we use the outputs as probabilities, limited to 0.01--0.99.
 
-The prediction is then the average outcome, corrected by the training patients:
-\begin{equation}
-  \text{prediction}(x) \;=\; \text{average outcome} \;+\; \sum_{\text{training patients } i} \alpha_i \cdot \text{similarity}(x, x_i)
-  \label{eq:ridge}
-\end{equation}
-The method, \emph{kernel ridge regression}, learns one number $\alpha_i$ per training patient. It makes the squared error small, and a penalty keeps the $\alpha_i$ small, so that no single patient has too much influence.
+Comparing all 73,000 training patients with each other needs over 20\,GB of memory, so we compare each with a random 10,000 (the \emph{Nyström approximation} \cite{williams}). Comparisons between kernel versions use 5,000.
 
-\paragraph{Why it can read combinations.}
-The exponential of a sum is a product, so the similarity of two patients is the similarity in the first column \emph{times} that in the second, and so on. Two patients are only similar if their columns match together. 
+\paragraph{Does it use combinations?}
+The RBF kernel is a sum of parts that read one column, two columns, three, and so on. Stopping after single columns gives a log-loss of 0.870, no better than logistic regression; adding pairs gives 0.859, and the full kernel 0.855. So its advantage comes from combinations, mostly pairs.
 
-\emph{Does the model really use this?} The kernel can be written as a sum of parts: one part that looks at single columns, one that looks at two columns together, one for three, and so on.\footnote{With $t$ for the agreement of two patients, added up over all columns, the kernel contains $e^{t} = 1 + t + t^2/2 + \dots$ The term $t$ reads columns one at a time, $t^2$ multiplies two of them, and so on.} We trained the model again and stopped this sum early. With single columns only, log-loss is 0.870, no better than logistic regression (0.869). With pairs as well, it is 0.859, and with the complete kernel 0.855. So the kernel gets its advantage from combinations, and most of it from pairs. The shorter versions were not at a disadvantage because of our settings: we tried three penalties for each, and these are their best results.
+\paragraph{Hypothesis: unimportant columns disturb the similarity. Supported.}
+The kernel treats all of its roughly 1,000 columns alike, although most say little about the outcome. Two patients can therefore seem different because of details that do not matter. If this is a problem, making the important columns count more should help, and it does.
 
-\paragraph{A necessary shortcut.}
-Comparing all 73,000 training patients with each other would need over 20\,GB of memory. We compare every patient with a random sample of 10,000 instead (the \emph{Nyström approximation} \cite{williams}). All training patients are still used to learn from. \emph{With a sample of 5,000, log-loss gets worse by 0.0006 in all five folds.} To save time, we use 5,000 for the comparisons between kernel versions below, and 10,000 for the final model.
-
-\paragraph{Hypothesis: unimportant columns disturb the similarity. Partly supported.}
-After every category has become its own yes/no column, there are roughly 1,000 columns, and most say little about the outcome. A distance treats them all alike, so two patients can seem very different because of details that do not matter.
-
-As a repair, we \emph{stretch} the columns, so that differences in important columns count more. We first measure the importance of each column with a \emph{ridge regression}. This is a linear regression that predicts the outcome from all columns at once, with a penalty that keeps its weights small. All columns are on the same scale, so a large weight, positive or negative, means that the column matters. This size is the importance. We then multiply each column by its importance raised to a power. With power 0 nothing changes; with power 1 the most important columns dominate. \emph{A power of 0.5 is best: log-loss gets better by 0.0021 in all five folds. With 0.25 the gain is 0.0019, with 0.75 it is 0.0015, and with 1 there is no clear difference.} The hypothesis is only partly supported, because the plain kernel already works well (0.857).
-
-\subsubsection*{One question or two?}
-
-The three classes can be read in two ways: as one scale of risk, from \no{} to \late{} to \early, or as the two questions from Section~\ref{sec:whether-when}, whether and when.
+\paragraph{Repair: stretch the columns by importance.}
+We first train a separate ridge regression that predicts the class from all columns. It is used only to prepare the columns for the kernels: the size of a column's weight is its importance. We then \emph{stretch} each column: we multiply it by its importance raised to a power, so that differences in important columns count more. Of the powers 0, 0.25, 0.5, 0.75 and 1, 0.5 was best: \emph{log-loss gets better by 0.0021 in all five folds.}
 
 \paragraph{Hypothesis: \early{} patients are simply those with the highest risk of returning. Rejected.}
-If this were true, the risk of returning would also tell us who returns early. We tested it with logistic regression. We took only the patients who returned and ranked them by their predicted risk of returning. The AUC for telling \early{} from \late{} is 0.534, close to guessing (0.5). If we use all three probabilities of the same model, it is 0.621. Adding only the destination to the risk already brings it from 0.534 to 0.597. So \emph{when} is a question of its own, and the destination is a large part of its answer.
+If so, the risk of returning would also separate \early{} from \late{} among patients who return. It hardly does: AUC 0.534, against 0.621 with all three probabilities of the same logistic regression. Adding only the destination to the risk raises the AUC from 0.534 to 0.597. So \emph{when} is a question of its own, and the destination is a large part of its answer.
 
-\paragraph{Repair: one kernel model per question.}
-The first model predicts \emph{whether} a patient returns and learns from all patients. The second predicts \emph{when}, that is, whether a return happens within 30 days, and learns only from patients who returned. Together they give the three classes:
+\paragraph{Repair: one kernel per question.}
+Who counts as similar depends on the question, so each question gets its own kernel. \emph{Whether} learns from all patients. \emph{When} learns only from those who returned, because the others cannot tell us anything about timing. The best width also differs: 0.5 for \emph{whether} and 2 for \emph{when}, which therefore also learns from less similar patients. Together they give the three classes:
 \begin{equation}
   P(\no) = 1 - p, \qquad P(\late) = p\,(1-q), \qquad P(\early) = p\,q,
   \label{eq:whether-when}
 \end{equation}
-where $p$ is the probability of returning and $q$ the probability that a return is early. For example, if $p = 60\%$ and $q = 25\%$, then $P(\early) = 15\%$, $P(\late) = 45\%$ and $P(\no) = 40\%$.
+where $p$ is the probability of returning and $q$ the probability that a return is early.
 
 \paragraph{Hypothesis: the two questions need different evidence. Supported.}
-Figure~\ref{fig:whether-when} suggested that the destination matters mainly for \emph{when}. We gave the evidence of all pairs that include the destination (Equation~\ref{eq:pair}) to one model at a time:
+Figure~\ref{fig:whether-when} suggested that the destination matters mainly for \emph{when}. So for the \emph{when} kernel only, we add the evidence of the 37 pairs that include the destination (Equation~\ref{eq:pair}) as extra columns. Patients then count as similar when their destination \emph{means} the same, not only when it \emph{is} the same. For example, rehabilitation together with no earlier visit is evidence for an early return, but together with four or more visits it is evidence against one (Table~\ref{tab:pairs}). To check this choice, we also gave the evidence to the other kernel, to both and to neither, and trained one kernel for all three classes:
 
 \begin{center}
-  \begin{tabular}{lcl}
+  \begin{tabular}{llcl}
     \toprule
-    Pair evidence given to & Log-loss & Change\\
+    Kernels & Pair evidence given to & Log-loss & Against two kernels without it\\
     \midrule
-    neither model & 0.8567 & \\
-    only \emph{when} & \textbf{0.8553} & better in all five folds\\
-    only \emph{whether} & 0.8590 & worse in all five folds\\
-    both & 0.8576 & no clear difference\\
+    one for all classes & none (best of nine settings) & 0.8578 & worse in all five folds\\
+    one per question & neither & 0.8567 & \\
+    & only \emph{when} & \textbf{0.8553} & better in all five folds\\
+    & only \emph{whether} & 0.8590 & worse in all five folds\\
+    & both & 0.8576 & no clear difference\\
     \bottomrule
   \end{tabular}
 \end{center}
 
-The same evidence helps one question and harms the other. Why does it harm \emph{whether}? Our explanation is that every column takes up room in the distance, useful or not, and so pushes the useful ones aside. If this is right, the harm should disappear when the same evidence counts for less. \emph{It does: counting only a tenth as much, log-loss is 0.8565 instead of 0.8590, about the same as without the evidence (0.8567).} But it does not help either. We therefore give it only to \emph{when}.
-
-\paragraph{Is squared error a problem?}
-The outcomes are 0 or 1, and for such outcomes the prediction with the smallest squared error is the probability itself: if 3 of 10 similar patients return, the best single prediction is 0.3. The one weakness is that a prediction can fall below 0 or above 1. This happens for 0.18\% of patients for \emph{whether} and 0.01\% for \emph{when}, so we simply limit all predictions to between 0.01 and 0.99.
+Two kernels beat one even without this evidence. The evidence helps \emph{when} but harms \emph{whether}, so it is only useful because we split the questions. It harms \emph{whether} because columns that say little still count in the distance and push useful ones aside: when the evidence counts only a tenth as much, the harm disappears (0.8565).
 
 % ---------------------------------------------------------------------------
 \subsection{Joining the two models}
